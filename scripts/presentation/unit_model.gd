@@ -49,6 +49,12 @@ var _flashing: bool = false
 var _saved_emit: Array[Array] = []
 
 
+## The player's picked outfit per unit (set from the profile by RunFlow and the Gallery). 1 = the Step 2
+## outfit: a real `<id>_outfit2.glb` when the art is in, else the stand-in in its second colors.
+static var outfits: Dictionary[StringName, int] = {}
+const OUTFIT2_FILE: String = "res://art/units3d/%s/%s_outfit2.glb"
+
+
 ## Builds the model. tint colors enemies by enemy type.
 func setup(unit: UnitData, stars: int, is_enemy: bool, enemy_tint: Color = Color.WHITE, is_partner: bool = false, is_ghost: bool = false) -> void:
 	data = unit
@@ -62,6 +68,8 @@ func setup(unit: UnitData, stars: int, is_enemy: bool, enemy_tint: Color = Color
 	_rig.name = "Rig"
 	add_child(_rig)
 	var path: String = MODEL_DIR % [String(unit.id), String(unit.id)]
+	if outfit() == 1 and ResourceLoader.exists(OUTFIT2_FILE % [String(unit.id), String(unit.id)]):
+		path = OUTFIT2_FILE % [String(unit.id), String(unit.id)]
 	if ResourceLoader.exists(path):
 		var scene: PackedScene = load(path) as PackedScene
 		if scene != null:
@@ -178,8 +186,16 @@ func _pivot(pos: Vector3) -> Node3D:
 
 
 ## A simple figure facing +Z: legs, torso, head, arms on pivots, and a prop for its role.
+## This model's outfit (enemies always 0).
+func outfit() -> int:
+	return 0 if enemy else outfits.get(data.id, 0)
+
+
 func _build_stand_in() -> void:
 	var main: Color = data.color
+	if outfit() == 1:
+		# Stand-in second outfit: the same unit in other colors (hue turned, a bit brighter).
+		main = Color.from_hsv(fposmod(main.h + 0.33, 1.0), maxf(0.35, main.s), minf(1.0, main.v + 0.1))
 	if enemy:
 		main = main.lerp(tint, 0.55).darkened(0.15)
 	var cloth: StandardMaterial3D = _mat(main)

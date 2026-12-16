@@ -204,3 +204,31 @@ func test_heart5_text_on_the_run_end_more_page() -> void:
 	assert_string_contains(DayScreen.heart5_text(run, p), "0/3 boss wins")
 	run.heart5_done.append(p.id)
 	assert_eq(DayScreen.heart5_text(run, p), "")
+
+
+func test_outfit_opens_at_step_2_and_saves() -> void:
+	var dc: DayContent = _day()
+	var cs: ContentSet = K.run1()
+	var u: UnitData = null
+	for x: UnitData in cs.units:
+		if not x.is_romance():
+			u = x
+			break
+	var p := Profile.new()
+	p.bonds[u.id] = 10
+	assert_false(Gallery.set_outfit(p, dc.config, u, 1), "locked before Step 2")
+	assert_eq(p.outfit(u.id), 0)
+	p.bonds[u.id] = 20
+	assert_true(Gallery.set_outfit(p, dc.config, u, 1))
+	assert_eq(UnitModel.outfits.get(u.id, 0), 1, "the board shows it")
+	var back: Profile = Profile.from_dict(JSON.parse_string(JSON.stringify(p.to_dict())))
+	assert_eq(back.outfit(u.id), 1)
+	assert_false(Gallery.set_outfit(p, dc.config, cs.unit_by_id(&"court_mage"), 1), "romance options get scenes, not outfits")
+	Gallery.set_outfit(p, dc.config, u, 0)
+	assert_eq(UnitModel.outfits.get(u.id, 0), 0)
+
+
+func test_gallery_about_page_reads_the_roster() -> void:
+	var t: String = Gallery.about_text(K.run1().unit_by_id(&"royal_physician"))
+	assert_string_contains(t, "Elodie Marsh")
+	assert_string_contains(t, "Age 31")

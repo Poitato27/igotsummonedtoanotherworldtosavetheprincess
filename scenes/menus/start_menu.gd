@@ -47,6 +47,7 @@ func _ready() -> void:
 	for u: UnitData in content.romance_options():
 		partners.append("%s (%s)" % [u.display_name, u.title])
 	_profile = Profile.load_or_new(RunFlow.profile_path) if RunFlow.saving else Profile.new()
+	UnitModel.outfits = _profile.outfits.duplicate()
 	_menu.add_choice("Partner", partners, 0, func(i: int) -> void: _partner = i; _fix_perk(), "She stays on your side every night. Isolde is a good first pick.")
 	var perks := PackedStringArray()
 	for p: StartingPerkData in _meta.starting_perks:
