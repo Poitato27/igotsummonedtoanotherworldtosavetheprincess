@@ -79,23 +79,50 @@ if the two differ).
 ![Relic pick](img/03a_relic_pick.png) ![Heart chat](img/03d_heart_chat_answer.png)
 ![Gallery](img/13_gallery_isolde.png)
 
+## Part 3: controls, settings, the first night, the word check
+
+- **Controls page** (Settings > Controls): every button action can move, on keyboard and on controller.
+  Left/right picks keyboard or controller, A waits 5 s for the new button. A button another action
+  already uses swaps with it, and the help line says what moved, so no action is ever left without a
+  button. "Reset to default" puts the whole map back. The left stick stays the cursor stick. Saved in
+  `user://settings.cfg` (`[bindings]`, only the moved buttons). Code: `scripts/core/key_bindings.gd`,
+  `scenes/menus/controls_menu.gd`.
+- **Legends follow the map:** every HUD hint ("A buy", "Hold R2 Ready"), the tutorial guide and the tips
+  show the button the player picked. Tips use tokens like `{A}` in `writing/tips.csv`.
+- **New settings:** stick deadzone, window (windowed / borderless / fullscreen), VSync, FPS cap, and
+  "Show tips again".
+- **Tips page** in the night's pause menu: every tip, its text under the list.
+- **Run 1, night 1** has a fixed seed (`RunState.RUN1_NIGHT1_SEED`) and Shieldwall enemies, so every
+  first-time player gets the same night. A locked test per romance option catches any change.
+- **Tips inside a run:** buying, Night Effect, placing, combining, Level Up and the Midnight Bonus, each
+  the first time it comes up, max 1 per prep or Midnight Bonus screen, 5 s in the message box. Nothing
+  waits for them (an A press to close would eat a buy).
+- **Word check:** a test reads every `writing/*.csv` cell, every building and relic card and every string
+  in the game's code, and fails on "capped", "buff limit", "threat", "planned level", "tier" or "trait
+  count" (whole words).
+
 ## Still to build in M3
 
-The fixed run-1 night-1 seed and night-1 tips inside the run; the partner perk pick (perks come with the
-hearts' rewards); the string table and banned-word lint; full button remapping and gameplay settings; B2 day
-plans (after the M2b bots land). Heart 5's boss challenge waits for bosses (M4). Hearts filled on the last
-night wait for the next run's first dawn instead of playing on the run-end screen. The Knight-Commander
-art test is on Jorn's PC pipeline.
+The partner perk pick (perks come with the hearts' rewards); B2 day plans (on the M2b bots in
+`scripts/bots/`). Heart 5's boss challenge waits for bosses (M4). Hearts filled on the last night wait for
+the next run's first dawn instead of playing on the run-end screen. The Knight-Commander art test is on
+Jorn's PC pipeline. Settings not built yet because nothing uses them: partner lines (voice playback
+comes with M6), vibration, button icons, confirm pop-ups for selling a 2-star unit or losing the 10th bench unit.
 
 ## Tests and pictures
 
 ```
 GODOT=godot tests/run_tests.sh       # tests/unit/test_day.gd: 30 day, run, relic and chat tests
 xvfb-run -a -s "-screen 0 1280x800x24" godot --path . --rendering-driver opengl3 --resolution 1280x800 -s tools/dev/day_screens.gd -- out=docs/m3/img
+xvfb-run -a -s "-screen 0 1280x800x24" godot --path . --rendering-driver opengl3 --resolution 1280x800 -s tools/dev/settings_screens.gd -- out=docs/m3/img
 ```
+
+Part 3 tests: `tests/unit/test_m3_settings_and_run1.gd` (13 tests).
 
 | | |
 |---|---|
 | ![](img/02_night_end_run_saved.png) | ![](img/03_dawn.png) |
 | ![](img/04_event.png) | ![](img/08_scout.png) |
 | ![](img/10_night_2_prep.png) | ![](img/11_run_end.png) |
+| ![](img/15_run1_first_tip.png) | ![](img/19_controls_swapped.png) |
+| ![](img/16_settings.png) | ![](img/20_tips_page.png) |
