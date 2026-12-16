@@ -43,3 +43,11 @@
 > - All written text (lines, chats, cards, tips) is in `writing/*.csv`. UI labels stay in code until
 >   the first translation; the banned-word check reads both, so nothing slips through.
 
+## §7 Partner perks: change the example to
+
+> - Knight-Commander: *Front Oath*, Isolde in the front row: +25% health (her only; counts toward the
+>   +30% limit). *Last Stand*, once a fight, when Isolde drops under 30% health she takes 40% less
+>   damage for 3 s.
+> - The pick shows only open perks. No open perk on day 3: no pick that run. The perk works from
+>   night 3. Heart 4 needs Heart 3 first, so its challenge comes before the second perk.
+

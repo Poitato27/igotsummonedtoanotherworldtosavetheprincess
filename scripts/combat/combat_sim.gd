@@ -190,6 +190,9 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 	u.heal_pm = maxi(0, 1000 + heal_bonus)
 	if u.burn_on_hit_pm > 0:
 		u.burn_on_hit_pm = FixedMath.apply_pm(u.burn_on_hit_pm, maxi(0, 1000 + burn_bonus))
+	u.guard_below_pm = p.guard_below_pm
+	u.guard_cut_pm = p.guard_cut_pm
+	u.guard_ticks = p.guard_ticks
 	u.threat = d.threat if team == CombatUnit.Team.ENEMY else 0
 	u.move_ticks = d.move_ticks if d.move_ticks > 0 else cfg.move_ticks
 	if team == CombatUnit.Team.ENEMY and setup.enemy_type != null and setup.enemy_type.move_ticks > 0:
@@ -565,6 +568,8 @@ func _apply_hits() -> void:
 			dmg = FixedMath.apply_pm(dmg, t.ability_taken_pm)
 		if t.ally_cut_pm > 0 and _next_to_trait_ally(t):
 			dmg = FixedMath.apply_pm(dmg, 1000 - t.ally_cut_pm)
+		if t.guard_until >= tick:
+			dmg = FixedMath.apply_pm(dmg, 1000 - t.guard_cut_pm)
 		if t.shield > 0:
 			if t.shield_until < tick:
 				t.shield = 0
@@ -573,6 +578,9 @@ func _apply_hits() -> void:
 				t.shield -= soak
 				dmg -= soak
 		t.hp -= dmg
+		if t.guard_below_pm > 0 and not t.guard_used and t.hp > 0 and t.hp * 1000 < t.max_hp * t.guard_below_pm:
+			t.guard_used = true
+			t.guard_until = tick + t.guard_ticks
 		if _record:
 			_log(Ev.DAMAGE, t.id, dmg, _hit_src[i])
 		if _hit_src[i] >= 0:

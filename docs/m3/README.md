@@ -101,10 +101,21 @@ if the two differ).
   in the game's code, and fails on "capped", "buff limit", "threat", "planned level", "tier" or "trait
   count" (whole words).
 
+## Part 4: the partner perk pick
+
+- At dawn of day 3, after the chats, you pick 1 open perk of your partner for the rest of the run
+  (GDD §7). Heart 2 opens the first, Heart 4 the second. No open perk: no pick. Picked once a run,
+  saved with the run, shown on the dawn card and the night card.
+- **Isolde's perks** (the M3 art test): *Front Oath*, +25% health while she stands in the front row
+  (counts toward the +30% limit); *Last Stand*, once a fight, when she drops under 30% health she takes
+  40% less damage for 3 s. Words in `writing/partner_perks.csv`, data in `data/day/perks/`.
+- Code: `PartnerPerkData`, `RunState.perk_choices()/pick_perk()`, `NightState._apply_perk()`, and the
+  guard in `CombatSim._apply_hits()`.
+
 ## Still to build in M3
 
-The partner perk pick (perks come with the hearts' rewards); B2 day plans (on the M2b bots in
-`scripts/bots/`). Heart 5's boss challenge waits for bosses (M4). Hearts filled on the last night wait for
+Perks for romance options #2-#5 (M6, with their hearts). B2 day plans and the 4 extra relics are
+being built in the M4 thread. Heart 5's boss challenge waits for bosses (M4). Hearts filled on the last night wait for
 the next run's first dawn instead of playing on the run-end screen. The Knight-Commander art test is on
 Jorn's PC pipeline. Settings not built yet because nothing uses them: partner lines (voice playback
 comes with M6), vibration, button icons, confirm pop-ups for selling a 2-star unit or losing the 10th bench unit.
@@ -117,7 +128,7 @@ xvfb-run -a -s "-screen 0 1280x800x24" godot --path . --rendering-driver opengl3
 xvfb-run -a -s "-screen 0 1280x800x24" godot --path . --rendering-driver opengl3 --resolution 1280x800 -s tools/dev/settings_screens.gd -- out=docs/m3/img
 ```
 
-Part 3 tests: `tests/unit/test_m3_settings_and_run1.gd` (13 tests).
+Part 3 and 4 tests: `tests/unit/test_m3_settings_and_run1.gd` (17 tests).
 
 | | |
 |---|---|
@@ -126,3 +137,4 @@ Part 3 tests: `tests/unit/test_m3_settings_and_run1.gd` (13 tests).
 | ![](img/10_night_2_prep.png) | ![](img/11_run_end.png) |
 | ![](img/15_run1_first_tip.png) | ![](img/19_controls_swapped.png) |
 | ![](img/16_settings.png) | ![](img/20_tips_page.png) |
+| ![](img/21_partner_perk_pick.png) | |

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PartnerPerkData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/partner_perk_data.gd" id="1_pp"]
+
+[resource]
+script = ExtResource("1_pp")
+id = &"last_stand"
+unit = &"knight_commander"
+heart = 4
+display_name = "Last Stand"
+kind = 1
+value = 400
+below_pm = 300
+ticks = 60
+icon = "heart"

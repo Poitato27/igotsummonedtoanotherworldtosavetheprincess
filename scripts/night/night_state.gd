@@ -402,8 +402,26 @@ func placements() -> Array[UnitPlacement]:
 			p.start_mana += opts.partner_start_mana
 		p.start_mana += opts.relic_start_mana
 		p.bonus_pm = buffs.unit_bonus(u.data, u.uid)
+		if u.is_partner:
+			_apply_perk(p, u)
 		out.append(p)
 	return out
+
+
+## The partner perk on her placement (GDD §7). Front row: the +% counts toward the +30% limit.
+func _apply_perk(p: UnitPlacement, u: OwnedUnit) -> void:
+	if opts.perk_front_pm > 0 and opts.perk_front_stat > 0 and Hex.cell(p.hex).y == Hex.PLAYER_FIRST_ROW:
+		var st: Stat.Kind = opts.perk_front_stat as Stat.Kind
+		var room: int = maxi(0, cfg.max_stat_bonus_pm - buffs.limited_total(u.data, u.uid, st))
+		var add: int = mini(opts.perk_front_pm, room)
+		if add > 0:
+			if p.bonus_pm.is_empty():
+				p.bonus_pm.resize(Stat.Kind.size())
+			p.bonus_pm[st] += add
+	if opts.perk_guard_below_pm > 0:
+		p.guard_below_pm = opts.perk_guard_below_pm
+		p.guard_cut_pm = opts.perk_guard_cut_pm
+		p.guard_ticks = opts.perk_guard_ticks
 
 
 ## After the fight: castle damage, gold (+5, +2 for a win), then the Midnight Bonus or the night end.

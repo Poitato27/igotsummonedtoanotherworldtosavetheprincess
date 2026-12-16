@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c3kbri7at6mwg"
+
+[deps]
+
+files=["res://writing/partner_perks.unit.translation", "res://writing/partner_perks.heart.translation", "res://writing/partner_perks.name.translation", "res://writing/partner_perks.card.translation"]
+
+source_file="res://writing/partner_perks.csv"
+dest_files=["res://writing/partner_perks.unit.translation", "res://writing/partner_perks.heart.translation", "res://writing/partner_perks.name.translation", "res://writing/partner_perks.card.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
