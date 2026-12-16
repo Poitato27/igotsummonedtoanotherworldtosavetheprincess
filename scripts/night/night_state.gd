@@ -41,6 +41,8 @@ var copies_left: Dictionary[StringName, int] = {}
 var shop: Array[UnitData] = []
 var shop_locked: bool = false
 var free_rerolls: int = 0
+## Market: a free reroll waiting before this fight (after Midnight). Not kept for later fights.
+var market_reroll: bool = false
 
 ## Bench slots 0-8, plus the temporary slot 9.
 var bench: Array[OwnedUnit] = []
@@ -133,7 +135,7 @@ func can_level_up() -> bool:
 
 
 func reroll_price() -> int:
-	return 0 if free_rerolls > 0 else cfg.reroll_price
+	return 0 if free_rerolls > 0 or market_reroll else cfg.reroll_price
 
 
 func wave() -> Array[UnitPlacement]:
@@ -311,7 +313,9 @@ func reroll() -> bool:
 	var price: int = reroll_price()
 	if gold < price:
 		return _fail("Not enough gold")
-	if free_rerolls > 0:
+	if market_reroll:
+		market_reroll = false
+	elif free_rerolls > 0:
 		free_rerolls -= 1
 	else:
 		_gold("reroll", -price)
@@ -452,6 +456,7 @@ func finish_fight(r: FightResult) -> void:
 	phase = Phase.PREP
 	if done == (fights + 1) >> 1:
 		_roll_midnight()
+	market_reroll = opts.market_free_reroll and done >= midnight_after()
 	if opts.no_shop_before_big_fight and fight == fights:
 		last_message = "The traitor struck: no free shop before the big fight."
 	elif not shop_locked:

@@ -50,6 +50,12 @@ var fights_won: int = 0
 var nights_survived: int = 0
 var castle_lost_last_night: int = 0
 var won: bool = false
+## Unlock targets (units, relics, buildings, starting perks) NOT open this run (GDD §6). Set from the
+## profile by RunFlow at the start; empty = everything open (tests and bots).
+var closed: PackedStringArray = PackedStringArray()
+## Difficulty level 0-5 picked at run start, and Easy (GDD §6). Used by Unlock Points and the night.
+var difficulty: int = 0
+var easy: bool = false
 ## The options of the night being played (saved with the run; the night's own log replays it).
 var night_opts: Dictionary = {}
 
@@ -91,6 +97,33 @@ func effective_run() -> int:
 
 func is_over() -> bool:
 	return phase == Phase.OVER
+
+
+## Is this unit, relic, building or starting perk open this run (bought, or not an unlock)?
+func is_open(target: StringName) -> bool:
+	return not closed.has(String(target))
+
+
+## The unlock units open this run (they join the shop pool, GDD §6).
+func open_units() -> PackedStringArray:
+	var out := PackedStringArray()
+	for u: UnitData in content.unlock_units:
+		if is_open(u.id):
+			out.append(String(u.id))
+	return out
+
+
+## Units in the shop pool this run: run 1's 18 plus the open unlock units.
+func unit_pool() -> Array[UnitData]:
+	return content.pool(open_units())
+
+
+## Market bought (with today's levels): after Midnight the first reroll each fight is free.
+func market_on(extra_levels: Dictionary = {}) -> bool:
+	for b: BuildingData in day_content.buildings:
+		if b.effect == BuildingData.Effect.FREE_FIRST_REROLL and level_of(b.id) + int(extra_levels.get(b.id, 0)) > 0:
+			return true
+	return false
 
 
 func level_of(building: StringName) -> int:
@@ -142,6 +175,8 @@ func night_options() -> NightOptions:
 	o.enemy_type = NightOptions.ROLL
 	o.used_midnight = used_midnight.duplicate()
 	o.used_night_effects = used_night_effects.duplicate()
+	o.unlocked_units = open_units()
+	o.market_free_reroll = market_on()
 	for id: StringName in relics:
 		var r: RelicData = day_content.relic(id)
 		if r == null:
@@ -209,7 +244,7 @@ func offer_relics() -> void:
 	relic_choices.clear()
 	var pool: Array[RelicData] = []
 	for r: RelicData in day_content.relics:
-		if r.enabled and not relics.has(r.id) and (r.run_1 or effective_run() >= 2):
+		if r.enabled and is_open(r.id) and not relics.has(r.id) and (r.run_1 or effective_run() >= 2):
 			pool.append(r)
 	var n: int = 2 if effective_run() <= 1 else 3
 	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.RELICS, night, 0)
@@ -403,7 +438,7 @@ func to_dict() -> Dictionary:
 		"buildings": _sd(buildings), "used_midnight": _sa(used_midnight), "used_night_effects": _sa(used_night_effects), "used_events": _sa(used_events), "relics": _sa(relics), "relic_choices": _sa(relic_choices), "heart3_done": _sa(heart3_done), "partner_perk": String(partner_perk),
 		"gold_log": gold_log, "bonds_start": _sd(bonds_start), "bond_run": _sd(bond_run), "bond_steps": bond_steps,
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
-		"won": won, "night_opts": night_opts,
+		"won": won, "night_opts": night_opts, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
 	}
 
 
@@ -439,6 +474,9 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.castle_lost_last_night = int(d.get("castle_lost_last_night", 0))
 	r.won = bool(d.get("won", false))
 	r.night_opts = d.get("night_opts", {})
+	r.closed = PackedStringArray(d.get("closed", []))
+	r.difficulty = int(d.get("difficulty", 0))
+	r.easy = bool(d.get("easy", false))
 	return r
 
 

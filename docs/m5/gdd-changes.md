@@ -8,3 +8,13 @@
 > - Night Effects on crit chance or dodge add or take away 15 chance points. Max 80%.
 > - A Rogue jumps next to the enemy farthest back (lowest row, then lowest id), onto the free hex with
 >   the lowest index. If all its neighbours are taken, it tries the next enemy.
+
+## §6 Unlock Points (replace the open lines)
+
+> - Unlock Points at the end of a run: 1 per fight won, 3 per night survived, 5 per boss beaten, 15 for
+>   a win. Difficulty adds 10% a level (Easy: x0.75). Rounded down.
+> - You always get at least 8 if you won 4 or more fights, or in your first 3 runs.
+> - Starting a new run while another is saved ends the saved run as a loss, with no "at least 8".
+> - After your first run, Lirael Thornwood and Thalia Mossvale join the shop for good, free.
+> - Prices: 15 / 25 / 40 points. Units by power; relics and the Market 25.
+> - When everything is bought, points count as Title points (shown on the Unlocks page).

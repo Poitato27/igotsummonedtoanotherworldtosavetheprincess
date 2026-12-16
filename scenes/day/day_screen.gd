@@ -902,10 +902,11 @@ func _refresh_modal() -> void:
 	_modal.position = Vector2(640.0 - sz.x * 0.5, 380.0 - sz.y * 0.5)
 
 
-## Run-end screen (GDD §6: max 5 rows; Unlock Points come in M5).
+## Run-end screen (GDD §6: max 5 rows).
 func _run_end_text() -> String:
 	var rows := PackedStringArray()
 	rows.append("[center][b]Nights survived %d/%d  ·  Fights won %d[/b][/center]" % [run.nights_survived, RunState.NIGHTS, run.fights_won])
+	rows.append("[center][color=#ffd76a]%s[/color][/center]" % points_row(run, RunFlow.last_points, RunFlow.last_free_units, RunFlow.profile))
 	var io: Vector2i = run.gold_in_out()
 	rows.append("[center]Gold in %d  ·  out %d[/center]" % [io.x, io.y])
 	var p: UnitData = run.content.unit_by_id(run.partner)
@@ -925,6 +926,21 @@ func _run_end_text() -> String:
 	if not top.is_empty():
 		rows.append("[center]Top bond: %s[/center]" % ", ".join(top))
 	return "\n".join(rows)
+
+
+## The Unlock Points row: "+12 Unlock Points (you have 37)", and on run 1 the 2 units that join for good.
+static func points_row(r: RunState, pts: int, free_units: Array[StringName], profile: Profile) -> String:
+	var t: String = "+%d Unlock Points" % pts
+	if profile != null:
+		t += " (you have %d)" % profile.unlock_points
+	var names := PackedStringArray()
+	for id: StringName in free_units:
+		var u: UnitData = r.content.unit_by_id(id)
+		if u != null:
+			names.append(u.first_name())
+	if not names.is_empty():
+		t += "  ·  %s join the shop for good" % " and ".join(names)
+	return t
 
 
 # ================================================================ messages and tips

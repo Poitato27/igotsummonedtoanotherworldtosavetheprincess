@@ -16,6 +16,13 @@ var tips_seen: PackedStringArray = PackedStringArray()
 var seen_chats: PackedStringArray = PackedStringArray()
 ## Romance options whose Heart 3 challenge is done (it saves).
 var heart3_done: Array[StringName] = []
+## Unlock Points to spend (GDD §6), unlocks bought (UnlockData ids), the free units from run 1,
+## all points ever earned, and Title points (points earned after everything is bought).
+var unlock_points: int = 0
+var unlocked: PackedStringArray = PackedStringArray()
+var free_units: Array[StringName] = []
+var points_earned: int = 0
+var title_points: int = 0
 
 
 func bond(id: StringName) -> int:
@@ -27,7 +34,10 @@ func to_dict() -> Dictionary:
 	for k: StringName in bonds:
 		b[String(k)] = bonds[k]
 	return {"runs_started": runs_started, "runs_won": runs_won, "bonds": b, "tips_seen": Array(tips_seen),
-		"seen_chats": Array(seen_chats), "heart3_done": heart3_done.map(func(x: StringName) -> String: return String(x))}
+		"seen_chats": Array(seen_chats), "heart3_done": heart3_done.map(func(x: StringName) -> String: return String(x)),
+		"unlock_points": unlock_points, "unlocked": Array(unlocked),
+		"free_units": free_units.map(func(x: StringName) -> String: return String(x)),
+		"points_earned": points_earned, "title_points": title_points}
 
 
 static func from_dict(d: Dictionary) -> Profile:
@@ -38,6 +48,12 @@ static func from_dict(d: Dictionary) -> Profile:
 	p.seen_chats = PackedStringArray(d.get("seen_chats", []))
 	for x: Variant in d.get("heart3_done", []):
 		p.heart3_done.append(StringName(str(x)))
+	p.unlock_points = int(d.get("unlock_points", 0))
+	p.unlocked = PackedStringArray(d.get("unlocked", []))
+	for x: Variant in d.get("free_units", []):
+		p.free_units.append(StringName(str(x)))
+	p.points_earned = int(d.get("points_earned", 0))
+	p.title_points = int(d.get("title_points", 0))
 	var b: Dictionary = d.get("bonds", {})
 	for k: Variant in b:
 		p.bonds[StringName(str(k))] = int(b[k])
