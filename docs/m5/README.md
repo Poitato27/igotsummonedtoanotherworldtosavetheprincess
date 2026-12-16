@@ -33,3 +33,23 @@ GDD v1.7 §6. Built as small PRs.
   without Elven or Rogue units play exactly as before (the locked fight hash is unchanged).
 
 Tests: `tests/unit/test_m5_units.gd`.
+
+## Part 2: Unlock Points and the Unlocks page
+
+- Data: `data/meta/meta_content.tres` (`MetaContent`: prices, point numbers, the free units) and one
+  `UnlockData` per unlock in `data/meta/unlocks/`. Rules: `scripts/meta/meta_rules.gd` (pure, no Nodes).
+- **Unlock Points** at run end = 1 per fight won + 3 per night survived + 5 per boss beaten + 15 for a
+  win, times the difficulty bonus (+10% a level, Easy x0.75), rounded down. Floor 8 if you won 4+ fights
+  or it is one of your first 3 runs. Starting a new run while one is saved counts that run as a loss
+  with no floor. Once everything is bought, points go to Title points.
+- **Run 1** gives Lirael (Elven Ranger) and Thalia (Elven Druid) for free; the run-end screen says so.
+- **13 unlocks** for now: 8 units (15 / 25 / 40 points by tier), the 4 extra relics from M4 (25) and the
+  Market (25). Starting perks join the list in part 3.
+- `RunState.closed` = the unlock targets this run doesn't have (set by `RunFlow.new_run` from the profile,
+  saved with the run). Closed units stay out of the shop, closed relics out of relic picks, a closed
+  Market out of the day shop. Empty = everything open, which is what tests and bots use.
+- **Market** (GDD §5): after Midnight the first reroll before each fight is free (`NightOptions.market_free_reroll`).
+- **Unlocks page** on the start menu (`scenes/menus/unlocks_menu.gd`): A buys, ✓ marks what you have,
+  the help line says how many points you still need.
+
+Tests: `tests/unit/test_m5_meta.gd`.

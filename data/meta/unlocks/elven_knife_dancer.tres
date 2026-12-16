@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UnlockData" format=3]
+
+[ext_resource type="Script" path="res://scripts/meta/unlock_data.gd" id="1_unl"]
+
+[resource]
+script = ExtResource("1_unl")
+id = &"elven_knife_dancer"
+kind = 0
+target = &"elven_knife_dancer"
+tier = 1
+display_name = "Ithil Dawnreed"
+text = "1-cost Elven Rogue. Fast hits."

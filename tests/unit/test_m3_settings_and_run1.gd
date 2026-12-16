@@ -166,6 +166,7 @@ func _first_night(seed: int, partner: StringName, run_number: int = 1) -> NightS
 	var p := Profile.new()
 	p.runs_started = run_number - 1
 	var r: RunState = RunState.start(cs, dc, p, partner, seed)
+	r.closed = MetaRules.closed_for(load("res://data/meta/meta_content.tres"), p)   # a new player: nothing unlocked
 	if r.phase == RunState.Phase.DAY:
 		return DayState.new(r).preview
 	return NightState.new(cs, r.night_options())

@@ -46,6 +46,8 @@ var partner_start_mana: int = 0
 var free_rerolls: int = 0
 ## Extra gold after fight 1 (A Quiet Word).
 var gold_after_fight_1: int = 0
+## Market (GDD §5, an unlock): after Midnight, the first reroll before each fight is free.
+var market_free_reroll: bool = false
 ## Traitor in the Walls ignored and the coin came up bad: no free shop before the big fight.
 var no_shop_before_big_fight: bool = false
 ## Relics you own (GDD §4): +% stats for all your units, start mana, and castle damage taken.
@@ -99,7 +101,7 @@ func to_dict() -> Dictionary:
 		"tutorial": tutorial, "difficulty_pm": difficulty_pm, "unlocked_units": Array(unlocked_units), "forced_tonight": Array(forced_tonight),
 		"forced_shops": forced_shops.map(func(x: PackedStringArray) -> Array: return Array(x)),
 		"night_pay": night_pay, "hired": Array(hired), "partner_start_mana": partner_start_mana,
-		"free_rerolls": free_rerolls, "gold_after_fight_1": gold_after_fight_1,
+		"free_rerolls": free_rerolls, "gold_after_fight_1": gold_after_fight_1, "market_free_reroll": market_free_reroll,
 		"no_shop_before_big_fight": no_shop_before_big_fight,
 		"relic_stats": relic_stats, "relic_start_mana": relic_start_mana,
 		"relic_less_castle_damage": relic_less_castle_damage, "relic_names": Array(relic_names),
@@ -136,6 +138,7 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.partner_start_mana = int(d.get("partner_start_mana", 0))
 	o.free_rerolls = int(d.get("free_rerolls", 0))
 	o.gold_after_fight_1 = int(d.get("gold_after_fight_1", 0))
+	o.market_free_reroll = bool(d.get("market_free_reroll", false))
 	o.no_shop_before_big_fight = bool(d.get("no_shop_before_big_fight", false))
 	var rs: Dictionary = d.get("relic_stats", {})
 	for k: Variant in rs:
