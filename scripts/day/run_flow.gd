@@ -133,6 +133,7 @@ static func night_over(ns: NightState) -> void:
 		MetaRules.record_win(profile, run)
 	if run.is_over():
 		_award_points(false)
+		run.arm_backups(profile)
 	_save_profile()
 	if run.is_over():
 		_save_run_end()
