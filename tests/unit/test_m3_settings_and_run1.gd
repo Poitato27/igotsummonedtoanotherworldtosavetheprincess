@@ -404,3 +404,25 @@ func test_last_stand_cuts_damage_once() -> void:
 	assert_gt(with[1], -1, "a 3-star Isolde brings her under 30%: the guard turns on")
 	assert_between(with[2] - with[1], 58, 60, "it lasts 3 s")
 	assert_gt(with[0], without[0], "she lasts longer with Last Stand")
+
+
+# ---------------------------------------------------------------- run end (GDD §7 "no next dawn")
+
+func test_hearts_from_the_last_night_play_on_the_run_end_screen() -> void:
+	var p := Profile.new()
+	p.runs_started = 3
+	RunFlow.profile = p
+	var r: RunState = RunState.start(cs, dc, p, &"knight_commander", 4242)
+	r.bond_run[&"knight_commander"] = 22   # Heart 1 filled on the last night
+	r.phase = RunState.Phase.OVER
+	RunFlow.run = r
+	RunFlow.day = null
+	var scene: DayScreen = load("res://scenes/day/day_screen.tscn").instantiate()
+	add_child_autofree(scene)
+	assert_eq(scene.stage, DayScreen.Stage.CHATS, "the heart plays before the run-end card")
+	assert_true(scene._chat.is_open())
+	scene._chat.finished.emit("chat_knight_commander_heart1")
+	assert_eq(scene.stage, DayScreen.Stage.RUN_END)
+	assert_true(p.seen_chats.has("chat_knight_commander_heart1"), "it won't wait for next run's dawn")
+	RunFlow.run = null
+	RunFlow.profile = null
