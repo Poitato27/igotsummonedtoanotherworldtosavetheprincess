@@ -27,7 +27,7 @@ static func table_budget(cfg: EconomyConfig, night: int, fight: int, kind: Fight
 
 static func final_budget(cfg: EconomyConfig, night: int, fight: int, kind: FightKind, inputs: BudgetInputs) -> int:
 	var b: int = table_budget(cfg, night, fight, kind)
-	# M2a hand-tune of the table number (EconomyConfig.budget_pm_by_night), before the add-ons.
+	# Night tune of the table number (EconomyConfig.budget_pm_by_night), before the add-ons.
 	var tune: int = cfg.budget_pm_by_night[clampi(night, 1, 4) - 1]
 	if tune != 1000:
 		b = maxi(1, FixedMath.apply_pm_round(b, tune))

@@ -14,11 +14,13 @@ Open `project.godot` in **Godot 4.8** and press F5. The start menu opens on a 3D
 - **A full run** (New run): the day shop, buildings, events and bond between nights: **[docs/m3/README.md](docs/m3/README.md)**.
 - The 3D board, unit models, the UI and the tutorial: **[docs/playable/README.md](docs/playable/README.md)**.
 - Shop, night flow, saves, Settings and controls: [docs/m2a/README.md](docs/m2a/README.md).
+- Test bots, the run sim and the big test runs (balance results): [docs/m2b/README.md](docs/m2b/README.md).
 - The fight rules: [docs/m1/README.md](docs/m1/README.md).
 - 3D unit model contract (format, size, rig, animations): [docs/pipelines/unit-models.md](docs/pipelines/unit-models.md).
 
 ```
 GODOT=/path/to/godot tests/run_tests.sh    # GUT tests (prints TESTS_RUN)
+godot --headless --path . --script res://tests/sim/run_sim.gd -- mode=smoke runs=200   # 200 bot runs + replays
 ```
 
 ## Asset pipelines
@@ -43,8 +45,9 @@ data/                 game data as .tres Resources (units, traits, enemies, Econ
 scenes/               screens (menus/: start menu + Settings, night/: the night screen, 3D board, shop bar, tutorial,
                       day/: the day screen and the 3D castle)
 scripts/              game code: core/ (RNG, hex grid, input), data/, combat/ (headless CombatSim),
-                      night/ (waves, prep), day/ (run, day shop, bonds, saves), presentation/ (UI theme, unit models, portraits)
-tests/                GUT tests, sims, run_tests.sh
+                      night/ (waves, prep), day/ (run, day shop, bonds, saves), presentation/ (UI theme, unit models, portraits),
+                      bots/ (test bots + run sim)
+tests/                GUT tests, sims, replay fixtures (replays/), run_tests.sh
 addons/gut/           GUT 9.7.1 test framework
 tools/                asset pipelines (not exported)
 docs/pipelines/       how to make every kind of asset
@@ -52,5 +55,6 @@ docs/m1/              the fight prototype: how to play, choices, GDD text to upd
 docs/m2a/             one full night with the shop: how to play, shop math, GDD text to update
 docs/m3/              the day and the full run: how to play, choices, GDD text to update
 docs/playable/        3D board, real UI and the tutorial: what is new, choices, GDD text
+docs/m2b/             bots, run sim, big test run results (+ raw CSVs), GDD text
 pipeline.toml         where the local tools are
 ```

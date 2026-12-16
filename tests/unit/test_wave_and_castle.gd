@@ -11,40 +11,41 @@ func _cfg() -> EconomyConfig:
 func test_budget_table_matches_gdd() -> void:
 	var c: EconomyConfig = _cfg()
 	var N := WaveGenerator.FightKind.NORMAL
-	# Night 1: 10 / 18 (f3) / 26 (f5) / 42 (elite)
-	assert_eq(WaveGenerator.table_budget(c, 1, 1, N), 10)
-	assert_eq(WaveGenerator.table_budget(c, 1, 3, N), 18)
-	assert_eq(WaveGenerator.table_budget(c, 1, 5, N), 26)
-	assert_eq(WaveGenerator.table_budget(c, 1, 6, WaveGenerator.FightKind.ELITE), 42)
-	# Night 2: 13 / 28 (f4) / 38 (f6) / 65 (boss)
-	assert_eq(WaveGenerator.table_budget(c, 2, 1, N), 13)
-	assert_eq(WaveGenerator.table_budget(c, 2, 4, N), 28)
-	assert_eq(WaveGenerator.table_budget(c, 2, 6, N), 38)
-	assert_eq(WaveGenerator.table_budget(c, 2, 7, WaveGenerator.FightKind.BOSS), 65)
-	# Night 3: 16 / 34 / 46 / 73 (elite)
+	# M2b (D9 sim): Budget(N, f) = 8f - 4 + 6(N - 1)f, elite x1, boss x1.5.
+	# Night 1: 4 / 20 (f3) / 36 (f5) / 44 (elite)
+	assert_eq(WaveGenerator.table_budget(c, 1, 1, N), 4)
+	assert_eq(WaveGenerator.table_budget(c, 1, 3, N), 20)
+	assert_eq(WaveGenerator.table_budget(c, 1, 5, N), 36)
+	assert_eq(WaveGenerator.table_budget(c, 1, 6, WaveGenerator.FightKind.ELITE), 44)
+	# Night 2: 10 / 52 (f4) / 80 (f6) / 141 (boss)
+	assert_eq(WaveGenerator.table_budget(c, 2, 1, N), 10)
+	assert_eq(WaveGenerator.table_budget(c, 2, 4, N), 52)
+	assert_eq(WaveGenerator.table_budget(c, 2, 6, N), 80)
+	assert_eq(WaveGenerator.table_budget(c, 2, 7, WaveGenerator.FightKind.BOSS), 141)
+	# Night 3: 16 / 76 / 116 / 136 (elite)
 	assert_eq(WaveGenerator.table_budget(c, 3, 1, N), 16)
-	assert_eq(WaveGenerator.table_budget(c, 3, 4, N), 34)
-	assert_eq(WaveGenerator.table_budget(c, 3, 6, N), 46)
-	assert_eq(WaveGenerator.table_budget(c, 3, 7, WaveGenerator.FightKind.ELITE), 73)
-	# Night 4: 19 / 40 / 61 (f7) / 102 (boss)
-	assert_eq(WaveGenerator.table_budget(c, 4, 1, N), 19)
-	assert_eq(WaveGenerator.table_budget(c, 4, 4, N), 40)
-	assert_eq(WaveGenerator.table_budget(c, 4, 7, N), 61)
-	assert_eq(WaveGenerator.table_budget(c, 4, 8, WaveGenerator.FightKind.BOSS), 102)
+	assert_eq(WaveGenerator.table_budget(c, 3, 4, N), 76)
+	assert_eq(WaveGenerator.table_budget(c, 3, 6, N), 116)
+	assert_eq(WaveGenerator.table_budget(c, 3, 7, WaveGenerator.FightKind.ELITE), 136)
+	# Night 4: 22 / 100 / 178 (f7) / 306 (boss)
+	assert_eq(WaveGenerator.table_budget(c, 4, 1, N), 22)
+	assert_eq(WaveGenerator.table_budget(c, 4, 4, N), 100)
+	assert_eq(WaveGenerator.table_budget(c, 4, 7, N), 178)
+	assert_eq(WaveGenerator.table_budget(c, 4, 8, WaveGenerator.FightKind.BOSS), 306)
 
 
 func test_budget_order_adds_partner_then_multiplies() -> void:
 	var c: EconomyConfig = _cfg().duplicate()
 	c.budget_pm_by_night = PackedInt32Array([1000, 1000, 1000, 1000])
 	var inp := WaveGenerator.BudgetInputs.new()
-	assert_eq(WaveGenerator.final_budget(c, 1, 1, WaveGenerator.FightKind.NORMAL, inp), 10)
+	assert_eq(WaveGenerator.final_budget(c, 1, 1, WaveGenerator.FightKind.NORMAL, inp), 4)
 	inp.partner_star = 2
 	inp.bounty = true
-	# (10 + 9) x 1.25 = 23.75 -> 24
-	assert_eq(WaveGenerator.final_budget(c, 1, 1, WaveGenerator.FightKind.NORMAL, inp), 24)
-	# The M2a night tune changes the table number before the add-ons: 10 x 0.6 = 6, + 9 = 15, x 1.25 = 19.
+	# (4 + 9) x 1.25 = 16.25 -> 16
+	assert_eq(WaveGenerator.final_budget(c, 1, 1, WaveGenerator.FightKind.NORMAL, inp), 16)
+	# The night tune changes the table number before the add-ons: 4 x 0.6 = 2.4 -> 2, + 9 = 11, x 1.25 = 13.75 -> 14.
 	c.budget_pm_by_night = PackedInt32Array([600, 1000, 1000, 1000])
-	assert_eq(WaveGenerator.final_budget(c, 1, 1, WaveGenerator.FightKind.NORMAL, inp), 19)
+	assert_eq(WaveGenerator.final_budget(c, 1, 1, WaveGenerator.FightKind.NORMAL, inp), 14)
 
 
 func test_planned_level_and_max_enemies() -> void:
