@@ -232,3 +232,32 @@ func test_gallery_about_page_reads_the_roster() -> void:
 	var t: String = Gallery.about_text(K.run1().unit_by_id(&"royal_physician"))
 	assert_string_contains(t, "Elodie Marsh")
 	assert_string_contains(t, "Age 31")
+
+
+func test_content_pack_and_adult_setting() -> void:
+	ContentPack.force = -1
+	assert_false(ContentPack.installed(), "the base game has no pack")
+	var s := Settings.new()
+	assert_false(s.adult_content, "off by default")
+	s.adult_content = true
+	assert_false(ContentPack.adult_on(s), "no pack: never on")
+	ContentPack.force = 1
+	assert_true(ContentPack.adult_on(s))
+	ContentPack.force = -1
+	# A saved 'on' without the 18+ confirm loads as off.
+	var path: String = "user://test_m6_settings.cfg"
+	s.adult_content = true
+	s.adult_confirmed = false
+	s.save_file(path)
+	var back := Settings.new()
+	back.load_file(path)
+	assert_false(back.adult_content)
+	s.adult_confirmed = true
+	s.save_file(path)
+	back.load_file(path)
+	assert_true(back.adult_content)
+	DirAccess.remove_absolute(path)
+	# The base game's chat table never holds explicit text: the adult column is a placeholder only.
+	for row: Dictionary in WritingTable.rows("chats.csv"):
+		var a: String = str(row.get("scene_adult", ""))
+		assert_true(a == "" or a.begins_with("[ADULT SCENE"), "placeholder only: %s" % row.get("key", ""))

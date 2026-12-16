@@ -126,8 +126,11 @@ func _redraw() -> void:
 	else:
 		lines.append("[color=#f2c14e]You:[/color] %s" % _chat["replies"][_pick])
 		lines.append("[color=#ff7099]%s:[/color] %s" % [u.first_name() if u != null else "", _chat["answers"][_pick]])
-		if str(_chat["scene"]) != "":
-			lines.append("[i][color=#c9b8a8]%s[/color][/i]" % _chat["scene"])
+		var scene: String = str(_chat["scene"])
+		if ContentPack.adult_on(Settings.current()) and ContentPack.scene_text(str(_chat.get("key", ""))) != "":
+			scene = ContentPack.scene_text(str(_chat.get("key", "")))
+		if scene != "":
+			lines.append("[i][color=#c9b8a8]%s[/color][/i]" % scene)
 		_body.text = "\n\n".join(lines)
 		_hint.text = "A / click: go on  ·  It stays in the Gallery"
 	_fit()

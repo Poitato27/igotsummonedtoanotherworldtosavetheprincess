@@ -42,6 +42,10 @@ var fps_cap: int = 4                 # index in FPS_CAPS (4 = unlimited)
 # Look
 var ui_scale: int = 100
 var text_size: int = 100
+## Adult content (GDD §10): only shown when the content pack is installed; off by default. Turning it
+## on confirms once that you are 18 or older (adult_confirmed).
+var adult_content: bool = false
+var adult_confirmed: bool = false
 
 
 static func current() -> Settings:
@@ -160,6 +164,8 @@ func save_file(path: String = PATH) -> void:
 	c.set_value("video", "fps_cap", fps_cap)
 	c.set_value("look", "ui_scale", ui_scale)
 	c.set_value("look", "text_size", text_size)
+	c.set_value("content", "adult_content", adult_content)
+	c.set_value("content", "adult_confirmed", adult_confirmed)
 	c.save(path)
 
 
@@ -192,4 +198,6 @@ func load_file(path: String = PATH) -> void:
 	ui_scale = ui if SCALES.has(ui) else 100
 	var t: int = int(c.get_value("look", "text_size", text_size))
 	text_size = t if SCALES.has(t) else 100
+	adult_confirmed = bool(c.get_value("content", "adult_confirmed", false))
+	adult_content = adult_confirmed and bool(c.get_value("content", "adult_content", false))
 	set_ui_scale(ui_scale)
