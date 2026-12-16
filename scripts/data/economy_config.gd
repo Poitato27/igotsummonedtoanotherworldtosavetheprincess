@@ -57,9 +57,13 @@ extends Resource
 @export var elite_budget_pm: int = 1400
 @export var boss_budget_pm: int = 1500
 @export var max_enemies_over_level: int = 2
-## M2a hand-tune on top of the table (per mille, nights 1-4). At x1 a greedy bot won only 33-43% of
-## night-1 fights 1-2 and 100% of night 3; data/config/economy.tres sets 600 / 850 / 1500 / 1500.
-## The D9 sim in M2b sets the real numbers (GDD D9: lower the night-1 table number, not the add-ons).
+## Night tune on top of the table (per mille, nights 1-4), before the add-ons. Set by the M2b D9 sim
+## (docs/m2b): data/config/economy.tres uses 1000 / 1120 / 1100 / 1000 with the M2b formula.
+## Budget formula parts (see budget_raw).
+@export var budget_base: int = 6
+@export var budget_per_fight: int = 4
+@export var budget_night_per_fight: int = 1
+@export var budget_night_add: int = 2
 @export var budget_pm_by_night: PackedInt32Array = PackedInt32Array([1000, 1000, 1000, 1000])
 
 @export_group("Partner (GDD §7)")
@@ -101,9 +105,10 @@ extends Resource
 @export var max_stat_bonus_pm: int = 300
 
 
-## Budget(N, f) = 6 + 4f + (N - 1)(f + 2), before the elite/boss multiplier.
+## Budget(N, f) = base + per_fight x f + (N - 1)(night_per_fight x f + night_add), before the
+## elite/boss multiplier. GDD v1.7: 6 + 4f + (N - 1)(f + 2).
 func budget_raw(night: int, fight: int) -> int:
-	return 6 + 4 * fight + (night - 1) * (fight + 2)
+	return budget_base + budget_per_fight * fight + (night - 1) * (budget_night_per_fight * fight + budget_night_add)
 
 
 func fights_in_night(night: int) -> int:

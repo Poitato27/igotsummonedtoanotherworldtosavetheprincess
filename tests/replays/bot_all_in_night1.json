@@ -1,0 +1,203 @@
+{
+	"data_hash": "-8150181115443670200",
+	"expect": {
+		"castle": 14,
+		"fights": 6,
+		"gold": 11
+	},
+	"log": [
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 3,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 4,
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 2,
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 1,
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 0,
+			"t": 0
+		},
+		{
+			"a": "move",
+			"fi": 49,
+			"fz": 1,
+			"t": 0,
+			"ti": 52,
+			"tz": 1
+		},
+		{
+			"a": "ready",
+			"h": "-4803614715439128449",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 2,
+			"t": 0
+		},
+		{
+			"a": "ready",
+			"h": "1779603186675543263",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 0,
+			"t": 0
+		},
+		{
+			"a": "move",
+			"fi": 49,
+			"fz": 1,
+			"t": 0,
+			"ti": 53,
+			"tz": 1
+		},
+		{
+			"a": "ready",
+			"h": "-541469136431581060",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "ready",
+			"h": "8069508147498329987",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 4,
+			"t": 0
+		},
+		{
+			"a": "move",
+			"fi": 49,
+			"fz": 1,
+			"t": 0,
+			"ti": 50,
+			"tz": 1
+		},
+		{
+			"a": "ready",
+			"h": "-917736647272465116",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "ready",
+			"h": "-8704779746437189491",
+			"t": 0
+		}
+	],
+	"options": {
+		"auto_place": true,
+		"castle_health": 40,
+		"difficulty_pm": 1000,
+		"enemy_type": "roll",
+		"forced_shops": [],
+		"forced_tonight": [],
+		"night": 1,
+		"night_effect": "roll",
+		"partner": "knight_commander",
+		"run_number": 2,
+		"run_seed": 777,
+		"start_gold": 20,
+		"start_level": 3,
+		"tutorial": false,
+		"used_midnight": [],
+		"used_night_effects": []
+	},
+	"version": 1
+}

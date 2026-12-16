@@ -1,0 +1,138 @@
+{
+	"data_hash": "-8150181115443670200",
+	"expect": {
+		"castle": 0,
+		"fights": 3,
+		"gold": 12
+	},
+	"log": [
+		{
+			"a": "buy",
+			"s": 1,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 2,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 4,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 0,
+			"t": 0
+		},
+		{
+			"a": "level_up",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 4,
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "ready",
+			"h": "1604143054870916100",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 1,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 3,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 2,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 0,
+			"t": 0
+		},
+		{
+			"a": "ready",
+			"h": "2159989512132825622",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 0,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 1,
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 0,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 1,
+			"t": 0
+		},
+		{
+			"a": "ready",
+			"h": "-6733608273903908244",
+			"t": 0
+		}
+	],
+	"options": {
+		"auto_place": true,
+		"castle_health": 10,
+		"difficulty_pm": 1000,
+		"enemy_type": "roll",
+		"forced_shops": [],
+		"forced_tonight": [],
+		"night": 3,
+		"night_effect": "roll",
+		"partner": "wildfire_scout",
+		"run_number": 3,
+		"run_seed": 4242,
+		"start_gold": 36,
+		"start_level": 5,
+		"tutorial": false,
+		"used_midnight": [
+			"war_banner",
+			"armory"
+		],
+		"used_night_effects": [
+			"hunters_moon"
+		]
+	},
+	"version": 1
+}

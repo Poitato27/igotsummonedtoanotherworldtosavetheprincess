@@ -26,6 +26,8 @@ var used_midnight: Array[StringName] = []
 var used_night_effects: Array[StringName] = []
 ## Tutorial night: the guide runs (scenes/night/tutorial.gd).
 var tutorial: bool = false
+## Enemy budget per mille (1000 = normal). The sim uses it to find the right difficulty (GDD D9, D44).
+var difficulty_pm: int = 1000
 ## Fixed tonight's units (tutorial); empty = picked as normal.
 var forced_tonight: PackedStringArray = PackedStringArray()
 ## Fixed shops used in order before random shops (tutorial).
@@ -64,7 +66,7 @@ func to_dict() -> Dictionary:
 		"night_effect": String(night_effect), "enemy_type": String(enemy_type), "auto_place": auto_place,
 		"used_midnight": used_midnight.map(func(x: StringName) -> String: return String(x)),
 		"used_night_effects": used_night_effects.map(func(x: StringName) -> String: return String(x)),
-		"tutorial": tutorial, "forced_tonight": Array(forced_tonight),
+		"tutorial": tutorial, "difficulty_pm": difficulty_pm, "forced_tonight": Array(forced_tonight),
 		"forced_shops": forced_shops.map(func(x: PackedStringArray) -> Array: return Array(x)),
 	}
 
@@ -86,6 +88,7 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	for x: Variant in d.get("used_night_effects", []):
 		o.used_night_effects.append(StringName(str(x)))
 	o.tutorial = bool(d.get("tutorial", false))
+	o.difficulty_pm = int(d.get("difficulty_pm", 1000))
 	o.forced_tonight = PackedStringArray(d.get("forced_tonight", []))
 	for x: Variant in d.get("forced_shops", []):
 		o.forced_shops.append(PackedStringArray(x as Array))

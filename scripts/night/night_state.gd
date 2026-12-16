@@ -573,7 +573,7 @@ func _make_waves() -> void:
 		elif night >= 2 and f == mid_elite:
 			elites = 1
 		# Tutorial: the first fights are gentle so a new player can win them.
-		inputs.difficulty_pm = ([450, 550, 600] as Array[int])[f - 1] if opts.tutorial and f <= 3 else 1000
+		inputs.difficulty_pm = ([600, 400, 350] as Array[int])[f - 1] if opts.tutorial and f <= 3 else opts.difficulty_pm
 		waves.append(WaveGenerator.generate(content, night, f, opts.run_seed, inputs, kind, elites))
 		wave_kinds.append(kind)
 
