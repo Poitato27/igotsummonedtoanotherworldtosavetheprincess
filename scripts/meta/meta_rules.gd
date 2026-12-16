@@ -134,14 +134,12 @@ static func night_rules(meta: MetaContent, level: int, o: NightOptions) -> void:
 		o.set("final_retry", false)   # M4's final boss retry; does nothing before M4
 
 
-## The highest level you may pick: 1 above the highest level you beat with any partner, after a first win.
+## The highest level you may pick: 1 above the highest level you beat with any partner (a Normal win = 0).
 static func max_open_difficulty(meta: MetaContent, profile: Profile) -> int:
-	if profile.runs_won <= 0:
-		return 0
-	var best: int = 0
+	var best: int = 0   # no win yet (Easy wins don't count)
 	for id: StringName in profile.best_difficulty:
 		best = maxi(best, profile.best_difficulty[id] + 1)
-	return mini(maxi(best, 1), meta.max_difficulty)
+	return mini(best, meta.max_difficulty)
 
 
 ## A won run: remember the highest level beaten with this partner (Easy doesn't count).

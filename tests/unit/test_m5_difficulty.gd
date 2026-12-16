@@ -107,7 +107,9 @@ func test_what_is_open() -> void:
 	var p := Profile.new()
 	assert_eq(MetaRules.max_open_difficulty(meta, p), 0, "no win yet")
 	p.runs_won = 1
-	assert_eq(MetaRules.max_open_difficulty(meta, p), 1, "first win opens level 1")
+	assert_eq(MetaRules.max_open_difficulty(meta, p), 0, "an Easy win opens nothing")
+	p.best_difficulty[&"merc_captain"] = 0
+	assert_eq(MetaRules.max_open_difficulty(meta, p), 1, "first Normal win opens level 1")
 	p.best_difficulty[&"court_mage"] = 2
 	assert_eq(MetaRules.max_open_difficulty(meta, p), 3, "beat 2 -> 3 open")
 	p.best_difficulty[&"knight_commander"] = 5
