@@ -9,6 +9,13 @@ No gold, shop odds, days or bonds yet. Those come in M2a and later.
 
 ## Run it
 
+**Just play (Windows):** download `SummonedToSaveThePrincess_windows.zip` from the **Latest build** release
+on GitHub (Releases page), unzip it and run `SummonedToSaveThePrincess.exe`. Windows may say the app is
+unsigned: click "More info", then "Run anyway". A new build is made at most once a day (04:00 UTC, only when
+main changed), or by hand: Actions → windows-build → Run workflow.
+
+**From the editor:**
+
 1. Open the repo folder in **Godot 4.8** (Project Manager → Import → `project.godot`).
 2. Press **F5**. The main scene is `scenes/night/fight_prototype.tscn`.
 
