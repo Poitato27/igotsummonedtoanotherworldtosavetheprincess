@@ -85,9 +85,27 @@ static func finish_run(meta: MetaContent, profile: Profile, run: RunState, quit:
 	return pts
 
 
-## Bosses beaten this run (bosses come with M4's full run; 0 before that).
+## Bosses beaten this run (a saved int on RunState from M4's full run; 0 before that).
 static func bosses_of(run: RunState) -> int:
-	return int(run.call("bosses_beaten")) if run.has_method("bosses_beaten") else 0
+	var v: Variant = run.get("bosses_beaten")
+	return int(v) if v != null else 0
+
+
+## Starting perks you can pick for a run with this partner: the free ones, bought ones, Tactician only
+## once Level Up is on, and Sworn Shield only at the partner's Heart 5.
+static func open_starting_perks(meta: MetaContent, profile: Profile, partner: UnitData, dcfg: DayConfig,
+		level_up_on: bool) -> Array[StartingPerkData]:
+	var out: Array[StartingPerkData] = []
+	for p: StartingPerkData in meta.starting_perks:
+		if p.needs_level_up and not level_up_on:
+			continue
+		if p.kind == StartingPerkData.Kind.SWORN_SHIELD:
+			if partner == null or BondRules.open_stage(dcfg, partner, profile.bond(partner.id), profile.heart3_done.has(partner.id)) < 5:
+				continue
+		elif not p.free and not profile.unlocked.has(String(p.id)):
+			continue
+		out.append(p)
+	return out
 
 
 static func everything_bought(meta: MetaContent, profile: Profile) -> bool:

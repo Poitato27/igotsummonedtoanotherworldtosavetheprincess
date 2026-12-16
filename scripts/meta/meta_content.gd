@@ -9,6 +9,9 @@ extends Resource
 ## Given free at the end of run 1 (shown in the run-end screen's Unlock Points row).
 @export var free_after_run_1: Array[StringName] = [&"elven_ranger", &"elven_druid"]
 
+## Starting perks (GDD §6), in menu order. Free ones first.
+@export var starting_perks: Array[StartingPerkData] = []
+
 @export_group("Unlock Points (GDD §6)")
 @export var per_fight_won: int = 1
 @export var per_night_survived: int = 3
@@ -27,6 +30,13 @@ func unlock(id: StringName) -> UnlockData:
 	for u: UnlockData in unlocks:
 		if u.id == id:
 			return u
+	return null
+
+
+func starting_perk(id: StringName) -> StartingPerkData:
+	for p: StartingPerkData in starting_perks:
+		if p.id == id:
+			return p
 	return null
 
 

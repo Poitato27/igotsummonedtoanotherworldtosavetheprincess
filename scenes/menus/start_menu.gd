@@ -16,6 +16,10 @@ var _effect_row: MenuList.Row
 var _veteran: bool = false
 var _gallery: Gallery
 var _unlocks: UnlocksMenu
+var _perk: int = 0
+var _perk_row: MenuList.Row
+var _profile: Profile
+var _meta: MetaContent = preload("res://data/meta/meta_content.tres")
 
 
 func _ready() -> void:
@@ -39,9 +43,14 @@ func _ready() -> void:
 	var partners: PackedStringArray = PackedStringArray()
 	for u: UnitData in content.romance_options():
 		partners.append("%s (%s)" % [u.display_name, u.title])
-	_menu.add_choice("Partner", partners, 0, func(i: int) -> void: _partner = i, "She stays on your side every night. Isolde is a good first pick.")
+	_profile = Profile.load_or_new(RunFlow.profile_path) if RunFlow.saving else Profile.new()
+	_menu.add_choice("Partner", partners, 0, func(i: int) -> void: _partner = i; _fix_perk(), "She stays on your side every night. Isolde is a good first pick.")
+	var perks := PackedStringArray()
+	for p: StartingPerkData in _meta.starting_perks:
+		perks.append(p.display_name)
+	_perk_row = _menu.add_choice("Starting perk", perks, 0, func(i: int) -> void: _perk = i; _fix_perk(), "", func(i: int) -> bool: return not _perk_open(i))
 	_menu.add_button("New run", _new_run, "4 nights with a day before each night (no day 1 on your first run). Uses the partner above.")
-	_menu.add_choice("Veteran start", PackedStringArray(["Off", "On"]), 0, func(i: int) -> void: _veteran = i == 1, "On: every system is on from the start (Level Up, events, nerfs).")
+	_menu.add_choice("Veteran start", PackedStringArray(["Off", "On"]), 0, func(i: int) -> void: _veteran = i == 1; _fix_perk(), "On: every system is on from the start (Level Up, events, nerfs).")
 	if FileAccess.file_exists(SaveSystem.RUN_PATH):
 		_menu.add_button("Continue the saved night", _continue, "Picks up at the next prep (a fight that was running plays again).")
 	var setups: PackedStringArray = PackedStringArray()
@@ -66,7 +75,10 @@ func _ready() -> void:
 	_unlocks = UnlocksMenu.new()
 	add_child(_unlocks)
 	_unlocks.visible = false
-	_unlocks.closed.connect(func() -> void: _menu.visible = true; _menu.redraw())
+	_unlocks.closed.connect(func() -> void:
+		_profile = Profile.load_or_new(RunFlow.profile_path) if RunFlow.saving else _unlocks.profile
+		_menu.visible = true
+		_fix_perk())
 	_gallery = Gallery.new()
 	add_child(_gallery)
 	_gallery.visible = false
@@ -76,6 +88,7 @@ func _ready() -> void:
 	_settings.visible = false
 	_settings.closed.connect(func() -> void: _menu.visible = true; _menu.redraw())
 	_on_setup(0)
+	_fix_perk()
 
 
 func _on_setup(i: int) -> void:
@@ -100,7 +113,26 @@ func _start() -> void:
 
 
 func _new_run() -> void:
-	get_tree().change_scene_to_file(RunFlow.new_run(content.romance_options()[_partner].id, _veteran))
+	var perk: StringName = _meta.starting_perks[_perk].id if _perk_open(_perk) else &""
+	get_tree().change_scene_to_file(RunFlow.new_run(content.romance_options()[_partner].id, _veteran, 0, perk))
+
+
+func _perk_open(i: int) -> bool:
+	var id: StringName = _meta.starting_perks[i].id
+	for p: StartingPerkData in RunFlow.open_starting_perks(_profile, content.romance_options()[_partner].id, _veteran):
+		if p.id == id:
+			return true
+	return false
+
+
+## Keeps the starting perk row on an open perk, with its text as the help line.
+func _fix_perk() -> void:
+	if not _perk_open(_perk):
+		_perk = 0
+	_perk_row.index = _perk
+	var p: StartingPerkData = _meta.starting_perks[_perk]
+	_perk_row.help = "%s. Buy more on the Unlocks page." % p.text
+	_menu.redraw()
 
 
 func _continue_run() -> void:

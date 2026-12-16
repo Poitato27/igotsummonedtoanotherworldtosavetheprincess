@@ -56,6 +56,8 @@ var closed: PackedStringArray = PackedStringArray()
 ## Difficulty level 0-5 picked at run start, and Easy (GDD §6). Used by Unlock Points and the night.
 var difficulty: int = 0
 var easy: bool = false
+## The starting perk picked on the start menu (GDD §6), or null.
+var starting_perk: StartingPerkData
 ## The options of the night being played (saved with the run; the night's own log replays it).
 var night_opts: Dictionary = {}
 
@@ -97,6 +99,24 @@ func effective_run() -> int:
 
 func is_over() -> bool:
 	return phase == Phase.OVER
+
+
+## Picks the starting perk at run start and gives what it gives right away (gold, castle health).
+func set_starting_perk(p: StartingPerkData) -> void:
+	starting_perk = p
+	if p == null:
+		return
+	match p.kind:
+		StartingPerkData.Kind.START_GOLD, StartingPerkData.Kind.FREE_SCOUT_GOLD:
+			_gold(p.display_name, p.value, "run start")
+		StartingPerkData.Kind.CASTLE_HEALTH:
+			castle_max += p.value
+			castle_health += p.value
+
+
+## Is the starting perk of this kind on?
+func has_perk(kind: StartingPerkData.Kind) -> bool:
+	return starting_perk != null and starting_perk.kind == kind
 
 
 ## Is this unit, relic, building or starting perk open this run (bought, or not an unlock)?
@@ -143,6 +163,8 @@ func night_pay(extra_levels: Dictionary = {}) -> int:
 ## Start level tonight: base by night + Barracks + extra (Travelling Merchant), max 7.
 func start_level(extra_levels: Dictionary = {}, extra: int = 0) -> int:
 	var lv: int = cfg.base_start_level[clampi(night, 1, 4) - 1] + extra
+	if has_perk(StartingPerkData.Kind.EARLY_LEVEL) and night <= starting_perk.value2:
+		lv += starting_perk.value
 	for b: BuildingData in day_content.buildings:
 		var l: int = level_of(b.id) + int(extra_levels.get(b.id, 0))
 		if b.effect == BuildingData.Effect.START_LEVEL and l > 0:
@@ -177,6 +199,10 @@ func night_options() -> NightOptions:
 	o.used_night_effects = used_night_effects.duplicate()
 	o.unlocked_units = open_units()
 	o.market_free_reroll = market_on()
+	if has_perk(StartingPerkData.Kind.CHEAP_LEVEL_UP):
+		o.level_up_price = starting_perk.value
+	if has_perk(StartingPerkData.Kind.SWORN_SHIELD):
+		o.partner_2star_night = starting_perk.value
 	for id: StringName in relics:
 		var r: RelicData = day_content.relic(id)
 		if r == null:
@@ -247,6 +273,8 @@ func offer_relics() -> void:
 		if r.enabled and is_open(r.id) and not relics.has(r.id) and (r.run_1 or effective_run() >= 2):
 			pool.append(r)
 	var n: int = 2 if effective_run() <= 1 else 3
+	if has_perk(StartingPerkData.Kind.MORE_RELIC_CHOICES):
+		n += starting_perk.value
 	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.RELICS, night, 0)
 	while relic_choices.size() < n and not pool.is_empty():
 		var k: int = rng.bounded(pool.size())
@@ -439,6 +467,7 @@ func to_dict() -> Dictionary:
 		"gold_log": gold_log, "bonds_start": _sd(bonds_start), "bond_run": _sd(bond_run), "bond_steps": bond_steps,
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
 		"won": won, "night_opts": night_opts, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
+		"starting_perk": String(starting_perk.id) if starting_perk != null else "",
 	}
 
 
@@ -477,6 +506,9 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.closed = PackedStringArray(d.get("closed", []))
 	r.difficulty = int(d.get("difficulty", 0))
 	r.easy = bool(d.get("easy", false))
+	var sp: String = str(d.get("starting_perk", ""))
+	if sp != "":
+		r.starting_perk = (load("res://data/meta/meta_content.tres") as MetaContent).starting_perk(StringName(sp))
 	return r
 
 

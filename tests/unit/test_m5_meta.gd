@@ -35,7 +35,11 @@ func test_points_formula() -> void:
 
 
 func test_unlock_list_and_prices() -> void:
-	assert_eq(meta.unlocks.size(), 13)
+	assert_eq(meta.unlocks.size(), 18, "GDD §6: 18 unlocks")
+	var total: int = 0
+	for u: UnlockData in meta.unlocks:
+		total += meta.price(u)
+	assert_eq(total, 420, "about 425 points in all")
 	var ids: Dictionary[StringName, bool] = {}
 	for u: UnlockData in meta.unlocks:
 		assert_false(ids.has(u.id), "unique id %s" % u.id)

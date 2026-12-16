@@ -247,7 +247,7 @@ func _building_row(b: BuildingData) -> Dictionary:
 		d["why_not"] = "Max level"
 		d["tonight"] = "Tonight: " + b.level_text[lv - 1].trim_prefix("Tonight: ") if lv >= 1 else ""
 		return d
-	d["price"] = b.price_for(next) if today == 0 else 0
+	d["price"] = _building_price(b, building_levels_today().size()) if today == 0 else 0
 	if today > 0:
 		d["can_buy"] = false
 		d["why_not"] = "1 level a day"
@@ -280,7 +280,7 @@ func _row(key: String) -> Dictionary:
 	else:
 		d["title"] = "Scout"
 		d["icon"] = "info"
-		d["price"] = dcfg.scout_price
+		d["price"] = scout_price()
 		d["tonight"] = "Tonight: see every wave, big fight too"
 		if scouted():
 			why = "Done today"
@@ -717,6 +717,27 @@ func _make_preview(o: NightOptions) -> void:
 
 # ================================================================ helpers
 
+## Scout: free with the Spymaster starting perk.
+func scout_price() -> int:
+	return 0 if run.has_perk(StartingPerkData.Kind.FREE_SCOUT_GOLD) else dcfg.scout_price
+
+
+## A building's next level price; Master Builder halves the run's first building level (rounded down).
+## `earlier` = building buys before this one today.
+func _building_price(b: BuildingData, earlier: int) -> int:
+	var p: int = b.price_for(run.level_of(b.id) + 1)
+	if run.has_perk(StartingPerkData.Kind.HALF_FIRST_BUILDING) and earlier == 0 and _run_building_levels() == 0:
+		p = p >> 1
+	return p
+
+
+func _run_building_levels() -> int:
+	var t: int = 0
+	for id: StringName in run.buildings:
+		t += run.buildings[id]
+	return t
+
+
 ## Price of buy i: the nth buy of a kind pays the nth price (so undoing the 1st drops the 2nd to the 1st price).
 func _price_at(i: int) -> int:
 	var row: String = buys[i]["row"]
@@ -728,11 +749,11 @@ func _price_at(i: int) -> int:
 	match kind:
 		"b":
 			var b: BuildingData = dc.building(StringName(_target(row)))
-			return b.price_for(run.level_of(b.id) + 1)
+			return _building_price(b, n)
 		"heal":
 			return dcfg.heal_prices[mini(n, dcfg.heal_prices.size() - 1)]
 		"scout":
-			return dcfg.scout_price
+			return scout_price()
 		"hire":
 			var u: UnitData = content.unit_by_id(StringName(_target(row)))
 			return u.cost + dcfg.hire_extra + (dcfg.hire_second_extra if n >= 1 else 0)

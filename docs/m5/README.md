@@ -53,3 +53,22 @@ Tests: `tests/unit/test_m5_units.gd`.
   the help line says how many points you still need.
 
 Tests: `tests/unit/test_m5_meta.gd`.
+
+## Part 3: starting perks
+
+- Pick 1 on the start menu ("Starting perk" row, under Partner). Closed perks are greyed out; the help
+  line shows the perk's text. Data: `data/meta/perks/*.tres` (`StartingPerkData`), listed in
+  `MetaContent.starting_perks`. `RunFlow.new_run(..., perk)` only takes a perk that is open.
+- Full Coffers (+15 gold) and Fortified (+10 max castle health) are free. Veteran (25), Tactician (15),
+  Spymaster (15), Master Builder (25) and Collector (25) are unlocks. That makes the 18 unlocks,
+  420 points in all.
+- Tactician is hidden until Level Up is on (run 2, or Veteran start). Sworn Shield shows only for a partner
+  at Heart 5 (100 bond and her Heart 3 challenge done; M6 adds the Heart 5 challenge).
+- Where each one works: gold and castle health at `RunState.set_starting_perk`; Veteran in
+  `RunState.start_level`; Tactician via `NightOptions.level_up_price`; Spymaster `DayState.scout_price`;
+  Master Builder `DayState._building_price` (the run's first building level, rounded down, undo-safe);
+  Collector in `RunState.offer_relics` (+1 choice; M4's Bounty pick doesn't use it); Sworn Shield via
+  `NightOptions.partner_2star_night` (`NightState.partner_star`, also used for the enemy budget).
+- The perk id for Spymaster is `spymaster_perk`, so it never clashes with the Spymaster unit.
+
+Tests: `tests/unit/test_m5_starting_perks.gd`.
