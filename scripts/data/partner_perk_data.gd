@@ -10,6 +10,14 @@ enum Kind {
 	## Once a fight, when she drops under `below_pm` of her health, she takes `value` per mille less
 	## damage for `ticks`.
 	LOW_HEALTH_GUARD,
+	## +`value` per mille on `stat` while she stands in the back row (counts toward the +30% limit).
+	BACK_ROW_STAT,
+	## She starts every fight with +`value` mana.
+	START_MANA,
+	## +`value` gold after every fight won with her on the board.
+	GOLD_PER_WIN,
+	## Your other units with trait `trait_id` get +`value` per mille on `stat` (counts toward the +30% limit).
+	ALLY_TRAIT_STAT,
 }
 
 @export var id: StringName = &""
@@ -23,6 +31,8 @@ enum Kind {
 @export var value: int = 0
 @export var below_pm: int = 0
 @export var ticks: int = 0
+## ALLY_TRAIT_STAT: the trait that gets the bonus.
+@export var trait_id: StringName = &""
 @export var icon: String = "heart"
 
 

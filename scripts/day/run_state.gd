@@ -250,6 +250,17 @@ func night_options() -> NightOptions:
 				o.perk_guard_below_pm = perk.below_pm
 				o.perk_guard_cut_pm = perk.value
 				o.perk_guard_ticks = perk.ticks
+			PartnerPerkData.Kind.BACK_ROW_STAT:
+				o.perk_back_stat = int(perk.stat)
+				o.perk_back_pm = perk.value
+			PartnerPerkData.Kind.START_MANA:
+				o.perk_start_mana = perk.value
+			PartnerPerkData.Kind.GOLD_PER_WIN:
+				o.perk_gold_per_win = perk.value
+			PartnerPerkData.Kind.ALLY_TRAIT_STAT:
+				o.perk_ally_trait = perk.trait_id
+				o.perk_ally_stat = int(perk.stat)
+				o.perk_ally_pm = perk.value
 	return o
 
 

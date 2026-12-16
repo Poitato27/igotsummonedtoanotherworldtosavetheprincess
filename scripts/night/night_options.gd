@@ -83,6 +83,15 @@ var perk_front_pm: int = 0
 var perk_guard_below_pm: int = 0
 var perk_guard_cut_pm: int = 0
 var perk_guard_ticks: int = 0
+## Back row: like front row, but while she stands in the back row (M6 perks).
+var perk_back_stat: int = 0
+var perk_back_pm: int = 0
+var perk_start_mana: int = 0
+var perk_gold_per_win: int = 0
+## Her other units of this trait get +perk_ally_pm on perk_ally_stat.
+var perk_ally_trait: StringName = &""
+var perk_ally_stat: int = 0
+var perk_ally_pm: int = 0
 
 
 static func setup(index: int) -> NightOptions:
@@ -133,6 +142,9 @@ func to_dict() -> Dictionary:
 				"perk_name": perk_name, "perk_front_stat": perk_front_stat, "perk_front_pm": perk_front_pm,
 		"perk_guard_below_pm": perk_guard_below_pm, "perk_guard_cut_pm": perk_guard_cut_pm,
 		"perk_guard_ticks": perk_guard_ticks,
+		"perk_back_stat": perk_back_stat, "perk_back_pm": perk_back_pm, "perk_start_mana": perk_start_mana,
+		"perk_gold_per_win": perk_gold_per_win, "perk_ally_trait": String(perk_ally_trait),
+		"perk_ally_stat": perk_ally_stat, "perk_ally_pm": perk_ally_pm,
 	}
 
 
@@ -189,4 +201,11 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.perk_guard_below_pm = int(d.get("perk_guard_below_pm", 0))
 	o.perk_guard_cut_pm = int(d.get("perk_guard_cut_pm", 0))
 	o.perk_guard_ticks = int(d.get("perk_guard_ticks", 0))
+	o.perk_back_stat = int(d.get("perk_back_stat", 0))
+	o.perk_back_pm = int(d.get("perk_back_pm", 0))
+	o.perk_start_mana = int(d.get("perk_start_mana", 0))
+	o.perk_gold_per_win = int(d.get("perk_gold_per_win", 0))
+	o.perk_ally_trait = StringName(str(d.get("perk_ally_trait", "")))
+	o.perk_ally_stat = int(d.get("perk_ally_stat", 0))
+	o.perk_ally_pm = int(d.get("perk_ally_pm", 0))
 	return o

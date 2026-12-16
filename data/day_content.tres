@@ -6,6 +6,14 @@
 [ext_resource type="Script" path="res://scripts/data/partner_perk_data.gd" id="30_ps"]
 [ext_resource type="Resource" path="res://data/day/perks/front_oath.tres" id="31_p1"]
 [ext_resource type="Resource" path="res://data/day/perks/last_stand.tres" id="32_p2"]
+[ext_resource type="Resource" path="res://data/day/perks/midnight_oil.tres" id="33_p3"]
+[ext_resource type="Resource" path="res://data/day/perks/study_group.tres" id="34_p4"]
+[ext_resource type="Resource" path="res://data/day/perks/paid_in_full.tres" id="35_p5"]
+[ext_resource type="Resource" path="res://data/day/perks/crew_rates.tres" id="36_p6"]
+[ext_resource type="Resource" path="res://data/day/perks/bedside_manner.tres" id="37_p7"]
+[ext_resource type="Resource" path="res://data/day/perks/doctors_orders.tres" id="38_p8"]
+[ext_resource type="Resource" path="res://data/day/perks/show_off.tres" id="39_p9"]
+[ext_resource type="Resource" path="res://data/day/perks/hates_to_lose.tres" id="310_p10"]
 [ext_resource type="Script" path="res://scripts/data/building_data.gd" id="14_bs"]
 [ext_resource type="Script" path="res://scripts/data/day_event_data.gd" id="15_es"]
 [ext_resource type="Resource" path="res://data/day/buildings/treasury.tres" id="4_b1"]
@@ -36,4 +44,4 @@ features = ExtResource("3_rf")
 buildings = Array[ExtResource("14_bs")]([ExtResource("4_b1"), ExtResource("5_b2"), ExtResource("6_b3"), ExtResource("7_b4")])
 events = Array[ExtResource("15_es")]([ExtResource("8_e1"), ExtResource("9_e2"), ExtResource("10_e3"), ExtResource("11_e4"), ExtResource("12_e5"), ExtResource("13_e6")])
 relics = Array[ExtResource("16_rs")]([ExtResource("17_r1"), ExtResource("18_r2"), ExtResource("19_r3"), ExtResource("20_r4"), ExtResource("20_r5"), ExtResource("20_r6"), ExtResource("20_r7"), ExtResource("20_r8")])
-perks = Array[ExtResource("30_ps")]([ExtResource("31_p1"), ExtResource("32_p2")])
+perks = Array[ExtResource("30_ps")]([ExtResource("31_p1"), ExtResource("32_p2"), ExtResource("33_p3"), ExtResource("34_p4"), ExtResource("35_p5"), ExtResource("36_p6"), ExtResource("37_p7"), ExtResource("38_p8"), ExtResource("39_p9"), ExtResource("310_p10")])

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PartnerPerkData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/partner_perk_data.gd" id="1_pp"]
+
+[resource]
+script = ExtResource("1_pp")
+id = &"bedside_manner"
+unit = &"royal_physician"
+heart = 2
+display_name = "Bedside Manner"
+kind = 2
+stat = 6
+value = 250
+icon = "heart"
