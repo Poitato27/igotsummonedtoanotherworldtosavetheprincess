@@ -134,3 +134,29 @@ Tests: `tests/unit/test_m5_run_end.gd`.
 - **Still open (balance):** all-unlocks runs are about 30 points below the D8 target. Next step: a
   forced-unit sim (B2 forced to keep each unlock unit) to find which units pull runs down, then tune
   their numbers, or scale the enemy budget by how many units are unlocked.
+
+### Each unlock unit open alone (B2, run 3, 600 runs each, 18 starters + that unit)
+
+Base (18 starters only): **58.0%** runs won. Made with a local `open=<id>` sim switch (not on main yet,
+it goes in after the M4 thread's next run_sim change); data `docs/m5/data/one_<id>.csv`.
+
+| Unit open | Runs won | Fights won |
+|---|---|---|
+| Sable Finch (castle_spy, 1) | 57.5% | 84.7% |
+| Ithil Dawnreed (elven_knife_dancer, 1) | 56.5% | 84.6% |
+| Thalia Mossvale (elven_druid, 2) | 55.8% | 84.6% |
+| Vivienne Crane (spymaster, 5) | 55.7% | 84.4% |
+| Sylvie Larkspur (elven_spellsinger, 2) | 53.7% | 83.3% |
+| Nyssa Silverbough (moonbow, 4) | 53.5% | 83.8% |
+| Vesna Kade (smoke_runner, 2) | 53.2% | 83.5% |
+| Lirael Thornwood (elven_ranger, 1) | 52.3% | 83.1% |
+| Kaelen Ashgrove (elven_blademaster, 3) | 48.3% | 82.3% |
+| Odette Lark (crossbow_captain, 3) | 46.7% | 82.1% |
+
+- No single bad unit: every one costs 1-11 points, and they add up. A unit costs most where its cost
+  tier is tight (the two 3-costs push 1 of the 4 starter 3-costs out of each night).
+- So the drop comes from losing starters from tonight's list (the 18 starters work well together), more
+  than from the new units being weak.
+- **Proposal for the balance pass (M6/M7):** first try "tonight grows by 1 per 2 unlock units in a cost
+  tier, copies per unit stay the same", then compare with a small enemy budget cut per unlock tier.
+  Target: an all-unlocks profile within 10 points of a starters-only profile.
