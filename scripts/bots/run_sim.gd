@@ -234,11 +234,15 @@ static func pick_relics(run: RunState) -> void:
 
 ## A full run (GDD §3): days between nights, relics after nights 1-3, bosses on nights 2 and 4, the
 ## final-boss retry. plan = -1: a day plan from the seed. bounty: 0 never, 1 always, 2 at castle 25+. Returns a summary like play_run.
-static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0) -> Dictionary:
+static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0, level: int = 0, easy: bool = false, unlocks: bool = true) -> Dictionary:
 	var profile := Profile.new()
 	profile.runs_started = run_number - 1
 	var p: StringName = partner if partner != &"" else random_partner(cs, run_seed)
 	var run: RunState = RunState.start(cs, dc, profile, p, run_seed)
+	if not unlocks:   # a new player's pool: the 18 starters, no unlock relics, units or Market
+		run.closed = MetaRules.closed_for(load("res://data/meta/meta_content.tres"), Profile.new())
+	if level > 0 or easy:
+		MetaRules.set_difficulty(load("res://data/meta/meta_content.tres"), run, level, easy)   # D44
 	var bot: Bot = Bot.make(kind, run_seed)
 	var dp: DayPlan = (plan if plan >= 0 else Pcg32.new(run_seed, SIM_STREAM + 2).bounded(6)) as DayPlan
 	var fight_wins: Array = []

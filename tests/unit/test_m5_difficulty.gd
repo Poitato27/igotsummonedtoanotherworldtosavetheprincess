@@ -154,3 +154,9 @@ func test_menu_help_lines() -> void:
 		var t: String = menu.difficulty_help(i, 5)
 		assert_ne(t, "")
 		assert_lte(t.length(), 80)
+
+
+func test_full_run_sim_takes_a_level() -> void:
+	var r: Dictionary = RunSim.play_full_run(cs, dc, Bot.Kind.B2, 31, 3, 0, &"", 0, 5)
+	assert_gt(int(r["nights"]), 0)
+	assert_lte(int(r["castle"]), 35, "level 5 starts at 35 castle health")

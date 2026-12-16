@@ -1,0 +1,601 @@
+seed,bot,trait,difficulty,cfg,partner,won_run,castle,nights,fights_won,fights_lost,reroll_gold,level_ups,wins,plan,relics,bosses_beaten,bosses_fought,retries,gold_end,max_hit_pm
+1,B2,,1000,,wildfire_scout,0,0,2,6,6,0,0,111111|000000,heal,battle_standard,0,0,0,15,228
+5,B2,,1000,,court_mage,0,0,4,19,5,0,0,111111|1100111|1111111|1000,hire,battle_standard war_drums whetstones,1,1,0,17,342
+9,B2,,1000,,wildfire_scout,0,0,2,5,8,0,0,101101|1000000,hire,whetstones,0,1,0,20,400
+13,B2,,1000,,knight_commander,0,0,3,11,8,0,0,111111|0010000|111100,treasury,battle_standard war_drums,0,1,0,19,228
+17,B2,,1000,,gate_warden,0,0,1,0,6,0,0,000000,treasury,,0,0,0,17,257
+21,B2,,1000,,winter_duchess,0,0,2,8,5,0,0,111111|0010100,treasury,whetstones,0,1,0,27,428
+25,B2,,1000,,royal_physician,0,0,4,20,5,0,0,111111|1111111|0111100|11010,heal,war_drums battle_standard whetstones,1,1,0,15,457
+29,B2,,1000,,gate_warden,0,0,2,4,7,0,0,010110|01000,barracks,mana_crystals,0,0,0,18,257
+33,B2,,1000,,wildfire_scout,0,0,2,3,8,0,0,001000|11000,hire,battle_standard,0,0,0,9,228
+37,B2,,1000,,knight_commander,0,0,2,2,7,0,0,100010|000,buildings,battle_standard,0,0,0,8,228
+41,B2,,1000,,winter_duchess,1,18,4,24,4,0,0,111111|1011110|1111110|11110111,barracks,battle_standard mana_crystals whetstones,1,2,0,28,285
+45,B2,,1000,,knight_commander,0,0,3,12,5,0,0,111111|0111100|1010,barracks,whetstones war_drums,0,1,0,17,400
+49,B2,,1000,,knight_commander,0,0,2,7,5,0,0,111110|110000,buildings,battle_standard,0,0,0,15,314
+53,B2,,1000,,winter_duchess,0,1,4,23,5,0,0,001110|1111111|1111111|11111100,treasury,whetstones mana_crystals war_drums,1,2,0,36,485
+57,B2,,1000,,court_mage,0,0,3,5,9,0,0,100000|1110100|0,hire,battle_standard whetstones,0,1,0,13,257
+61,B2,,1000,,wildfire_scout,0,0,2,5,7,0,0,111010|100000,heal,war_drums,0,0,0,16,285
+65,B2,,1000,,royal_physician,0,0,3,7,10,0,0,100000|0101111|0100,barracks,war_drums battle_standard,1,1,0,11,228
+69,B2,,1000,,merc_captain,0,0,2,5,5,0,0,111000|1100,barracks,battle_standard,0,0,0,11,228
+73,B2,,1000,,flame_spellblade,0,0,4,20,6,0,0,111001|1110111|1111110|111100,units,battle_standard war_drums whetstones,1,1,0,22,285
+77,B2,,1000,,flame_spellblade,0,0,3,11,7,0,0,111111|1101011|00000,barracks,old_comrades battle_standard,1,1,0,16,285
+81,B2,,1000,,knight_commander,0,0,2,6,5,0,0,111111|00000,hire,war_drums,0,0,0,18,285
+85,B2,,1000,,flame_spellblade,0,0,3,14,6,0,0,111100|1110110|1111010,barracks,mana_crystals old_comrades,0,1,0,13,400
+89,B2,,1000,,flame_spellblade,0,0,3,11,6,0,0,111110|0111100|1100,units,battle_standard old_comrades,0,1,0,15,314
+93,B2,,1000,,flame_spellblade,0,0,2,4,7,0,0,101110|00000,barracks,battle_standard,0,0,0,12,257
+97,B2,,1000,,flame_spellblade,0,0,3,12,5,0,0,111111|1111101|0000,buildings,whetstones war_drums,1,1,0,18,314
+101,B2,,1000,,royal_physician,0,0,2,6,6,0,0,111110|100000,treasury,mana_crystals,0,0,0,17,257
+105,B2,,1000,,gate_warden,0,0,3,12,6,0,0,111111|1111110|00000,heal,whetstones mana_crystals,0,1,0,17,400
+109,B2,,1000,,winter_duchess,0,22,4,26,2,0,0,111111|1111111|1110111|11111110,heal,battle_standard old_comrades whetstones,1,2,0,23,371
+113,B2,,1000,,court_mage,0,0,2,5,8,0,0,011111|0000000,barracks,whetstones,0,1,0,14,400
+117,B2,,1000,,flame_spellblade,0,0,3,9,8,0,0,011110|1111100|0000,heal,battle_standard war_drums,0,1,0,9,400
+121,B2,,1000,,gate_warden,0,0,2,3,6,0,0,001110|000,treasury,old_comrades,0,0,0,8,228
+125,B2,,1000,,gate_warden,0,0,3,12,5,0,0,101111|1110110|1100,hire,old_comrades battle_standard,0,1,0,8,257
+129,B2,,1000,,wildfire_scout,0,0,2,5,7,0,0,101110|100000,heal,war_drums,0,0,0,11,257
+133,B2,,1000,,royal_physician,0,0,3,14,5,0,0,111011|1111111|101000,hire,mana_crystals whetstones,1,1,0,14,342
+137,B2,,1000,,knight_commander,0,0,2,5,6,0,0,101111|00000,hire,old_comrades,0,0,0,18,285
+141,B2,,1000,,wildfire_scout,0,0,2,3,7,0,0,011000|1000,barracks,whetstones,0,0,0,7,285
+145,B2,,1000,,flame_spellblade,0,0,2,6,7,0,0,111110|1000000,units,whetstones,0,1,0,16,371
+149,B2,,1000,,merc_captain,0,0,2,1,8,0,0,100000|000,buildings,whetstones,0,0,0,9,257
+153,B2,,1000,,court_mage,0,0,2,3,7,0,0,111000|0000,buildings,whetstones,0,0,0,10,228
+157,B2,,1000,,winter_duchess,0,0,2,6,5,0,0,111110|10000,treasury,whetstones,0,0,0,10,257
+161,B2,,1000,,royal_physician,0,0,2,7,6,0,0,111011|1100000,buildings,whetstones,0,1,0,17,371
+165,B2,,1000,,winter_duchess,0,0,4,23,5,0,0,111111|1111111|1111010|11100110,buildings,old_comrades mana_crystals battle_standard,1,2,0,20,514
+169,B2,,1000,,court_mage,0,0,3,11,5,0,0,111111|1101110|000,heal,mana_crystals whetstones,0,1,0,8,428
+173,B2,,1000,,gate_warden,0,0,2,2,8,0,0,011000|0000,buildings,whetstones,0,0,0,11,257
+177,B2,,1000,,gate_warden,0,0,2,4,7,0,0,000111|10000,hire,mana_crystals,0,0,0,13,257
+181,B2,,1000,,knight_commander,0,0,2,2,7,0,0,010010|000,buildings,whetstones,0,0,0,7,257
+185,B2,,1000,,court_mage,0,0,2,5,6,0,0,111101|00000,heal,war_drums,0,0,0,17,257
+189,B2,,1000,,gate_warden,0,0,2,3,8,0,0,100011|00000,buildings,battle_standard,0,0,0,21,285
+193,B2,,1000,,winter_duchess,0,2,4,25,3,0,0,111111|1110111|1111111|11110110,hire,whetstones mana_crystals war_drums,1,2,0,27,542
+197,B2,,1000,,flame_spellblade,0,0,2,4,6,0,0,111010|0000,buildings,whetstones,0,0,0,9,257
+201,B2,,1000,,gate_warden,0,0,2,8,5,0,0,111111|1100000,hire,whetstones,0,1,0,16,428
+205,B2,,1000,,merc_captain,0,0,2,3,7,0,0,111000|0000,barracks,war_drums,0,0,0,7,200
+209,B2,,1000,,wildfire_scout,0,0,2,4,7,0,0,101000|10100,units,war_drums,0,0,0,12,200
+213,B2,,1000,,knight_commander,0,0,2,5,8,0,0,111001|1000000,heal,whetstones,0,1,0,20,342
+217,B2,,1000,,gate_warden,0,0,3,13,6,0,0,111111|0001111|111000,heal,fletchers_guild battle_standard,1,1,0,22,342
+221,B2,,1000,,royal_physician,0,0,3,12,7,0,0,111000|0111110|111010,units,battle_standard war_drums,0,1,0,16,314
+225,B2,,1000,,merc_captain,0,0,2,3,7,0,0,111000|0000,hire,whetstones,0,0,0,13,228
+229,B2,,1000,,wildfire_scout,0,0,2,3,6,0,0,001000|110,units,whetstones,0,0,0,14,257
+233,B2,,1000,,merc_captain,0,0,2,3,7,0,0,111000|0000,heal,whetstones,0,0,0,15,257
+237,B2,,1000,,court_mage,0,0,2,7,6,0,0,111100|1010100,heal,whetstones,0,1,0,12,400
+241,B2,,1000,,court_mage,0,0,2,4,6,0,0,101110|0000,units,war_drums,0,0,0,16,228
+245,B2,,1000,,flame_spellblade,0,0,2,3,8,0,0,000010|10100,barracks,battle_standard,0,0,0,5,200
+249,B2,,1000,,knight_commander,0,0,4,17,7,0,0,111111|1111100|1110100|1010,hire,whetstones war_drums battle_standard,0,1,0,13,342
+253,B2,,1000,,merc_captain,0,0,2,2,7,0,0,001001|000,hire,battle_standard,0,0,0,10,228
+257,B2,,1000,,flame_spellblade,0,0,2,8,5,0,0,111111|1100000,barracks,whetstones,0,1,0,9,400
+261,B2,,1000,,merc_captain,0,0,4,18,5,0,0,111111|1110100|1111111|010,units,whetstones old_comrades battle_standard,0,1,0,11,342
+265,B2,,1000,,knight_commander,0,0,2,6,6,0,0,111011|100000,hire,old_comrades,0,0,0,14,257
+269,B2,,1000,,merc_captain,0,0,2,4,8,0,0,111010|000000,heal,war_drums,0,0,0,16,257
+273,B2,,1000,,winter_duchess,0,0,4,23,5,0,0,111110|1111111|1111111|11100100,heal,whetstones battle_standard war_drums,1,2,0,21,542
+277,B2,,1000,,winter_duchess,1,26,4,26,2,0,0,111111|0111110|1111111|11111111,hire,war_drums mana_crystals battle_standard,1,2,0,25,285
+281,B2,,1000,,knight_commander,0,0,4,14,9,0,0,011111|1010001|1111110|000,heal,war_drums battle_standard fletchers_guild,1,1,0,10,285
+285,B2,,1000,,court_mage,0,0,2,6,6,0,0,111111|000000,heal,war_drums,0,0,0,14,228
+289,B2,,1000,,gate_warden,0,0,2,6,7,0,0,111111|0000000,heal,war_drums,0,1,0,21,457
+293,B2,,1000,,royal_physician,0,0,2,3,7,0,0,010000|1100,barracks,battle_standard,0,0,0,11,257
+297,B2,,1000,,flame_spellblade,0,0,3,11,7,0,0,111110|1110000|11100,heal,battle_standard old_comrades,0,1,0,21,457
+301,B2,,1000,,royal_physician,0,0,2,9,4,0,0,111111|1110000,hire,mana_crystals,0,1,0,15,371
+305,B2,,1000,,wildfire_scout,0,0,2,1,8,0,0,000100|000,barracks,fletchers_guild,0,0,0,6,257
+309,B2,,1000,,flame_spellblade,0,11,4,25,3,0,0,111111|1111100|1111111|11111110,barracks,battle_standard whetstones war_drums,0,2,0,20,485
+313,B2,,1000,,merc_captain,0,0,2,6,6,0,0,111111|000000,treasury,war_drums,0,0,0,21,228
+317,B2,,1000,,gate_warden,0,0,2,4,7,0,0,111000|10000,barracks,battle_standard,0,0,0,10,228
+321,B2,,1000,,wildfire_scout,0,0,2,5,6,0,0,101111|00000,treasury,whetstones,0,0,0,17,314
+325,B2,,1000,,royal_physician,0,0,2,2,8,0,0,010010|0000,hire,war_drums,0,0,0,10,200
+329,B2,,1000,,merc_captain,0,0,2,7,6,0,0,100000|1111110,treasury,whetstones,0,1,0,13,342
+333,B2,,1000,,royal_physician,0,0,2,7,6,0,0,111111|1000000,barracks,war_drums,0,1,0,16,400
+337,B2,,1000,,wildfire_scout,0,0,2,2,6,0,0,011000|00,barracks,whetstones,0,0,0,6,285
+341,B2,,1000,,flame_spellblade,0,0,2,6,5,0,0,111111|00000,barracks,war_drums,0,0,0,12,285
+345,B2,,1000,,merc_captain,0,0,4,17,8,0,0,011111|1010100|1111011|11100,barracks,war_drums old_comrades whetstones,0,1,0,14,285
+349,B2,,1000,,knight_commander,0,0,4,16,10,0,0,111110|1111110|1110110|000000,heal,war_drums whetstones old_comrades,0,1,0,17,371
+353,B2,,1000,,court_mage,0,0,2,5,8,0,0,000111|1000100,hire,war_drums,0,1,0,10,457
+357,B2,,1000,,flame_spellblade,0,0,2,7,6,0,0,111011|1010000,treasury,battle_standard,0,1,0,15,428
+361,B2,,1000,,court_mage,0,0,2,3,9,0,0,100010|000010,buildings,mana_crystals,0,0,0,26,285
+365,B2,,1000,,royal_physician,0,0,2,4,7,0,0,101100|01000,hire,whetstones,0,0,0,15,285
+369,B2,,1000,,flame_spellblade,0,0,4,23,4,0,0,111111|1111111|1111111|1110000,units,war_drums old_comrades whetstones,1,1,0,19,400
+373,B2,,1000,,wildfire_scout,0,0,2,2,8,0,0,000110|0000,treasury,war_drums,0,0,0,11,285
+377,B2,,1000,,royal_physician,0,0,2,4,8,0,0,111000|010000,treasury,whetstones,0,0,0,14,257
+381,B2,,1000,,winter_duchess,0,0,4,23,5,0,0,111111|1110111|1111111|11000110,buildings,whetstones battle_standard old_comrades,1,2,0,18,514
+385,B2,,1000,,court_mage,0,0,3,10,5,0,0,111010|1111110|00,units,war_drums whetstones,0,1,0,13,371
+389,B2,,1000,,flame_spellblade,0,0,2,7,6,0,0,111111|1000000,barracks,war_drums,0,1,0,14,342
+393,B2,,1000,,merc_captain,0,0,2,6,7,0,0,101111|1000000,treasury,war_drums,0,1,0,16,285
+397,B2,,1000,,winter_duchess,0,0,3,13,7,0,0,111111|0001001|1110110,heal,war_drums old_comrades,1,1,0,9,314
+401,B2,,1000,,royal_physician,0,0,2,6,6,0,0,111111|000000,heal,battle_standard,0,0,0,16,228
+405,B2,,1000,,royal_physician,0,0,3,9,7,0,0,011011|0111110|000,buildings,whetstones old_comrades,0,1,0,6,285
+409,B2,,1000,,royal_physician,0,0,3,9,6,0,0,111111|1110000|00,heal,battle_standard whetstones,0,1,0,5,314
+413,B2,,1000,,court_mage,0,0,3,6,10,0,0,001110|1010001|000,heal,war_drums battle_standard,1,1,0,11,257
+417,B2,,1000,,gate_warden,0,0,2,0,9,0,0,000000|000,hire,old_comrades,0,0,0,12,257
+421,B2,,1000,,wildfire_scout,0,0,2,3,10,0,0,001000|1000100,buildings,whetstones,0,1,0,12,428
+425,B2,,1000,,court_mage,0,0,3,7,7,0,0,001110|1110100|0,hire,whetstones old_comrades,0,1,0,14,285
+429,B2,,1000,,knight_commander,0,1,4,21,7,0,0,000110|1111111|1111111|11111000,buildings,whetstones battle_standard old_comrades,1,2,0,27,428
+433,B2,,1000,,court_mage,0,0,1,0,6,0,0,000000,treasury,,0,0,0,17,285
+437,B2,,1000,,court_mage,0,0,2,6,7,0,0,111000|1110000,heal,war_drums,0,1,0,13,371
+441,B2,,1000,,royal_physician,0,0,2,5,7,0,0,100111|100000,hire,whetstones,0,0,0,18,171
+445,B2,,1000,,knight_commander,0,0,4,21,4,0,0,111111|1111111|1111010|11100,barracks,whetstones battle_standard war_drums,1,1,0,11,428
+449,B2,,1000,,flame_spellblade,0,0,2,9,4,0,0,111111|1110000,treasury,mana_crystals,0,1,0,12,371
+453,B2,,1000,,gate_warden,0,0,2,2,7,0,0,000100|100,buildings,whetstones,0,0,0,9,228
+457,B2,,1000,,winter_duchess,0,15,4,24,4,0,0,111000|1111111|1111111|11111110,units,battle_standard whetstones old_comrades,1,2,0,29,314
+461,B2,,1000,,flame_spellblade,0,0,3,13,6,0,0,111111|1111000|101010,hire,battle_standard war_drums,0,1,0,15,314
+465,B2,,1000,,wildfire_scout,0,0,4,15,6,0,0,010010|1111110|1111111|0,units,battle_standard whetstones old_comrades,0,1,0,18,342
+469,B2,,1000,,merc_captain,0,0,2,4,8,0,0,011000|101000,barracks,battle_standard,0,0,0,7,200
+473,B2,,1000,,wildfire_scout,0,0,2,6,6,0,0,111111|000000,hire,war_drums,0,0,0,12,257
+477,B2,,1000,,merc_captain,0,0,2,1,7,0,0,001000|00,hire,old_comrades,0,0,0,9,257
+481,B2,,1000,,knight_commander,0,0,3,13,7,0,0,111111|0100111|1000110,buildings,war_drums whetstones,1,1,0,19,314
+485,B2,,1000,,winter_duchess,0,0,4,22,6,0,0,111011|1111101|1111111|11101000,buildings,whetstones battle_standard old_comrades,1,2,0,26,542
+489,B2,,1000,,winter_duchess,0,0,2,8,5,0,0,111111|1000100,hire,battle_standard,0,1,0,14,457
+493,B2,,1000,,wildfire_scout,0,0,3,13,5,0,0,111111|0111111|10000,units,whetstones battle_standard,1,1,0,14,285
+497,B2,,1000,,flame_spellblade,0,0,2,1,10,0,0,001000|00000,heal,battle_standard,0,0,0,11,228
+501,B2,,1000,,royal_physician,0,0,2,7,6,0,0,111110|1100000,hire,war_drums,0,1,0,21,400
+505,B2,,1000,,merc_captain,0,0,2,3,7,0,0,011000|1000,hire,whetstones,0,0,0,12,228
+509,B2,,1000,,merc_captain,0,0,2,3,10,0,0,000000|1000110,heal,whetstones,0,1,0,16,314
+513,B2,,1000,,royal_physician,0,0,4,22,5,0,0,111110|1110111|1111111|1111000,units,war_drums battle_standard whetstones,1,1,0,23,342
+517,B2,,1000,,wildfire_scout,0,0,2,5,6,0,0,111110|00000,buildings,whetstones,0,0,0,17,314
+521,B2,,1000,,winter_duchess,0,0,3,14,4,0,0,111111|1111111|10000,buildings,old_comrades whetstones,1,1,0,16,342
+525,B2,,1000,,court_mage,0,0,3,10,5,0,0,111111|1110100|00,hire,whetstones mana_crystals,0,1,0,14,400
+529,B2,,1000,,wildfire_scout,0,0,2,5,6,0,0,011111|00000,heal,battle_standard,0,0,0,16,228
+533,B2,,1000,,royal_physician,0,0,2,8,5,0,0,111111|1100000,heal,war_drums,0,1,0,12,371
+537,B2,,1000,,gate_warden,0,0,2,5,7,0,0,111000|110000,treasury,whetstones,0,0,0,14,285
+541,B2,,1000,,royal_physician,0,0,3,12,6,0,0,111111|1100111|10000,barracks,battle_standard old_comrades,1,1,0,12,314
+545,B2,,1000,,knight_commander,0,0,2,6,5,0,0,011000|11110,units,battle_standard,0,0,0,15,285
+549,B2,,1000,,wildfire_scout,0,0,2,0,8,0,0,000000|00,treasury,whetstones,0,0,0,7,285
+553,B2,,1000,,court_mage,0,0,4,15,10,0,0,001000|1111101|1111110|11000,heal,mana_crystals old_comrades war_drums,1,1,0,16,342
+557,B2,,1000,,gate_warden,0,0,2,2,8,0,0,000001|1000,buildings,fletchers_guild,0,0,0,13,200
+561,B2,,1000,,winter_duchess,1,19,4,23,5,0,0,001110|1111101|1111110|11111111,treasury,whetstones old_comrades battle_standard,2,2,0,37,314
+565,B2,,1000,,winter_duchess,0,0,3,9,7,0,0,111111|1110000|000,buildings,old_comrades battle_standard,0,1,0,11,285
+569,B2,,1000,,royal_physician,0,0,4,16,6,0,0,101111|1110010|1111111|00,units,whetstones old_comrades war_drums,0,1,0,15,342
+573,B2,,1000,,knight_commander,0,0,3,13,7,0,0,111111|1111100|1000010,heal,whetstones battle_standard,0,1,0,11,400
+577,B2,,1000,,gate_warden,0,0,1,0,6,0,0,000000,units,,0,0,0,23,257
+581,B2,,1000,,wildfire_scout,0,0,3,10,6,0,0,111111|1101100|000,heal,whetstones old_comrades,0,1,0,9,400
+585,B2,,1000,,court_mage,0,0,2,2,7,0,0,110000|000,barracks,whetstones,0,0,0,12,257
+589,B2,,1000,,flame_spellblade,0,0,2,1,8,0,0,100000|000,treasury,battle_standard,0,0,0,6,228
+593,B2,,1000,,gate_warden,0,0,2,3,7,0,0,111000|0000,barracks,whetstones,0,0,0,5,200
+597,B2,,1000,,wildfire_scout,0,0,3,8,6,0,0,101000|1111110|0,units,fletchers_guild whetstones,0,1,0,24,314
+2,B2,,1000,,gate_warden,0,0,2,8,5,0,0,111111|1010000,barracks,war_drums,0,1,0,16,400
+6,B2,,1000,,wildfire_scout,0,0,2,6,6,0,0,111111|000000,hire,whetstones,0,0,0,13,257
+10,B2,,1000,,wildfire_scout,0,0,2,1,7,0,0,100000|00,units,fletchers_guild,0,0,0,13,228
+14,B2,,1000,,wildfire_scout,0,0,2,3,8,0,0,000000|10110,buildings,war_drums,0,0,0,20,257
+18,B2,,1000,,court_mage,0,0,3,9,7,0,0,011111|0111100|000,heal,whetstones battle_standard,0,1,0,7,400
+22,B2,,1000,,royal_physician,0,0,1,0,6,0,0,000000,buildings,,0,0,0,28,257
+26,B2,,1000,,court_mage,0,0,2,3,7,0,0,001000|1010,treasury,battle_standard,0,0,0,14,285
+30,B2,,1000,,court_mage,0,0,3,15,5,0,0,011000|1111111|1111110,units,battle_standard war_drums,1,1,0,20,428
+34,B2,,1000,,merc_captain,0,0,2,2,8,0,0,011000|0000,buildings,whetstones,0,0,0,10,285
+38,B2,,1000,,court_mage,0,0,3,10,7,0,0,111111|1111000|0000,heal,battle_standard whetstones,0,1,0,10,257
+42,B2,,1000,,gate_warden,0,0,4,18,6,0,0,101110|1111100|1111111|1100,treasury,whetstones battle_standard old_comrades,0,1,0,17,314
+46,B2,,1000,,winter_duchess,0,0,4,24,4,0,0,111111|1111111|1111111|11101000,units,battle_standard mana_crystals whetstones,1,2,0,19,514
+50,B2,,1000,,merc_captain,0,0,4,22,6,0,0,111111|1111110|1110100|11101110,barracks,whetstones war_drums battle_standard,0,2,0,14,457
+54,B2,,1000,,flame_spellblade,0,0,3,11,6,0,0,111111|1110110|0000,heal,war_drums whetstones,0,1,0,13,314
+58,B2,,1000,,royal_physician,0,0,2,8,5,0,0,111111|0110000,heal,war_drums,0,1,0,16,314
+62,B2,,1000,,gate_warden,0,0,2,4,7,0,0,111000|10000,buildings,battle_standard,0,0,0,16,228
+66,B2,,1000,,gate_warden,0,0,2,3,7,0,0,101010|0000,heal,old_comrades,0,0,0,8,285
+70,B2,,1000,,royal_physician,0,0,2,4,7,0,0,101110|00000,heal,war_drums,0,0,0,7,257
+74,B2,,1000,,royal_physician,0,0,2,7,5,0,0,111111|100000,buildings,whetstones,0,0,0,15,257
+78,B2,,1000,,gate_warden,0,0,2,6,6,0,0,011111|010000,barracks,war_drums,0,0,0,9,257
+82,B2,,1000,,merc_captain,0,0,2,4,8,0,0,100000|110100,treasury,battle_standard,0,0,0,14,200
+86,B2,,1000,,gate_warden,0,0,2,6,6,0,0,101011|110000,treasury,old_comrades,0,0,0,25,228
+90,B2,,1000,,winter_duchess,0,13,4,19,9,0,0,111010|1001011|1111010|11110110,heal,whetstones battle_standard war_drums,1,2,0,18,314
+94,B2,,1000,,winter_duchess,0,0,4,22,6,0,0,111111|1111110|1111110|00101110,units,war_drums old_comrades whetstones,0,2,0,19,514
+98,B2,,1000,,merc_captain,0,0,3,12,5,0,0,111111|1011110|1000,hire,whetstones mana_crystals,0,1,0,15,314
+102,B2,,1000,,knight_commander,0,0,3,11,8,0,0,111100|1110110|110000,heal,battle_standard mana_crystals,0,1,0,14,371
+106,B2,,1000,,winter_duchess,0,0,2,5,8,0,0,111000|1010000,buildings,battle_standard,0,1,0,15,371
+110,B2,,1000,,court_mage,0,0,2,1,8,0,0,001000|000,heal,battle_standard,0,0,0,14,228
+114,B2,,1000,,court_mage,0,0,4,18,8,0,0,101111|1110010|1110111|111000,hire,whetstones battle_standard mana_crystals,0,1,0,13,342
+118,B2,,1000,,wildfire_scout,0,0,2,3,8,0,0,011001|00000,treasury,battle_standard,0,0,0,16,257
+122,B2,,1000,,court_mage,0,0,2,5,7,0,0,011100|101000,buildings,whetstones,0,0,0,24,314
+126,B2,,1000,,court_mage,0,0,2,3,8,0,0,100010|10000,heal,war_drums,0,0,0,16,285
+130,B2,,1000,,gate_warden,0,0,2,0,7,0,0,000000|0,barracks,war_drums,0,0,0,5,200
+134,B2,,1000,,knight_commander,0,0,2,6,5,0,0,111111|00000,units,battle_standard,0,0,0,22,314
+138,B2,,1000,,knight_commander,0,0,2,7,6,0,0,111111|1000000,units,war_drums,0,1,0,17,400
+142,B2,,1000,,merc_captain,0,0,2,2,8,0,0,000000|1100,hire,whetstones,0,0,0,17,200
+146,B2,,1000,,merc_captain,0,0,3,10,7,0,0,111111|0111010|0000,heal,old_comrades whetstones,0,1,0,11,371
+150,B2,,1000,,royal_physician,0,0,2,7,6,0,0,111000|1111000,heal,battle_standard,0,1,0,20,400
+154,B2,,1000,,gate_warden,0,0,2,4,6,0,0,111000|1000,barracks,battle_standard,0,0,0,7,200
+158,B2,,1000,,flame_spellblade,0,0,2,5,7,0,0,111100|100000,heal,whetstones,0,0,0,9,257
+162,B2,,1000,,gate_warden,0,0,1,0,6,0,0,000000,buildings,,0,0,0,13,257
+166,B2,,1000,,winter_duchess,0,0,2,3,8,0,0,101010|00000,hire,mana_crystals,0,0,0,15,285
+170,B2,,1000,,wildfire_scout,0,0,2,6,7,0,0,100100|0110110,units,war_drums,0,1,0,14,314
+174,B2,,1000,,wildfire_scout,0,0,2,3,7,0,0,111000|0000,buildings,whetstones,0,0,0,9,228
+178,B2,,1000,,winter_duchess,1,35,4,28,0,0,0,111111|1111111|1111111|11111111,heal,battle_standard war_drums whetstones,2,2,0,38,0
+182,B2,,1000,,royal_physician,0,0,4,19,4,0,0,111111|1111111|1111110|000,buildings,mana_crystals whetstones battle_standard,1,1,0,9,342
+186,B2,,1000,,gate_warden,0,0,2,4,7,0,0,111010|00000,barracks,war_drums,0,0,0,10,257
+190,B2,,1000,,wildfire_scout,0,0,2,6,5,0,0,111111|00000,heal,whetstones,0,0,0,20,314
+194,B2,,1000,,winter_duchess,0,0,2,9,4,0,0,111111|1110000,units,battle_standard,0,1,0,19,428
+198,B2,,1000,,knight_commander,0,0,2,6,6,0,0,111100|110000,buildings,whetstones,0,0,0,19,314
+202,B2,,1000,,winter_duchess,0,0,2,7,6,0,0,111010|1110000,buildings,whetstones,0,1,0,19,428
+206,B2,,1000,,gate_warden,0,0,2,4,7,0,0,111010|00000,treasury,war_drums,0,0,0,14,257
+210,B2,,1000,,gate_warden,0,0,1,0,6,0,0,000000,barracks,,0,0,0,19,257
+214,B2,,1000,,wildfire_scout,0,0,2,3,8,0,0,011001|00000,barracks,war_drums,0,0,0,19,257
+218,B2,,1000,,knight_commander,0,0,2,7,6,0,0,111010|1100100,barracks,whetstones,0,1,0,18,342
+222,B2,,1000,,knight_commander,0,0,2,4,8,0,0,111000|100000,heal,war_drums,0,0,0,17,285
+226,B2,,1000,,gate_warden,0,0,2,6,5,0,0,111111|00000,hire,war_drums,0,0,0,18,314
+230,B2,,1000,,wildfire_scout,0,0,2,2,8,0,0,100000|1000,buildings,mana_crystals,0,0,0,14,228
+234,B2,,1000,,royal_physician,0,0,2,6,7,0,0,010110|1110000,units,whetstones,0,1,0,17,428
+238,B2,,1000,,wildfire_scout,0,0,2,4,7,0,0,001110|10000,buildings,whetstones,0,0,0,11,228
+242,B2,,1000,,gate_warden,0,0,2,5,6,0,0,111001|01000,buildings,war_drums,0,0,0,19,285
+246,B2,,1000,,winter_duchess,1,30,4,27,1,0,0,111110|1111111|1111111|11111111,units,battle_standard whetstones old_comrades,2,2,0,25,142
+250,B2,,1000,,knight_commander,0,0,2,6,7,0,0,011111|1000000,barracks,battle_standard,0,1,0,11,428
+254,B2,,1000,,merc_captain,0,0,2,6,7,0,0,111011|1000000,heal,war_drums,0,1,0,16,428
+258,B2,,1000,,royal_physician,0,0,3,13,6,0,0,111111|1011111|100000,hire,old_comrades war_drums,1,1,0,22,342
+262,B2,,1000,,merc_captain,0,0,2,1,9,0,0,000000|1000,heal,mana_crystals,0,0,0,10,228
+266,B2,,1000,,gate_warden,0,0,3,14,5,0,0,111111|1110111|011000,heal,whetstones mana_crystals,1,1,0,19,285
+270,B2,,1000,,court_mage,0,0,4,15,7,0,0,101011|1111111|0101110|00,treasury,battle_standard war_drums whetstones,1,1,0,17,342
+274,B2,,1000,,court_mage,0,0,2,0,9,0,0,000000|000,treasury,whetstones,0,0,0,12,228
+278,B2,,1000,,court_mage,0,0,2,1,8,0,0,000000|100,buildings,war_drums,0,0,0,11,228
+282,B2,,1000,,court_mage,0,0,4,22,4,0,0,111111|1111110|1111111|110100,barracks,war_drums battle_standard whetstones,0,1,0,17,428
+286,B2,,1000,,knight_commander,0,0,4,19,6,0,0,111110|1111111|1110111|10000,buildings,fletchers_guild old_comrades whetstones,1,1,0,7,342
+290,B2,,1000,,royal_physician,0,0,2,5,8,0,0,011011|0000100,treasury,whetstones,0,1,0,22,457
+294,B2,,1000,,gate_warden,0,0,2,2,7,0,0,001100|000,units,whetstones,0,0,0,11,228
+298,B2,,1000,,merc_captain,0,0,4,20,4,0,0,111111|1111101|1111111|1000,units,whetstones battle_standard mana_crystals,1,1,0,21,285
+302,B2,,1000,,knight_commander,0,0,3,14,6,0,0,011111|1111110|1101000,units,war_drums old_comrades,0,1,0,23,400
+306,B2,,1000,,merc_captain,0,0,2,2,9,0,0,001010|00000,heal,old_comrades,0,0,0,15,314
+310,B2,,1000,,court_mage,0,0,2,4,7,0,0,011101|00000,buildings,whetstones,0,0,0,14,257
+314,B2,,1000,,winter_duchess,0,12,4,25,3,0,0,111111|1111010|1111111|11111110,hire,mana_crystals old_comrades war_drums,0,2,0,27,485
+318,B2,,1000,,knight_commander,0,0,2,8,5,0,0,111111|0110000,barracks,whetstones,0,1,0,23,457
+322,B2,,1000,,merc_captain,0,0,2,5,6,0,0,111010|00100,treasury,whetstones,0,0,0,24,314
+326,B2,,1000,,court_mage,0,0,2,3,7,0,0,111000|0000,treasury,war_drums,0,0,0,12,257
+330,B2,,1000,,gate_warden,0,0,4,21,5,0,0,111110|1111111|1111110|111000,barracks,whetstones war_drums old_comrades,1,1,0,23,342
+334,B2,,1000,,flame_spellblade,0,0,2,6,5,0,0,111111|00000,hire,old_comrades,0,0,0,14,285
+338,B2,,1000,,wildfire_scout,0,0,2,1,8,0,0,001000|000,buildings,war_drums,0,0,0,8,228
+342,B2,,1000,,court_mage,0,0,2,5,8,0,0,010010|1110000,heal,whetstones,0,1,0,14,428
+346,B2,,1000,,royal_physician,0,0,4,20,5,0,0,111111|1111101|1111111|10000,heal,battle_standard war_drums old_comrades,1,1,0,11,314
+350,B2,,1000,,royal_physician,0,0,2,3,7,0,0,001011|0000,treasury,war_drums,0,0,0,9,257
+354,B2,,1000,,winter_duchess,0,3,4,24,4,0,0,111111|1100111|1111111|11111100,treasury,war_drums whetstones mana_crystals,1,2,0,29,371
+358,B2,,1000,,court_mage,0,0,2,7,5,0,0,111111|100000,treasury,war_drums,0,0,0,18,257
+362,B2,,1000,,gate_warden,0,0,2,3,7,0,0,000110|1000,treasury,battle_standard,0,0,0,11,257
+366,B2,,1000,,gate_warden,0,0,2,6,6,0,0,011111|100000,heal,war_drums,0,0,0,29,285
+370,B2,,1000,,gate_warden,0,0,3,13,6,0,0,101110|1111100|111100,barracks,war_drums battle_standard,0,1,0,17,400
+374,B2,,1000,,knight_commander,0,0,4,24,4,0,0,111111|1111111|1111001|11111100,barracks,battle_standard mana_crystals whetstones,1,2,0,22,542
+378,B2,,1000,,flame_spellblade,0,0,3,13,6,0,0,111011|1111000|111100,buildings,battle_standard mana_crystals,0,1,0,15,400
+382,B2,,1000,,royal_physician,0,0,4,24,4,0,0,111111|1111111|1111111|10101100,buildings,whetstones mana_crystals battle_standard,1,2,0,18,571
+386,B2,,1000,,royal_physician,0,0,2,5,6,0,0,111000|11000,hire,battle_standard,0,0,0,9,314
+390,B2,,1000,,flame_spellblade,0,0,2,6,7,0,0,111111|0000000,buildings,whetstones,0,1,0,8,314
+394,B2,,1000,,winter_duchess,0,0,4,16,8,0,0,111110|1011110|0011111|1000,treasury,whetstones mana_crystals battle_standard,0,1,0,5,342
+398,B2,,1000,,gate_warden,0,0,2,3,7,0,0,001101|0000,treasury,whetstones,0,0,0,7,257
+402,B2,,1000,,court_mage,0,0,2,3,7,0,0,010000|0110,units,whetstones,0,0,0,17,200
+406,B2,,1000,,flame_spellblade,0,0,2,4,8,0,0,111000|100000,heal,war_drums,0,0,0,18,257
+410,B2,,1000,,gate_warden,0,0,4,19,6,0,0,111111|1011110|1111110|10100,barracks,battle_standard war_drums whetstones,0,1,0,18,428
+414,B2,,1000,,wildfire_scout,0,0,2,6,7,0,0,111111|0000000,units,war_drums,0,1,0,9,400
+418,B2,,1000,,knight_commander,0,0,4,15,8,0,0,111110|1111100|1010011|100,hire,whetstones old_comrades battle_standard,0,1,0,13,342
+422,B2,,1000,,wildfire_scout,0,0,2,2,7,0,0,110000|000,hire,whetstones,0,0,0,7,257
+426,B2,,1000,,merc_captain,0,0,2,5,8,0,0,111000|1010000,heal,battle_standard,0,1,0,22,428
+430,B2,,1000,,winter_duchess,1,17,4,26,2,0,0,111111|1111110|1111110|11111111,units,war_drums whetstones old_comrades,1,2,0,32,285
+434,B2,,1000,,flame_spellblade,0,0,4,23,4,0,0,111110|1111111|1111111|1111000,treasury,war_drums whetstones battle_standard,1,1,0,27,342
+438,B2,,1000,,royal_physician,0,0,2,5,6,0,0,111000|01100,units,whetstones,0,0,0,18,285
+442,B2,,1000,,wildfire_scout,0,0,2,5,8,0,0,011010|1001000,heal,battle_standard,0,1,0,20,428
+446,B2,,1000,,winter_duchess,0,0,4,18,8,0,0,111110|1100101|1111110|111000,buildings,mana_crystals war_drums battle_standard,1,1,0,15,400
+450,B2,,1000,,winter_duchess,0,0,2,6,6,0,0,111111|000000,treasury,old_comrades,0,0,0,21,285
+454,B2,,1000,,court_mage,0,0,2,1,10,0,0,000100|00000,hire,war_drums,0,0,0,15,200
+458,B2,,1000,,knight_commander,0,0,3,11,8,0,0,100110|0111001|111100,buildings,battle_standard whetstones,1,1,0,18,228
+462,B2,,1000,,winter_duchess,0,0,2,2,8,0,0,110000|0000,units,old_comrades,0,0,0,14,228
+466,B2,,1000,,wildfire_scout,0,0,1,0,6,0,0,000000,barracks,,0,0,0,21,285
+470,B2,,1000,,wildfire_scout,0,0,2,5,6,0,0,110000|11100,treasury,whetstones,0,0,0,17,285
+474,B2,,1000,,winter_duchess,0,0,2,6,7,0,0,111011|1000000,heal,battle_standard,0,1,0,14,400
+478,B2,,1000,,gate_warden,0,0,4,17,6,0,0,111111|1111000|1111111|000,treasury,battle_standard whetstones war_drums,0,1,0,14,342
+482,B2,,1000,,gate_warden,0,0,2,0,8,0,0,000000|00,hire,battle_standard,0,0,0,7,200
+486,B2,,1000,,flame_spellblade,0,0,4,17,8,0,0,111110|1100010|1111111|11000,treasury,whetstones battle_standard war_drums,0,1,0,14,400
+490,B2,,1000,,winter_duchess,0,3,4,23,5,0,0,111111|1111110|1111111|10001110,heal,war_drums battle_standard old_comrades,0,2,0,28,428
+494,B2,,1000,,royal_physician,0,0,2,5,7,0,0,010111|100000,barracks,mana_crystals,0,0,0,18,257
+498,B2,,1000,,merc_captain,0,0,2,1,8,0,0,000000|100,treasury,battle_standard,0,0,0,12,257
+502,B2,,1000,,court_mage,0,0,2,1,8,0,0,001000|000,treasury,war_drums,0,0,0,8,257
+506,B2,,1000,,gate_warden,0,0,2,4,7,0,0,101011|00000,treasury,old_comrades,0,0,0,5,285
+510,B2,,1000,,winter_duchess,0,0,4,24,4,0,0,111111|1111110|1111111|01111100,units,fletchers_guild old_comrades whetstones,0,2,0,22,457
+514,B2,,1000,,merc_captain,0,0,3,10,8,0,0,111111|0100001|11000,treasury,old_comrades whetstones,1,1,0,15,257
+518,B2,,1000,,court_mage,0,0,2,4,6,0,0,011110|0000,barracks,battle_standard,0,0,0,9,257
+522,B2,,1000,,wildfire_scout,0,0,3,11,7,0,0,111000|1111111|10000,barracks,war_drums battle_standard,1,1,0,11,257
+526,B2,,1000,,merc_captain,0,0,2,2,9,0,0,000000|01100,buildings,battle_standard,0,0,0,16,285
+530,B2,,1000,,gate_warden,0,0,2,4,8,0,0,010110|001000,hire,whetstones,0,0,0,16,285
+534,B2,,1000,,knight_commander,1,31,4,27,1,0,0,111111|1110111|1111111|11111111,treasury,war_drums battle_standard old_comrades,2,2,0,30,114
+538,B2,,1000,,royal_physician,0,0,3,8,6,0,0,111011|1010100|0,treasury,old_comrades battle_standard,0,1,0,20,400
+542,B2,,1000,,gate_warden,0,0,4,16,6,0,0,011111|1011111|1111000|10,barracks,war_drums old_comrades whetstones,1,1,0,11,428
+546,B2,,1000,,flame_spellblade,0,0,3,15,5,0,0,111111|1111110|1010010,units,fletchers_guild battle_standard,0,1,0,16,400
+550,B2,,1000,,flame_spellblade,0,0,2,5,8,0,0,110010|1100000,treasury,whetstones,0,1,0,16,400
+554,B2,,1000,,court_mage,0,0,2,2,8,0,0,110000|0000,heal,battle_standard,0,0,0,14,257
+558,B2,,1000,,gate_warden,0,0,1,0,6,0,0,000000,buildings,,0,0,0,19,285
+562,B2,,1000,,gate_warden,0,0,2,5,7,0,0,001011|101000,barracks,war_drums,0,0,0,7,228
+566,B2,,1000,,merc_captain,0,0,2,4,7,0,0,011010|01000,units,whetstones,0,0,0,19,228
+570,B2,,1000,,flame_spellblade,0,0,2,8,5,0,0,111110|0110010,hire,war_drums,0,1,0,14,457
+574,B2,,1000,,knight_commander,0,0,3,12,6,0,0,111000|1111111|11000,barracks,whetstones battle_standard,1,1,0,8,342
+578,B2,,1000,,merc_captain,0,0,2,6,6,0,0,011000|111100,units,battle_standard,0,0,0,24,314
+582,B2,,1000,,flame_spellblade,0,0,3,13,7,0,0,011110|1101110|1100110,barracks,battle_standard whetstones,0,1,0,21,314
+586,B2,,1000,,flame_spellblade,0,0,2,6,7,0,0,111111|0000000,barracks,battle_standard,0,1,0,11,428
+590,B2,,1000,,merc_captain,0,0,2,1,7,0,0,000010|00,buildings,war_drums,0,0,0,9,228
+594,B2,,1000,,royal_physician,0,0,2,6,6,0,0,111111|000000,heal,war_drums,0,0,0,16,257
+598,B2,,1000,,royal_physician,0,0,2,6,5,0,0,111111|00000,barracks,whetstones,0,0,0,8,257
+3,B2,,1000,,royal_physician,0,0,3,16,4,0,0,111011|1111111|1111000,barracks,battle_standard mana_crystals,1,1,0,29,400
+7,B2,,1000,,merc_captain,0,0,2,0,7,0,0,000000|0,buildings,whetstones,0,0,0,12,257
+11,B2,,1000,,gate_warden,0,0,3,12,7,0,0,111110|1101011|110000,barracks,whetstones battle_standard,1,1,0,19,257
+15,B2,,1000,,knight_commander,0,0,2,5,8,0,0,000111|0011000,buildings,battle_standard,0,1,0,16,400
+19,B2,,1000,,winter_duchess,0,0,4,23,5,0,0,111111|1110010|1111011|11111110,barracks,whetstones battle_standard old_comrades,0,2,0,29,457
+23,B2,,1000,,merc_captain,0,0,2,5,7,0,0,100110|010010,units,whetstones,0,0,0,21,228
+27,B2,,1000,,wildfire_scout,0,0,2,1,8,0,0,100000|000,treasury,battle_standard,0,0,0,10,228
+31,B2,,1000,,winter_duchess,0,0,3,10,7,0,0,111100|1110000|1110,hire,whetstones battle_standard,0,1,0,7,285
+35,B2,,1000,,knight_commander,1,24,4,25,3,0,0,111111|1111110|1111010|11111111,barracks,whetstones war_drums old_comrades,1,2,0,35,314
+39,B2,,1000,,flame_spellblade,0,0,2,6,7,0,0,111111|0000000,buildings,battle_standard,0,1,0,10,200
+43,B2,,1000,,royal_physician,0,0,2,5,7,0,0,100000|111100,units,battle_standard,0,0,0,25,200
+47,B2,,1000,,merc_captain,0,0,2,0,9,0,0,000000|000,hire,old_comrades,0,0,0,5,228
+51,B2,,1000,,flame_spellblade,0,0,2,4,7,0,0,100010|11000,treasury,battle_standard,0,0,0,10,285
+55,B2,,1000,,royal_physician,0,0,2,5,6,0,0,111110|00000,hire,war_drums,0,0,0,8,257
+59,B2,,1000,,knight_commander,0,0,3,13,6,0,0,111111|1111000|110100,heal,whetstones battle_standard,0,1,0,18,342
+63,B2,,1000,,royal_physician,0,0,2,6,5,0,0,111111|00000,hire,whetstones,0,0,0,11,257
+67,B2,,1000,,knight_commander,0,0,3,14,5,0,0,111111|1111110|110000,units,whetstones battle_standard,0,1,0,15,285
+71,B2,,1000,,merc_captain,0,0,2,7,6,0,0,111111|0001000,heal,old_comrades,0,1,0,17,371
+75,B2,,1000,,court_mage,0,0,2,3,9,0,0,010110|000000,heal,old_comrades,0,0,0,19,314
+79,B2,,1000,,court_mage,0,0,2,7,6,0,0,111000|1111000,units,battle_standard,0,1,0,25,457
+83,B2,,1000,,flame_spellblade,0,0,2,6,6,0,0,111101|000100,hire,whetstones,0,0,0,14,257
+87,B2,,1000,,flame_spellblade,0,0,3,9,6,0,0,111111|1101000|00,barracks,war_drums battle_standard,0,1,0,6,371
+91,B2,,1000,,flame_spellblade,0,0,3,9,6,0,0,111111|1110000|00,heal,fletchers_guild mana_crystals,0,1,0,7,400
+95,B2,,1000,,court_mage,0,0,2,1,7,0,0,001000|00,treasury,whetstones,0,0,0,9,228
+99,B2,,1000,,royal_physician,0,0,3,12,5,0,0,111111|1011101|1000,units,whetstones war_drums,1,1,0,17,257
+103,B2,,1000,,wildfire_scout,0,0,2,5,7,0,0,101011|100000,buildings,war_drums,0,0,0,16,314
+107,B2,,1000,,court_mage,0,0,4,13,10,0,0,101001|0011110|1110101|100,hire,whetstones old_comrades battle_standard,0,1,0,7,371
+111,B2,,1000,,flame_spellblade,0,0,2,5,7,0,0,011110|100000,buildings,battle_standard,0,0,0,12,200
+115,B2,,1000,,court_mage,0,0,2,1,9,0,0,001000|0000,heal,war_drums,0,0,0,12,228
+119,B2,,1000,,court_mage,0,0,2,4,6,0,0,111010|0000,barracks,war_drums,0,0,0,5,257
+123,B2,,1000,,flame_spellblade,0,0,3,5,11,0,0,111000|1010000|000,heal,whetstones battle_standard,0,1,0,7,257
+127,B2,,1000,,winter_duchess,1,23,4,24,4,0,0,111111|1100110|1111101|11111111,barracks,war_drums whetstones old_comrades,1,2,0,40,342
+131,B2,,1000,,flame_spellblade,0,0,3,11,6,0,0,111111|1000110|1010,treasury,battle_standard mana_crystals,0,1,0,16,342
+135,B2,,1000,,court_mage,0,0,2,6,6,0,0,011111|100000,treasury,battle_standard,0,0,0,20,285
+139,B2,,1000,,court_mage,0,0,2,4,8,0,0,011010|100000,buildings,battle_standard,0,0,0,16,200
+143,B2,,1000,,winter_duchess,0,0,4,24,3,0,0,111111|1111111|1111111|1111000,hire,war_drums whetstones battle_standard,1,1,0,19,342
+147,B2,,1000,,knight_commander,0,0,2,7,6,0,0,101111|1100000,treasury,battle_standard,0,1,0,13,457
+151,B2,,1000,,court_mage,0,0,2,8,5,0,0,111111|1010000,barracks,old_comrades,0,1,0,18,457
+155,B2,,1000,,wildfire_scout,0,0,2,4,7,0,0,111001|00000,barracks,whetstones,0,0,0,15,314
+159,B2,,1000,,knight_commander,0,0,2,1,7,0,0,000010|00,treasury,mana_crystals,0,0,0,10,228
+163,B2,,1000,,winter_duchess,0,0,4,23,5,0,0,111111|1111111|1111110|11100100,units,whetstones battle_standard war_drums,1,2,0,18,514
+167,B2,,1000,,merc_captain,0,0,3,9,8,0,0,111011|1000100|1010,treasury,whetstones war_drums,0,1,0,13,342
+171,B2,,1000,,winter_duchess,0,0,4,20,5,0,0,110011|1111111|1111111|10100,units,whetstones war_drums old_comrades,1,1,0,20,400
+175,B2,,1000,,flame_spellblade,0,0,3,16,4,0,0,111111|1111111|1011000,barracks,war_drums whetstones,1,1,0,22,457
+179,B2,,1000,,knight_commander,0,0,3,9,7,0,0,111000|1111110|000,hire,whetstones war_drums,0,1,0,16,285
+183,B2,,1000,,wildfire_scout,0,0,2,3,7,0,0,100110|0000,treasury,war_drums,0,0,0,10,228
+187,B2,,1000,,royal_physician,0,0,2,7,6,0,0,111100|1110000,hire,war_drums,0,1,0,17,400
+191,B2,,1000,,wildfire_scout,0,0,2,5,6,0,0,011111|00000,barracks,old_comrades,0,0,0,12,285
+195,B2,,1000,,wildfire_scout,0,0,2,6,6,0,0,111110|100000,buildings,war_drums,0,0,0,11,285
+199,B2,,1000,,royal_physician,0,0,2,8,5,0,0,111111|0101000,units,war_drums,0,1,0,11,342
+203,B2,,1000,,wildfire_scout,0,0,2,6,7,0,0,101110|1000100,treasury,whetstones,0,1,0,19,342
+207,B2,,1000,,royal_physician,0,0,4,19,7,0,0,111011|1111111|1111100|101000,heal,whetstones old_comrades war_drums,1,1,0,11,371
+211,B2,,1000,,gate_warden,0,0,2,4,7,0,0,111000|10000,hire,battle_standard,0,0,0,14,285
+215,B2,,1000,,merc_captain,0,0,2,5,6,0,0,111100|10000,buildings,whetstones,0,0,0,21,257
+219,B2,,1000,,gate_warden,0,0,2,7,6,0,0,111100|0110010,units,whetstones,0,1,0,17,400
+223,B2,,1000,,merc_captain,0,0,4,18,7,0,0,111000|1111111|1111111|01000,treasury,battle_standard whetstones war_drums,1,1,0,20,371
+227,B2,,1000,,gate_warden,0,0,2,2,8,0,0,000000|1010,treasury,battle_standard,0,0,0,12,257
+231,B2,,1000,,court_mage,0,0,3,13,7,0,0,101111|1010110|1111000,treasury,whetstones war_drums,0,1,0,25,457
+235,B2,,1000,,royal_physician,0,0,4,17,7,0,0,101111|1111011|1111110|0000,heal,whetstones battle_standard war_drums,1,1,0,10,371
+239,B2,,1000,,royal_physician,0,0,2,6,7,0,0,011011|1001000,heal,whetstones,0,1,0,11,400
+243,B2,,1000,,royal_physician,0,0,2,4,7,0,0,010110|10000,buildings,whetstones,0,0,0,19,257
+247,B2,,1000,,gate_warden,0,0,2,7,6,0,0,111110|0110000,hire,war_drums,0,1,0,18,428
+251,B2,,1000,,merc_captain,0,0,2,5,5,0,0,111000|1010,barracks,battle_standard,0,0,0,11,257
+255,B2,,1000,,merc_captain,0,0,2,7,6,0,0,111111|1000000,treasury,mana_crystals,0,1,0,11,428
+259,B2,,1000,,royal_physician,0,0,4,21,4,0,0,111111|1111111|1111111|10000,hire,battle_standard whetstones old_comrades,1,1,0,20,371
+263,B2,,1000,,flame_spellblade,0,0,2,3,6,0,0,011000|010,units,battle_standard,0,0,0,15,228
+267,B2,,1000,,flame_spellblade,0,0,3,10,6,0,0,111111|1111000|000,hire,whetstones war_drums,0,1,0,8,428
+271,B2,,1000,,merc_captain,0,0,2,6,6,0,0,111111|000000,treasury,battle_standard,0,0,0,25,285
+275,B2,,1000,,court_mage,0,0,1,1,5,0,0,001000,units,,0,0,0,24,285
+279,B2,,1000,,flame_spellblade,0,0,3,14,5,0,0,111111|1111111|100000,buildings,war_drums whetstones,1,1,0,14,314
+283,B2,,1000,,royal_physician,0,0,3,13,6,0,0,111111|1111001|101000,hire,old_comrades whetstones,1,1,0,15,228
+287,B2,,1000,,wildfire_scout,0,0,2,4,6,0,0,111010|0000,buildings,whetstones,0,0,0,15,257
+291,B2,,1000,,court_mage,0,0,3,11,5,0,0,111111|1111000|100,units,mana_crystals old_comrades,0,1,0,12,228
+295,B2,,1000,,merc_captain,0,0,2,3,8,0,0,000011|10000,hire,war_drums,0,0,0,15,200
+299,B2,,1000,,flame_spellblade,0,0,2,9,4,0,0,111111|1110000,units,old_comrades,0,1,0,16,371
+303,B2,,1000,,flame_spellblade,0,0,3,14,5,0,0,111111|1111110|011000,treasury,whetstones old_comrades,0,1,0,14,400
+307,B2,,1000,,gate_warden,0,0,2,1,7,0,0,100000|00,treasury,old_comrades,0,0,0,14,228
+311,B2,,1000,,court_mage,0,0,2,2,9,0,0,001100|00000,heal,whetstones,0,0,0,19,228
+315,B2,,1000,,gate_warden,0,0,2,3,8,0,0,100000|11000,buildings,whetstones,0,0,0,16,285
+319,B2,,1000,,gate_warden,0,0,2,6,7,0,0,101111|1000000,buildings,war_drums,0,1,0,13,428
+323,B2,,1000,,royal_physician,0,0,3,10,7,0,0,111111|1100100|1000,buildings,old_comrades whetstones,0,1,0,10,285
+327,B2,,1000,,winter_duchess,0,0,4,22,6,0,0,011111|1111111|1111110|10110100,heal,war_drums mana_crystals battle_standard,1,2,0,20,571
+331,B2,,1000,,gate_warden,0,0,3,10,6,0,0,111111|1100001|100,treasury,battle_standard whetstones,1,1,0,10,228
+335,B2,,1000,,gate_warden,0,0,2,4,7,0,0,111100|00000,treasury,whetstones,0,0,0,15,285
+339,B2,,1000,,royal_physician,0,0,3,11,7,0,0,011111|1110010|11000,buildings,battle_standard whetstones,0,1,0,10,257
+343,B2,,1000,,court_mage,0,0,2,3,7,0,0,001010|1000,treasury,old_comrades,0,0,0,13,257
+347,B2,,1000,,court_mage,0,0,3,13,7,0,0,101100|1111011|1110010,barracks,battle_standard whetstones,1,1,0,12,400
+351,B2,,1000,,flame_spellblade,0,0,3,13,7,0,0,111000|1111110|1111000,barracks,old_comrades war_drums,0,1,0,24,400
+355,B2,,1000,,wildfire_scout,0,0,2,5,6,0,0,111011|00000,barracks,war_drums,0,0,0,8,257
+359,B2,,1000,,knight_commander,0,0,4,24,4,0,0,111111|1111110|1111111|11111000,treasury,whetstones battle_standard old_comrades,0,2,0,27,600
+363,B2,,1000,,royal_physician,0,0,2,3,8,0,0,110010|00000,buildings,battle_standard,0,0,0,15,285
+367,B2,,1000,,winter_duchess,0,11,4,26,2,0,0,111111|1111111|1111111|11111010,heal,whetstones battle_standard old_comrades,1,2,0,20,457
+371,B2,,1000,,winter_duchess,0,0,4,19,9,0,0,111011|1101100|1111111|10110000,heal,war_drums old_comrades mana_crystals,0,2,0,16,457
+375,B2,,1000,,royal_physician,0,0,2,3,6,0,0,000111|000,barracks,old_comrades,0,0,0,9,228
+379,B2,,1000,,knight_commander,0,0,3,10,6,0,0,111000|1111110|100,units,whetstones battle_standard,0,1,0,12,285
+383,B2,,1000,,flame_spellblade,0,0,2,6,7,0,0,111100|1100000,buildings,war_drums,0,1,0,14,400
+387,B2,,1000,,winter_duchess,0,0,4,19,7,0,0,111011|1011000|1111111|111100,barracks,old_comrades battle_standard mana_crystals,0,1,0,15,371
+391,B2,,1000,,wildfire_scout,0,0,2,0,7,0,0,000000|0,units,whetstones,0,0,0,24,257
+395,B2,,1000,,knight_commander,0,0,2,5,8,0,0,111000|1100000,treasury,fletchers_guild,0,1,0,16,457
+399,B2,,1000,,winter_duchess,0,0,2,8,5,0,0,111111|0010010,buildings,mana_crystals,0,1,0,19,400
+403,B2,,1000,,royal_physician,0,0,4,20,7,0,0,111110|1111111|1011001|1111000,buildings,war_drums fletchers_guild whetstones,1,1,0,14,342
+407,B2,,1000,,court_mage,0,0,4,16,6,0,0,110011|1111111|1110110|00,hire,whetstones battle_standard war_drums,1,1,0,9,400
+411,B2,,1000,,wildfire_scout,0,0,3,8,8,0,0,111111|0110000|000,heal,whetstones war_drums,0,1,0,8,257
+415,B2,,1000,,gate_warden,0,0,2,7,5,0,0,111111|100000,barracks,war_drums,0,0,0,12,257
+419,B2,,1000,,merc_captain,0,0,2,4,7,0,0,111001|00000,units,old_comrades,0,0,0,23,314
+423,B2,,1000,,knight_commander,0,0,3,13,6,0,0,111111|1100100|111100,heal,old_comrades battle_standard,0,1,0,17,428
+427,B2,,1000,,royal_physician,0,0,3,11,7,0,0,111111|1111001|00000,heal,battle_standard war_drums,1,1,0,14,342
+431,B2,,1000,,royal_physician,0,0,2,8,5,0,0,111111|1010000,barracks,whetstones,0,1,0,18,428
+435,B2,,1000,,merc_captain,0,0,2,7,6,0,0,111111|1000000,hire,whetstones,0,1,0,16,285
+439,B2,,1000,,merc_captain,0,0,3,11,6,0,0,110000|1111111|0110,units,war_drums whetstones,1,1,0,23,257
+443,B2,,1000,,flame_spellblade,0,0,2,4,9,0,0,111000|1000000,hire,war_drums,0,1,0,11,371
+447,B2,,1000,,wildfire_scout,0,0,2,4,6,0,0,101110|0000,buildings,fletchers_guild,0,0,0,14,228
+451,B2,,1000,,winter_duchess,0,0,2,6,6,0,0,111111|000000,hire,whetstones,0,0,0,17,285
+455,B2,,1000,,merc_captain,0,0,2,2,7,0,0,000010|100,barracks,fletchers_guild,0,0,0,6,257
+459,B2,,1000,,merc_captain,0,0,3,6,8,0,0,000111|1110000|0,treasury,old_comrades whetstones,0,1,0,11,285
+463,B2,,1000,,gate_warden,0,0,2,4,7,0,0,111010|00000,heal,mana_crystals,0,0,0,13,314
+467,B2,,1000,,royal_physician,0,0,4,14,8,0,0,111111|1100010|1010111|00,buildings,whetstones mana_crystals war_drums,0,1,0,14,428
+471,B2,,1000,,royal_physician,0,0,4,18,6,0,0,111011|1111101|1101111|1000,treasury,battle_standard whetstones war_drums,1,1,0,10,285
+475,B2,,1000,,court_mage,0,0,2,4,8,0,0,011000|110000,hire,whetstones,0,0,0,17,285
+479,B2,,1000,,wildfire_scout,0,0,4,18,5,0,0,111111|1011111|1111110|000,hire,old_comrades whetstones battle_standard,1,1,0,6,314
+483,B2,,1000,,merc_captain,0,0,2,3,9,0,0,011000|100000,heal,battle_standard,0,0,0,16,257
+487,B2,,1000,,court_mage,0,0,2,8,5,0,0,111111|1010000,hire,mana_crystals,0,1,0,14,371
+491,B2,,1000,,wildfire_scout,0,0,2,4,7,0,0,011100|10000,hire,battle_standard,0,0,0,13,257
+495,B2,,1000,,merc_captain,0,0,3,10,7,0,0,111111|0110100|0100,treasury,whetstones battle_standard,0,1,0,11,314
+499,B2,,1000,,gate_warden,0,0,4,16,7,0,0,111111|0111110|1100110|100,treasury,battle_standard whetstones war_drums,0,1,0,14,314
+503,B2,,1000,,gate_warden,0,0,2,4,7,0,0,011100|10000,buildings,whetstones,0,0,0,15,257
+507,B2,,1000,,gate_warden,0,0,3,13,5,0,0,111111|1111111|00000,barracks,battle_standard old_comrades,1,1,0,10,314
+511,B2,,1000,,merc_captain,0,0,2,7,6,0,0,011011|1110000,units,whetstones,0,1,0,16,428
+515,B2,,1000,,knight_commander,1,17,4,26,2,0,0,111111|1101110|1111111|11111111,units,whetstones battle_standard old_comrades,1,2,0,28,428
+519,B2,,1000,,flame_spellblade,0,0,4,22,6,0,0,011111|1111111|1111110|11110000,heal,old_comrades mana_crystals whetstones,1,2,0,16,485
+523,B2,,1000,,royal_physician,0,0,2,8,5,0,0,111010|1111000,buildings,old_comrades,0,1,0,24,400
+527,B2,,1000,,winter_duchess,1,25,4,25,3,0,0,111111|1111101|1110110|11111111,buildings,old_comrades battle_standard whetstones,2,2,0,29,371
+531,B2,,1000,,royal_physician,0,0,2,4,6,0,0,111010|0000,barracks,whetstones,0,0,0,6,257
+535,B2,,1000,,knight_commander,0,0,4,13,10,0,0,101110|1111100|1100110|000,heal,mana_crystals battle_standard whetstones,0,1,0,5,371
+539,B2,,1000,,royal_physician,0,0,2,5,7,0,0,101100|101000,treasury,battle_standard,0,0,0,22,257
+543,B2,,1000,,royal_physician,0,0,2,1,9,0,0,001000|0000,treasury,whetstones,0,0,0,13,257
+547,B2,,1000,,court_mage,0,0,1,0,6,0,0,000000,buildings,,0,0,0,13,228
+551,B2,,1000,,winter_duchess,0,0,3,11,6,0,0,111011|1110100|1010,buildings,whetstones old_comrades,0,1,0,11,400
+555,B2,,1000,,winter_duchess,0,0,2,5,8,0,0,110000|1110000,hire,whetstones,0,1,0,13,428
+559,B2,,1000,,knight_commander,0,0,3,16,4,0,0,111110|1111110|1111100,units,whetstones war_drums,0,1,0,19,371
+563,B2,,1000,,wildfire_scout,0,0,3,8,8,0,0,111011|0010010|100,heal,whetstones battle_standard,0,1,0,8,342
+567,B2,,1000,,gate_warden,0,0,2,5,6,0,0,001000|11110,barracks,battle_standard,0,0,0,15,285
+571,B2,,1000,,flame_spellblade,0,0,3,10,7,0,0,111010|1111100|1000,hire,whetstones battle_standard,0,1,0,9,314
+575,B2,,1000,,wildfire_scout,0,0,3,7,8,0,0,010000|1111110|00,hire,whetstones old_comrades,0,1,0,8,285
+579,B2,,1000,,knight_commander,0,0,2,6,6,0,0,111110|100000,hire,battle_standard,0,0,0,21,228
+583,B2,,1000,,wildfire_scout,0,0,2,3,8,0,0,111000|00000,heal,old_comrades,0,0,0,13,314
+587,B2,,1000,,royal_physician,0,0,3,14,6,0,0,111111|1000100|1111110,barracks,war_drums whetstones,0,1,0,21,400
+591,B2,,1000,,wildfire_scout,0,0,3,14,5,0,0,111111|1110110|111000,treasury,mana_crystals whetstones,0,1,0,13,371
+595,B2,,1000,,royal_physician,0,0,2,5,7,0,0,011010|110000,units,whetstones,0,0,0,18,228
+599,B2,,1000,,merc_captain,0,0,3,11,6,0,0,111111|1011101|0000,buildings,mana_crystals old_comrades,1,1,0,12,314
+4,B2,,1000,,court_mage,0,0,4,15,7,0,0,101000|1111101|1111111|00,units,whetstones battle_standard war_drums,1,1,0,14,314
+8,B2,,1000,,flame_spellblade,0,0,2,4,8,0,0,111100|000000,heal,battle_standard,0,0,0,13,257
+12,B2,,1000,,royal_physician,0,0,2,7,5,0,0,111011|110000,buildings,mana_crystals,0,0,0,20,257
+16,B2,,1000,,gate_warden,0,0,3,8,9,0,0,111010|1110100|0000,heal,old_comrades battle_standard,0,1,0,6,342
+20,B2,,1000,,winter_duchess,0,0,2,8,5,0,0,111111|1100000,buildings,whetstones,0,1,0,19,400
+24,B2,,1000,,royal_physician,0,0,4,17,5,0,0,111111|1111111|1101000|10,units,war_drums whetstones old_comrades,1,1,0,10,371
+28,B2,,1000,,flame_spellblade,0,0,3,15,4,0,0,111111|1111111|110000,heal,whetstones old_comrades,1,1,0,9,314
+32,B2,,1000,,gate_warden,0,0,2,3,5,0,0,111000|00,barracks,old_comrades,0,0,0,11,228
+36,B2,,1000,,wildfire_scout,0,0,2,5,8,0,0,110000|1000110,hire,battle_standard,0,1,0,12,228
+40,B2,,1000,,knight_commander,0,0,2,7,6,0,0,100000|1111110,barracks,battle_standard,0,1,0,20,314
+44,B2,,1000,,knight_commander,0,0,3,13,7,0,0,111110|1100010|1111010,units,old_comrades whetstones,0,1,0,16,457
+48,B2,,1000,,merc_captain,0,0,2,4,6,0,0,111010|0000,barracks,old_comrades,0,0,0,10,257
+52,B2,,1000,,wildfire_scout,0,0,2,5,6,0,0,111101|00000,barracks,whetstones,0,0,0,6,257
+56,B2,,1000,,knight_commander,0,0,2,3,9,0,0,011000|100000,heal,whetstones,0,0,0,17,285
+60,B2,,1000,,court_mage,0,0,2,6,7,0,0,000010|1111100,buildings,whetstones,0,1,0,21,428
+64,B2,,1000,,court_mage,0,0,2,1,7,0,0,001000|00,barracks,war_drums,0,0,0,6,228
+68,B2,,1000,,merc_captain,0,0,2,4,7,0,0,111000|10000,hire,battle_standard,0,0,0,15,257
+72,B2,,1000,,knight_commander,0,0,4,16,9,0,0,111100|1111101|1111000|11000,buildings,battle_standard war_drums whetstones,1,1,0,6,314
+76,B2,,1000,,royal_physician,0,0,2,3,6,0,0,101100|000,units,whetstones,0,0,0,9,228
+80,B2,,1000,,wildfire_scout,0,0,2,2,7,0,0,001100|000,units,whetstones,0,0,0,18,285
+84,B2,,1000,,wildfire_scout,0,0,2,6,7,0,0,111000|1110000,buildings,battle_standard,0,1,0,15,228
+88,B2,,1000,,winter_duchess,0,0,3,15,5,0,0,111111|1110110|1111000,barracks,whetstones old_comrades,0,1,0,18,457
+92,B2,,1000,,flame_spellblade,0,0,3,15,5,0,0,111111|1111111|1100000,treasury,whetstones war_drums,1,1,0,22,457
+96,B2,,1000,,court_mage,0,0,2,3,6,0,0,111000|000,treasury,whetstones,0,0,0,9,257
+100,B2,,1000,,royal_physician,0,0,2,8,5,0,0,111111|1000100,barracks,old_comrades,0,1,0,14,400
+104,B2,,1000,,merc_captain,0,0,2,3,8,0,0,010110|00000,buildings,whetstones,0,0,0,13,228
+108,B2,,1000,,gate_warden,0,0,2,4,8,0,0,011000|110000,heal,battle_standard,0,0,0,11,285
+112,B2,,1000,,gate_warden,0,0,2,3,7,0,0,111000|0000,hire,battle_standard,0,0,0,14,200
+116,B2,,1000,,flame_spellblade,0,0,3,13,5,0,0,111111|1111111|00000,heal,whetstones war_drums,1,1,0,10,285
+120,B2,,1000,,royal_physician,0,0,4,18,7,0,0,111000|1111111|1111110|11000,treasury,battle_standard war_drums old_comrades,1,1,0,11,314
+124,B2,,1000,,winter_duchess,0,0,2,6,5,0,0,111111|00000,buildings,war_drums,0,0,0,13,257
+128,B2,,1000,,gate_warden,0,0,2,2,8,0,0,000000|1010,barracks,mana_crystals,0,0,0,8,228
+132,B2,,1000,,flame_spellblade,0,0,4,16,7,0,0,011000|1111111|1111100|110,units,whetstones battle_standard war_drums,1,1,0,14,314
+136,B2,,1000,,wildfire_scout,0,0,2,5,7,0,0,111000|110000,barracks,battle_standard,0,0,0,22,257
+140,B2,,1000,,merc_captain,0,0,2,4,7,0,0,011000|10010,barracks,whetstones,0,0,0,16,257
+144,B2,,1000,,wildfire_scout,0,0,2,4,6,0,0,110110|0000,treasury,old_comrades,0,0,0,19,228
+148,B2,,1000,,court_mage,0,0,2,2,7,0,0,101000|000,barracks,whetstones,0,0,0,6,228
+152,B2,,1000,,merc_captain,0,0,2,7,6,0,0,011001|1111000,units,war_drums,0,1,0,15,400
+156,B2,,1000,,flame_spellblade,0,0,4,17,6,0,0,111110|1111110|1110110|100,units,fletchers_guild whetstones battle_standard,0,1,0,11,228
+160,B2,,1000,,knight_commander,0,0,2,6,6,0,0,111111|000000,hire,battle_standard,0,0,0,11,285
+164,B2,,1000,,flame_spellblade,1,11,4,23,5,0,0,111111|1111111|1110110|11100101,heal,battle_standard war_drums whetstones,2,2,0,40,342
+168,B2,,1000,,winter_duchess,0,0,2,7,6,0,0,110111|1000100,barracks,battle_standard,0,1,0,10,400
+172,B2,,1000,,merc_captain,0,0,2,3,8,0,0,110000|10000,treasury,war_drums,0,0,0,13,257
+176,B2,,1000,,court_mage,0,0,2,1,9,0,0,010000|0000,buildings,whetstones,0,0,0,8,200
+180,B2,,1000,,court_mage,0,0,2,4,6,0,0,111001|0000,buildings,war_drums,0,0,0,11,228
+184,B2,,1000,,royal_physician,0,0,2,8,5,0,0,111111|1100000,hire,battle_standard,0,1,0,19,428
+188,B2,,1000,,merc_captain,0,0,2,4,7,0,0,111000|10000,treasury,war_drums,0,0,0,15,285
+192,B2,,1000,,gate_warden,0,0,1,0,6,0,0,000000,buildings,,0,0,0,19,228
+196,B2,,1000,,royal_physician,0,0,4,24,4,0,0,011101|1111111|1111111|11111100,units,whetstones battle_standard mana_crystals,1,2,0,22,457
+200,B2,,1000,,wildfire_scout,0,0,2,0,10,0,0,000000|0000,heal,whetstones,0,0,0,14,257
+204,B2,,1000,,gate_warden,0,0,2,4,8,0,0,001111|000000,units,war_drums,0,0,0,21,228
+208,B2,,1000,,flame_spellblade,0,0,3,11,6,0,0,111111|1101000|1100,buildings,battle_standard mana_crystals,0,1,0,8,314
+212,B2,,1000,,court_mage,0,0,2,5,6,0,0,011011|00100,units,whetstones,0,0,0,18,314
+216,B2,,1000,,wildfire_scout,0,0,2,4,9,0,0,000110|1100000,treasury,whetstones,0,1,0,21,285
+220,B2,,1000,,winter_duchess,0,0,2,7,6,0,0,111010|0110100,units,battle_standard,0,1,0,11,228
+224,B2,,1000,,flame_spellblade,0,0,2,6,6,0,0,111111|000000,units,whetstones,0,0,0,15,257
+228,B2,,1000,,knight_commander,0,0,4,15,7,0,0,111111|0110110|1111000|10,barracks,whetstones battle_standard war_drums,0,1,0,5,342
+232,B2,,1000,,wildfire_scout,0,0,2,4,6,0,0,011011|0000,hire,whetstones,0,0,0,9,257
+236,B2,,1000,,flame_spellblade,0,0,2,7,6,0,0,111101|1100000,hire,war_drums,0,1,0,18,400
+240,B2,,1000,,knight_commander,0,0,3,15,5,0,0,111111|1011110|1111000,hire,war_drums whetstones,0,1,0,12,485
+244,B2,,1000,,merc_captain,0,0,2,6,6,0,0,111100|101000,buildings,battle_standard,0,0,0,19,314
+248,B2,,1000,,gate_warden,0,0,2,6,7,0,0,000000|1111110,hire,battle_standard,0,1,0,17,400
+252,B2,,1000,,knight_commander,0,0,2,8,5,0,0,111111|1100000,barracks,whetstones,0,1,0,11,400
+256,B2,,1000,,merc_captain,0,0,2,3,8,0,0,100110|00000,heal,old_comrades,0,0,0,11,314
+260,B2,,1000,,royal_physician,0,0,4,18,7,0,0,111011|1110110|1111100|11100,buildings,old_comrades whetstones mana_crystals,0,1,0,13,342
+264,B2,,1000,,royal_physician,0,0,1,0,6,0,0,000000,buildings,,0,0,0,12,285
+268,B2,,1000,,court_mage,0,0,4,21,6,0,0,101000|1011111|1111111|1111110,units,battle_standard whetstones mana_crystals,1,1,0,19,228
+272,B2,,1000,,knight_commander,0,0,3,13,7,0,0,111110|1111111|1000000,barracks,whetstones battle_standard,1,1,0,10,371
+276,B2,,1000,,knight_commander,0,0,2,8,5,0,0,111111|1100000,treasury,whetstones,0,1,0,10,400
+280,B2,,1000,,royal_physician,0,0,2,9,4,0,0,111111|0111000,hire,whetstones,0,1,0,12,428
+284,B2,,1000,,wildfire_scout,0,0,1,0,6,0,0,000000,units,,0,0,0,26,257
+288,B2,,1000,,wildfire_scout,0,0,2,8,5,0,0,111110|1011000,heal,old_comrades,0,1,0,18,400
+292,B2,,1000,,gate_warden,0,0,2,3,7,0,0,111000|0000,buildings,old_comrades,0,0,0,15,257
+296,B2,,1000,,winter_duchess,0,0,4,18,7,0,0,010000|1110111|1111111|11110,units,war_drums whetstones mana_crystals,1,1,0,15,228
+300,B2,,1000,,flame_spellblade,0,0,3,13,7,0,0,111001|1110110|1111000,barracks,whetstones mana_crystals,0,1,0,27,400
+304,B2,,1000,,merc_captain,0,0,3,12,4,0,0,111111|1111110|000,buildings,war_drums old_comrades,0,1,0,7,342
+308,B2,,1000,,winter_duchess,0,0,3,12,6,0,0,111110|1110111|10000,hire,battle_standard war_drums,1,1,0,16,371
+312,B2,,1000,,flame_spellblade,0,0,3,14,6,0,0,111111|1011001|1111000,barracks,war_drums whetstones,1,1,0,7,371
+316,B2,,1000,,wildfire_scout,0,0,2,4,7,0,0,011110|00000,hire,battle_standard,0,0,0,10,257
+320,B2,,1000,,knight_commander,0,0,4,15,9,0,0,111010|1100111|1111010|1000,buildings,war_drums whetstones old_comrades,1,1,0,13,314
+324,B2,,1000,,winter_duchess,0,0,4,22,5,0,0,111111|1111111|1111110|1100100,hire,battle_standard old_comrades war_drums,1,1,0,10,314
+328,B2,,1000,,flame_spellblade,0,0,2,5,8,0,0,101000|1011000,units,whetstones,0,1,0,17,400
+332,B2,,1000,,merc_captain,0,0,2,0,7,0,0,000000|0,hire,whetstones,0,0,0,14,228
+336,B2,,1000,,wildfire_scout,0,0,2,3,10,0,0,110000|1000000,heal,whetstones,0,1,0,15,457
+340,B2,,1000,,gate_warden,0,0,2,5,7,0,0,111010|100000,treasury,mana_crystals,0,0,0,17,228
+344,B2,,1000,,court_mage,0,0,2,6,7,0,0,000110|1111000,treasury,whetstones,0,1,0,12,342
+348,B2,,1000,,royal_physician,0,0,3,13,6,0,0,111111|1111110|100000,heal,whetstones war_drums,0,1,0,14,257
+352,B2,,1000,,court_mage,0,0,2,7,6,0,0,111111|0100000,barracks,whetstones,0,1,0,10,371
+356,B2,,1000,,flame_spellblade,0,0,2,2,8,0,0,101000|0000,barracks,whetstones,0,0,0,8,171
+360,B2,,1000,,knight_commander,1,13,4,22,6,0,0,111111|0010100|1111111|11111101,buildings,battle_standard mana_crystals old_comrades,1,2,0,26,200
+364,B2,,1000,,winter_duchess,0,0,2,3,8,0,0,001000|11000,buildings,whetstones,0,0,0,17,257
+368,B2,,1000,,winter_duchess,0,20,4,27,1,0,0,111111|1111111|1111111|11111110,buildings,battle_standard whetstones old_comrades,1,2,0,21,428
+372,B2,,1000,,court_mage,0,0,2,6,5,0,0,111111|00000,hire,battle_standard,0,0,0,10,257
+376,B2,,1000,,merc_captain,0,0,2,7,6,0,0,011111|1000010,barracks,whetstones,0,1,0,27,428
+380,B2,,1000,,flame_spellblade,0,0,3,12,8,0,0,110011|0011111|0111000,treasury,old_comrades mana_crystals,1,1,0,22,428
+384,B2,,1000,,royal_physician,0,0,3,13,4,0,0,111111|1111111|0000,units,war_drums old_comrades,1,1,0,19,314
+388,B2,,1000,,merc_captain,0,0,3,7,9,0,0,111000|1101001|000,heal,whetstones mana_crystals,1,1,0,9,257
+392,B2,,1000,,court_mage,0,0,4,17,6,0,0,111111|1111100|1111110|000,barracks,whetstones war_drums old_comrades,0,1,0,9,428
+396,B2,,1000,,knight_commander,0,0,3,8,8,0,0,111101|0110100|000,heal,war_drums old_comrades,0,1,0,6,314
+400,B2,,1000,,court_mage,0,0,2,7,6,0,0,110111|1000100,hire,whetstones,0,1,0,12,400
+404,B2,,1000,,knight_commander,0,0,3,11,6,0,0,111111|1111100|0000,hire,fletchers_guild whetstones,0,1,0,11,285
+408,B2,,1000,,flame_spellblade,0,0,1,0,6,0,0,000000,hire,,0,0,0,17,285
+412,B2,,1000,,flame_spellblade,0,0,3,11,7,0,0,111110|1110010|11000,hire,old_comrades whetstones,0,1,0,11,228
+416,B2,,1000,,merc_captain,0,0,2,9,4,0,0,111111|1010100,heal,war_drums,0,1,0,20,428
+420,B2,,1000,,winter_duchess,0,0,2,7,5,0,0,111111|100000,buildings,old_comrades,0,0,0,23,314
+424,B2,,1000,,court_mage,0,0,2,2,8,0,0,100100|0000,heal,mana_crystals,0,0,0,15,257
+428,B2,,1000,,royal_physician,0,0,2,5,5,0,0,111110|0000,treasury,mana_crystals,0,0,0,10,257
+432,B2,,1000,,court_mage,0,0,2,7,6,0,0,011111|1001000,barracks,old_comrades,0,1,0,13,457
+436,B2,,1000,,merc_captain,0,0,3,7,7,0,0,001000|1111110|0,units,battle_standard old_comrades,0,1,0,21,285
+440,B2,,1000,,knight_commander,0,0,3,8,8,0,0,111010|1110000|100,heal,mana_crystals war_drums,0,1,0,5,371
+444,B2,,1000,,winter_duchess,0,0,4,21,6,0,0,111111|1111110|1111011|1110000,hire,whetstones battle_standard old_comrades,0,1,0,15,314
+448,B2,,1000,,knight_commander,0,0,2,6,5,0,0,111110|10000,hire,whetstones,0,0,0,8,285
+452,B2,,1000,,merc_captain,0,0,2,4,7,0,0,111100|00000,treasury,whetstones,0,0,0,13,285
+456,B2,,1000,,gate_warden,0,0,2,5,8,0,0,001000|1101010,heal,whetstones,0,1,0,19,371
+460,B2,,1000,,gate_warden,0,0,3,11,7,0,0,111010|1110110|11000,treasury,old_comrades whetstones,0,1,0,16,285
+464,B2,,1000,,court_mage,0,0,2,1,9,0,0,000000|0010,barracks,battle_standard,0,0,0,14,228
+468,B2,,1000,,knight_commander,0,0,3,9,6,0,0,011011|1111010|00,barracks,whetstones mana_crystals,0,1,0,5,428
+472,B2,,1000,,knight_commander,0,0,3,11,7,0,0,111010|1110110|11000,hire,war_drums whetstones,0,1,0,11,285
+476,B2,,1000,,flame_spellblade,0,0,2,5,8,0,0,011000|1000110,heal,whetstones,0,1,0,19,400
+480,B2,,1000,,court_mage,0,0,2,3,6,0,0,011010|000,units,whetstones,0,0,0,9,228
+484,B2,,1000,,wildfire_scout,0,0,2,6,5,0,0,111111|00000,barracks,whetstones,0,0,0,9,257
+488,B2,,1000,,knight_commander,1,16,4,25,3,0,0,111111|1111110|1111110|11110111,units,old_comrades whetstones battle_standard,1,2,0,30,200
+492,B2,,1000,,wildfire_scout,0,0,2,4,6,0,0,010000|1110,units,battle_standard,0,0,0,23,257
+496,B2,,1000,,knight_commander,0,0,4,21,5,0,0,011111|1111110|1111111|110010,units,whetstones mana_crystals battle_standard,0,1,0,26,400
+500,B2,,1000,,knight_commander,0,0,2,7,6,0,0,111111|1000000,barracks,whetstones,0,1,0,20,400
+504,B2,,1000,,merc_captain,0,0,2,3,7,0,0,111000|0000,treasury,whetstones,0,0,0,14,285
+508,B2,,1000,,court_mage,0,0,1,0,6,0,0,000000,buildings,,0,0,0,13,228
+512,B2,,1000,,royal_physician,0,0,3,14,6,0,0,001111|1111111|1110000,units,whetstones old_comrades,1,1,0,19,428
+516,B2,,1000,,knight_commander,0,0,2,5,7,0,0,111100|100000,hire,whetstones,0,0,0,18,200
+520,B2,,1000,,flame_spellblade,0,0,2,7,5,0,0,111111|100000,treasury,whetstones,0,0,0,18,228
+524,B2,,1000,,winter_duchess,1,33,4,27,1,0,0,111101|1111111|1111111|11111111,treasury,whetstones battle_standard mana_crystals,2,2,0,39,57
+528,B2,,1000,,royal_physician,0,0,3,11,8,0,0,100111|1111001|110000,barracks,battle_standard whetstones,1,1,0,11,285
+532,B2,,1000,,knight_commander,0,0,2,7,6,0,0,111011|0110000,units,battle_standard,0,1,0,20,342
+536,B2,,1000,,merc_captain,0,0,2,5,7,0,0,011111|000000,units,whetstones,0,0,0,22,228
+540,B2,,1000,,knight_commander,0,0,2,7,6,0,0,111111|1000000,hire,whetstones,0,1,0,8,342
+544,B2,,1000,,flame_spellblade,0,0,2,3,7,0,0,111000|0000,hire,battle_standard,0,0,0,11,200
+548,B2,,1000,,knight_commander,0,0,3,10,7,0,0,111111|1001100|1000,barracks,whetstones battle_standard,0,1,0,9,371
+552,B2,,1000,,knight_commander,0,0,4,15,10,0,0,111101|1110001|1111010|10000,barracks,war_drums battle_standard whetstones,1,1,0,11,257
+556,B2,,1000,,flame_spellblade,0,0,2,6,6,0,0,111101|001000,heal,whetstones,0,0,0,21,314
+560,B2,,1000,,winter_duchess,0,0,3,12,6,0,0,001111|1110100|11110,units,old_comrades fletchers_guild,0,1,0,18,342
+564,B2,,1000,,merc_captain,0,0,3,12,8,0,0,101111|1000001|1110110,treasury,old_comrades mana_crystals,1,1,0,22,400
+568,B2,,1000,,gate_warden,0,0,2,2,7,0,0,101000|000,barracks,whetstones,0,0,0,7,228
+572,B2,,1000,,knight_commander,0,1,4,18,10,0,0,011110|1110001|1111110|11100100,heal,battle_standard mana_crystals war_drums,1,2,0,23,342
+576,B2,,1000,,royal_physician,0,0,2,0,8,0,0,000000|00,hire,battle_standard,0,0,0,9,171
+580,B2,,1000,,knight_commander,0,0,2,7,6,0,0,110110|1110000,hire,battle_standard,0,1,0,21,428
+584,B2,,1000,,flame_spellblade,0,0,4,24,4,0,0,111111|1111111|1111111|11110000,units,war_drums battle_standard whetstones,1,2,0,18,514
+588,B2,,1000,,merc_captain,0,0,2,3,7,0,0,101001|0000,hire,battle_standard,0,0,0,16,257
+592,B2,,1000,,flame_spellblade,0,0,2,4,8,0,0,100100|110000,hire,old_comrades,0,0,0,14,285
+596,B2,,1000,,wildfire_scout,0,0,2,2,8,0,0,001100|0000,buildings,battle_standard,0,0,0,12,228
+600,B2,,1000,,court_mage,0,0,3,8,8,0,0,111111|1100000|000,heal,whetstones war_drums,0,1,0,7,257
