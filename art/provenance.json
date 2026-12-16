@@ -1,1 +1,674 @@
-{}
+{
+ "art/units3d/battle_priest/battle_priest.glb": {
+  "sha256": "dd853a21b292429ea3d2fc3e13ebeac2b93dee748c54047b3507482466fe5e27",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\battle_priest\\battle_priest.glb",
+   "sha256": "dd853a21b292429ea3d2fc3e13ebeac2b93dee748c54047b3507482466fe5e27"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:36+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/castle_archer/castle_archer.glb": {
+  "sha256": "94df690a70c08c1ce89dd086fbf673e3de07edc435cc0121c627f9137d6409ad",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\castle_archer\\castle_archer.glb",
+   "sha256": "94df690a70c08c1ce89dd086fbf673e3de07edc435cc0121c627f9137d6409ad"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:36+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/castle_spy/castle_spy.glb": {
+  "sha256": "40048ab25842f217e07e97106353aa1dc2514f0cab51e76330dcd61d73e40853",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\castle_spy\\castle_spy.glb",
+   "sha256": "40048ab25842f217e07e97106353aa1dc2514f0cab51e76330dcd61d73e40853"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:37+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/court_mage/court_mage.glb": {
+  "sha256": "4babe1756e31bb592a05a053f99d99cceeb718bc4346dfe7f1e0668a3eeb66bf",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\court_mage\\court_mage.glb",
+   "sha256": "4babe1756e31bb592a05a053f99d99cceeb718bc4346dfe7f1e0668a3eeb66bf"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:37+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/crossbow_captain/crossbow_captain.glb": {
+  "sha256": "1c3d9f90136fb275673a79880a809c9354bd2744f752b48bec75577e30b3f105",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\crossbow_captain\\crossbow_captain.glb",
+   "sha256": "1c3d9f90136fb275673a79880a809c9354bd2744f752b48bec75577e30b3f105"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:37+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/elven_blademaster/elven_blademaster.glb": {
+  "sha256": "ef586e8f63cd38d479802896caee30e106195c99738df2c425821e58e063c007",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\elven_blademaster\\elven_blademaster.glb",
+   "sha256": "ef586e8f63cd38d479802896caee30e106195c99738df2c425821e58e063c007"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:37+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/elven_druid/elven_druid.glb": {
+  "sha256": "35b3edcbc17a770103fb514da442090d1280860fbd2b68790686d0ccf1453067",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\elven_druid\\elven_druid.glb",
+   "sha256": "35b3edcbc17a770103fb514da442090d1280860fbd2b68790686d0ccf1453067"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:37+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/elven_knife_dancer/elven_knife_dancer.glb": {
+  "sha256": "50b036f31a422e1fba09be823b01edb5243af7fc531fd87b867292fafc673e32",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\elven_knife_dancer\\elven_knife_dancer.glb",
+   "sha256": "50b036f31a422e1fba09be823b01edb5243af7fc531fd87b867292fafc673e32"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:37+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/elven_ranger/elven_ranger.glb": {
+  "sha256": "715e3c752234b8cde7b694e2abbd5a777de1e64bcbd0747a1fb68e41e0faebbd",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\elven_ranger\\elven_ranger.glb",
+   "sha256": "715e3c752234b8cde7b694e2abbd5a777de1e64bcbd0747a1fb68e41e0faebbd"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:37+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/elven_spellsinger/elven_spellsinger.glb": {
+  "sha256": "f4ee7735066267c80b45fffe6fdf74d3696b340e1621170b5e2d48d29d3a793d",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\elven_spellsinger\\elven_spellsinger.glb",
+   "sha256": "f4ee7735066267c80b45fffe6fdf74d3696b340e1621170b5e2d48d29d3a793d"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:37+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/ember_archer/ember_archer.glb": {
+  "sha256": "144bc0cb97328c11468dbf801faa1f4a87fa703f77f004e69609d254c9d45088",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\ember_archer\\ember_archer.glb",
+   "sha256": "144bc0cb97328c11468dbf801faa1f4a87fa703f77f004e69609d254c9d45088"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:37+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/flame_acolyte/flame_acolyte.glb": {
+  "sha256": "9939e8f7633c70fdd0c6f8709f3abc71a9a8ca7e2863dd81aad7bdc99b5900ee",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\flame_acolyte\\flame_acolyte.glb",
+   "sha256": "9939e8f7633c70fdd0c6f8709f3abc71a9a8ca7e2863dd81aad7bdc99b5900ee"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:38+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/flame_high_priestess/flame_high_priestess.glb": {
+  "sha256": "b8bd7c2c30b8570f45d508943ddc40c67fd9d30229e18d2d96abb626d7c2851b",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\flame_high_priestess\\flame_high_priestess.glb",
+   "sha256": "b8bd7c2c30b8570f45d508943ddc40c67fd9d30229e18d2d96abb626d7c2851b"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:38+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/flame_spellblade/flame_spellblade.glb": {
+  "sha256": "dae08628c0ba20ac37e46a029eb60b62ad7045f46f5d9088703c2093ad2a8601",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\flame_spellblade\\flame_spellblade.glb",
+   "sha256": "dae08628c0ba20ac37e46a029eb60b62ad7045f46f5d9088703c2093ad2a8601"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:38+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/flame_squire/flame_squire.glb": {
+  "sha256": "b13b2270005306813bca37b4b5cf95f90a1e05389ab62be4ea7c760d7f9bcdf7",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\flame_squire\\flame_squire.glb",
+   "sha256": "b13b2270005306813bca37b4b5cf95f90a1e05389ab62be4ea7c760d7f9bcdf7"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:38+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/gate_spearman/gate_spearman.glb": {
+  "sha256": "beeec2871a36b75060ba2e67d657b6f1e1ac864793577c66b5eb7acd0af45794",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\gate_spearman\\gate_spearman.glb",
+   "sha256": "beeec2871a36b75060ba2e67d657b6f1e1ac864793577c66b5eb7acd0af45794"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:38+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/gate_warden/gate_warden.glb": {
+  "sha256": "4246e3d5fc7515aade208b9c7c0c9158874926b78aa48a05d8cff36cef55920a",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\gate_warden\\gate_warden.glb",
+   "sha256": "4246e3d5fc7515aade208b9c7c0c9158874926b78aa48a05d8cff36cef55920a"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:38+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/knight_commander/knight_commander.glb": {
+  "sha256": "1c999eb2d8ee76c9a817aa666c507720d42cd31b7589d82eb5378a0038de3b91",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\knight_commander\\knight_commander.glb",
+   "sha256": "1c999eb2d8ee76c9a817aa666c507720d42cd31b7589d82eb5378a0038de3b91"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:38+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/merc_captain/merc_captain.glb": {
+  "sha256": "b9423832bacd17d76ea3559165c93bee0d1a3812eef0b56500bf439787d6f6bf",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\merc_captain\\merc_captain.glb",
+   "sha256": "b9423832bacd17d76ea3559165c93bee0d1a3812eef0b56500bf439787d6f6bf"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:38+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/moonbow/moonbow.glb": {
+  "sha256": "b5e72ca1fcd1f029f65677164e98263e04e1c28657155ebb656c7d430fb97532",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\moonbow\\moonbow.glb",
+   "sha256": "b5e72ca1fcd1f029f65677164e98263e04e1c28657155ebb656c7d430fb97532"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:38+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/pyromancer/pyromancer.glb": {
+  "sha256": "d09863cb2405998705b5850b7f211a7f1b21b9b973f1bcb3bb8b86156dfc42a1",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\pyromancer\\pyromancer.glb",
+   "sha256": "d09863cb2405998705b5850b7f211a7f1b21b9b973f1bcb3bb8b86156dfc42a1"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:39+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/royal_champion/royal_champion.glb": {
+  "sha256": "a2c2445c5379a2c4259e6687d2914ba67e57654295c5be8c9706bc01ee10561a",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\royal_champion\\royal_champion.glb",
+   "sha256": "a2c2445c5379a2c4259e6687d2914ba67e57654295c5be8c9706bc01ee10561a"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:39+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/royal_physician/royal_physician.glb": {
+  "sha256": "4ea1b6abee0c1f7b9d787c516e73e2618bde0ed0a30bbdc403f61211d83c066a",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\royal_physician\\royal_physician.glb",
+   "sha256": "4ea1b6abee0c1f7b9d787c516e73e2618bde0ed0a30bbdc403f61211d83c066a"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:39+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/shieldbearer/shieldbearer.glb": {
+  "sha256": "12fc50cce527d470075b827d2ca24b1f9081de576b81b5cbd091cdb80dfd871e",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\shieldbearer\\shieldbearer.glb",
+   "sha256": "12fc50cce527d470075b827d2ca24b1f9081de576b81b5cbd091cdb80dfd871e"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:39+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/smoke_runner/smoke_runner.glb": {
+  "sha256": "325058b6e129578636d46f47b217830fc9772dfa567917c07bd47704e6ac38ce",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\smoke_runner\\smoke_runner.glb",
+   "sha256": "325058b6e129578636d46f47b217830fc9772dfa567917c07bd47704e6ac38ce"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:39+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/spymaster/spymaster.glb": {
+  "sha256": "df3a4d97d35b1f207fb13a708aee736cd1362d1b8cd6c0784aa56374122bd962",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\spymaster\\spymaster.glb",
+   "sha256": "df3a4d97d35b1f207fb13a708aee736cd1362d1b8cd6c0784aa56374122bd962"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:39+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/wildfire_scout/wildfire_scout.glb": {
+  "sha256": "804bee024555f9cbd443394a106025ab7862019901dbed0208a98f2c1a8ecdec",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\wildfire_scout\\wildfire_scout.glb",
+   "sha256": "804bee024555f9cbd443394a106025ab7862019901dbed0208a98f2c1a8ecdec"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:39+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units3d/winter_duchess/winter_duchess.glb": {
+  "sha256": "9b478e629c94ab322f66b4a6590424baa70b0bf3c66168539b2947098824e415",
+  "from": {
+   "path": "E:\\AI\\game\\staging\\units3d\\winter_duchess\\winter_duchess.glb",
+   "sha256": "9b478e629c94ab322f66b4a6590424baa70b0bf3c66168539b2947098824e415"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "tools/blender/build/unit_model_build.py on the TRELLIS.2 template from staging/units3d_jobs.py (A-pose klein shot of the unit's concept); approved by Jorn in the project chat on 16 Dec 2026 ('everything can be merged, looks good')"
+  },
+  "review": {
+   "by": "Jorn",
+   "at": "2026-12-16T20:41:39+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ }
+}

@@ -21,3 +21,9 @@ tools/voice/*_private.csv
 
 # Private prompts for the separate adult content pack: kept on the dev PC only
 prompts_private/
+
+# Textures Godot pulls out of the unit .glb files on import (made again on every import)
+art/units3d/**/*_Image_*.jpg
+art/units3d/**/*_Image_*.jpg.import
+art/units3d/**/*_Image_*.png
+art/units3d/**/*_Image_*.png.import

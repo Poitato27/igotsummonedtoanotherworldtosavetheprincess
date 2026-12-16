@@ -90,5 +90,5 @@ no rule changes.
   land on his units. An area ability that starts on himself would hit your units instead.
 - **Old Comrades uses the trait you used most in the night's last fight**, from tonight's units: a 2-cost
   if there is one, else a 1-cost.
-- **War Drums offers only traits with a main stat** (Knight armor, Archer attack speed, Royal Guard health
-  for now).
+- **War Drums offers the traits of this run's units**, each with its main stat (Knight armor, Archer attack
+  speed, Mage ability power, Cleric healing, Royal Guard health, and so on).
