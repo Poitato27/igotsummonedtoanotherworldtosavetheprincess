@@ -73,6 +73,8 @@ var _replaying: bool = false
 var _shop_rng: Pcg32
 var _next_uid: int = 1
 var _fight_board: Array[OwnedUnit] = []
+## Unit ids on the board at the start of each fight (bond: +1 per win, GDD §7). The partner is marked "*id".
+var fight_boards: Array[PackedStringArray] = []
 
 
 func _init(p_content: ContentSet, p_opts: NightOptions) -> void:
@@ -89,11 +91,15 @@ func _init(p_content: ContentSet, p_opts: NightOptions) -> void:
 	partner = content.unit_by_id(opts.partner) if opts.partner != NightOptions.NONE else null
 	_shop_rng = RngStreams.make(opts.run_seed, RngStreams.Stream.SHOP, night, 0)
 	_gold("start gold", opts.start_gold)
+	if opts.night_pay > 0:
+		_gold("night pay", opts.night_pay)
+	free_rerolls = opts.free_rerolls
 	_pick_night_effect()
 	_pick_enemy_type()
 	_pick_tonight()
 	_make_waves()
 	_place_partner()
+	_place_hired()
 	_new_shop()
 
 
@@ -359,8 +365,11 @@ func ready_up() -> FightSetup:
 	_log({"a": "ready"})
 	phase = Phase.FIGHT
 	_fight_board.clear()
+	var ids := PackedStringArray()
 	for h: int in board:
 		_fight_board.append(board[h])
+		ids.append(("*" if board[h].is_partner else "") + String(board[h].data.id))
+	fight_boards.append(ids)
 	return make_setup(true)
 
 
@@ -388,6 +397,7 @@ func placements() -> Array[UnitPlacement]:
 		var p := UnitPlacement.new(u.data, u.star, h)
 		if u.is_partner:
 			p.stat_cost = cfg.partner_stat_cost
+			p.start_mana += opts.partner_start_mana
 		p.bonus_pm = buffs.unit_bonus(u.data, u.uid)
 		out.append(p)
 	return out
@@ -408,6 +418,8 @@ func finish_fight(r: FightResult) -> void:
 	_gold("fight", cfg.gold_per_fight)
 	if r.won():
 		_gold("win", cfg.gold_per_win)
+	if fight == 1 and opts.gold_after_fight_1 > 0:
+		_gold("event gold", opts.gold_after_fight_1)
 	last_gold_gain = gold - before
 	midnight = null
 	midnight_text = ""
@@ -419,7 +431,9 @@ func finish_fight(r: FightResult) -> void:
 	phase = Phase.PREP
 	if done == (fights + 1) >> 1:
 		_roll_midnight()
-	if not shop_locked:
+	if opts.no_shop_before_big_fight and fight == fights:
+		last_message = "The traitor struck: no free shop before the big fight."
+	elif not shop_locked:
 		_new_shop()
 
 
@@ -589,6 +603,27 @@ func _place_partner() -> void:
 		_put(u, Zone.BENCH, 0)
 	else:
 		_put(u, spot[0], spot[1])
+
+
+## Units Hired in the day: on the bench at 1 star, using a shop copy; they sell for 0 (GDD §5).
+## They auto-place on the board if there is room, like the partner.
+func _place_hired() -> void:
+	for id: String in opts.hired:
+		var d: UnitData = content.unit_by_id(StringName(id))
+		if d == null or copies_left.get(d.id, 0) <= 0:
+			continue
+		copies_left[d.id] -= 1
+		var u: OwnedUnit = _new_unit(d, 1)
+		u.paid = 0
+		var spot: Array = _auto_spot(d) if opts.auto_place else []
+		if spot.is_empty():
+			var s: int = bench_free_slot()
+			if s < 0:
+				copies_left[d.id] += 1
+				continue
+			spot = [Zone.BENCH, s]
+		_put(u, spot[0], spot[1])
+		_combine_all(d.id)
 
 
 # ================================================================ shop
