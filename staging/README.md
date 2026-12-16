@@ -72,3 +72,6 @@ Jorn's design picks (16 Dec): Isolde = knight_commander_700003.png, Astrid = win
   `sheets/lora_*.jpg`. Leave `apose_91000.png` (the 3D reference shot, in the same folder) out of the dataset.
 - Music: `music_jobs.py` makes ACE-Step 1.5 takes from `tools/audio/prompts.toml` into
   `E:\AI\out\princess\audio\<track>\`. Pick one per track, then `tools/audio/add.py` (docs/pipelines/audio.md).
+- Music takes made (19:25): 6 per loop, 4 per stinger, in `E:\AI\out\princess\audio\<track>\`. ACE-Step
+  returned about twice the asked length (fine for loops: add.py cuts them). Silent takes to skip:
+  night_card_809002, night_lost_808000, night_lost_808003, win_805002.
