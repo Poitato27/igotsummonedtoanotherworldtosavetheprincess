@@ -13,6 +13,7 @@ depends on a chat with an AI.
 | Concept to Blender | Castle buildings, towers, walls, props as sprites in every state | `edit.py studio`, `template3d.py`, `tools/blender/` | [concept-to-blender.md](concept-to-blender.md) |
 | Ambience ("alive" images) | Backgrounds in every time of day and weather, card flavour art, moving torches and banners | `gen.py background/card`, `edit.py time_of_day/weather`, `make_motion_mask.py`, `AliveBackground` | [ambience.md](ambience.md) |
 | Voice lines | Every companion bark and the antagonist, voiced, with lip flap | `tools/voice/` (Qwen3-TTS) | [voice.md](voice.md) |
+| Sound and music | UI, shop and fight sounds, music loops, ambience; stand-ins made from code, better music with ACE-Step 1.5 | `tools/audio/` (`bake.py`, `add.py`), `AudioManager` | [audio.md](audio.md) |
 | Provenance | Seed and workflow log, hand review, shipped-file check | `promote.py`, `check_art.py` | [provenance.md](provenance.md) |
 
 Proposed GDD text for these decisions: [gdd-changes.md](gdd-changes.md).

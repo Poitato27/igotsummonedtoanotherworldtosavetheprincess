@@ -17,6 +17,8 @@ var _effect_row: MenuList.Row
 
 func _ready() -> void:
 	Settings.current().apply_audio()
+	Audio.music("menu")
+	Audio.ambience("amb_day")
 	# The 3D board behind the menu.
 	var backdrop := Board3D.new()
 	add_child(backdrop)

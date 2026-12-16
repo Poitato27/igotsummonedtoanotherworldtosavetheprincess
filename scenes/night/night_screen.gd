@@ -91,6 +91,7 @@ func _ready() -> void:
 	settings.apply_audio()
 	speed = settings.fight_speed
 	_build_hud()
+	add_child(NightSounds.new(self))
 	Input.joy_connection_changed.connect(_on_joy_changed)
 	if continue_save:
 		continue_save = false
