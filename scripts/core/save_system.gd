@@ -25,13 +25,14 @@ static func data_hash(cs: ContentSet) -> int:
 		parts.append("%s|%d|%d|%s|%s" % [u.id, u.cost, u.role, ",".join(traits), ab])
 	for t: TraitData in cs.traits:
 		parts.append("%s|%s|%s|%s|%d" % [t.id, t.tiers, t.bonus_values, t.special_values, t.special])
-	for u: UnitData in cs.enemy_templates + cs.elite_templates:
+	for u: UnitData in cs.enemy_templates + cs.elite_templates + cs.boss_templates:
 		parts.append("%s|%d|%d|%d" % [u.id, u.cost, u.role, u.threat])
 	for e: EnemyTypeData in cs.enemy_types:
 		parts.append("%s|%d|%d|%d|%d|%d" % [e.id, e.health_pm, e.armor_bonus, e.attack_speed_pm, e.early_attack_pm, e.ability_taken_pm])
 	var c: EconomyConfig = cs.config
 	parts.append("%s|%s|%s|%s|%s" % [c.base_health, c.base_attack, c.copies_by_cost, c.shop_odds, c.tonight_by_cost])
 	parts.append("%d|%d|%d|%d|%s|%d|%d|%s|%s" % [c.budget_base, c.budget_per_fight, c.budget_night_per_fight, c.budget_night_add, c.budget_pm_by_night, c.elite_budget_pm, c.boss_budget_pm, c.fights_per_night, c.base_start_level])
+	parts.append("%d|%d|%d|%d|%d|%d|%d" % [c.boss_power_pm, c.boss_share_pm, c.bounty_budget_pm, c.gold_bounty_win, c.bounty_loss_damage, c.gold_boss, c.gold_final_retry])
 	parts.append("%d|%d|%d|%d|%d|%d|%d|%d" % [c.start_gold, c.night_pay, c.gold_per_fight, c.gold_per_win, c.gold_night_survived, c.reroll_price, c.level_up_price, c.castle_health])
 	var ints: Array[int] = []
 	for p: String in parts:

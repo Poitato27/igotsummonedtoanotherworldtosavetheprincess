@@ -32,6 +32,11 @@ var used_events: Array[StringName] = []
 ## Relics picked this run (GDD §4), and the choices waiting at the end of a night (empty = no pick waiting).
 var relics: Array[StringName] = []
 var relic_choices: Array[StringName] = []
+## Extra relic picks waiting (a Bounty win: pick 1 of 2 after the normal pick).
+var extra_relic_picks: int = 0
+## Old Comrades: last night's top trait. War Drums: the picked trait.
+var comrade_trait: StringName = &""
+var war_drums_trait: StringName = &""
 ## Every gold change in the run: [source, amount, where] (where = "night 2" / "day 3"). GDD §3 gold log.
 var gold_log: Array[Array] = []
 ## Bond points per unit when the run started (from the profile), and what this run added.
@@ -42,6 +47,7 @@ var bond_steps: Array[Dictionary] = []
 ## Romance options whose Heart 3 challenge is done (from the profile + this run).
 var heart3_done: Array[StringName] = []
 var fights_won: int = 0
+var bosses_beaten: int = 0
 var nights_survived: int = 0
 var castle_lost_last_night: int = 0
 var won: bool = false
@@ -148,20 +154,41 @@ func night_options() -> NightOptions:
 				o.relic_start_mana += r.value
 			RelicData.Kind.LESS_CASTLE_DAMAGE:
 				o.relic_less_castle_damage += r.value
+			RelicData.Kind.OLD_COMRADES:
+				o.relic_comrade_trait = comrade_trait if night >= 2 else &""
+				o.relic_comrade_cost = r.value
+			RelicData.Kind.WAR_DRUMS:
+				o.relic_war_drums_trait = war_drums_trait
+				o.relic_war_drums_pm = r.value
+			RelicData.Kind.TRAIT_DISCOUNT:
+				o.relic_discount_trait = r.trait_id
+				o.relic_discount = r.value
+	# Bounty (run 4+): only the big fights of nights 1-3.
+	o.bounty_allowed = night <= 3 and effective_run() >= features().bounty_from
 	return o
+
+
+## Copies a Hire gives (Hiring Sergeant: 2).
+func hire_copies() -> int:
+	for id: StringName in relics:
+		var r: RelicData = day_content.relic(id)
+		if r != null and r.kind == RelicData.Kind.HIRING_SERGEANT:
+			return maxi(1, r.value)
+	return 1
 
 
 # ================================================================ relics
 
 ## At the end of nights 1-3: pick 1 of 3 (run 1: 1 of 2 from the 4 simplest). Never one you have.
-func offer_relics() -> void:
+## `extra` = the Bounty pick: 1 of 2, from a new draw.
+func offer_relics(extra: bool = false) -> void:
 	relic_choices.clear()
 	var pool: Array[RelicData] = []
 	for r: RelicData in day_content.relics:
 		if r.enabled and not relics.has(r.id) and (r.run_1 or effective_run() >= 2):
 			pool.append(r)
-	var n: int = 2 if effective_run() <= 1 else 3
-	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.RELICS, night, 0)
+	var n: int = 2 if effective_run() <= 1 or extra else 3
+	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.RELICS, night, 0, 1 if extra else 0)
 	while relic_choices.size() < n and not pool.is_empty():
 		var k: int = rng.bounded(pool.size())
 		relic_choices.append(pool[k].id)
@@ -171,8 +198,21 @@ func offer_relics() -> void:
 func pick_relic(id: StringName) -> bool:
 	if not relic_choices.has(id):
 		return false
-	relics.append(id)
+	var r: RelicData = day_content.relic(id)
+	# War Drums: first the relic, then a trait (the choices become "war_drums:<trait>").
+	if r != null and r.kind == RelicData.Kind.WAR_DRUMS and RelicData.choice_trait(id) == &"":
+		relic_choices.clear()
+		for t: TraitData in content.traits:
+			if t.main_stat != Stat.Kind.NONE and TonightsUnits.active_traits(content.units).has(t.id):
+				relic_choices.append(StringName("%s%s%s" % [r.id, RelicData.TRAIT_SEP, t.id]))
+		return true
+	if r != null and r.kind == RelicData.Kind.WAR_DRUMS:
+		war_drums_trait = RelicData.choice_trait(id)
+	relics.append(RelicData.base_id(id))
 	relic_choices.clear()
+	if extra_relic_picks > 0:
+		extra_relic_picks -= 1
+		offer_relics(true)
 	return true
 
 
@@ -243,6 +283,9 @@ func finish_night(ns: NightState) -> void:
 	for i: int in ns.results.size():
 		if ns.results[i].won():
 			fights_won += 1
+	comrade_trait = ns.last_fight_top_trait()
+	if ns.boss_beaten:
+		bosses_beaten += 1
 	_check_heart3(ns)
 	var gains: Dictionary[StringName, int] = night_bond(ns, ns.results.size())
 	for id: StringName in gains:
@@ -253,9 +296,11 @@ func finish_night(ns: NightState) -> void:
 		return
 	nights_survived += 1
 	if night >= NIGHTS:
-		won = true
+		# Beat the night 4 boss to win the run (with no boss tonight, surviving is enough).
+		won = ns.boss_beaten or ns.boss == null
 		phase = Phase.OVER
 		return
+	extra_relic_picks = 1 if ns.bounty_won else 0
 	offer_relics()
 	night += 1
 	phase = Phase.DAY
@@ -352,7 +397,8 @@ func to_dict() -> Dictionary:
 		"buildings": _sd(buildings), "used_midnight": _sa(used_midnight), "used_night_effects": _sa(used_night_effects), "used_events": _sa(used_events), "relics": _sa(relics), "relic_choices": _sa(relic_choices), "heart3_done": _sa(heart3_done),
 		"gold_log": gold_log, "bonds_start": _sd(bonds_start), "bond_run": _sd(bond_run), "bond_steps": bond_steps,
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
-		"won": won, "night_opts": night_opts,
+		"won": won, "night_opts": night_opts, "bosses_beaten": bosses_beaten,
+		"extra_relic_picks": extra_relic_picks, "comrade_trait": String(comrade_trait), "war_drums_trait": String(war_drums_trait),
 	}
 
 
@@ -386,6 +432,10 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.nights_survived = int(d.get("nights_survived", 0))
 	r.castle_lost_last_night = int(d.get("castle_lost_last_night", 0))
 	r.won = bool(d.get("won", false))
+	r.bosses_beaten = int(d.get("bosses_beaten", 0))
+	r.extra_relic_picks = int(d.get("extra_relic_picks", 0))
+	r.comrade_trait = StringName(str(d.get("comrade_trait", "")))
+	r.war_drums_trait = StringName(str(d.get("war_drums_trait", "")))
 	r.night_opts = d.get("night_opts", {})
 	return r
 

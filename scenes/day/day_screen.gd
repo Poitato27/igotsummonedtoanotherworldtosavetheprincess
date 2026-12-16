@@ -320,7 +320,9 @@ func _pick_relic(i: int) -> void:
 	if i < 0 or i >= run.relic_choices.size():
 		return
 	RunFlow.pick_relic(run.relic_choices[i])
-	stage = Stage.SAVED
+	# War Drums asks for a trait next, and a Bounty win gives one more pick.
+	stage = Stage.RELIC if not run.relic_choices.is_empty() else Stage.SAVED
+	relic_pick = 0
 	_refresh()
 
 
@@ -785,7 +787,7 @@ func _refresh_modal() -> void:
 			_modal_body.text = "[center]A relic is a rule for the rest of the run.[/center]"
 			for k: int in run.relic_choices.size():
 				var rel: RelicData = run.day_content.relic(run.relic_choices[k])
-				var b: Button = _small_button(("▶ " if k == relic_pick else "   ") + "%s: %s" % [rel.display_name, rel.card_text()], func() -> void: relic_pick = k; _pick_relic(k))
+				var b: Button = _small_button(("▶ " if k == relic_pick else "   ") + RelicData.choice_label(rel, run.relic_choices[k], run.content), func() -> void: relic_pick = k; _pick_relic(k))
 				b.icon = UiTheme.icon_sized(rel.icon, 26)
 				b.custom_minimum_size = Vector2(620, 50)
 				b.alignment = HORIZONTAL_ALIGNMENT_LEFT

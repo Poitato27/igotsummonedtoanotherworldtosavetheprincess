@@ -12,6 +12,8 @@ const STAR_SCALE: Array[float] = [1.0, 1.0, 1.12, 1.25]
 const ELITE_SCALE: float = 1.2
 ## Every unit is drawn this much bigger than its file, so units read well from the TFT camera.
 const BOARD_SCALE: float = 1.3
+## Bosses (threat 4) stand out: half again as big as a normal enemy.
+const BOSS_SCALE: float = 1.5
 
 var data: UnitData
 var star: int = 1
@@ -72,7 +74,7 @@ func setup(unit: UnitData, stars: int, is_enemy: bool, enemy_tint: Color = Color
 	if not real_model:
 		_build_stand_in()
 	_build_ring()
-	var s: float = BOARD_SCALE * STAR_SCALE[star] * (ELITE_SCALE if unit.threat > 1 else 1.0)
+	var s: float = BOARD_SCALE * STAR_SCALE[star] * (BOSS_SCALE if unit.threat >= 4 else (ELITE_SCALE if unit.threat > 1 else 1.0))
 	_rig.scale = Vector3.ONE * s
 	top_height *= s
 	set_ghost(is_ghost)

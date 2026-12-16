@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_eff"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_abi"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="3_uni"]
+
+[sub_resource type="Resource" id="E0"]
+script = ExtResource("1_eff")
+kind = 10
+radius = 2
+
+[sub_resource type="Resource" id="E1"]
+script = ExtResource("1_eff")
+kind = 2
+value = 300
+duration_ticks = 80
+
+[sub_resource type="Resource" id="E2"]
+script = ExtResource("1_eff")
+kind = 6
+value = 250
+duration_ticks = 100
+stat = 2
+
+[sub_resource type="Resource" id="A"]
+script = ExtResource("2_abi")
+display_name = "Black Banner"
+text = "Shields the most hurt ally and allies within 2 hexes of it for 300 for 4 s and gives them +25% attack for 5 s."
+target = 2
+effects = Array[ExtResource("1_eff")]([SubResource("E0"), SubResource("E1"), SubResource("E2")])
+
+[resource]
+script = ExtResource("3_uni")
+id = &"lord_malgrave"
+display_name = "Lord Malgrave"
+cost = 5
+role = 1
+ability = SubResource("A")
+is_enemy = true
+threat = 4
+color = Color(0.12, 0.12, 0.16, 1)
+short_name = "LM"

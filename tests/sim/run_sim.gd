@@ -4,6 +4,7 @@
 ##   godot --headless --path . --script res://tests/sim/run_sim.gd -- mode=runs bot=B2 runs=2000 seed=1 part=0/4 out=/tmp/b2_0.csv
 ##   ... mode=d10 cost=3 night=2 level=4 gold=30 runs=2000
 ##   ... mode=d13 cost=1 night=1 level=3 gold=20 partner=gate_warden runs=2000
+##   ... mode=full bot=B2 runs=2000 [plan=0-5] [bounty=1]   (M4: days, relics, bosses)
 ##   ... mode=smoke runs=200   (CI: B0/B1/B2 runs, every 5th one replayed from its saves; exit 1 on any failure)
 ## Try other numbers: cfg.<field>=<int or a,b,c,d>, cfg.odds<level>=a,b,c,d,e.
 ## Options: difficulty=<per mille>, run_number=<n>, trait=<id> (BT(x)). part=i/n plays every n-th seed from i.
@@ -45,6 +46,15 @@ func _init() -> void:
 			for i: int in range(pi, runs, pn):
 				var r: Dictionary = RunSim.play_run(cs, kind, seed0 + i, _i("run_number", 3), false, StringName(_s("partner", "")), StringName(_s("trait", "")), _i("difficulty", 1000))
 				rows.append(_run_row(r))
+		"full":
+			# M4 full runs: days (day plan: plan=<0-5>, default from the seed), relics, bosses, retries.
+			rows.append("seed,bot,trait,difficulty,cfg,partner,won_run,castle,nights,fights_won,fights_lost,reroll_gold,level_ups,wins,plan,relics,bosses_beaten,bosses_fought,retries,gold_end")
+			var dc: DayContent = load("res://data/day_content.tres")
+			for i: int in range(pi, runs, pn):
+				var r: Dictionary = RunSim.play_full_run(cs, dc, _kind(_s("bot", "B2")), seed0 + i, _i("run_number", 3), _i("plan", -1), StringName(_s("partner", "")), _s("bounty", "0") == "1")
+				r["reroll_gold"] = 0
+				r["level_ups"] = 0
+				rows.append(_run_row(r) + ",%s,%s,%d,%d,%d,%d" % [r["plan"], " ".join(PackedStringArray(r["relics"])), r["bosses_beaten"], r["bosses_fought"], r["retries"], r["gold_end"]])
 		"d10", "d13":
 			rows.append("seed,partner,target,cost,night,level,gold,first2,first3,spent3,spent,fights_won")
 			var kind: Bot.Kind = Bot.Kind.FOCUS if mode == "d10" else Bot.Kind.ALL_IN

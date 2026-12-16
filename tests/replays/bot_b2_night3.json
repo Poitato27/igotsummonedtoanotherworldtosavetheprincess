@@ -1,9 +1,9 @@
 {
-	"data_hash": "-8150181115443670200",
+	"data_hash": "-6968512902533985133",
 	"expect": {
 		"castle": 24,
 		"fights": 7,
-		"gold": 21
+		"gold": 24
 	},
 	"log": [
 		{
@@ -141,6 +141,19 @@
 			"t": 0
 		},
 		{
+			"a": "buy",
+			"s": 2,
+			"t": 0
+		},
+		{
+			"a": "move",
+			"fi": 49,
+			"fz": 1,
+			"t": 0,
+			"ti": 1,
+			"tz": 0
+		},
+		{
 			"a": "move",
 			"fi": 0,
 			"fz": 0,
@@ -160,6 +173,17 @@
 		},
 		{
 			"a": "buy",
+			"s": 0,
+			"t": 0
+		},
+		{
+			"a": "sell",
+			"i": 1,
+			"t": 0,
+			"z": 0
+		},
+		{
+			"a": "buy",
 			"s": 3,
 			"t": 0
 		},
@@ -168,12 +192,12 @@
 			"fi": 49,
 			"fz": 1,
 			"t": 0,
-			"ti": 1,
+			"ti": 2,
 			"tz": 0
 		},
 		{
 			"a": "move",
-			"fi": 0,
+			"fi": 1,
 			"fz": 0,
 			"t": 0,
 			"ti": 31,
@@ -181,7 +205,7 @@
 		},
 		{
 			"a": "move",
-			"fi": 0,
+			"fi": 1,
 			"fz": 0,
 			"t": 0,
 			"ti": 30,
@@ -189,7 +213,7 @@
 		},
 		{
 			"a": "move",
-			"fi": 0,
+			"fi": 1,
 			"fz": 0,
 			"t": 0,
 			"ti": 32,
@@ -201,13 +225,8 @@
 			"t": 0
 		},
 		{
-			"a": "buy",
-			"s": 4,
-			"t": 0
-		},
-		{
 			"a": "sell",
-			"i": 1,
+			"i": 2,
 			"t": 0,
 			"z": 0
 		},
@@ -270,19 +289,25 @@
 			"t": 0
 		},
 		{
-			"a": "move",
-			"fi": 53,
-			"fz": 1,
-			"t": 0,
-			"ti": 2,
-			"tz": 0
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 1,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 0,
+			"t": 0
 		},
 		{
 			"a": "move",
-			"fi": 50,
+			"fi": 29,
 			"fz": 1,
 			"t": 0,
-			"ti": 3,
+			"ti": 2,
 			"tz": 0
 		},
 		{
@@ -303,10 +328,10 @@
 		},
 		{
 			"a": "move",
-			"fi": 1,
-			"fz": 0,
+			"fi": 50,
+			"fz": 1,
 			"t": 0,
-			"ti": 29,
+			"ti": 53,
 			"tz": 1
 		},
 		{
@@ -314,7 +339,7 @@
 			"fi": 6,
 			"fz": 0,
 			"t": 0,
-			"ti": 53,
+			"ti": 50,
 			"tz": 1
 		},
 		{
@@ -322,59 +347,12 @@
 			"fi": 4,
 			"fz": 0,
 			"t": 0,
-			"ti": 50,
-			"tz": 1
-		},
-		{
-			"a": "ready",
-			"h": "1121560413571449181",
-			"t": 0
-		},
-		{
-			"a": "buy",
-			"s": 1,
-			"t": 0
-		},
-		{
-			"a": "buy",
-			"s": 0,
-			"t": 0
-		},
-		{
-			"a": "move",
-			"fi": 29,
-			"fz": 1,
-			"t": 0,
-			"ti": 3,
-			"tz": 0
-		},
-		{
-			"a": "move",
-			"fi": 2,
-			"fz": 0,
-			"t": 0,
-			"ti": 53,
-			"tz": 1
-		},
-		{
-			"a": "move",
-			"fi": 2,
-			"fz": 0,
-			"t": 0,
-			"ti": 50,
-			"tz": 1
-		},
-		{
-			"a": "move",
-			"fi": 2,
-			"fz": 0,
-			"t": 0,
 			"ti": 54,
 			"tz": 1
 		},
 		{
 			"a": "ready",
-			"h": "-2349886466978276394",
+			"h": "-5856415711741580557",
 			"t": 0
 		},
 		{
@@ -387,13 +365,47 @@
 			"t": 0
 		},
 		{
+			"a": "move",
+			"fi": 54,
+			"fz": 1,
+			"t": 0,
+			"ti": 4,
+			"tz": 0
+		},
+		{
+			"a": "move",
+			"fi": 3,
+			"fz": 0,
+			"t": 0,
+			"ti": 29,
+			"tz": 1
+		},
+		{
+			"a": "ready",
+			"h": "-7331831940495183125",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 3,
+			"t": 0
+		},
+		{
 			"a": "buy",
 			"s": 4,
 			"t": 0
 		},
 		{
 			"a": "move",
-			"fi": 32,
+			"fi": 49,
+			"fz": 1,
+			"t": 0,
+			"ti": 3,
+			"tz": 0
+		},
+		{
+			"a": "move",
+			"fi": 29,
 			"fz": 1,
 			"t": 0,
 			"ti": 31,
@@ -401,10 +413,26 @@
 		},
 		{
 			"a": "move",
-			"fi": 32,
+			"fi": 29,
 			"fz": 1,
 			"t": 0,
 			"ti": 30,
+			"tz": 1
+		},
+		{
+			"a": "move",
+			"fi": 29,
+			"fz": 1,
+			"t": 0,
+			"ti": 32,
+			"tz": 1
+		},
+		{
+			"a": "move",
+			"fi": 4,
+			"fz": 0,
+			"t": 0,
+			"ti": 54,
 			"tz": 1
 		},
 		{
@@ -415,9 +443,11 @@
 	],
 	"options": {
 		"auto_place": true,
+		"bounty_allowed": false,
 		"castle_health": 24,
 		"difficulty_pm": 1000,
 		"enemy_type": "roll",
+		"final_retry": true,
 		"forced_shops": [],
 		"forced_tonight": [],
 		"free_rerolls": 0,
@@ -429,13 +459,19 @@
 		"no_shop_before_big_fight": false,
 		"partner": "royal_physician",
 		"partner_start_mana": 0,
+		"relic_comrade_cost": 2,
+		"relic_comrade_trait": "",
+		"relic_discount": 0,
+		"relic_discount_trait": "",
 		"relic_less_castle_damage": 0,
 		"relic_names": [],
 		"relic_start_mana": 0,
 		"relic_stats": {},
+		"relic_war_drums_pm": 0,
+		"relic_war_drums_trait": "",
 		"run_number": 3,
 		"run_seed": 4244,
-		"start_gold": 29,
+		"start_gold": 34,
 		"start_level": 5,
 		"tutorial": false,
 		"used_midnight": [
