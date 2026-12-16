@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_type_data.gd" id="1_ike5w"]
+
+[resource]
+script = ExtResource("1_ike5w")
+id = &"engineers"
+display_name = "Engineers"
+style = "Armored siege crews. Hard to wear down."
+counter_tags = Array[StringName]([&"knight"])
+armor_bonus = 15
+color = Color(0.627451, 0.47843137, 0.22745098, 1)

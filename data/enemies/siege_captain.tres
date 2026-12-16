@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1_5v2vl"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="2_ebat2"]
+
+[resource]
+script = ExtResource("2_ebat2")
+id = &"siege_captain"
+display_name = "Siege Captain"
+cost = 4
+role = 1
+is_enemy = true
+threat = 2
+color = Color(0.3529412, 0.101960786, 0.101960786, 1)
+short_name = "SC"

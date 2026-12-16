@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_4m6vb"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_f0md4"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_mf8qu"]
+[ext_resource type="Resource" path="res://data/traits/knight.tres" id="4_x3poi"]
+[ext_resource type="Resource" path="res://data/traits/royal_guard.tres" id="5_vygqe"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="6_ett3i"]
+
+[sub_resource type="Resource" id="Resource_5m0dc"]
+script = ExtResource("1_4m6vb")
+kind = 2
+value = 200
+duration_ticks = 80
+
+[sub_resource type="Resource" id="Resource_27188"]
+script = ExtResource("1_4m6vb")
+kind = 10
+radius = 2
+
+[sub_resource type="Resource" id="Resource_pw3ek"]
+script = ExtResource("1_4m6vb")
+kind = 4
+duration_ticks = 40
+
+[sub_resource type="Resource" id="Resource_d4qn5"]
+script = ExtResource("2_f0md4")
+display_name = "Hold the Line"
+text = "Gets a 200 shield for 4 s and taunts enemies within 2 hexes for 2 s."
+target = 1
+effects = Array[ExtResource("1_4m6vb")]([SubResource("Resource_5m0dc"), SubResource("Resource_27188"), SubResource("Resource_pw3ek")])
+
+[resource]
+script = ExtResource("6_ett3i")
+id = &"gate_warden"
+display_name = "Gate Warden"
+cost = 2
+role = 1
+origin = ExtResource("5_vygqe")
+classes = Array[ExtResource("3_mf8qu")]([ExtResource("4_x3poi")])
+ability = SubResource("Resource_d4qn5")
+color = Color(0.37254903, 0.49803922, 0.65882355, 1)
+short_name = "GW"

@@ -1,0 +1,37 @@
+# GUT tests + the sim speed gate, on Linux and Windows.
+# The locked fight hash test (tests/unit/test_determinism.gd) runs on both, so a fight that plays out
+# differently on Windows and Linux fails CI (GDD §8b test 1).
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            zip: Godot_v4.8-stable_linux.x86_64.zip
+            bin: Godot_v4.8-stable_linux.x86_64
+          - os: windows-latest
+            zip: Godot_v4.8-stable_win64.exe.zip
+            bin: Godot_v4.8-stable_win64_console.exe
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Godot 4.8
+        run: |
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/4.8-stable/${{ matrix.zip }}"
+          unzip -q godot.zip -d godot
+          echo "GODOT=$PWD/godot/${{ matrix.bin }}" >> "$GITHUB_ENV"
+      - name: GUT tests
+        run: tests/run_tests.sh
+      - name: Sim speed gate
+        run: |
+          "$GODOT" --headless --path . --script res://tests/sim/speed_gate.gd -- fights=200

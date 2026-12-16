@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1_7l5au"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="2_t48l0"]
+
+[resource]
+script = ExtResource("2_t48l0")
+id = &"veteran"
+display_name = "Veteran"
+cost = 3
+role = 4
+is_enemy = true
+color = Color(0.47843137, 0.16470589, 0.16470589, 1)
+short_name = "Vt"
