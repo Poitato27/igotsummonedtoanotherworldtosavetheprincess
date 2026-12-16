@@ -49,7 +49,7 @@ def load_lines(path: Path = LINES) -> list[dict[str, str]]:
 
 def save_lines(rows: list[dict[str, str]], path: Path = LINES) -> None:
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
         w.writeheader()
         for r in rows:
             w.writerow({c: r.get(c, "") for c in COLUMNS})
