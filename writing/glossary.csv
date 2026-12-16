@@ -20,18 +20,15 @@ Heart 3 challenge,Win any fight with her on the board and 3 other different unit
 Hire,Day shop: a unit from tonight's units waits on your bench at 1 star. Costs unit cost + 3.
 Level Up,"In prep, once a night: pay 6 gold for +1 level right now. More level, more units."
 Heal Castle,Day shop: +6 castle health. Never above max.
-Repair,"In prep, fix the gate or a tower under the cursor. 2 gold per 25% health."
 Tonight's units,"The 18 units the shop sells tonight, 17 with a partner."
 Enemy type,Tonight's enemy army. It shows what they attack first.
 Big fight,"The last fight of a night: an elite on nights 1 and 3, a boss on nights 2 and 4."
 Bounty,Make a big fight on nights 1 to 3 harder. Win: +8 gold and an extra relic pick.
-Towers and gate,"The castle pieces on your board. If the gate falls, you lose the fight."
 Already +1 tonight,"This trait already got +1 from another bonus tonight, so this one does nothing."
 Shop chance,Open it from the level badge. It shows the shop odds and copies left.
 Good pick,This shop unit shares a trait with 2 or more units on your board.
 New this run,A card at the start of a run. It shows the new things you can use now.
 Run saved,Your run is saved after each night's relic pick. A good place to stop.
-Gate in danger,The next wave has 2 or more Raiders and your gate is under 75% health.
 Tonight:,Each day shop row says what that buy does for you tonight.
 Gold log,"Every gold change and where it came from: Gold in, Spent at night, Spent in the day."
 Bench sold,"When the night ends, units on your bench sell for full price."
@@ -39,8 +36,6 @@ Unlock Points,"Points you earn each run. Spend them to unlock units, relics, bui
 Difficulty,Harder settings after your first win. Each level adds one new hard rule.
 Easy,"Castle health 60 instead of 40, but you get fewer Unlock Points."
 Treasury,"Building: more night pay. 8 gold becomes 13, then 18."
-Gate (building),Building: the gate gets +500 health. Level 2 hurts enemies next to it.
-Towers (building),Building: towers deal more damage and get more health.
 Market,"Building: after the Midnight Bonus, your first reroll each fight is free."
 Collector,Starting perk: relic picks show 4 choices instead of 3.
 Day shop,"Where you spend gold in the day: buildings, Hire, Hang Out and more."
@@ -51,10 +46,10 @@ Archer,Class. Long range. Their attacks get faster as the fight goes on.
 Mage,Class. Strong spells and more mana.
 Cleric,Class. Heals and shields your units.
 Rogue,Class. Jumps to the enemy back line and lands critical hits.
-Royal Guard,Origin. Gets a bonus when next to the gate.
+Royal Guard,Origin. Royal Guard units get more health.
 Elven,Origin. Can dodge attacks.
 Order of the Flame,Origin. Sets enemies on fire for burn damage.
-Raiders,Enemy type. Fast riders who attack the gate first.
-Engineers,Enemy type. Siege crews who attack your towers first.
+Raiders,Enemy type. Fast riders who hit hard early.
+Engineers,Enemy type. Armored siege crews. Slow and tough.
 Ambushers,Enemy type. They jump to your ranged units first.
 Shieldwall,Enemy type. Heavy shields that shrug off magic. No special target.

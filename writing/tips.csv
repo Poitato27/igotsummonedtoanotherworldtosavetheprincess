@@ -2,12 +2,9 @@ id,text
 buying,Press A to buy a unit. X rerolls the shop for 2 gold.
 combining,Buy 3 copies of the same unit and they combine into 2 stars.
 placing,"Press A to pick up a unit, move it, then A to place it."
-gate,"Guard the gate! If it falls, you lose the fight right away."
-towers,Your two towers shoot enemies for you. They can't be moved.
 midnight_bonus,Midnight Bonus: a free gift halfway through the night. Press A to keep it.
 night_effect,Tonight's Night Effect makes one trait stronger. Press View to see traits.
 level_up,Press L2 to Level Up: 6 gold for one more unit on the board.
-repair,Put the cursor on the gate or a tower and press A to Repair.
 hire,Press A on a unit to Hire it. It waits on tonight's bench.
 hang_out,Press Y to Hang Out: +6 bond with that unit.
 bond_bar,Win fights with a unit on the board to fill its bond bar.

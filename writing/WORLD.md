@@ -7,6 +7,7 @@ Cast details (names, ages, looks, bios) are in [roster.csv](roster.csv). GDD §7
 
 - **Greywall** is an old stone castle on a hill. It guards the **river road** to the capital of the kingdom of **Aldmere**.
 - Below the castle is the market town of **Millbrook**. East of it are the cold lands of **Eastmarch** (the Winter Duchess's home). West are the **Elven woods**.
+- Fights are plain autobattler fights (no gate or towers on the board, Jorn 16 Dec). The castle is the day-phase home and the story's setting. Its places are fine in chats and lines; just never make a fight about defending the gate or towers.
 - Inside the walls: the gate, two towers, the chapel, the sick hall, the old library, the barracks, the treasury and a very busy kitchen.
 
 ## You (the player)
@@ -18,7 +19,7 @@ Cast details (names, ages, looks, bios) are in [roster.csv](roster.csv). GDD §7
 ## The enemy
 
 - **Lord Malgrave** (52), a cold, patient warlord from beyond the river. He wants Greywall because whoever holds it holds the road to the capital. He never shouts. He thinks he has already won.
-- His army has four parts (the **enemy types**): **Raiders** (fast riders who go for the gate), **Engineers** (siege crews who go for the towers), **Ambushers** (jumpers who go for your back line) and the **Shieldwall** (heavy shields that shrug off magic).
+- His army has four parts (the **enemy types**): **Raiders** (fast riders who hit hard early), **Engineers** (slow, armored siege crews), **Ambushers** (jumpers who go for your back line) and the **Shieldwall** (heavy shields that shrug off magic).
 - **Bosses:** night 2 sends one of his two champions: **Brannoc the Ram** (a huge siege knight with a ram-headed hammer) or **Vex the Night Hunter** (a fast, sneering archer who hunts officers). Night 4 is **Lord Malgrave himself**, in black armor on a grey horse.
 - Malgrave's lines are cold and polite. He taunts the castle, never threatens anyone with sexual or cruel harm, and never mentions captives.
 

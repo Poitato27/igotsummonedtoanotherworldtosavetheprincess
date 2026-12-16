@@ -36,7 +36,7 @@ Ram** or **Vex the Night Hunter**, night 4 is **Lord Malgrave** himself.
 
 ## §7 "Lines": exact voiced keys (replaces the per-option count sentence)
 
-Per romance option 28 voiced lines: dawn 9 (3 per set), end of night 6, Hang Out 6, "the gate fell" 1, run end 2,
+Per romance option 28 voiced lines: dawn 9 (3 per set), end of night 6, Hang Out 6, "we lost a fight" 1, run end 2,
 A Quiet Word 2, An Old Friend 2. Keys are in `tools/voice/bark_keys.toml`. Enemy leader: 3 boss lines + 8 Heart 3
 lines (11).
 
@@ -49,3 +49,22 @@ hearts 1-2 are a talk and a first kiss, heart 3 is the first night together.
 ## §9 "Voice": ages
 
 Voice descriptions use the GDD ages (the old pipeline file had 34 / 29 / 38 for #1-#3; now 31 / 27 / 33).
+
+## No gate or towers in fights (Jorn, 16 Dec): writing changes and proposed rules
+
+Fights are plain TFT now. The castle is only the day phase and the story setting, so castle places (the gate,
+the north tower, the walls) stay in chats as places, but no text says a fight is about the gate or towers.
+Changed in this PR, with proposed GDD text where a rule had to change:
+
+- **Voiced line** "the gate fell" becomes **"we lost a fight"** (key `fight_lost`), played when a fight is lost.
+- **Knight-Commander pitch (§7):** "She holds the front line, and expects you to hold it too."
+- **Royal Guard (§4 traits):** "Bonus next to the gate" becomes **"More health"** (its main stat is already Health).
+- **Enemy types (§4):** targets gone. Raiders = fast, hit hard early; Engineers = slow, armored; Ambushers =
+  jump to your back line (unchanged); Shieldwall = resists magic (unchanged). Their `counter_tags` need a recheck.
+- **Run-1 relics (§4):** Gate Banner, Burning Pitch, Arrow Slits and Stonemasons are replaced by
+  **Battle Standard** (units +10% health), **Whetstones** (units +10% attack damage), **Mana Crystals** (units
+  start every fight with +10 mana) and **Old Bell** (a lost fight costs 1 less castle health, min 1).
+- **Midnight Bonus (§4):** Fix the Walls becomes **Armory**: your units deal +10% attack damage tonight.
+- **Traitor in the Walls (§5):** ignoring it now risks "50% chance: no free shop before tonight's big fight".
+- **Removed text:** Repair, Gate in danger, Towers and gate, the Gate and Towers buildings (glossary, tips and
+  New this run). Run 4 now has nothing new; proposal: move Bounty from run 5 to run 4.

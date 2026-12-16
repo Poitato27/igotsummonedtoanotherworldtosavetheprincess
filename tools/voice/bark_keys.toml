@@ -3,7 +3,7 @@
 # scaffold.py adds missing rows (empty text) to lines.csv from this file, so writing starts from the full list.
 #
 # Per romance option: 28 voiced lines (GDD max 45, each max 12 words):
-#   dawn 9 (3 per set), end of night 6 (2 per set), Hang Out 6 (2 per set), the gate fell 1,
+#   dawn 9 (3 per set), end of night 6 (2 per set), Hang Out 6 (2 per set), a lost fight 1,
 #   run end 2 (won, lost), A Quiet Word 2 (openers), An Old Friend 2 (openers).
 # Sets by heart level: a = hearts 0-1, b = hearts 2-3, c = hearts 4-5. A line doesn't repeat until every line
 # of that kind in her set has played.
@@ -18,7 +18,7 @@ keys = [
   "dawn_a_1", "dawn_a_2", "dawn_a_3", "dawn_b_1", "dawn_b_2", "dawn_b_3", "dawn_c_1", "dawn_c_2", "dawn_c_3",
   "night_end_a_1", "night_end_a_2", "night_end_b_1", "night_end_b_2", "night_end_c_1", "night_end_c_2",
   "hang_out_a_1", "hang_out_a_2", "hang_out_b_1", "hang_out_b_2", "hang_out_c_1", "hang_out_c_2",
-  "gate_fell", "run_won", "run_lost",
+  "fight_lost", "run_won", "run_lost",
   "quiet_word_1", "quiet_word_2", "old_friend_1", "old_friend_2",
 ]
 
@@ -32,7 +32,7 @@ night_end_c = "End of night, hearts 4-5. After the night's last fight."
 hang_out_a = "Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
 hang_out_b = "Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
 hang_out_c = "Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
-gate_fell = "The gate fell: the fight is lost right away. Shared by all sets."
+fight_lost = "A fight was lost and the castle took damage. Shared by all sets."
 run_won = "Run end: the night 4 boss is beaten, the siege is broken."
 run_lost = "Run end: the castle fell. Keeps all bond."
 quiet_word = "A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."

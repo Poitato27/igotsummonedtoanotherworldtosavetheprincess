@@ -2,7 +2,7 @@
 
 lines.csv (the script, edited by hand or in a spreadsheet; UTF-8, comma separated) has the columns
   speaker   one per romance option (KNIGHT_COMMANDER ... WINTER_DUCHESS) and ENEMY_LEADER (voices.json)
-  key       the bark key the game asks for (bark_keys.toml), e.g. dawn_a_1, gate_fell
+  key       the bark key the game asks for (bark_keys.toml), e.g. dawn_a_1, fight_lost
   text      what the subtitle shows. Empty = not written yet (skipped by bake.py, reported by check.py)
   tone      calm, warm, teasing, determined, worried, triumphant, sad, flustered, menace (voices.json _tones)
   say       optional: how to say it when the spelling misleads the model (e.g. "Kay-lith" for a name)

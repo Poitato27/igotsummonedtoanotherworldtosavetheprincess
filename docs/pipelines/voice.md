@@ -58,7 +58,7 @@ sentences. Spell numbers as words. Punctuation is direction: a comma is a small 
 an exclamation mark raises energy. Names the model mispronounces go in `say` ("Ser Aldric" -> "Sir All-drick").
 
 The line list is `bark_keys.toml`, from GDD v1.5 §7: per romance option 28 lines in 3 sets by heart level
-(a = hearts 0-1, b = 2-3, c = 4-5): dawn 9, end of night 6, Hang Out 6, plus "the gate fell" 1, run end 2,
+(a = hearts 0-1, b = 2-3, c = 4-5): dawn 9, end of night 6, Hang Out 6, plus "we lost a fight" 1, run end 2,
 A Quiet Word 2 and An Old Friend 2 (openers). The enemy leader (Lord Malgrave) speaks before each of the 3 bosses
 and once after each romance option's Heart 3. Every voiced line is max 12 words. Chats, Quiet Word worries and
 scenes are text and live in `writing/` (see [writing/README.md](../../writing/README.md)).

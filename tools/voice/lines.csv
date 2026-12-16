@@ -1,11 +1,11 @@
 speaker,key,text,tone,say,context
-KNIGHT_COMMANDER,dawn_a_1,"Morning, my lord. The gate held. Let us buy wisely.",calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,dawn_a_1,"Morning, my lord. We held. Let us buy wisely.",calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
 KNIGHT_COMMANDER,dawn_a_2,Sun is up. Soldiers are fed. What do you need?,calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
 KNIGHT_COMMANDER,dawn_a_3,I checked the gate bar. Three times. We can begin.,determined,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
 KNIGHT_COMMANDER,dawn_b_1,Good morning. I saved you the end of the bread.,warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
 KNIGHT_COMMANDER,dawn_b_2,"You look tired, my lord. Sit. I will bring tea.",warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
 KNIGHT_COMMANDER,dawn_b_3,I slept well. That has not happened in years.,teasing,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
-KNIGHT_COMMANDER,dawn_c_1,"Morning, love. The gate is fine. I am better.",warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,dawn_c_1,"Morning, love. The castle is fine. I am better.",warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
 KNIGHT_COMMANDER,dawn_c_2,Fourth check is yours today. Do not forget.,teasing,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
 KNIGHT_COMMANDER,dawn_c_3,Wake up slowly. The war can wait one minute.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
 KNIGHT_COMMANDER,night_end_a_1,The night is over. Count the wounded. Then rest.,calm,,"End of night, hearts 0-1. After the night's last fight."
@@ -20,7 +20,7 @@ KNIGHT_COMMANDER,hang_out_b_1,I did not look at a report all day. Shocking.,teas
 KNIGHT_COMMANDER,hang_out_b_2,Thank you for today. I will fight better tonight.,warm,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
 KNIGHT_COMMANDER,hang_out_c_1,A whole day with you. The gate can be jealous.,teasing,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
 KNIGHT_COMMANDER,hang_out_c_2,"I am rested, love. Tonight they meet a wall.",determined,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
-KNIGHT_COMMANDER,gate_fell,"The gate is down! Fall back to me, now!",worried,,The gate fell: the fight is lost right away. Shared by all sets.
+KNIGHT_COMMANDER,fight_lost,We lost that one. Hold the line. Next fight.,determined,,A fight was lost and the castle took damage. Shared by all sets.
 KNIGHT_COMMANDER,run_won,"The siege is broken. We held, my lord. Together.",triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
 KNIGHT_COMMANDER,run_lost,Greywall fell. We stand up again. We try again.,sad,,Run end: the castle fell. Keeps all bond.
 KNIGHT_COMMANDER,quiet_word_1,"My lord. A moment, at the gate. Just us.",calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
@@ -48,7 +48,7 @@ COURT_MAGE,hang_out_b_1,I feel rested. My fire feels lighter too.,warm,,"Hang Ou
 COURT_MAGE,hang_out_b_2,You read a whole page today. I am so proud.,teasing,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
 COURT_MAGE,hang_out_c_1,Best day this year. Tonight I burn bright for you.,determined,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
 COURT_MAGE,hang_out_c_2,"No books today, only you. Shocking. Do it again.",warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
-COURT_MAGE,gate_fell,"The gate! Get back, I will cover you!",worried,,The gate fell: the fight is lost right away. Shared by all sets.
+COURT_MAGE,fight_lost,We lost that one. Fine. I am taking notes.,worried,,A fight was lost and the castle took damage. Shared by all sets.
 COURT_MAGE,run_won,We did it! Malgrave lost! I am writing this down!,triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
 COURT_MAGE,run_lost,We lost the castle. Not each other. We try again.,sad,,Run end: the castle fell. Keeps all bond.
 COURT_MAGE,quiet_word_1,"My lord, a moment? Away from the noise, please.",worried,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
@@ -76,7 +76,7 @@ MERC_CAPTAIN,hang_out_b_1,Best day in years. Don't let it go to your head.,teasi
 MERC_CAPTAIN,hang_out_b_2,You make me laugh too loud. Crew's starting to talk.,flustered,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
 MERC_CAPTAIN,hang_out_c_1,A whole day with you. Richest I've ever felt.,warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
 MERC_CAPTAIN,hang_out_c_2,"Same time tomorrow, love? I'll bring the bread.",warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
-MERC_CAPTAIN,gate_fell,"Gate's down! Fall back to me, my lord. Now!",worried,,The gate fell: the fight is lost right away. Shared by all sets.
+MERC_CAPTAIN,fight_lost,Lost that one. Shake it off. Next fight pays.,determined,,A fight was lost and the castle took damage. Shared by all sets.
 MERC_CAPTAIN,run_won,"We broke them! Greywall stands! Ha! Kiss me, my lord.",triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
 MERC_CAPTAIN,run_lost,We lost the castle. Not each other. We'll try again.,sad,,Run end: the castle fell. Keeps all bond.
 MERC_CAPTAIN,quiet_word_1,My lord. A quiet word? No crew. Just us.,calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
@@ -104,7 +104,7 @@ ROYAL_PHYSICIAN,hang_out_b_1,"I laughed so much today. Doctor's orders, I think.
 ROYAL_PHYSICIAN,hang_out_b_2,You made me forget the sick hall for an hour. Shocking.,flustered,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
 ROYAL_PHYSICIAN,hang_out_c_1,A day with you heals more than my light does.,warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
 ROYAL_PHYSICIAN,hang_out_c_2,I took the day off for you. Never tell anyone.,teasing,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
-ROYAL_PHYSICIAN,gate_fell,"The gate is down! Behind me, my lord. Quickly!",worried,,The gate fell: the fight is lost right away. Shared by all sets.
+ROYAL_PHYSICIAN,fight_lost,We lost that fight. Breathe. Then we try again.,worried,,A fight was lost and the castle took damage. Shared by all sets.
 ROYAL_PHYSICIAN,run_won,"We won! Everyone lives! Oh, come here, my lord!",triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
 ROYAL_PHYSICIAN,run_lost,We lost Greywall. But we are alive. We will try again.,sad,,Run end: the castle fell. Keeps all bond.
 ROYAL_PHYSICIAN,quiet_word_1,"My lord, may I have a moment? Sit down, please.",calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
@@ -132,7 +132,7 @@ FLAME_SPELLBLADE,hang_out_b_1,You lost at cards on purpose. I saw. I liked it.,f
 FLAME_SPELLBLADE,hang_out_b_2,A whole day with you. My fire feels brighter.,warm,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
 FLAME_SPELLBLADE,hang_out_c_1,"No crowd, no count, just us. Best day this week.",warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
 FLAME_SPELLBLADE,hang_out_c_2,I did not show off once today. You noticed? Ha!,teasing,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
-FLAME_SPELLBLADE,gate_fell,"The gate is down! Fall back to me, now!",worried,,The gate fell: the fight is lost right away. Shared by all sets.
+FLAME_SPELLBLADE,fight_lost,Lost? Me? Fine. The next one is mine.,determined,,A fight was lost and the castle took damage. Shared by all sets.
 FLAME_SPELLBLADE,run_won,The siege is broken! That is the best win of my life!,triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
 FLAME_SPELLBLADE,run_lost,We lost. I hate losing. So we try again. Together.,sad,,Run end: the castle fell. Keeps all bond.
 FLAME_SPELLBLADE,quiet_word_1,"My lord, a moment? No crowd. Just you.",calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
@@ -148,7 +148,7 @@ GATE_WARDEN,dawn_b_3,I painted a new rune. It is a small tower.,warm,,"Dawn line
 GATE_WARDEN,dawn_c_1,"Good morning, love. I wrote you a line.",warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
 GATE_WARDEN,dawn_c_2,The keys sound happy today. So am I.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
 GATE_WARDEN,dawn_c_3,Another dawn with you. I will not forget it.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
-GATE_WARDEN,night_end_a_1,"The gate held. Good night, my lord.",calm,,"End of night, hearts 0-1. After the night's last fight."
+GATE_WARDEN,night_end_a_1,"We held. Good night, my lord.",calm,,"End of night, hearts 0-1. After the night's last fight."
 GATE_WARDEN,night_end_a_2,That was close. I am fine. Rest well.,worried,,"End of night, hearts 0-1. After the night's last fight."
 GATE_WARDEN,night_end_b_1,We held. I kept the tower bolt. For luck.,warm,,"End of night, hearts 2-3. After the night's last fight."
 GATE_WARDEN,night_end_b_2,Hard night. Stay a little? Just a little.,flustered,,"End of night, hearts 2-3. After the night's last fight."
@@ -160,7 +160,7 @@ GATE_WARDEN,hang_out_b_1,I showed you the old stairs. Nobody knows them.,warm,,"
 GATE_WARDEN,hang_out_b_2,I dropped my keys twice today. Your fault.,teasing,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
 GATE_WARDEN,hang_out_c_1,A whole day. I will write it down tonight.,warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
 GATE_WARDEN,hang_out_c_2,You made me laugh out loud. On the wall.,teasing,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
-GATE_WARDEN,gate_fell,"The gate is gone! Get back, my lord!",worried,,The gate fell: the fight is lost right away. Shared by all sets.
+GATE_WARDEN,fight_lost,We lost that one. I am still here.,worried,,A fight was lost and the castle took damage. Shared by all sets.
 GATE_WARDEN,run_won,The siege is over. We kept the gate. We kept everything.,triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
 GATE_WARDEN,run_lost,The walls fell. Not us. We will try again.,sad,,Run end: the castle fell. Keeps all bond.
 GATE_WARDEN,quiet_word_1,My lord? Do you have a moment?,worried,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
@@ -188,7 +188,7 @@ WILDFIRE_SCOUT,hang_out_b_1,Best day in weeks. You are good company outside.,war
 WILDFIRE_SCOUT,hang_out_b_2,You got mud on your boots. I am very proud.,teasing,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
 WILDFIRE_SCOUT,hang_out_c_1,"A whole day with you, my lord. My fire feels calm.",warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
 WILDFIRE_SCOUT,hang_out_c_2,Same tree next time? I carved our mark on it.,flustered,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
-WILDFIRE_SCOUT,gate_fell,"The gate is down! Fall back to the towers, now!",worried,,The gate fell: the fight is lost right away. Shared by all sets.
+WILDFIRE_SCOUT,fight_lost,"Ouch. We lost that one. Next one, we run faster.",worried,,A fight was lost and the castle took damage. Shared by all sets.
 WILDFIRE_SCOUT,run_won,"We did it! Open the gates, I am going for a run!",triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
 WILDFIRE_SCOUT,run_lost,We lost the box. Not us. We will try again.,sad,,Run end: the castle fell. Keeps all bond.
 WILDFIRE_SCOUT,quiet_word_1,My lord? Got a moment? Just you and me.,calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
@@ -216,7 +216,7 @@ WINTER_DUCHESS,hang_out_b_1,I laughed today. Twice. My court would faint.,teasin
 WINTER_DUCHESS,hang_out_b_2,A day without counting. I should do that more.,warm,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
 WINTER_DUCHESS,hang_out_c_1,"I did not want today to end. Strange, for me.",warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
 WINTER_DUCHESS,hang_out_c_2,You held my hand in the market. People saw. Good.,flustered,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
-WINTER_DUCHESS,gate_fell,"The gate has fallen! To me, everyone! Hold the line!",worried,,The gate fell: the fight is lost right away. Shared by all sets.
+WINTER_DUCHESS,fight_lost,A loss. Noted. We will not repeat it.,determined,,A fight was lost and the castle took damage. Shared by all sets.
 WINTER_DUCHESS,run_won,The siege is broken. Eastmarch is safe. Greywall is safe.,triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
 WINTER_DUCHESS,run_lost,Greywall has fallen. But not us. We will return.,sad,,Run end: the castle fell. Keeps all bond.
 WINTER_DUCHESS,quiet_word_1,My lord. May I have a quiet word with you?,calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."

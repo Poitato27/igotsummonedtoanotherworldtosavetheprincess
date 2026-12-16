@@ -15,9 +15,9 @@ style bible every writer follows.
 | [relics.csv](relics.csv) | Relic cards (the 10 named in the GDD) | 10 |
 | [enemies.csv](enemies.csv) | Enemy types and the 3 bosses | 7 |
 | [hang_out_pool.csv](hang_out_pool.csv) | Normal-unit Hang Out lines, 2 per class | 10 |
-| [glossary.csv](glossary.csv) | Player-facing glossary (every "Shown = yes" term, traits, enemy types) | 59 |
-| [tips.csv](tips.csv) | One-line first-time tips | 23 |
-| [new_this_run.csv](new_this_run.csv) | "New this run" card lines for runs 2-5 | 8 |
+| [glossary.csv](glossary.csv) | Player-facing glossary (every "Shown = yes" term, traits, enemy types) | 54 |
+| [tips.csv](tips.csv) | One-line first-time tips | 20 |
+| [new_this_run.csv](new_this_run.csv) | "New this run" card lines for runs 2-5 | 5 |
 | [story.csv](story.csv) | First-run intro, run won and run lost text | 9 |
 
 **Voiced lines** (partner short lines and the enemy leader) are in `tools/voice/lines.csv`, because the voice batch

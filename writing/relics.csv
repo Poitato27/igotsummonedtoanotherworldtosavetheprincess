@@ -1,8 +1,8 @@
 id,name,card_text
-gate_banner,Gate Banner,The gate has +20% health.
-burning_pitch,Burning Pitch,Enemies hit by your towers burn for 2 seconds.
-arrow_slits,Arrow Slits,Your towers shoot 1 hex farther: +1 range.
-stonemasons,Stonemasons,"Between fights, towers and gate heal 50% instead of 25%."
+battle_standard,Battle Standard,Your units have +10% health.
+whetstones,Whetstones,Your units deal +10% attack damage.
+mana_crystals,Mana Crystals,Your units start every fight with +10 mana.
+old_bell,Old Bell,"When you lose a fight, the castle takes 1 less damage (min 1)."
 old_comrades,Old Comrades,Each night starts with a free 1-star 2-cost unit of the trait you used most in last night's final fight.
 war_drums,War Drums,Pick a trait. It gets +15% of its main stat for the rest of the run.
 field_medic,Field Medic,Each Cleric's first heal in every fight is doubled.
