@@ -15,6 +15,9 @@ var cfg: EconomyConfig
 var dcfg: DayConfig
 
 var run_seed: int = 1
+## Night 1 of run 1 has a fixed seed, so every first-time player gets the same gentle first night
+## (a locked replay test per romance option checks it).
+const RUN1_NIGHT1_SEED: int = 20261216
 var run_number: int = 1
 var veteran_start: bool = false
 var partner: StringName = &"knight_commander"
@@ -124,7 +127,8 @@ func dawn_heal() -> int:
 ## The base options for tonight; the day adds its buys (DayState.night_options).
 func night_options() -> NightOptions:
 	var o := NightOptions.new()
-	o.run_seed = run_seed
+	# Run 1, night 1 always plays the same (GDD §7 "First run"): fixed seed, Shieldwall enemies.
+	o.run_seed = RUN1_NIGHT1_SEED if night == 1 and effective_run() == 1 else run_seed
 	o.night = night
 	o.run_number = effective_run()
 	o.start_level = start_level()

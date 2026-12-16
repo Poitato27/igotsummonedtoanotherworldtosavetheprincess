@@ -1,12 +1,12 @@
 id,text
-buying,Press A to buy a unit. X rerolls the shop for 2 gold.
+buying,Press {A} to buy a unit. {X} rerolls the shop for 2 gold.
 combining,Buy 3 copies of the same unit and they combine into 2 stars.
-placing,"Press A to pick up a unit, move it, then A to place it."
-midnight_bonus,Midnight Bonus: a free gift halfway through the night. Press A to keep it.
-night_effect,Tonight's Night Effect makes one trait stronger. Press View to see traits.
-level_up,Press L2 to Level Up: 6 gold for one more unit on the board.
-hire,Press A on a unit to Hire it. It waits on tonight's bench.
-hang_out,Press Y to Hang Out: +6 bond with that unit.
+placing,"Press {A} to pick up a unit, move it, then {A} to place it."
+midnight_bonus,Midnight Bonus: a free gift halfway through the night. Press {A} to keep it.
+night_effect,Tonight's Night Effect makes one trait stronger. Press {View} to see traits.
+level_up,Press {L2} to Level Up: 6 gold for one more unit on the board.
+hire,Press {A} on a unit to Hire it. It waits on tonight's bench.
+hang_out,Press {Y} to Hang Out: +6 bond with that unit.
 bond_bar,Win fights with a unit on the board to fill its bond bar.
 hearts,A full heart unlocks a chat and a scene at the next dawn.
 heart3_challenge,Heart 3: win with her plus 3 other units of her Heart 3 trait.
@@ -14,7 +14,7 @@ partner,Your partner stays every night and earns double bond.
 rested,Rested: your partner starts every fight tonight with +20 mana.
 scout,"Scout shows every wave tonight, including the big fight."
 heal_castle,Heal Castle gives +6 castle health. At 0 the run is over.
-buildings,Buildings last the whole run. Press L1 or R1 to switch tabs.
+buildings,Buildings last the whole run. Press {L1} or {R1} to switch tabs.
 relic_pick,Pick one relic. Its rule lasts for the rest of the run.
 bounty,Bounty makes the big fight harder. Win it for +8 gold and a relic.
 unlock_points,Unlock Points stay after the run. Spend them on new units and perks.
