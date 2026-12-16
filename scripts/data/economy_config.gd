@@ -57,6 +57,17 @@ extends Resource
 @export var elite_budget_pm: int = 1400
 @export var boss_budget_pm: int = 1500
 @export var max_enemies_over_level: int = 2
+## The boss takes this share of a boss fight's final budget (GDD §3: 40%); the rest buys normal enemies.
+@export var boss_share_pm: int = 400
+## Boss stat scale on top of sqrt(value / 5) (per mille; tuned by the D9 boss sim).
+@export var boss_power_pm: int = 1000
+## Bounty (GDD §3, from run 4): big-fight budget x1.25; win +8 gold; loss +3 castle damage.
+@export var bounty_budget_pm: int = 1250
+@export var gold_bounty_win: int = 8
+@export var bounty_loss_damage: int = 3
+## Boss beaten +5 gold; a final-boss retry gives +10 gold (GDD §3).
+@export var gold_boss: int = 5
+@export var gold_final_retry: int = 10
 ## Night tune on top of the table (per mille, nights 1-4), before the add-ons. Set by the M2b D9 sim
 ## (docs/m2b): data/config/economy.tres uses 1000 / 1120 / 1100 / 1000 with the M2b formula.
 ## Budget formula parts (see budget_raw).

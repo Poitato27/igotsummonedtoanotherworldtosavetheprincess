@@ -37,6 +37,7 @@ func test_budget_table_matches_gdd() -> void:
 func test_budget_order_adds_partner_then_multiplies() -> void:
 	var c: EconomyConfig = _cfg().duplicate()
 	c.budget_pm_by_night = PackedInt32Array([1000, 1000, 1000, 1000])
+	c.bounty_budget_pm = 1250   # this test checks the order, not the live Bounty number
 	var inp := WaveGenerator.BudgetInputs.new()
 	assert_eq(WaveGenerator.final_budget(c, 1, 1, WaveGenerator.FightKind.NORMAL, inp), 4)
 	inp.partner_star = 2

@@ -1,9 +1,9 @@
 {
-	"data_hash": "-1123438215078060049",
+	"data_hash": "-4278020641027589507",
 	"expect": {
-		"castle": 9,
+		"castle": 0,
 		"fights": 7,
-		"gold": 30
+		"gold": 23
 	},
 	"log": [
 		{
@@ -333,25 +333,32 @@
 		},
 		{
 			"a": "ready",
-			"h": "-1259234388667877363",
+			"h": "8634561861651472429",
 			"t": 0
 		}
 	],
 	"options": {
 		"auto_place": true,
+		"bounty_allowed": false,
 		"castle_health": 22,
 		"difficulty_pm": 1000,
+		"enemy_health_pm": 0,
 		"enemy_type": "roll",
+		"final_retry": true,
 		"forced_shops": [],
 		"forced_tonight": [],
 		"free_rerolls": 0,
 		"gold_after_fight_1": 0,
 		"hired": [],
+		"level_up_price": 0,
+		"market_free_reroll": false,
+		"nerf_pm": 0,
 		"night": 2,
 		"night_effect": "roll",
 		"night_pay": 0,
 		"no_shop_before_big_fight": false,
 		"partner": "wildfire_scout",
+		"partner_2star_night": 0,
 		"partner_start_mana": 0,
 		"perk_front_pm": 0,
 		"perk_front_stat": 0,
@@ -359,10 +366,16 @@
 		"perk_guard_cut_pm": 0,
 		"perk_guard_ticks": 0,
 		"perk_name": "",
+		"relic_comrade_cost": 2,
+		"relic_comrade_trait": "",
+		"relic_discount": 0,
+		"relic_discount_trait": "",
 		"relic_less_castle_damage": 0,
 		"relic_names": [],
 		"relic_start_mana": 0,
 		"relic_stats": {},
+		"relic_war_drums_pm": 0,
+		"relic_war_drums_trait": "",
 		"run_number": 3,
 		"run_seed": 4243,
 		"start_gold": 37,

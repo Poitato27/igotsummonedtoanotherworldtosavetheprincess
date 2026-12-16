@@ -62,6 +62,9 @@
 [ext_resource type="Resource" path="res://data/run1/units/pyromancer.tres" id="60_bkl8o"]
 [ext_resource type="Resource" path="res://data/run1/units/flame_high_priestess.tres" id="61_ramsq"]
 
+[ext_resource type="Resource" path="res://data/enemies/boss_brannoc_the_ram.tres" id="90_boss1"]
+[ext_resource type="Resource" path="res://data/enemies/boss_vex_the_night_hunter.tres" id="91_boss2"]
+[ext_resource type="Resource" path="res://data/enemies/boss_lord_malgrave.tres" id="92_boss3"]
 [ext_resource type="Resource" path="res://data/run1/units/elven_ranger.tres" id="u0_unl"]
 [ext_resource type="Resource" path="res://data/run1/units/castle_spy.tres" id="u1_unl"]
 [ext_resource type="Resource" path="res://data/run1/units/elven_knife_dancer.tres" id="u2_unl"]
@@ -82,4 +85,5 @@ enemy_types = Array[ExtResource("9_q4qg2")]([ExtResource("10_3fk20"), ExtResourc
 night_effects = Array[ExtResource("25_bi81e")]([ExtResource("26_0bgu4"), ExtResource("27_rtot4"), ExtResource("28_g8ft6"), ExtResource("29_vsngl"), ExtResource("30_e2bxv"), ExtResource("31_00dg1"), ExtResource("32_u1ip1"), ExtResource("33_7jlxf")])
 midnight_bonuses = Array[ExtResource("14_rd275")]([ExtResource("15_7vxrp"), ExtResource("16_tb8hq"), ExtResource("17_ev4u2"), ExtResource("18_rx6gq"), ExtResource("19_gobtj"), ExtResource("20_so62d"), ExtResource("21_g6h4e"), ExtResource("22_x46nr"), ExtResource("23_6wuyf"), ExtResource("24_n83sf")])
 elite_templates = Array[ExtResource("2_7g51e")]([ExtResource("3_fjkvi")])
+boss_templates = Array[ExtResource("2_7g51e")]([ExtResource("90_boss1"), ExtResource("91_boss2"), ExtResource("92_boss3")])
 unlock_units = Array[ExtResource("2_7g51e")]([ExtResource("u0_unl"), ExtResource("u1_unl"), ExtResource("u2_unl"), ExtResource("u3_unl"), ExtResource("u4_unl"), ExtResource("u5_unl"), ExtResource("u6_unl"), ExtResource("u7_unl"), ExtResource("u8_unl"), ExtResource("u9_unl")])

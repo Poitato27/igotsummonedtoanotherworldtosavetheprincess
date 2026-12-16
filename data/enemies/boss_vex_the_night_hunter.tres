@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_eff"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_abi"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="3_uni"]
+
+[sub_resource type="Resource" id="E0"]
+script = ExtResource("1_eff")
+kind = 11
+
+[sub_resource type="Resource" id="E1"]
+script = ExtResource("1_eff")
+value = 420
+
+[sub_resource type="Resource" id="E2"]
+script = ExtResource("1_eff")
+kind = 3
+duration_ticks = 20
+
+[sub_resource type="Resource" id="A"]
+script = ExtResource("2_abi")
+display_name = "Officer Hunt"
+text = "Shoots the farthest enemy in range for 420 damage and stuns it for 1 s."
+target = 3
+effects = Array[ExtResource("1_eff")]([SubResource("E0"), SubResource("E1"), SubResource("E2")])
+
+[resource]
+script = ExtResource("3_uni")
+id = &"vex_the_night_hunter"
+display_name = "Vex the Night Hunter"
+cost = 5
+role = 2
+ability = SubResource("A")
+is_enemy = true
+threat = 4
+color = Color(0.32, 0.12, 0.36, 1)
+short_name = "VX"

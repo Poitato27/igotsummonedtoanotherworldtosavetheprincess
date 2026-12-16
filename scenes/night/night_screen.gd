@@ -438,7 +438,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				speed = 2 if speed == 1 else 1
 				_refresh_hud()
 		Mode.RESULT:
-			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
+			if event.is_action_pressed(InputActions.CANCEL) and state.can_toggle_bounty():
+				state.toggle_bounty()   # the Bounty row on the banner before the big fight
+				_refresh_hud()
+			elif event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				_after_result()
 		Mode.MIDNIGHT:
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
@@ -815,7 +818,7 @@ func _stage_text() -> String:
 	elif mode == Mode.PREP and settings.prep_timer > 0:
 		t = "Prep %ds" % ceili(_prep_left) if _prep_left > 0.0 else "Ready when you are"
 	elif mode == Mode.PREP:
-		t = "Big fight!" if state.is_big_fight() else "Fight %d of %d" % [state.fight, state.fights]
+		t = ("Boss: %s!" % state.boss.display_name if state.is_boss_fight() else "Big fight!") if state.is_big_fight() else "Fight %d of %d" % [state.fight, state.fights]
 	return t
 
 
@@ -947,7 +950,14 @@ func _refresh_hud() -> void:
 			if not r.won():
 				body += "[center][color=#ff7a66]Castle −%d[/color][/center]\n" % state.last_castle_damage
 			body += "[center][color=#f2c14e]+%d gold[/color][/center]" % state.last_gold_gain
-			_set_banner(title, body, "%s Continue" % _btn("A", "Space"))
+			var hint: String = "%s Continue" % _btn("A", "Space")
+			if state.retry > 0 and state.fight == state.fights and not state.is_over() and not r.won():
+				title = "The castle still stands"
+				body += "\n[center]+%d gold. Fight %s again after a new prep.[/center]" % [state.cfg.gold_final_retry, state.boss.display_name]
+			if state.can_toggle_bounty():
+				body += "\n\n[center][color=#ffcc66]Bounty: %s[/color]\nEnemies +%d%%. Win: +%d gold and an extra relic. Lose: +%d castle damage.[/center]" % ["ON" if state.bounty else "off", (state.cfg.bounty_budget_pm - 1000) / 10, state.cfg.gold_bounty_win, state.cfg.bounty_loss_damage]
+				hint += "   ·   %s Bounty %s" % [_btn("B", "Backspace"), "off" if state.bounty else "on"]
+			_set_banner(title, body, hint)
 			_banner_title.add_theme_color_override("font_color", UiTheme.GOOD if r.won() else UiTheme.BAD)
 			_legend.text = _banner_hint.text
 		Mode.MIDNIGHT:
@@ -1145,8 +1155,12 @@ func _prep_side_text() -> String:
 			var u: OwnedUnit = prep.held if prep.held != null else prep.unit_under_cursor()
 			if u == null:
 				body = "[b]Next wave[/b]: %d enemies (%s)\n%s" % [state.wave().size(), state.enemy_type.display_name, state.enemy_type.rule_text]
-				if state.is_big_fight():
+				if state.is_boss_fight():
+					body += "\n[color=#ffcc66]Boss fight: %s! Lose = 2 x night + enemies left (the boss counts 4).[/color]" % state.boss.display_name
+				elif state.is_big_fight():
 					body += "\n[color=#ffcc66]Big fight: an elite (!) leads it. Lose = 2 x night + enemies left.[/color]"
+				if state.bounty and state.is_big_fight():
+					body += "\n[color=#ffcc66]Bounty is on: +%d%% enemies, win +%d gold and an extra relic.[/color]" % [(state.cfg.bounty_budget_pm - 1000) / 10, state.cfg.gold_bounty_win]
 			else:
 				body = _unit_text(u)
 	return head + "\n\n" + body

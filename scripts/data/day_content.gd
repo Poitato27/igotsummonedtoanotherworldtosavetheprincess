@@ -26,6 +26,7 @@ func event(id: StringName) -> DayEventData:
 
 
 func relic(id: StringName) -> RelicData:
+	id = RelicData.base_id(id)
 	for r: RelicData in relics:
 		if r.id == id:
 			return r

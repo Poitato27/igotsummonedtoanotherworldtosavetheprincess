@@ -474,7 +474,9 @@ func night_options() -> NightOptions:
 		names.append(String(u.id))
 	o.forced_tonight = names
 	var hired := PackedStringArray(_event_hired)
-	hired.append_array(hired_today())
+	for id: String in hired_today():
+		for k: int in run.hire_copies():   # Hiring Sergeant: 2 copies (2 shop copies)
+			hired.append(id)
 	o.hired = hired
 	o.partner_start_mana = dcfg.rested_mana if is_rested() else 0
 	o.free_rerolls = _quiet_rerolls

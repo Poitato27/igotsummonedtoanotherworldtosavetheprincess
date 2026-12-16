@@ -21,3 +21,15 @@ static func apply_pm(value: int, per_mille: int) -> int:
 ## value * per_mille / 1000, rounded half up (budget numbers, GDD §3).
 static func apply_pm_round(value: int, per_mille: int) -> int:
 	return floor_div(value * per_mille + 500, 1000)
+
+
+## Whole-number square root, rounded down (n >= 0).
+static func isqrt(n: int) -> int:
+	if n < 2:
+		return maxi(n, 0)
+	var x: int = n
+	var y: int = (x + 1) >> 1
+	while y < x:
+		x = y
+		y = (x + floor_div(n, x)) >> 1
+	return x

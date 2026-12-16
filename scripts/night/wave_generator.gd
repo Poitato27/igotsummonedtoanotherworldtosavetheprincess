@@ -36,7 +36,7 @@ static func final_budget(cfg: EconomyConfig, night: int, fight: int, kind: Fight
 	elif inputs.partner_star >= 2:
 		b += 9
 	if inputs.bounty:
-		b = FixedMath.apply_pm_round(b, 1250)
+		b = FixedMath.apply_pm_round(b, cfg.bounty_budget_pm)
 	if inputs.difficulty_pm != 1000:
 		b = FixedMath.apply_pm_round(b, inputs.difficulty_pm)
 	return b
@@ -44,15 +44,24 @@ static func final_budget(cfg: EconomyConfig, night: int, fight: int, kind: Fight
 
 ## Builds a wave. Enemies take the enemy rows (0-3): melee in front (row 3, then 2), ranged at the back.
 ## `elites` elite enemies (threat 2) are picked first; an ELITE fight always has at least 1.
-static func generate(content: ContentSet, night: int, fight: int, run_seed: int, inputs: BudgetInputs = null, kind: FightKind = FightKind.NORMAL, elites: int = 0) -> Array[UnitPlacement]:
+## A BOSS fight puts `boss` in the middle of the front (ranged bosses: the back) with boss_share_pm of
+## the final budget; the rest of the budget buys the other enemies. `retry` (final-boss retry) gives a
+## new seed for the same fight.
+static func generate(content: ContentSet, night: int, fight: int, run_seed: int, inputs: BudgetInputs = null, kind: FightKind = FightKind.NORMAL, elites: int = 0, boss: UnitData = null, retry: int = 0) -> Array[UnitPlacement]:
 	var cfg: EconomyConfig = content.config
 	if inputs == null:
 		inputs = BudgetInputs.new()
-	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.WAVES, night, fight)
+	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.WAVES, night, fight, retry)
 	var budget: int = final_budget(cfg, night, fight, kind, inputs)
 	if kind == FightKind.ELITE:
 		elites = maxi(elites, 1)
 	var max_count: int = cfg.max_enemies(night, fight)
+	var boss_place: UnitPlacement = null
+	if kind == FightKind.BOSS and boss != null:
+		var share: int = FixedMath.apply_pm_round(budget, cfg.boss_share_pm)
+		boss_place = boss_placement(boss, share, cfg.boss_power_pm)
+		budget -= share
+		max_count -= 1
 	# Highest cost allowed tonight: 2 on night 1, then one more per night (cap 5).
 	var cost_cap: int = mini(1 + night, 5)
 	var pool: Array[UnitData] = []
@@ -113,10 +122,15 @@ static func generate(content: ContentSet, night: int, fight: int, run_seed: int,
 			stars[best] += 1
 			left -= best_cost
 
-	# 3. Place them.
+	# 3. Place them (the boss first, in the middle of its row).
 	var front: Array[int] = _row_hexes(3) + _row_hexes(2)
 	var back: Array[int] = _row_hexes(0) + _row_hexes(1)
 	var out: Array[UnitPlacement] = []
+	if boss_place != null:
+		var mid: int = Hex.index(Vector2i(Hex.COLS >> 1, 0 if boss.is_ranged() else 3))
+		boss_place.hex = mid
+		(back if boss.is_ranged() else front).erase(mid)
+		out.append(boss_place)
 	for i: int in picked.size():
 		var list: Array[int] = back if picked[i].is_ranged() else front
 		if list.is_empty():
@@ -126,6 +140,20 @@ static func generate(content: ContentSet, night: int, fight: int, run_seed: int,
 		list.remove_at(k)
 		out.append(UnitPlacement.new(picked[i], stars[i], hex))
 	return out
+
+
+## A boss worth `value` gold: 5-cost stats at 1★, with health, attack and ability power each times
+## sqrt(value / 5) x boss_power_pm, so its power (health x damage) grows in line with its value, like stars do.
+static func boss_placement(boss: UnitData, value: int, power_pm: int = 1000) -> UnitPlacement:
+	var p := UnitPlacement.new(boss, 1)
+	p.stat_cost = 5
+	var m: int = FixedMath.apply_pm(FixedMath.isqrt(FixedMath.floor_div(value * 1000000, 5)), power_pm)
+	m = maxi(1000, m)   # per mille
+	p.bonus_pm.resize(Stat.Kind.size())
+	p.bonus_pm[Stat.Kind.HEALTH] = m - 1000
+	p.bonus_pm[Stat.Kind.ATTACK] = m - 1000
+	p.bonus_pm[Stat.Kind.ABILITY_POWER] = m - 1000
+	return p
 
 
 ## Gold value of a wave (for tests): 1-star = cost, 2-star = 3 x cost, 3-star = 9 x cost.

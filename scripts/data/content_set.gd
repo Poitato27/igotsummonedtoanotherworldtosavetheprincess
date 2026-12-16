@@ -11,6 +11,8 @@ extends Resource
 @export var midnight_bonuses: Array[MidnightBonusData] = []
 ## Elite enemies for big fights and the mid-night elite (threat 2).
 @export var elite_templates: Array[UnitData] = []
+## Bosses (threat 4), in GDD order: the night-2 pair (one at random), then the night-4 boss (M4).
+@export var boss_templates: Array[UnitData] = []
 ## Units you unlock (GDD §6): 2 free after run 1, 8 for Unlock Points. Never in the shop until unlocked.
 @export var unlock_units: Array[UnitData] = []
 

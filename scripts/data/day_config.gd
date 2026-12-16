@@ -4,7 +4,7 @@ extends Resource
 
 @export_group("Day shop")
 ## Hire = unit cost + this; the 2nd Hire in a day costs hire_second_extra more. Max 2 a day, cost 1-3 only.
-@export var hire_extra: int = 3
+@export var hire_extra: int = 2
 @export var hire_second_extra: int = 2
 @export var hire_limit: int = 2
 @export var hire_max_cost: int = 3

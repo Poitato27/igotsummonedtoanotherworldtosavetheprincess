@@ -4,3 +4,4 @@
 
 [resource]
 script = ExtResource("1_dcfg")
+hire_extra = 2

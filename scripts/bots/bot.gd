@@ -127,7 +127,7 @@ func _buy_round(ns: NightState) -> void:
 		var best_score: int = 0
 		for s: int in ns.shop.size():
 			var d: UnitData = ns.shop[s]
-			if d == null or ns.gold < d.cost:
+			if d == null or ns.gold < ns.price_of(d):
 				continue
 			var sc: int = score(ns, d)
 			if sc > best_score:
@@ -173,7 +173,7 @@ func _all_in(ns: NightState) -> void:
 	for guard: int in 400:
 		for s: int in ns.shop.size():
 			var d: UnitData = ns.shop[s]
-			if d != null and d.id == target and ns.gold >= d.cost:
+			if d != null and d.id == target and ns.gold >= ns.price_of(d):
 				if ns.owned_count(d.id, 1) < 2 and ns.bench_free_slot() < 0 and ns.board.size() >= ns.board_limit():
 					_sell_weakest_bench(ns, 100000)
 				ns.buy(s)
@@ -183,7 +183,7 @@ func _all_in(ns: NightState) -> void:
 	# Fill free board spots with whatever is cheap, so the fights are not hopeless.
 	for s: int in ns.shop.size():
 		var d: UnitData = ns.shop[s]
-		if d != null and ns.gold >= d.cost and _owned_count(ns) < ns.board_limit():
+		if d != null and ns.gold >= ns.price_of(d) and _owned_count(ns) < ns.board_limit():
 			ns.buy(s)
 
 
