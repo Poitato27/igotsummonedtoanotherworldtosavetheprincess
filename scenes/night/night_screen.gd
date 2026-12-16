@@ -1,11 +1,14 @@
 ## M2a: one night, played by hand (GDD §3, §4, §11). Night card -> (prep -> fight -> result
 ## [-> Midnight Bonus]) x F -> night end. Controller first; keyboard and mouse do the same (GDD §4).
 ##
-## Editor wiring: none. The scene is night_screen.tscn (root Node2D with this script and a BoardView
+## Playable build: the board is 3D (Board3D, unit models from docs/pipelines/unit-models.md) and the HUD
+## is the themed UI (UiTheme, ShopBar, BoardOverlay). Tutorial mode runs the guided first night.
+##
+## Editor wiring: none. The scene is night_screen.tscn (root Node with this script and a Board3D
 ## child). The start menu (scenes/menus/start_menu.tscn) opens it with `pending_options` set, or with
 ## `continue_save` to load the run saved between fights.
 class_name NightScreen
-extends Node2D
+extends Node
 
 enum Mode { NIGHT_CARD, PREP, FIGHT, RESULT, MIDNIGHT, NIGHT_END }
 
@@ -22,7 +25,7 @@ static var saving: bool = true
 
 @export var content: ContentSet = preload("res://data/run1_content.tres")
 
-@onready var board: BoardView = $BoardView
+@onready var board: Board3D = $Board3D
 
 var state: NightState
 var prep: PrepBoard
@@ -54,11 +57,31 @@ var _midnight_icon: String = ""
 
 # HUD
 var _hud: CanvasLayer
-var _top: Label
+var _ui: Control
+var _overlay: BoardOverlay
+var _shop: ShopBar
+var _portraits: PortraitCache
+var _castle_bar: ProgressBar
+var _stage_title: Label
+var _stage_pips: Control
+var _stage_info: Label
+var _traits_box: PanelContainer
+var _traits_ctrl: Control
+var _info_box: PanelContainer
 var _side: RichTextLabel
 var _legend: Label
-var _banner: Label
+var _banner_box: PanelContainer
+var _banner_title: Label
+var _banner_body: RichTextLabel
+var _banner_hint: Label
+var _msg_box: PanelContainer
 var _msg: Label
+var _tutor_box: PanelContainer
+var _tutor_head: Label
+var _tutor_text: RichTextLabel
+var _tutor_hint: Label
+## The guided tutorial night (null in a normal night).
+var tutorial: Tutorial
 var _pause: MenuList
 var _settings_menu: SettingsMenu
 
@@ -94,8 +117,12 @@ func _ready() -> void:
 func _new_night(o: NightOptions) -> void:
 	if o.run_seed == 1:
 		o.run_seed = int(Time.get_unix_time_from_system()) & 0x7FFFFFFF
-	o.auto_place = settings.auto_place
+	if not o.tutorial:
+		o.auto_place = settings.auto_place
 	_use_state(NightState.new(content, o))
+	tutorial = Tutorial.new() if o.tutorial else null
+	if tutorial != null:
+		tutorial.begin(state)
 	mode = Mode.NIGHT_CARD
 	_refresh_hud()
 
@@ -104,11 +131,15 @@ func _use_state(s: NightState) -> void:
 	state = s
 	_start_ms = Time.get_ticks_msec() - (int(state.input_log[-1]["t"]) if not state.input_log.is_empty() else 0)
 	prep = PrepBoard.new(state)
-	prep.changed.connect(_refresh_hud)
+	prep.changed.connect(func() -> void:
+		_tutor_check()
+		_refresh_hud())
+	if board.in_fight:
+		board.end_fight()
 	board.prep = prep
 	board.state = state
-	board.sim = null
-	board.in_fight = false
+	_shop.state = state
+	_shop.prep = prep
 	sim = null
 
 
@@ -118,8 +149,8 @@ func _clock() -> void:
 
 func _enter_prep() -> void:
 	mode = Mode.PREP
-	board.in_fight = false
-	board.sim = null
+	if board.in_fight:
+		board.end_fight()
 	sim = null
 	_prep_left = float(settings.prep_seconds(state.fight == 1))
 	_clock()
@@ -136,10 +167,9 @@ func _start_fight() -> void:
 		_flash(state.last_message)
 		return
 	_save()   # a fight that is running when the game closes plays again from its seed
+	_tutor_check(true)
 	sim = CombatSim.new(s)
-	board.sim = sim
-	board.reset_fight_view()
-	board.in_fight = true
+	board.start_fight(sim)
 	mode = Mode.FIGHT
 	_tick_acc = 0.0
 	_r2_released_in_fight = not Input.is_action_pressed(InputActions.READY_SPEED)
@@ -156,9 +186,8 @@ func _end_fight() -> void:
 
 
 func _after_result() -> void:
-	board.in_fight = false
+	board.end_fight()
 	sim = null
-	board.sim = null
 	if state.is_over():
 		_enter_night_end()
 	elif state.midnight != null:
@@ -177,14 +206,14 @@ func _enter_night_end() -> void:
 
 
 func _save() -> void:
-	if not saving:
+	if not saving or tutorial != null:
 		return
 	SaveSystem.write(SaveSystem.RUN_PATH, SaveSystem.make_save(content, state))
 
 
 ## The M2a pass check uses prep times: every finished night leaves a log in user://playtests/.
 func _write_playtest_log() -> void:
-	if not saving:
+	if not saving or tutorial != null:
 		return
 	var d: Dictionary = SaveSystem.make_save(content, state)
 	d["prep_seconds"] = Array(state.prep_seconds())
@@ -201,7 +230,7 @@ func _process(delta: float) -> void:
 	if _message_left > 0.0:
 		_message_left -= delta
 		if _message_left <= 0.0:
-			_msg.text = ""
+			_msg_box.visible = false
 	if _paused():
 		return
 	if _twice_left > 0.0:
@@ -223,7 +252,7 @@ func _process(delta: float) -> void:
 				if _result_left <= 0.0:
 					_after_result()
 	var hold_s: float = float(settings.hold_ms) / 1000.0
-	board.hold_progress = clampf(_hold_time / hold_s, 0.0, 1.0) if _hold_action != &"" and not _hold_fired and _hold_time > 0.12 else 0.0
+	_overlay.hold_progress = clampf(_hold_time / hold_s, 0.0, 1.0) if _hold_action != &"" and not _hold_fired and _hold_time > 0.12 else 0.0
 
 
 func _paused() -> bool:
@@ -235,7 +264,7 @@ func _process_prep(delta: float) -> void:
 		var before: int = ceili(_prep_left)
 		_prep_left = maxf(0.0, _prep_left - delta)
 		if ceili(_prep_left) != before:
-			_top.text = _top_text()
+			_update_stage()
 	if _hold_action != &"":
 		if Input.is_action_pressed(_hold_action):
 			_hold_time += delta
@@ -266,12 +295,10 @@ func _process_fight(delta: float) -> void:
 		_tick_acc -= 1.0
 		var from: int = sim.events.size()
 		sim.step()
-		board.take_events(from)
-	_top.text = _top_text()
-	if _panel == 1:
-		_side.text = _traits_text()
-	else:
-		_side.text = _fight_side_text()
+		board.take_events(from, speed)
+	_update_stage()
+	_traits_ctrl.queue_redraw()
+	_side.text = _fight_side_text()
 	if sim.is_over():
 		_end_fight()
 
@@ -372,7 +399,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	match mode:
 		Mode.NIGHT_CARD:
-			if event.is_action_pressed(InputActions.CONFIRM):
+			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				_enter_prep()
 		Mode.PREP:
 			_prep_input(event)
@@ -381,13 +408,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				speed = 2 if speed == 1 else 1
 				_refresh_hud()
 		Mode.RESULT:
-			if event.is_action_pressed(InputActions.CONFIRM):
+			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				_after_result()
 		Mode.MIDNIGHT:
-			if event.is_action_pressed(InputActions.CONFIRM):
-				_enter_prep()
+			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
+				if not _tutor_next():
+					_enter_prep()
 		Mode.NIGHT_END:
-			if event.is_action_pressed(InputActions.CONFIRM):
+			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				var o: NightOptions = NightOptions.from_dict(state.start_options)
 				o.run_seed = 1
 				_new_night(o)
@@ -398,25 +426,26 @@ func _unhandled_input(event: InputEvent) -> void:
 func _prep_input(event: InputEvent) -> void:
 	_clock()
 	if event is InputEventMouseMotion:
-		var p: Vector2 = board.get_local_mouse_position()
-		var h: int = board.hex_at(p)
-		if h != Hex.INVALID and PrepBoard.is_player_hex(h):
-			if prep.zone != PrepBoard.Zone.BOARD or prep.hex_cursor != h:
-				prep.point_at_hex(h)
-		elif board.bench_at(p) >= 0:
-			if prep.zone != PrepBoard.Zone.BENCH or prep.bench_cursor != board.bench_at(p):
-				prep.point_at_bench(board.bench_at(p))
-		elif board.shop_at(p) >= 0:
-			if prep.zone != PrepBoard.Zone.SHOP or prep.shop_cursor != board.shop_at(p):
-				prep.point_at_shop(board.shop_at(p))
+		var hit: Dictionary = board.pick((event as InputEventMouseMotion).position)
+		var idx: int = hit["index"]
+		if hit["zone"] == "board" and PrepBoard.is_player_hex(idx):
+			if prep.zone != PrepBoard.Zone.BOARD or prep.hex_cursor != idx:
+				prep.point_at_hex(idx)
+		elif hit["zone"] == "bench" and idx < PrepBoard.BENCH_SLOTS + (1 if state.bench[NightState.EXTRA_SLOT] != null else 0):
+			if prep.zone != PrepBoard.Zone.BENCH or prep.bench_cursor != idx:
+				prep.point_at_bench(idx)
 		return
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
+			if _tutor_next() or _tutorial_blocks("confirm"):
+				return
 			_report(prep.confirm())
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			prep.cancel()
 		return
 	if event.is_action_pressed(InputActions.CONFIRM):
+		if _tutor_next() or _tutorial_blocks("confirm"):
+			return
 		_report(prep.confirm())
 	elif event.is_action_pressed(InputActions.CANCEL):
 		prep.cancel()
@@ -425,11 +454,15 @@ func _prep_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(InputActions.ZONE_PREV):
 		prep.cycle_zone(false)
 	elif event.is_action_pressed(InputActions.REROLL):
-		_report(prep.reroll())
+		if not _tutorial_blocks("reroll"):
+			_report(prep.reroll())
 	elif event.is_action_pressed(InputActions.LEVEL_UP):
-		_report(prep.level_up())
+		if not _tutorial_blocks("level_up"):
+			_report(prep.level_up())
 	elif event.is_action_pressed(InputActions.LOCK_SELL) or event.is_action_pressed(InputActions.READY_SPEED):
 		var act: StringName = InputActions.LOCK_SELL if event.is_action_pressed(InputActions.LOCK_SELL) else InputActions.READY_SPEED
+		if _tutorial_blocks("ready" if act == InputActions.READY_SPEED else ("sell" if prep.held != null or prep.unit_under_cursor() != null else "lock")):
+			return
 		if settings.press_twice:
 			_press_twice(act)
 		else:
@@ -463,6 +496,10 @@ func _press_twice(act: StringName) -> void:
 		_flash("Press R2 again to fight.")
 
 
+func _is_click(event: InputEvent) -> bool:
+	return event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT
+
+
 func _report(ok: bool) -> void:
 	if not ok and prep.last_message != "":
 		_flash(prep.last_message)
@@ -470,6 +507,7 @@ func _report(ok: bool) -> void:
 
 func _flash(text: String) -> void:
 	_msg.text = text
+	_msg_box.visible = text != ""
 	_message_left = 2.5
 
 
@@ -507,49 +545,170 @@ func _build_pause() -> void:
 func _build_hud() -> void:
 	_hud = CanvasLayer.new()
 	add_child(_hud)
-	_top = _make_label(Vector2(16, 6), Vector2(1248, 44))
+	_ui = Control.new()
+	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hud.add_child(_ui)
+	_portraits = PortraitCache.new()
+	add_child(_portraits)
+	_overlay = BoardOverlay.new()
+	_overlay.board = board
+	_ui.add_child(_overlay)
+
+	# Castle health (top left): the life bar.
+	var castle := PanelContainer.new()
+	castle.position = Vector2(14, 12)
+	castle.custom_minimum_size = Vector2(250, 0)
+	_ui.add_child(castle)
+	var crow := HBoxContainer.new()
+	crow.add_theme_constant_override("separation", 8)
+	castle.add_child(crow)
+	crow.add_child(UiTheme.icon_rect("castle", 34))
+	_castle_bar = ProgressBar.new()
+	_castle_bar.custom_minimum_size = Vector2(186, 30)
+	_castle_bar.show_percentage = false
+	_castle_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	crow.add_child(_castle_bar)
+	var cl := Label.new()
+	cl.name = "Value"
+	cl.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	cl.add_theme_font_override("font", UiTheme.font("bold"))
+	cl.add_theme_color_override("font_outline_color", UiTheme.INK)
+	cl.add_theme_constant_override("outline_size", 5)
+	_castle_bar.add_child(cl)
+
+	# Stage bar (top centre): night, fight pips, timer.
+	var stage := PanelContainer.new()
+	stage.name = "Stage"
+	stage.position = Vector2(340, 10)
+	stage.custom_minimum_size = Vector2(600, 0)
+	_ui.add_child(stage)
+	var srow := HBoxContainer.new()
+	srow.add_theme_constant_override("separation", 14)
+	stage.add_child(srow)
+	_stage_title = Label.new()
+	_stage_title.theme_type_variation = "Heading"
+	srow.add_child(_stage_title)
+	_stage_pips = Control.new()
+	_stage_pips.custom_minimum_size = Vector2(250, 34)
+	_stage_pips.draw.connect(_draw_pips)
+	srow.add_child(_stage_pips)
+	_stage_info = Label.new()
+	_stage_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_stage_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_stage_info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	srow.add_child(_stage_info)
+
+	# Traits (left)
+	_traits_box = PanelContainer.new()
+	_traits_box.position = Vector2(14, 84)
+	_traits_box.custom_minimum_size = Vector2(250, 0)
+	_ui.add_child(_traits_box)
+	_traits_ctrl = Control.new()
+	_traits_ctrl.custom_minimum_size = Vector2(230, 60)
+	_traits_ctrl.draw.connect(_draw_traits)
+	_traits_box.add_child(_traits_ctrl)
+
+	# Info (right): unit card, next wave, shop chance, tonight's units.
+	_info_box = PanelContainer.new()
+	_info_box.position = Vector2(988, 84)
+	_info_box.custom_minimum_size = Vector2(278, 0)
+	_info_box.size = Vector2(278, 300)
+	_ui.add_child(_info_box)
 	_side = RichTextLabel.new()
 	_side.bbcode_enabled = true
-	_side.scroll_active = true
-	_side.position = Vector2(800, 56)
-	_side.size = Vector2(464, 560)
-	_hud.add_child(_side)
-	_legend = _make_label(Vector2(800, 690), Vector2(464, 100))
-	_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_banner = _make_label(Vector2(40, 250), Vector2(700, 200))
-	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_banner.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_banner.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0, 0, 0, 0.82)
-	bg.set_content_margin_all(14)
-	_banner.add_theme_stylebox_override("normal", bg)
-	_msg = _make_label(Vector2(40, 560), Vector2(720, 40))
-	_msg.add_theme_color_override("font_color", Color(1, 0.8, 0.4))
+	_side.fit_content = true
+	_side.scroll_active = false
+	_side.custom_minimum_size = Vector2(258, 0)
+	_info_box.add_child(_side)
+
+	# Shop (bottom)
+	_shop = ShopBar.new()
+	_shop.portraits = _portraits
+	_ui.add_child(_shop)
+	_shop.card_hovered.connect(func(slot: int) -> void:
+		if mode == Mode.PREP and not _paused():
+			prep.point_at_shop(slot))
+	_shop.card_clicked.connect(func(slot: int) -> void:
+		if mode == Mode.PREP and not _paused():
+			prep.point_at_shop(slot)
+			if _tutorial_blocks("confirm"):
+				return
+			_clock()
+			_report(prep.confirm()))
+	_shop.reroll_pressed.connect(func() -> void:
+		if mode == Mode.PREP and not _paused() and not _tutorial_blocks("reroll"):
+			_clock()
+			_report(prep.reroll()))
+	_shop.level_pressed.connect(func() -> void:
+		if mode == Mode.PREP and not _paused() and not _tutorial_blocks("level_up"):
+			_clock()
+			_report(prep.level_up()))
+	_shop.lock_pressed.connect(func() -> void:
+		if mode == Mode.PREP and not _paused() and not _tutorial_blocks("lock"):
+			_clock()
+			_report(prep.toggle_lock()))
+
+	# Button legend (very bottom)
+	_legend = Label.new()
+	_legend.theme_type_variation = "Small"
+	_legend.position = Vector2(14, 776)
+	_legend.size = Vector2(1252, 22)
+	_legend.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ui.add_child(_legend)
+
+	# Toast
+	_msg_box = PanelContainer.new()
+	_msg_box.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.2, 0.08, 0.06, 0.95), UiTheme.BAD, 2, 8, 10))
+	_msg_box.position = Vector2(340, 596)
+	_msg_box.custom_minimum_size = Vector2(600, 0)
+	_ui.add_child(_msg_box)
+	_msg = Label.new()
+	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_msg_box.add_child(_msg)
+	_msg_box.visible = false
+
+	# Banner (night card, result, Midnight Bonus, night end)
+	_banner_box = PanelContainer.new()
+	_banner_box.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.1, 0.08, 0.07, 0.96), UiTheme.GOLD, 3, 12, 22))
+	_banner_box.custom_minimum_size = Vector2(560, 0)
+	_ui.add_child(_banner_box)
+	var bcol := VBoxContainer.new()
+	bcol.add_theme_constant_override("separation", 12)
+	_banner_box.add_child(bcol)
+	_banner_title = Label.new()
+	_banner_title.theme_type_variation = "Heading"
+	_banner_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bcol.add_child(_banner_title)
+	_banner_body = RichTextLabel.new()
+	_banner_body.bbcode_enabled = true
+	_banner_body.fit_content = true
+	_banner_body.scroll_active = false
+	_banner_body.custom_minimum_size = Vector2(516, 0)
+	bcol.add_child(_banner_body)
+	_banner_hint = Label.new()
+	_banner_hint.theme_type_variation = "Small"
+	_banner_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bcol.add_child(_banner_hint)
+
+	_build_tutor_box()
 	_build_pause()
 	_apply_look()
 
 
-func _make_label(pos: Vector2, size: Vector2) -> Label:
-	var l := Label.new()
-	l.position = pos
-	l.size = size
-	l.clip_text = false
-	_hud.add_child(l)
-	return l
-
-
-## UI scale and text size (GDD §10): HUD text = base x UI scale x text size (max 175%).
+## UI scale and text size (GDD §10): the theme is rebuilt from the settings.
 func _apply_look() -> void:
-	_top.add_theme_font_size_override("font_size", settings.ui_px(18))
-	_side.add_theme_font_size_override("normal_font_size", settings.text_px(16))
-	_side.add_theme_font_size_override("bold_font_size", settings.text_px(18))
-	_legend.add_theme_font_size_override("font_size", settings.text_px(16))
-	_banner.add_theme_font_size_override("font_size", settings.ui_px(28))
-	_msg.add_theme_font_size_override("font_size", settings.text_px(16))
-	board.label_px = settings.ui_px(16)
-	board.good_pick_glow = settings.good_pick_glow
+	_ui.theme = UiTheme.make(settings)
+	var head: int = settings.ui_px(22)
+	_stage_title.add_theme_font_size_override("font_size", head)
+	_banner_title.add_theme_font_size_override("font_size", settings.ui_px(30))
+	(_castle_bar.get_node("Value") as Label).add_theme_font_size_override("font_size", settings.ui_px(17))
+	_overlay.label_px = settings.ui_px(16)
+	_shop.good_pick_glow = settings.good_pick_glow
+	_shop.px = settings.ui_px(16)
 	_legend.visible = settings.button_legend
 	_refresh_hud()
 
@@ -558,55 +717,296 @@ func _btn(pad: String, key: String) -> String:
 	return pad if _last_was_pad else key
 
 
-func _top_text() -> String:
+func _stage_text() -> String:
 	if state.is_over():
-		return "Night %d over · Castle %d · Gold %d" % [state.night, state.castle.castle_health, state.gold]
-	var t: String = "Night %d · Fight %d/%d%s · Castle %d · Gold %d · Level %d (%d/%d)" % [
-		state.night, mini(state.fight, state.fights), state.fights, " BIG FIGHT" if state.is_big_fight() else "",
-		state.castle.castle_health, state.gold, state.level(), state.board.size(), state.board_limit()]
+		return "Night %d over" % state.night
+	var t: String = ""
 	if mode == Mode.FIGHT and sim != null:
-		t += " · %ds · x%d" % [floori(float(sim.tick) / float(content.config.ticks_per_second)), speed]
+		t = "%ds · x%d" % [floori(float(sim.tick) / float(content.config.ticks_per_second)), speed]
 		if sim.tick >= content.config.overtime_tick:
-			t += " · +50% damage"
+			t += " · +50% dmg"
 	elif mode == Mode.PREP and settings.prep_timer > 0:
-		t += " · Prep %ds" % ceili(_prep_left) if _prep_left > 0.0 else " · Ready when you are"
-	if _midnight_icon != "" and mode == Mode.PREP:
-		t += " · ☾"
+		t = "Prep %ds" % ceili(_prep_left) if _prep_left > 0.0 else "Ready when you are"
+	elif mode == Mode.PREP:
+		t = "Big fight!" if state.is_big_fight() else "Fight %d of %d" % [state.fight, state.fights]
 	return t
 
 
+func _update_stage() -> void:
+	_stage_title.text = "Night %d" % state.night
+	_stage_info.text = _stage_text()
+	_stage_pips.queue_redraw()
+	_castle_bar.max_value = maxi(state.castle.castle_health, state.opts.castle_health)
+	_castle_bar.value = state.castle.castle_health
+	(_castle_bar.get_node("Value") as Label).text = "%d / %d" % [state.castle.castle_health, state.opts.castle_health]
+
+
+## One pip per fight: won (green), lost (red), now (gold, pulsing), later (dark); the big fight is a skull.
+func _draw_pips() -> void:
+	var n: int = state.fights
+	var w: float = _stage_pips.size.x
+	var step: float = minf(34.0, w / float(maxi(1, n)))
+	var y: float = _stage_pips.size.y * 0.5
+	for i: int in n:
+		var c := Vector2(step * (float(i) + 0.5), y)
+		var col: Color = Color(0.25, 0.22, 0.2)
+		if i < state.results.size():
+			col = UiTheme.GOOD if state.results[i].won() else UiTheme.BAD
+		elif i == state.fight - 1 and not state.is_over():
+			col = UiTheme.GOLD
+		var big: bool = i == n - 1
+		if big:
+			_stage_pips.draw_circle(c, 15.0, UiTheme.INK)
+			_stage_pips.draw_circle(c, 13.0, col)
+			var sk: Texture2D = UiTheme.icon("skull")
+			if sk != null:
+				_stage_pips.draw_texture_rect(sk, Rect2(c - Vector2(11, 11), Vector2(22, 22)), false)
+		else:
+			_stage_pips.draw_circle(c, 10.0, UiTheme.INK)
+			_stage_pips.draw_circle(c, 8.0, col)
+		if i == state.fight - 1 and not state.is_over():
+			_stage_pips.draw_arc(c, 16.0 if big else 12.0, 0, TAU, 24, UiTheme.FOCUS, 2.0, true)
+		if state.midnight_after() == i + 1 and i + 1 < n:
+			var moon: Texture2D = UiTheme.icon("moon")
+			if moon != null:
+				_stage_pips.draw_texture_rect(moon, Rect2(c + Vector2(step * 0.5 - 7, -16), Vector2(14, 14)), false)
+
+
+## Trait rows like TFT: icon, count, steps, name. Active traits first.
+func _draw_traits() -> void:
+	var counts: Dictionary[StringName, int] = sim.trait_counts if mode == Mode.FIGHT and sim != null else state.trait_counts()
+	var shown: Array[TraitData] = []
+	for t: TraitData in content.traits:
+		if counts.get(t.id, 0) > 0:
+			shown.append(t)
+	shown.sort_custom(func(a: TraitData, b: TraitData) -> bool:
+		var ta: int = a.tier_for(counts.get(a.id, 0))
+		var tb: int = b.tier_for(counts.get(b.id, 0))
+		if (ta >= 0) != (tb >= 0):
+			return ta >= 0
+		return counts.get(a.id, 0) > counts.get(b.id, 0))
+	var f: Font = UiTheme.font("bold")
+	var body: Font = UiTheme.font("body")
+	var px: int = mini(settings.ui_px(16), 20)
+	var row_h: float = float(px) * 2.0 + 10.0
+	var y: float = 0.0
+	if shown.is_empty():
+		_traits_ctrl.draw_string(body, Vector2(4, px + 4), "No traits yet", HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiTheme.MUTED)
+		_traits_ctrl.draw_string(body, Vector2(4, px * 2 + 10), "Place units to start them.", HORIZONTAL_ALIGNMENT_LEFT, 226, px - 2, UiTheme.MUTED)
+		y = float(px) * 2.0 + 16.0
+	for t: TraitData in shown.slice(0, 8):
+		var n: int = counts.get(t.id, 0)
+		var on: bool = t.tier_for(n) >= 0
+		var box := Rect2(Vector2(0, y), Vector2(42, row_h - 6))
+		_traits_ctrl.draw_style_box(UiTheme.panel_box(Color(0.32, 0.24, 0.1) if on else Color(0.16, 0.14, 0.13), UiTheme.GOLD if on else Color(0.35, 0.32, 0.3), 2, 6, 0), box)
+		var ic: Texture2D = UiTheme.trait_icon(t.id)
+		if ic != null:
+			_traits_ctrl.draw_texture_rect(ic, Rect2(box.position + Vector2(5, (box.size.y - 32) * 0.5), Vector2(32, 32)), false, Color(1, 1, 1, 1.0 if on else 0.55))
+		_traits_ctrl.draw_string(f, Vector2(52, y + px), t.display_name, HORIZONTAL_ALIGNMENT_LEFT, 176, px, UiTheme.PARCH if on else UiTheme.MUTED)
+		var x: float = 52.0
+		var ty: float = y + float(px) * 2.0 + 2.0
+		var cnt: String = str(n)
+		_traits_ctrl.draw_string(f, Vector2(x, ty), cnt, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiTheme.GOLD if on else UiTheme.PARCH)
+		x += f.get_string_size(cnt, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 8.0
+		for k: int in t.tiers.size():
+			var step_s: String = str(t.tiers[k])
+			var reached: bool = n >= t.tiers[k]
+			_traits_ctrl.draw_string(body, Vector2(x, ty), step_s, HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2, UiTheme.GOLD if reached else UiTheme.MUTED)
+			x += body.get_string_size(step_s, HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2).x + 4.0
+			if k < t.tiers.size() - 1:
+				_traits_ctrl.draw_string(body, Vector2(x, ty), "›", HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2, UiTheme.MUTED)
+				x += 10.0
+		var mark: String = ""
+		if state.night_effect != null and state.night_effect.buff_trait == t.id:
+			mark = "▲"
+		if state.buffs.has_trait_bonus(t.id):
+			mark += " +1"
+		if mark != "":
+			_traits_ctrl.draw_string(f, Vector2(x + 6, ty), mark, HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2, UiTheme.GOOD)
+		y += row_h
+	_traits_ctrl.custom_minimum_size = Vector2(230, maxf(40.0, y))
+	_traits_box.size = Vector2.ZERO
+
+
 func _refresh_hud() -> void:
-	if _top == null or state == null:
+	if _ui == null or state == null:
 		return
-	_top.text = _top_text()
-	_banner.text = ""
-	_banner.visible = mode in [Mode.NIGHT_CARD, Mode.RESULT, Mode.MIDNIGHT, Mode.NIGHT_END]
+	_update_stage()
+	_traits_ctrl.queue_redraw()
+	var in_prep: bool = mode == Mode.PREP
+	_shop.visible = in_prep or mode == Mode.NIGHT_CARD or mode == Mode.MIDNIGHT
+	_shop.hints = {"level": "(%s)" % _btn("L2", "Z"), "reroll": "(%s)" % _btn("X", "R"), "lock": "(%s)" % _btn("Y", "F")}
+	_shop.refresh()
+	var banner: bool = mode in [Mode.NIGHT_CARD, Mode.RESULT, Mode.MIDNIGHT, Mode.NIGHT_END]
+	_banner_box.visible = banner and not _tutor_covers_banner()
+	_info_box.visible = mode == Mode.PREP or mode == Mode.FIGHT or mode == Mode.NIGHT_CARD or mode == Mode.NIGHT_END
 	match mode:
 		Mode.NIGHT_CARD:
-			_banner.text = _night_card_text()
+			var lines: PackedStringArray = _night_card_text().split("\n")
+			_set_banner(lines[0].capitalize(), "\n".join(lines.slice(2)), "%s Start the night   ·   %s Menu" % [_btn("A", "Space"), _btn("Start", "Esc")])
 			_side.text = _tonight_text()
-			_legend.text = "%s Start the night   ·   %s Menu" % [_btn("A", "Space"), _btn("Start", "Esc")]
+			_legend.text = _banner_hint.text
 		Mode.PREP:
 			_side.text = _prep_side_text()
 			_legend.text = _legend_text()
 		Mode.FIGHT:
-			_side.text = _traits_text() if _panel == 1 else _fight_side_text()
-			_legend.text = "%s x2 speed   ·   %s Traits   ·   %s Pause" % [_btn("R2", "C"), _btn("View", "V"), _btn("Start", "Esc")]
+			_side.text = _fight_side_text()
+			_legend.text = "%s x2 speed   ·   %s Unit card   ·   %s Pause" % [_btn("R2", "C"), _btn("L3", "1"), _btn("Start", "Esc")]
 		Mode.RESULT:
 			var r: FightResult = state.last_result
-			var txt: String = "WIN" if r.won() else ("LOST: time ran out" if r.outcome == FightResult.Outcome.LOSS_TIME else "LOST")
+			var title: String = "Victory" if r.won() else ("Time ran out" if r.outcome == FightResult.Outcome.LOSS_TIME else "Defeat")
+			var body: String = ""
 			if not r.won():
-				txt += "\nCastle −%d" % state.last_castle_damage
-			txt += "\n+%d gold" % state.last_gold_gain
-			_banner.text = txt
-			_legend.text = "%s Continue" % _btn("A", "Space")
+				body += "[center][color=#ff7a66]Castle −%d[/color][/center]\n" % state.last_castle_damage
+			body += "[center][color=#f2c14e]+%d gold[/color][/center]" % state.last_gold_gain
+			_set_banner(title, body, "%s Continue" % _btn("A", "Space"))
+			_banner_title.add_theme_color_override("font_color", UiTheme.GOOD if r.won() else UiTheme.BAD)
+			_legend.text = _banner_hint.text
 		Mode.MIDNIGHT:
-			_banner.text = "MIDNIGHT BONUS\n\n%s" % state.midnight_text
-			_legend.text = "%s Keep it" % _btn("A", "Space")
+			_set_banner("Midnight Bonus", "[center]%s[/center]" % state.midnight_text, "%s Keep it" % _btn("A", "Space"))
+			_legend.text = _banner_hint.text
 		Mode.NIGHT_END:
-			_banner.text = _night_end_banner()
+			var lines2: PackedStringArray = _night_end_banner().split("\n")
+			_set_banner(lines2[0].capitalize(), "[center]%s[/center]" % "\n".join(lines2.slice(1)).strip_edges(),
+				"%s Play this night again (new seed)   ·   %s Menu" % [_btn("A", "Space"), _btn("B", "Backspace")])
 			_side.text = _night_end_text()
-			_legend.text = "%s Play this night again (new seed)   ·   %s Menu" % [_btn("A", "Space"), _btn("B", "Backspace")]
+			_legend.text = _banner_hint.text
+	if mode != Mode.RESULT:
+		_banner_title.remove_theme_color_override("font_color")
+	_refresh_tutor()
+	_fit_info()
+
+
+## The info panel grows with its text but never runs into the shop bar: then it scrolls.
+func _fit_info() -> void:
+	_side.fit_content = true
+	_side.scroll_active = false
+	_side.custom_minimum_size = Vector2(258, 0)
+	_info_box.size = Vector2.ZERO
+	var room: float = 652.0 - 8.0 - _info_box.position.y
+	if _info_box.get_combined_minimum_size().y > room:
+		_side.fit_content = false
+		_side.scroll_active = true
+		_side.custom_minimum_size = Vector2(258, room - 24.0)
+		_info_box.size = Vector2.ZERO
+
+
+func _set_banner(title: String, body: String, hint: String) -> void:
+	_banner_title.text = title
+	_banner_body.text = body
+	_banner_hint.text = hint
+	_banner_box.size = Vector2.ZERO
+	_banner_box.reset_size()
+	var sz: Vector2 = _banner_box.get_combined_minimum_size()
+	_banner_box.position = Vector2(640.0 - sz.x * 0.5, 330.0 - sz.y * 0.5)
+
+
+# ================================================================ tutorial
+
+func _build_tutor_box() -> void:
+	_tutor_box = PanelContainer.new()
+	_tutor_box.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.13, 0.1, 0.16, 0.96), Color(0.75, 0.6, 1.0), 3, 10, 14))
+	_tutor_box.position = Vector2(330, 66)
+	_tutor_box.custom_minimum_size = Vector2(620, 0)
+	_tutor_box.mouse_filter = Control.MOUSE_FILTER_STOP
+	_tutor_box.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			_tutor_next())
+	_ui.add_child(_tutor_box)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tutor_box.add_child(col)
+	_tutor_head = Label.new()
+	_tutor_head.theme_type_variation = "Small"
+	_tutor_head.add_theme_color_override("font_color", Color(0.8, 0.7, 1.0))
+	col.add_child(_tutor_head)
+	_tutor_text = RichTextLabel.new()
+	_tutor_text.bbcode_enabled = true
+	_tutor_text.fit_content = true
+	_tutor_text.scroll_active = false
+	_tutor_text.custom_minimum_size = Vector2(590, 0)
+	_tutor_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(_tutor_text)
+	_tutor_hint = Label.new()
+	_tutor_hint.theme_type_variation = "Small"
+	_tutor_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	col.add_child(_tutor_hint)
+	_tutor_box.visible = false
+
+
+func _mode_name() -> String:
+	return {Mode.PREP: "prep", Mode.MIDNIGHT: "midnight", Mode.RESULT: "result", Mode.FIGHT: "fight", Mode.NIGHT_CARD: "card", Mode.NIGHT_END: "end"}[mode]
+
+
+func _tutor_covers_banner() -> bool:
+	return tutorial != null and tutorial.shows_in(_mode_name()) and mode == Mode.MIDNIGHT and false
+
+
+## Shows the current guide step, its pointer and highlight.
+func _refresh_tutor() -> void:
+	if _tutor_box == null:
+		return
+	var on: bool = tutorial != null and tutorial.shows_in(_mode_name())
+	_tutor_box.visible = on
+	_shop.highlight = ""
+	_overlay.pointer = {}
+	if not on:
+		return
+	var step: Tutorial.Step = tutorial.current()
+	_tutor_head.text = "GUIDE  %d / %d" % [tutorial.index + 1, tutorial.steps.size()]
+	_tutor_text.text = tutorial.text(_last_was_pad)
+	_tutor_hint.text = ("%s  Next" % _btn("A", "Space / click here")) if step.wait == "next" else ""
+	_tutor_box.reset_size()
+	if mode == Mode.MIDNIGHT:
+		_tutor_box.position = Vector2(330, 66)
+	var p: String = step.point
+	if p.begins_with("card") or p == "level" or p == "reroll":
+		_shop.highlight = p
+	elif p == "partner" or p.begins_with("unit:"):
+		var id: StringName = state.partner.id if p == "partner" else StringName(p.substr(5))
+		for h: int in state.board:
+			if state.board[h].data.id == id and (p != "partner") != state.board[h].is_partner:
+				_overlay.pointer = {"zone": "board", "index": h}
+		if _overlay.pointer.is_empty():
+			for sl: int in state.bench.size():
+				var b: OwnedUnit = state.bench[sl]
+				if b != null and b.data.id == id:
+					_overlay.pointer = {"zone": "bench", "index": sl}
+					break
+
+
+## A on a "next" step moves the guide on. True when the press was used.
+func _tutor_next() -> bool:
+	if tutorial == null or not tutorial.shows_in(_mode_name()):
+		return false
+	var step: Tutorial.Step = tutorial.current()
+	if step.wait != "next":
+		return false
+	tutorial.next()
+	tutorial.begin(state)
+	_refresh_hud()
+	return true
+
+
+## The guide waits for something else: block this action and say what to do.
+func _tutorial_blocks(action: String) -> bool:
+	if tutorial == null:
+		return false
+	var step: Tutorial.Step = tutorial.current()
+	if step == null:
+		return false
+	var blocked: bool = tutorial.blocks(action, _mode_name())
+	if not blocked and action == "confirm" and step.point.begins_with("card") and prep.zone == PrepBoard.Zone.SHOP and prep.held == null:
+		blocked = prep.shop_cursor != int(step.point.substr(4))
+	if blocked:
+		_flash("Follow the guide at the top first." if step.wait != "next" else "Press %s to go on with the guide." % _btn("A", "Space"))
+	return blocked
+
+
+func _tutor_check(fight_started: bool = false) -> void:
+	if tutorial != null and tutorial.update(state, fight_started):
+		_refresh_hud()
 
 
 func _night_card_text() -> String:
@@ -641,8 +1041,6 @@ func _tonight_text() -> String:
 
 func _prep_side_text() -> String:
 	var head: String = "Units %d/%d   ·   [color=#ff9a7a]Lose = −%d castle health[/color]" % [state.board.size(), state.board_limit(), state.stake()]
-	if state.can_level_up():
-		head += "\n%s: Level Up · %dg" % [_btn("L2", "Z"), state.cfg.level_up_price]
 	var body: String = ""
 	match _panel:
 		1:

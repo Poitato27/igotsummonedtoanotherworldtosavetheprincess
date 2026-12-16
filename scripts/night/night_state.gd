@@ -58,6 +58,10 @@ var results: Array[FightResult] = []
 var bench_sold: int = 0
 var last_message: String = ""
 var extra_slot_warned: bool = false
+## Rerolls this night (the tutorial watches it).
+var rerolls: int = 0
+## Next fixed shop to use (tutorial).
+var _forced_shop: int = 0
 ## Set by a load: the game closed during this fight, so it plays again from its seed (board locked).
 var pending_fight: bool = false
 
@@ -101,6 +105,11 @@ func level() -> int:
 
 func board_limit() -> int:
 	return level()
+
+
+## The fight after which the Midnight Bonus comes.
+func midnight_after() -> int:
+	return (fights + 1) >> 1
 
 
 func is_big_fight() -> bool:
@@ -299,6 +308,7 @@ func reroll() -> bool:
 	else:
 		_gold("reroll", -price)
 	shop_locked = false
+	rerolls += 1
 	_roll_shop()
 	_log({"a": "reroll"})
 	return true
@@ -538,7 +548,14 @@ func _pick_enemy_type() -> void:
 func _pick_tonight() -> void:
 	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.TONIGHTS_UNITS, night, 0)
 	var buffed: StringName = night_effect.buff_trait if night_effect != null else &""
-	tonight = TonightsUnits.pick(cfg, content.units, partner, buffed, rng)
+	if not opts.forced_tonight.is_empty():
+		tonight = []
+		for id: String in opts.forced_tonight:
+			var u: UnitData = content.unit_by_id(StringName(id))
+			if u != null and u != partner:
+				tonight.append(u)
+	else:
+		tonight = TonightsUnits.pick(cfg, content.units, partner, buffed, rng)
 	tonight_counts = TonightsUnits.counts_by_cost(tonight)
 	for u: UnitData in tonight:
 		copies_left[u.id] = cfg.copies_by_cost[u.cost - 1]
@@ -555,6 +572,8 @@ func _make_waves() -> void:
 			kind = WaveGenerator.FightKind.ELITE   # bosses on nights 2 and 4 come in M4
 		elif night >= 2 and f == mid_elite:
 			elites = 1
+		# Tutorial: the first fights are gentle so a new player can win them.
+		inputs.difficulty_pm = ([450, 550, 600] as Array[int])[f - 1] if opts.tutorial and f <= 3 else 1000
 		waves.append(WaveGenerator.generate(content, night, f, opts.run_seed, inputs, kind, elites))
 		wave_kinds.append(kind)
 
@@ -585,6 +604,18 @@ func _roll_shop() -> void:
 			copies_left[d.id] += 1
 	shop.clear()
 	var w: PackedInt32Array = odds(level())
+	if _forced_shop < opts.forced_shops.size():
+		# A fixed shop (tutorial): takes the named units from the pool, rolls any that are gone.
+		var fixed: PackedStringArray = opts.forced_shops[_forced_shop]
+		_forced_shop += 1
+		for i: int in cfg.shop_slots:
+			var id: StringName = StringName(fixed[i]) if i < fixed.size() else &""
+			if copies_left.get(id, 0) > 0:
+				copies_left[id] -= 1
+				shop.append(content.unit_by_id(id))
+			else:
+				shop.append(_roll_one(w))
+		return
 	for i: int in cfg.shop_slots:
 		shop.append(_roll_one(w))
 
