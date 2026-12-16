@@ -1,0 +1,55 @@
+# AI Toolkit (github.com/ostris/ai-toolkit, MIT) config for one companion LoRA on WAI-Illustrious (SDXL).
+# make_dataset.py fills {NAME}, {DATASET}, {OUT}, {TRIGGER}. Starting values from published Illustrious
+# character runs (rank 16 / conv 8, lr 7e-5, 2,500 steps at effective batch 4); see docs/pipelines/characters.md.
+# Run (AI Toolkit's own venv):  python run.py <this file>
+# Then test the saved steps in ComfyUI (gen.py companion ... --lora {NAME}_000002000.safetensors) and copy the
+# best one to ComfyUI/models/loras/{NAME}.safetensors.
+job: extension
+config:
+  name: "{NAME}"
+  process:
+    - type: "sd_trainer"
+      training_folder: "{OUT}"
+      device: "cuda:0"
+      trigger_word: "{TRIGGER}"
+      network:
+        type: "lora"
+        linear: 16
+        linear_alpha: 16
+        conv: 8
+        conv_alpha: 8
+      save:
+        dtype: "float16"
+        save_every: 250
+        max_step_saves_to_keep: 12
+      datasets:
+        - folder_path: "{DATASET}"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          shuffle_tokens: false
+          cache_latents_to_disk: true
+          resolution: [768, 1024]
+      train:
+        batch_size: 2
+        gradient_accumulation_steps: 2
+        steps: 2500
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: "ddpm"
+        optimizer: "adamw8bit"
+        lr: 0.00007
+        dtype: "bf16"
+      model:
+        # Train on the same checkpoint the game's art uses: LoRAs only transfer within one model family.
+        name_or_path: "E:/AI/ComfyUI/models/checkpoints/WAI-Nsfw-Illustrious-17.safetensors"
+        is_xl: true
+      sample:
+        sampler: "ddpm"
+        sample_every: 0      # test in ComfyUI instead, with the real workflow
+        width: 832
+        height: 1216
+        prompts: []
+meta:
+  name: "{NAME}"
+  version: "1.0"

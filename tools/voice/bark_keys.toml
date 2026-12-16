@@ -1,0 +1,44 @@
+# Every voiced line key the game asks for (GDD §7 "Voice"). check.py fails when a speaker lacks one,
+# which is the same rule as the GDD data lint "every companion has every bark key".
+# scaffold.py adds missing rows (empty text) to lines.csv from this file, so writing starts from the full list.
+# {omen} expands to the speaker's eligible omens below plus "generic" (also played on a no-omen night).
+
+[companion]
+speakers = ["KNIGHT_COMMANDER", "COURT_MAGE", "MERC_CAPTAIN"]
+keys = [
+  "omen_{omen}",
+  "quiet_word_01", "quiet_word_02", "quiet_word_03", "quiet_word_04", "quiet_word_05",
+  "quiet_word_06", "quiet_word_07", "quiet_word_08", "quiet_word_09", "quiet_word_10",
+  "old_friend_01", "old_friend_02", "old_friend_03",
+  "night_won", "night_won_close", "night_lost", "night_boss_won",
+  "run_won", "run_lost",
+  "heart_1", "heart_2", "heart_3", "heart_4", "heart_5",
+  "spend_time_1", "spend_time_2", "spend_time_3", "spend_time_4",
+]
+
+[companion.context]
+omen = "Dawn card: her take on tonight's omen. Played when the omen is revealed."
+quiet_word = "A Quiet Word event: she raises a worry tied to tonight's omen."
+old_friend = "An Old Friend event."
+night_won = "Night result: night survived."
+night_won_close = "Night result: survived with the castle badly hurt."
+night_lost = "Night result: fights lost, castle took heavy damage."
+night_boss_won = "Night result: boss assault won with her on the board."
+run_won = "Run end: the siege is broken."
+run_lost = "Run end: the castle fell. Keeps all affection."
+heart = "Heart-up line, before the heart scene."
+spend_time = "Spend time (day ledger)."
+
+# Eligible omens per companion: the omens that never nerf one of her traits (GDD §4 omen table, §7).
+[omens]
+KNIGHT_COMMANDER = ["holy_vigil", "iron_rain", "the_king_rides_out", "elven_moon", "thunderstorm"]
+COURT_MAGE = ["fog_on_the_moor", "holy_vigil", "the_king_rides_out", "thunderstorm", "hunters_moon"]
+MERC_CAPTAIN = ["blood_moon", "holy_vigil", "iron_rain", "the_king_rides_out", "elven_moon"]
+
+[antagonist]
+speakers = ["ANTAGONIST"]
+keys = ["boss_1", "boss_2", "boss_3", "heart3_KNIGHT_COMMANDER", "heart3_COURT_MAGE", "heart3_MERC_CAPTAIN"]
+
+[antagonist.context]
+boss = "Before each boss assault (one line)."
+heart3 = "Before the next boss after her heart 3 scene: references her personal stake."

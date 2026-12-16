@@ -1,0 +1,39 @@
+{
+ "_about": "Voice designs for Qwen3-TTS VoiceDesign: written descriptions only, never a real person's voice or a clip of one. bake.py designs each speaker's calm voice once from 'instruct' speaking 'ref_text' and saves ref/<SPEAKER>.wav; every line is then cloned from that clip, so the voice stays the same across lines and re-bakes. Keep ref/ in git: it is what locks a voice. Delete a speaker's ref/*.wav to design that voice again (then re-bake all her lines). 'tones': how this speaker plays each tone; a tone without an entry uses _tones[tone] appended to her description. Every speaker is an adult with a stated age (GDD §7: companions 21+).",
+ "_tones": {
+  "calm": "",
+  "warm": "Delivery: warm and fond, a small smile in the voice, unhurried.",
+  "teasing": "Delivery: playful and teasing, light, a grin in the voice.",
+  "determined": "Delivery: firm and resolute, clipped, steady breath, ready for battle.",
+  "worried": "Delivery: worried and tense, a little faster, voice lowered.",
+  "triumphant": "Delivery: proud and elated after a victory, bright, energy rising, not shouting.",
+  "sad": "Delivery: quiet and heavy, slower, controlled grief.",
+  "flustered": "Delivery: flustered and a little shy, a short laugh, words tumbling slightly.",
+  "menace": "Delivery: cold, slow, quiet menace, long pauses, never raising the voice."
+ },
+ "_names": ["Crown", "Crowns", "Royal Guard", "Order of the Flame", "Knight-Commander", "Court Mage", "Captain"],
+ "KNIGHT_COMMANDER": {
+  "age": 34,
+  "instruct": "Adult woman, 34 years old, knight-commander of a royal castle guard. Clear low mezzo-soprano, steady and composed, precise diction, quiet authority, warmth and dry humour underneath the discipline. Neutral English accent.",
+  "ref_text": "Hold the gate and keep your shields up. We've weathered worse nights than this one. When the sun comes up, I'll buy the first round.",
+  "tones": {}
+ },
+ "COURT_MAGE": {
+  "age": 29,
+  "instruct": "Adult woman, 29 years old, brilliant court mage of a fire order. Bright, quick, articulate alto voice, curious and witty, speaks fast when excited, slightly theatrical. Neutral English accent.",
+  "ref_text": "Fascinating. They brought siege ladders to a fire mage. Stand back a little, will you? I'd hate to singe that lovely tabard of yours.",
+  "tones": {}
+ },
+ "MERC_CAPTAIN": {
+  "age": 38,
+  "instruct": "Adult woman, 38 years old, seasoned mercenary captain. Husky, relaxed, slightly rough voice, confident and blunt, laid-back drawl, laughs easily. Neutral English accent with a faint rural edge.",
+  "ref_text": "Coin's good, walls are thick, and the wine's not half bad. I've had worse contracts. Point me at whoever's knocking and I'll answer the door.",
+  "tones": {}
+ },
+ "ANTAGONIST": {
+  "age": 52,
+  "instruct": "Man, 52 years old, the cold aristocratic warlord besieging the castle. Deep, smooth baritone, slow and deliberate, arrogant and precise, quiet menace, never shouts. Formal English accent.",
+  "ref_text": "Your walls are old and your soldiers are tired. I can wait. Every night you hold, the dawn costs you a little more.",
+  "tones": {}
+ }
+}

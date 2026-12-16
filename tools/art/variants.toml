@@ -1,0 +1,62 @@
+# Edit instructions for edit.py (FLUX.2 klein 4B, reference-based: it keeps the picture and changes what you ask).
+# One set per use. Each entry is an instruction sentence. Run a whole set or pick entries with --only.
+# Keep every instruction ending in a "keep" clause: it is what stops the model redrawing the picture.
+
+[sets.time_of_day]
+about = "Same background at other times of day, for the day-to-night crossfade (ambience.md)."
+keep = "Keep the exact same composition, camera, buildings, perspective and painterly anime style. Change only the lighting and sky."
+dawn = "Show this exact scene at dawn: low pink and gold sunlight from the left, long soft shadows, pale sky, light mist on the ground."
+day = "Show this exact scene at midday: clear bright daylight, blue sky with a few clouds, crisp shadows."
+dusk = "Show this exact scene at dusk: orange sunset light, deep purple sky, the first torches and windows lit warm yellow."
+night = "Show this exact scene at night under a full moon: cool blue moonlight, dark sky with stars, every torch, brazier and window glowing warm orange."
+siege_night = "Show this exact scene at night during a siege: red glow of distant fires on the horizon, smoke in the sky, torches lit, cool moonlight."
+
+[sets.weather]
+about = "Weather overlays for omens (e.g. Fog on the Moor, Thunderstorm)."
+keep = "Keep the exact same composition, camera, buildings and painterly anime style."
+fog = "Add thick low fog rolling over the ground and between the buildings, soft and pale."
+rain = "Add heavy rain falling at a slight angle, wet shining stone, puddles reflecting the lights."
+storm = "Add a thunderstorm: dark churning clouds, a lightning bolt in the distance, rain, strong wind in the banners."
+snow = "Add gentle snowfall and a thin layer of snow on roofs and walls."
+blood_moon = "Turn the moon into a huge deep red moon, tint the night light crimson."
+
+[sets.damage]
+about = "Building and structure states: intact, damaged and broken, for structure HP (GDD §4)."
+keep = "Keep the exact same building, camera angle, style and plain background."
+damaged = "Show the same building damaged in battle: cracked stones, a few fallen bricks, scorch marks, a torn banner."
+broken = "Show the same building badly broken: a collapsed corner, rubble at the base, smoke rising, still standing."
+
+[sets.expressions]
+about = "Companion and unit expressions from one approved portrait. eyes_closed and mouth_open drive blinking and talking (PortraitAnimator)."
+keep = "Keep the exact same woman, face, hair, outfit, pose, framing, background and art style. Change only the facial expression."
+neutral = "Give her a calm neutral expression."
+smile = "Give her a warm gentle smile."
+laugh = "Make her laugh brightly with her eyes half closed."
+blush = "Make her blush lightly with a shy smile, looking slightly away."
+angry = "Make her look angry and determined, brows drawn together."
+worried = "Make her look worried, brows raised, lips pressed."
+sad = "Make her look sad, eyes lowered."
+surprised = "Make her look surprised, eyes wide, lips parted."
+eyes_closed = "Close her eyes gently, as in the middle of a blink. Nothing else changes."
+mouth_open = "Open her mouth slightly as if speaking a word. Nothing else changes."
+
+[sets.studio]
+about = "Clean a picked concept into a neutral studio shot, the best input for template3d.py (concept-to-blender step 3)."
+keep = "Keep the exact same object design, proportions, colours and camera angle."
+studio = "Show this exact same object as a studio product shot: flat even soft lighting, no cast shadows on the background, plain mid grey background, whole object visible with margin."
+side = "Show this exact same object from directly in front, orthographic blueprint view, plain mid grey background."
+top = "Show this exact same object from directly above, orthographic blueprint view, plain mid grey background."
+
+[sets.lora_dataset]
+about = "Varied shots of one approved companion design for her LoRA dataset (characters.md). Review every result."
+keep = "Keep the exact same adult woman: same face, hair, eye colour, body proportions and outfit, same art style, plain white background."
+front_full = "Show her full body standing, front view."
+three_quarter = "Show her full body, three-quarter view from the left, one hand on her hip."
+back_view = "Show her from behind, looking over her shoulder."
+sitting = "Show her sitting on a wooden crate, relaxed."
+close_face = "Close-up of her face and shoulders, smiling."
+profile = "Show her head and shoulders in side profile, looking right."
+action = "Show her in a dynamic action pose with her weapon raised."
+casual = "Show her in a simple linen shirt and trousers instead of her armour, standing relaxed."
+low_angle = "Show her full body from a low camera angle, confident stance."
+night_light = "Show her upper body lit by warm torchlight at night, dark background."

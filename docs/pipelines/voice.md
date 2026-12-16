@@ -1,0 +1,86 @@
+# Voice lines
+
+Every companion bark and the antagonist's lines are voiced, locally, with **Qwen3-TTS 1.7B** (Apache 2.0, so
+the audio can ship in a commercial game). This is Flagship's proven method (`tools/audio/vo` there: 3 speakers,
+hundreds of lines), adapted to companions with moods instead of a radio filter.
+
+## Why this tool
+
+Checked in Dec 2026 against the other local options:
+
+| Model | Licence | Voice from a description | Emotion | Verdict |
+|---|---|---|---|---|
+| **Qwen3-TTS 1.7B** (VoiceDesign + Base) | Apache 2.0 | yes: design a voice from words, then clone it | through the description (tones below) | **use**: installed and proven in Flagship; no real voice needed |
+| Chatterbox (Resemble AI) | MIT | no, needs a reference clip | exaggeration slider | backup for more emotional range; needs a clip to clone (use a Qwen-designed clip, never a real person's) |
+| Kokoro 82M | Apache 2.0 | no, fixed stock voices | none | too flat for companions; fine for placeholder UI lines |
+| F5-TTS, XTTS-v2, Fish Speech | non-commercial weights | | | **not allowed** in a sold game |
+
+Rules: never clone a real person's voice (no actor's clip, no celebrity); every voice is designed from a written
+description (`voices.json`). If a human voice actor is hired later, `lines.csv` is already the recording script
+(with tone and context per line) and the game reads the same files.
+
+## How a voice stays the same
+
+1. `voices.json` describes each speaker (adult, stated age, timbre, accent, manner) and a reference sentence.
+2. `bake.py` designs the **calm** voice once (VoiceDesign) and saves `tools/voice/ref/<SPEAKER>.wav`.
+   **Commit `ref/`: it locks the voice.** Listen to it before baking anything else; delete it and run again until
+   it is right.
+3. For each **tone** a line asks for (warm, teasing, determined, worried, triumphant, sad, flustered, menace), 5
+   takes are designed from the description plus the tone's delivery note, and the one whose speaker embedding is
+   closest to the calm voice is kept (`ref/<SPEAKER>_<tone>.wav`); its embedding is then swapped for the calm one.
+   Same woman, other mood.
+4. Every line is cloned from its speaker's tone reference (Base model), with a fixed seed per line.
+5. Post-pass: trim to 40 ms of silence, cap pauses at 0.35 s, normalise to **-18 LUFS** per line with a true-peak
+   ceiling of **-1 dBTP** (ASWG-R001's target for handheld/portable play; the Deck is the reference device), mono
+   Ogg Vorbis. The mix level is set by the Voice bus, not by the files.
+6. A **mouth track** (20 fps, open/closed from the loudness) goes into `audio/vo/vo_manifest.json` for the
+   portrait's lip flap.
+
+## Writing and baking
+
+```
+python tools\voice\scaffold.py                       # adds a row for every bark key still missing (bark_keys.toml)
+(write text and tone in tools\voice\lines.csv: any spreadsheet, keep UTF-8 CSV)
+VPY tools\voice\bake.py --only KNIGHT_COMMANDER --limit 3   # first: design her voice, bake 3 lines, listen
+VPY tools\voice\bake.py                               # everything changed since the last bake
+VPY tools\voice\check.py                              # lengths, pauses, loudness, stale files, missing keys
+VPY tools\voice\transcribe.py                         # Whisper listens back: skipped words, mangled names
+VPY tools\voice\check.py --speaker                    # every file sounds like its own speaker
+```
+
+`lines.csv` columns: `speaker, key, text, tone, say, context`. `say` is an optional respelling for the model
+when a name is misread (the subtitle still shows `text`). A line with empty `text` is not baked; the game
+shows nothing for it. Re-bake happens per line when its text, `say` or tone changes; removed lines' files are
+deleted.
+
+**Writing for TTS:** 2 subtitle lines at most (a bark auto-dismisses; `check.py` flags lines over 6 s). Short
+sentences. Spell numbers as words. Punctuation is direction: a comma is a small pause, an ellipsis a long one,
+an exclamation mark raises energy. Names the model mispronounces go in `say` ("Ser Aldric" -> "Sir All-drick").
+
+The line list is `bark_keys.toml`, from GDD §7: per companion 6 omen lines (her 5 eligible omens + generic),
+10 A Quiet Word, 3 An Old Friend, 4 night results, 2 run ends, 5 heart-ups, 4 Spend time = 34; the antagonist
+speaks before each boss and once after each companion's heart 3. `check.py --unwritten` fails until every key
+has text: the GDD's "every companion has every bark key" lint, for audio.
+
+## Content pack lines
+
+Lines for the explicit content pack are written by Jorn and never stored in this repo:
+
+```
+VPY tools\voice\bake.py --lines D:\private\lines_private.csv --out <content pack>\audio\vo
+```
+
+Same voices (`ref/`), same post-pass, own manifest in the pack. In the SFW script those moments appear only as
+`[ADULT SCENE: <who>, <context>]`.
+
+## In the game
+
+- `VoLibrary` (`scripts/presentation/vo_library.gd`) reads the manifest: `stream(id)`, `text(id)`, `mouth_track(id)`,
+  `bark_seconds(id, multiplier)`. Ids are `<speaker lowercase>/<key>`, e.g. `knight_commander/heart_1`.
+- `PortraitAnimator.speak(vo, id)` plays the line on an `AudioStreamPlayer` (bus **Voice**) and flips between
+  the neutral and `mouth_open` frames along the mouth track. It returns false when a line is not baked yet,
+  so the bark falls back to text only.
+- Bark timing: a bark stays `max(3 s x display multiplier, line length + 0.5 s)` (GDD §7, §10).
+- Settings: a **Voice** volume slider joins master, music, SFX, UI and ambience (GDD §10); "Bark frequency" also
+  limits voiced barks. Subtitles are always shown with voice.
+- Create the audio buses once in the Godot editor (Audio tab): Master > Music, SFX, UI, Ambience, Voice.

@@ -1,0 +1,10 @@
+# Voice venv (Python 3.12). Flagship's E:\AI\qwen-tts\.venv already has most of this; add pyloudnorm.
+#   py -3.12 -m venv E:\AI\qwen-tts\.venv
+#   E:\AI\qwen-tts\.venv\Scripts\pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
+#   E:\AI\qwen-tts\.venv\Scripts\pip install -r tools\voice\requirements.txt
+qwen-tts>=0.1.1
+soundfile>=0.12
+numpy
+scipy
+pyloudnorm>=0.1.1
+transformers>=4.57

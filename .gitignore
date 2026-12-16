@@ -1,0 +1,23 @@
+# Godot
+.godot/
+*.translation
+builds/
+
+# Local machine settings for the pipelines (copy of pipeline.toml with your own paths)
+pipeline.local.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Blender backups and build intermediates
+*.blend1
+tools/blender/build/out/
+
+# Voice: raw takes (re-filter without re-baking) and private line files (content pack)
+tools/voice/raw/
+tools/voice/*_private.csv
+
+# Private prompts for the separate adult content pack: kept on the dev PC only
+prompts_private/

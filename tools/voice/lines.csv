@@ -1,0 +1,109 @@
+speaker,key,text,tone,say,context
+KNIGHT_COMMANDER,omen_holy_vigil,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+KNIGHT_COMMANDER,omen_iron_rain,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+KNIGHT_COMMANDER,omen_the_king_rides_out,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+KNIGHT_COMMANDER,omen_elven_moon,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+KNIGHT_COMMANDER,omen_thunderstorm,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+KNIGHT_COMMANDER,omen_generic,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+KNIGHT_COMMANDER,quiet_word_01,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+KNIGHT_COMMANDER,quiet_word_02,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+KNIGHT_COMMANDER,quiet_word_03,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+KNIGHT_COMMANDER,quiet_word_04,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+KNIGHT_COMMANDER,quiet_word_05,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+KNIGHT_COMMANDER,quiet_word_06,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+KNIGHT_COMMANDER,quiet_word_07,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+KNIGHT_COMMANDER,quiet_word_08,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+KNIGHT_COMMANDER,quiet_word_09,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+KNIGHT_COMMANDER,quiet_word_10,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+KNIGHT_COMMANDER,old_friend_01,,calm,,An Old Friend event.
+KNIGHT_COMMANDER,old_friend_02,,calm,,An Old Friend event.
+KNIGHT_COMMANDER,old_friend_03,,calm,,An Old Friend event.
+KNIGHT_COMMANDER,night_won,,calm,,Night result: night survived.
+KNIGHT_COMMANDER,night_won_close,,calm,,Night result: survived with the castle badly hurt.
+KNIGHT_COMMANDER,night_lost,,calm,,"Night result: fights lost, castle took heavy damage."
+KNIGHT_COMMANDER,night_boss_won,,calm,,Night result: boss assault won with her on the board.
+KNIGHT_COMMANDER,run_won,,calm,,Run end: the siege is broken.
+KNIGHT_COMMANDER,run_lost,,calm,,Run end: the castle fell. Keeps all affection.
+KNIGHT_COMMANDER,heart_1,,calm,,"Heart-up line, before the heart scene."
+KNIGHT_COMMANDER,heart_2,,calm,,"Heart-up line, before the heart scene."
+KNIGHT_COMMANDER,heart_3,,calm,,"Heart-up line, before the heart scene."
+KNIGHT_COMMANDER,heart_4,,calm,,"Heart-up line, before the heart scene."
+KNIGHT_COMMANDER,heart_5,,calm,,"Heart-up line, before the heart scene."
+KNIGHT_COMMANDER,spend_time_1,,calm,,Spend time (day ledger).
+KNIGHT_COMMANDER,spend_time_2,,calm,,Spend time (day ledger).
+KNIGHT_COMMANDER,spend_time_3,,calm,,Spend time (day ledger).
+KNIGHT_COMMANDER,spend_time_4,,calm,,Spend time (day ledger).
+COURT_MAGE,omen_fog_on_the_moor,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+COURT_MAGE,omen_holy_vigil,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+COURT_MAGE,omen_the_king_rides_out,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+COURT_MAGE,omen_thunderstorm,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+COURT_MAGE,omen_hunters_moon,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+COURT_MAGE,omen_generic,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+COURT_MAGE,quiet_word_01,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+COURT_MAGE,quiet_word_02,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+COURT_MAGE,quiet_word_03,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+COURT_MAGE,quiet_word_04,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+COURT_MAGE,quiet_word_05,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+COURT_MAGE,quiet_word_06,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+COURT_MAGE,quiet_word_07,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+COURT_MAGE,quiet_word_08,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+COURT_MAGE,quiet_word_09,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+COURT_MAGE,quiet_word_10,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+COURT_MAGE,old_friend_01,,calm,,An Old Friend event.
+COURT_MAGE,old_friend_02,,calm,,An Old Friend event.
+COURT_MAGE,old_friend_03,,calm,,An Old Friend event.
+COURT_MAGE,night_won,,calm,,Night result: night survived.
+COURT_MAGE,night_won_close,,calm,,Night result: survived with the castle badly hurt.
+COURT_MAGE,night_lost,,calm,,"Night result: fights lost, castle took heavy damage."
+COURT_MAGE,night_boss_won,,calm,,Night result: boss assault won with her on the board.
+COURT_MAGE,run_won,,calm,,Run end: the siege is broken.
+COURT_MAGE,run_lost,,calm,,Run end: the castle fell. Keeps all affection.
+COURT_MAGE,heart_1,,calm,,"Heart-up line, before the heart scene."
+COURT_MAGE,heart_2,,calm,,"Heart-up line, before the heart scene."
+COURT_MAGE,heart_3,,calm,,"Heart-up line, before the heart scene."
+COURT_MAGE,heart_4,,calm,,"Heart-up line, before the heart scene."
+COURT_MAGE,heart_5,,calm,,"Heart-up line, before the heart scene."
+COURT_MAGE,spend_time_1,,calm,,Spend time (day ledger).
+COURT_MAGE,spend_time_2,,calm,,Spend time (day ledger).
+COURT_MAGE,spend_time_3,,calm,,Spend time (day ledger).
+COURT_MAGE,spend_time_4,,calm,,Spend time (day ledger).
+MERC_CAPTAIN,omen_blood_moon,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+MERC_CAPTAIN,omen_holy_vigil,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+MERC_CAPTAIN,omen_iron_rain,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+MERC_CAPTAIN,omen_the_king_rides_out,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+MERC_CAPTAIN,omen_elven_moon,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+MERC_CAPTAIN,omen_generic,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
+MERC_CAPTAIN,quiet_word_01,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+MERC_CAPTAIN,quiet_word_02,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+MERC_CAPTAIN,quiet_word_03,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+MERC_CAPTAIN,quiet_word_04,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+MERC_CAPTAIN,quiet_word_05,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+MERC_CAPTAIN,quiet_word_06,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+MERC_CAPTAIN,quiet_word_07,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+MERC_CAPTAIN,quiet_word_08,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+MERC_CAPTAIN,quiet_word_09,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+MERC_CAPTAIN,quiet_word_10,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
+MERC_CAPTAIN,old_friend_01,,calm,,An Old Friend event.
+MERC_CAPTAIN,old_friend_02,,calm,,An Old Friend event.
+MERC_CAPTAIN,old_friend_03,,calm,,An Old Friend event.
+MERC_CAPTAIN,night_won,,calm,,Night result: night survived.
+MERC_CAPTAIN,night_won_close,,calm,,Night result: survived with the castle badly hurt.
+MERC_CAPTAIN,night_lost,,calm,,"Night result: fights lost, castle took heavy damage."
+MERC_CAPTAIN,night_boss_won,,calm,,Night result: boss assault won with her on the board.
+MERC_CAPTAIN,run_won,,calm,,Run end: the siege is broken.
+MERC_CAPTAIN,run_lost,,calm,,Run end: the castle fell. Keeps all affection.
+MERC_CAPTAIN,heart_1,,calm,,"Heart-up line, before the heart scene."
+MERC_CAPTAIN,heart_2,,calm,,"Heart-up line, before the heart scene."
+MERC_CAPTAIN,heart_3,,calm,,"Heart-up line, before the heart scene."
+MERC_CAPTAIN,heart_4,,calm,,"Heart-up line, before the heart scene."
+MERC_CAPTAIN,heart_5,,calm,,"Heart-up line, before the heart scene."
+MERC_CAPTAIN,spend_time_1,,calm,,Spend time (day ledger).
+MERC_CAPTAIN,spend_time_2,,calm,,Spend time (day ledger).
+MERC_CAPTAIN,spend_time_3,,calm,,Spend time (day ledger).
+MERC_CAPTAIN,spend_time_4,,calm,,Spend time (day ledger).
+ANTAGONIST,boss_1,,calm,,Before each boss assault (one line).
+ANTAGONIST,boss_2,,calm,,Before each boss assault (one line).
+ANTAGONIST,boss_3,,calm,,Before each boss assault (one line).
+ANTAGONIST,heart3_KNIGHT_COMMANDER,,calm,,Before the next boss after her heart 3 scene: references her personal stake.
+ANTAGONIST,heart3_COURT_MAGE,,calm,,Before the next boss after her heart 3 scene: references her personal stake.
+ANTAGONIST,heart3_MERC_CAPTAIN,,calm,,Before the next boss after her heart 3 scene: references her personal stake.
