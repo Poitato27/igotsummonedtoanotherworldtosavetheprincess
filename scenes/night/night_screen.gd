@@ -955,7 +955,7 @@ func _refresh_hud() -> void:
 				title = "The castle still stands"
 				body += "\n[center]+%d gold. Fight %s again after a new prep.[/center]" % [state.cfg.gold_final_retry, state.boss.display_name]
 			if state.can_toggle_bounty():
-				body += "\n\n[center][color=#ffcc66]Bounty: %s[/color]\nEnemies +25%%. Win: +%d gold and an extra relic. Lose: +%d castle damage.[/center]" % ["ON" if state.bounty else "off", state.cfg.gold_bounty_win, state.cfg.bounty_loss_damage]
+				body += "\n\n[center][color=#ffcc66]Bounty: %s[/color]\nEnemies +%d%%. Win: +%d gold and an extra relic. Lose: +%d castle damage.[/center]" % ["ON" if state.bounty else "off", (state.cfg.bounty_budget_pm - 1000) / 10, state.cfg.gold_bounty_win, state.cfg.bounty_loss_damage]
 				hint += "   ·   %s Bounty %s" % [_btn("B", "Backspace"), "off" if state.bounty else "on"]
 			_set_banner(title, body, hint)
 			_banner_title.add_theme_color_override("font_color", UiTheme.GOOD if r.won() else UiTheme.BAD)
@@ -1160,7 +1160,7 @@ func _prep_side_text() -> String:
 				elif state.is_big_fight():
 					body += "\n[color=#ffcc66]Big fight: an elite (!) leads it. Lose = 2 x night + enemies left.[/color]"
 				if state.bounty and state.is_big_fight():
-					body += "\n[color=#ffcc66]Bounty is on: +25%% enemies, win +%d gold and an extra relic.[/color]" % state.cfg.gold_bounty_win
+					body += "\n[color=#ffcc66]Bounty is on: +%d%% enemies, win +%d gold and an extra relic.[/color]" % [(state.cfg.bounty_budget_pm - 1000) / 10, state.cfg.gold_bounty_win]
 			else:
 				body = _unit_text(u)
 	return head + "\n\n" + body

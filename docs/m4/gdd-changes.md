@@ -24,13 +24,13 @@
 > - **Beat the night 4 boss = run won.** Living through night 4 without beating Malgrave can't happen
 >   (the castle falls first or you retry).
 
-## §3 Bounty: add
+## §3 Bounty: change "enemy budget × 1.25" to **× 1.35** (D62 sim: × 1.25 made Bounty free power), and add
 
 > - The Bounty row sits on the **result banner before the big fight** (the banner that shows after fight
->   f−1), button **B / Backspace**: "Bounty: off. Enemies +25%. Win: +8 gold and an extra relic.
+>   f−1), button **B / Backspace**: "Bounty: off. Enemies +35%. Win: +8 gold and an extra relic.
 >   Lose: +3 castle damage." It can be turned off again until
 >   you press Ready. It can't be turned on in a retry.
-> - With Bounty on, the prep text says "Bounty is on: +25% enemies, win +8 gold and an extra relic."
+> - With Bounty on, the prep text says "Bounty is on: +35% enemies, win +8 gold and an extra relic."
 > - The extra relic pick: after the normal relic pick, pick 1 of 2 (the 2 are drawn from the relics you don't
 >   have, with a second relic stream draw).
 
@@ -55,4 +55,9 @@
 > Why: with the old numbers B2 won 69% of runs with the "Treasury" plan and 35% with the "Hire" plan
 > (median plan 59%). D3 wants the best plan at most 5 points above the median.
 
-## §12 Decisions: add to D9, D37 and D62 the measured M4 results (see docs/m4/README.md).
+## §12 Decisions: add the M4 results
+
+> - D9: B2 fights 84%, fights 1–2 91%, bosses 62% (boss power × 0.5). D8: B2 runs 56%.
+> - D37: 6.8% of lost runs were lost on one fight that took 50%+ of the castle.
+> - D62: Bounty × 1.35: always on −1 run point, only at castle 25+ +3, +1.2 relics a run.
+> - D3 / D33: best day plan +8 over the median after the Treasury / Hire change; Barracks price is next.
