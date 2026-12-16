@@ -1,0 +1,11 @@
+id,giver,card_text
+gold_6,the steward,The steward found 6 gold in an old boot in the treasury. +6 gold.
+level_up,Zara Quill,"Zara's fireworks lift every spirit. +1 level right now, so one more unit fits on the board."
+war_banner,Hilde Brask,Hilde waves the old war banner. The class with the most units on your board last fight gets +1 tonight.
+free_2star,Tobin Reyes,Tobin brings a trained fighter: a free 2-star copy of a random 2-cost unit from tonight's units.
+free_rerolls,Nell Cooper,Nell won a bet with the merchants. Your next 3 rerolls are free.
+pick_free,Dario Venn,"Dario charmed a passing captain. Pick 1 of 3 shop units (cost 3 or less) and get 2 copies, free."
+health_boost,Agnes Thorne,Agnes says a prayer over your strongest. Your highest-cost unit gets +25% health tonight.
+reinforcements,Magda Stone,Magda brings friends from the barracks: 2 free copies of your highest-cost 1-star unit (cost 3 or less).
+armory,the smith,The smith sharpened every blade overnight. Your units deal +10% attack damage tonight.
+heart3_rally,Celeste Morrow,"Celeste blesses {partner}. While she is on the board, +1 {trait} tonight. Not for the Heart 3 challenge."
