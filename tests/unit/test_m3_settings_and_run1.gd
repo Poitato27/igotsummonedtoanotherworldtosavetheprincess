@@ -291,3 +291,116 @@ func test_no_banned_word_in_any_player_string() -> void:
 					hits.append("%s:%d '%s'" % [path, i + 1, w])
 	assert_eq(hits, PackedStringArray(), "banned words shown to players")
 	assert_gt(files.size(), 30, "the lint saw the code")
+
+
+# ---------------------------------------------------------------- partner perks (GDD §7)
+
+func _perk_run(bond: int) -> RunState:
+	var p := Profile.new()
+	p.runs_started = 3
+	p.bonds[&"knight_commander"] = bond
+	if bond >= 60:
+		p.heart3_done.append(&"knight_commander")   # Heart 3's challenge done, so Heart 4 can open
+	var r: RunState = RunState.start(cs, dc, p, &"knight_commander", 4242)
+	r.night = 3
+	r.phase = RunState.Phase.DAY
+	return r
+
+
+func test_every_romance_option_with_perks_has_two_from_hearts_2_and_4() -> void:
+	var owners: Dictionary = {}
+	for p: PartnerPerkData in dc.perks:
+		assert_true(cs.unit_by_id(p.unit) != null and cs.unit_by_id(p.unit).is_romance(), "%s belongs to a romance option" % p.id)
+		assert_lte(p.card_text().length(), 120, "%s card is short" % p.id)
+		assert_ne(p.card_text(), p.display_name, "%s has words in partner_perks.csv" % p.id)
+		owners[p.unit] = owners.get(p.unit, []) + [p.heart]
+	assert_true(owners.has(&"knight_commander"), "the Knight-Commander's 2 perks are built (art test, M3)")
+	for u: StringName in owners:
+		var hearts: Array = owners[u]
+		hearts.sort()
+		assert_eq(hearts, [2, 4], "%s: one perk at Heart 2, one at Heart 4" % u)
+
+
+func test_perk_pick_needs_day_3_and_open_hearts() -> void:
+	assert_eq(_perk_run(0).perk_choices().size(), 0, "no heart 2 yet: no pick")
+	var r: RunState = _perk_run(45)
+	assert_eq(r.perk_choices().size(), 1, "Heart 2 opens Front Oath")
+	assert_eq(r.perk_choices()[0].id, &"front_oath")
+	r.night = 2
+	assert_eq(r.perk_choices().size(), 0, "only at dawn of day 3")
+	r.night = 3
+	var r4: RunState = _perk_run(85)
+	assert_eq(r4.perk_choices().size(), 2, "Heart 4 opens Last Stand too")
+	assert_false(r4.pick_perk(&"nonsense"))
+	assert_true(r4.pick_perk(&"last_stand"))
+	assert_eq(r4.perk_choices().size(), 0, "picked once a run")
+	var back: RunState = RunState.from_dict(cs, dc, JSON.parse_string(JSON.stringify(r4.to_dict())))
+	assert_eq(back.partner_perk, &"last_stand", "the perk is saved")
+	var o: NightOptions = NightOptions.from_dict(back.night_options().to_dict())
+	assert_eq(o.perk_name, "Last Stand")
+	assert_eq(o.perk_guard_below_pm, 300)
+	assert_eq(o.perk_guard_cut_pm, 400)
+
+
+func _partner_placement(perk: StringName, front: bool) -> UnitPlacement:
+	var r: RunState = _perk_run(85)
+	r.pick_perk(perk)
+	var ns := NightState.new(cs, r.night_options())
+	# Put the partner on a front-row or back-row hex.
+	var at: int = -1
+	for h: int in ns.board.keys():
+		if ns.board[h].is_partner:
+			at = h
+	if at < 0:
+		for i: int in ns.bench.size():
+			if ns.bench[i] != null and ns.bench[i].is_partner:
+				ns.move(NightState.Zone.BENCH, i, NightState.Zone.BOARD, Hex.index(Vector2i(3, 4)))
+				at = Hex.index(Vector2i(3, 4))
+	var want: int = Hex.index(Vector2i(3, Hex.PLAYER_FIRST_ROW if front else Hex.BACK_ROW))
+	if at != want:
+		assert_true(ns.move(NightState.Zone.BOARD, at, NightState.Zone.BOARD, want), "partner moved")
+	for p: UnitPlacement in ns.placements():
+		if p.hex == want:
+			return p
+	return null
+
+
+func test_front_oath_only_in_the_front_row() -> void:
+	var front: UnitPlacement = _partner_placement(&"front_oath", true)
+	var back: UnitPlacement = _partner_placement(&"front_oath", false)
+	assert_eq(front.bonus(Stat.Kind.HEALTH) - back.bonus(Stat.Kind.HEALTH), 250, "+25% health in the front row")
+	assert_eq(front.guard_below_pm, 0)
+
+
+## Steps a 1-on-1 fight; returns [tick she fell or the end tick, tick the guard turned on or -1, guard_until].
+func _duel(p: UnitPlacement) -> Array[int]:
+	var setup := FightSetup.new()
+	setup.config = cs.config
+	setup.player = [p] as Array[UnitPlacement]
+	setup.enemies = [UnitPlacement.new(cs.unit_by_id(&"knight_commander"), 3, Hex.index(Vector2i(3, 3)))] as Array[UnitPlacement]
+	setup.rng_seed = 7
+	var sim := CombatSim.new(setup)
+	var her: CombatUnit = null
+	for u: CombatUnit in sim.units:
+		if u.side == CombatUnit.Team.PLAYER:
+			her = u
+	var on_at: int = -1
+	while not sim.is_over() and her.alive:
+		sim.step()
+		if her.guard_used and on_at < 0:
+			on_at = sim.tick
+	return [sim.tick, on_at, her.guard_until] as Array[int]
+
+
+func test_last_stand_cuts_damage_once() -> void:
+	var p: UnitPlacement = _partner_placement(&"last_stand", false)
+	assert_eq(p.guard_below_pm, 300)
+	assert_eq(p.guard_ticks, 60, "3 s")
+	var with: Array[int] = _duel(p)
+	var plain := UnitPlacement.new(p.data, p.star, p.hex)
+	plain.stat_cost = p.stat_cost
+	plain.bonus_pm = p.bonus_pm
+	var without: Array[int] = _duel(plain)
+	assert_gt(with[1], -1, "a 3-star Isolde brings her under 30%: the guard turns on")
+	assert_between(with[2] - with[1], 58, 60, "it lasts 3 s")
+	assert_gt(with[0], without[0], "she lasts longer with Last Stand")

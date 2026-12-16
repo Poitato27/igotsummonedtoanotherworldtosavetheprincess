@@ -1,6 +1,7 @@
 ## Screenshots for M3 part 3 (needs a real renderer, not --headless):
 ##   xvfb-run -a -s "-screen 0 1280x800x24" godot --path . --rendering-driver opengl3 --resolution 1280x800 -s tools/dev/settings_screens.gd -- out=docs/m3/img
-## Run 1 night 1 with its first tip, Settings, the Controls page (and waiting for a button), Tips.
+## Run 1 night 1 with its first tip, Settings, the Controls page (and waiting for a button), Tips,
+## and the partner perk pick at dawn of day 3.
 extends SceneTree
 
 var out: String = "docs/m3/img"
@@ -71,4 +72,21 @@ func _run() -> void:
 	t.row = 2
 	t.redraw()
 	await _shot("20_tips_page", 12)
+	t.queue_free()
+	# Day 3 dawn with Isolde at Heart 4: the partner perk pick.
+	var p := Profile.new()
+	p.runs_started = 3
+	p.bonds[&"knight_commander"] = 85
+	p.heart3_done.append(&"knight_commander")
+	for h: int in range(1, 6):
+		p.seen_chats.append("chat_knight_commander_heart%d" % h)
+	p.tips_seen.append("partner_perk")
+	RunFlow.profile = p
+	RunFlow.run = RunState.start(RunFlow.content(), RunFlow.day_content(), p, &"knight_commander", 555)
+	RunFlow.run.night = 3
+	RunFlow.run.phase = RunState.Phase.DAY
+	RunFlow.day = null
+	var day: Node = (load("res://scenes/day/day_screen.tscn") as PackedScene).instantiate()
+	root.add_child(day)
+	await _shot("21_partner_perk_pick", 30)
 	quit()

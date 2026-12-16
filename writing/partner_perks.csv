@@ -1,0 +1,3 @@
+id,unit,heart,name,card_text
+front_oath,knight_commander,2,Front Oath,"Isolde in the front row: +25% health."
+last_stand,knight_commander,4,Last Stand,"Once a fight, when Isolde drops under 30% health, she takes 40% less damage for 3 s."
