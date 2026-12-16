@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StartingPerkData" format=3]
+
+[ext_resource type="Script" path="res://scripts/meta/starting_perk_data.gd" id="1_sp"]
+
+[resource]
+script = ExtResource("1_sp")
+id = &"collector"
+display_name = "Collector"
+text = "Relic picks show 4 choices"
+kind = 6
+value = 1
+value2 = 0
+free = false
+needs_level_up = false

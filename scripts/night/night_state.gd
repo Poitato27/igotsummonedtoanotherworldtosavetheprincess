@@ -131,7 +131,19 @@ func is_over() -> bool:
 
 
 func can_level_up() -> bool:
-	return opts.run_number >= 2 and not level_up_used and level() < cfg.max_level and gold >= cfg.level_up_price and phase == Phase.PREP
+	return opts.run_number >= 2 and not level_up_used and level() < cfg.max_level and gold >= level_up_price() and phase == Phase.PREP
+
+
+## 6 gold (Tactician: 3).
+func level_up_price() -> int:
+	return opts.level_up_price if opts.level_up_price > 0 else cfg.level_up_price
+
+
+## The partner's stars tonight: 1 on nights 1-2, 2 on nights 3-4 (Sworn Shield: 2 from night 2).
+func partner_star() -> int:
+	if opts.partner_2star_night > 0 and night >= opts.partner_2star_night:
+		return maxi(2, cfg.partner_star(night))
+	return cfg.partner_star(night)
 
 
 func reroll_price() -> int:
@@ -342,9 +354,9 @@ func level_up() -> bool:
 		return _fail("Level Up: once per night")
 	if level() >= cfg.max_level:
 		return _fail("Max level")
-	if gold < cfg.level_up_price:
+	if gold < level_up_price():
 		return _fail("Not enough gold")
-	_gold("Level Up", -cfg.level_up_price)
+	_gold("Level Up", -level_up_price())
 	bonus_levels += 1
 	level_up_used = true
 	_log({"a": "level_up"})
@@ -390,6 +402,7 @@ func make_setup(record_events: bool) -> FightSetup:
 	s.player = placements()
 	s.enemies = wave()
 	s.trait_bonus = buffs.fight_trait_bonus(partner_on_board())
+	s.enemy_health_pm = opts.enemy_health_pm
 	s.record_events = record_events
 	return s
 
@@ -540,7 +553,7 @@ func _pick_night_effect() -> void:
 	# No nerfs on runs 1-2 (GDD §4).
 	var nt: TraitData = content.trait_by_id(night_effect.nerf_trait)
 	if opts.run_number >= 3 and nt != null:
-		buffs.add_stat(NightBuffs.Who.TRAIT, nt.id, nt.main_stat, night_effect.nerf_value, false, night_effect.display_name)
+		buffs.add_stat(NightBuffs.Who.TRAIT, nt.id, nt.main_stat, opts.nerf_pm if opts.nerf_pm != 0 else night_effect.nerf_value, false, night_effect.display_name)
 
 
 ## A legal random Night Effect (GDD §4): never twice in a run, its buffed trait is active, and (once
@@ -603,7 +616,7 @@ func _pick_tonight() -> void:
 
 func _make_waves() -> void:
 	var inputs := WaveGenerator.BudgetInputs.new()
-	inputs.partner_star = cfg.partner_star(night) if partner != null else 0
+	inputs.partner_star = partner_star() if partner != null else 0
 	var mid_elite: int = ((fights + 1) >> 1) + 1
 	for f: int in range(1, fights + 1):
 		var kind: WaveGenerator.FightKind = WaveGenerator.FightKind.NORMAL
@@ -621,7 +634,7 @@ func _make_waves() -> void:
 func _place_partner() -> void:
 	if partner == null:
 		return
-	var u: OwnedUnit = _new_unit(partner, cfg.partner_star(night))
+	var u: OwnedUnit = _new_unit(partner, partner_star())
 	u.is_partner = true
 	u.copies = 0
 	var spot: Array = _auto_spot(partner)

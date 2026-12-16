@@ -12,5 +12,7 @@ var player: Array[UnitPlacement] = []
 var enemies: Array[UnitPlacement] = []
 ## +trait count from things that are not units (Night Effect, Midnight Bonus), already cut to the buff limit.
 var trait_bonus: Dictionary[StringName, int] = {}
+## Extra enemy health per mille (difficulty level 3: +100).
+var enemy_health_pm: int = 0
 ## Keep the event log (needed for the board view and replay hashes; off for bulk sims).
 var record_events: bool = false

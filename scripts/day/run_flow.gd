@@ -39,13 +39,25 @@ static func meta() -> MetaContent:
 	return load("res://data/meta/meta_content.tres")
 
 
+## Starting perks the start menu offers for the next run with this partner (GDD §6).
+static func open_starting_perks(p: Profile, partner: StringName, veteran: bool) -> Array[StartingPerkData]:
+	var dc: DayContent = day_content()
+	var next_run: int = dc.features.effective_run(p.runs_started + 1, veteran)
+	return MetaRules.open_starting_perks(meta(), p, content().unit_by_id(partner), dc.config, next_run >= dc.features.level_up_from)
+
+
 ## Starts a new run and returns the scene to open (night 1 on run 1, else day 1).
-static func new_run(partner: StringName, veteran: bool = false, seed: int = 0) -> String:
+static func new_run(partner: StringName, veteran: bool = false, seed: int = 0, perk: StringName = &"",
+		difficulty: int = 0, easy: bool = false) -> String:
 	profile = Profile.load_or_new(profile_path) if saving else Profile.new()
 	_quit_saved_run()
 	var s: int = seed if seed != 0 else int(Time.get_unix_time_from_system()) & 0x7FFFFFFF
 	run = RunState.start(content(), day_content(), profile, partner, s, veteran)
 	run.closed = MetaRules.closed_for(meta(), profile)
+	MetaRules.set_difficulty(meta(), run, mini(difficulty, MetaRules.max_open_difficulty(meta(), profile)), easy)
+	for p: StartingPerkData in open_starting_perks(profile, partner, veteran):
+		if p.id == perk:
+			run.set_starting_perk(p)
 	profile.runs_started += 1
 	_save_profile()
 	return _enter_phase()
@@ -118,6 +130,7 @@ static func night_over(ns: NightState) -> void:
 	run.write_bonds(profile)
 	if run.is_over() and run.won:
 		profile.runs_won += 1
+		MetaRules.record_win(profile, run)
 	if run.is_over():
 		_award_points(false)
 	_save_profile()

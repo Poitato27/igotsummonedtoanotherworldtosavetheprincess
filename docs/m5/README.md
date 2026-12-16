@@ -53,3 +53,38 @@ Tests: `tests/unit/test_m5_units.gd`.
   the help line says how many points you still need.
 
 Tests: `tests/unit/test_m5_meta.gd`.
+
+## Part 3: starting perks
+
+- Pick 1 on the start menu ("Starting perk" row, under Partner). Closed perks are greyed out; the help
+  line shows the perk's text. Data: `data/meta/perks/*.tres` (`StartingPerkData`), listed in
+  `MetaContent.starting_perks`. `RunFlow.new_run(..., perk)` only takes a perk that is open.
+- Full Coffers (+15 gold) and Fortified (+10 max castle health) are free. Veteran (25), Tactician (15),
+  Spymaster (15), Master Builder (25) and Collector (25) are unlocks. That makes the 18 unlocks,
+  420 points in all.
+- Tactician is hidden until Level Up is on (run 2, or Veteran start). Sworn Shield shows only for a partner
+  at Heart 5 (100 bond and her Heart 3 challenge done; M6 adds the Heart 5 challenge).
+- Where each one works: gold and castle health at `RunState.set_starting_perk`; Veteran in
+  `RunState.start_level`; Tactician via `NightOptions.level_up_price`; Spymaster `DayState.scout_price`;
+  Master Builder `DayState._building_price` (the run's first building level, rounded down, undo-safe);
+  Collector in `RunState.offer_relics` (+1 choice; M4's Bounty pick doesn't use it); Sworn Shield via
+  `NightOptions.partner_2star_night` (`NightState.partner_star`, also used for the enemy budget).
+- The perk id for Spymaster is `spymaster_perk`, so it never clashes with the Spymaster unit.
+
+Tests: `tests/unit/test_m5_starting_perks.gd`.
+
+## Part 4: difficulty
+
+- "Difficulty" row on the start menu: Normal, Easy, Level 1-5 (closed levels greyed out). Numbers in
+  `MetaContent` (Difficulty group); rules in `MetaRules.set_difficulty` (castle health at run start) and
+  `MetaRules.night_rules` (each night's options).
+- Easy: castle health 60, Unlock Points x0.75, can't mix with levels, doesn't count as a best win.
+- Level 1: enemy budget x1.1 (`NightOptions.difficulty_pm`). Level 2: castle health 35. Level 3: enemy
+  health +10% (`FightSetup.enemy_health_pm`). Level 4: Night Effect nerfs -20% (`NightOptions.nerf_pm`).
+  Level 5: no final boss retry (sets M4's `NightOptions.final_retry` to false). Each level keeps the
+  rules below it. Unlock Points +10% a level.
+- Opening levels: your first win opens Level 1; beating Level N with any partner opens N+1 (max 5).
+- `Profile.best_difficulty` keeps the highest level beaten per partner; the Gallery shows "Best win".
+- Fortified adds its +10 on top of the difficulty's castle health.
+
+Tests: `tests/unit/test_m5_difficulty.gd`.

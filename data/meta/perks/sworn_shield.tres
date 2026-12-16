@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StartingPerkData" format=3]
+
+[ext_resource type="Script" path="res://scripts/meta/starting_perk_data.gd" id="1_sp"]
+
+[resource]
+script = ExtResource("1_sp")
+id = &"sworn_shield"
+display_name = "Sworn Shield"
+text = "Your partner is 2★ from night 2"
+kind = 7
+value = 2
+value2 = 0
+free = false
+needs_level_up = false
