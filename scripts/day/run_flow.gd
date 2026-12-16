@@ -65,6 +65,11 @@ static func pick_relic(id: StringName) -> void:
 		save_day()
 
 
+static func pick_perk(id: StringName) -> void:
+	if run.pick_perk(id):
+		save_day()
+
+
 ## A chat played (or skipped): it won't wait for a dawn again; the Gallery keeps it.
 static func mark_chat_seen(chat_key: String) -> void:
 	if profile == null:

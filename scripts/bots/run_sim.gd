@@ -247,6 +247,9 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		guard += 1
 		var o: NightOptions
 		if run.phase == RunState.Phase.DAY:
+			var perks: Array[PartnerPerkData] = run.perk_choices()
+			if not perks.is_empty():
+				run.pick_perk(perks[perks.size() - 1].id)   # B2 takes the newest (strongest) perk open
 			o = play_day(DayState.new(run), dp, bot)
 		else:
 			o = NightOptions.from_dict(run.night_opts) if not run.night_opts.is_empty() else run.night_options()

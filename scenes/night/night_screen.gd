@@ -1121,7 +1121,7 @@ func _night_card_text() -> String:
 			lines.append(state.night_effect.nerf_text)
 	lines.append("Enemies: %s. %s" % [state.enemy_type.display_name, state.enemy_type.rule_text])
 	if state.partner != null:
-		lines.append("Your partner: %s ♥" % state.partner.display_name)
+		lines.append("Your partner: %s ♥%s" % [state.partner.display_name, "" if state.opts.perk_name == "" else " · " + state.opts.perk_name])
 	lines.append("Level %d · %d gold · %d fights" % [state.level(), state.gold, state.fights])
 	return "\n".join(lines)
 

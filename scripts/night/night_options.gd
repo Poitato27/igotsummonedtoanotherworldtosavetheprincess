@@ -65,6 +65,14 @@ var relic_discount_trait: StringName = &""
 var relic_discount: int = 0
 ## Relic names, for the buff list.
 var relic_names: PackedStringArray = PackedStringArray()
+## The partner perk (GDD §7), from night 3. Front row: +% on one stat while she stands in the front
+## row. Guard: once a fight, under `perk_guard_below_pm` health she takes less damage for a while.
+var perk_name: String = ""
+var perk_front_stat: int = 0             # Stat.Kind, 0 = none
+var perk_front_pm: int = 0
+var perk_guard_below_pm: int = 0
+var perk_guard_cut_pm: int = 0
+var perk_guard_ticks: int = 0
 
 
 static func setup(index: int) -> NightOptions:
@@ -110,6 +118,9 @@ func to_dict() -> Dictionary:
 		"relic_comrade_trait": String(relic_comrade_trait), "relic_comrade_cost": relic_comrade_cost,
 		"relic_war_drums_trait": String(relic_war_drums_trait), "relic_war_drums_pm": relic_war_drums_pm,
 		"relic_discount_trait": String(relic_discount_trait), "relic_discount": relic_discount, "relic_names": Array(relic_names),
+				"perk_name": perk_name, "perk_front_stat": perk_front_stat, "perk_front_pm": perk_front_pm,
+		"perk_guard_below_pm": perk_guard_below_pm, "perk_guard_cut_pm": perk_guard_cut_pm,
+		"perk_guard_ticks": perk_guard_ticks,
 	}
 
 
@@ -154,4 +165,10 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.relic_start_mana = int(d.get("relic_start_mana", 0))
 	o.relic_less_castle_damage = int(d.get("relic_less_castle_damage", 0))
 	o.relic_names = PackedStringArray(d.get("relic_names", []))
+	o.perk_name = str(d.get("perk_name", ""))
+	o.perk_front_stat = int(d.get("perk_front_stat", 0))
+	o.perk_front_pm = int(d.get("perk_front_pm", 0))
+	o.perk_guard_below_pm = int(d.get("perk_guard_below_pm", 0))
+	o.perk_guard_cut_pm = int(d.get("perk_guard_cut_pm", 0))
+	o.perk_guard_ticks = int(d.get("perk_guard_ticks", 0))
 	return o

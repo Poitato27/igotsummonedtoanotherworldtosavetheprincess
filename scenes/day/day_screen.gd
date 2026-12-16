@@ -18,7 +18,7 @@
 class_name DayScreen
 extends Node
 
-enum Stage { RELIC, SAVED, CHATS, DAWN, EVENT, EVENT_RESULT, SHOP, SCOUT, RUN_END }
+enum Stage { RELIC, SAVED, CHATS, PERK, DAWN, EVENT, EVENT_RESULT, SHOP, SCOUT, RUN_END }
 
 const MENU_SCENE: String = "res://scenes/menus/start_menu.tscn"
 const LIST_W: float = 760.0
@@ -72,6 +72,7 @@ var _chat: ChatView
 ## Chats still to play at this dawn.
 var _chat_queue: PackedStringArray = PackedStringArray()
 var relic_pick: int = 0
+var perk_pick: int = 0
 
 
 func _ready() -> void:
@@ -88,7 +89,9 @@ func _ready() -> void:
 	add_child(_castle)
 	_build_hud()
 	if run.is_over():
-		stage = Stage.RUN_END
+		# Hearts and steps filled on the last night have no next dawn: they play here (GDD §7).
+		_start_dawn()
+		return
 	else:
 		day = RunFlow.day if RunFlow.day != null else DayState.new(run)
 		RunFlow.day = day
@@ -102,7 +105,8 @@ func _ready() -> void:
 	_refresh()
 
 
-## Dawn (GDD §5 step 1): waiting hearts and chats in the dawn order, then the dawn card.
+## Dawn (GDD §5 step 1): waiting hearts and chats in the dawn order, then the dawn card. At the run
+## end the same queue plays before the run-end card.
 func _start_dawn() -> void:
 	var seen: PackedStringArray = RunFlow.profile.seen_chats if RunFlow.profile != null else PackedStringArray()
 	_chat_queue = ChatBook.dawn_queue(run, seen)
@@ -117,7 +121,15 @@ func _next_chat() -> void:
 		if _chat.show_chat(k, run.content, settings.ui_px(17)):
 			_refresh()
 			return
-	stage = Stage.DAWN
+	if run.is_over():
+		stage = Stage.RUN_END
+		_refresh()
+		return
+	# Dawn of day 3: pick a partner perk (GDD §7), if one is open.
+	stage = Stage.PERK if not run.perk_choices().is_empty() else Stage.DAWN
+	perk_pick = 0
+	if stage == Stage.PERK:
+		_show_tip("partner_perk")
 	_refresh()
 
 
@@ -154,6 +166,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				_refresh()
 			elif event.is_action_pressed(InputActions.CONFIRM):
 				_pick_relic(relic_pick)
+		Stage.PERK:
+			var pn: int = run.perk_choices().size()
+			if event.is_action_pressed(InputActions.CURSOR_UP) or event.is_action_pressed(InputActions.CURSOR_DOWN):
+				perk_pick = (perk_pick + 1) % maxi(1, pn)
+				_refresh()
+			elif event.is_action_pressed(InputActions.CONFIRM):
+				_pick_perk(perk_pick)
 		Stage.SAVED:
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				_start_dawn()
@@ -323,6 +342,15 @@ func _pick_relic(i: int) -> void:
 	# War Drums asks for a trait next, and a Bounty win gives one more pick.
 	stage = Stage.RELIC if not run.relic_choices.is_empty() else Stage.SAVED
 	relic_pick = 0
+	_refresh()
+
+
+func _pick_perk(i: int) -> void:
+	var ch: Array[PartnerPerkData] = run.perk_choices()
+	if i < 0 or i >= ch.size():
+		return
+	RunFlow.pick_perk(ch[i].id)
+	stage = Stage.DAWN
 	_refresh()
 
 
@@ -557,7 +585,7 @@ func _refresh() -> void:
 	_castle_val.text = "%d / %d" % [castle_hp, run.castle_max]
 	_castle_val.add_theme_font_size_override("font_size", settings.ui_px(17))
 	_gold_lbl.text = str(day.gold_now() if day != null else run.gold)
-	var in_day: bool = stage != Stage.RUN_END
+	var in_day: bool = stage != Stage.RUN_END and day != null
 	_shop_box.visible = in_day
 	_card.visible = in_day
 	_start_btn.get_parent().get_parent().visible = in_day
@@ -752,6 +780,10 @@ func _refresh_card() -> void:
 		for id: StringName in run.relics:
 			rn.append(run.day_content.relic(id).display_name)
 		lines.append("Relics: %s" % ", ".join(rn))
+	if run.partner_perk != &"":
+		var pk: PartnerPerkData = run.day_content.perk(run.partner_perk)
+		if pk != null:
+			lines.append("Partner perk: %s" % pk.display_name)
 	var hired: PackedStringArray = day.night_options().hired
 	if not hired.is_empty():
 		var names := PackedStringArray()
@@ -796,6 +828,22 @@ func _refresh_modal() -> void:
 					b.add_theme_color_override("font_color", UiTheme.FOCUS)
 				_modal_opts.add_child(b)
 			_modal_hint.text = "▲ ▼ pick  ·  %s take it" % a
+		Stage.PERK:
+			var pu: UnitData = run.content.unit_by_id(run.partner)
+			var ch: Array[PartnerPerkData] = run.perk_choices()
+			_modal_title.text = "Pick a partner perk"
+			_modal_body.text = "[center]%s's perk works for the rest of the run, from tonight.[/center]" % (pu.first_name() if pu != null else "Your partner")
+			for k: int in ch.size():
+				var pk: PartnerPerkData = ch[k]
+				var b: Button = _small_button(("▶ " if k == perk_pick else "   ") + "%s: %s" % [pk.display_name, pk.card_text()], func() -> void: perk_pick = k; _pick_perk(k))
+				b.icon = UiTheme.icon_sized(pk.icon, 26)
+				b.custom_minimum_size = Vector2(620, 50)
+				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				if k == perk_pick:
+					b.add_theme_color_override("font_color", UiTheme.FOCUS)
+				_modal_opts.add_child(b)
+			_modal_hint.text = ("▲ ▼ pick  ·  %s take it" % a) if ch.size() > 1 else ("%s take it" % a)
 		Stage.SAVED:
 			_modal_title.text = "Run saved"
 			var names := PackedStringArray()

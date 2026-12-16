@@ -51,6 +51,12 @@ var burn_on_hit_pm: int = 0
 var burn_ticks: int = 0
 ## Enemy type rules: damage taken from abilities, and extra attack damage early in the fight.
 var ability_taken_pm: int = 1000
+## Partner perk guard (Last Stand): set up from UnitPlacement; guard_until is the last tick it works.
+var guard_below_pm: int = 0
+var guard_cut_pm: int = 0
+var guard_ticks: int = 0
+var guard_until: int = -1
+var guard_used: bool = false
 var early_attack_pm: int = 1000
 var early_until: int = 0
 
