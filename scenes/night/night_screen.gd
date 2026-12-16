@@ -53,6 +53,8 @@ var _panel: int = 0
 var _show_card: bool = false
 var _last_was_pad: bool = false
 var _message_left: float = 0.0
+## The prep or Midnight Bonus screen that already showed a tip ("fight:mode").
+var _tip_key: String = ""
 var _prep_left: float = 0.0
 var _start_ms: int = 0
 var _midnight_icon: String = ""
@@ -86,6 +88,7 @@ var _tutor_hint: Label
 var tutorial: Tutorial
 var _pause: MenuList
 var _settings_menu: SettingsMenu
+var _tips_menu: TipsMenu
 
 
 func _ready() -> void:
@@ -283,7 +286,7 @@ func _process(delta: float) -> void:
 
 
 func _paused() -> bool:
-	return _pause.visible or _settings_menu.visible
+	return _pause.visible or _settings_menu.visible or (_tips_menu != null and _tips_menu.visible)
 
 
 func _process_prep(delta: float) -> void:
@@ -542,6 +545,50 @@ func _report(ok: bool) -> void:
 		_flash(prep.last_message)
 
 
+## One-time tips inside a run (GDD §7 "First run"): buying, the Night Effect, placing, combining,
+## Level Up and the Midnight Bonus, each the first time it comes up. Max 1 tip per prep or Midnight
+## Bonus screen. The tip shows in the message box for 5 s; nothing waits for it. Free nights and
+## the tutorial show none (the tutorial has its own guide).
+func _maybe_tip() -> void:
+	if not RunFlow.active() or RunFlow.profile == null or tutorial != null:
+		return
+	var key: String = "%d:%d" % [state.fight, mode]
+	if key == _tip_key:
+		return
+	var id: String = night_tip(state, mode == Mode.MIDNIGHT, RunFlow.profile.tips_seen) if mode in [Mode.PREP, Mode.MIDNIGHT] else ""
+	var t: String = WritingTable.tip(id) if id != "" else ""
+	if t == "":
+		return
+	_tip_key = key
+	RunFlow.profile.tips_seen.append(id)
+	if RunFlow.saving:
+		RunFlow.profile.save(RunFlow.profile_path)
+	_flash("Tip: " + KeyBindings.fill(t, _last_was_pad))
+	_message_left = 5.0
+
+
+## The tip to show now, or "" (pure, for tests).
+static func night_tip(ns: NightState, midnight: bool, seen: PackedStringArray) -> String:
+	var want: Array[String] = []
+	if midnight:
+		want.append("midnight_bonus")
+	else:
+		var owned: Array = ns.bench.filter(func(u: OwnedUnit) -> bool: return u != null) + ns.board.values()
+		want.append("buying")
+		if ns.night_effect != null:
+			want.append("night_effect")
+		if not owned.is_empty():
+			want.append("placing")
+		if owned.any(func(u: OwnedUnit) -> bool: return u.star >= 2):
+			want.append("combining")
+		if ns.can_level_up():
+			want.append("level_up")
+	for id: String in want:
+		if not seen.has(id):
+			return id
+	return ""
+
+
 func _flash(text: String) -> void:
 	_msg.text = text
 	_msg_box.visible = text != ""
@@ -562,6 +609,7 @@ func _build_pause() -> void:
 	_pause.footer = "B or Start: back to the game"
 	_pause.add_button("Resume", func() -> void: _pause.visible = false)
 	_pause.add_button("Settings", func() -> void: _pause.visible = false; _settings_menu.visible = true; _settings_menu.redraw())
+	_pause.add_button("Tips", func() -> void: _pause.visible = false; _tips_menu.row = 0; _tips_menu.visible = true; _tips_menu.redraw())
 	_pause.add_button("Restart this night (same seed)", func() -> void:
 		_pause.visible = false
 		var o: NightOptions = NightOptions.from_dict(state.start_options)
@@ -575,6 +623,10 @@ func _build_pause() -> void:
 	_settings_menu.visible = false
 	_settings_menu.closed.connect(func() -> void: _open_pause())
 	_settings_menu.changed_look.connect(_apply_look)
+	_tips_menu = TipsMenu.new()
+	_hud.add_child(_tips_menu)
+	_tips_menu.visible = false
+	_tips_menu.closed.connect(func() -> void: _open_pause())
 
 
 # ================================================================ HUD
@@ -750,8 +802,9 @@ func _apply_look() -> void:
 	_refresh_hud()
 
 
+## A button name for HUD text, following the player's button map (Settings > Controls).
 func _btn(pad: String, key: String) -> String:
-	return pad if _last_was_pad else key
+	return KeyBindings.shown(pad, key, _last_was_pad)
 
 
 func _stage_text() -> String:
@@ -868,6 +921,7 @@ func _draw_traits() -> void:
 func _refresh_hud() -> void:
 	if _ui == null or state == null:
 		return
+	_maybe_tip()
 	_update_stage()
 	_traits_ctrl.queue_redraw()
 	var in_prep: bool = mode == Mode.PREP

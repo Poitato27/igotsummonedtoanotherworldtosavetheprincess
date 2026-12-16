@@ -353,8 +353,9 @@ func _is_click(event: InputEvent) -> bool:
 	return event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT
 
 
+## A button name for HUD text, following the player's button map (Settings > Controls).
 func _btn(pad: String, key: String) -> String:
-	return pad if _last_was_pad else key
+	return KeyBindings.shown(pad, key, _last_was_pad)
 
 
 # ================================================================ HUD
@@ -903,5 +904,5 @@ func _show_tip(id: String) -> void:
 	RunFlow.profile.tips_seen.append(id)
 	if RunFlow.saving:
 		RunFlow.profile.save(RunFlow.profile_path)
-	_flash("Tip: " + t)
+	_flash("Tip: " + KeyBindings.fill(t, _last_was_pad))
 	_message_left = 5.0

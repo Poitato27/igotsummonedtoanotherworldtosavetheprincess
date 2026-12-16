@@ -31,9 +31,9 @@ jobs:
       - name: Get Godot 4.8 and the Windows export templates
         if: steps.check.outputs.skip == 'false'
         run: |
-          curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          curl -sSL --fail --retry 5 --retry-delay 5 --retry-all-errors -o godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
           unzip -q godot.zip -d godot
-          curl -sSL -o tpl.tpz https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+          curl -sSL --fail --retry 5 --retry-delay 5 --retry-all-errors -o tpl.tpz https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
           dir="$HOME/.local/share/godot/export_templates/4.8.stable"
           mkdir -p "$dir"
           unzip -q -j tpl.tpz templates/version.txt templates/windows_release_x86_64.exe templates/windows_release_x86_64_console.exe templates/windows_debug_x86_64.exe templates/windows_debug_x86_64_console.exe -d "$dir"
