@@ -86,6 +86,7 @@ func _init(p_content: ContentSet, p_opts: NightOptions) -> void:
 	fights = cfg.fights_in_night(night)
 	castle = CastleState.new(cfg)
 	castle.castle_health = opts.castle_health
+	castle.damage_less = opts.relic_less_castle_damage
 	buffs = NightBuffs.new(cfg)
 	bench.resize(cfg.bench_size + 1)
 	partner = content.unit_by_id(opts.partner) if opts.partner != NightOptions.NONE else null
@@ -95,6 +96,7 @@ func _init(p_content: ContentSet, p_opts: NightOptions) -> void:
 		_gold("night pay", opts.night_pay)
 	free_rerolls = opts.free_rerolls
 	_pick_night_effect()
+	_apply_relics()
 	_pick_enemy_type()
 	_pick_tonight()
 	_make_waves()
@@ -145,7 +147,7 @@ func stake() -> int:
 	var threat: int = 0
 	for p: UnitPlacement in wave():
 		threat += p.data.threat
-	return CastleState.loss_damage(night, threat, is_big_fight())
+	return maxi(1, CastleState.loss_damage(night, threat, is_big_fight()) - castle.damage_less)
 
 
 func bench_free_slot() -> int:
@@ -398,6 +400,7 @@ func placements() -> Array[UnitPlacement]:
 		if u.is_partner:
 			p.stat_cost = cfg.partner_stat_cost
 			p.start_mana += opts.partner_start_mana
+		p.start_mana += opts.relic_start_mana
 		p.bonus_pm = buffs.unit_bonus(u.data, u.uid)
 		out.append(p)
 	return out
@@ -603,6 +606,14 @@ func _place_partner() -> void:
 		_put(u, Zone.BENCH, 0)
 	else:
 		_put(u, spot[0], spot[1])
+
+
+## Relics with a stat (Battle Standard, Whetstones): +% for all your units, inside the buff limit.
+func _apply_relics() -> void:
+	var keys: Array = opts.relic_stats.keys()
+	keys.sort()
+	for k: Variant in keys:
+		buffs.add_stat(NightBuffs.Who.ALL, &"", int(k) as Stat.Kind, int(opts.relic_stats[k]), true, "Relic")
 
 
 ## Units Hired in the day: on the bench at 1 star, using a shop copy; they sell for 0 (GDD §5).

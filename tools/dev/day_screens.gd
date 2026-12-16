@@ -72,11 +72,20 @@ func _run() -> void:
 	await _shot("02_night_end_run_saved", 20)
 	screen.queue_free()
 	await process_frame
-	# Day 2.
+	# Day 2: relic pick, "Run saved", Isolde's heart 1 chat, then dawn.
+	RunFlow.run.bonds_start[&"knight_commander"] = 22
 	RunFlow.next_scene()
 	var day: DayScreen = (load("res://scenes/day/day_screen.tscn") as PackedScene).instantiate()
 	root.add_child(day)
-	await _shot("03_dawn", 30)
+	await _shot("03a_relic_pick", 30)
+	day._pick_relic(0)
+	await _shot("03b_run_saved", 10)
+	day._start_dawn()
+	await _shot("03c_heart_chat", 10)
+	day._chat._next()
+	await _shot("03d_heart_chat_answer", 10)
+	day._chat._next()
+	await _shot("03_dawn", 10)
 	day.stage = DayScreen.Stage.EVENT if day.day.event_pending() else DayScreen.Stage.SHOP
 	day._refresh()
 	await _shot("04_event", 10)
@@ -117,4 +126,15 @@ func _run() -> void:
 	var end: DayScreen = (load("res://scenes/day/day_screen.tscn") as PackedScene).instantiate()
 	root.add_child(end)
 	await _shot("11_run_end", 20)
+	end.queue_free()
+	await process_frame
+	# Gallery from the start menu.
+	var menu2: Node = (load("res://scenes/menus/start_menu.tscn") as PackedScene).instantiate()
+	root.add_child(menu2)
+	var g: Gallery = menu2._gallery
+	menu2._menu.visible = false
+	g.open()
+	await _shot("12_gallery", 20)
+	g._show_unit(RunFlow.run.content.unit_by_id(&"knight_commander") if RunFlow.run != null else load("res://data/run1_content.tres").unit_by_id(&"knight_commander"))
+	await _shot("13_gallery_isolde", 10)
 	quit()
