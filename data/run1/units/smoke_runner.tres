@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_eff"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_abl"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_trt"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="4_unt"]
+[ext_resource type="Resource" path="res://data/run1/traits/order_of_the_flame.tres" id="5_org"]
+[ext_resource type="Resource" path="res://data/run1/traits/rogue.tres" id="6_cls"]
+
+[sub_resource type="Resource" id="Resource_e0"]
+script = ExtResource("1_eff")
+value = 170
+
+[sub_resource type="Resource" id="Resource_e1"]
+script = ExtResource("1_eff")
+kind = 9
+value = 45
+duration_ticks = 60
+
+[sub_resource type="Resource" id="Resource_ab"]
+script = ExtResource("2_abl")
+display_name = "Ember Knife"
+text = "Hits the target for 170 damage and burns it for 45 a second for 3 s."
+effects = Array[ExtResource("1_eff")]([SubResource("Resource_e0"), SubResource("Resource_e1")])
+
+[resource]
+script = ExtResource("4_unt")
+id = &"smoke_runner"
+display_name = "Vesna Kade"
+cost = 2
+role = 4
+origin = ExtResource("5_org")
+classes = Array[ExtResource("3_trt")]([ExtResource("6_cls")])
+ability = SubResource("Resource_ab")
+color = Color(0.7, 0.3, 0.25, 1)
+short_name = "Ve"
+title = "Smoke Runner"
+age = 26
+needs_unlock = true

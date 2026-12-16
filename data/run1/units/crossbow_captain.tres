@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_eff"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_abl"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_trt"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="4_unt"]
+[ext_resource type="Resource" path="res://data/run1/traits/royal_guard.tres" id="5_org"]
+[ext_resource type="Resource" path="res://data/run1/traits/archer.tres" id="6_cls"]
+
+[sub_resource type="Resource" id="Resource_e0"]
+script = ExtResource("1_eff")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_e1"]
+script = ExtResource("1_eff")
+value = 320
+
+[sub_resource type="Resource" id="Resource_e2"]
+script = ExtResource("1_eff")
+kind = 3
+duration_ticks = 20
+
+[sub_resource type="Resource" id="Resource_ab"]
+script = ExtResource("2_abl")
+display_name = "Heavy Bolt"
+text = "Shoots the farthest enemy in range for 320 damage and stuns it for 1 s."
+target = 3
+effects = Array[ExtResource("1_eff")]([SubResource("Resource_e0"), SubResource("Resource_e1"), SubResource("Resource_e2")])
+
+[resource]
+script = ExtResource("4_unt")
+id = &"crossbow_captain"
+display_name = "Odette Lark"
+cost = 3
+role = 2
+origin = ExtResource("5_org")
+classes = Array[ExtResource("3_trt")]([ExtResource("6_cls")])
+ability = SubResource("Resource_ab")
+color = Color(0.3, 0.4, 0.7, 1)
+short_name = "Od"
+title = "Crossbow Captain"
+age = 37
+needs_unlock = true

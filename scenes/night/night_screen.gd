@@ -1197,7 +1197,7 @@ func _traits_text() -> String:
 	var lines: PackedStringArray = PackedStringArray(["[b]Traits[/b] (each different unit counts once)"])
 	var shown: Array[TraitData] = []
 	for t: TraitData in content.traits:
-		if TonightsUnits.active_traits(content.units).has(t.id):
+		if TonightsUnits.active_traits(content.pool(state.opts.unlocked_units)).has(t.id):
 			shown.append(t)
 	# Active traits first, then the closest to their next bonus (max 6 rows, GDD §4).
 	shown.sort_custom(func(a: TraitData, b: TraitData) -> bool:

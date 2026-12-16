@@ -14,7 +14,7 @@ const VERSION: int = 1
 ## A hash of everything that changes how a night plays (units, traits, numbers).
 static func data_hash(cs: ContentSet) -> int:
 	var parts := PackedStringArray()
-	for u: UnitData in cs.units:
+	for u: UnitData in cs.units + cs.unlock_units:
 		var traits := PackedStringArray()
 		for t: TraitData in u.traits():
 			traits.append(String(t.id))
@@ -32,6 +32,7 @@ static func data_hash(cs: ContentSet) -> int:
 	var c: EconomyConfig = cs.config
 	parts.append("%s|%s|%s|%s|%s" % [c.base_health, c.base_attack, c.copies_by_cost, c.shop_odds, c.tonight_by_cost])
 	parts.append("%d|%d|%d|%d|%s|%d|%d|%s|%s" % [c.budget_base, c.budget_per_fight, c.budget_night_per_fight, c.budget_night_add, c.budget_pm_by_night, c.elite_budget_pm, c.boss_budget_pm, c.fights_per_night, c.base_start_level])
+	parts.append("%d|%d" % [c.crit_damage_pm, c.max_chance_pm])
 	parts.append("%d|%d|%d|%d|%d|%d|%d|%d" % [c.start_gold, c.night_pay, c.gold_per_fight, c.gold_per_win, c.gold_night_survived, c.reroll_price, c.level_up_price, c.castle_health])
 	var ints: Array[int] = []
 	for p: String in parts:

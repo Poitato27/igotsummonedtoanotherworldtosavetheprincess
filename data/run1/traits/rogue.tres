@@ -6,9 +6,10 @@
 script = ExtResource("1_ow17p")
 id = &"rogue"
 display_name = "Rogue"
-text = "Rogues jump to the back line and land big hits. (Comes with their units.)"
+text = "Rogues jump to the back line. Their attacks crit for +50%: 20% / 40% chance."
 main_stat = 7
 tiers = PackedInt32Array(2, 4)
 bonus_values = PackedInt32Array()
-special_values = PackedInt32Array()
+special = 6
+special_values = PackedInt32Array(200, 400)
 color = Color(0.3529412, 0.3529412, 0.47843137, 1)

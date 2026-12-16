@@ -99,6 +99,10 @@ extends Resource
 	PackedInt32Array([10, 18, 30, 30, 12]),
 ]
 
+## A crit deals this much of the hit (Rogue, GDD §4). Dodge and crit chances never go past the max.
+@export var crit_damage_pm: int = 1500
+@export var max_chance_pm: int = 800
+
 @export_group("Buff limit (GDD §4 stacking rule)")
 ## From things that are not units: max +1 trait count per trait per night, max +30% per stat.
 @export var max_bonus_trait_count: int = 1

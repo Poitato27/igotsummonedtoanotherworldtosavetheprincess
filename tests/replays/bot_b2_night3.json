@@ -1,5 +1,5 @@
 {
-	"data_hash": "-8150181115443670200",
+	"data_hash": "-1123438215078060049",
 	"expect": {
 		"castle": 24,
 		"fights": 7,
@@ -429,6 +429,12 @@
 		"no_shop_before_big_fight": false,
 		"partner": "royal_physician",
 		"partner_start_mana": 0,
+		"perk_front_pm": 0,
+		"perk_front_stat": 0,
+		"perk_guard_below_pm": 0,
+		"perk_guard_cut_pm": 0,
+		"perk_guard_ticks": 0,
+		"perk_name": "",
 		"relic_less_castle_damage": 0,
 		"relic_names": [],
 		"relic_start_mana": 0,
@@ -438,6 +444,7 @@
 		"start_gold": 29,
 		"start_level": 5,
 		"tutorial": false,
+		"unlocked_units": [],
 		"used_midnight": [
 			"free_rerolls",
 			"heart3_rally"
