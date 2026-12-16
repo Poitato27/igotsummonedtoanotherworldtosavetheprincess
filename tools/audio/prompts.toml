@@ -1,0 +1,60 @@
+# Prompts for making the real music with ACE-Step 1.5 (docs/pipelines/audio.md).
+# Each track matches the stand-in made by music.py: same tempo and key, so they can be swapped freely.
+# loop_seconds = bars x 4 x 60 / bpm: set that as the length (or a bit more) and pass it to add.py.
+# Instrumental only: no lyrics in any track (leave the lyrics box as [instrumental]).
+
+[menu]
+bpm = 76
+key = "D dorian"
+bars = 16
+loop_seconds = 50.53
+prompt = "medieval fantasy, calm, warm, lute arpeggios, wooden recorder melody, soft low drone, frame drum, fireside tavern at night, instrumental, loopable, 76 bpm, D dorian"
+
+[day]
+bpm = 104
+key = "G mixolydian"
+bars = 16
+loop_seconds = 36.92
+prompt = "medieval fantasy, bright, busy castle courtyard, lute and flute dance, tambourine, hand drum, light strings, cheerful, instrumental, loopable, 104 bpm, G mixolydian"
+
+[night_prep]
+bpm = 68
+key = "A minor"
+bars = 16
+loop_seconds = 56.47
+prompt = "dark medieval fantasy, tense waiting before battle, low string drone, slow heartbeat taiko, sparse plucked lute, distant flute, night, instrumental, loopable, 68 bpm, A minor"
+
+[fight]
+bpm = 138
+key = "D minor"
+bars = 16
+loop_seconds = 27.83
+prompt = "epic medieval battle music, driving war drums, fast low string ostinato, brass horn calls, energetic, no choir, instrumental, loopable, 138 bpm, D minor"
+
+[boss]
+bpm = 148
+key = "C harmonic minor"
+bars = 16
+loop_seconds = 25.95
+prompt = "epic dark fantasy boss battle, heavy taiko drums, choir aahs, fast low strings, brass stabs, menacing, instrumental, loopable, 148 bpm, C harmonic minor"
+
+# Stingers: short, not looped. Make several, pick the cleanest ending.
+[win]
+seconds = 3
+prompt = "short medieval victory fanfare, brass and drum, triumphant, D major, instrumental, ends cleanly"
+
+[lose]
+seconds = 3
+prompt = "short medieval defeat sting, low brass falling, sad, D minor, instrumental, ends cleanly"
+
+[night_won]
+seconds = 5
+prompt = "medieval fanfare, dawn breaks, castle saved, brass and choir, D major, instrumental, ends cleanly"
+
+[night_lost]
+seconds = 5
+prompt = "slow dark medieval lament, low brass and drum, the castle falls, A minor, instrumental, ends cleanly"
+
+[night_card]
+seconds = 3
+prompt = "single distant war horn call at night, echo, medieval, D, instrumental"

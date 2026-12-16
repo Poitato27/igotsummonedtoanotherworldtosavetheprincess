@@ -19,7 +19,18 @@ Outputs of these are used in the game; the models themselves are not shipped.
 | [Blender](https://www.blender.org) | Blender Foundation | GPL (outputs are free to use) | building and structure sprites |
 | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) 1.7B | Qwen team (Alibaba) | Apache 2.0 | all voice lines (voices designed from text, no real person) |
 | [Whisper](https://github.com/openai/whisper) small | OpenAI | MIT | checking voice lines |
+| [FFmpeg](https://ffmpeg.org) | FFmpeg developers | LGPL/GPL (tool only) | encoding sound files, loudness check |
 | [AI Toolkit](https://github.com/ostris/ai-toolkit) | Ostris | MIT | training companion LoRAs (LoRAs not shipped) |
+
+## Sound
+
+Every sound, music loop and ambience loop in `audio/sfx`, `audio/music` and `audio/ambience` is made from
+code by `tools/audio/` (our own work, no samples, no AI). `audio/audio_manifest.json` records the source
+and licence of each file; anything added later with `tools/audio/add.py` gets a line here too.
+
+| Sound | Made with | By | Licence |
+|---|---|---|---|
+| All current sounds and music (`source: "code"` in the manifest) | `tools/audio/` (numpy, ffmpeg to encode) | made for this game | ours |
 
 ## Engine
 
