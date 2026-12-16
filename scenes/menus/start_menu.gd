@@ -1,4 +1,4 @@
-## M2a start menu: pick one of the three test setups (GDD §11: level 3 + 20 gold, 4 + 30, 5 + 40),
+## Start menu (playable build): the Tutorial first, then a free night from one of the three test setups (GDD §11: level 3 + 20 gold, 4 + 30, 5 + 40),
 ## your partner, the Night Effect and the enemy type, then play one night. "Continue" loads the night
 ## saved between fights. Controller first (d-pad / stick, A, B); keyboard does the same.
 extends Control
@@ -17,20 +17,21 @@ var _effect_row: MenuList.Row
 
 func _ready() -> void:
 	Settings.current().apply_audio()
-	var bg := ColorRect.new()
-	bg.color = Color(0.08, 0.08, 0.1)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
+	# The 3D board behind the menu.
+	var backdrop := Board3D.new()
+	add_child(backdrop)
 	_menu = MenuList.new()
 	_menu.close_on_back = false
-	_menu.title = "I GOT SUMMONED TO ANOTHER WORLD TO SAVE THE PRINCESS\nM2a test build: one night"
-	_menu.footer = "▲ ▼ pick · ◀ ▶ change · A confirm"
+	_menu.dim_alpha = 0.55
+	_menu.title = "I Got Summoned to Another World to Save the Princess"
+	_menu.footer = "▲ ▼ pick · ◀ ▶ change · A confirm · mouse works too"
+	_menu.add_button("Tutorial (start here)", _tutorial, "A guided first night: buying, traits, fighting, combining, Level Up and more.")
 	if FileAccess.file_exists(SaveSystem.RUN_PATH):
 		_menu.add_button("Continue the saved night", _continue, "Picks up at the next prep (a fight that was running plays again).")
 	var setups: PackedStringArray = PackedStringArray()
 	for i: int in 3:
 		setups.append(NightOptions.setup_name(i))
-	_menu.add_choice("Setup", setups, 0, _on_setup, "The three M2a test setups.")
+	_menu.add_choice("Night", setups, 0, _on_setup, "Which night to play: night 1, 2 or 3, with that night's level and gold.")
 	var partners: PackedStringArray = PackedStringArray()
 	for u: UnitData in content.romance_options():
 		partners.append("%s (%s)" % [u.display_name, u.title])
@@ -44,7 +45,7 @@ func _ready() -> void:
 	for e: EnemyTypeData in content.enemy_types:
 		enemies.append(e.display_name)
 	_menu.add_choice("Enemies", enemies, 0, func(i: int) -> void: _enemy = i)
-	_menu.add_button("Start the night", _start)
+	_menu.add_button("Play a night", _start)
 	_menu.add_button("Settings", func() -> void: _menu.visible = false; _settings.visible = true; _settings.redraw())
 	_menu.add_button("Quit", func() -> void: get_tree().quit())
 	add_child(_menu)
@@ -73,6 +74,11 @@ func _start() -> void:
 	o.night_effect = [NightOptions.NONE, NightOptions.ROLL][_effect] if _effect < 2 else content.night_effects[_effect - 2].id
 	o.enemy_type = NightOptions.ROLL if _enemy == 0 else content.enemy_types[_enemy - 1].id
 	NightScreen.pending_options = o
+	get_tree().change_scene_to_file(NIGHT_SCENE)
+
+
+func _tutorial() -> void:
+	NightScreen.pending_options = Tutorial.options()
 	get_tree().change_scene_to_file(NIGHT_SCENE)
 
 

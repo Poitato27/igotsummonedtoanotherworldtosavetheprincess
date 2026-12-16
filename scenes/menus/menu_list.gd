@@ -22,25 +22,108 @@ var footer: String = ""
 var rows: Array[Row] = []
 var row: int = 0
 var close_on_back: bool = true
-var _label: RichTextLabel
+## Width of the menu panel.
+var panel_width: float = 760.0
+## How dark the screen behind the menu gets.
+var dim_alpha: float = 0.94
 var _dim: ColorRect
+var _panel: PanelContainer
+var _title: Label
+var _scroll: ScrollContainer
+var _list: VBoxContainer
+var _help: Label
+var _footer: Label
+var _row_nodes: Array[Dictionary] = []   # {box, name, value, left, right}
+var _look: Vector2i = Vector2i.ZERO
 
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_dim = ColorRect.new()
-	_dim.color = Color(0.03, 0.03, 0.05, 0.94)
+	_dim.color = Color(0.03, 0.03, 0.05, dim_alpha)
 	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_dim)
-	_label = RichTextLabel.new()
-	_label.bbcode_enabled = true
-	_label.fit_content = false
-	_label.scroll_active = true
-	_label.position = Vector2(300, 90)
-	_label.size = Vector2(680, 640)
-	add_child(_label)
+	_panel = PanelContainer.new()
+	_panel.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.1, 0.08, 0.07, 0.97), UiTheme.GOLD, 3, 12, 22))
+	add_child(_panel)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 10)
+	_panel.add_child(col)
+	_title = Label.new()
+	_title.theme_type_variation = "Heading"
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title.custom_minimum_size = Vector2(panel_width - 44.0, 0)
+	col.add_child(_title)
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	col.add_child(_scroll)
+	_list = VBoxContainer.new()
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_list.add_theme_constant_override("separation", 4)
+	_scroll.add_child(_list)
+	_help = Label.new()
+	_help.theme_type_variation = "Small"
+	_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_help.custom_minimum_size = Vector2(panel_width - 44.0, 0)
+	col.add_child(_help)
+	_footer = Label.new()
+	_footer.theme_type_variation = "Small"
+	_footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(_footer)
 	redraw()
+
+
+func _build_rows() -> void:
+	for n: Dictionary in _row_nodes:
+		(n["box"] as Node).queue_free()
+	_row_nodes.clear()
+	for i: int in rows.size():
+		var r: Row = rows[i]
+		var box := PanelContainer.new()
+		box.mouse_filter = Control.MOUSE_FILTER_STOP
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
+		box.add_child(h)
+		var name := Label.new()
+		name.text = r.label
+		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(name)
+		var left := Button.new()
+		var value := Label.new()
+		var right := Button.new()
+		if not r.values.is_empty():
+			left.text = "◀"
+			right.text = "▶"
+			for b: Button in [left, right]:
+				b.flat = true
+				b.focus_mode = Control.FOCUS_NONE
+			left.pressed.connect(func() -> void: row = i; _change(-1); redraw())
+			right.pressed.connect(func() -> void: row = i; _change(1); redraw())
+			value.custom_minimum_size = Vector2(220, 0)
+			value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			value.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			h.add_child(left)
+			h.add_child(value)
+			h.add_child(right)
+		box.mouse_entered.connect(func() -> void:
+			if row != i:
+				row = i
+				redraw())
+		box.gui_input.connect(func(e: InputEvent) -> void:
+			if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+				row = i
+				if r.values.is_empty():
+					if r.on_confirm.is_valid():
+						r.on_confirm.call()
+				else:
+					_change(1)
+				redraw())
+		_list.add_child(box)
+		_row_nodes.append({"box": box, "name": name, "value": value, "left": left, "right": right})
 
 
 func add_button(label: String, on_confirm: Callable, help: String = "") -> Row:
@@ -114,38 +197,54 @@ func _change(d: int) -> void:
 
 
 func redraw() -> void:
-	if _label == null:
+	if _list == null:
 		return
-	var s: Settings = Settings.current()
-	_label.add_theme_font_size_override("normal_font_size", s.text_px(18))
-	_label.add_theme_font_size_override("bold_font_size", s.text_px(22))
-	var out: PackedStringArray = PackedStringArray()
-	if title != "":
-		out.append("[b]%s[/b]\n" % title)
+	var st: Settings = Settings.current()
+	var look := Vector2i(st.ui_scale, st.text_size)
+	if look != _look:
+		_look = look
+		theme = UiTheme.make(st)
+		_title.add_theme_font_size_override("font_size", st.ui_px(26))
+	if _row_nodes.size() != rows.size():
+		_build_rows()
+	_title.text = title
+	_title.visible = title != ""
+	var sel := UiTheme.panel_box(Color(0.3, 0.22, 0.12, 0.98), UiTheme.FOCUS, 2, 6, 8)
+	sel.shadow_size = 0
+	var plain := UiTheme.panel_box(Color(0.15, 0.12, 0.1, 0.9), Color(0.3, 0.25, 0.2), 1, 6, 8)
+	plain.shadow_size = 0
 	for i: int in rows.size():
 		var r: Row = rows[i]
-		var line: String = ("▶ " if i == row else "   ") + r.label
+		var n: Dictionary = _row_nodes[i]
+		var box: PanelContainer = n["box"]
+		box.add_theme_stylebox_override("panel", sel if i == row else plain)
+		(n["name"] as Label).add_theme_color_override("font_color", UiTheme.FOCUS if i == row else UiTheme.PARCH)
 		if not r.values.is_empty():
-			var parts: PackedStringArray = PackedStringArray()
-			for k: int in r.values.size():
-				var v: String = r.values[k]
-				if r.is_greyed.is_valid() and r.is_greyed.call(k):
-					v = "[color=#666666]%s[/color]" % v
-				elif k == r.index:
-					v = "[color=#ffd94a][u]%s[/u][/color]" % v
-				parts.append(v)
-			var inline: bool = r.values.size() <= 4 and " ".join(r.values).length() <= 36
-			line += (":  " + "  ".join(parts)) if inline else (":  ◀ %s ▶" % _value_text(r))
-		if i == row:
-			line = "[color=#fff6c0]%s[/color]" % line
-		out.append(line)
+			var v: Label = n["value"]
+			v.text = r.values[r.index]
+			var grey: bool = r.is_greyed.is_valid() and r.is_greyed.call(r.index)
+			v.add_theme_color_override("font_color", Color(0.45, 0.43, 0.4) if grey else UiTheme.GOLD)
 	var help: String = rows[row].help if not rows.is_empty() else ""
-	out.append("")
-	if help != "":
-		out.append("[color=#bbbbbb]%s[/color]" % help)
-	if footer != "":
-		out.append("[color=#999999]%s[/color]" % footer)
-	_label.text = "\n".join(out)
+	_help.text = help
+	_help.visible = help != ""
+	_footer.text = footer
+	_footer.visible = footer != ""
+	_fit()
+	_fit.call_deferred()
+	if not _row_nodes.is_empty() and is_inside_tree():
+		_scroll.ensure_control_visible.call_deferred(_row_nodes[row]["box"])
+
+
+## Fits the panel on screen (the list scrolls when it is long), centred.
+func _fit() -> void:
+	if _panel == null:
+		return
+	var vp: Vector2 = get_viewport_rect().size if is_inside_tree() else Vector2(1280, 800)
+	var rest: float = _title.get_combined_minimum_size().y + 140.0
+	_scroll.custom_minimum_size = Vector2(panel_width - 44.0, minf(_list.get_combined_minimum_size().y, vp.y - rest))
+	var sz: Vector2 = _panel.get_combined_minimum_size()
+	_panel.size = sz
+	_panel.position = Vector2((vp.x - sz.x) * 0.5, maxf(16.0, (vp.y - sz.y) * 0.5))
 
 
 func _value_text(r: Row) -> String:

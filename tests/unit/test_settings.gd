@@ -1,5 +1,5 @@
 ## Settings v1 (GDD §10, M2a): saved apart from runs, text size x UI scale max 175%, and every
-## allowed combo fits the 1280x800 screen (the layout check here; real screenshots: docs/m2a/img).
+## allowed combo fits the 1280x800 screen (that layout check is in test_playable.gd).
 extends GutTest
 
 
@@ -62,31 +62,3 @@ func test_prep_timer_values() -> void:
 	assert_eq(s.prep_seconds(true), 90)
 	s.prep_timer = 0
 	assert_eq(s.prep_seconds(false), 0)
-
-
-func test_every_combo_fits_1280x800() -> void:
-	# Lay out the night screen's HUD at each allowed combo and check that the top bar and the button
-	# legend fit their boxes (the side panel scrolls with the right stick).
-	var st: Settings = Settings.current()
-	var keep: Vector2i = Vector2i(st.ui_scale, st.text_size)
-	NightScreen.saving = false
-	for c: Vector2i in Settings.allowed_combos():
-		st.ui_scale = c.x
-		st.text_size = c.y
-		var o := NightOptions.setup(2)
-		o.run_seed = 4
-		NightScreen.pending_options = o
-		var scene: Node = load("res://scenes/night/night_screen.tscn").instantiate()
-		add_child_autofree(scene)
-		scene._enter_prep()
-		scene._refresh_hud()
-		var top: Label = scene._top
-		var font: Font = top.get_theme_font("font")
-		var w: float = font.get_string_size(top.text, HORIZONTAL_ALIGNMENT_LEFT, -1, top.get_theme_font_size("font_size")).x
-		assert_lte(w, 1280.0 - top.position.x - 8.0, "top bar fits at UI %d%% / text %d%%" % [c.x, c.y])
-		var legend: Label = scene._legend
-		var lh: int = legend.get_line_count() * legend.get_line_height()
-		assert_lte(lh, 800 - int(legend.position.y), "legend fits at UI %d%% / text %d%%" % [c.x, c.y])
-	st.ui_scale = keep.x
-	st.text_size = keep.y
-	NightScreen.saving = true
