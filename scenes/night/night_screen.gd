@@ -20,6 +20,8 @@ const TWICE_WINDOW: float = 0.5
 ## Set by the start menu before the scene changes.
 static var pending_options: NightOptions
 static var continue_save: bool = false
+## A night already rebuilt by a run load (RunFlow.continue_run).
+static var pending_state: NightState
 ## Tests turn this off so they never touch the player's save.
 static var saving: bool = true
 
@@ -92,6 +94,15 @@ func _ready() -> void:
 	speed = settings.fight_speed
 	_build_hud()
 	Input.joy_connection_changed.connect(_on_joy_changed)
+	if pending_state != null:
+		_use_state(pending_state)
+		pending_state = null
+		if state.pending_fight:
+			_flash("The game closed during this fight. It plays again from the start.")
+			_start_fight()
+		else:
+			_enter_prep()
+		return
 	if continue_save:
 		continue_save = false
 		var save: Dictionary = SaveSystem.read(SaveSystem.RUN_PATH)
@@ -115,7 +126,7 @@ func _ready() -> void:
 # ================================================================ night flow
 
 func _new_night(o: NightOptions) -> void:
-	if o.run_seed == 1:
+	if o.run_seed == 1 and not RunFlow.active():
 		o.run_seed = int(Time.get_unix_time_from_system()) & 0x7FFFFFFF
 	if not o.tutorial:
 		o.auto_place = settings.auto_place
@@ -201,12 +212,18 @@ func _after_result() -> void:
 func _enter_night_end() -> void:
 	mode = Mode.NIGHT_END
 	_write_playtest_log()
-	SaveSystem.clear_run()
+	if RunFlow.active():
+		RunFlow.night_over(state)
+	else:
+		SaveSystem.clear_run()
 	_refresh_hud()
 
 
 func _save() -> void:
 	if not saving or tutorial != null:
+		return
+	if RunFlow.active():
+		RunFlow.save_night(state)
 		return
 	SaveSystem.write(SaveSystem.RUN_PATH, SaveSystem.make_save(content, state))
 
@@ -415,6 +432,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				if not _tutor_next():
 					_enter_prep()
 		Mode.NIGHT_END:
+			if RunFlow.active():
+				if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
+					get_tree().change_scene_to_file(RunFlow.next_scene())
+				elif event.is_action_pressed(InputActions.CANCEL):
+					RunFlow.run = null
+					get_tree().change_scene_to_file("res://scenes/menus/start_menu.tscn")
+				return
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				var o: NightOptions = NightOptions.from_dict(state.start_options)
 				o.run_seed = 1
@@ -736,9 +760,9 @@ func _update_stage() -> void:
 	_stage_title.text = "Night %d" % state.night
 	_stage_info.text = _stage_text()
 	_stage_pips.queue_redraw()
-	_castle_bar.max_value = maxi(state.castle.castle_health, state.opts.castle_health)
+	_castle_bar.max_value = maxi(state.cfg.castle_health, state.opts.castle_health)
 	_castle_bar.value = state.castle.castle_health
-	(_castle_bar.get_node("Value") as Label).text = "%d / %d" % [state.castle.castle_health, state.opts.castle_health]
+	(_castle_bar.get_node("Value") as Label).text = "%d / %d" % [state.castle.castle_health, int(_castle_bar.max_value)]
 
 
 ## One pip per fight: won (green), lost (red), now (gold, pulsing), later (dark); the big fight is a skull.
@@ -867,8 +891,13 @@ func _refresh_hud() -> void:
 			_legend.text = _banner_hint.text
 		Mode.NIGHT_END:
 			var lines2: PackedStringArray = _night_end_banner().split("\n")
-			_set_banner(lines2[0].capitalize(), "[center]%s[/center]" % "\n".join(lines2.slice(1)).strip_edges(),
-				"%s Play this night again (new seed)   ·   %s Menu" % [_btn("A", "Space"), _btn("B", "Backspace")])
+			var hint: String = "%s Play this night again (new seed)   ·   %s Menu" % [_btn("A", "Space"), _btn("B", "Backspace")]
+			if RunFlow.active():
+				var last: bool = state.castle.is_fallen() or state.night >= RunState.NIGHTS
+				hint = "%s %s   ·   %s Quit to Menu" % [_btn("A", "Space"), "See the run" if last else "Next Day", _btn("B", "Backspace")]
+				if not last:
+					lines2.append("\nRun saved. Good place to stop.")
+			_set_banner(lines2[0].capitalize(), "[center]%s[/center]" % "\n".join(lines2.slice(1)).strip_edges(), hint)
 			_side.text = _night_end_text()
 			_legend.text = _banner_hint.text
 	if mode != Mode.RESULT:
