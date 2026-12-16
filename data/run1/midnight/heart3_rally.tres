@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MidnightBonusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/midnight_bonus_data.gd" id="1_3m365"]
+
+[resource]
+script = ExtResource("1_3m365")
+id = &"heart3_rally"
+kind = 9
+value = 1
+giver = "Celeste Morrow"
+card_text = "Celeste blesses {partner}. While she is on the board, +1 {trait} tonight. Not for the Heart 3 challenge."

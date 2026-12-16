@@ -27,6 +27,10 @@ static func table_budget(cfg: EconomyConfig, night: int, fight: int, kind: Fight
 
 static func final_budget(cfg: EconomyConfig, night: int, fight: int, kind: FightKind, inputs: BudgetInputs) -> int:
 	var b: int = table_budget(cfg, night, fight, kind)
+	# M2a hand-tune of the table number (EconomyConfig.budget_pm_by_night), before the add-ons.
+	var tune: int = cfg.budget_pm_by_night[clampi(night, 1, 4) - 1]
+	if tune != 1000:
+		b = maxi(1, FixedMath.apply_pm_round(b, tune))
 	if inputs.partner_star == 1:
 		b += 3
 	elif inputs.partner_star >= 2:
@@ -38,13 +42,16 @@ static func final_budget(cfg: EconomyConfig, night: int, fight: int, kind: Fight
 	return b
 
 
-## Builds a normal wave. Enemies take the enemy rows (0-3): melee in front (row 3, then 2), ranged at the back.
-static func generate(content: ContentSet, night: int, fight: int, run_seed: int, inputs: BudgetInputs = null) -> Array[UnitPlacement]:
+## Builds a wave. Enemies take the enemy rows (0-3): melee in front (row 3, then 2), ranged at the back.
+## `elites` elite enemies (threat 2) are picked first; an ELITE fight always has at least 1.
+static func generate(content: ContentSet, night: int, fight: int, run_seed: int, inputs: BudgetInputs = null, kind: FightKind = FightKind.NORMAL, elites: int = 0) -> Array[UnitPlacement]:
 	var cfg: EconomyConfig = content.config
 	if inputs == null:
 		inputs = BudgetInputs.new()
 	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.WAVES, night, fight)
-	var budget: int = final_budget(cfg, night, fight, FightKind.NORMAL, inputs)
+	var budget: int = final_budget(cfg, night, fight, kind, inputs)
+	if kind == FightKind.ELITE:
+		elites = maxi(elites, 1)
 	var max_count: int = cfg.max_enemies(night, fight)
 	# Highest cost allowed tonight: 2 on night 1, then one more per night (cap 5).
 	var cost_cap: int = mini(1 + night, 5)
@@ -57,6 +64,18 @@ static func generate(content: ContentSet, night: int, fight: int, run_seed: int,
 	var picked: Array[UnitData] = []
 	var stars: Array[int] = []
 	var left: int = budget
+	var elite_pool: Array[UnitData] = content.elite_templates.duplicate()
+	if elite_pool.is_empty():
+		for t: UnitData in content.enemy_templates:
+			if t.threat > 1:
+				elite_pool.append(t)
+	for e: int in elites:
+		if elite_pool.is_empty():
+			break
+		var et: UnitData = elite_pool[rng.bounded(elite_pool.size())]
+		picked.append(et)
+		stars.append(1)
+		left -= et.cost
 	# 1. Fill the count with 1-star enemies the budget can pay for.
 	while picked.size() < max_count:
 		var can: Array[UnitData] = []

@@ -22,6 +22,16 @@ enum Role { MELEE, KNIGHT, ARCHER, MAGE, ROGUE, CLERIC }
 @export var color: Color = Color.WHITE
 @export var short_name: String = ""
 
+@export_group("Cast (writing/roster.csv)")
+## Shown under the name, e.g. "Knight-Commander".
+@export var title: String = ""
+## 1-8 for romance options, 0 for normal units.
+@export var romance_no: int = 0
+## Romance options only: the trait her Heart 3 challenge and Midnight Bonus use (GDD §7).
+@export var heart3_trait: TraitData
+## Data check: every character is an adult (romance options 21+).
+@export var age: int = 0
+
 
 func traits() -> Array[TraitData]:
 	var out: Array[TraitData] = []
@@ -39,4 +49,16 @@ func has_trait(trait_id: StringName) -> bool:
 
 
 func is_ranged() -> bool:
-	return role == Role.ARCHER or role == Role.MAGE
+	return role == Role.ARCHER or role == Role.MAGE or role == Role.CLERIC
+
+
+## The name on small labels: the first name ("Sir Roland Ashford" -> "Roland").
+func first_name() -> String:
+	var parts: PackedStringArray = display_name.split(" ")
+	if parts.size() > 1 and parts[0] == "Sir":
+		return parts[1]
+	return parts[0] if not parts.is_empty() else display_name
+
+
+func is_romance() -> bool:
+	return romance_no > 0

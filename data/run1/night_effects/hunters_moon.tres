@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NightEffectData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/night_effect_data.gd" id="1_e2b47"]
+
+[resource]
+script = ExtResource("1_e2b47")
+id = &"hunters_moon"
+display_name = "Hunter's Moon"
+flavor = "A bright, clear moon. Every arrow finds its mark."
+buff_trait = &"archer"
+nerf_trait = &"royal_guard"
+buff_text = "Archer +15% attack speed"
+nerf_text = "Royal Guard -15% health"

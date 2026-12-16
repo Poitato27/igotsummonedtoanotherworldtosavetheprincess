@@ -17,7 +17,7 @@ main changed), or by hand: Actions → windows-build → Run workflow.
 **From the editor:**
 
 1. Open the repo folder in **Godot 4.8** (Project Manager → Import → `project.godot`).
-2. Press **F5**. The main scene is `scenes/night/fight_prototype.tscn`.
+2. Press **F5**. (Since M2a the game opens in the start menu; the M1 prototype scene was replaced by the night screen.)
 
 You don't need to wire anything up in the editor. The GUT plugin is already turned on (bottom panel → GUT).
 

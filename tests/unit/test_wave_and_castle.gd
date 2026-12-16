@@ -34,13 +34,17 @@ func test_budget_table_matches_gdd() -> void:
 
 
 func test_budget_order_adds_partner_then_multiplies() -> void:
-	var c: EconomyConfig = _cfg()
+	var c: EconomyConfig = _cfg().duplicate()
+	c.budget_pm_by_night = PackedInt32Array([1000, 1000, 1000, 1000])
 	var inp := WaveGenerator.BudgetInputs.new()
 	assert_eq(WaveGenerator.final_budget(c, 1, 1, WaveGenerator.FightKind.NORMAL, inp), 10)
 	inp.partner_star = 2
 	inp.bounty = true
 	# (10 + 9) x 1.25 = 23.75 -> 24
 	assert_eq(WaveGenerator.final_budget(c, 1, 1, WaveGenerator.FightKind.NORMAL, inp), 24)
+	# The M2a night tune changes the table number before the add-ons: 10 x 0.6 = 6, + 9 = 15, x 1.25 = 19.
+	c.budget_pm_by_night = PackedInt32Array([600, 1000, 1000, 1000])
+	assert_eq(WaveGenerator.final_budget(c, 1, 1, WaveGenerator.FightKind.NORMAL, inp), 19)
 
 
 func test_planned_level_and_max_enemies() -> void:

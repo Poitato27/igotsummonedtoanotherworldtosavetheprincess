@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_oruko"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_vu0kv"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_tagqe"]
+[ext_resource type="Resource" path="res://data/run1/traits/knight.tres" id="4_d6acd"]
+[ext_resource type="Resource" path="res://data/run1/traits/royal_guard.tres" id="5_2ymy5"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="6_tswob"]
+
+[sub_resource type="Resource" id="Resource_f0onm"]
+script = ExtResource("1_oruko")
+kind = 2
+value = 300
+duration_ticks = 80
+
+[sub_resource type="Resource" id="Resource_kgg6u"]
+script = ExtResource("2_vu0kv")
+display_name = "Tower Shield"
+text = "Gets a 300 shield for 4 s."
+target = 1
+effects = Array[ExtResource("1_oruko")]([SubResource("Resource_f0onm")])
+
+[resource]
+script = ExtResource("6_tswob")
+id = &"shieldbearer"
+display_name = "Magda Stone"
+cost = 2
+role = 1
+origin = ExtResource("5_2ymy5")
+classes = Array[ExtResource("3_tagqe")]([ExtResource("4_d6acd")])
+ability = SubResource("Resource_kgg6u")
+color = Color(0.8369412, 0.73125494, 0.4232549, 1)
+short_name = "Ma"
+title = "Shieldbearer"
+age = 35

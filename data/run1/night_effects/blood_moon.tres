@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NightEffectData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/night_effect_data.gd" id="1_har83"]
+
+[resource]
+script = ExtResource("1_har83")
+id = &"blood_moon"
+display_name = "Blood Moon"
+flavor = "A red moon rises. Every fire burns hotter tonight."
+buff_trait = &"order_of_the_flame"
+nerf_trait = &"cleric"
+buff_text = "Order of the Flame +15% burn"
+nerf_text = "Cleric -15% healing"
