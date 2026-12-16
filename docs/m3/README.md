@@ -112,11 +112,16 @@ if the two differ).
 - Code: `PartnerPerkData`, `RunState.perk_choices()/pick_perk()`, `NightState._apply_perk()`, and the
   guard in `CombatSim._apply_hits()`.
 
+## Part 5: no next dawn
+
+Hearts and steps filled on the last night (a win or a lost run) play on the run-end screen, in the
+dawn order, before the run-end card (GDD §7). Anything past the one-heart limit waits for the next
+run's first dawn and shows "new" in the Gallery.
+
 ## Still to build in M3
 
 Perks for romance options #2-#5 (M6, with their hearts). B2 day plans and the 4 extra relics are
-being built in the M4 thread. Heart 5's boss challenge waits for bosses (M4). Hearts filled on the last night wait for
-the next run's first dawn instead of playing on the run-end screen. The Knight-Commander art test is on
+being built in the M4 thread. Heart 5's boss challenge waits for bosses (M4). The Knight-Commander art test is on
 Jorn's PC pipeline. Settings not built yet because nothing uses them: partner lines (voice playback
 comes with M6), vibration, button icons, confirm pop-ups for selling a 2-star unit or losing the 10th bench unit.
 
@@ -128,7 +133,7 @@ xvfb-run -a -s "-screen 0 1280x800x24" godot --path . --rendering-driver opengl3
 xvfb-run -a -s "-screen 0 1280x800x24" godot --path . --rendering-driver opengl3 --resolution 1280x800 -s tools/dev/settings_screens.gd -- out=docs/m3/img
 ```
 
-Part 3 and 4 tests: `tests/unit/test_m3_settings_and_run1.gd` (17 tests).
+Part 3 and 4 tests: `tests/unit/test_m3_settings_and_run1.gd` (18 tests).
 
 | | |
 |---|---|

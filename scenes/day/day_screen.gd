@@ -89,7 +89,9 @@ func _ready() -> void:
 	add_child(_castle)
 	_build_hud()
 	if run.is_over():
-		stage = Stage.RUN_END
+		# Hearts and steps filled on the last night have no next dawn: they play here (GDD §7).
+		_start_dawn()
+		return
 	else:
 		day = RunFlow.day if RunFlow.day != null else DayState.new(run)
 		RunFlow.day = day
@@ -103,7 +105,8 @@ func _ready() -> void:
 	_refresh()
 
 
-## Dawn (GDD §5 step 1): waiting hearts and chats in the dawn order, then the dawn card.
+## Dawn (GDD §5 step 1): waiting hearts and chats in the dawn order, then the dawn card. At the run
+## end the same queue plays before the run-end card.
 func _start_dawn() -> void:
 	var seen: PackedStringArray = RunFlow.profile.seen_chats if RunFlow.profile != null else PackedStringArray()
 	_chat_queue = ChatBook.dawn_queue(run, seen)
@@ -118,6 +121,10 @@ func _next_chat() -> void:
 		if _chat.show_chat(k, run.content, settings.ui_px(17)):
 			_refresh()
 			return
+	if run.is_over():
+		stage = Stage.RUN_END
+		_refresh()
+		return
 	# Dawn of day 3: pick a partner perk (GDD §7), if one is open.
 	stage = Stage.PERK if not run.perk_choices().is_empty() else Stage.DAWN
 	perk_pick = 0
@@ -576,7 +583,7 @@ func _refresh() -> void:
 	_castle_val.text = "%d / %d" % [castle_hp, run.castle_max]
 	_castle_val.add_theme_font_size_override("font_size", settings.ui_px(17))
 	_gold_lbl.text = str(day.gold_now() if day != null else run.gold)
-	var in_day: bool = stage != Stage.RUN_END
+	var in_day: bool = stage != Stage.RUN_END and day != null
 	_shop_box.visible = in_day
 	_card.visible = in_day
 	_start_btn.get_parent().get_parent().visible = in_day
