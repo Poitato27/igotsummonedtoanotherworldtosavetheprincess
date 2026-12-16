@@ -28,7 +28,7 @@ jobs:
       - name: Get Godot 4.8
         run: |
           curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/4.8-stable/${{ matrix.zip }}"
-          unzip -q godot.zip -d godot
+          if command -v unzip > /dev/null; then unzip -q godot.zip -d godot; else 7z x -y -ogodot godot.zip > /dev/null; fi
           echo "GODOT=$PWD/godot/${{ matrix.bin }}" >> "$GITHUB_ENV"
       - name: GUT tests
         run: tests/run_tests.sh
