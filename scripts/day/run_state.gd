@@ -29,6 +29,9 @@ var used_midnight: Array[StringName] = []
 var used_night_effects: Array[StringName] = []
 ## Day events already seen this run (each event happens at most once a run).
 var used_events: Array[StringName] = []
+## Relics picked this run (GDD §4), and the choices waiting at the end of a night (empty = no pick waiting).
+var relics: Array[StringName] = []
+var relic_choices: Array[StringName] = []
 ## Every gold change in the run: [source, amount, where] (where = "night 2" / "day 3"). GDD §3 gold log.
 var gold_log: Array[Array] = []
 ## Bond points per unit when the run started (from the profile), and what this run added.
@@ -36,6 +39,8 @@ var bonds_start: Dictionary[StringName, int] = {}
 var bond_run: Dictionary[StringName, int] = {}
 ## Steps and hearts filled this run, in order: {"unit": id, "stage": n, "where": "night 1"}.
 var bond_steps: Array[Dictionary] = []
+## Romance options whose Heart 3 challenge is done (from the profile + this run).
+var heart3_done: Array[StringName] = []
 var fights_won: int = 0
 var nights_survived: int = 0
 var castle_lost_last_night: int = 0
@@ -64,6 +69,7 @@ static func start(p_content: ContentSet, p_day: DayContent, profile: Profile, p_
 	r._gold("start gold", r.cfg.start_gold, "run start")
 	for id: StringName in profile.bonds:
 		r.bonds_start[id] = profile.bonds[id]
+	r.heart3_done = profile.heart3_done.duplicate()
 	r.night = 1
 	r.phase = Phase.DAY if r.features().has_day_1(r.effective_run()) else Phase.NIGHT
 	return r
@@ -130,7 +136,44 @@ func night_options() -> NightOptions:
 	o.enemy_type = NightOptions.ROLL
 	o.used_midnight = used_midnight.duplicate()
 	o.used_night_effects = used_night_effects.duplicate()
+	for id: StringName in relics:
+		var r: RelicData = day_content.relic(id)
+		if r == null:
+			continue
+		o.relic_names.append(r.display_name)
+		match r.kind:
+			RelicData.Kind.STAT_ALL:
+				o.relic_stats[int(r.stat)] = int(o.relic_stats.get(int(r.stat), 0)) + r.value
+			RelicData.Kind.START_MANA:
+				o.relic_start_mana += r.value
+			RelicData.Kind.LESS_CASTLE_DAMAGE:
+				o.relic_less_castle_damage += r.value
 	return o
+
+
+# ================================================================ relics
+
+## At the end of nights 1-3: pick 1 of 3 (run 1: 1 of 2 from the 4 simplest). Never one you have.
+func offer_relics() -> void:
+	relic_choices.clear()
+	var pool: Array[RelicData] = []
+	for r: RelicData in day_content.relics:
+		if r.enabled and not relics.has(r.id) and (r.run_1 or effective_run() >= 2):
+			pool.append(r)
+	var n: int = 2 if effective_run() <= 1 else 3
+	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.RELICS, night, 0)
+	while relic_choices.size() < n and not pool.is_empty():
+		var k: int = rng.bounded(pool.size())
+		relic_choices.append(pool[k].id)
+		pool.remove_at(k)
+
+
+func pick_relic(id: StringName) -> bool:
+	if not relic_choices.has(id):
+		return false
+	relics.append(id)
+	relic_choices.clear()
+	return true
 
 
 # ================================================================ bonds
@@ -159,18 +202,27 @@ func add_bond(u: UnitData, want: int, where: String) -> int:
 	var add: int = mini(want, bond_room(u))
 	if add <= 0:
 		return 0
-	var before: int = BondRules.stage(dcfg, u, bond_total(u.id))
+	var before: int = _stage(u, bond_total(u.id))
 	bond_run[u.id] = bond_this_run(u.id) + add
-	var after: int = BondRules.stage(dcfg, u, bond_total(u.id))
+	var after: int = _stage(u, bond_total(u.id))
 	for s: int in range(before + 1, after + 1):
 		bond_steps.append({"unit": String(u.id), "stage": s, "where": where})
 	return add
 
 
+## Steps or hearts open now: points, and Heart 3 also needs its challenge (GDD §7).
+func _stage(u: UnitData, points: int) -> int:
+	return BondRules.open_stage(dcfg, u, points, heart3_done.has(u.id))
+
+
+func open_stage(u: UnitData) -> int:
+	return _stage(u, bond_total(u.id))
+
+
 ## Would `want` bond fill a step or heart? (A Hang Out that does can't be undone, GDD §5.)
 func bond_fills_step(u: UnitData, want: int) -> bool:
 	var add: int = mini(want, bond_room(u))
-	return BondRules.stage(dcfg, u, bond_total(u.id) + add) > BondRules.stage(dcfg, u, bond_total(u.id))
+	return _stage(u, bond_total(u.id) + add) > _stage(u, bond_total(u.id))
 
 
 # ================================================================ night end
@@ -189,20 +241,12 @@ func finish_night(ns: NightState) -> void:
 	used_midnight = ns.opts.used_midnight.duplicate()
 	used_night_effects = ns.opts.used_night_effects.duplicate()
 	for i: int in ns.results.size():
-		if not ns.results[i].won():
-			continue
-		fights_won += 1
-		if i >= ns.fight_boards.size():
-			continue
-		var seen: Dictionary[String, bool] = {}
-		for raw: String in ns.fight_boards[i]:
-			if seen.has(raw):
-				continue   # copies don't stack
-			seen[raw] = true
-			var is_p: bool = raw.begins_with("*")
-			var u: UnitData = content.unit_by_id(StringName(raw.trim_prefix("*")))
-			if u != null:
-				add_bond(u, dcfg.partner_bond_per_win if is_p else dcfg.bond_per_win, where)
+		if ns.results[i].won():
+			fights_won += 1
+	_check_heart3(ns)
+	var gains: Dictionary[StringName, int] = night_bond(ns, ns.results.size())
+	for id: StringName in gains:
+		add_bond(content.unit_by_id(id), gains[id], where)
 	night_opts = {}
 	if ns.castle.is_fallen():
 		phase = Phase.OVER
@@ -212,14 +256,66 @@ func finish_night(ns: NightState) -> void:
 		won = true
 		phase = Phase.OVER
 		return
+	offer_relics()
 	night += 1
 	phase = Phase.DAY
+
+
+## Bond each unit earns from a night's wins so far (first `fights` fights): +1 per win on the board at fight
+## start (copies don't stack), +2 for the partner, inside the caps. Doesn't change anything.
+func night_bond(ns: NightState, fights: int) -> Dictionary[StringName, int]:
+	var want: Dictionary[StringName, int] = {}
+	for i: int in mini(fights, ns.results.size()):
+		if not ns.results[i].won() or i >= ns.fight_boards.size():
+			continue
+		var seen: Dictionary[String, bool] = {}
+		for raw: String in ns.fight_boards[i]:
+			if seen.has(raw):
+				continue
+			seen[raw] = true
+			var id := StringName(raw.trim_prefix("*"))
+			want[id] = want.get(id, 0) + (dcfg.partner_bond_per_win if raw.begins_with("*") else dcfg.bond_per_win)
+	var out: Dictionary[StringName, int] = {}
+	for id: StringName in want:
+		var u: UnitData = content.unit_by_id(id)
+		if u != null:
+			var add: int = mini(want[id], bond_room(u))
+			if add > 0:
+				out[id] = add
+	return out
+
+
+## Heart 3 challenge (GDD §7): win a fight with her on the board and 3 other different units with her
+## Heart 3 trait (at fight start). Counts any time after Heart 2.
+func _check_heart3(ns: NightState) -> void:
+	for i: int in ns.results.size():
+		if not ns.results[i].won() or i >= ns.fight_boards.size():
+			continue
+		var ids: Dictionary[StringName, bool] = {}
+		for raw: String in ns.fight_boards[i]:
+			ids[StringName(raw.trim_prefix("*"))] = true
+		for id: StringName in ids:
+			var u: UnitData = content.unit_by_id(id)
+			if u == null or not u.is_romance() or u.heart3_trait == null or heart3_done.has(id):
+				continue
+			if bond_total(id) < 2 * dcfg.romance_heart:
+				continue
+			var others: int = 0
+			for o: StringName in ids:
+				var ou: UnitData = content.unit_by_id(o)
+				if o != id and ou != null and ou.has_trait(u.heart3_trait.id):
+					others += 1
+			if others >= 3:
+				heart3_done.append(id)
 
 
 ## The profile after this run so far: bond totals (a lost run keeps them too).
 func write_bonds(profile: Profile) -> void:
 	for id: StringName in bond_run:
 		profile.bonds[id] = bond_total(id)
+	for id: StringName in heart3_done:
+		if not profile.heart3_done.has(id):
+			profile.heart3_done.append(id)
 
 
 ## Gold check (GDD §3): start gold + gold in - gold spent = gold now.
@@ -253,7 +349,7 @@ func to_dict() -> Dictionary:
 	return {
 		"run_seed": run_seed, "run_number": run_number, "veteran_start": veteran_start, "partner": String(partner),
 		"night": night, "phase": phase, "castle_health": castle_health, "castle_max": castle_max, "gold": gold,
-		"buildings": _sd(buildings), "used_midnight": _sa(used_midnight), "used_night_effects": _sa(used_night_effects), "used_events": _sa(used_events),
+		"buildings": _sd(buildings), "used_midnight": _sa(used_midnight), "used_night_effects": _sa(used_night_effects), "used_events": _sa(used_events), "relics": _sa(relics), "relic_choices": _sa(relic_choices), "heart3_done": _sa(heart3_done),
 		"gold_log": gold_log, "bonds_start": _sd(bonds_start), "bond_run": _sd(bond_run), "bond_steps": bond_steps,
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
 		"won": won, "night_opts": night_opts,
@@ -275,6 +371,9 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.used_midnight = _aa(d.get("used_midnight", []))
 	r.used_night_effects = _aa(d.get("used_night_effects", []))
 	r.used_events = _aa(d.get("used_events", []))
+	r.relics = _aa(d.get("relics", []))
+	r.relic_choices = _aa(d.get("relic_choices", []))
+	r.heart3_done = _aa(d.get("heart3_done", []))
 	for e: Variant in d.get("gold_log", []):
 		var a: Array = e
 		r.gold_log.append([str(a[0]), int(a[1]), str(a[2]) if a.size() > 2 else ""])

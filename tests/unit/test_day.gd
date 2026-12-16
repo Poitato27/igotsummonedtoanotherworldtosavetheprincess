@@ -326,3 +326,93 @@ func test_voiced_lines_copy_matches_tools() -> void:
 		return
 	assert_eq(FileAccess.get_file_as_string("res://writing/voiced_lines.csv"), FileAccess.get_file_as_string(src),
 		"writing/voiced_lines.csv is a copy of tools/voice/lines.csv: copy it again after editing lines")
+
+
+# ================================================================ M3 part 2: relics, chats, Heart 3
+
+func test_run_1_relic_pick_is_1_of_2_from_the_simplest() -> void:
+	var r: RunState = _run(1)
+	r.offer_relics()
+	assert_eq(r.relic_choices.size(), 2, "run 1: pick 1 of 2")
+	for id: StringName in r.relic_choices:
+		assert_true(dc.relic(id).run_1)
+	var r2: RunState = _run(2)
+	r2.offer_relics()
+	assert_eq(r2.relic_choices.size(), 3, "later runs: 1 of 3")
+	assert_true(r2.pick_relic(r2.relic_choices[0]))
+	r2.offer_relics()
+	assert_false(r2.relic_choices.has(r2.relics[0]), "never a relic you have")
+
+
+func test_relics_change_the_night() -> void:
+	var r: RunState = _run(2)
+	r.relics.assign([&"battle_standard", &"whetstones", &"mana_crystals", &"old_bell"])
+	var o: NightOptions = r.night_options()
+	var ns := NightState.new(cs, NightOptions.from_dict(o.to_dict()))
+	var pl: Array[UnitPlacement] = ns.placements()
+	assert_false(pl.is_empty())
+	assert_eq(pl[0].bonus(Stat.Kind.HEALTH), 100, "Battle Standard +10% health")
+	assert_eq(pl[0].bonus(Stat.Kind.ATTACK), 100, "Whetstones +10% attack")
+	assert_gte(pl[0].start_mana, 10, "Mana Crystals +10 mana")
+	var lost := FightResult.new()
+	lost.outcome = FightResult.Outcome.LOSS_WIPED
+	lost.threat_alive = 3
+	assert_eq(ns.castle.after_fight(lost, 1, false), 3, "Old Bell: 1 + 3 - 1")
+
+
+func test_night_end_offers_a_relic_except_after_night_4() -> void:
+	var r: RunState = _run(1, 99)
+	var ns: NightState = _play_night(r.night_options())
+	r.finish_night(ns)
+	if not r.is_over():
+		assert_eq(r.relic_choices.size(), 2)
+	var r4: RunState = _run(2, 5)
+	r4.night = 4
+	r4.phase = RunState.Phase.NIGHT
+	var ns4: NightState = _play_night(r4.night_options())
+	r4.finish_night(ns4)
+	assert_true(r4.relic_choices.is_empty(), "no relic after the last night")
+
+
+func test_heart_3_needs_its_challenge() -> void:
+	var r: RunState = _run(2)
+	var isolde: UnitData = cs.unit_by_id(&"knight_commander")
+	r.bonds_start[isolde.id] = 70
+	assert_eq(r.open_stage(isolde), 2, "70 points but no challenge: heart 3 waits")
+	r.heart3_done.append(isolde.id)
+	assert_eq(r.open_stage(isolde), 3)
+
+
+func test_dawn_order_partner_heart_first_then_steps() -> void:
+	var r: RunState = _run(2)
+	r.bonds_start[&"knight_commander"] = 25
+	var normal: Array[UnitData] = cs.units.filter(func(u: UnitData) -> bool: return not u.is_romance())
+	r.bonds_start[normal[0].id] = 12
+	r.bonds_start[normal[1].id] = 20
+	var seen := PackedStringArray()
+	var q: PackedStringArray = ChatBook.dawn_queue(r, seen)
+	assert_eq(q, PackedStringArray(["chat_knight_commander_heart1"]), "the partner's heart plays alone")
+	seen.append(q[0])
+	q = ChatBook.dawn_queue(r, seen)
+	assert_eq(q.size(), 2, "then up to 2 step chats")
+	for k: String in q:
+		assert_true(k.contains("_step"))
+		assert_false(ChatBook.view(k, cs).is_empty())
+
+
+func test_every_open_chat_has_words() -> void:
+	for u: UnitData in cs.units:
+		for st: int in range(1, ChatBook.stage_count(u, dc.config) + 1):
+			var v: Dictionary = ChatBook.view(ChatBook.key(u, dc.config, st), cs)
+			assert_false(v.is_empty(), "%s stage %d is written" % [u.id, st])
+			if not v.is_empty():
+				assert_false(str(v["text"]).contains("ADULT SCENE"), "no adult placeholder in the base game")
+
+
+func test_night_bond_preview_matches_what_the_night_gives() -> void:
+	var r: RunState = _run(1, 99)
+	var ns: NightState = _play_night(r.night_options())
+	var preview: Dictionary = r.night_bond(ns, ns.results.size())
+	r.finish_night(ns)
+	for id: StringName in preview:
+		assert_eq(r.bond_this_run(id), preview[id], String(id))

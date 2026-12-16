@@ -16,3 +16,13 @@
 ## §3 Gold: change "Night pay" bullet to
 
 > - **Night pay:** +8 gold at the start of every night, night 1 too (+13 with Treasury level 1, +18 with level 2).
+
+## §4 Relics: add
+
+> - Relics in M3: only the 4 run-1 relics (all runs pick from these until M4 adds the other 4).
+> - The relic pick happens at the start of the next day screen, before "Run saved" and the dawn.
+
+## §7 Scenes and the Gallery: add
+
+> - A step chat skipped with B counts as played; it stays in the Gallery.
+> - Until bosses exist (M4), Heart 5 needs 100 points only.

@@ -431,6 +431,21 @@ func _is_partner_unit(u: CombatUnit) -> bool:
 	return state != null and state.partner != null and u.side == CombatUnit.Team.PLAYER and u.data == state.partner
 
 
+## Bond marks after a won fight (GDD §7): "+1" with a banner for normal units, "♥ +2" for romance options.
+func add_bond_marks(gains: Dictionary) -> void:
+	if sim == null:
+		return
+	var done: Dictionary[StringName, bool] = {}
+	for u: CombatUnit in sim.units:
+		if u.side != CombatUnit.Team.PLAYER or done.has(u.data.id) or not gains.has(u.data.id) or not _fight_models.has(u.id):
+			continue
+		done[u.data.id] = true
+		var heart: bool = u.data.is_romance() and u.data.romance_no < 6
+		floaters.append({"pos": _fight_models[u.id].position + Vector3(0, _fight_models[u.id].top_height + 0.7, 0),
+			"text": ("♥ +%d" if heart else "⚑ +%d") % int(gains[u.data.id]), "t": 2.2,
+			"color": UiTheme.PINK if heart else UiTheme.GOLD, "big": true})
+
+
 func end_fight() -> void:
 	in_fight = false
 	sim = null

@@ -44,6 +44,12 @@ var free_rerolls: int = 0
 var gold_after_fight_1: int = 0
 ## Traitor in the Walls ignored and the coin came up bad: no free shop before the big fight.
 var no_shop_before_big_fight: bool = false
+## Relics you own (GDD §4): +% stats for all your units, start mana, and castle damage taken.
+var relic_stats: Dictionary = {}          # Stat.Kind (int) -> per mille
+var relic_start_mana: int = 0
+var relic_less_castle_damage: int = 0
+## Relic names, for the buff list.
+var relic_names: PackedStringArray = PackedStringArray()
 
 
 static func setup(index: int) -> NightOptions:
@@ -83,6 +89,8 @@ func to_dict() -> Dictionary:
 		"night_pay": night_pay, "hired": Array(hired), "partner_start_mana": partner_start_mana,
 		"free_rerolls": free_rerolls, "gold_after_fight_1": gold_after_fight_1,
 		"no_shop_before_big_fight": no_shop_before_big_fight,
+		"relic_stats": relic_stats, "relic_start_mana": relic_start_mana,
+		"relic_less_castle_damage": relic_less_castle_damage, "relic_names": Array(relic_names),
 	}
 
 
@@ -112,4 +120,10 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.free_rerolls = int(d.get("free_rerolls", 0))
 	o.gold_after_fight_1 = int(d.get("gold_after_fight_1", 0))
 	o.no_shop_before_big_fight = bool(d.get("no_shop_before_big_fight", false))
+	var rs: Dictionary = d.get("relic_stats", {})
+	for k: Variant in rs:
+		o.relic_stats[int(k)] = int(rs[k])
+	o.relic_start_mana = int(d.get("relic_start_mana", 0))
+	o.relic_less_castle_damage = int(d.get("relic_less_castle_damage", 0))
+	o.relic_names = PackedStringArray(d.get("relic_names", []))
 	return o

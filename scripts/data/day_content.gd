@@ -6,6 +6,7 @@ extends Resource
 @export var features: RunFeatures
 @export var buildings: Array[BuildingData] = []
 @export var events: Array[DayEventData] = []
+@export var relics: Array[RelicData] = []
 
 
 func building(id: StringName) -> BuildingData:
@@ -19,4 +20,11 @@ func event(id: StringName) -> DayEventData:
 	for e: DayEventData in events:
 		if e.id == id:
 			return e
+	return null
+
+
+func relic(id: StringName) -> RelicData:
+	for r: RelicData in relics:
+		if r.id == id:
+			return r
 	return null

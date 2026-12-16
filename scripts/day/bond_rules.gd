@@ -35,3 +35,11 @@ static func bar_text(cfg: DayConfig, u: UnitData, points: int) -> String:
 	elif u.is_romance():
 		t += " · Story coming soon"
 	return t
+
+
+## Steps or hearts open: like stage(), but Heart 3 and up wait for the Heart 3 challenge.
+static func open_stage(cfg: DayConfig, u: UnitData, points: int, heart3_done: bool) -> int:
+	var st: int = stage(cfg, u, points)
+	if uses_hearts(cfg, u) and st >= 3 and not heart3_done:
+		return 2
+	return st

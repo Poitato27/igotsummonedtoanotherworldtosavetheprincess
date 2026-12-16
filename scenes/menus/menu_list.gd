@@ -79,7 +79,9 @@ func _ready() -> void:
 
 func _build_rows() -> void:
 	for n: Dictionary in _row_nodes:
-		(n["box"] as Node).queue_free()
+		var old: Node = n["box"]
+		old.get_parent().remove_child(old)   # gone now, so the panel can shrink this frame
+		old.queue_free()
 	_row_nodes.clear()
 	for i: int in rows.size():
 		var r: Row = rows[i]
