@@ -35,6 +35,7 @@ var _help: Label
 var _footer: Label
 var _row_nodes: Array[Dictionary] = []   # {box, name, value, left, right}
 var _look: Vector2i = Vector2i.ZERO
+var _sound_row: int = -1   # the row the last cursor click was for
 
 
 func _ready() -> void:
@@ -119,6 +120,7 @@ func _build_rows() -> void:
 			if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 				row = i
 				if r.values.is_empty():
+					Audio.play("ui_confirm")
 					if r.on_confirm.is_valid():
 						r.on_confirm.call()
 				else:
@@ -155,6 +157,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var handled: bool = true
 	if event.is_action_pressed(InputActions.CANCEL) or (event.is_action_pressed(InputActions.PAUSE) and close_on_back):
 		if close_on_back:
+			Audio.play("ui_back")
 			visible = false
 			closed.emit()
 	elif _pressed(event, InputActions.CURSOR_UP, InputActions.STICK_UP):
@@ -168,6 +171,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(InputActions.CONFIRM):
 		var r: Row = rows[row]
 		if r.values.is_empty():
+			Audio.play("ui_confirm")
 			if r.on_confirm.is_valid():
 				r.on_confirm.call()
 		else:
@@ -193,6 +197,8 @@ func _change(d: int) -> void:
 		i = posmod(i + d, n)
 		if not r.is_greyed.is_valid() or not r.is_greyed.call(i):
 			break
+	if i != r.index:
+		Audio.play("ui_toggle")
 	r.index = i
 	if r.on_change.is_valid():
 		r.on_change.call(i)
@@ -201,6 +207,10 @@ func _change(d: int) -> void:
 func redraw() -> void:
 	if _list == null:
 		return
+	if visible and row != _sound_row:
+		if _sound_row >= 0:
+			Audio.play("ui_move")
+		_sound_row = row
 	var st: Settings = Settings.current()
 	var look := Vector2i(st.ui_scale, st.text_size)
 	if look != _look:

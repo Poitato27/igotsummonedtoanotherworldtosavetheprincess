@@ -22,6 +22,8 @@ func _ready() -> void:
 	# Back at the menu: no run is being played (a saved run stays on disk for Continue).
 	RunFlow.run = null
 	RunFlow.day = null
+	Audio.music("menu")
+	Audio.ambience("amb_day")
 	# The 3D board behind the menu.
 	var backdrop := Board3D.new()
 	add_child(backdrop)

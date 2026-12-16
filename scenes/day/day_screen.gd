@@ -81,6 +81,8 @@ func _ready() -> void:
 	if run == null:
 		get_tree().change_scene_to_file.call_deferred(MENU_SCENE)
 		return
+	Audio.music("day")
+	Audio.ambience("amb_day")
 	_castle = Castle3D.new()
 	_castle.partner = run.content.unit_by_id(run.partner)
 	add_child(_castle)
@@ -224,12 +226,16 @@ func _process(delta: float) -> void:
 func _move(d: int) -> void:
 	if _rows_data.is_empty():
 		return
+	var before: int = cursor
 	cursor = clampi(cursor + d, 0, _rows_data.size() - 1)
+	if cursor != before:
+		Audio.play("ui_move")
 	_refresh()
 
 
 func _switch_tab() -> void:
 	tab = DayState.Tab.UNITS if tab == DayState.Tab.CASTLE else DayState.Tab.CASTLE
+	Audio.play("ui_open")
 	cursor = 0
 	_refresh()
 	_show_tip("hire" if tab == DayState.Tab.UNITS else "buildings")
@@ -290,6 +296,7 @@ func _press_b(i: int) -> void:
 			_flash("Nothing to undo here")
 			return
 	if day.undo(key):
+		Audio.play("sell")
 		RunFlow.save_day()
 		_flash("Undone: gold back")
 	else:
@@ -300,8 +307,10 @@ func _press_b(i: int) -> void:
 func _buy(row: String) -> bool:
 	var ok: bool = day.buy(row)
 	if ok:
+		Audio.play("buy")
 		RunFlow.save_day()
 	else:
+		Audio.play("ui_error")
 		_flash(day.last_message)
 	_refresh()
 	return ok
@@ -324,6 +333,7 @@ func _quit_to_menu() -> void:
 
 func _answer_event(choice: int) -> void:
 	if day.choose_event(choice):
+		Audio.play("ui_confirm")
 		RunFlow.save_day()
 		stage = Stage.EVENT_RESULT
 	else:
