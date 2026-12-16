@@ -72,3 +72,19 @@ Tests: `tests/unit/test_m5_meta.gd`.
 - The perk id for Spymaster is `spymaster_perk`, so it never clashes with the Spymaster unit.
 
 Tests: `tests/unit/test_m5_starting_perks.gd`.
+
+## Part 4: difficulty
+
+- "Difficulty" row on the start menu: Normal, Easy, Level 1-5 (closed levels greyed out). Numbers in
+  `MetaContent` (Difficulty group); rules in `MetaRules.set_difficulty` (castle health at run start) and
+  `MetaRules.night_rules` (each night's options).
+- Easy: castle health 60, Unlock Points x0.75, can't mix with levels, doesn't count as a best win.
+- Level 1: enemy budget x1.1 (`NightOptions.difficulty_pm`). Level 2: castle health 35. Level 3: enemy
+  health +10% (`FightSetup.enemy_health_pm`). Level 4: Night Effect nerfs -20% (`NightOptions.nerf_pm`).
+  Level 5: no final boss retry (sets M4's `NightOptions.final_retry` to false). Each level keeps the
+  rules below it. Unlock Points +10% a level.
+- Opening levels: your first win opens Level 1; beating Level N with any partner opens N+1 (max 5).
+- `Profile.best_difficulty` keeps the highest level beaten per partner; the Gallery shows "Best win".
+- Fortified adds its +10 on top of the difficulty's castle health.
+
+Tests: `tests/unit/test_m5_difficulty.gd`.

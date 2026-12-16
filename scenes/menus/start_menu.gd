@@ -17,6 +17,9 @@ var _veteran: bool = false
 var _gallery: Gallery
 var _unlocks: UnlocksMenu
 var _perk: int = 0
+## 0 Normal, 1 Easy, 2.. levels 1-5.
+var _difficulty: int = 0
+var _difficulty_row: MenuList.Row
 var _perk_row: MenuList.Row
 var _profile: Profile
 var _meta: MetaContent = preload("res://data/meta/meta_content.tres")
@@ -49,6 +52,11 @@ func _ready() -> void:
 	for p: StartingPerkData in _meta.starting_perks:
 		perks.append(p.display_name)
 	_perk_row = _menu.add_choice("Starting perk", perks, 0, func(i: int) -> void: _perk = i; _fix_perk(), "", func(i: int) -> bool: return not _perk_open(i))
+	var levels := PackedStringArray(["Normal", "Easy"])
+	for i: int in range(1, _meta.max_difficulty + 1):
+		levels.append("Level %d" % i)
+	_difficulty_row = _menu.add_choice("Difficulty", levels, 0, func(i: int) -> void: _difficulty = i; _fix_difficulty(), "",
+		func(i: int) -> bool: return i >= 2 and i - 1 > MetaRules.max_open_difficulty(_meta, _profile))
 	_menu.add_button("New run", _new_run, "4 nights with a day before each night (no day 1 on your first run). Uses the partner above.")
 	_menu.add_choice("Veteran start", PackedStringArray(["Off", "On"]), 0, func(i: int) -> void: _veteran = i == 1; _fix_perk(), "On: every system is on from the start (Level Up, events, nerfs).")
 	if FileAccess.file_exists(SaveSystem.RUN_PATH):
@@ -89,6 +97,7 @@ func _ready() -> void:
 	_settings.closed.connect(func() -> void: _menu.visible = true; _menu.redraw())
 	_on_setup(0)
 	_fix_perk()
+	_fix_difficulty()
 
 
 func _on_setup(i: int) -> void:
@@ -114,7 +123,37 @@ func _start() -> void:
 
 func _new_run() -> void:
 	var perk: StringName = _meta.starting_perks[_perk].id if _perk_open(_perk) else &""
-	get_tree().change_scene_to_file(RunFlow.new_run(content.romance_options()[_partner].id, _veteran, 0, perk))
+	var level: int = _difficulty - 1 if _difficulty >= 2 else 0
+	get_tree().change_scene_to_file(RunFlow.new_run(content.romance_options()[_partner].id, _veteran, 0, perk, level, _difficulty == 1))
+
+
+## What each difficulty adds (GDD §6). Each level keeps the rules of the levels below it.
+static func difficulty_help(i: int, open_max: int) -> String:
+	match i:
+		0:
+			return "The normal game." + (" Win a run to open Level 1." if open_max == 0 else "")
+		1:
+			return "Castle health 60. Unlock Points x0.75."
+		2:
+			return "Level 1: enemies are 10% stronger. Points +10%."
+		3:
+			return "Level 2: castle health 35, plus Level 1. Points +20%."
+		4:
+			return "Level 3: enemies have 10% more health, plus Levels 1-2. Points +30%."
+		5:
+			return "Level 4: Night Effect nerfs are -20%, plus Levels 1-3. Points +40%."
+		6:
+			return "Level 5: no retry on the final boss, plus Levels 1-4. Points +50%."
+	return ""
+
+
+func _fix_difficulty() -> void:
+	var open_max: int = MetaRules.max_open_difficulty(_meta, _profile)
+	if _difficulty >= 2 and _difficulty - 1 > open_max:
+		_difficulty = 0
+	_difficulty_row.index = _difficulty
+	_difficulty_row.help = difficulty_help(_difficulty, open_max)
+	_menu.redraw()
 
 
 func _perk_open(i: int) -> bool:

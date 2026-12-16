@@ -176,6 +176,7 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 						u.crit_pm = t.special_values[tier]
 	else:
 		var et: EnemyTypeData = setup.enemy_type
+		health_bonus += setup.enemy_health_pm
 		if et != null:
 			health_bonus += et.health_pm - 1000
 			arm += et.armor_bonus

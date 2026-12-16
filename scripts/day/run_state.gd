@@ -199,6 +199,7 @@ func night_options() -> NightOptions:
 	o.used_night_effects = used_night_effects.duplicate()
 	o.unlocked_units = open_units()
 	o.market_free_reroll = market_on()
+	MetaRules.night_rules(load("res://data/meta/meta_content.tres"), difficulty, o)
 	if has_perk(StartingPerkData.Kind.CHEAP_LEVEL_UP):
 		o.level_up_price = starting_perk.value
 	if has_perk(StartingPerkData.Kind.SWORN_SHIELD):

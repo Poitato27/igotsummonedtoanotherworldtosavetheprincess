@@ -25,3 +25,9 @@
 > - Prices: Tactician and Spymaster 15; Veteran, Master Builder and Collector 25.
 > - Master Builder: only the first building level of the whole run is half price.
 > - Sworn Shield shows only for her, once her Heart 5 is open.
+
+## §6 Difficulty (add)
+
+> - Your first win opens Level 1. Beating a level with any partner opens the next one.
+> - Easy doesn't count as a win for "best level", and doesn't open levels.
+> - Fortified's +10 castle health adds on top of Easy (70) or Level 2+ (45).

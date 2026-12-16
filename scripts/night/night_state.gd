@@ -402,6 +402,7 @@ func make_setup(record_events: bool) -> FightSetup:
 	s.player = placements()
 	s.enemies = wave()
 	s.trait_bonus = buffs.fight_trait_bonus(partner_on_board())
+	s.enemy_health_pm = opts.enemy_health_pm
 	s.record_events = record_events
 	return s
 
@@ -552,7 +553,7 @@ func _pick_night_effect() -> void:
 	# No nerfs on runs 1-2 (GDD §4).
 	var nt: TraitData = content.trait_by_id(night_effect.nerf_trait)
 	if opts.run_number >= 3 and nt != null:
-		buffs.add_stat(NightBuffs.Who.TRAIT, nt.id, nt.main_stat, night_effect.nerf_value, false, night_effect.display_name)
+		buffs.add_stat(NightBuffs.Who.TRAIT, nt.id, nt.main_stat, opts.nerf_pm if opts.nerf_pm != 0 else night_effect.nerf_value, false, night_effect.display_name)
 
 
 ## A legal random Night Effect (GDD §4): never twice in a run, its buffed trait is active, and (once

@@ -1,0 +1,154 @@
+## GDD §6 difficulty (M5 part 4): Easy and levels 1-5, what opens them, the best win per partner.
+extends GutTest
+
+var cs: ContentSet = preload("res://data/run1_content.tres")
+var dc: DayContent = preload("res://data/day_content.tres")
+var meta: MetaContent = preload("res://data/meta/meta_content.tres")
+
+
+func before_each() -> void:
+	RunFlow.saving = false
+	RunFlow.run = null
+	RunFlow.day = null
+	RunFlow.profile = null
+
+
+func _run(level: int, easy: bool = false, run_number: int = 4) -> RunState:
+	var p := Profile.new()
+	p.runs_started = run_number - 1
+	var r: RunState = RunState.start(cs, dc, p, &"knight_commander", 4242)
+	MetaRules.set_difficulty(meta, r, level, easy)
+	return r
+
+
+func test_castle_health() -> void:
+	assert_eq(_run(0).castle_max, 40)
+	assert_eq(_run(1).castle_max, 40)
+	assert_eq(_run(2).castle_max, 35)
+	assert_eq(_run(2).castle_health, 35)
+	assert_eq(_run(5).castle_max, 35, "levels keep the rules below them")
+	assert_eq(_run(3, true).castle_max, 60, "Easy")
+	assert_eq(_run(3, true).difficulty, 0, "Easy can't mix with levels")
+	# Fortified on top.
+	var r: RunState = _run(2)
+	r.set_starting_perk(meta.starting_perk(&"fortified"))
+	assert_eq(r.castle_max, 45)
+
+
+func test_night_rules_by_level() -> void:
+	var o0: NightOptions = _run(0).night_options()
+	assert_eq(o0.difficulty_pm, 1000)
+	assert_eq(o0.enemy_health_pm, 0)
+	assert_eq(o0.nerf_pm, 0)
+	var o1: NightOptions = _run(1).night_options()
+	assert_eq(o1.difficulty_pm, 1100)
+	assert_eq(o1.enemy_health_pm, 0)
+	var o3: NightOptions = _run(3).night_options()
+	assert_eq(o3.enemy_health_pm, 100)
+	assert_eq(o3.nerf_pm, 0)
+	var o4: NightOptions = _run(4).night_options()
+	assert_eq(o4.nerf_pm, -200)
+	assert_eq(o4.difficulty_pm, 1100)
+	var o5: NightOptions = _run(5).night_options()
+	if "final_retry" in o5:
+		assert_false(o5.get("final_retry"), "no retry on the final boss")
+	else:
+		pass_test("final boss retry comes with M4")
+
+
+func test_level_1_makes_enemies_stronger() -> void:
+	var r0: RunState = _run(0)
+	var r1: RunState = _run(1)
+	r0.night = 3
+	r1.night = 3
+	var n0 := NightState.new(cs, r0.night_options())
+	var n1 := NightState.new(cs, r1.night_options())
+	var c0: int = 0
+	var c1: int = 0
+	for f: int in n0.waves.size():
+		for pl: UnitPlacement in n0.waves[f]:
+			c0 += pl.data.cost * (3 ** (pl.star - 1))
+		for pl: UnitPlacement in n1.waves[f]:
+			c1 += pl.data.cost * (3 ** (pl.star - 1))
+	assert_gt(c1, c0, "bigger budget")
+
+
+func test_level_3_enemy_health() -> void:
+	var r: RunState = _run(3)
+	r.night = 2
+	var ns := NightState.new(cs, r.night_options())
+	var setup: FightSetup = ns.ready_up()
+	if setup == null:
+		setup = ns.ready_up()
+	var sim_a := CombatSim.new(setup)
+	setup.enemy_health_pm = 0
+	var sim_b := CombatSim.new(setup)
+	var a: CombatUnit = sim_a.units.filter(func(u: CombatUnit) -> bool: return u.side == CombatUnit.Team.ENEMY)[0]
+	var b: CombatUnit = sim_b.units.filter(func(u: CombatUnit) -> bool: return u.side == CombatUnit.Team.ENEMY)[0]
+	assert_eq(a.max_hp, FixedMath.apply_pm(b.max_hp, 1100), "+10%")
+
+
+func test_level_4_nerf() -> void:
+	var o: NightOptions = _run(4).night_options()
+	o.night = 2
+	o.run_number = 4
+	o.night_effect = cs.night_effects[0].id
+	var ns := NightState.new(cs, o)
+	var nt: TraitData = cs.trait_by_id(ns.night_effect.nerf_trait)
+	var u: UnitData = null
+	for x: UnitData in cs.units:
+		if x.has_trait(nt.id):
+			u = x
+			break
+	assert_eq(ns.buffs.unit_bonus(u, 999)[nt.main_stat], -200)
+
+
+func test_what_is_open() -> void:
+	var p := Profile.new()
+	assert_eq(MetaRules.max_open_difficulty(meta, p), 0, "no win yet")
+	p.runs_won = 1
+	assert_eq(MetaRules.max_open_difficulty(meta, p), 1, "first win opens level 1")
+	p.best_difficulty[&"court_mage"] = 2
+	assert_eq(MetaRules.max_open_difficulty(meta, p), 3, "beat 2 -> 3 open")
+	p.best_difficulty[&"knight_commander"] = 5
+	assert_eq(MetaRules.max_open_difficulty(meta, p), 5, "max 5")
+
+
+func test_best_win_per_partner_and_points() -> void:
+	var p := Profile.new()
+	var r: RunState = _run(2)
+	r.won = true
+	MetaRules.record_win(p, r)
+	assert_eq(p.best_difficulty[&"knight_commander"], 2)
+	var r2: RunState = _run(1)
+	r2.won = true
+	MetaRules.record_win(p, r2)
+	assert_eq(p.best_difficulty[&"knight_commander"], 2, "keeps the highest")
+	var e: RunState = _run(0, true)
+	e.won = true
+	var p2 := Profile.new()
+	MetaRules.record_win(p2, e)
+	assert_false(p2.best_difficulty.has(&"knight_commander"), "Easy doesn't count")
+	var q: Profile = Profile.from_dict(JSON.parse_string(JSON.stringify(p.to_dict())))
+	assert_eq(q.best_difficulty[&"knight_commander"], 2)
+	assert_eq(Gallery.best_text(2), "Best win: Level 2")
+	assert_eq(Gallery.best_text(0), "Best win: Normal")
+
+
+func test_run_flow_caps_level_and_saves_it() -> void:
+	RunFlow.new_run(&"knight_commander", false, 777, &"", 3)
+	assert_eq(RunFlow.run.difficulty, 0, "no win yet: level 3 is not open")
+	RunFlow.new_run(&"knight_commander", false, 778, &"", 0, true)
+	assert_true(RunFlow.run.easy)
+	assert_eq(RunFlow.run.castle_max, 60)
+	var r2: RunState = RunState.from_dict(cs, dc, JSON.parse_string(JSON.stringify(RunFlow.run.to_dict())))
+	assert_true(r2.easy)
+	assert_eq(r2.castle_max, 60)
+
+
+func test_menu_help_lines() -> void:
+	var menu: GDScript = load("res://scenes/menus/start_menu.gd")
+	for i: int in 7:
+		var t: String = menu.difficulty_help(i, 5)
+		assert_ne(t, "")
+		assert_lte(t.length(), 80)

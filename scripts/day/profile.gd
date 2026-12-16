@@ -23,6 +23,8 @@ var unlocked: PackedStringArray = PackedStringArray()
 var free_units: Array[StringName] = []
 var points_earned: int = 0
 var title_points: int = 0
+## Highest difficulty level beaten per partner (GDD §6; 0 = a win on Normal). Missing = never won with her.
+var best_difficulty: Dictionary[StringName, int] = {}
 
 
 func bond(id: StringName) -> int:
@@ -37,7 +39,8 @@ func to_dict() -> Dictionary:
 		"seen_chats": Array(seen_chats), "heart3_done": heart3_done.map(func(x: StringName) -> String: return String(x)),
 		"unlock_points": unlock_points, "unlocked": Array(unlocked),
 		"free_units": free_units.map(func(x: StringName) -> String: return String(x)),
-		"points_earned": points_earned, "title_points": title_points}
+		"points_earned": points_earned, "title_points": title_points,
+		"best_difficulty": _keys_to_str(best_difficulty)}
 
 
 static func from_dict(d: Dictionary) -> Profile:
@@ -54,10 +57,20 @@ static func from_dict(d: Dictionary) -> Profile:
 		p.free_units.append(StringName(str(x)))
 	p.points_earned = int(d.get("points_earned", 0))
 	p.title_points = int(d.get("title_points", 0))
+	var bd: Dictionary = d.get("best_difficulty", {})
+	for k: Variant in bd:
+		p.best_difficulty[StringName(str(k))] = int(bd[k])
 	var b: Dictionary = d.get("bonds", {})
 	for k: Variant in b:
 		p.bonds[StringName(str(k))] = int(b[k])
 	return p
+
+
+static func _keys_to_str(x: Dictionary[StringName, int]) -> Dictionary:
+	var o: Dictionary = {}
+	for k: StringName in x:
+		o[String(k)] = x[k]
+	return o
 
 
 static func load_or_new(path: String = PATH) -> Profile:

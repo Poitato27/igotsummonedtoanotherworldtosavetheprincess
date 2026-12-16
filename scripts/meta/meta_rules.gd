@@ -108,6 +108,50 @@ static func open_starting_perks(meta: MetaContent, profile: Profile, partner: Un
 	return out
 
 
+## Sets a new run's difficulty (GDD §6): Easy, or level 0-5 with every rule up to that level.
+static func set_difficulty(meta: MetaContent, run: RunState, level: int, easy: bool) -> void:
+	run.easy = easy
+	run.difficulty = 0 if easy else clampi(level, 0, meta.max_difficulty)
+	var health: int = run.castle_max
+	if easy:
+		health = meta.easy_castle_health
+	elif run.difficulty >= 2:
+		health = meta.l2_castle_health
+	var add: int = health - run.cfg.castle_health
+	run.castle_max += add
+	run.castle_health += add
+
+
+## Fills tonight's difficulty rules into the night's options.
+static func night_rules(meta: MetaContent, level: int, o: NightOptions) -> void:
+	if level >= 1:
+		o.difficulty_pm = FixedMath.apply_pm_round(o.difficulty_pm, meta.l1_budget_pm)
+	if level >= 3:
+		o.enemy_health_pm = meta.l3_enemy_health_pm
+	if level >= 4:
+		o.nerf_pm = meta.l4_nerf_pm
+	if level >= 5:
+		o.set("final_retry", false)   # M4's final boss retry; does nothing before M4
+
+
+## The highest level you may pick: 1 above the highest level you beat with any partner, after a first win.
+static func max_open_difficulty(meta: MetaContent, profile: Profile) -> int:
+	if profile.runs_won <= 0:
+		return 0
+	var best: int = 0
+	for id: StringName in profile.best_difficulty:
+		best = maxi(best, profile.best_difficulty[id] + 1)
+	return mini(maxi(best, 1), meta.max_difficulty)
+
+
+## A won run: remember the highest level beaten with this partner (Easy doesn't count).
+static func record_win(profile: Profile, run: RunState) -> void:
+	if not run.won or run.easy:
+		return
+	if run.difficulty > int(profile.best_difficulty.get(run.partner, -1)):
+		profile.best_difficulty[run.partner] = run.difficulty
+
+
 static func everything_bought(meta: MetaContent, profile: Profile) -> bool:
 	for u: UnlockData in meta.unlocks:
 		if not has(profile, u):
