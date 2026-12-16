@@ -191,6 +191,15 @@ func _start_fight() -> void:
 func _end_fight() -> void:
 	_clock()
 	state.finish_fight(sim.result)
+	if RunFlow.active() and sim.result.won():
+		var n: int = state.results.size()
+		var now: Dictionary = RunFlow.run.night_bond(state, n)
+		var before: Dictionary = RunFlow.run.night_bond(state, n - 1)
+		var gains: Dictionary = {}
+		for id: Variant in now:
+			if int(now[id]) > int(before.get(id, 0)):
+				gains[id] = int(now[id]) - int(before.get(id, 0))
+		board.add_bond_marks(gains)
 	_save()
 	mode = Mode.RESULT
 	_result_left = RESULT_SECONDS
@@ -895,8 +904,9 @@ func _refresh_hud() -> void:
 			var hint: String = "%s Play this night again (new seed)   ·   %s Menu" % [_btn("A", "Space"), _btn("B", "Backspace")]
 			if RunFlow.active():
 				var last: bool = state.castle.is_fallen() or state.night >= RunState.NIGHTS
-				hint = "%s %s   ·   %s Quit to Menu" % [_btn("A", "Space"), "See the run" if last else "Next Day", _btn("B", "Backspace")]
-				if not last:
+				var relic: bool = not RunFlow.run.relic_choices.is_empty()
+				hint = "%s %s   ·   %s Quit to Menu" % [_btn("A", "Space"), "See the run" if last else ("Pick a relic" if relic else "Next Day"), _btn("B", "Backspace")]
+				if not last and not relic:
 					lines2.append("\nRun saved. Good place to stop.")
 			_set_banner(lines2[0].capitalize(), "[center]%s[/center]" % "\n".join(lines2.slice(1)).strip_edges(), hint)
 			_side.text = _night_end_text()
@@ -1110,6 +1120,14 @@ func _unit_text(u: OwnedUnit) -> String:
 		txt += "\n\nSells for %dg" % u.paid
 	if u.is_partner:
 		txt += "\n\nShe stays every night. Always 3-cost stats."
+	if RunFlow.active():
+		var r: RunState = RunFlow.run
+		var pend: int = int(r.night_bond(state, state.results.size()).get(d.id, 0))
+		txt += "\n\n[color=#ff7099]Bond %s[/color]" % BondRules.bar_text(r.dcfg, d, r.bond_total(d.id) + pend)
+		if r.bond_this_run(d.id) + pend >= r.dcfg.bond_cap_per_run:
+			txt += " · Full for this run"
+		elif d.is_romance() and d.heart3_trait != null and BondRules.stage(r.dcfg, d, r.bond_total(d.id)) >= 2 and not r.heart3_done.has(d.id):
+			txt += "\n♥3 challenge: win with her and 3 other %s units" % d.heart3_trait.display_name
 	if _show_card:
 		for t: TraitData in d.traits():
 			txt += "\n\n%s: %s" % [t.display_name, t.text]
@@ -1195,7 +1213,7 @@ func _fight_side_text() -> String:
 				mine += 1
 			else:
 				threat += u.threat
-	return "Your units: %d\nEnemies left: %d\nLose = −%d castle health if this ends now" % [mine, sim.units.filter(func(u: CombatUnit) -> bool: return u.alive and u.side == CombatUnit.Team.ENEMY).size(), CastleState.loss_damage(state.night, threat, state.is_big_fight())]
+	return "Your units: %d\nEnemies left: %d\nLose = −%d castle health if this ends now" % [mine, sim.units.filter(func(u: CombatUnit) -> bool: return u.alive and u.side == CombatUnit.Team.ENEMY).size(), maxi(1, CastleState.loss_damage(state.night, threat, state.is_big_fight()) - state.castle.damage_less)]
 
 
 func _night_end_banner() -> String:

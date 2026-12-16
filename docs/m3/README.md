@@ -59,18 +59,38 @@ if the two differ).
   1st price, as the GDD says.
 - **Bond from wins** is added when the night ends (the night replays from its log, so this can't double).
 
+## Part 2: relics, chats, the Gallery and bond in the night
+
+- **Relic pick** after nights 1–3 (GDD §4): run 1 picks 1 of 2 from the 4 simplest (Battle Standard +10%
+  health, Whetstones +10% attack, Mana Crystals +10 start mana, Old Bell: a lost fight costs 1 less). Later
+  runs pick 1 of 3. Then "Run saved. Good place to stop." [Next Day] [Quit to Menu]. The other 4 relics of
+  the first 8 come with M4. Data: `data/day/relics/*.tres`, words in `writing/relics.csv`.
+- **Bond chats** (GDD §7): at dawn, in the dawn order (your partner's waiting heart alone, else another
+  romance option's heart, else up to 2 step chats). Pick 1 of 2 replies (both fine), see her answer and the
+  SFW scene line. A Hang Out that fills a normal unit's step plays its chat right away. B skips (it stays
+  in the Gallery).
+- **Heart 3 challenge:** win a fight with her and 3 other units of her Heart 3 trait on the board (after
+  Heart 2). It saves on the profile. Heart 3 waits for it even past 60 points.
+- **Gallery** (start menu): every unit with its bar; open one to replay chats, see "new" ones, and the exact
+  requirement of each locked step or heart.
+- **Bond in the night:** after a won fight each unit that earned bond shows "⚑ +1" (romance options
+  "♥ +2" as partner). The unit card shows the bond bar, "Full for this run", and the Heart 3 challenge.
+
+![Relic pick](img/03a_relic_pick.png) ![Heart chat](img/03d_heart_chat_answer.png)
+![Gallery](img/13_gallery_isolde.png)
+
 ## Still to build in M3
 
-Next PRs on this branch line: step and heart chats at dawn + a Gallery stub; the 4 simplest relics and the
-night-end relic pick; the partner perk pick; "+1" bond marks on the fight result and the bond bar in the
-night's side panel; the fixed run-1 night-1 seed and night-1 tips inside the run; the string table and
-banned-word lint; full button remapping and gameplay settings; B2 day plans (after the M2b bots land). The
-Knight-Commander art test is on Jorn's PC pipeline.
+The fixed run-1 night-1 seed and night-1 tips inside the run; the partner perk pick (perks come with the
+hearts' rewards); the string table and banned-word lint; full button remapping and gameplay settings; B2 day
+plans (after the M2b bots land). Heart 5's boss challenge waits for bosses (M4). Hearts filled on the last
+night wait for the next run's first dawn instead of playing on the run-end screen. The Knight-Commander
+art test is on Jorn's PC pipeline.
 
 ## Tests and pictures
 
 ```
-GODOT=godot tests/run_tests.sh       # tests/unit/test_day.gd: 23 day and run tests
+GODOT=godot tests/run_tests.sh       # tests/unit/test_day.gd: 30 day, run, relic and chat tests
 xvfb-run -a -s "-screen 0 1280x800x24" godot --path . --rendering-driver opengl3 --resolution 1280x800 -s tools/dev/day_screens.gd -- out=docs/m3/img
 ```
 

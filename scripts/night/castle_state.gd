@@ -5,6 +5,8 @@ extends RefCounted
 
 var cfg: EconomyConfig
 var castle_health: int = 40
+## Old Bell: a lost fight costs this much less (min 1).
+var damage_less: int = 0
 
 
 func _init(p_cfg: EconomyConfig) -> void:
@@ -22,7 +24,7 @@ static func loss_damage(night: int, threat_alive: int, big_fight: bool) -> int:
 func after_fight(r: FightResult, night: int, big_fight: bool) -> int:
 	if r.won():
 		return 0
-	var dmg: int = loss_damage(night, r.threat_alive, big_fight)
+	var dmg: int = maxi(1, loss_damage(night, r.threat_alive, big_fight) - damage_less)
 	castle_health = maxi(0, castle_health - dmg)
 	return dmg
 

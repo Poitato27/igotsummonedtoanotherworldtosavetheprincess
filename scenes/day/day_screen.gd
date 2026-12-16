@@ -18,7 +18,7 @@
 class_name DayScreen
 extends Node
 
-enum Stage { DAWN, EVENT, EVENT_RESULT, SHOP, SCOUT, RUN_END }
+enum Stage { RELIC, SAVED, CHATS, DAWN, EVENT, EVENT_RESULT, SHOP, SCOUT, RUN_END }
 
 const MENU_SCENE: String = "res://scenes/menus/start_menu.tscn"
 const LIST_W: float = 760.0
@@ -68,6 +68,10 @@ var _modal_hint: Label
 var _msg_box: PanelContainer
 var _msg: Label
 var _pause: MenuList
+var _chat: ChatView
+## Chats still to play at this dawn.
+var _chat_queue: PackedStringArray = PackedStringArray()
+var relic_pick: int = 0
 
 
 func _ready() -> void:
@@ -88,10 +92,41 @@ func _ready() -> void:
 	else:
 		day = RunFlow.day if RunFlow.day != null else DayState.new(run)
 		RunFlow.day = day
-		stage = Stage.DAWN if day.actions.is_empty() else Stage.SHOP
-		if stage == Stage.SHOP and day.event_pending():
-			stage = Stage.EVENT
+		if not run.relic_choices.is_empty():
+			stage = Stage.RELIC
+		elif day.actions.is_empty():
+			_start_dawn()
+			return
+		else:
+			stage = Stage.EVENT if day.event_pending() else Stage.SHOP
 	_refresh()
+
+
+## Dawn (GDD §5 step 1): waiting hearts and chats in the dawn order, then the dawn card.
+func _start_dawn() -> void:
+	var seen: PackedStringArray = RunFlow.profile.seen_chats if RunFlow.profile != null else PackedStringArray()
+	_chat_queue = ChatBook.dawn_queue(run, seen)
+	stage = Stage.CHATS
+	_next_chat()
+
+
+func _next_chat() -> void:
+	while not _chat_queue.is_empty():
+		var k: String = _chat_queue[0]
+		_chat_queue.remove_at(0)
+		if _chat.show_chat(k, run.content, settings.ui_px(17)):
+			_refresh()
+			return
+	stage = Stage.DAWN
+	_refresh()
+
+
+func _on_chat_done(chat_key: String) -> void:
+	RunFlow.mark_chat_seen(chat_key)
+	if stage == Stage.CHATS:
+		_next_chat()
+	else:
+		_refresh()
 
 
 # ================================================================ input
@@ -101,7 +136,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_last_was_pad = true
 	elif event is InputEventKey or event is InputEventMouseButton:
 		_last_was_pad = false
-	if _pause.visible:
+	if _pause.visible or _chat.is_open():
 		return
 	if event.is_action_pressed(InputActions.PAUSE) and stage != Stage.RUN_END:
 		_pause.row = 0
@@ -109,6 +144,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pause.redraw()
 		return
 	match stage:
+		Stage.RELIC:
+			var n: int = run.relic_choices.size()
+			if event.is_action_pressed(InputActions.CURSOR_UP):
+				relic_pick = (relic_pick + n - 1) % n
+				_refresh()
+			elif event.is_action_pressed(InputActions.CURSOR_DOWN):
+				relic_pick = (relic_pick + 1) % n
+				_refresh()
+			elif event.is_action_pressed(InputActions.CONFIRM):
+				_pick_relic(relic_pick)
+		Stage.SAVED:
+			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
+				_start_dawn()
+			elif event.is_action_pressed(InputActions.CANCEL):
+				_quit_to_menu()
 		Stage.DAWN:
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				stage = Stage.EVENT if day.event_pending() else Stage.SHOP
@@ -214,10 +264,21 @@ func _press_y(i: int) -> void:
 		return
 	var r: Dictionary = _rows_data[i]
 	if _buy(r["hang_row"]):
+		_play_step_chat(r["unit"])
 		if r["partner"]:
 			_show_tip("rested")
 		else:
 			_show_tip("hang_out")
+
+
+## A normal unit's step chat plays right away when a Hang Out fills the step (GDD §7).
+func _play_step_chat(u: UnitData) -> void:
+	if BondRules.uses_hearts(day.dcfg, u):
+		return   # hearts play at the next dawn
+	var st: int = BondRules.open_stage(day.dcfg, u, day.bond_after_today(u), run.heart3_done.has(u.id))
+	var k: String = ChatBook.key(u, day.dcfg, st)
+	if st > 0 and RunFlow.profile != null and not RunFlow.profile.seen_chats.has(k) and day.buys[-1]["locked"]:
+		_chat.show_chat(k, run.content, settings.ui_px(17))
 
 
 ## B: undo the last buy on this row (a unit row: whichever of Hire / Hang Out was bought last).
@@ -253,6 +314,21 @@ func _buy(row: String) -> bool:
 		_flash(day.last_message)
 	_refresh()
 	return ok
+
+
+func _pick_relic(i: int) -> void:
+	if i < 0 or i >= run.relic_choices.size():
+		return
+	RunFlow.pick_relic(run.relic_choices[i])
+	stage = Stage.SAVED
+	_refresh()
+
+
+func _quit_to_menu() -> void:
+	RunFlow.save_day()
+	RunFlow.run = null
+	RunFlow.day = null
+	get_tree().change_scene_to_file(MENU_SCENE)
 
 
 func _answer_event(choice: int) -> void:
@@ -455,12 +531,11 @@ func _build_hud() -> void:
 	_pause.title = "Paused"
 	_pause.footer = "A confirm · B back"
 	_pause.add_button("Back to the day", func() -> void: _pause.visible = false)
-	_pause.add_button("Quit to menu (the run is saved)", func() -> void:
-		RunFlow.save_day()
-		RunFlow.run = null
-		RunFlow.day = null
-		get_tree().change_scene_to_file(MENU_SCENE))
+	_pause.add_button("Quit to menu (the run is saved)", _quit_to_menu)
 	_ui.add_child(_pause)
+	_chat = ChatView.new()
+	_ui.add_child(_chat)
+	_chat.finished.connect(_on_chat_done)
 	_pause.visible = false
 	_pause.closed.connect(func() -> void: _pause.visible = false)
 
@@ -669,6 +744,11 @@ func _refresh_card() -> void:
 	if day.event != null and day.event_choice >= 0:
 		lines.append("")
 		lines.append("[color=#bbbbbb]%s: %s[/color]" % [day.event_text.get("title", ""), day.event_result])
+	if not run.relics.is_empty():
+		var rn := PackedStringArray()
+		for id: StringName in run.relics:
+			rn.append(run.day_content.relic(id).display_name)
+		lines.append("Relics: %s" % ", ".join(rn))
 	var hired: PackedStringArray = day.night_options().hired
 	if not hired.is_empty():
 		var names := PackedStringArray()
@@ -690,15 +770,36 @@ func _event_options() -> int:
 
 
 func _refresh_modal() -> void:
-	var show: bool = stage != Stage.SHOP
+	var show: bool = stage != Stage.SHOP and stage != Stage.CHATS
 	_modal_dim.visible = show
 	_modal.visible = show
 	for n: Node in _modal_opts.get_children():
+		_modal_opts.remove_child(n)
 		n.queue_free()
 	if not show:
 		return
 	var a: String = _btn("A", "Space")
 	match stage:
+		Stage.RELIC:
+			_modal_title.text = "Night %d survived · pick a relic" % (run.night - 1)
+			_modal_body.text = "[center]A relic is a rule for the rest of the run.[/center]"
+			for k: int in run.relic_choices.size():
+				var rel: RelicData = run.day_content.relic(run.relic_choices[k])
+				var b: Button = _small_button(("▶ " if k == relic_pick else "   ") + "%s: %s" % [rel.display_name, rel.card_text()], func() -> void: relic_pick = k; _pick_relic(k))
+				b.icon = UiTheme.icon_sized(rel.icon, 26)
+				b.custom_minimum_size = Vector2(620, 50)
+				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+				if k == relic_pick:
+					b.add_theme_color_override("font_color", UiTheme.FOCUS)
+				_modal_opts.add_child(b)
+			_modal_hint.text = "▲ ▼ pick  ·  %s take it" % a
+		Stage.SAVED:
+			_modal_title.text = "Run saved"
+			var names := PackedStringArray()
+			for id: StringName in run.relics:
+				names.append(run.day_content.relic(id).display_name)
+			_modal_body.text = "[center]Good place to stop.\n\nRelics: %s[/center]" % ", ".join(names)
+			_modal_hint.text = "%s Next Day  ·  %s Quit to Menu" % [a, _btn("B", "Backspace")]
 		Stage.DAWN:
 			var d: Dictionary = day.dawn_card()
 			_modal_title.text = "Dawn · Day %d" % day.day

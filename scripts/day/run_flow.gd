@@ -59,10 +59,28 @@ static func _enter_phase() -> String:
 	return DAY_SCENE
 
 
+## The relic pick at the end of a night, then "Run saved".
+static func pick_relic(id: StringName) -> void:
+	if run.pick_relic(id):
+		save_day()
+
+
+## A chat played (or skipped): it won't wait for a dawn again; the Gallery keeps it.
+static func mark_chat_seen(chat_key: String) -> void:
+	if profile == null:
+		profile = Profile.load_or_new(profile_path) if saving else Profile.new()
+	if chat_key != "" and not profile.seen_chats.has(chat_key):
+		profile.seen_chats.append(chat_key)
+		_save_profile()
+
+
 ## Start Night in the day screen.
 static func start_night() -> String:
 	var o: NightOptions = day.start_night()
 	day = null
+	if profile != null:
+		run.write_bonds(profile)
+		_save_profile()
 	NightScreen.pending_options = o
 	_write({"version": VERSION, "run": run.to_dict()})
 	return NIGHT_SCENE

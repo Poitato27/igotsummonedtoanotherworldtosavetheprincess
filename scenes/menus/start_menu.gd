@@ -14,6 +14,7 @@ var _effect: int = 0      # 0 none, 1 random, 2.. the 8 Night Effects
 var _enemy: int = 0       # 0 random, 1.. the 4 enemy types
 var _effect_row: MenuList.Row
 var _veteran: bool = false
+var _gallery: Gallery
 
 
 func _ready() -> void:
@@ -56,9 +57,14 @@ func _ready() -> void:
 		enemies.append(e.display_name)
 	_menu.add_choice("Enemies", enemies, 0, func(i: int) -> void: _enemy = i)
 	_menu.add_button("Play a night", _start)
+	_menu.add_button("Gallery", func() -> void: _menu.visible = false; _gallery.open(), "Every chat and scene you have opened, and what the rest need.")
 	_menu.add_button("Settings", func() -> void: _menu.visible = false; _settings.visible = true; _settings.redraw())
 	_menu.add_button("Quit", func() -> void: get_tree().quit())
 	add_child(_menu)
+	_gallery = Gallery.new()
+	add_child(_gallery)
+	_gallery.visible = false
+	_gallery.closed.connect(func() -> void: _menu.visible = true; _menu.redraw())
 	_settings = SettingsMenu.new()
 	add_child(_settings)
 	_settings.visible = false
