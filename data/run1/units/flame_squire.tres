@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_hh8am"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_u0qs6"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_egi52"]
+[ext_resource type="Resource" path="res://data/run1/traits/knight.tres" id="4_rap2t"]
+[ext_resource type="Resource" path="res://data/run1/traits/order_of_the_flame.tres" id="5_gfqai"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="6_l8e2h"]
+
+[sub_resource type="Resource" id="Resource_wvx7j"]
+script = ExtResource("1_hh8am")
+value = 140
+
+[sub_resource type="Resource" id="Resource_b2db1"]
+script = ExtResource("1_hh8am")
+kind = 9
+value = 40
+duration_ticks = 60
+
+[sub_resource type="Resource" id="Resource_o2605"]
+script = ExtResource("2_u0qs6")
+display_name = "Burning Strike"
+text = "Hits the target for 140 damage and burns it for 40 a second for 3 s."
+effects = Array[ExtResource("1_hh8am")]([SubResource("Resource_wvx7j"), SubResource("Resource_b2db1")])
+
+[resource]
+script = ExtResource("6_l8e2h")
+id = &"flame_squire"
+display_name = "Tobin Reyes"
+role = 1
+origin = ExtResource("5_gfqai")
+classes = Array[ExtResource("3_egi52")]([ExtResource("4_rap2t")])
+ability = SubResource("Resource_o2605")
+color = Color(0.8691373, 0.55729413, 0.4514902, 1)
+short_name = "To"
+title = "Flame Squire"
+age = 23

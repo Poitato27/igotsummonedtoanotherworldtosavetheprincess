@@ -8,7 +8,9 @@ enum Type { CLASS, ORIGIN }
 enum Special {
 	NONE,
 	ATTACK_SPEED_STACKS,        ## Archer: each attack gives +special_values[tier] per mille attack speed, max `max_stacks`.
-	NEXT_TO_ALLY_DAMAGE_CUT,    ## Royal Guard: next to another unit with this trait, take special_values[tier] per mille less damage.
+	NEXT_TO_ALLY_DAMAGE_CUT,    ## (M1 Royal Guard) next to another unit with this trait, take special_values[tier] per mille less damage.
+	BURN_ON_HIT,                ## Order of the Flame: attacks burn the target for special_values[tier] per mille of attack each second, for burn_ticks.
+	TEAM_SHIELD_AT_START,       ## Cleric: at fight start every unit on your team gets a shield of special_values[tier], for shield_ticks.
 }
 
 @export var id: StringName = &""
@@ -24,6 +26,8 @@ enum Special {
 @export var special: Special = Special.NONE
 @export var special_values: PackedInt32Array = PackedInt32Array()
 @export var max_stacks: int = 0
+## BURN_ON_HIT: how long the burn lasts. TEAM_SHIELD_AT_START: how long the shield lasts.
+@export var effect_ticks: int = 0
 ## Placeholder look until the art pass.
 @export var color: Color = Color.WHITE
 

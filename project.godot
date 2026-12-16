@@ -12,7 +12,7 @@ config_version=5
 
 config/name="I Got Summoned to Another World to Save the Princess"
 config/description="Adult medieval castle-defence autobattler. M1: fight prototype."
-run/main_scene="res://scenes/night/fight_prototype.tscn"
+run/main_scene="res://scenes/menus/start_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [debug]

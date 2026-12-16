@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_eago3"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_o3uc4"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_xalk4"]
+[ext_resource type="Resource" path="res://data/run1/traits/mage.tres" id="4_3cppv"]
+[ext_resource type="Resource" path="res://data/run1/traits/order_of_the_flame.tres" id="5_rkyp6"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="6_1we7b"]
+
+[sub_resource type="Resource" id="Resource_ioxy5"]
+script = ExtResource("1_eago3")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_arirb"]
+script = ExtResource("1_eago3")
+kind = 10
+radius = 2
+
+[sub_resource type="Resource" id="Resource_j0weu"]
+script = ExtResource("1_eago3")
+value = 300
+
+[sub_resource type="Resource" id="Resource_nwlcb"]
+script = ExtResource("2_o3uc4")
+display_name = "Big Boom"
+text = "Hits the target and enemies within 2 hexes for 300 damage."
+effects = Array[ExtResource("1_eago3")]([SubResource("Resource_ioxy5"), SubResource("Resource_arirb"), SubResource("Resource_j0weu")])
+
+[resource]
+script = ExtResource("6_1we7b")
+id = &"pyromancer"
+display_name = "Zara Quill"
+cost = 4
+role = 3
+origin = ExtResource("5_rkyp6")
+classes = Array[ExtResource("3_xalk4")]([ExtResource("4_3cppv")])
+ability = SubResource("Resource_nwlcb")
+color = Color(0.8359608, 0.44505882, 0.31243137, 1)
+short_name = "Za"
+title = "Pyromancer"
+age = 32

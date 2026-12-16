@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_jkdho"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_2eo0y"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_t872k"]
+[ext_resource type="Resource" path="res://data/run1/traits/archer.tres" id="4_nhp0j"]
+[ext_resource type="Resource" path="res://data/run1/traits/knight.tres" id="5_d2t43"]
+[ext_resource type="Resource" path="res://data/run1/traits/royal_guard.tres" id="6_8v5g8"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="7_bacio"]
+
+[sub_resource type="Resource" id="Resource_rlkkk"]
+script = ExtResource("1_jkdho")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_3ep24"]
+script = ExtResource("1_jkdho")
+value = 380
+
+[sub_resource type="Resource" id="Resource_orjqf"]
+script = ExtResource("2_2eo0y")
+display_name = "Heavy Bolt"
+text = "Shoots the farthest enemy in range for 380 damage."
+target = 3
+effects = Array[ExtResource("1_jkdho")]([SubResource("Resource_rlkkk"), SubResource("Resource_3ep24")])
+
+[resource]
+script = ExtResource("7_bacio")
+id = &"merc_captain"
+display_name = "Greta Rook"
+cost = 3
+role = 2
+origin = ExtResource("6_8v5g8")
+classes = Array[ExtResource("3_t872k")]([ExtResource("4_nhp0j"), ExtResource("5_d2t43")])
+ability = SubResource("Resource_orjqf")
+color = Color(0.8242353, 0.71031374, 0.37831375, 1)
+short_name = "Gr"
+title = "Mercenary Captain"
+romance_no = 3
+heart3_trait = ExtResource("4_nhp0j")
+age = 33

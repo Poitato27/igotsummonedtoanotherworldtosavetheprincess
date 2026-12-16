@@ -1,0 +1,942 @@
+## One night of the autobattler, played by hand (GDD §3, §4; M2a). Pure logic, no Nodes, no Settings:
+## the screen (scenes/night) and the tests drive it with actions, and every action that changes
+## something is written to the input log, so the same options + the same log = the same night.
+##
+## Order of a night: start gold -> Night Effect and enemy type -> tonight's units -> waves for every
+## fight -> partner on the bench (auto-placed) -> (prep -> fight -> result [-> Midnight Bonus]) x F
+## -> night end (night survived +5, bench sold).
+class_name NightState
+extends RefCounted
+
+enum Zone { BENCH, BOARD }
+enum Phase { PREP, FIGHT, OVER }
+
+## The temporary 10th bench slot for a free unit when the bench is full (GDD §4 Midnight Bonus).
+const EXTRA_SLOT: int = 9
+
+var content: ContentSet
+var cfg: EconomyConfig
+var opts: NightOptions
+## The options as they were when the night started (saved with the log).
+var start_options: Dictionary = {}
+var night: int = 1
+var fights: int = 6
+var fight: int = 1
+var phase: Phase = Phase.PREP
+
+var castle: CastleState
+var gold: int = 0
+## Every gold change: [source, amount] (GDD §3 gold log).
+var gold_log: Array[Array] = []
+var bonus_levels: int = 0
+var level_up_used: bool = false
+
+var partner: UnitData
+var night_effect: NightEffectData
+var enemy_type: EnemyTypeData
+var buffs: NightBuffs
+var tonight: Array[UnitData] = []
+var tonight_counts: PackedInt32Array = PackedInt32Array()
+var copies_left: Dictionary[StringName, int] = {}
+var shop: Array[UnitData] = []
+var shop_locked: bool = false
+var free_rerolls: int = 0
+
+## Bench slots 0-8, plus the temporary slot 9.
+var bench: Array[OwnedUnit] = []
+var board: Dictionary[int, OwnedUnit] = {}
+var last_hex: Dictionary[StringName, int] = {}
+var waves: Array = []            # Array[UnitPlacement] per fight
+var wave_kinds: PackedInt32Array = PackedInt32Array()
+
+var midnight: MidnightBonusData
+var midnight_text: String = ""
+var last_result: FightResult
+var last_castle_damage: int = 0
+var last_gold_gain: int = 0
+var results: Array[FightResult] = []
+var bench_sold: int = 0
+var last_message: String = ""
+var extra_slot_warned: bool = false
+## Set by a load: the game closed during this fight, so it plays again from its seed (board locked).
+var pending_fight: bool = false
+
+## Input log: one Dictionary per action ({"t": ms, "a": name, ...}). The screen sets clock_ms.
+var input_log: Array[Dictionary] = []
+var clock_ms: int = 0
+var _replaying: bool = false
+
+var _shop_rng: Pcg32
+var _next_uid: int = 1
+var _fight_board: Array[OwnedUnit] = []
+
+
+func _init(p_content: ContentSet, p_opts: NightOptions) -> void:
+	content = p_content
+	cfg = content.config
+	opts = p_opts
+	start_options = opts.to_dict()
+	night = opts.night
+	fights = cfg.fights_in_night(night)
+	castle = CastleState.new(cfg)
+	castle.castle_health = opts.castle_health
+	buffs = NightBuffs.new(cfg)
+	bench.resize(cfg.bench_size + 1)
+	partner = content.unit_by_id(opts.partner) if opts.partner != NightOptions.NONE else null
+	_shop_rng = RngStreams.make(opts.run_seed, RngStreams.Stream.SHOP, night, 0)
+	_gold("start gold", opts.start_gold)
+	_pick_night_effect()
+	_pick_enemy_type()
+	_pick_tonight()
+	_make_waves()
+	_place_partner()
+	_new_shop()
+
+
+# ================================================================ queries
+
+func level() -> int:
+	return mini(opts.start_level + ((fight - 1) >> 1) + bonus_levels, cfg.max_level)
+
+
+func board_limit() -> int:
+	return level()
+
+
+func is_big_fight() -> bool:
+	return fight == fights
+
+
+func is_over() -> bool:
+	return phase == Phase.OVER
+
+
+func can_level_up() -> bool:
+	return opts.run_number >= 2 and not level_up_used and level() < cfg.max_level and gold >= cfg.level_up_price and phase == Phase.PREP
+
+
+func reroll_price() -> int:
+	return 0 if free_rerolls > 0 else cfg.reroll_price
+
+
+func wave() -> Array[UnitPlacement]:
+	var w: Array[UnitPlacement] = []
+	w.assign(waves[clampi(fight, 1, fights) - 1])
+	return w
+
+
+## "Lose = -X castle health" if every enemy lives (shown in prep).
+func stake() -> int:
+	var threat: int = 0
+	for p: UnitPlacement in wave():
+		threat += p.data.threat
+	return CastleState.loss_damage(night, threat, is_big_fight())
+
+
+func bench_free_slot() -> int:
+	for i: int in cfg.bench_size:
+		if bench[i] == null:
+			return i
+	return -1
+
+
+func unit_at(zone: Zone, idx: int) -> OwnedUnit:
+	if zone == Zone.BENCH:
+		return bench[idx] if idx >= 0 and idx < bench.size() else null
+	return board.get(idx, null)
+
+
+func partner_on_board() -> bool:
+	for h: int in board:
+		if board[h].is_partner:
+			return true
+	return false
+
+
+## Different units on the board per trait, with tonight's +1s (what the trait list shows).
+func trait_counts() -> Dictionary[StringName, int]:
+	var seen: Dictionary[StringName, bool] = {}
+	var out: Dictionary[StringName, int] = {}
+	for h: int in board:
+		var d: UnitData = board[h].data
+		if seen.has(d.id):
+			continue
+		seen[d.id] = true
+		for t: TraitData in d.traits():
+			out[t.id] = out.get(t.id, 0) + 1
+	var extra: Dictionary[StringName, int] = buffs.fight_trait_bonus(partner_on_board())
+	for tid: StringName in extra:
+		if out.has(tid):
+			out[tid] += extra[tid]
+	return out
+
+
+## Copies of a unit you own (bench and board), by star.
+func owned_count(id: StringName, star: int) -> int:
+	var n: int = 0
+	for u: OwnedUnit in _all_owned():
+		if u.data.id == id and u.star == star and not u.is_partner:
+			n += 1
+	return n
+
+
+## "Good pick" glow (GDD §4): shares a trait with 2+ units on your board and has 2+ copies left.
+func is_good_pick(slot: int) -> bool:
+	if slot < 0 or slot >= shop.size() or shop[slot] == null:
+		return false
+	var d: UnitData = shop[slot]
+	if copies_left.get(d.id, 0) < 2:
+		return false
+	for t: TraitData in d.traits():
+		var n: int = 0
+		var seen: Dictionary[StringName, bool] = {}
+		for h: int in board:
+			var b: UnitData = board[h].data
+			if not seen.has(b.id) and b.id != d.id and b.has_trait(t.id):
+				seen[b.id] = true
+				n += 1
+		if n >= 2:
+			return true
+	return false
+
+
+## The odds for a level, after the short-tier rule (per 100,000 by cost).
+func odds(for_level: int) -> PackedInt32Array:
+	return ShopOdds.weights(cfg, for_level, tonight_counts)
+
+
+## Gold check (GDD §3): start gold + gold in - gold spent = gold now.
+func gold_log_total() -> int:
+	var t: int = 0
+	for e: Array in gold_log:
+		t += int(e[1])
+	return t
+
+
+# ================================================================ actions (logged)
+
+## Buy the unit in a shop slot. The copy that finishes a combine can always be bought, even with a full bench.
+func buy(slot: int) -> bool:
+	if phase != Phase.PREP:
+		return _fail("Not now")
+	if slot < 0 or slot >= shop.size() or shop[slot] == null:
+		return _fail("Empty slot")
+	var d: UnitData = shop[slot]
+	if gold < d.cost:
+		return _fail("Not enough gold")
+	var combines: bool = owned_count(d.id, 1) >= 2
+	var target: Array = []
+	if not combines:
+		target = _auto_spot(d) if opts.auto_place else []
+		if target.is_empty():
+			var s: int = bench_free_slot()
+			if s < 0:
+				return _fail("Bench is full")
+			target = [Zone.BENCH, s]
+	shop[slot] = null
+	_gold("buy", -d.cost)
+	var u: OwnedUnit = _new_unit(d, 1)
+	u.paid = d.cost
+	_log({"a": "buy", "s": slot})
+	if combines:
+		_combine_with(u)
+	else:
+		_put(u, target[0], target[1])
+		_combine_all(d.id)
+	return true
+
+
+## Sell the unit at a spot: you get back exactly what you paid. The partner can't be sold.
+func sell(zone: Zone, idx: int) -> bool:
+	if phase != Phase.PREP:
+		return _fail("Not now")
+	var u: OwnedUnit = unit_at(zone, idx)
+	if u == null:
+		return _fail("Nothing to sell here")
+	if u.is_partner:
+		return _fail("Your partner stays with you")
+	_remove(zone, idx)
+	_return_copies(u)
+	if u.paid > 0:
+		_gold("sell", u.paid)
+	_log({"a": "sell", "z": zone, "i": idx})
+	return true
+
+
+## Move (or swap) a unit between two spots. The board holds max `level` units.
+func move(from_zone: Zone, from_idx: int, to_zone: Zone, to_idx: int) -> bool:
+	if phase != Phase.PREP:
+		return _fail("Not now")
+	var u: OwnedUnit = unit_at(from_zone, from_idx)
+	if u == null:
+		return _fail("Empty")
+	if from_zone == to_zone and from_idx == to_idx:
+		return true
+	if to_zone == Zone.BOARD and not Hex.is_player_side(to_idx):
+		return _fail("Only on your side")
+	if to_zone == Zone.BENCH and (to_idx < 0 or to_idx >= cfg.bench_size):
+		return _fail("No room there")
+	var other: OwnedUnit = unit_at(to_zone, to_idx)
+	if other == null and to_zone == Zone.BOARD and from_zone == Zone.BENCH and board.size() >= board_limit():
+		return _fail("Board full (%d/%d)" % [board.size(), board_limit()])
+	_remove(from_zone, from_idx)
+	if other != null:
+		_remove(to_zone, to_idx)
+		_put(other, from_zone, from_idx)
+	_put(u, to_zone, to_idx)
+	_log({"a": "move", "fz": from_zone, "fi": from_idx, "tz": to_zone, "ti": to_idx})
+	return true
+
+
+func reroll() -> bool:
+	if phase != Phase.PREP:
+		return _fail("Not now")
+	var price: int = reroll_price()
+	if gold < price:
+		return _fail("Not enough gold")
+	if free_rerolls > 0:
+		free_rerolls -= 1
+	else:
+		_gold("reroll", -price)
+	shop_locked = false
+	_roll_shop()
+	_log({"a": "reroll"})
+	return true
+
+
+func toggle_lock() -> bool:
+	if phase != Phase.PREP:
+		return _fail("Not now")
+	shop_locked = not shop_locked
+	_log({"a": "lock"})
+	return true
+
+
+## Once per night: pay 6 gold for +1 level right now (GDD §3; off on run 1).
+func level_up() -> bool:
+	if opts.run_number < 2:
+		return _fail("Level Up opens on run 2")
+	if level_up_used:
+		return _fail("Level Up: once per night")
+	if level() >= cfg.max_level:
+		return _fail("Max level")
+	if gold < cfg.level_up_price:
+		return _fail("Not enough gold")
+	_gold("Level Up", -cfg.level_up_price)
+	bonus_levels += 1
+	level_up_used = true
+	_log({"a": "level_up"})
+	return true
+
+
+## Ready: builds the fight. Returns null (with a message) if the fight can't start yet.
+## A free unit still in the 10th bench slot gets one warning, then leaves for 0 gold.
+func ready_up() -> FightSetup:
+	if phase != Phase.PREP:
+		_fail("Not now")
+		return null
+	if board.is_empty():
+		_fail("Place at least one unit first")
+		return null
+	if bench[EXTRA_SLOT] != null:
+		if not extra_slot_warned:
+			extra_slot_warned = true
+			_fail("Your 10th bench unit leaves if you Ready now. Ready again to go on.")
+			return null
+		var gone: OwnedUnit = bench[EXTRA_SLOT]
+		bench[EXTRA_SLOT] = null
+		_return_copies(gone)
+	_log({"a": "ready"})
+	phase = Phase.FIGHT
+	_fight_board.clear()
+	for h: int in board:
+		_fight_board.append(board[h])
+	return make_setup(true)
+
+
+## The fight for the current board (also used for previews and replays).
+func make_setup(record_events: bool) -> FightSetup:
+	var s := FightSetup.new()
+	s.config = cfg
+	s.night = night
+	s.fight = fight
+	s.rng_seed = RngStreams.stream_seed(opts.run_seed, RngStreams.Stream.COMBAT, night, fight)
+	s.enemy_type = enemy_type
+	s.player = placements()
+	s.enemies = wave()
+	s.trait_bonus = buffs.fight_trait_bonus(partner_on_board())
+	s.record_events = record_events
+	return s
+
+
+func placements() -> Array[UnitPlacement]:
+	var out: Array[UnitPlacement] = []
+	var hexes: Array[int] = board.keys()
+	hexes.sort()
+	for h: int in hexes:
+		var u: OwnedUnit = board[h]
+		var p := UnitPlacement.new(u.data, u.star, h)
+		if u.is_partner:
+			p.stat_cost = cfg.partner_stat_cost
+		p.bonus_pm = buffs.unit_bonus(u.data, u.uid)
+		out.append(p)
+	return out
+
+
+## After the fight: castle damage, gold (+5, +2 for a win), then the Midnight Bonus or the night end.
+func finish_fight(r: FightResult) -> void:
+	assert(phase == Phase.FIGHT)
+	last_result = r
+	results.append(r)
+	if not _replaying:
+		for i: int in range(input_log.size() - 1, -1, -1):
+			if input_log[i]["a"] == "ready":
+				input_log[i]["h"] = str(r.event_hash)   # a string: JSON numbers can't hold 64 bits
+				break
+	last_castle_damage = castle.after_fight(r, night, is_big_fight())
+	var before: int = gold
+	_gold("fight", cfg.gold_per_fight)
+	if r.won():
+		_gold("win", cfg.gold_per_win)
+	last_gold_gain = gold - before
+	midnight = null
+	midnight_text = ""
+	var done: int = fight
+	fight += 1
+	if castle.is_fallen() or fight > fights:
+		_end_night()
+		return
+	phase = Phase.PREP
+	if done == (fights + 1) >> 1:
+		_roll_midnight()
+	if not shop_locked:
+		_new_shop()
+
+
+## Replays logged actions (fights are played headless from their seed). Returns false if any action
+## did something different from the first time (it must never happen).
+func replay(entries: Array) -> bool:
+	_replaying = true
+	var ok: bool = true
+	for e: Variant in entries:
+		var d: Dictionary = e
+		clock_ms = int(d.get("t", 0))
+		match str(d.get("a", "")):
+			"buy":
+				ok = buy(int(d["s"])) and ok
+			"sell":
+				ok = sell(int(d["z"]) as Zone, int(d["i"])) and ok
+			"move":
+				ok = move(int(d["fz"]) as Zone, int(d["fi"]), int(d["tz"]) as Zone, int(d["ti"])) and ok
+			"reroll":
+				ok = reroll() and ok
+			"lock":
+				ok = toggle_lock() and ok
+			"level_up":
+				ok = level_up() and ok
+			"ready":
+				var s: FightSetup = ready_up()
+				if s == null:
+					s = ready_up()   # the 10th-slot warning was answered by readying again
+				if s == null:
+					ok = false
+				else:
+					var r: FightResult = CombatSim.new(s).run()
+					if d.has("h") and str(d["h"]) != str(r.event_hash):
+						ok = false
+					finish_fight(r)
+			_:
+				pass   # markers (prep_start, result_seen) are not actions
+	_replaying = false
+	input_log.assign(entries)
+	return ok
+
+
+## A marker in the log that is not an action (prep start, result seen): used for prep times.
+func mark(what: String) -> void:
+	if not _replaying:
+		input_log.append({"t": clock_ms, "a": what})
+
+
+## Prep seconds per fight from the log: from each "prep_start" to the next "ready".
+func prep_seconds() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	var start: int = -1
+	for d: Dictionary in input_log:
+		if d["a"] == "prep_start":
+			start = int(d["t"])
+		elif d["a"] == "ready" and start >= 0:
+			out.append(FixedMath.floor_div(int(d["t"]) - start + 500, 1000))
+			start = -1
+	return out
+
+
+# ================================================================ night start
+
+func _pick_night_effect() -> void:
+	night_effect = null
+	var id: StringName = opts.night_effect
+	if id == NightOptions.ROLL:
+		night_effect = roll_night_effect(content, opts, partner, RngStreams.make(opts.run_seed, RngStreams.Stream.NIGHT_EFFECT, night, 0))
+	elif id != NightOptions.NONE:
+		night_effect = content.night_effect_by_id(id)
+	if night_effect == null:
+		return
+	var t: TraitData = content.trait_by_id(night_effect.buff_trait)
+	if night_effect.buff_kind == NightEffectData.BuffKind.TRAIT_COUNT:
+		buffs.add_trait_count(night_effect.buff_trait, night_effect.display_name)
+	elif t != null:
+		buffs.add_stat(NightBuffs.Who.TRAIT, t.id, t.main_stat, night_effect.buff_value, true, night_effect.display_name)
+	# No nerfs on runs 1-2 (GDD §4).
+	var nt: TraitData = content.trait_by_id(night_effect.nerf_trait)
+	if opts.run_number >= 3 and nt != null:
+		buffs.add_stat(NightBuffs.Who.TRAIT, nt.id, nt.main_stat, night_effect.nerf_value, false, night_effect.display_name)
+
+
+## A legal random Night Effect (GDD §4): never twice in a run, its buffed trait is active, and (once
+## nerfs are on) it never nerfs one of the partner's traits. Night 1 has none.
+static func roll_night_effect(cs: ContentSet, o: NightOptions, p: UnitData, rng: Pcg32) -> NightEffectData:
+	if o.night <= 1:
+		return null
+	var legal: Array[NightEffectData] = legal_night_effects(cs, o, p)
+	if legal.is_empty():
+		return null
+	return legal[rng.bounded(legal.size())]
+
+
+static func legal_night_effects(cs: ContentSet, o: NightOptions, p: UnitData) -> Array[NightEffectData]:
+	var active: Dictionary[StringName, bool] = TonightsUnits.active_traits(cs.units)
+	var out: Array[NightEffectData] = []
+	for e: NightEffectData in cs.night_effects:
+		if o.used_night_effects.has(e.id) or not active.has(e.buff_trait):
+			continue
+		if o.run_number >= 3 and p != null and p.has_trait(e.nerf_trait):
+			continue
+		out.append(e)
+	return out
+
+
+func _pick_enemy_type() -> void:
+	var id: StringName = opts.enemy_type
+	if id != NightOptions.ROLL:
+		enemy_type = content.enemy_type_by_id(id)
+	if enemy_type != null:
+		return
+	# Run 1, night 1 is always Shieldwall. Otherwise a type that doesn't counter tonight's buffed trait.
+	if opts.run_number == 1 and night == 1:
+		enemy_type = content.enemy_type_by_id(&"shieldwall")
+		return
+	var buffed: StringName = night_effect.buff_trait if night_effect != null else &""
+	var legal: Array[EnemyTypeData] = []
+	for e: EnemyTypeData in content.enemy_types:
+		if buffed == &"" or not e.counter_tags.has(buffed):
+			legal.append(e)
+	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.ENEMY_TYPE, night, 0)
+	enemy_type = legal[rng.bounded(legal.size())]
+
+
+func _pick_tonight() -> void:
+	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.TONIGHTS_UNITS, night, 0)
+	var buffed: StringName = night_effect.buff_trait if night_effect != null else &""
+	tonight = TonightsUnits.pick(cfg, content.units, partner, buffed, rng)
+	tonight_counts = TonightsUnits.counts_by_cost(tonight)
+	for u: UnitData in tonight:
+		copies_left[u.id] = cfg.copies_by_cost[u.cost - 1]
+
+
+func _make_waves() -> void:
+	var inputs := WaveGenerator.BudgetInputs.new()
+	inputs.partner_star = cfg.partner_star(night) if partner != null else 0
+	var mid_elite: int = ((fights + 1) >> 1) + 1
+	for f: int in range(1, fights + 1):
+		var kind: WaveGenerator.FightKind = WaveGenerator.FightKind.NORMAL
+		var elites: int = 0
+		if f == fights:
+			kind = WaveGenerator.FightKind.ELITE   # bosses on nights 2 and 4 come in M4
+		elif night >= 2 and f == mid_elite:
+			elites = 1
+		waves.append(WaveGenerator.generate(content, night, f, opts.run_seed, inputs, kind, elites))
+		wave_kinds.append(kind)
+
+
+func _place_partner() -> void:
+	if partner == null:
+		return
+	var u: OwnedUnit = _new_unit(partner, cfg.partner_star(night))
+	u.is_partner = true
+	u.copies = 0
+	var spot: Array = _auto_spot(partner)
+	if spot.is_empty():
+		_put(u, Zone.BENCH, 0)
+	else:
+		_put(u, spot[0], spot[1])
+
+
+# ================================================================ shop
+
+func _new_shop() -> void:
+	_roll_shop()
+
+
+func _roll_shop() -> void:
+	# Units not bought go back first.
+	for d: UnitData in shop:
+		if d != null:
+			copies_left[d.id] += 1
+	shop.clear()
+	var w: PackedInt32Array = odds(level())
+	for i: int in cfg.shop_slots:
+		shop.append(_roll_one(w))
+
+
+func _roll_one(w: PackedInt32Array) -> UnitData:
+	var tier_left := PackedInt32Array([0, 0, 0, 0, 0])
+	for u: UnitData in tonight:
+		tier_left[u.cost - 1] += copies_left[u.id]
+	var total: int = 0
+	for c: int in 5:
+		if tier_left[c] > 0:
+			total += w[c]
+	if total <= 0:
+		return null
+	var r: int = _shop_rng.bounded(total)
+	var tier: int = 0
+	for c: int in 5:
+		if tier_left[c] <= 0:
+			continue
+		if r < w[c]:
+			tier = c
+			break
+		r -= w[c]
+	var k: int = _shop_rng.bounded(tier_left[tier])
+	for u: UnitData in tonight:
+		if u.cost != tier + 1:
+			continue
+		var n: int = copies_left[u.id]
+		if k < n:
+			copies_left[u.id] = n - 1
+			return u
+		k -= n
+	return null
+
+
+func _return_copies(u: OwnedUnit) -> void:
+	if u.copies > 0 and copies_left.has(u.data.id):
+		copies_left[u.data.id] += u.copies
+
+
+# ================================================================ placing and combining
+
+func _new_unit(d: UnitData, star: int) -> OwnedUnit:
+	var u := OwnedUnit.new(d, star)
+	u.uid = _next_uid
+	_next_uid += 1
+	u.copies = [1, 3, 9][clampi(star, 1, 3) - 1]
+	return u
+
+
+func _put(u: OwnedUnit, zone: Zone, idx: int) -> void:
+	if zone == Zone.BOARD:
+		board[idx] = u
+		last_hex[u.data.id] = idx
+	else:
+		bench[idx] = u
+
+
+func _remove(zone: Zone, idx: int) -> void:
+	if zone == Zone.BOARD:
+		board.erase(idx)
+	else:
+		bench[idx] = null
+
+
+func _all_owned() -> Array[OwnedUnit]:
+	var out: Array[OwnedUnit] = []
+	var hexes: Array[int] = board.keys()
+	hexes.sort()
+	for h: int in hexes:
+		out.append(board[h])
+	for b: OwnedUnit in bench:
+		if b != null:
+			out.append(b)
+	return out
+
+
+## Where a new unit goes (GDD §4 auto-place): its last hex this run if free, else by role, first match
+## wins: Knights in the front row (middle first); Royal Guard in the front row; other melee in the
+## second row; ranged in back-row hexes 1, 3, 5, 7, then the third row. Never pushes a unit off.
+## Returns [Zone.BOARD, hex] or [] if it doesn't fit.
+func _auto_spot(d: UnitData) -> Array:
+	if board.size() >= board_limit():
+		return []
+	var lh: int = last_hex.get(d.id, Hex.INVALID)
+	if lh != Hex.INVALID and not board.has(lh):
+		return [Zone.BOARD, lh]
+	var middle: Array[int] = [3, 2, 4, 1, 5, 0, 6]
+	var rows: Array[Array] = []
+	if d.has_trait(&"knight") and not d.is_ranged():
+		rows.append([4, middle])
+	elif d.has_trait(&"royal_guard") and not d.is_ranged():
+		rows.append([4, middle])
+	elif not d.is_ranged():
+		rows.append([5, middle])
+	else:
+		rows.append([7, [0, 2, 4, 6]])
+		rows.append([6, middle])
+	for r: Array in rows:
+		for col: int in r[1]:
+			var h: int = Hex.index(Vector2i(col, r[0]))
+			if not board.has(h):
+				return [Zone.BOARD, h]
+	return []
+
+
+## The copy that finishes a combine: it never needs a slot.
+func _combine_with(u: OwnedUnit) -> void:
+	# The new copy joins the 2 you own at once; the result goes where the combine rule says.
+	var parts: Array[OwnedUnit] = [u]
+	parts.append_array(_copies_of(u.data.id, u.star, 2))
+	var spot: Array = _first_spot_of(u.data.id, u.star)
+	_merge(parts, spot[0], spot[1])
+	_combine_all(u.data.id)
+
+
+## 3 copies = 2 stars, 3 x 2 stars = 3 stars, on the bench and the board (not the partner).
+func _combine_all(id: StringName) -> void:
+	for star: int in [1, 2]:
+		while owned_count(id, star) >= 3:
+			var three: Array[OwnedUnit] = _copies_of(id, star, 3)
+			var spot: Array = _first_spot_of(id, star)
+			_merge(three, spot[0], spot[1])
+
+
+## Copies in order: board (by hex) first, then bench (by slot).
+func _copies_of(id: StringName, star: int, n: int) -> Array[OwnedUnit]:
+	var out: Array[OwnedUnit] = []
+	for u: OwnedUnit in _all_owned():
+		if out.size() < n and u.data.id == id and u.star == star and not u.is_partner:
+			out.append(u)
+	return out
+
+
+## Where the combined unit goes: the lowest board hex of a copy, else the lowest bench slot.
+func _first_spot_of(id: StringName, star: int) -> Array:
+	var hexes: Array[int] = board.keys()
+	hexes.sort()
+	for h: int in hexes:
+		var u: OwnedUnit = board[h]
+		if u.data.id == id and u.star == star and not u.is_partner:
+			return [Zone.BOARD, h]
+	for i: int in bench.size():
+		var b: OwnedUnit = bench[i]
+		if b != null and b.data.id == id and b.star == star:
+			return [Zone.BENCH, i]
+	return [Zone.BENCH, 0]
+
+
+func _merge(parts: Array[OwnedUnit], zone: Zone, idx: int) -> void:
+	var paid: int = 0
+	var copies: int = 0
+	for p: OwnedUnit in parts:
+		paid += p.paid
+		copies += p.copies
+		_remove_unit(p)
+	var u: OwnedUnit = _new_unit(parts[0].data, parts[0].star + 1)
+	u.paid = paid
+	u.copies = copies
+	_put(u, zone, idx)
+
+
+func _remove_unit(u: OwnedUnit) -> void:
+	for h: int in board.keys():
+		if board[h] == u:
+			board.erase(h)
+			return
+	for i: int in bench.size():
+		if bench[i] == u:
+			bench[i] = null
+			return
+
+
+## A free unit (Midnight Bonus): combines if it can, else the bench, else the temporary 10th slot.
+func _gain_free(d: UnitData, star: int, copies: int) -> void:
+	var u: OwnedUnit = _new_unit(d, star)
+	u.copies = copies
+	u.paid = 0
+	if owned_count(d.id, star) >= 2:
+		_combine_with(u)
+		return
+	var s: int = bench_free_slot()
+	if s < 0 and bench[EXTRA_SLOT] == null:
+		s = EXTRA_SLOT
+	if s < 0:
+		_return_copies(u)
+		return
+	bench[s] = u
+	_combine_all(d.id)
+
+
+# ================================================================ Midnight Bonus
+
+func _roll_midnight() -> void:
+	var legal: Array[MidnightBonusData] = legal_midnight()
+	if legal.is_empty():
+		return
+	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.MIDNIGHT_BONUS, night, 0)
+	midnight = legal[rng.bounded(legal.size())]
+	_apply_midnight(midnight, rng)
+
+
+## Bonuses that would do something right now and haven't been used this run (GDD §4).
+func legal_midnight() -> Array[MidnightBonusData]:
+	var out: Array[MidnightBonusData] = []
+	for m: MidnightBonusData in content.midnight_bonuses:
+		if m.enabled and not opts.used_midnight.has(m.id) and _midnight_does_something(m):
+			out.append(m)
+	return out
+
+
+func _midnight_does_something(m: MidnightBonusData) -> bool:
+	match m.kind:
+		MidnightBonusData.Kind.GOLD, MidnightBonusData.Kind.FREE_REROLLS:
+			return true
+		MidnightBonusData.Kind.LEVEL:
+			return level() < 7
+		MidnightBonusData.Kind.WAR_BANNER:
+			var t: StringName = _war_banner_class()
+			return t != &"" and not buffs.has_trait_bonus(t)
+		MidnightBonusData.Kind.FREE_2STAR:
+			return not _two_costs_with(3).is_empty()
+		MidnightBonusData.Kind.HEALTH_BOOST:
+			var top: OwnedUnit = _highest_cost_on_board()
+			return top != null and buffs.limited_total(top.data, top.uid, Stat.Kind.HEALTH) < cfg.max_stat_bonus_pm
+		MidnightBonusData.Kind.REINFORCEMENTS:
+			var r: OwnedUnit = _reinforcement_unit()
+			return r != null
+		MidnightBonusData.Kind.ARMORY:
+			return buffs.limited_total(tonight[0], -1, Stat.Kind.ATTACK) < cfg.max_stat_bonus_pm
+		MidnightBonusData.Kind.HEART3_RALLY:
+			return partner != null and partner.heart3_trait != null and not buffs.has_trait_bonus(partner.heart3_trait.id)
+	return false
+
+
+func _apply_midnight(m: MidnightBonusData, rng: Pcg32) -> void:
+	opts.used_midnight.append(m.id)
+	var txt: String = m.card_text
+	match m.kind:
+		MidnightBonusData.Kind.GOLD:
+			_gold("Midnight Bonus", m.value)
+		MidnightBonusData.Kind.LEVEL:
+			bonus_levels += 1
+		MidnightBonusData.Kind.WAR_BANNER:
+			buffs.add_trait_count(_war_banner_class(), "War Banner")
+		MidnightBonusData.Kind.FREE_2STAR:
+			var list: Array[UnitData] = _two_costs_with(3)
+			var d: UnitData = list[rng.bounded(list.size())]
+			copies_left[d.id] -= 3
+			_gain_free(d, 2, 3)
+			txt += " (%s)" % d.display_name
+		MidnightBonusData.Kind.FREE_REROLLS:
+			free_rerolls += m.value
+		MidnightBonusData.Kind.HEALTH_BOOST:
+			var top: OwnedUnit = _highest_cost_on_board()
+			buffs.add_stat(NightBuffs.Who.UNIT, StringName(str(top.uid)), Stat.Kind.HEALTH, m.value, true, "Midnight Bonus")
+			txt += " (%s)" % top.data.display_name
+		MidnightBonusData.Kind.REINFORCEMENTS:
+			var r: OwnedUnit = _reinforcement_unit()
+			var take: int = mini(2, copies_left.get(r.data.id, 0))
+			for i: int in take:
+				copies_left[r.data.id] -= 1
+				_gain_free(r.data, 1, 1)
+			txt += " (%s)" % r.data.display_name
+		MidnightBonusData.Kind.ARMORY:
+			buffs.add_stat(NightBuffs.Who.ALL, &"", Stat.Kind.ATTACK, m.value, true, "Armory")
+		MidnightBonusData.Kind.HEART3_RALLY:
+			buffs.add_trait_count(partner.heart3_trait.id, "Midnight Bonus", true)
+	midnight_text = txt.replace("{partner}", partner.display_name if partner != null else "your partner").replace("{trait}", partner.heart3_trait.display_name if partner != null and partner.heart3_trait != null else "")
+
+
+## The class with the most different units on the board at the start of the fight just played
+## (ties: lowest trait id).
+func _war_banner_class() -> StringName:
+	var n: Dictionary[StringName, int] = {}
+	var seen: Dictionary[StringName, bool] = {}
+	for u: OwnedUnit in _fight_board:
+		if seen.has(u.data.id):
+			continue
+		seen[u.data.id] = true
+		for t: TraitData in u.data.classes:
+			n[t.id] = n.get(t.id, 0) + 1
+	var best: StringName = &""
+	for tid: StringName in n:
+		if best == &"" or n[tid] > n[best] or (n[tid] == n[best] and String(tid) < String(best)):
+			best = tid
+	return best
+
+
+func _two_costs_with(min_copies: int) -> Array[UnitData]:
+	var out: Array[UnitData] = []
+	for u: UnitData in tonight:
+		if u.cost == 2 and copies_left.get(u.id, 0) >= min_copies:
+			out.append(u)
+	return out
+
+
+func _highest_cost_on_board() -> OwnedUnit:
+	var best: OwnedUnit = null
+	var hexes: Array[int] = board.keys()
+	hexes.sort()
+	for h: int in hexes:
+		var u: OwnedUnit = board[h]
+		var c: int = cfg.partner_stat_cost if u.is_partner else u.data.cost
+		var bc: int = 0 if best == null else (cfg.partner_stat_cost if best.is_partner else best.data.cost)
+		if best == null or c > bc:
+			best = u
+	return best
+
+
+func _reinforcement_unit() -> OwnedUnit:
+	var best: OwnedUnit = null
+	for u: OwnedUnit in _all_owned():
+		if u.is_partner or u.star != 1 or u.data.cost > 3 or copies_left.get(u.data.id, 0) < 2:
+			continue
+		if best == null or u.data.cost > best.data.cost:
+			best = u
+	return best
+
+
+# ================================================================ night end
+
+## Night survived +5 gold; bench units sell for what you paid; board units leave for 0 (GDD §3).
+func _end_night() -> void:
+	phase = Phase.OVER
+	if not castle.is_fallen():
+		_gold("night survived", cfg.gold_night_survived)
+	bench_sold = 0
+	for i: int in bench.size():
+		var u: OwnedUnit = bench[i]
+		if u != null and not u.is_partner:
+			bench_sold += u.paid
+	if bench_sold > 0:
+		_gold("bench sold", bench_sold)
+	if night_effect != null:
+		opts.used_night_effects.append(night_effect.id)
+
+
+# ================================================================ helpers
+
+func _gold(source: String, amount: int) -> void:
+	gold += amount
+	gold_log.append([source, amount])
+
+
+func _log(d: Dictionary) -> void:
+	if _replaying:
+		return
+	d["t"] = clock_ms
+	input_log.append(d)
+
+
+func _fail(msg: String) -> bool:
+	last_message = msg
+	return false

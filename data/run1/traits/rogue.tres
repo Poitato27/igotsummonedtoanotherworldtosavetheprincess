@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TraitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1_ow17p"]
+
+[resource]
+script = ExtResource("1_ow17p")
+id = &"rogue"
+display_name = "Rogue"
+text = "Rogues jump to the back line and land big hits. (Comes with their units.)"
+main_stat = 7
+tiers = PackedInt32Array(2, 4)
+bonus_values = PackedInt32Array()
+special_values = PackedInt32Array()
+color = Color(0.3529412, 0.3529412, 0.47843137, 1)

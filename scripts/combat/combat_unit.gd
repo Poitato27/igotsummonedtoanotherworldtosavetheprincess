@@ -44,6 +44,15 @@ var max_stacks: int = 0
 var stacks: int = 0
 var ally_cut_pm: int = 0
 var ally_cut_trait: StringName = &""
+## Heals and shields this unit casts (per mille).
+var heal_pm: int = 1000
+## Order of the Flame: attacks burn the target (per mille of attack, per second) for burn_ticks.
+var burn_on_hit_pm: int = 0
+var burn_ticks: int = 0
+## Enemy type rules: damage taken from abilities, and extra attack damage early in the fight.
+var ability_taken_pm: int = 1000
+var early_attack_pm: int = 1000
+var early_until: int = 0
 
 # Timed buffs and debuffs: parallel arrays
 var mod_stat: PackedInt32Array = PackedInt32Array()
@@ -60,9 +69,12 @@ func mod_total(stat: int, now: int) -> int:
 
 
 func current_attack(now: int) -> int:
+	var a: int = attack
+	if now <= early_until and early_attack_pm != 1000:
+		a = FixedMath.apply_pm(a, early_attack_pm)
 	if mod_stat.is_empty():
-		return attack
-	return FixedMath.apply_pm(attack, maxi(0, 1000 + mod_total(Stat.Kind.ATTACK, now)))
+		return a
+	return FixedMath.apply_pm(a, maxi(0, 1000 + mod_total(Stat.Kind.ATTACK, now)))
 
 
 func current_attack_speed(now: int) -> int:

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_rcqwv"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_2lc1j"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_lurcw"]
+[ext_resource type="Resource" path="res://data/run1/traits/archer.tres" id="4_swe6x"]
+[ext_resource type="Resource" path="res://data/run1/traits/royal_guard.tres" id="5_wvt6u"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="6_3beg2"]
+
+[sub_resource type="Resource" id="Resource_burnq"]
+script = ExtResource("1_rcqwv")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_6cs5y"]
+script = ExtResource("1_rcqwv")
+value = 200
+
+[sub_resource type="Resource" id="Resource_c6yvi"]
+script = ExtResource("2_2lc1j")
+display_name = "Lucky Shot"
+text = "Shoots the target for 200 damage."
+effects = Array[ExtResource("1_rcqwv")]([SubResource("Resource_burnq"), SubResource("Resource_6cs5y")])
+
+[resource]
+script = ExtResource("6_3beg2")
+id = &"castle_archer"
+display_name = "Nell Cooper"
+role = 2
+origin = ExtResource("5_wvt6u")
+classes = Array[ExtResource("3_lurcw")]([ExtResource("4_swe6x")])
+ability = SubResource("Resource_c6yvi")
+color = Color(0.84964705, 0.7521961, 0.4681961, 1)
+short_name = "Ne"
+title = "Castle Archer"
+age = 28

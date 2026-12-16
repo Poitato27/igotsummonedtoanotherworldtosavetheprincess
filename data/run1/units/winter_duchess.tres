@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_ue3bk"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_eyey0"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_wop1b"]
+[ext_resource type="Resource" path="res://data/run1/traits/knight.tres" id="4_gi0n4"]
+[ext_resource type="Resource" path="res://data/run1/traits/mage.tres" id="5_cp56f"]
+[ext_resource type="Resource" path="res://data/run1/traits/royal_guard.tres" id="6_ak56t"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="7_i751w"]
+
+[sub_resource type="Resource" id="Resource_6phgf"]
+script = ExtResource("1_ue3bk")
+kind = 10
+radius = 2
+
+[sub_resource type="Resource" id="Resource_5lsex"]
+script = ExtResource("1_ue3bk")
+value = 300
+
+[sub_resource type="Resource" id="Resource_5yyyk"]
+script = ExtResource("1_ue3bk")
+kind = 3
+duration_ticks = 30
+
+[sub_resource type="Resource" id="Resource_70nl7"]
+script = ExtResource("2_eyey0")
+display_name = "Frozen Road"
+text = "Hits enemies within 2 hexes for 300 damage and stuns them for 1.5 s."
+target = 1
+effects = Array[ExtResource("1_ue3bk")]([SubResource("Resource_6phgf"), SubResource("Resource_5lsex"), SubResource("Resource_5yyyk")])
+
+[resource]
+script = ExtResource("7_i751w")
+id = &"winter_duchess"
+display_name = "Astrid of Eastmarch"
+cost = 5
+role = 1
+origin = ExtResource("6_ak56t")
+classes = Array[ExtResource("3_wop1b")]([ExtResource("4_gi0n4"), ExtResource("5_cp56f")])
+ability = SubResource("Resource_70nl7")
+color = Color(0.79882354, 0.6684314, 0.28843138, 1)
+short_name = "As"
+title = "Winter Duchess"
+romance_no = 8
+heart3_trait = ExtResource("5_cp56f")
+age = 34

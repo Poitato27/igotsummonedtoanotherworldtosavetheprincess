@@ -6,10 +6,11 @@ the castle; between runs you unlock units, upgrades and companions. All characte
 
 The design source of truth is the GDD (kept outside this repo for now).
 
-## Play the fight prototype (M1)
+## Play one night (M2a)
 
-Open `project.godot` in **Godot 4.8** and press F5. How to play, controls, tests and the choices made:
-**[docs/m1/README.md](docs/m1/README.md)**.
+Open `project.godot` in **Godot 4.8** and press F5. The game opens in the start menu. How to play, controls,
+saves, Settings, tests and the choices made: **[docs/m2a/README.md](docs/m2a/README.md)**.
+The fight rules from M1 are in [docs/m1/README.md](docs/m1/README.md).
 
 ```
 GODOT=/path/to/godot tests/run_tests.sh    # GUT tests (prints TESTS_RUN)
@@ -32,9 +33,9 @@ E:\AI\ComfyUI\.venv\Scripts\python.exe tools\comfy\doctor.py
 ```
 art/                  shipped images (+ provenance.json), shaders
 audio/                voice lines (vo/), music, sfx, ambience
-project.godot         Godot 4.8 project (main scene: scenes/night/fight_prototype.tscn)
+project.godot         Godot 4.8 project (main scene: scenes/menus/start_menu.tscn)
 data/                 game data as .tres Resources (units, traits, enemies, EconomyConfig)
-scenes/               screens (night/: the fight prototype)
+scenes/               screens (menus/: start menu + Settings, night/: the night screen)
 scripts/              game code: core/ (RNG, hex grid, input), data/, combat/ (headless CombatSim),
                       night/ (waves, prep), presentation/ (pipeline-facing nodes)
 tests/                GUT tests, sims, run_tests.sh
@@ -42,5 +43,6 @@ addons/gut/           GUT 9.7.1 test framework
 tools/                asset pipelines (not exported)
 docs/pipelines/       how to make every kind of asset
 docs/m1/              the fight prototype: how to play, choices, GDD text to update
+docs/m2a/             one full night with the shop: how to play, shop math, GDD text to update
 pipeline.toml         where the local tools are
 ```

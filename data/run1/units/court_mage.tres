@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_bmqh8"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_v5n82"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_0h4rr"]
+[ext_resource type="Resource" path="res://data/run1/traits/mage.tres" id="4_wgc12"]
+[ext_resource type="Resource" path="res://data/run1/traits/cleric.tres" id="5_my1l3"]
+[ext_resource type="Resource" path="res://data/run1/traits/order_of_the_flame.tres" id="6_apcee"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="7_xqh5i"]
+
+[sub_resource type="Resource" id="Resource_d2x52"]
+script = ExtResource("1_bmqh8")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_2gjmb"]
+script = ExtResource("1_bmqh8")
+kind = 10
+radius = 1
+
+[sub_resource type="Resource" id="Resource_bs38a"]
+script = ExtResource("1_bmqh8")
+value = 260
+
+[sub_resource type="Resource" id="Resource_emymd"]
+script = ExtResource("2_v5n82")
+display_name = "Fireball"
+text = "Hits the target and enemies next to it for 260 damage."
+effects = Array[ExtResource("1_bmqh8")]([SubResource("Resource_d2x52"), SubResource("Resource_2gjmb"), SubResource("Resource_bs38a")])
+
+[resource]
+script = ExtResource("7_xqh5i")
+id = &"court_mage"
+display_name = "Maren Ashby"
+cost = 3
+role = 3
+origin = ExtResource("6_apcee")
+classes = Array[ExtResource("3_0h4rr")]([ExtResource("4_wgc12"), ExtResource("5_my1l3")])
+ability = SubResource("Resource_emymd")
+color = Color(0.8470196, 0.4824706, 0.35878432, 1)
+short_name = "Mr"
+title = "Court Mage"
+romance_no = 2
+heart3_trait = ExtResource("4_wgc12")
+age = 27

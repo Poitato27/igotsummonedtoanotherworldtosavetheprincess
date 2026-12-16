@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NightEffectData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/night_effect_data.gd" id="1_xhjbh"]
+
+[resource]
+script = ExtResource("1_xhjbh")
+id = &"storm"
+display_name = "Storm"
+flavor = "Thunder over Greywall. The air crackles with magic."
+buff_trait = &"mage"
+nerf_trait = &"archer"
+buff_text = "Mage +15% ability power"
+nerf_text = "Archer -15% attack speed"

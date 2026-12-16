@@ -12,8 +12,11 @@ const SHOP_Y: float = 690.0
 const SQRT3: float = 1.7320508
 
 var prep: PrepBoard
-var runner: NightRunner
+var state: NightState
 var sim: CombatSim
+## Board label sizes follow the UI scale setting.
+var label_px: int = 16
+var good_pick_glow: bool = true
 var font: Font
 var in_fight: bool = false
 var hold_progress: float = 0.0       # 0..1 fill ring for hold Y / hold R2
@@ -51,11 +54,11 @@ func bench_rect(slot: int) -> Rect2:
 
 
 func shop_rect(slot: int) -> Rect2:
-	return Rect2(Vector2(ORIGIN.x + float(slot) * 96.0, SHOP_Y), Vector2(92, 62))
+	return Rect2(Vector2(ORIGIN.x - 40.0 + float(slot) * 140.0, SHOP_Y), Vector2(134, 78))
 
 
 func bench_at(p: Vector2) -> int:
-	for s: int in PrepBoard.BENCH_SIZE:
+	for s: int in PrepBoard.BENCH_SLOTS:
 		if bench_rect(s).has_point(p):
 			return s
 	return -1
@@ -64,7 +67,7 @@ func bench_at(p: Vector2) -> int:
 func shop_at(p: Vector2) -> int:
 	if prep == null:
 		return -1
-	for s: int in prep.shop_units.size():
+	for s: int in prep.shop_size():
 		if shop_rect(s).has_point(p):
 			return s
 	return -1
@@ -123,7 +126,7 @@ func _unit_pos(u: CombatUnit) -> Vector2:
 # ---------------------------------------------------------------- drawing
 
 func _draw() -> void:
-	if runner == null:
+	if state == null:
 		return
 	_draw_grid()
 	if in_fight and sim != null:
@@ -157,7 +160,7 @@ func _draw_grid() -> void:
 	draw_line(Vector2(ORIGIN.x, y), Vector2(ORIGIN.x + HEX_SIZE * SQRT3 * 7.5, y), Color(0.5, 0.45, 0.3, 0.6), 2.0)
 
 
-func _draw_token(c: Vector2, data: UnitData, star: int, ghost: bool, hp_share: float, enemy: bool, team_col: Color) -> void:
+func _draw_token(c: Vector2, data: UnitData, star: int, ghost: bool, hp_share: float, enemy: bool, team_col: Color, partner: bool = false) -> void:
 	var a: float = 0.4 if ghost else 1.0
 	var body: Color = data.color
 	body.a = a
@@ -171,7 +174,11 @@ func _draw_token(c: Vector2, data: UnitData, star: int, ghost: bool, hp_share: f
 		draw_circle(c, 21.0, ring)
 		draw_circle(c, 17.0, body)
 	var txt: Color = Color(1, 1, 1, a)
-	_label(c + Vector2(0, 6), data.short_name, 16, txt)
+	_label(c + Vector2(0, 6), data.short_name, label_px, txt)
+	if partner:
+		_label(c + Vector2(18, -12), "♥", label_px, Color(1, 0.45, 0.6, a))
+	if enemy and data.threat > 1:
+		_label(c + Vector2(18, -12), "!", label_px, Color(1, 0.8, 0.2, a))
 	# Star pips
 	for s: int in star:
 		draw_circle(c + Vector2(-8.0 + 8.0 * float(s), -24.0), 3.5, Color(1, 0.85, 0.2, a))
@@ -182,19 +189,19 @@ func _draw_token(c: Vector2, data: UnitData, star: int, ghost: bool, hp_share: f
 
 func _draw_prep() -> void:
 	# Next wave as ghosts.
-	var et: EnemyTypeData = runner.enemy_type
-	for p: UnitPlacement in runner.wave():
+	var et: EnemyTypeData = state.enemy_type
+	for p: UnitPlacement in state.wave():
 		_draw_token(hex_center(p.hex), p.data, p.star, true, -1.0, true, et.color if et != null else Color.RED)
-	for h: int in prep.board:
-		var u: OwnedUnit = prep.board[h]
-		_draw_token(hex_center(h), u.data, u.star, false, -1.0, false, Color.WHITE)
+	for h: int in state.board:
+		var u: OwnedUnit = state.board[h]
+		_draw_token(hex_center(h), u.data, u.star, prep.is_held_spot(NightState.Zone.BOARD, h), -1.0, false, Color.WHITE, u.is_partner)
 	# Cursor
 	if prep.zone == PrepBoard.Zone.BOARD:
 		var cc: Vector2 = hex_center(prep.hex_cursor)
 		draw_polyline(_hex_points(cc, HEX_SIZE - 1.0), Color(1, 0.95, 0.4), 4.0)
 		hold_at = cc
 		if prep.held != null:
-			_draw_token(cc + Vector2(10, -10), prep.held.data, prep.held.star, false, -1.0, false, Color.WHITE)
+			_draw_token(cc + Vector2(10, -10), prep.held.data, prep.held.star, false, -1.0, false, Color.WHITE, prep.held.is_partner)
 	_draw_hold_ring()
 
 
@@ -204,7 +211,7 @@ func _draw_fight() -> void:
 		var b: CombatUnit = sim.units[int(f["to"])]
 		var col: Color = Color(1, 0.9, 0.5, 0.8) if a.side == CombatUnit.Team.PLAYER else Color(1, 0.4, 0.3, 0.8)
 		draw_line(_unit_pos(a), _unit_pos(b), col, 2.0 if a.is_ranged else 4.0)
-	var et: EnemyTypeData = runner.enemy_type
+	var et: EnemyTypeData = state.enemy_type
 	for u: CombatUnit in sim.units:
 		if not u.alive:
 			continue
@@ -221,27 +228,45 @@ func _draw_fight() -> void:
 
 func _draw_bench_and_shop() -> void:
 	_label(Vector2(ORIGIN.x - 4, BENCH_Y - 8), "Bench", 16, Color(0.8, 0.8, 0.8), HORIZONTAL_ALIGNMENT_LEFT)
-	for s: int in PrepBoard.BENCH_SIZE:
+	var slots: int = PrepBoard.BENCH_SLOTS + (1 if state.bench[NightState.EXTRA_SLOT] != null else 0)
+	for s: int in slots:
 		var r: Rect2 = bench_rect(s)
-		draw_rect(r, Color(0.15, 0.15, 0.18))
-		draw_rect(r, Color(0.35, 0.35, 0.4), false, 1.5)
-		if prep.bench[s] != null:
-			_draw_token(r.get_center(), prep.bench[s].data, prep.bench[s].star, false, -1.0, false, Color.WHITE)
+		var extra: bool = s == NightState.EXTRA_SLOT
+		draw_rect(r, Color(0.22, 0.15, 0.1) if extra else Color(0.15, 0.15, 0.18))
+		draw_rect(r, Color(0.9, 0.6, 0.2) if extra else Color(0.35, 0.35, 0.4), false, 1.5)
+		var b: OwnedUnit = state.bench[s]
+		if b != null:
+			_draw_token(r.get_center(), b.data, b.star, prep.is_held_spot(NightState.Zone.BENCH, s), -1.0, false, Color.WHITE, b.is_partner)
 		if not in_fight and prep.zone == PrepBoard.Zone.BENCH and prep.bench_cursor == s:
 			draw_rect(r.grow(2), Color(1, 0.95, 0.4), false, 4.0)
 			hold_at = r.get_center()
 			if prep.held != null:
-				_draw_token(r.get_center() + Vector2(10, -10), prep.held.data, prep.held.star, false, -1.0, false, Color.WHITE)
-	_label(Vector2(ORIGIN.x - 4, SHOP_Y - 8), "Recruit (free in M1)", 16, Color(0.8, 0.8, 0.8), HORIZONTAL_ALIGNMENT_LEFT)
-	for s: int in prep.shop_units.size():
+				_draw_token(r.get_center() + Vector2(10, -10), prep.held.data, prep.held.star, false, -1.0, false, Color.WHITE, prep.held.is_partner)
+	var head: String = "Shop · reroll %s" % ("free (%d left)" % state.free_rerolls if state.free_rerolls > 0 else "%dg" % state.cfg.reroll_price)
+	if state.shop_locked:
+		head += " · LOCKED"
+	_label(Vector2(ORIGIN.x - 44, SHOP_Y - 8), head, 16, Color(1, 0.6, 0.4) if state.shop_locked else Color(0.8, 0.8, 0.8), HORIZONTAL_ALIGNMENT_LEFT)
+	for s: int in prep.shop_size():
 		var r: Rect2 = shop_rect(s)
-		var u: UnitData = prep.shop_units[s]
+		var u: UnitData = state.shop[s]
 		draw_rect(r, Color(0.18, 0.16, 0.12))
-		draw_rect(r, Color(0.45, 0.4, 0.3), false, 1.5)
-		draw_circle(r.position + Vector2(20, 31), 15.0, u.color)
-		_label(r.position + Vector2(20, 37), u.short_name, 16, Color.WHITE)
-		_label(r.position + Vector2(64, 24), "%dg" % u.cost, 16, Color(1, 0.85, 0.3))
-		_label(r.position + Vector2(64, 46), _trait_initials(u), 16, Color(0.8, 0.8, 0.8))
+		if u == null:
+			draw_rect(r, Color(0.3, 0.28, 0.22), false, 1.5)
+		else:
+			var ring: Color = [Color(0.6, 0.6, 0.6), Color(0.3, 0.8, 0.3), Color(0.3, 0.6, 1), Color(0.7, 0.3, 0.9), Color(1, 0.8, 0.2)][clampi(u.cost, 1, 5) - 1]
+			var glow: bool = good_pick_glow and state.is_good_pick(s)
+			draw_rect(r, ring if not glow else Color(1, 0.95, 0.5), false, 3.0 if glow else 2.0)
+			draw_circle(r.position + Vector2(22, 28), 17.0, ring)
+			draw_circle(r.position + Vector2(22, 28), 14.0, u.color)
+			_label(r.position + Vector2(22, 34), u.short_name, 16, Color.WHITE)
+			_label(r.position + Vector2(44, 22), u.first_name(), 16, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+			_label(r.position + Vector2(44, 44), "%dg%s" % [u.cost, "  ♥" if u.is_romance() else ""], 16, Color(1, 0.85, 0.3) if state.gold >= u.cost else Color(0.7, 0.4, 0.4), HORIZONTAL_ALIGNMENT_LEFT)
+			_label(r.position + Vector2(6, 68), _trait_initials(u), 13, Color(0.85, 0.85, 0.85), HORIZONTAL_ALIGNMENT_LEFT)
+			var own: int = state.owned_count(u.id, 1)
+			if own > 0:
+				_label(r.position + Vector2(100, 44), "%d/3" % own, 16, Color(0.6, 1, 0.6), HORIZONTAL_ALIGNMENT_LEFT)
+			if glow:
+				_label(r.position + Vector2(118, 22), "★", 16, Color(1, 0.95, 0.5))
 		if not in_fight and prep.zone == PrepBoard.Zone.SHOP and prep.shop_cursor == s:
 			draw_rect(r.grow(2), Color(1, 0.95, 0.4), false, 4.0)
 			hold_at = r.get_center()
@@ -252,8 +277,8 @@ func _draw_bench_and_shop() -> void:
 func _trait_initials(u: UnitData) -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	for t: TraitData in u.traits():
-		parts.append(t.display_name.substr(0, 2))
-	return " ".join(parts)
+		parts.append("Flame" if t.id == &"order_of_the_flame" else ("Guard" if t.id == &"royal_guard" else t.display_name))
+	return "/".join(parts)
 
 
 func _draw_hold_ring() -> void:

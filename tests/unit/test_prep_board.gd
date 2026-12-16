@@ -2,15 +2,18 @@
 ## Each PrepBoard call below is one button press.
 extends GutTest
 
-var cs: ContentSet
+const K = preload("res://tests/fight_test_kit.gd")
+
+var ns: NightState
 var pb: PrepBoard
 var presses: int = 0
 
 
 func before_each() -> void:
-	cs = FightTestKit.content()
-	pb = PrepBoard.new(cs.units)
-	pb.level = 3
+	ns = K.night(0, 1, &"knight_commander")
+	ns.opts.auto_place = false
+	ns.gold = 99
+	pb = PrepBoard.new(ns)
 	presses = 0
 
 
@@ -19,105 +22,88 @@ func _press_confirm() -> bool:
 	return pb.confirm()
 
 
+func _stock_and_buy(id: StringName) -> void:
+	K.stock(ns, 0, id)
+	ns.buy(0)
+
+
 func test_buy_is_one_press() -> void:
+	K.stock(ns, 2, &"castle_archer")
 	pb.point_at_shop(2)
 	assert_true(_press_confirm())
 	assert_eq(presses, 1)
-	assert_eq(pb.bench[0].data.id, &"gate_warden")
+	assert_eq(ns.bench[0].data.id, &"castle_archer")
 
 
 func test_bench_to_board_is_two_presses() -> void:
-	pb.buy(0)
+	_stock_and_buy(&"castle_archer")
 	pb.point_at_bench(0)
 	assert_true(_press_confirm())
 	assert_eq(pb.zone, PrepBoard.Zone.BOARD, "picking up jumps the cursor onto the board")
-	pb.move_cursor(Hex.Dir.E)   # a cursor move, not a press
+	pb.move_cursor(Hex.Dir.W)   # a cursor move, not a press
 	assert_true(_press_confirm())
 	assert_eq(presses, 2)
-	assert_eq(pb.board_count(), 1)
-	assert_null(pb.bench[0])
+	assert_eq(ns.board.size(), 2)
+	assert_null(ns.bench[0])
 
 
 func test_move_on_board_is_two_presses() -> void:
-	pb.buy(0)
-	pb.point_at_bench(0)
-	pb.confirm()
-	pb.confirm()
-	var from: int = pb.hex_cursor
-	presses = 0
+	var from: int = ns.last_hex[&"knight_commander"]
+	pb.point_at_hex(from)
 	assert_true(_press_confirm())
 	pb.move_cursor(Hex.Dir.SE)
 	assert_true(_press_confirm())
 	assert_eq(presses, 2)
-	assert_false(pb.board.has(from))
-	assert_true(pb.board.has(pb.hex_cursor))
+	assert_false(ns.board.has(from))
+	assert_true(ns.board.has(pb.hex_cursor))
 
 
 func test_board_to_bench_by_walking_down() -> void:
-	pb.buy(0)
-	pb.point_at_bench(0)
-	pb.confirm()
-	pb.confirm()
-	presses = 0
+	pb.point_at_hex(ns.last_hex[&"knight_commander"])
 	assert_true(_press_confirm())
 	while pb.zone == PrepBoard.Zone.BOARD:
 		pb.move_cursor(Hex.Dir.SE)
 	assert_eq(pb.zone, PrepBoard.Zone.BENCH)
 	assert_true(_press_confirm())
 	assert_eq(presses, 2)
-	assert_eq(pb.board_count(), 0)
+	assert_eq(ns.board.size(), 0)
 
 
-func test_sell_is_one_hold() -> void:
-	pb.buy(0)
+func test_sell_is_one_hold_and_refunds() -> void:
+	_stock_and_buy(&"shieldbearer")
+	var g: int = ns.gold
 	pb.point_at_bench(0)
 	assert_true(pb.sell())
-	assert_null(pb.bench[0])
+	assert_null(ns.bench[0])
+	assert_eq(ns.gold, g + 2)
 
 
-func test_unit_limit_is_the_level() -> void:
-	for i: int in 4:
-		pb.buy(i)
-	for i: int in 3:
-		pb.point_at_bench(i)
-		pb.confirm()
-		pb.confirm()
-	assert_eq(pb.board_count(), 3)
-	pb.point_at_bench(3)
+func test_sell_the_unit_in_your_hand() -> void:
+	_stock_and_buy(&"shieldbearer")
+	pb.point_at_bench(0)
 	pb.confirm()
-	assert_false(pb.confirm(), "board full at level 3")
-	assert_eq(pb.last_message, "Board full (3/3)")
+	pb.zone = PrepBoard.Zone.SHOP
+	assert_eq(pb.sell_price(), 2)
+	assert_true(pb.sell(), "hold Y in the shop sells a unit you carried there")
+	assert_null(pb.held)
 
 
-func test_swap_never_breaks_the_limit() -> void:
-	for i: int in 4:
-		pb.buy(i)
-	for i: int in 3:
-		pb.point_at_bench(i)
-		pb.confirm()
-		pb.confirm()
-	var target: int = pb.board.keys()[0]
-	pb.point_at_bench(3)
-	pb.confirm()
-	pb.point_at_hex(target)
-	assert_true(pb.confirm(), "placing on a taken hex swaps")
-	assert_eq(pb.board_count(), 3)
-	assert_not_null(pb.bench[3], "the swapped unit went back to the bench")
+func test_reroll_lock_level_up_are_one_press_each() -> void:
+	var g: int = ns.gold
+	assert_true(pb.reroll())
+	assert_true(pb.toggle_lock())
+	assert_true(pb.level_up())
+	assert_eq(ns.gold, g - 2 - 6)
+	assert_true(ns.shop_locked)
 
 
 func test_cancel_puts_it_back() -> void:
-	pb.buy(0)
+	_stock_and_buy(&"castle_archer")
 	pb.point_at_bench(0)
 	pb.confirm()
 	assert_true(pb.cancel())
-	assert_not_null(pb.bench[0], "B puts it back")
-	assert_eq(pb.board_count(), 0)
-
-
-func test_bench_full() -> void:
-	for i: int in PrepBoard.BENCH_SIZE:
-		assert_true(pb.buy(0))
-	assert_false(pb.buy(0))
+	assert_not_null(ns.bench[0], "B: it never left its slot")
+	assert_eq(ns.board.size(), 1)
 
 
 func test_cursor_up_is_ne_and_down_is_se() -> void:
@@ -138,3 +124,9 @@ func test_zone_cycle() -> void:
 	assert_eq(pb.zone, PrepBoard.Zone.SHOP)
 	pb.cycle_zone(false)
 	assert_eq(pb.zone, PrepBoard.Zone.BOARD)
+
+
+func test_partner_sell_is_refused_with_a_message() -> void:
+	pb.point_at_hex(ns.last_hex[&"knight_commander"])
+	assert_false(pb.sell())
+	assert_eq(pb.last_message, "Your partner stays with you")

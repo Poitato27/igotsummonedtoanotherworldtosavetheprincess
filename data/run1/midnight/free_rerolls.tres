@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MidnightBonusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/midnight_bonus_data.gd" id="1_qw3y5"]
+
+[resource]
+script = ExtResource("1_qw3y5")
+id = &"free_rerolls"
+kind = 4
+value = 3
+giver = "Nell Cooper"
+card_text = "Nell won a bet with the merchants. Your next 3 rerolls are free."

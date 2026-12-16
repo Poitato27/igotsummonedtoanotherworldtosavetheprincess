@@ -6,7 +6,8 @@
 script = ExtResource("1_d780q")
 id = &"ambushers"
 display_name = "Ambushers"
-style = "They jump onto your ranged units."
+style = "They jump over your front line and go for your ranged units first."
+rule_text = "Jump to your ranged units and hit them first."
 target_rule = 1
 counter_tags = Array[StringName]([&"archer", &"mage"])
 color = Color(0.41568628, 0.22745098, 0.5411765, 1)

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MidnightBonusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/midnight_bonus_data.gd" id="1_jgyb8"]
+
+[resource]
+script = ExtResource("1_jgyb8")
+id = &"reinforcements"
+kind = 7
+value = 2
+giver = "Magda Stone"
+card_text = "Magda brings friends from the barracks: 2 free copies of your highest-cost 1-star unit (cost 3 or less)."

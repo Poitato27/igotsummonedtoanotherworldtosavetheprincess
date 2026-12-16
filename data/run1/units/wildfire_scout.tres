@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_b3hfe"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_w2h1o"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_1t62l"]
+[ext_resource type="Resource" path="res://data/run1/traits/archer.tres" id="4_buxm6"]
+[ext_resource type="Resource" path="res://data/run1/traits/mage.tres" id="5_sxfdu"]
+[ext_resource type="Resource" path="res://data/run1/traits/order_of_the_flame.tres" id="6_wu33v"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="7_g3b0i"]
+
+[sub_resource type="Resource" id="Resource_v06hs"]
+script = ExtResource("1_b3hfe")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_2rbks"]
+script = ExtResource("1_b3hfe")
+value = 180
+
+[sub_resource type="Resource" id="Resource_yg7i7"]
+script = ExtResource("1_b3hfe")
+kind = 9
+value = 50
+duration_ticks = 80
+
+[sub_resource type="Resource" id="Resource_oymb7"]
+script = ExtResource("2_w2h1o")
+display_name = "Fire Arrow"
+text = "Shoots the target for 180 damage and burns it for 50 a second for 4 s."
+effects = Array[ExtResource("1_b3hfe")]([SubResource("Resource_v06hs"), SubResource("Resource_2rbks"), SubResource("Resource_yg7i7")])
+
+[resource]
+script = ExtResource("7_g3b0i")
+id = &"wildfire_scout"
+display_name = "Kestrel Dunmore"
+cost = 2
+role = 2
+origin = ExtResource("6_wu33v")
+classes = Array[ExtResource("3_1t62l")]([ExtResource("4_buxm6"), ExtResource("5_sxfdu")])
+ability = SubResource("Resource_oymb7")
+color = Color(0.8580784, 0.5198824, 0.40513724, 1)
+short_name = "Ke"
+title = "Wildfire Scout"
+romance_no = 7
+heart3_trait = ExtResource("4_buxm6")
+age = 24

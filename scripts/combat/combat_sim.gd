@@ -38,6 +38,11 @@ var _hit_src: PackedInt32Array = PackedInt32Array()
 var _hit_tgt: PackedInt32Array = PackedInt32Array()
 var _hit_amt: PackedInt32Array = PackedInt32Array()
 var _hit_true: PackedByteArray = PackedByteArray()
+var _hit_ability: PackedByteArray = PackedByteArray()
+# Burns from attacks (Order of the Flame), applied with the casts: [target, per second, until tick].
+var _burn_tgt: PackedInt32Array = PackedInt32Array()
+var _burn_ps: PackedInt32Array = PackedInt32Array()
+var _burn_until: PackedInt32Array = PackedInt32Array()
 var _casts: Array[Array] = []   # [caster id, target ids (PackedInt32Array), EffectData]
 
 
@@ -53,6 +58,7 @@ func _init(p_setup: FightSetup) -> void:
 	_claimed.resize(Hex.COUNT)
 	_claimed.fill(NO_UNIT)
 	_build_units()
+	_team_shields()
 	_ambush_jumps()
 
 
@@ -87,6 +93,9 @@ func _count_traits(mine: Array[UnitPlacement]) -> void:
 		for t: TraitData in p.data.traits():
 			trait_counts[t.id] = trait_counts.get(t.id, 0) + 1
 			trait_by_id[t.id] = t
+	for tid: StringName in setup.trait_bonus:
+		if trait_counts.has(tid):
+			trait_counts[tid] += setup.trait_bonus[tid]
 	for tid: StringName in trait_counts:
 		var tier: int = trait_by_id[tid].tier_for(trait_counts[tid])
 		if tier >= 0:
@@ -96,7 +105,7 @@ func _count_traits(mine: Array[UnitPlacement]) -> void:
 func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 	var u := CombatUnit.new()
 	var d: UnitData = p.data
-	var c: int = clampi(d.cost, 1, 5) - 1
+	var c: int = clampi(p.cost_for_stats(), 1, 5) - 1
 	var s: int = clampi(p.star, 1, 3) - 1
 	u.side = team
 	u.data = d
@@ -115,14 +124,23 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 			health = FixedMath.apply_pm(health, cfg.ranged_health_pm)
 			u.attack_range = cfg.ranged_range
 			u.is_ranged = true
+		UnitData.Role.CLERIC:
+			health = FixedMath.apply_pm(health, cfg.cleric_health_pm)
+			u.attack_range = cfg.cleric_range
+			u.is_ranged = true
 		UnitData.Role.ROGUE:
 			health = FixedMath.apply_pm(health, cfg.rogue_health_pm)
 			atk = FixedMath.apply_pm(atk, cfg.rogue_attack_pm)
 	# Stars first, then all % bonuses in one multiply per stat.
 	health = FixedMath.apply_pm(health, cfg.star_health_pm[s])
 	atk = FixedMath.apply_pm(atk, cfg.star_attack_pm[s])
-	var health_bonus: int = 0
-	var as_bonus: int = 0
+	var health_bonus: int = p.bonus(Stat.Kind.HEALTH)
+	var as_bonus: int = p.bonus(Stat.Kind.ATTACK_SPEED)
+	var atk_bonus: int = p.bonus(Stat.Kind.ATTACK)
+	var armor_pm: int = p.bonus(Stat.Kind.ARMOR)
+	var ap_bonus: int = p.bonus(Stat.Kind.ABILITY_POWER)
+	var heal_bonus: int = p.bonus(Stat.Kind.HEALING)
+	var burn_bonus: int = p.bonus(Stat.Kind.BURN)
 	if team == CombatUnit.Team.PLAYER:
 		for t: TraitData in d.traits():
 			if not trait_tiers.has(t.id):
@@ -136,6 +154,10 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 						health_bonus += t.bonus_values[tier]
 					Stat.Kind.ATTACK_SPEED:
 						as_bonus += t.bonus_values[tier]
+					Stat.Kind.ABILITY_POWER:
+						ap_bonus += t.bonus_values[tier]
+					Stat.Kind.HEALING:
+						heal_bonus += t.bonus_values[tier]
 			if tier < t.special_values.size():
 				match t.special:
 					TraitData.Special.ATTACK_SPEED_STACKS:
@@ -144,25 +166,56 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 					TraitData.Special.NEXT_TO_ALLY_DAMAGE_CUT:
 						u.ally_cut_pm = t.special_values[tier]
 						u.ally_cut_trait = t.id
+					TraitData.Special.BURN_ON_HIT:
+						u.burn_on_hit_pm = t.special_values[tier]
+						u.burn_ticks = t.effect_ticks
 	else:
 		var et: EnemyTypeData = setup.enemy_type
 		if et != null:
 			health_bonus += et.health_pm - 1000
 			arm += et.armor_bonus
+			as_bonus += et.attack_speed_pm - 1000
 			u.target_rule = et.target_rule
+			u.ability_taken_pm = et.ability_taken_pm
+			u.early_attack_pm = et.early_attack_pm
+			u.early_until = et.early_ticks
 	u.max_hp = FixedMath.apply_pm(health, 1000 + health_bonus)
 	u.hp = u.max_hp
-	u.attack = atk
-	u.armor = arm
-	u.attack_speed = FixedMath.apply_pm(cfg.base_attack_speed[c], 1000 + as_bonus)
-	u.mana = cfg.base_mana_start[c]
+	u.attack = FixedMath.apply_pm(atk, 1000 + atk_bonus)
+	u.armor = maxi(0, FixedMath.apply_pm(arm, 1000 + armor_pm))
+	u.attack_speed = FixedMath.apply_pm(cfg.base_attack_speed[c], maxi(100, 1000 + as_bonus))
+	u.mana = cfg.base_mana_start[c] + p.start_mana
 	u.max_mana = cfg.base_mana_max[c] if d.ability != null and not d.ability.effects.is_empty() else 0
-	u.ability_pm = cfg.star_ability_pm[s]
+	u.ability_pm = FixedMath.apply_pm(cfg.star_ability_pm[s], maxi(0, 1000 + ap_bonus))
+	u.heal_pm = maxi(0, 1000 + heal_bonus)
+	if u.burn_on_hit_pm > 0:
+		u.burn_on_hit_pm = FixedMath.apply_pm(u.burn_on_hit_pm, maxi(0, 1000 + burn_bonus))
 	u.threat = d.threat if team == CombatUnit.Team.ENEMY else 0
 	u.move_ticks = d.move_ticks if d.move_ticks > 0 else cfg.move_ticks
 	if team == CombatUnit.Team.ENEMY and setup.enemy_type != null and setup.enemy_type.move_ticks > 0:
 		u.move_ticks = setup.enemy_type.move_ticks
 	return u
+
+
+## Cleric: at fight start every unit on your team gets a shield (the best active one counts).
+func _team_shields() -> void:
+	var best: int = 0
+	var ticks: int = 0
+	for u: CombatUnit in units:
+		if u.side != CombatUnit.Team.PLAYER:
+			continue
+		for t: TraitData in u.data.traits():
+			if t.special == TraitData.Special.TEAM_SHIELD_AT_START and trait_tiers.has(t.id):
+				var tier: int = trait_tiers[t.id]
+				if tier < t.special_values.size() and t.special_values[tier] > best:
+					best = t.special_values[tier]
+					ticks = t.effect_ticks
+	if best <= 0:
+		return
+	for u: CombatUnit in units:
+		if u.side == CombatUnit.Team.PLAYER:
+			u.shield = best
+			u.shield_until = ticks
 
 
 ## Ambushers: at fight start, in id order, each jumps next to your lowest-id ranged unit (range 3+)
@@ -215,6 +268,10 @@ func step() -> void:
 	_hit_tgt.clear()
 	_hit_amt.clear()
 	_hit_true.clear()
+	_hit_ability.clear()
+	_burn_tgt.clear()
+	_burn_ps.clear()
+	_burn_until.clear()
 	_casts.clear()
 	for u: CombatUnit in units:
 		if u.alive:
@@ -349,17 +406,23 @@ func _do_attack(u: CombatUnit, t: CombatUnit) -> void:
 	u.attack_progress -= cfg.attack_progress_full
 	if _record:
 		_log(Ev.ATTACK, u.id, t.id, 0)
-	_hit(u.id, t.id, _damage_now(u.current_attack(tick)), false)
+	var dmg: int = u.current_attack(tick)
+	_hit(u.id, t.id, _damage_now(dmg), false)
+	if u.burn_on_hit_pm > 0:
+		_burn_tgt.append(t.id)
+		_burn_ps.append(FixedMath.apply_pm(dmg, u.burn_on_hit_pm))
+		_burn_until.append(tick + u.burn_ticks)
 	u.mana = mini(u.mana + cfg.mana_per_attack, maxi(u.max_mana, 0))
 	if u.stacks < u.max_stacks:
 		u.stacks += 1
 
 
-func _hit(src: int, tgt: int, amount: int, true_damage: bool) -> void:
+func _hit(src: int, tgt: int, amount: int, true_damage: bool, from_ability: bool = false) -> void:
 	_hit_src.append(src)
 	_hit_tgt.append(tgt)
 	_hit_amt.append(amount)
 	_hit_true.append(1 if true_damage else 0)
+	_hit_ability.append(1 if from_ability else 0)
 
 
 func _cast(u: CombatUnit, current: CombatUnit) -> void:
@@ -378,7 +441,7 @@ func _cast(u: CombatUnit, current: CombatUnit) -> void:
 	var targets := PackedInt32Array([first.id])
 	for e: EffectData in ab.effects:
 		if e.kind == EffectData.Kind.AREA:
-			targets = _area(u, first, e.radius)
+			targets = _area(u, first, e.radius, ab.target == AbilityData.Target.SELF)
 			continue
 		_casts.append([u.id, targets, e])
 
@@ -407,10 +470,10 @@ func _farthest_foe_in_range(u: CombatUnit, fallback: CombatUnit) -> CombatUnit:
 
 ## Everyone on the first target's team within `radius` of it. If the first target is the caster
 ## itself (a SELF ability), the area hits the caster's foes around the caster instead.
-func _area(caster: CombatUnit, center: CombatUnit, radius: int) -> PackedInt32Array:
+func _area(caster: CombatUnit, center: CombatUnit, radius: int, self_cast: bool) -> PackedInt32Array:
 	var out := PackedInt32Array()
 	var team: CombatUnit.Team = center.side
-	if center == caster:
+	if self_cast:
 		team = CombatUnit.Team.ENEMY if caster.side == CombatUnit.Team.PLAYER else CombatUnit.Team.PLAYER
 	for v: CombatUnit in units:
 		if v.alive and v.side == team and Hex.distance(center.hex, v.hex) <= radius:
@@ -419,6 +482,11 @@ func _area(caster: CombatUnit, center: CombatUnit, radius: int) -> PackedInt32Ar
 
 
 func _apply_casts() -> void:
+	for i: int in _burn_tgt.size():
+		var bt: CombatUnit = units[_burn_tgt[i]]
+		if bt.alive:
+			bt.burn_per_second = maxi(bt.burn_per_second, _burn_ps[i])
+			bt.burn_until = maxi(bt.burn_until, _burn_until[i])
 	for c: Array in _casts:
 		var caster: CombatUnit = units[c[0]]
 		var targets: PackedInt32Array = c[1]
@@ -430,13 +498,14 @@ func _apply_casts() -> void:
 				continue
 			match e.kind:
 				EffectData.Kind.DAMAGE:
-					_hit(caster.id, tid, _damage_now(value), false)
+					_hit(caster.id, tid, _damage_now(value), false, true)
 				EffectData.Kind.HEAL:
 					var before: int = t.hp
-					t.hp = mini(t.max_hp, t.hp + value)
+					t.hp = mini(t.max_hp, t.hp + FixedMath.apply_pm(value, caster.heal_pm))
 					if _record:
 						_log(Ev.HEAL, tid, t.hp - before, 0)
 				EffectData.Kind.SHIELD:
+					value = FixedMath.apply_pm(value, caster.heal_pm)
 					t.shield += value
 					t.shield_until = tick + e.duration_ticks
 					if _record:
@@ -492,6 +561,8 @@ func _apply_hits() -> void:
 		var dmg: int = _hit_amt[i]
 		if _hit_true[i] == 0:
 			dmg = FixedMath.floor_div(dmg * 100, 100 + t.current_armor(tick))
+		if _hit_ability[i] != 0 and t.ability_taken_pm != 1000:
+			dmg = FixedMath.apply_pm(dmg, t.ability_taken_pm)
 		if t.ally_cut_pm > 0 and _next_to_trait_ally(t):
 			dmg = FixedMath.apply_pm(dmg, 1000 - t.ally_cut_pm)
 		if t.shield > 0:

@@ -6,6 +6,7 @@
 script = ExtResource("1_3jt82")
 base_health = PackedInt32Array(550, 650, 800, 950, 1100)
 base_attack = PackedInt32Array(67, 82, 97, 120, 142)
+budget_pm_by_night = PackedInt32Array(600, 850, 1500, 1500)
 base_attack_speed = PackedInt32Array(650, 700, 750, 800, 850)
 base_armor = PackedInt32Array(25, 30, 35, 40, 45)
 base_mana_start = PackedInt32Array(0, 0, 20, 30, 40)

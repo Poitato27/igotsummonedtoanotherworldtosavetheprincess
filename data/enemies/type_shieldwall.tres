@@ -6,7 +6,8 @@
 script = ExtResource("1_tklnk")
 id = &"shieldwall"
 display_name = "Shieldwall"
-style = "A tough front line that holds its ground."
+style = "Heavy shields that shrug off magic. No special target: they hit whoever is near."
+rule_text = "Take 20% less damage from abilities."
 counter_tags = Array[StringName]([&"mage", &"order_of_the_flame"])
-armor_bonus = 10
+ability_taken_pm = 800
 color = Color(0.5411765, 0.5411765, 0.5411765, 1)
