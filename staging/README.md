@@ -59,3 +59,16 @@ Then pick designs for Isolde and Astrid, add them to PICKS in batch1_lora.py and
 LoRA picks in batch1_lora.py are Claude's provisional picks, not Jorn's.
 
 Jorn's design picks (16 Dec): Isolde = knight_commander_700003.png, Astrid = winter_duchess_707003.png. Both are in PICKS.
+
+## Round 2 (16 Dec evening)
+
+- All 28 units have concepts (6 each, romance 12) and a rigged, animated .glb in `staging/units3d/<id>/` that passes
+  `tools/art/check_unit_model.gd` (Kaelen, elven_blademaster, retrying after a TRELLIS timeout).
+  Built by `tools/blender/build/unit_model_build.py` (`staging/units3d_build_all.py` runs it and the checker).
+  Known limits of this scripted first pass: long weapons and capes stretch in big swings (weights are by
+  distance to bones), and TRELLIS textures carry a little baked light. An attempt to make held weapons rigid
+  (weld + hand-only weights) made it worse and was reverted.
+- LoRA datasets for all 8 romance options: `E:\AI\out\princess\edit\<id>_<seed>\` (30 shots each), sheets in
+  `sheets/lora_*.jpg`. Leave `apose_91000.png` (the 3D reference shot, in the same folder) out of the dataset.
+- Music: `music_jobs.py` makes ACE-Step 1.5 takes from `tools/audio/prompts.toml` into
+  `E:\AI\out\princess\audio\<track>\`. Pick one per track, then `tools/audio/add.py` (docs/pipelines/audio.md).
