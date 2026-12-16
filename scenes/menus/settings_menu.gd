@@ -20,7 +20,7 @@ func _ready() -> void:
 	for bus: String in Settings.BUSES:
 		var b: String = bus
 		add_choice("%s volume" % ("Sound effects" if b == "SFX" else b), pct, floori(_s.volume[b] / 10.0),
-			func(i: int) -> void: _s.volume[b] = i * 10; _save(), "0-100. Voice is for your partner's lines.")
+			func(i: int) -> void: _s.volume[b] = i * 10; _save(); Audio.preview(b), "0-100. Voice is for your partner's lines.")
 	add_choice("Fight speed", PackedStringArray(["x1", "x2"]), _s.fight_speed - 1,
 		func(i: int) -> void: _s.fight_speed = i + 1; _save(), "Speed at the start of each fight. R2 still switches it.")
 	add_choice("Prep timer", PackedStringArray(Settings.PREP_TIMERS), _s.prep_timer,

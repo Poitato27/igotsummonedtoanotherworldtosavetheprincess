@@ -1,0 +1,52 @@
+## Your profile (GDD §6, §7): kept between runs, never lost. Bond points per unit and the run count.
+## Saved to user://profile.json. A lost run keeps its bond too.
+class_name Profile
+extends RefCounted
+
+const PATH: String = "user://profile.json"
+
+## Runs started so far (the next run is runs_started + 1).
+var runs_started: int = 0
+var runs_won: int = 0
+## Bond points per unit id (all time).
+var bonds: Dictionary[StringName, int] = {}
+## One-line tips already shown (GDD §5: each tip shows once; all are on the Tips page later).
+var tips_seen: PackedStringArray = PackedStringArray()
+## Chats (and their scenes) already played, by chats.csv key. Others that are open wait for a dawn.
+var seen_chats: PackedStringArray = PackedStringArray()
+## Romance options whose Heart 3 challenge is done (it saves).
+var heart3_done: Array[StringName] = []
+
+
+func bond(id: StringName) -> int:
+	return bonds.get(id, 0)
+
+
+func to_dict() -> Dictionary:
+	var b: Dictionary = {}
+	for k: StringName in bonds:
+		b[String(k)] = bonds[k]
+	return {"runs_started": runs_started, "runs_won": runs_won, "bonds": b, "tips_seen": Array(tips_seen),
+		"seen_chats": Array(seen_chats), "heart3_done": heart3_done.map(func(x: StringName) -> String: return String(x))}
+
+
+static func from_dict(d: Dictionary) -> Profile:
+	var p := Profile.new()
+	p.runs_started = int(d.get("runs_started", 0))
+	p.runs_won = int(d.get("runs_won", 0))
+	p.tips_seen = PackedStringArray(d.get("tips_seen", []))
+	p.seen_chats = PackedStringArray(d.get("seen_chats", []))
+	for x: Variant in d.get("heart3_done", []):
+		p.heart3_done.append(StringName(str(x)))
+	var b: Dictionary = d.get("bonds", {})
+	for k: Variant in b:
+		p.bonds[StringName(str(k))] = int(b[k])
+	return p
+
+
+static func load_or_new(path: String = PATH) -> Profile:
+	return from_dict(SaveSystem.read(path))
+
+
+func save(path: String = PATH) -> bool:
+	return SaveSystem.write(path, to_dict())

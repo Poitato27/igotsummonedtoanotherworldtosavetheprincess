@@ -20,6 +20,8 @@ const TWICE_WINDOW: float = 0.5
 ## Set by the start menu before the scene changes.
 static var pending_options: NightOptions
 static var continue_save: bool = false
+## A night already rebuilt by a run load (RunFlow.continue_run).
+static var pending_state: NightState
 ## Tests turn this off so they never touch the player's save.
 static var saving: bool = true
 
@@ -91,7 +93,17 @@ func _ready() -> void:
 	settings.apply_audio()
 	speed = settings.fight_speed
 	_build_hud()
+	add_child(NightSounds.new(self))
 	Input.joy_connection_changed.connect(_on_joy_changed)
+	if pending_state != null:
+		_use_state(pending_state)
+		pending_state = null
+		if state.pending_fight:
+			_flash("The game closed during this fight. It plays again from the start.")
+			_start_fight()
+		else:
+			_enter_prep()
+		return
 	if continue_save:
 		continue_save = false
 		var save: Dictionary = SaveSystem.read(SaveSystem.RUN_PATH)
@@ -115,7 +127,7 @@ func _ready() -> void:
 # ================================================================ night flow
 
 func _new_night(o: NightOptions) -> void:
-	if o.run_seed == 1:
+	if o.run_seed == 1 and not RunFlow.active():
 		o.run_seed = int(Time.get_unix_time_from_system()) & 0x7FFFFFFF
 	if not o.tutorial:
 		o.auto_place = settings.auto_place
@@ -179,6 +191,15 @@ func _start_fight() -> void:
 func _end_fight() -> void:
 	_clock()
 	state.finish_fight(sim.result)
+	if RunFlow.active() and sim.result.won():
+		var n: int = state.results.size()
+		var now: Dictionary = RunFlow.run.night_bond(state, n)
+		var before: Dictionary = RunFlow.run.night_bond(state, n - 1)
+		var gains: Dictionary = {}
+		for id: Variant in now:
+			if int(now[id]) > int(before.get(id, 0)):
+				gains[id] = int(now[id]) - int(before.get(id, 0))
+		board.add_bond_marks(gains)
 	_save()
 	mode = Mode.RESULT
 	_result_left = RESULT_SECONDS
@@ -201,12 +222,18 @@ func _after_result() -> void:
 func _enter_night_end() -> void:
 	mode = Mode.NIGHT_END
 	_write_playtest_log()
-	SaveSystem.clear_run()
+	if RunFlow.active():
+		RunFlow.night_over(state)
+	else:
+		SaveSystem.clear_run()
 	_refresh_hud()
 
 
 func _save() -> void:
 	if not saving or tutorial != null:
+		return
+	if RunFlow.active():
+		RunFlow.save_night(state)
 		return
 	SaveSystem.write(SaveSystem.RUN_PATH, SaveSystem.make_save(content, state))
 
@@ -415,6 +442,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				if not _tutor_next():
 					_enter_prep()
 		Mode.NIGHT_END:
+			if RunFlow.active():
+				if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
+					get_tree().change_scene_to_file(RunFlow.next_scene())
+				elif event.is_action_pressed(InputActions.CANCEL):
+					RunFlow.run = null
+					get_tree().change_scene_to_file("res://scenes/menus/start_menu.tscn")
+				return
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				var o: NightOptions = NightOptions.from_dict(state.start_options)
 				o.run_seed = 1
@@ -736,9 +770,9 @@ func _update_stage() -> void:
 	_stage_title.text = "Night %d" % state.night
 	_stage_info.text = _stage_text()
 	_stage_pips.queue_redraw()
-	_castle_bar.max_value = maxi(state.castle.castle_health, state.opts.castle_health)
+	_castle_bar.max_value = maxi(state.cfg.castle_health, state.opts.castle_health)
 	_castle_bar.value = state.castle.castle_health
-	(_castle_bar.get_node("Value") as Label).text = "%d / %d" % [state.castle.castle_health, state.opts.castle_health]
+	(_castle_bar.get_node("Value") as Label).text = "%d / %d" % [state.castle.castle_health, int(_castle_bar.max_value)]
 
 
 ## One pip per fight: won (green), lost (red), now (gold, pulsing), later (dark); the big fight is a skull.
@@ -867,8 +901,14 @@ func _refresh_hud() -> void:
 			_legend.text = _banner_hint.text
 		Mode.NIGHT_END:
 			var lines2: PackedStringArray = _night_end_banner().split("\n")
-			_set_banner(lines2[0].capitalize(), "[center]%s[/center]" % "\n".join(lines2.slice(1)).strip_edges(),
-				"%s Play this night again (new seed)   ·   %s Menu" % [_btn("A", "Space"), _btn("B", "Backspace")])
+			var hint: String = "%s Play this night again (new seed)   ·   %s Menu" % [_btn("A", "Space"), _btn("B", "Backspace")]
+			if RunFlow.active():
+				var last: bool = state.castle.is_fallen() or state.night >= RunState.NIGHTS
+				var relic: bool = not RunFlow.run.relic_choices.is_empty()
+				hint = "%s %s   ·   %s Quit to Menu" % [_btn("A", "Space"), "See the run" if last else ("Pick a relic" if relic else "Next Day"), _btn("B", "Backspace")]
+				if not last and not relic:
+					lines2.append("\nRun saved. Good place to stop.")
+			_set_banner(lines2[0].capitalize(), "[center]%s[/center]" % "\n".join(lines2.slice(1)).strip_edges(), hint)
 			_side.text = _night_end_text()
 			_legend.text = _banner_hint.text
 	if mode != Mode.RESULT:
@@ -1080,6 +1120,14 @@ func _unit_text(u: OwnedUnit) -> String:
 		txt += "\n\nSells for %dg" % u.paid
 	if u.is_partner:
 		txt += "\n\nShe stays every night. Always 3-cost stats."
+	if RunFlow.active():
+		var r: RunState = RunFlow.run
+		var pend: int = int(r.night_bond(state, state.results.size()).get(d.id, 0))
+		txt += "\n\n[color=#ff7099]Bond %s[/color]" % BondRules.bar_text(r.dcfg, d, r.bond_total(d.id) + pend)
+		if r.bond_this_run(d.id) + pend >= r.dcfg.bond_cap_per_run:
+			txt += " · Full for this run"
+		elif d.is_romance() and d.heart3_trait != null and BondRules.stage(r.dcfg, d, r.bond_total(d.id)) >= 2 and not r.heart3_done.has(d.id):
+			txt += "\n♥3 challenge: win with her and 3 other %s units" % d.heart3_trait.display_name
 	if _show_card:
 		for t: TraitData in d.traits():
 			txt += "\n\n%s: %s" % [t.display_name, t.text]
@@ -1165,7 +1213,7 @@ func _fight_side_text() -> String:
 				mine += 1
 			else:
 				threat += u.threat
-	return "Your units: %d\nEnemies left: %d\nLose = −%d castle health if this ends now" % [mine, sim.units.filter(func(u: CombatUnit) -> bool: return u.alive and u.side == CombatUnit.Team.ENEMY).size(), CastleState.loss_damage(state.night, threat, state.is_big_fight())]
+	return "Your units: %d\nEnemies left: %d\nLose = −%d castle health if this ends now" % [mine, sim.units.filter(func(u: CombatUnit) -> bool: return u.alive and u.side == CombatUnit.Team.ENEMY).size(), maxi(1, CastleState.loss_damage(state.night, threat, state.is_big_fight()) - state.castle.damage_less)]
 
 
 func _night_end_banner() -> String:

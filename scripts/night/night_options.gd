@@ -31,6 +31,26 @@ var forced_tonight: PackedStringArray = PackedStringArray()
 ## Fixed shops used in order before random shops (tutorial).
 var forced_shops: Array[PackedStringArray] = []
 
+# ---- From the day (M3)
+## Night pay added at the start of the night (GDD §3: 8, 13 or 18 with the Treasury). 0 in free nights.
+var night_pay: int = 0
+## Units Hired in the day (and Refugees): on tonight's bench at 1 star, sell for 0 (GDD §5).
+var hired: PackedStringArray = PackedStringArray()
+## Extra start mana for the partner in every fight (Rested, GDD §5). 0 = not Rested.
+var partner_start_mana: int = 0
+## Free rerolls at the start of the night (A Quiet Word).
+var free_rerolls: int = 0
+## Extra gold after fight 1 (A Quiet Word).
+var gold_after_fight_1: int = 0
+## Traitor in the Walls ignored and the coin came up bad: no free shop before the big fight.
+var no_shop_before_big_fight: bool = false
+## Relics you own (GDD §4): +% stats for all your units, start mana, and castle damage taken.
+var relic_stats: Dictionary = {}          # Stat.Kind (int) -> per mille
+var relic_start_mana: int = 0
+var relic_less_castle_damage: int = 0
+## Relic names, for the buff list.
+var relic_names: PackedStringArray = PackedStringArray()
+
 
 static func setup(index: int) -> NightOptions:
 	var o := NightOptions.new()
@@ -66,6 +86,11 @@ func to_dict() -> Dictionary:
 		"used_night_effects": used_night_effects.map(func(x: StringName) -> String: return String(x)),
 		"tutorial": tutorial, "forced_tonight": Array(forced_tonight),
 		"forced_shops": forced_shops.map(func(x: PackedStringArray) -> Array: return Array(x)),
+		"night_pay": night_pay, "hired": Array(hired), "partner_start_mana": partner_start_mana,
+		"free_rerolls": free_rerolls, "gold_after_fight_1": gold_after_fight_1,
+		"no_shop_before_big_fight": no_shop_before_big_fight,
+		"relic_stats": relic_stats, "relic_start_mana": relic_start_mana,
+		"relic_less_castle_damage": relic_less_castle_damage, "relic_names": Array(relic_names),
 	}
 
 
@@ -89,4 +114,16 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.forced_tonight = PackedStringArray(d.get("forced_tonight", []))
 	for x: Variant in d.get("forced_shops", []):
 		o.forced_shops.append(PackedStringArray(x as Array))
+	o.night_pay = int(d.get("night_pay", 0))
+	o.hired = PackedStringArray(d.get("hired", []))
+	o.partner_start_mana = int(d.get("partner_start_mana", 0))
+	o.free_rerolls = int(d.get("free_rerolls", 0))
+	o.gold_after_fight_1 = int(d.get("gold_after_fight_1", 0))
+	o.no_shop_before_big_fight = bool(d.get("no_shop_before_big_fight", false))
+	var rs: Dictionary = d.get("relic_stats", {})
+	for k: Variant in rs:
+		o.relic_stats[int(k)] = int(rs[k])
+	o.relic_start_mana = int(d.get("relic_start_mana", 0))
+	o.relic_less_castle_damage = int(d.get("relic_less_castle_damage", 0))
+	o.relic_names = PackedStringArray(d.get("relic_names", []))
 	return o

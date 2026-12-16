@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DayContent" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/day_content.gd" id="1_dc"]
+[ext_resource type="Resource" path="res://data/day/day_config.tres" id="2_cfg"]
+[ext_resource type="Resource" path="res://data/day/run_features.tres" id="3_rf"]
+[ext_resource type="Script" path="res://scripts/data/building_data.gd" id="14_bs"]
+[ext_resource type="Script" path="res://scripts/data/day_event_data.gd" id="15_es"]
+[ext_resource type="Resource" path="res://data/day/buildings/treasury.tres" id="4_b1"]
+[ext_resource type="Resource" path="res://data/day/buildings/barracks.tres" id="5_b2"]
+[ext_resource type="Resource" path="res://data/day/buildings/chapel.tres" id="6_b3"]
+[ext_resource type="Resource" path="res://data/day/buildings/market.tres" id="7_b4"]
+[ext_resource type="Resource" path="res://data/day/events/travelling_merchant.tres" id="8_e1"]
+[ext_resource type="Resource" path="res://data/day/events/refugees.tres" id="9_e2"]
+[ext_resource type="Resource" path="res://data/day/events/traitor_in_the_walls.tres" id="10_e3"]
+[ext_resource type="Resource" path="res://data/day/events/envoy.tres" id="11_e4"]
+[ext_resource type="Resource" path="res://data/day/events/a_quiet_word.tres" id="12_e5"]
+[ext_resource type="Resource" path="res://data/day/events/an_old_friend.tres" id="13_e6"]
+
+[ext_resource type="Script" path="res://scripts/data/relic_data.gd" id="16_rs"]
+[ext_resource type="Resource" path="res://data/day/relics/battle_standard.tres" id="17_r1"]
+[ext_resource type="Resource" path="res://data/day/relics/whetstones.tres" id="18_r2"]
+[ext_resource type="Resource" path="res://data/day/relics/mana_crystals.tres" id="19_r3"]
+[ext_resource type="Resource" path="res://data/day/relics/old_bell.tres" id="20_r4"]
+
+[resource]
+script = ExtResource("1_dc")
+config = ExtResource("2_cfg")
+features = ExtResource("3_rf")
+buildings = Array[ExtResource("14_bs")]([ExtResource("4_b1"), ExtResource("5_b2"), ExtResource("6_b3"), ExtResource("7_b4")])
+events = Array[ExtResource("15_es")]([ExtResource("8_e1"), ExtResource("9_e2"), ExtResource("10_e3"), ExtResource("11_e4"), ExtResource("12_e5"), ExtResource("13_e6")])
+relics = Array[ExtResource("16_rs")]([ExtResource("17_r1"), ExtResource("18_r2"), ExtResource("19_r3"), ExtResource("20_r4")])

@@ -8,7 +8,12 @@ cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 EXPECTED="$(tr -d '[:space:]' < tests/EXPECTED_TESTS)"
 
-"$GODOT" --headless --path . --import > /dev/null 2>&1
+# The first import of a fresh checkout sometimes crashes on CI (Godot aborts mid-import and the
+# audio files stay unimported). Godot picks up where it left off, so try again a few times.
+for try in 1 2 3; do
+  if "$GODOT" --headless --path . --import > /dev/null 2>&1; then break; fi
+  echo "Import try $try crashed, trying again"
+done
 out="$("$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json 2>&1)"
 code=$?
 echo "$out"

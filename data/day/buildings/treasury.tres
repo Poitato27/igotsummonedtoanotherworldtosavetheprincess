@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/building_data.gd" id="1_bld"]
+
+[resource]
+script = ExtResource("1_bld")
+id = &"treasury"
+display_name = "Treasury"
+prices = PackedInt32Array(10, 14)
+effect = 0
+values = PackedInt32Array(13, 18)
+level_text = PackedStringArray("Tonight: +5 more night pay (8 → 13)", "Tonight: +5 more night pay (13 → 18)")
+needs_unlock = false
+icon = "gold"
