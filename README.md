@@ -11,6 +11,7 @@ The design source of truth is the GDD (kept outside this repo for now).
 Open `project.godot` in **Godot 4.8** and press F5. The start menu opens on a 3D board. Pick
 **Tutorial (start here)** for a guided first night, or **Play a night**.
 
+- **A full run** (New run): the day shop, buildings, events and bond between nights: **[docs/m3/README.md](docs/m3/README.md)**.
 - The 3D board, unit models, the UI and the tutorial: **[docs/playable/README.md](docs/playable/README.md)**.
 - Shop, night flow, saves, Settings and controls: [docs/m2a/README.md](docs/m2a/README.md).
 - The fight rules: [docs/m1/README.md](docs/m1/README.md).
@@ -39,15 +40,17 @@ art/                  shipped images (+ provenance.json), fonts, UI icons (ui/dr
 audio/                voice lines (vo/), music, sfx, ambience
 project.godot         Godot 4.8 project (main scene: scenes/menus/start_menu.tscn)
 data/                 game data as .tres Resources (units, traits, enemies, EconomyConfig)
-scenes/               screens (menus/: start menu + Settings, night/: the night screen, 3D board, shop bar, tutorial)
+scenes/               screens (menus/: start menu + Settings, night/: the night screen, 3D board, shop bar, tutorial,
+                      day/: the day screen and the 3D castle)
 scripts/              game code: core/ (RNG, hex grid, input), data/, combat/ (headless CombatSim),
-                      night/ (waves, prep), presentation/ (UI theme, unit models, portraits)
+                      night/ (waves, prep), day/ (run, day shop, bonds, saves), presentation/ (UI theme, unit models, portraits)
 tests/                GUT tests, sims, run_tests.sh
 addons/gut/           GUT 9.7.1 test framework
 tools/                asset pipelines (not exported)
 docs/pipelines/       how to make every kind of asset
 docs/m1/              the fight prototype: how to play, choices, GDD text to update
 docs/m2a/             one full night with the shop: how to play, shop math, GDD text to update
+docs/m3/              the day and the full run: how to play, choices, GDD text to update
 docs/playable/        3D board, real UI and the tutorial: what is new, choices, GDD text
 pipeline.toml         where the local tools are
 ```

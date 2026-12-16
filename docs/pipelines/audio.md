@@ -47,8 +47,8 @@ they are stand-ins: the real music should come from the ACE-Step pipeline below.
     (`swing`, `arrow_shot` for archers, `magic_shot` for mages/clerics), hit (`hit_heavy` at 150+ damage),
     `cast`, `heal`, `shield`, deaths.
   - Result: `win` or `lose`, `gold` on a win. Midnight Bonus: `level_up`. Night end: `night_won` / `night_lost`.
-  - The `day` music and `amb_day` wait for the day screen (castle, M2b and later): call
-    `Audio.music("day")` and `Audio.ambience("amb_day")` in its `_ready`.
+  - Day screen: `day` music + `amb_day`; `buy` on a buy, `sell` on undo, `ui_error` on a refused buy,
+    `ui_move` / `ui_open` for the cursor and tabs, `ui_confirm` on an event answer.
 - **Check the hooks without listening:** `godot --headless --fixed-fps 60 --path . -s tools/dev/sound_trace.gd`
   plays the tutorial night by script and prints every sound that starts.
 

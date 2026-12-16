@@ -62,7 +62,7 @@ func test_every_id_the_code_plays_exists() -> void:
 
 
 func test_sim_and_rules_never_touch_audio() -> void:
-	for dir: String in ["res://scripts/combat/", "res://scripts/night/", "res://scripts/core/"]:
+	for dir: String in ["res://scripts/combat/", "res://scripts/night/", "res://scripts/core/", "res://scripts/day/"]:
 		for f: String in DirAccess.get_files_at(dir):
 			if not f.ends_with(".gd"):
 				continue
