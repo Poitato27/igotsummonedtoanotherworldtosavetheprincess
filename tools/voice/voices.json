@@ -11,7 +11,7 @@
   "flustered": "Delivery: flustered and a little shy, a short laugh, words tumbling slightly.",
   "menace": "Delivery: cold, slow, quiet menace, long pauses, never raising the voice."
  },
- "_names": ["Crown", "Crowns", "Royal Guard", "Order of the Flame", "Knight-Commander", "Court Mage", "Captain"],
+ "_names": ["Royal Guard", "Order of the Flame", "Knight-Commander", "Court Mage", "Captain"],
  "KNIGHT_COMMANDER": {
   "age": 34,
   "instruct": "Adult woman, 34 years old, knight-commander of a royal castle guard. Clear low mezzo-soprano, steady and composed, precise diction, quiet authority, warmth and dry humour underneath the discipline. Neutral English accent.",

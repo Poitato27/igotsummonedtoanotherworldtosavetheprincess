@@ -50,7 +50,7 @@ plus blink and mouth frames".
   shipped image is promoted with a 6-question hand review (adult reading, no child-coded items, content rules,
   no real likeness, anatomy, style); a check fails the build on any unreviewed image in `art/`. Never use
   real-person LoRAs or voices.
-- **Readability:** UI text ≥ 12 px at 1280×800. Gold and Crowns use different icon shapes. Structure HP shows as
+- **Readability:** UI text ≥ 12 px at 1280×800. Structure HP shows as
   segmented bars on the structure; castle HP is a fixed banner. Board tokens carry star pips, a trophy/Vow pip
   and a cost-coloured ring, so readability never depends on portrait detail at token size.
 
