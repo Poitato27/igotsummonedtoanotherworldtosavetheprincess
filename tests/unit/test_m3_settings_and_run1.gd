@@ -203,7 +203,8 @@ func test_run_1_night_1_is_locked() -> void:
 	assert_eq(", ".join(got), LOCKED_RUN1)
 
 
-const LOCKED_RUN1: String = "knight_commander=04ed0ff4d856, court_mage=e2b0d240714d, merc_captain=da55ddd0d8fb, royal_physician=34e9d1ab7f51, flame_spellblade=f5b8ad7d8c0b, gate_warden=35f8458ee3aa, wildfire_scout=b6d6167309f7, winter_duchess=b1344bb58d67"
+# Updated 16 Dec after M2b (new enemy budget, 11 copies of 1-cost units).
+const LOCKED_RUN1: String = "knight_commander=06bc5d217cfe, court_mage=fe7be01994f2, merc_captain=bd222786c074, royal_physician=4e1bb32368e9, flame_spellblade=ffc1ee5fc871, gate_warden=62f2345e335f, wildfire_scout=2da0a78bd972, winter_duchess=b2787e23d429"
 
 
 func test_later_runs_use_their_own_seed() -> void:

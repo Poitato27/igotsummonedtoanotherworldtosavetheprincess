@@ -36,3 +36,7 @@ jobs:
       - name: Sim speed gate
         run: |
           "$GODOT" --headless --path . --script res://tests/sim/speed_gate.gd -- fights=200
+      - name: Smoke sim (200 bot runs, every 5th replayed)
+        timeout-minutes: 15
+        run: |
+          "$GODOT" --headless --path . --script res://tests/sim/run_sim.gd -- mode=smoke runs=200
