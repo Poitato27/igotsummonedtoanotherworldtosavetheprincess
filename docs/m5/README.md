@@ -104,3 +104,33 @@ Tests: `tests/unit/test_m5_run_end.gd`.
 
 ![Start menu](img/1_start_menu.png) ![Unlocks](img/2_unlocks_page.png)
 ![Run end](img/3_run_end.png) ![More](img/4_run_end_more.png)
+
+## D44 difficulty check (B2 full runs, run 3, 600 runs each)
+
+`tools/sim/run_parts.sh <name> 4 mode=full bot=B2 runs=600 [level=1-5 | easy=1] [unlocks=0]`, then
+`python3 tools/sim/d44_report.py`. Data in `docs/m5/data/`. The level rows ran before "6 traits a night".
+
+| Setup | Runs | Runs won | Fights won | Bosses beaten | Nights played |
+|---|---|---|---|---|---|
+| Normal, 18 starters only (`unlocks=0`) | 600 | 58.0% | 84.9% | 63.8% | 3.72 |
+| Normal, all unlocks, 6 traits a night | 600 | 26.7% | 74.9% | 50.5% | 3.35 |
+| Easy, all unlocks | 600 | 28.5% | 69.5% | 37.4% | 3.62 |
+| Normal, all unlocks | 600 | 18.7% | 72.4% | 42.1% | 3.23 |
+| Level 1 | 600 | 12.5% | 65.3% | 39.1% | 2.94 |
+| Level 2 | 600 | 11.3% | 66.3% | 41.4% | 2.82 |
+| Level 3 | 600 | 4.0% | 57.5% | 33.2% | 2.55 |
+| Level 4 | 600 | 3.8% | 57.3% | 33.2% | 2.54 |
+| Level 5 | 600 | 2.5% | 57.3% | 32.5% | 2.54 |
+
+- Each level is harder than the one below (D44 shape holds). Level 3 (+10% enemy health) is the big step.
+- **Found:** with all 10 unlock units open, B2 wins 19% of runs instead of 58%. Tonight still has 17
+  units, so about 5 starters drop out each night and every trait gets thinner. Not the cause (tested,
+  each ~same): Rogue jump off (19.3%), all 28 units every night (17.5%), Elven/Rogue values much higher
+  (28% with 6 traits), 5 traits a night (27.3%).
+- **Fix shipped:** "6 traits a night" (`EconomyConfig.tonight_traits`): once your units have more than 6
+  traits, each night keeps 6 (partner's, her Heart 3 trait and the buffed trait first, the rest at
+  random) and picks units with only those traits. 18.7% -> 26.7%. With only the 18 starters nothing
+  changes (no extra random draw, locked hashes the same).
+- **Still open (balance):** all-unlocks runs are about 30 points below the D8 target. Next step: a
+  forced-unit sim (B2 forced to keep each unlock unit) to find which units pull runs down, then tune
+  their numbers, or scale the enemy budget by how many units are unlocked.

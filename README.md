@@ -13,6 +13,7 @@ Open `project.godot` in **Godot 4.8** and press F5. The start menu opens on a 3D
 
 - **A full run** (New run): the day shop, buildings, events and bond between nights: **[docs/m3/README.md](docs/m3/README.md)**.
 - Bosses, the final boss retry, Bounty, 8 relics and the full-run balance tests: **[docs/m4/README.md](docs/m4/README.md)**.
+- Partner perks, Heart 5, Gallery pages and outfits, Adult content setting, real 3D unit models: **[docs/m6/README.md](docs/m6/README.md)**.
 - The 3D board, unit models, the UI and the tutorial: **[docs/playable/README.md](docs/playable/README.md)**.
 - Shop, night flow, saves, Settings and controls: [docs/m2a/README.md](docs/m2a/README.md).
 - Test bots, the run sim and the big test runs (balance results): [docs/m2b/README.md](docs/m2b/README.md).
@@ -56,6 +57,7 @@ docs/m1/              the fight prototype: how to play, choices, GDD text to upd
 docs/m2a/             one full night with the shop: how to play, shop math, GDD text to update
 docs/m3/              the day and the full run: how to play, choices, GDD text to update
 docs/m4/              bosses, retry, Bounty, relics, full-run sim results (+ raw CSVs), GDD text
+docs/m6/              romance and bonds for the first 5 options, real unit models, GDD text
 docs/playable/        3D board, real UI and the tutorial: what is new, choices, GDD text
 docs/m2b/             bots, run sim, big test run results (+ raw CSVs), GDD text
 pipeline.toml         where the local tools are

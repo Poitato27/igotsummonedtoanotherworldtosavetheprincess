@@ -31,3 +31,9 @@
 > - Your first win opens Level 1. Beating a level with any partner opens the next one.
 > - Easy doesn't count as a win for "best level", and doesn't open levels.
 > - Fortified's +10 castle health adds on top of Easy (70) or Level 2+ (45).
+
+## §4 Tonight's units (add)
+
+> - Once unlocks bring more than 6 traits, each night uses 6 of them: your partner's traits, her Heart 3
+>   trait and the buffed trait, plus random ones. Tonight's 18 units only have those traits (other units
+>   fill a cost tier only if it runs short).

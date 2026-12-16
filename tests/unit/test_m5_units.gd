@@ -116,3 +116,24 @@ func test_dodge_and_crit_change_damage() -> void:
 	taken_with = with.result.enemy_damage
 	taken_without = without.result.enemy_damage
 	assert_lt(taken_with, taken_without, "Elven 4 (25%) dodges attacks")
+
+
+func test_tonights_traits() -> void:
+	var cs: ContentSet = load("res://data/run1_content.tres")
+	var isolde: UnitData = cs.unit_by_id(&"knight_commander")
+	var rng := Pcg32.new(5, 1)
+	assert_true(TonightsUnits.tonight_trait_set(cs.config, cs.units, isolde, &"", rng).is_empty(), "18 starters: all traits, no draw")
+	var all: Array[UnitData] = cs.pool(PackedStringArray(cs.unlock_units.map(func(u: UnitData) -> String: return String(u.id))))
+	for seed: int in range(1, 30):
+		var kept: Dictionary[StringName, bool] = TonightsUnits.tonight_trait_set(cs.config, all, isolde, &"mage", Pcg32.new(seed, 1))
+		assert_eq(kept.size(), cs.config.tonight_traits)
+		for t: TraitData in isolde.traits():
+			assert_true(kept.has(t.id), "partner trait kept")
+		assert_true(kept.has(&"mage"), "buffed trait kept")
+		var o := NightOptions.new()
+		o.run_seed = seed
+		o.night = 2
+		o.run_number = 3
+		o.unlocked_units = PackedStringArray(cs.unlock_units.map(func(u: UnitData) -> String: return String(u.id)))
+		var ns := NightState.new(cs, o)
+		assert_eq(ns.tonight.size(), 17, "still 17 units tonight")

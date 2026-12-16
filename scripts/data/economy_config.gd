@@ -100,6 +100,9 @@ extends Resource
 @export var copies_by_cost: PackedInt32Array = PackedInt32Array([10, 15, 12, 10, 9])
 ## Tonight's units by cost 1..5 (18 in all; 17 with a partner).
 @export var tonight_by_cost: PackedInt32Array = PackedInt32Array([5, 4, 4, 3, 2])
+## Tonight's traits (M5): when your units have more traits than this, each night uses only this many
+## (the partner's and the buffed trait always in), so traits stay as full as with the 18 starters. 0 = off.
+@export var tonight_traits: int = 6
 ## Shop odds in % for cost 1..5, one row per level 3..8 (levels 1-2 use the level-3 row).
 @export var shop_odds: Array[PackedInt32Array] = [
 	PackedInt32Array([75, 25, 0, 0, 0]),

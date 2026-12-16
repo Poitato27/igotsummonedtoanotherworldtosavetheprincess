@@ -234,18 +234,20 @@ static func pick_relics(run: RunState) -> void:
 
 ## A full run (GDD §3): days between nights, relics after nights 1-3, bosses on nights 2 and 4, the
 ## final-boss retry. plan = -1: a day plan from the seed. bounty: 0 never, 1 always, 2 at castle 25+. Returns a summary like play_run.
-static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0, force_perk: StringName = &"", all_open: bool = false) -> Dictionary:
+static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0, level: int = 0, easy: bool = false, unlocks: bool = true, force_perk: StringName = &"") -> Dictionary:
 	var profile := Profile.new()
 	profile.runs_started = run_number - 1
 	var p: StringName = partner if partner != &"" else random_partner(cs, run_seed)
 	var run: RunState = RunState.start(cs, dc, profile, p, run_seed)
-	# A run-N player with nothing bought: the unlockable units, relics and buildings stay closed (only the
-	# free picks after run 1 are open), like a real profile at that run (M5). all_open = the "all on" grid.
-	if not all_open:
+	if not unlocks:
+		# A run-N player with nothing bought: the unlockable units, relics and buildings stay closed; only the
+		# free units after run 1 are open from run 2 on.
 		var meta: MetaContent = load("res://data/meta/meta_content.tres")
 		if run_number >= 2:
-			profile.free_units.append_array(meta.free_after_run_1)   # given after run 1
+			profile.free_units.append_array(meta.free_after_run_1)
 		run.closed = MetaRules.closed_for(meta, profile)
+	if level > 0 or easy:
+		MetaRules.set_difficulty(load("res://data/meta/meta_content.tres"), run, level, easy)   # D44
 	var bot: Bot = Bot.make(kind, run_seed)
 	var dp: DayPlan = (plan if plan >= 0 else Pcg32.new(run_seed, SIM_STREAM + 2).bounded(6)) as DayPlan
 	var fight_wins: Array = []
