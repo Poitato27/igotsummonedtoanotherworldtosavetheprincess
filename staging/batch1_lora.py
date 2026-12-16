@@ -19,12 +19,14 @@ LOG = Path(r"E:\AI\out\princess\_batch1.log")
 
 PICKS: dict[str, int] = {
     # id: seed of the picked character_concept image
+    "knight_commander": 700003,   # Jorn's pick (16 Dec)
     "court_mage": 701010,
     "merc_captain": 702003,
     "royal_physician": 703002,
     "flame_spellblade": 704004,
     "gate_warden": 705003,
     "wildfire_scout": 706009,
+    "winter_duchess": 707003,     # Jorn's pick (16 Dec)
 }
 
 
@@ -48,4 +50,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 

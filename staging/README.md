@@ -57,3 +57,5 @@ To resume (start ComfyUI first):
 
 Then pick designs for Isolde and Astrid, add them to PICKS in batch1_lora.py and run those two.
 LoRA picks in batch1_lora.py are Claude's provisional picks, not Jorn's.
+
+Jorn's design picks (16 Dec): Isolde = knight_commander_700003.png, Astrid = winter_duchess_707003.png. Both are in PICKS.
