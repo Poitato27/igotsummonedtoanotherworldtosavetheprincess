@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1_ui05h"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="2_oes1k"]
+
+[resource]
+script = ExtResource("2_oes1k")
+id = &"hunter"
+display_name = "Hunter"
+cost = 2
+role = 2
+is_enemy = true
+color = Color(0.65882355, 0.4392157, 0.24705882, 1)
+short_name = "Hu"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_type_data.gd" id="1_tklnk"]
+
+[resource]
+script = ExtResource("1_tklnk")
+id = &"shieldwall"
+display_name = "Shieldwall"
+style = "A tough front line that holds its ground."
+counter_tags = Array[StringName]([&"mage", &"order_of_the_flame"])
+armor_bonus = 10
+color = Color(0.5411765, 0.5411765, 0.5411765, 1)

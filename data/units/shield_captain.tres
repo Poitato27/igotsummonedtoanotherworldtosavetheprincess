@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_rasgn"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_qxnfo"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_bx3w2"]
+[ext_resource type="Resource" path="res://data/traits/knight.tres" id="4_kbf5t"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="5_74fhw"]
+
+[sub_resource type="Resource" id="Resource_4m1rf"]
+script = ExtResource("1_rasgn")
+kind = 10
+radius = 1
+
+[sub_resource type="Resource" id="Resource_vjq0u"]
+script = ExtResource("1_rasgn")
+value = 120
+
+[sub_resource type="Resource" id="Resource_h68w8"]
+script = ExtResource("1_rasgn")
+kind = 3
+duration_ticks = 30
+
+[sub_resource type="Resource" id="Resource_bt12d"]
+script = ExtResource("2_qxnfo")
+display_name = "Shield Bash"
+text = "Hits enemies next to her for 120 damage and stuns them for 1.5 s."
+target = 1
+effects = Array[ExtResource("1_rasgn")]([SubResource("Resource_4m1rf"), SubResource("Resource_vjq0u"), SubResource("Resource_h68w8")])
+
+[resource]
+script = ExtResource("5_74fhw")
+id = &"shield_captain"
+display_name = "Shield Captain"
+cost = 3
+role = 1
+classes = Array[ExtResource("3_bx3w2")]([ExtResource("4_kbf5t")])
+ability = SubResource("Resource_bt12d")
+color = Color(0.2901961, 0.41568628, 0.59607846, 1)
+short_name = "SC"

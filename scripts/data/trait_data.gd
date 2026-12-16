@@ -1,0 +1,37 @@
+## A trait (class or origin). GDD §4: 8 traits; M1 uses Knight, Archer and Royal Guard.
+## Tier i turns on when the board has at least tiers[i] different units with this trait.
+class_name TraitData
+extends Resource
+
+enum Type { CLASS, ORIGIN }
+## Extra rules that are not a plain stat bonus.
+enum Special {
+	NONE,
+	ATTACK_SPEED_STACKS,        ## Archer: each attack gives +special_values[tier] per mille attack speed, max `max_stacks`.
+	NEXT_TO_ALLY_DAMAGE_CUT,    ## Royal Guard: next to another unit with this trait, take special_values[tier] per mille less damage.
+}
+
+@export var id: StringName = &""
+@export var display_name: String = ""
+@export var type: Type = Type.CLASS
+@export_multiline var text: String = ""
+## Night Effects buff/nerf this (GDD §4 trait table).
+@export var main_stat: Stat.Kind = Stat.Kind.NONE
+@export var tiers: PackedInt32Array = PackedInt32Array()
+## Bonus for units with this trait, one value per tier. Armor is flat; every other stat is per mille.
+@export var bonus_stat: Stat.Kind = Stat.Kind.NONE
+@export var bonus_values: PackedInt32Array = PackedInt32Array()
+@export var special: Special = Special.NONE
+@export var special_values: PackedInt32Array = PackedInt32Array()
+@export var max_stacks: int = 0
+## Placeholder look until the art pass.
+@export var color: Color = Color.WHITE
+
+
+## Highest tier reached with `count` different units (-1 = not active).
+func tier_for(count: int) -> int:
+	var t: int = -1
+	for i: int in tiers.size():
+		if count >= tiers[i]:
+			t = i
+	return t

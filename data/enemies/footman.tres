@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1_atj7u"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="2_v4i18"]
+
+[resource]
+script = ExtResource("2_v4i18")
+id = &"footman"
+display_name = "Footman"
+is_enemy = true
+color = Color(0.7019608, 0.37254903, 0.37254903, 1)
+short_name = "Ft"

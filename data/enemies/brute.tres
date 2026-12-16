@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1_fu46k"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="2_cb57j"]
+
+[resource]
+script = ExtResource("2_cb57j")
+id = &"brute"
+display_name = "Brute"
+cost = 2
+role = 1
+is_enemy = true
+color = Color(0.56078434, 0.24705882, 0.24705882, 1)
+short_name = "Br"
