@@ -18,6 +18,9 @@ static var profile: Profile
 static var saving: bool = true
 static var profile_path: String = Profile.PATH
 static var save_path: String = SAVE_PATH
+## Unlock Points the last finished run gave (the run-end screen shows them), and the free units it gave.
+static var last_points: int = 0
+static var last_free_units: Array[StringName] = []
 
 
 static func active() -> bool:
@@ -32,11 +35,29 @@ static func day_content() -> DayContent:
 	return load("res://data/day_content.tres")
 
 
+static func meta() -> MetaContent:
+	return load("res://data/meta/meta_content.tres")
+
+
+## Starting perks the start menu offers for the next run with this partner (GDD §6).
+static func open_starting_perks(p: Profile, partner: StringName, veteran: bool) -> Array[StartingPerkData]:
+	var dc: DayContent = day_content()
+	var next_run: int = dc.features.effective_run(p.runs_started + 1, veteran)
+	return MetaRules.open_starting_perks(meta(), p, content().unit_by_id(partner), dc.config, next_run >= dc.features.level_up_from)
+
+
 ## Starts a new run and returns the scene to open (night 1 on run 1, else day 1).
-static func new_run(partner: StringName, veteran: bool = false, seed: int = 0) -> String:
+static func new_run(partner: StringName, veteran: bool = false, seed: int = 0, perk: StringName = &"",
+		difficulty: int = 0, easy: bool = false) -> String:
 	profile = Profile.load_or_new(profile_path) if saving else Profile.new()
+	_quit_saved_run()
 	var s: int = seed if seed != 0 else int(Time.get_unix_time_from_system()) & 0x7FFFFFFF
 	run = RunState.start(content(), day_content(), profile, partner, s, veteran)
+	run.closed = MetaRules.closed_for(meta(), profile)
+	MetaRules.set_difficulty(meta(), run, mini(difficulty, MetaRules.max_open_difficulty(meta(), profile)), easy)
+	for p: StartingPerkData in open_starting_perks(profile, partner, veteran):
+		if p.id == perk:
+			run.set_starting_perk(p)
 	profile.runs_started += 1
 	_save_profile()
 	return _enter_phase()
@@ -109,6 +130,10 @@ static func night_over(ns: NightState) -> void:
 	run.write_bonds(profile)
 	if run.is_over() and run.won:
 		profile.runs_won += 1
+		MetaRules.record_win(profile, run)
+	if run.is_over():
+		_award_points(false)
+		run.arm_backups(profile)
 	_save_profile()
 	if run.is_over():
 		_save_run_end()
@@ -142,6 +167,10 @@ static func continue_run() -> String:
 	run = RunState.from_dict(cs, day_content(), d.get("run", {}))
 	profile = Profile.load_or_new(profile_path) if saving else Profile.new()
 	day = null
+	last_points = int(d.get("points", 0))
+	last_free_units.clear()
+	for x: Variant in d.get("free_units", []):
+		last_free_units.append(StringName(str(x)))
 	if run.phase == RunState.Phase.DAY:
 		day = DayState.restore(run, d.get("day", {}))
 		return DAY_SCENE
@@ -155,7 +184,30 @@ static func continue_run() -> String:
 
 
 static func _save_run_end() -> void:
-	_write({"version": VERSION, "run": run.to_dict(), "over": true})
+	_write({"version": VERSION, "run": run.to_dict(), "over": true, "points": last_points,
+		"free_units": last_free_units.map(func(x: StringName) -> String: return String(x))})
+
+
+## The run is over: Unlock Points (and on run 1 the 2 free units) go to the profile (GDD §6).
+static func _award_points(quit: bool) -> void:
+	var before: Array[StringName] = profile.free_units.duplicate()
+	last_points = MetaRules.finish_run(meta(), profile, run, quit)
+	last_free_units = profile.free_units.filter(func(x: StringName) -> bool: return not before.has(x))
+
+
+## Starting a new run while one is saved and not over: that run counts as a loss, with no floor (GDD §6).
+static func _quit_saved_run() -> void:
+	if not saving or not FileAccess.file_exists(save_path):
+		return
+	var d: Dictionary = SaveSystem.read(save_path)
+	if d.is_empty() or int(d.get("version", 0)) != VERSION or bool(d.get("over", false)):
+		return
+	var old: RunState = RunState.from_dict(content(), day_content(), d.get("run", {}))
+	var keep: RunState = run
+	run = old
+	_award_points(true)
+	run = keep
+	DirAccess.remove_absolute(save_path)
 
 
 static func _save_profile() -> void:

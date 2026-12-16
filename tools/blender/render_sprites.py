@@ -60,26 +60,35 @@ def srgb(hexstr: str) -> tuple[float, float, float]:
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)  # type: ignore[return-value]
 
 
+_MEMBERS: dict[str, list[str]] = {}
+
+
+def members(c: bpy.types.Collection) -> list[str]:
+    """Object names in a collection, read once before the first render. Iterating Collection.all_objects again
+    after a Freestyle render crashes Blender 4.5 (EXCEPTION_ACCESS_VIOLATION in rna_ViewLayer_objects_get)."""
+    if c.name not in _MEMBERS:
+        _MEMBERS[c.name] = [ob.name for ob in list(c.all_objects) if ob is not None]
+    return _MEMBERS[c.name]
+
+
+def _hide(c: bpy.types.Collection, hidden: bool) -> None:
+    c.hide_render = hidden
+    for name in members(c):
+        ob = bpy.data.objects.get(name)
+        if ob is not None:
+            ob.hide_render = hidden
+
+
 def set_visible(states: list[bpy.types.Collection], show: bpy.types.Collection | None) -> None:
     """Shows one state (or, with None, every state in `states`); every other state_* collection is hidden."""
     for c in [c for c in bpy.data.collections if c.name.startswith("state_")]:
         if c not in states:
-            c.hide_render = True
-            for ob in c.all_objects:
-                if ob is not None:
-                    ob.hide_render = True
+            _hide(c, True)
     for c in states:
-        on = c == show if show is not None else True
-        c.hide_render = not on
-        for ob in c.all_objects:
-            if ob is not None:
-                ob.hide_render = not on
+        _hide(c, not (c == show if show is not None else True))
     tpl = bpy.data.collections.get("template")
     if tpl:
-        tpl.hide_render = True
-        for ob in tpl.all_objects:
-            if ob is not None:
-                ob.hide_render = True
+        _hide(tpl, True)
 
 
 def visible_corners() -> list[Vector]:

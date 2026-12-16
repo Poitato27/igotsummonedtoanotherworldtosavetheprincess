@@ -63,6 +63,8 @@ var _modal_dim: ColorRect
 var _modal: PanelContainer
 var _modal_title: Label
 var _modal_body: RichTextLabel
+## Run-end screen: "More" open (Y).
+var _run_end_more: bool = false
 var _modal_opts: VBoxContainer
 var _modal_hint: Label
 var _msg_box: PanelContainer
@@ -195,7 +197,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		Stage.SHOP:
 			_shop_input(event)
 		Stage.RUN_END:
-			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
+			if event.is_action_pressed(InputActions.LOCK_SELL):
+				_run_end_more = not _run_end_more
+				Audio.play("ui_toggle")
+				_refresh()
+			elif event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				RunFlow.close_run()
 				get_tree().change_scene_to_file(MENU_SCENE)
 
@@ -897,17 +903,18 @@ func _refresh_modal() -> void:
 			_modal_hint.text = "%s Back" % a
 		Stage.RUN_END:
 			_modal_title.text = "Victory! Greywall stands." if run.won else "The castle fell"
-			_modal_body.text = _run_end_text()
-			_modal_hint.text = "%s Back to the menu" % a
+			_modal_body.text = run_end_more_text(run, RunFlow.profile) if _run_end_more else _run_end_text()
+			_modal_hint.text = "%s Back to the menu  ·  %s %s" % [a, _btn("Y", "F"), "Less" if _run_end_more else "More"]
 	_modal.reset_size()
 	var sz: Vector2 = _modal.get_combined_minimum_size()
 	_modal.position = Vector2(640.0 - sz.x * 0.5, 380.0 - sz.y * 0.5)
 
 
-## Run-end screen (GDD §6: max 5 rows; Unlock Points come in M5).
+## Run-end screen (GDD §6: max 5 rows).
 func _run_end_text() -> String:
 	var rows := PackedStringArray()
 	rows.append("[center][b]Nights survived %d/%d  ·  Fights won %d[/b][/center]" % [run.nights_survived, RunState.NIGHTS, run.fights_won])
+	rows.append("[center][color=#ffd76a]%s[/color][/center]" % points_row(run, RunFlow.last_points, RunFlow.last_free_units, RunFlow.profile))
 	var io: Vector2i = run.gold_in_out()
 	rows.append("[center]Gold in %d  ·  out %d[/center]" % [io.x, io.y])
 	var p: UnitData = run.content.unit_by_id(run.partner)
@@ -927,6 +934,91 @@ func _run_end_text() -> String:
 	if not top.is_empty():
 		rows.append("[center]Top bond: %s[/center]" % ", ".join(top))
 	return "\n".join(rows)
+
+
+## The run-end screen's "More" (GDD §6): best win with the partner, relics, the Heart 3 backup counter,
+## and the full gold log by night and day.
+static func run_end_more_text(r: RunState, profile: Profile) -> String:
+	var rows := PackedStringArray()
+	var p: UnitData = r.content.unit_by_id(r.partner)
+	var pname: String = p.first_name() if p != null else String(r.partner)
+	var mode: String = "Easy" if r.easy else ("Normal" if r.difficulty <= 0 else "Level %d" % r.difficulty)
+	var best: String = "no win yet"
+	if profile != null and profile.best_difficulty.has(r.partner):
+		best = Gallery.best_text(profile.best_difficulty[r.partner]).trim_prefix("Best win: ")
+	rows.append("This run: %s  ·  Best win with %s: %s" % [mode, pname, best])
+	if r.starting_perk != null:
+		rows.append("Starting perk: %s" % r.starting_perk.display_name)
+	var names := PackedStringArray()
+	for id: StringName in r.relics:
+		var rd: RelicData = r.day_content.relic(id)
+		names.append(rd.display_name if rd != null else String(id))
+	rows.append("Relics: %s" % (", ".join(names) if not names.is_empty() else "none"))
+	if r.backup_on:
+		rows.append("Heart 3 backup (%s): %s" % [pname, "done, she told you anyway" if r.heart3_done.has(r.partner) else "%d/%d wins with her on the board" % [mini(r.backup_wins, RunState.BACKUP_WINS), RunState.BACKUP_WINS]])
+	elif profile != null and p != null and profile.heart3_armed.has(p.id) and not profile.heart3_done.has(p.id):
+		rows.append("Heart 3 backup (%s): next run with her as partner, win 4 fights with her on the board" % pname)
+	rows.append("")
+	rows.append("[b]Gold[/b]")
+	rows.append_array(gold_log_lines(r))
+	return "\n".join(rows)
+
+
+## The gold log grouped by where it happened: "Night 1: fight +16, win +14, buy -30 (total +0)".
+static func gold_log_lines(r: RunState) -> PackedStringArray:
+	var order := PackedStringArray()
+	var by_where: Dictionary[String, Dictionary] = {}
+	var night_spent: int = 0
+	var day_spent: int = 0
+	var gin: int = 0
+	for e: Array in r.gold_log:
+		var where: String = str(e[2])
+		var amount: int = int(e[1])
+		if not by_where.has(where):
+			by_where[where] = {}
+			order.append(where)
+		var d: Dictionary = by_where[where]
+		d[str(e[0])] = int(d.get(str(e[0]), 0)) + amount
+		if amount >= 0:
+			gin += amount
+		elif where.begins_with("day"):
+			day_spent -= amount
+		else:
+			night_spent -= amount
+	var out := PackedStringArray()
+	out.append("Gold in %d  ·  Spent at night %d  ·  Spent in the day %d  ·  Left %d" % [gin, night_spent, day_spent, r.gold])
+	for where: String in order:
+		var parts := PackedStringArray()
+		var total: int = 0
+		for src: String in by_where[where]:
+			var v: int = by_where[where][src]
+			total += v
+			parts.append("%s %s%d" % [src, "+" if v >= 0 else "−", absi(v)])
+		out.append("%s: %s  (%s%d)" % [where.capitalize(), ", ".join(parts), "+" if total >= 0 else "−", absi(total)])
+	return out
+
+
+## The Unlock Points row: "+12 Unlock Points (you have 37)", and on run 1 the 2 units that join for good.
+static func points_row(r: RunState, pts: int, free_units: Array[StringName], profile: Profile) -> String:
+	var t: String = "+%d Unlock Points" % pts
+	if profile != null:
+		t += " (you have %d)" % profile.unlock_points
+		var meta: MetaContent = load("res://data/meta/meta_content.tres")
+		var next: UnlockData = null
+		for u: UnlockData in meta.unlocks:
+			if not MetaRules.has(profile, u) and (next == null or meta.price(u) < meta.price(next)):
+				next = u
+		if next != null:
+			var need: int = meta.price(next) - profile.unlock_points
+			t += "  ·  %s" % ("you can buy %s" % next.display_name if need <= 0 else "%d more for %s" % [need, next.display_name])
+	var names := PackedStringArray()
+	for id: StringName in free_units:
+		var u: UnitData = r.content.unit_by_id(id)
+		if u != null:
+			names.append(u.first_name())
+	if not names.is_empty():
+		t += "  ·  %s join the shop for good" % " and ".join(names)
+	return t
 
 
 # ================================================================ messages and tips

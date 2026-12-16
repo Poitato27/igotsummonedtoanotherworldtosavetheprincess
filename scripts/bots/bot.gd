@@ -64,7 +64,7 @@ func prep(ns: NightState) -> void:
 	if kind == Kind.ALL_IN:
 		_all_in(ns)
 	else:
-		if kind != Kind.B1 and ns.fight >= 2 and ns.can_level_up() and ns.gold >= ns.cfg.level_up_price:
+		if kind != Kind.B1 and ns.fight >= 2 and ns.can_level_up() and ns.gold >= ns.level_up_price():
 			ns.level_up()
 		_buy_round(ns)
 		var rolls: int = 0

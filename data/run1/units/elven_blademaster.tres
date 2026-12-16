@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_eff"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_abl"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_trt"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="4_unt"]
+[ext_resource type="Resource" path="res://data/run1/traits/elven.tres" id="5_org"]
+[ext_resource type="Resource" path="res://data/run1/traits/rogue.tres" id="6_cls"]
+
+[sub_resource type="Resource" id="Resource_e0"]
+script = ExtResource("1_eff")
+kind = 10
+radius = 1
+
+[sub_resource type="Resource" id="Resource_e1"]
+script = ExtResource("1_eff")
+value = 280
+
+[sub_resource type="Resource" id="Resource_ab"]
+script = ExtResource("2_abl")
+display_name = "Whirling Steel"
+text = "Hits enemies next to him for 280 damage."
+target = 1
+effects = Array[ExtResource("1_eff")]([SubResource("Resource_e0"), SubResource("Resource_e1")])
+
+[resource]
+script = ExtResource("4_unt")
+id = &"elven_blademaster"
+display_name = "Kaelen Ashgrove"
+cost = 3
+role = 4
+origin = ExtResource("5_org")
+classes = Array[ExtResource("3_trt")]([ExtResource("6_cls")])
+ability = SubResource("Resource_ab")
+color = Color(0.25, 0.45, 0.35, 1)
+short_name = "Ka"
+title = "Elven Blademaster"
+age = 45
+needs_unlock = true
