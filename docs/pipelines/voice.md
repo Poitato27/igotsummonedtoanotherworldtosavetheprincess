@@ -1,6 +1,6 @@
 # Voice lines
 
-Every companion bark and the antagonist's lines are voiced, locally, with **Qwen3-TTS 1.7B** (Apache 2.0, so
+Every partner short line and the enemy leader's lines are voiced, locally, with **Qwen3-TTS 1.7B** (Apache 2.0, so
 the audio can ship in a commercial game). This is Flagship's proven method (`tools/audio/vo` there: 3 speakers,
 hundreds of lines), adapted to companions with moods instead of a radio filter.
 
@@ -57,10 +57,13 @@ deleted.
 sentences. Spell numbers as words. Punctuation is direction: a comma is a small pause, an ellipsis a long one,
 an exclamation mark raises energy. Names the model mispronounces go in `say` ("Ser Aldric" -> "Sir All-drick").
 
-The line list is `bark_keys.toml`, from GDD §7: per companion 6 omen lines (her 5 eligible omens + generic),
-10 A Quiet Word, 3 An Old Friend, 4 night results, 2 run ends, 5 heart-ups, 4 Spend time = 34; the antagonist
-speaks before each boss and once after each companion's heart 3. `check.py --unwritten` fails until every key
-has text: the GDD's "every companion has every bark key" lint, for audio.
+The line list is `bark_keys.toml`, from GDD v1.5 §7: per romance option 28 lines in 3 sets by heart level
+(a = hearts 0-1, b = 2-3, c = 4-5): dawn 9, end of night 6, Hang Out 6, plus "the gate fell" 1, run end 2,
+A Quiet Word 2 and An Old Friend 2 (openers). The enemy leader (Lord Malgrave) speaks before each of the 3 bosses
+and once after each romance option's Heart 3. Every voiced line is max 12 words. Chats, Quiet Word worries and
+scenes are text and live in `writing/` (see [writing/README.md](../../writing/README.md)).
+`check.py --unwritten` fails until every key has text: the GDD's "every line in all 3 sets" check, for audio.
+`python tools/writing/check.py` checks the word limits of every line.
 
 ## Content pack lines
 

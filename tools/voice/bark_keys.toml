@@ -1,44 +1,53 @@
-# Every voiced line key the game asks for (GDD §7 "Voice"). check.py fails when a speaker lacks one,
-# which is the same rule as the GDD data lint "every companion has every bark key".
+# Every voiced line key the game asks for (GDD v1.5 §7 "Lines" and "Voice"). check.py fails when a speaker lacks one,
+# which is the same rule as the GDD data check "every shipped romance option has every line in all 3 sets".
 # scaffold.py adds missing rows (empty text) to lines.csv from this file, so writing starts from the full list.
-# {omen} expands to the speaker's eligible omens below plus "generic" (also played on a no-omen night).
+#
+# Per romance option: 28 voiced lines (GDD max 45, each max 12 words):
+#   dawn 9 (3 per set), end of night 6 (2 per set), Hang Out 6 (2 per set), the gate fell 1,
+#   run end 2 (won, lost), A Quiet Word 2 (openers), An Old Friend 2 (openers).
+# Sets by heart level: a = hearts 0-1, b = hearts 2-3, c = hearts 4-5. A line doesn't repeat until every line
+# of that kind in her set has played.
+# Text-only writing (chats, Quiet Word worries and replies, scenes) lives in writing/, not here.
 
 [companion]
-speakers = ["KNIGHT_COMMANDER", "COURT_MAGE", "MERC_CAPTAIN"]
+speakers = [
+  "KNIGHT_COMMANDER", "COURT_MAGE", "MERC_CAPTAIN", "ROYAL_PHYSICIAN",
+  "FLAME_SPELLBLADE", "GATE_WARDEN", "WILDFIRE_SCOUT", "WINTER_DUCHESS",
+]
 keys = [
-  "omen_{omen}",
-  "quiet_word_01", "quiet_word_02", "quiet_word_03", "quiet_word_04", "quiet_word_05",
-  "quiet_word_06", "quiet_word_07", "quiet_word_08", "quiet_word_09", "quiet_word_10",
-  "old_friend_01", "old_friend_02", "old_friend_03",
-  "night_won", "night_won_close", "night_lost", "night_boss_won",
-  "run_won", "run_lost",
-  "heart_1", "heart_2", "heart_3", "heart_4", "heart_5",
-  "spend_time_1", "spend_time_2", "spend_time_3", "spend_time_4",
+  "dawn_a_1", "dawn_a_2", "dawn_a_3", "dawn_b_1", "dawn_b_2", "dawn_b_3", "dawn_c_1", "dawn_c_2", "dawn_c_3",
+  "night_end_a_1", "night_end_a_2", "night_end_b_1", "night_end_b_2", "night_end_c_1", "night_end_c_2",
+  "hang_out_a_1", "hang_out_a_2", "hang_out_b_1", "hang_out_b_2", "hang_out_c_1", "hang_out_c_2",
+  "gate_fell", "run_won", "run_lost",
+  "quiet_word_1", "quiet_word_2", "old_friend_1", "old_friend_2",
 ]
 
 [companion.context]
-omen = "Dawn card: her take on tonight's omen. Played when the omen is revealed."
-quiet_word = "A Quiet Word event: she raises a worry tied to tonight's omen."
-old_friend = "An Old Friend event."
-night_won = "Night result: night survived."
-night_won_close = "Night result: survived with the castle badly hurt."
-night_lost = "Night result: fights lost, castle took heavy damage."
-night_boss_won = "Night result: boss assault won with her on the board."
-run_won = "Run end: the siege is broken."
-run_lost = "Run end: the castle fell. Keeps all affection."
-heart = "Heart-up line, before the heart scene."
-spend_time = "Spend time (day ledger)."
+dawn_a = "Dawn line, hearts 0-1. Plays at dawn before the day shop."
+dawn_b = "Dawn line, hearts 2-3. Plays at dawn before the day shop."
+dawn_c = "Dawn line, hearts 4-5. Plays at dawn before the day shop."
+night_end_a = "End of night, hearts 0-1. After the night's last fight."
+night_end_b = "End of night, hearts 2-3. After the night's last fight."
+night_end_c = "End of night, hearts 4-5. After the night's last fight."
+hang_out_a = "Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+hang_out_b = "Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+hang_out_c = "Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+gate_fell = "The gate fell: the fight is lost right away. Shared by all sets."
+run_won = "Run end: the night 4 boss is beaten, the siege is broken."
+run_lost = "Run end: the castle fell. Keeps all bond."
+quiet_word = "A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+old_friend = "An Old Friend event opener: her old friend visits (writing/WORLD.md)."
 
-# Eligible omens per companion: the omens that never nerf one of her traits (GDD §4 omen table, §7).
-[omens]
-KNIGHT_COMMANDER = ["holy_vigil", "iron_rain", "the_king_rides_out", "elven_moon", "thunderstorm"]
-COURT_MAGE = ["fog_on_the_moor", "holy_vigil", "the_king_rides_out", "thunderstorm", "hunters_moon"]
-MERC_CAPTAIN = ["blood_moon", "holy_vigil", "iron_rain", "the_king_rides_out", "elven_moon"]
+[enemy_leader]
+speakers = ["ENEMY_LEADER"]
+keys = [
+  "boss_ram", "boss_hunter", "boss_final",
+  "heart3_KNIGHT_COMMANDER", "heart3_COURT_MAGE", "heart3_MERC_CAPTAIN", "heart3_ROYAL_PHYSICIAN",
+  "heart3_FLAME_SPELLBLADE", "heart3_GATE_WARDEN", "heart3_WILDFIRE_SCOUT", "heart3_WINTER_DUCHESS",
+]
 
-[antagonist]
-speakers = ["ANTAGONIST"]
-keys = ["boss_1", "boss_2", "boss_3", "heart3_KNIGHT_COMMANDER", "heart3_COURT_MAGE", "heart3_MERC_CAPTAIN"]
-
-[antagonist.context]
-boss = "Before each boss assault (one line)."
-heart3 = "Before the next boss after her heart 3 scene: references her personal stake."
+[enemy_leader.context]
+boss_ram = "Before the night 2 boss when it is Brannoc the Ram."
+boss_hunter = "Before the night 2 boss when it is Vex the Night Hunter."
+boss_final = "Before the night 4 boss: Lord Malgrave rides out himself."
+heart3 = "Before the next boss after her Heart 3: he taunts the castle about her. Can come later (GDD §11)."

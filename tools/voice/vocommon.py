@@ -1,8 +1,8 @@
 """Shared code for the voice tools: the line table, the key list, file paths and the audio post-pass.
 
 lines.csv (the script, edited by hand or in a spreadsheet; UTF-8, comma separated) has the columns
-  speaker   KNIGHT_COMMANDER, COURT_MAGE, MERC_CAPTAIN, ANTAGONIST (voices.json)
-  key       the bark key the game asks for (bark_keys.toml), e.g. omen_iron_rain, heart_3
+  speaker   one per romance option (KNIGHT_COMMANDER ... WINTER_DUCHESS) and ENEMY_LEADER (voices.json)
+  key       the bark key the game asks for (bark_keys.toml), e.g. dawn_a_1, gate_fell
   text      what the subtitle shows. Empty = not written yet (skipped by bake.py, reported by check.py)
   tone      calm, warm, teasing, determined, worried, triumphant, sad, flustered, menace (voices.json _tones)
   say       optional: how to say it when the spelling misleads the model (e.g. "Kay-lith" for a name)
@@ -68,15 +68,13 @@ def expected_keys() -> dict[str, list[tuple[str, str]]]:
     with open(KEYS, "rb") as f:
         k = tomllib.load(f)
     out: dict[str, list[tuple[str, str]]] = {}
-    for group in ("companion", "antagonist"):
+    for group in ("companion", "enemy_leader"):
         g = k[group]
         ctx: dict[str, str] = g.get("context", {})
         for sp in g["speakers"]:
             rows: list[tuple[str, str]] = []
             for key in g["keys"]:
-                keys = [key.replace("{omen}", o) for o in k["omens"][sp] + ["generic"]] if "{omen}" in key else [key]
-                for kk in keys:
-                    rows.append((kk, _context(ctx, kk)))
+                rows.append((key, _context(ctx, key)))
             out[sp] = rows
     return out
 
