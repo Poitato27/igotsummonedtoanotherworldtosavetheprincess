@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MidnightBonusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/midnight_bonus_data.gd" id="1_71xos"]
+
+[resource]
+script = ExtResource("1_71xos")
+id = &"health_boost"
+kind = 6
+value = 250
+giver = "Agnes Thorne"
+card_text = "Agnes says a prayer over your strongest. Your highest-cost unit gets +25% health tonight."

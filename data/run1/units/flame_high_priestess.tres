@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_8ho2h"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_d6bkj"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_hpkls"]
+[ext_resource type="Resource" path="res://data/run1/traits/cleric.tres" id="4_3vtht"]
+[ext_resource type="Resource" path="res://data/run1/traits/order_of_the_flame.tres" id="5_u82y5"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="6_bryn1"]
+
+[sub_resource type="Resource" id="Resource_rpjyg"]
+script = ExtResource("1_8ho2h")
+kind = 10
+radius = 1
+
+[sub_resource type="Resource" id="Resource_d5yw6"]
+script = ExtResource("1_8ho2h")
+kind = 1
+value = 350
+
+[sub_resource type="Resource" id="Resource_kh4yb"]
+script = ExtResource("2_d6bkj")
+display_name = "Sunrise"
+text = "Heals the most hurt ally and allies next to it for 350."
+target = 2
+effects = Array[ExtResource("1_8ho2h")]([SubResource("Resource_rpjyg"), SubResource("Resource_d5yw6")])
+
+[resource]
+script = ExtResource("6_bryn1")
+id = &"flame_high_priestess"
+display_name = "Celeste Morrow"
+cost = 5
+role = 5
+origin = ExtResource("5_u82y5")
+classes = Array[ExtResource("3_hpkls")]([ExtResource("4_3vtht")])
+ability = SubResource("Resource_kh4yb")
+color = Color(0.824902, 0.40764707, 0.26607844, 1)
+short_name = "Ce"
+title = "High Priestess of the Flame"
+age = 41

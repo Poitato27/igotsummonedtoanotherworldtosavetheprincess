@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="1_sgb56"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="2_euvs0"]
+
+[resource]
+script = ExtResource("2_euvs0")
+id = &"slinger"
+display_name = "Slinger"
+role = 2
+is_enemy = true
+color = Color(0.78431374, 0.56078434, 0.37254903, 1)
+short_name = "Sl"

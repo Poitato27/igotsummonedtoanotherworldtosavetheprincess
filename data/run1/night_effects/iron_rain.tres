@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NightEffectData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/night_effect_data.gd" id="1_rggcv"]
+
+[resource]
+script = ExtResource("1_rggcv")
+id = &"iron_rain"
+display_name = "Iron Rain"
+flavor = "Cold, heavy rain. Armor holds, but fires sputter out."
+buff_trait = &"knight"
+nerf_trait = &"order_of_the_flame"
+buff_text = "Knight +15% armor"
+nerf_text = "Order of the Flame -15% burn"

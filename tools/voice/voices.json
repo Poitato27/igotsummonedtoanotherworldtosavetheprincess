@@ -11,26 +11,74 @@
   "flustered": "Delivery: flustered and a little shy, a short laugh, words tumbling slightly.",
   "menace": "Delivery: cold, slow, quiet menace, long pauses, never raising the voice."
  },
- "_names": ["Royal Guard", "Order of the Flame", "Knight-Commander", "Court Mage", "Captain"],
+ "_names": [
+  "Greywall",
+  "Aldmere",
+  "Millbrook",
+  "Eastmarch",
+  "Malgrave",
+  "Isolde",
+  "Maren",
+  "Greta",
+  "Elodie",
+  "Seraphine",
+  "Sera",
+  "Wren",
+  "Kestrel",
+  "Kes",
+  "Astrid",
+  "Royal Guard",
+  "Order of the Flame"
+ ],
  "KNIGHT_COMMANDER": {
-  "age": 34,
-  "instruct": "Adult woman, 34 years old, knight-commander of a royal castle guard. Clear low mezzo-soprano, steady and composed, precise diction, quiet authority, warmth and dry humour underneath the discipline. Neutral English accent.",
-  "ref_text": "Hold the gate and keep your shields up. We've weathered worse nights than this one. When the sun comes up, I'll buy the first round.",
+  "age": 31,
+  "instruct": "Adult woman, 31 years old, knight-commander of a royal castle guard. Clear low mezzo-soprano, steady and composed, precise diction, quiet authority, warmth and dry humour underneath the discipline. Neutral English accent.",
+  "ref_text": "Hold the gate and keep your shields up. We have weathered worse nights than this one. When the sun comes up, I will bake the bread myself.",
   "tones": {}
  },
  "COURT_MAGE": {
-  "age": 29,
-  "instruct": "Adult woman, 29 years old, brilliant court mage of a fire order. Bright, quick, articulate alto voice, curious and witty, speaks fast when excited, slightly theatrical. Neutral English accent.",
-  "ref_text": "Fascinating. They brought siege ladders to a fire mage. Stand back a little, will you? I'd hate to singe that lovely tabard of yours.",
+  "age": 27,
+  "instruct": "Adult woman, 27 years old, brilliant court mage of a fire order. Bright, quick, articulate alto voice, curious and witty, speaks fast when excited, slightly theatrical. Neutral English accent.",
+  "ref_text": "Fascinating. They brought siege ladders to a fire mage. Stand back a little, will you? I would hate to singe that lovely tabard of yours.",
   "tones": {}
  },
  "MERC_CAPTAIN": {
-  "age": 38,
-  "instruct": "Adult woman, 38 years old, seasoned mercenary captain. Husky, relaxed, slightly rough voice, confident and blunt, laid-back drawl, laughs easily. Neutral English accent with a faint rural edge.",
-  "ref_text": "Coin's good, walls are thick, and the wine's not half bad. I've had worse contracts. Point me at whoever's knocking and I'll answer the door.",
+  "age": 33,
+  "instruct": "Adult woman, 33 years old, seasoned mercenary captain. Husky, relaxed, slightly rough voice, confident and blunt, laid-back drawl, laughs easily. Neutral English accent with a faint rural edge.",
+  "ref_text": "Coin's good, walls are thick, and the stew is not half bad. I have had worse contracts. Point me at whoever is knocking and I will answer the door.",
   "tones": {}
  },
- "ANTAGONIST": {
+ "ROYAL_PHYSICIAN": {
+  "age": 31,
+  "instruct": "Adult woman, 31 years old, royal physician who runs a castle sick hall. Soft, warm, low alto voice, calm and unhurried, gentle but firm, a hint of a smile, never flustered by blood. Neutral English accent.",
+  "ref_text": "Sit down and let me look at that. No, it is not just a scratch. You can save the castle after you eat something and sleep for six hours.",
+  "tones": {}
+ },
+ "FLAME_SPELLBLADE": {
+  "age": 27,
+  "instruct": "Adult woman, 27 years old, champion duelist of a fire order. Bright, confident, energetic mezzo-soprano, cocky and playful, quick laugh, loud when excited, sharp consonants. Neutral English accent.",
+  "ref_text": "Two hundred and twelve duels, and not one loss. Well, one. It does not count. Watch the north tower tonight, my lord. I plan to show off.",
+  "tones": {}
+ },
+ "GATE_WARDEN": {
+  "age": 29,
+  "instruct": "Adult woman, 29 years old, quiet castle gate warden. Soft, low, breathy alto voice, shy and careful, speaks slowly and a little hesitantly, gentle warmth, never loud. Neutral English accent.",
+  "ref_text": "The old doors creak at the third hinge. I oiled it again this morning. If you need me, I will be by the gate. I usually am.",
+  "tones": {}
+ },
+ "WILDFIRE_SCOUT": {
+  "age": 24,
+  "instruct": "Adult woman, 24 years old, forest scout and fire archer. Bright, lively, slightly raspy mezzo voice, teasing and playful, fast and breezy, often laughing mid-sentence. Neutral English accent with a light country lilt.",
+  "ref_text": "You live in a big stone box, my lord. Come out to the woods sometime. I promise the trees are friendlier than the walls. Mostly.",
+  "tones": {}
+ },
+ "WINTER_DUCHESS": {
+  "age": 34,
+  "instruct": "Adult woman, 34 years old, proud noble duchess and ice mage. Cool, clear, low mezzo-soprano, formal and exact, slow and measured, elegant, restrained warmth under the cold. Refined English accent.",
+  "ref_text": "Eastmarch has held through forty winters. Greywall will hold through four nights. I do not ask for thanks, my lord. Only that you keep your word.",
+  "tones": {}
+ },
+ "ENEMY_LEADER": {
   "age": 52,
   "instruct": "Man, 52 years old, the cold aristocratic warlord besieging the castle. Deep, smooth baritone, slow and deliberate, arrogant and precise, quiet menace, never shouts. Formal English accent.",
   "ref_text": "Your walls are old and your soldiers are tired. I can wait. Every night you hold, the dawn costs you a little more.",

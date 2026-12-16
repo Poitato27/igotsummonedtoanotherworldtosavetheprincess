@@ -1,0 +1,92 @@
+## How a night starts. Saved at the top of every run log, so a replay builds the exact same night.
+## M2a test setups (GDD §11): level 3 + 20 gold, level 4 + 30 gold, level 5 + 40 gold.
+class_name NightOptions
+extends RefCounted
+
+const ROLL: StringName = &"roll"
+const NONE: StringName = &"none"
+
+var run_seed: int = 1
+var night: int = 1
+## Run number: Level Up is off on run 1; Night Effect nerfs turn on at run 3 (GDD §3, §4).
+var run_number: int = 2
+var start_level: int = 3
+var start_gold: int = 20
+var castle_health: int = 40
+var partner: StringName = &"knight_commander"
+## A Night Effect id, ROLL (random, the normal game) or NONE.
+var night_effect: StringName = NONE
+## An enemy type id or ROLL.
+var enemy_type: StringName = ROLL
+## A setting, but it changes what happens, so it is part of the run (and the replay).
+var auto_place: bool = true
+## Midnight Bonus ids already used this run (they never repeat in a run).
+var used_midnight: Array[StringName] = []
+## Night Effect ids already used this run.
+var used_night_effects: Array[StringName] = []
+## Tutorial night: the guide runs (scenes/night/tutorial.gd).
+var tutorial: bool = false
+## Fixed tonight's units (tutorial); empty = picked as normal.
+var forced_tonight: PackedStringArray = PackedStringArray()
+## Fixed shops used in order before random shops (tutorial).
+var forced_shops: Array[PackedStringArray] = []
+
+
+static func setup(index: int) -> NightOptions:
+	var o := NightOptions.new()
+	match index:
+		0:
+			o.night = 1
+			o.start_level = 3
+			o.start_gold = 20
+			o.night_effect = NONE
+		1:
+			o.night = 2
+			o.start_level = 4
+			o.start_gold = 30
+			o.night_effect = &"iron_rain"
+		_:
+			o.night = 3
+			o.start_level = 5
+			o.start_gold = 40
+			o.night_effect = &"holy_night"
+	return o
+
+
+static func setup_name(index: int) -> String:
+	return ["Night 1 · level 3 · 20 gold", "Night 2 · level 4 · 30 gold", "Night 3 · level 5 · 40 gold"][clampi(index, 0, 2)]
+
+
+func to_dict() -> Dictionary:
+	return {
+		"run_seed": run_seed, "night": night, "run_number": run_number, "start_level": start_level,
+		"start_gold": start_gold, "castle_health": castle_health, "partner": String(partner),
+		"night_effect": String(night_effect), "enemy_type": String(enemy_type), "auto_place": auto_place,
+		"used_midnight": used_midnight.map(func(x: StringName) -> String: return String(x)),
+		"used_night_effects": used_night_effects.map(func(x: StringName) -> String: return String(x)),
+		"tutorial": tutorial, "forced_tonight": Array(forced_tonight),
+		"forced_shops": forced_shops.map(func(x: PackedStringArray) -> Array: return Array(x)),
+	}
+
+
+static func from_dict(d: Dictionary) -> NightOptions:
+	var o := NightOptions.new()
+	o.run_seed = int(d.get("run_seed", 1))
+	o.night = int(d.get("night", 1))
+	o.run_number = int(d.get("run_number", 2))
+	o.start_level = int(d.get("start_level", 3))
+	o.start_gold = int(d.get("start_gold", 20))
+	o.castle_health = int(d.get("castle_health", 40))
+	o.partner = StringName(str(d.get("partner", "knight_commander")))
+	o.night_effect = StringName(str(d.get("night_effect", "none")))
+	o.enemy_type = StringName(str(d.get("enemy_type", "roll")))
+	o.auto_place = bool(d.get("auto_place", true))
+	for x: Variant in d.get("used_midnight", []):
+		o.used_midnight.append(StringName(str(x)))
+	for x: Variant in d.get("used_night_effects", []):
+		o.used_night_effects.append(StringName(str(x)))
+	o.tutorial = bool(d.get("tutorial", false))
+	o.forced_tonight = PackedStringArray(d.get("forced_tonight", []))
+	for x: Variant in d.get("forced_shops", []):
+		o.forced_shops.append(PackedStringArray(x as Array))
+	return o

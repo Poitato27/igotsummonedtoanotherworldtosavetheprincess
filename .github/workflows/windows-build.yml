@@ -1,0 +1,59 @@
+# Windows .exe build. At most once a day (Jorn's rule), plus a manual "Run workflow" button.
+# The daily run skips itself when main has no new commits in the last 24 h.
+# Download: the "Latest build" release on GitHub (Releases page), file SummonedToSaveThePrincess_windows.zip.
+name: windows-build
+
+on:
+  schedule:
+    - cron: "0 4 * * *"     # 04:00 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Anything new today?
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -z "$(git log --since='24 hours ago' --oneline)" ]; then
+            echo "No new commits in 24 h, no build."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Get Godot 4.8 and the Windows export templates
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q godot.zip -d godot
+          curl -sSL -o tpl.tpz https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+          dir="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$dir"
+          unzip -q -j tpl.tpz templates/version.txt templates/windows_release_x86_64.exe templates/windows_release_x86_64_console.exe templates/windows_debug_x86_64.exe templates/windows_debug_x86_64_console.exe -d "$dir"
+          rm tpl.tpz
+      - name: Tests
+        if: steps.check.outputs.skip == 'false'
+        run: GODOT=$PWD/godot/Godot_v4.8-stable_linux.x86_64 tests/run_tests.sh
+      - name: Export
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          mkdir -p builds/windows
+          ./godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --import > /dev/null 2>&1 || true
+          ./godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Windows Desktop" builds/windows/SummonedToSaveThePrincess.exe
+          test -s builds/windows/SummonedToSaveThePrincess.exe
+          cd builds/windows && zip -q -9 ../../SummonedToSaveThePrincess_windows.zip SummonedToSaveThePrincess.exe
+      - name: Publish as the "Latest build" release
+        if: steps.check.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Built $(date -u +%Y-%m-%d) from main @ $(git rev-parse --short HEAD). Unzip and run SummonedToSaveThePrincess.exe (Windows 64-bit). Windows may warn that the app is unsigned: More info -> Run anyway."
+          gh release delete latest-build --yes --cleanup-tag || true
+          gh release create latest-build SummonedToSaveThePrincess_windows.zip --title "Latest build ($(date -u +%Y-%m-%d))" --notes "$notes" --prerelease --target "$(git rev-parse HEAD)"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_type_data.gd" id="1_ike5w"]
+
+[resource]
+script = ExtResource("1_ike5w")
+id = &"engineers"
+display_name = "Engineers"
+style = "Armored siege crews. Slow, tough and hard to burn down."
+rule_text = "+20 armor, -10% attack speed."
+counter_tags = Array[StringName]([&"rogue"])
+armor_bonus = 20
+attack_speed_pm = 900
+color = Color(0.627451, 0.47843137, 0.22745098, 1)

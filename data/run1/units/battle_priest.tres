@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_wagr2"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_as4m8"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_bku01"]
+[ext_resource type="Resource" path="res://data/run1/traits/cleric.tres" id="4_0s7xo"]
+[ext_resource type="Resource" path="res://data/run1/traits/royal_guard.tres" id="5_dn283"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="6_atg2d"]
+
+[sub_resource type="Resource" id="Resource_qrp5n"]
+script = ExtResource("1_wagr2")
+kind = 1
+value = 280
+
+[sub_resource type="Resource" id="Resource_mo333"]
+script = ExtResource("1_wagr2")
+kind = 6
+value = 300
+duration_ticks = 80
+stat = 4
+
+[sub_resource type="Resource" id="Resource_gl4gd"]
+script = ExtResource("2_as4m8")
+display_name = "Prayer and Hammer"
+text = "Heals the most hurt ally for 280 and gives it +30% armor for 4 s."
+target = 2
+effects = Array[ExtResource("1_wagr2")]([SubResource("Resource_qrp5n"), SubResource("Resource_mo333")])
+
+[resource]
+script = ExtResource("6_atg2d")
+id = &"battle_priest"
+display_name = "Agnes Thorne"
+cost = 3
+role = 5
+origin = ExtResource("5_dn283")
+classes = Array[ExtResource("3_bku01")]([ExtResource("4_0s7xo")])
+ability = SubResource("Resource_gl4gd")
+color = Color(0.8242353, 0.71031374, 0.37831375, 1)
+short_name = "Ag"
+title = "Battle Priest"
+age = 44

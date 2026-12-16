@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MidnightBonusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/midnight_bonus_data.gd" id="1_dtfs4"]
+
+[resource]
+script = ExtResource("1_dtfs4")
+id = &"gold_6"
+value = 6
+giver = "the steward"
+card_text = "The steward found 6 gold in an old boot in the treasury. +6 gold."

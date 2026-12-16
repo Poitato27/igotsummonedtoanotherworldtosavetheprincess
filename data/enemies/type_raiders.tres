@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_type_data.gd" id="1_xq763"]
+
+[resource]
+script = ExtResource("1_xq763")
+id = &"raiders"
+display_name = "Raiders"
+style = "Fast riders. They strike early and hit hard. Beat them before they swarm you."
+rule_text = "+20% attack speed, +20% damage in the first 5 s."
+counter_tags = Array[StringName]([&"archer"])
+attack_speed_pm = 1200
+early_attack_pm = 1200
+early_ticks = 100
+color = Color(0.7019608, 0.2509804, 0.2509804, 1)

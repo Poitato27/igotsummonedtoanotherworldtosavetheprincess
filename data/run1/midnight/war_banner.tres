@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MidnightBonusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/midnight_bonus_data.gd" id="1_lg8l4"]
+
+[resource]
+script = ExtResource("1_lg8l4")
+id = &"war_banner"
+kind = 2
+value = 1
+giver = "Hilde Brask"
+card_text = "Hilde waves the old war banner. The class with the most units on your board last fight gets +1 tonight."

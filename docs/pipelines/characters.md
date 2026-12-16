@@ -30,7 +30,7 @@ That is what her LoRA is for. The steps:
 ### 1. Design her
 
 ```
-PY tools\art\gen.py character_concept knight_commander "mature female, 34 years old, knight commander, short silver hair, grey eyes, small scar on cheek, plate armor, blue tabard with gold crown, longsword" --n 16
+PY tools\art\gen.py character_concept knight_commander "mature female, 31 years old, knight commander, short silver hair, grey eyes, small scar on cheek, plate armor, blue tabard with gold crown, longsword" --n 16
 ```
 
 Pick one image: her **design reference**. Promote it to `art/companions/knight_commander/design.png` (it is the

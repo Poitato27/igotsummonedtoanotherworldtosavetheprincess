@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NightEffectData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/night_effect_data.gd" id="1_0e2ff"]
+
+[resource]
+script = ExtResource("1_0e2ff")
+id = &"fog"
+display_name = "Fog"
+flavor = "Thick fog on the river. You can barely see the walls."
+buff_trait = &"rogue"
+nerf_trait = &"knight"
+buff_text = "Rogue +15% crit chance"
+nerf_text = "Knight -15% armor"

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://jn53nlgj5gwf"
+
+[deps]
+
+files=["res://tmp/sm/shop_math_cost_table.cost.translation", "res://tmp/sm/shop_math_cost_table.unit.translation", "res://tmp/sm/shop_math_cost_table.median.translation", "res://tmp/sm/shop_math_cost_table.median.translation", "res://tmp/sm/shop_math_cost_table.p90.translation"]
+
+source_file="res://tmp/sm/shop_math_cost_table.csv"
+dest_files=["res://tmp/sm/shop_math_cost_table.cost.translation", "res://tmp/sm/shop_math_cost_table.unit.translation", "res://tmp/sm/shop_math_cost_table.median.translation", "res://tmp/sm/shop_math_cost_table.median.translation", "res://tmp/sm/shop_math_cost_table.p90.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

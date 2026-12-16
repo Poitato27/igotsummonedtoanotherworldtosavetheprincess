@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MidnightBonusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/midnight_bonus_data.gd" id="1_2r8vk"]
+
+[resource]
+script = ExtResource("1_2r8vk")
+id = &"armory"
+kind = 8
+value = 100
+giver = "the smith"
+card_text = "The smith sharpened every blade overnight. Your units deal +10% attack damage tonight."

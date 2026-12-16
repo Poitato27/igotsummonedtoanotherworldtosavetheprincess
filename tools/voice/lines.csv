@@ -1,109 +1,236 @@
 speaker,key,text,tone,say,context
-KNIGHT_COMMANDER,omen_holy_vigil,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-KNIGHT_COMMANDER,omen_iron_rain,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-KNIGHT_COMMANDER,omen_the_king_rides_out,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-KNIGHT_COMMANDER,omen_elven_moon,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-KNIGHT_COMMANDER,omen_thunderstorm,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-KNIGHT_COMMANDER,omen_generic,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-KNIGHT_COMMANDER,quiet_word_01,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-KNIGHT_COMMANDER,quiet_word_02,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-KNIGHT_COMMANDER,quiet_word_03,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-KNIGHT_COMMANDER,quiet_word_04,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-KNIGHT_COMMANDER,quiet_word_05,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-KNIGHT_COMMANDER,quiet_word_06,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-KNIGHT_COMMANDER,quiet_word_07,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-KNIGHT_COMMANDER,quiet_word_08,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-KNIGHT_COMMANDER,quiet_word_09,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-KNIGHT_COMMANDER,quiet_word_10,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-KNIGHT_COMMANDER,old_friend_01,,calm,,An Old Friend event.
-KNIGHT_COMMANDER,old_friend_02,,calm,,An Old Friend event.
-KNIGHT_COMMANDER,old_friend_03,,calm,,An Old Friend event.
-KNIGHT_COMMANDER,night_won,,calm,,Night result: night survived.
-KNIGHT_COMMANDER,night_won_close,,calm,,Night result: survived with the castle badly hurt.
-KNIGHT_COMMANDER,night_lost,,calm,,"Night result: fights lost, castle took heavy damage."
-KNIGHT_COMMANDER,night_boss_won,,calm,,Night result: boss assault won with her on the board.
-KNIGHT_COMMANDER,run_won,,calm,,Run end: the siege is broken.
-KNIGHT_COMMANDER,run_lost,,calm,,Run end: the castle fell. Keeps all affection.
-KNIGHT_COMMANDER,heart_1,,calm,,"Heart-up line, before the heart scene."
-KNIGHT_COMMANDER,heart_2,,calm,,"Heart-up line, before the heart scene."
-KNIGHT_COMMANDER,heart_3,,calm,,"Heart-up line, before the heart scene."
-KNIGHT_COMMANDER,heart_4,,calm,,"Heart-up line, before the heart scene."
-KNIGHT_COMMANDER,heart_5,,calm,,"Heart-up line, before the heart scene."
-KNIGHT_COMMANDER,spend_time_1,,calm,,Spend time (day ledger).
-KNIGHT_COMMANDER,spend_time_2,,calm,,Spend time (day ledger).
-KNIGHT_COMMANDER,spend_time_3,,calm,,Spend time (day ledger).
-KNIGHT_COMMANDER,spend_time_4,,calm,,Spend time (day ledger).
-COURT_MAGE,omen_fog_on_the_moor,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-COURT_MAGE,omen_holy_vigil,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-COURT_MAGE,omen_the_king_rides_out,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-COURT_MAGE,omen_thunderstorm,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-COURT_MAGE,omen_hunters_moon,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-COURT_MAGE,omen_generic,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-COURT_MAGE,quiet_word_01,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-COURT_MAGE,quiet_word_02,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-COURT_MAGE,quiet_word_03,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-COURT_MAGE,quiet_word_04,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-COURT_MAGE,quiet_word_05,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-COURT_MAGE,quiet_word_06,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-COURT_MAGE,quiet_word_07,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-COURT_MAGE,quiet_word_08,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-COURT_MAGE,quiet_word_09,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-COURT_MAGE,quiet_word_10,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-COURT_MAGE,old_friend_01,,calm,,An Old Friend event.
-COURT_MAGE,old_friend_02,,calm,,An Old Friend event.
-COURT_MAGE,old_friend_03,,calm,,An Old Friend event.
-COURT_MAGE,night_won,,calm,,Night result: night survived.
-COURT_MAGE,night_won_close,,calm,,Night result: survived with the castle badly hurt.
-COURT_MAGE,night_lost,,calm,,"Night result: fights lost, castle took heavy damage."
-COURT_MAGE,night_boss_won,,calm,,Night result: boss assault won with her on the board.
-COURT_MAGE,run_won,,calm,,Run end: the siege is broken.
-COURT_MAGE,run_lost,,calm,,Run end: the castle fell. Keeps all affection.
-COURT_MAGE,heart_1,,calm,,"Heart-up line, before the heart scene."
-COURT_MAGE,heart_2,,calm,,"Heart-up line, before the heart scene."
-COURT_MAGE,heart_3,,calm,,"Heart-up line, before the heart scene."
-COURT_MAGE,heart_4,,calm,,"Heart-up line, before the heart scene."
-COURT_MAGE,heart_5,,calm,,"Heart-up line, before the heart scene."
-COURT_MAGE,spend_time_1,,calm,,Spend time (day ledger).
-COURT_MAGE,spend_time_2,,calm,,Spend time (day ledger).
-COURT_MAGE,spend_time_3,,calm,,Spend time (day ledger).
-COURT_MAGE,spend_time_4,,calm,,Spend time (day ledger).
-MERC_CAPTAIN,omen_blood_moon,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-MERC_CAPTAIN,omen_holy_vigil,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-MERC_CAPTAIN,omen_iron_rain,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-MERC_CAPTAIN,omen_the_king_rides_out,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-MERC_CAPTAIN,omen_elven_moon,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-MERC_CAPTAIN,omen_generic,,calm,,Dawn card: her take on tonight's omen. Played when the omen is revealed.
-MERC_CAPTAIN,quiet_word_01,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-MERC_CAPTAIN,quiet_word_02,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-MERC_CAPTAIN,quiet_word_03,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-MERC_CAPTAIN,quiet_word_04,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-MERC_CAPTAIN,quiet_word_05,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-MERC_CAPTAIN,quiet_word_06,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-MERC_CAPTAIN,quiet_word_07,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-MERC_CAPTAIN,quiet_word_08,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-MERC_CAPTAIN,quiet_word_09,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-MERC_CAPTAIN,quiet_word_10,,calm,,A Quiet Word event: she raises a worry tied to tonight's omen.
-MERC_CAPTAIN,old_friend_01,,calm,,An Old Friend event.
-MERC_CAPTAIN,old_friend_02,,calm,,An Old Friend event.
-MERC_CAPTAIN,old_friend_03,,calm,,An Old Friend event.
-MERC_CAPTAIN,night_won,,calm,,Night result: night survived.
-MERC_CAPTAIN,night_won_close,,calm,,Night result: survived with the castle badly hurt.
-MERC_CAPTAIN,night_lost,,calm,,"Night result: fights lost, castle took heavy damage."
-MERC_CAPTAIN,night_boss_won,,calm,,Night result: boss assault won with her on the board.
-MERC_CAPTAIN,run_won,,calm,,Run end: the siege is broken.
-MERC_CAPTAIN,run_lost,,calm,,Run end: the castle fell. Keeps all affection.
-MERC_CAPTAIN,heart_1,,calm,,"Heart-up line, before the heart scene."
-MERC_CAPTAIN,heart_2,,calm,,"Heart-up line, before the heart scene."
-MERC_CAPTAIN,heart_3,,calm,,"Heart-up line, before the heart scene."
-MERC_CAPTAIN,heart_4,,calm,,"Heart-up line, before the heart scene."
-MERC_CAPTAIN,heart_5,,calm,,"Heart-up line, before the heart scene."
-MERC_CAPTAIN,spend_time_1,,calm,,Spend time (day ledger).
-MERC_CAPTAIN,spend_time_2,,calm,,Spend time (day ledger).
-MERC_CAPTAIN,spend_time_3,,calm,,Spend time (day ledger).
-MERC_CAPTAIN,spend_time_4,,calm,,Spend time (day ledger).
-ANTAGONIST,boss_1,,calm,,Before each boss assault (one line).
-ANTAGONIST,boss_2,,calm,,Before each boss assault (one line).
-ANTAGONIST,boss_3,,calm,,Before each boss assault (one line).
-ANTAGONIST,heart3_KNIGHT_COMMANDER,,calm,,Before the next boss after her heart 3 scene: references her personal stake.
-ANTAGONIST,heart3_COURT_MAGE,,calm,,Before the next boss after her heart 3 scene: references her personal stake.
-ANTAGONIST,heart3_MERC_CAPTAIN,,calm,,Before the next boss after her heart 3 scene: references her personal stake.
+KNIGHT_COMMANDER,dawn_a_1,"Morning, my lord. We held. Let us buy wisely.",calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,dawn_a_2,Sun is up. Soldiers are fed. What do you need?,calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,dawn_a_3,I checked the gate bar. Three times. We can begin.,determined,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,dawn_b_1,Good morning. I saved you the end of the bread.,warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,dawn_b_2,"You look tired, my lord. Sit. I will bring tea.",warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,dawn_b_3,I slept well. That has not happened in years.,teasing,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,dawn_c_1,"Morning, love. The castle is fine. I am better.",warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,dawn_c_2,Fourth check is yours today. Do not forget.,teasing,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,dawn_c_3,Wake up slowly. The war can wait one minute.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+KNIGHT_COMMANDER,night_end_a_1,The night is over. Count the wounded. Then rest.,calm,,"End of night, hearts 0-1. After the night's last fight."
+KNIGHT_COMMANDER,night_end_a_2,"We held. Good work, my lord.",determined,,"End of night, hearts 0-1. After the night's last fight."
+KNIGHT_COMMANDER,night_end_b_1,Hard night. You stayed beside me. I noticed.,warm,,"End of night, hearts 2-3. After the night's last fight."
+KNIGHT_COMMANDER,night_end_b_2,"My arms ache. Yours too, I think. Kitchen?",teasing,,"End of night, hearts 2-3. After the night's last fight."
+KNIGHT_COMMANDER,night_end_c_1,Lean on me. Or let me lean. Either works.,warm,,"End of night, hearts 4-5. After the night's last fight."
+KNIGHT_COMMANDER,night_end_c_2,Still standing. Both of us. That is enough tonight.,triumphant,,"End of night, hearts 4-5. After the night's last fight."
+KNIGHT_COMMANDER,hang_out_a_1,Drills with you were useful. I feel ready.,calm,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+KNIGHT_COMMANDER,hang_out_a_2,A good day. My shield arm feels light.,calm,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+KNIGHT_COMMANDER,hang_out_b_1,I did not look at a report all day. Shocking.,teasing,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+KNIGHT_COMMANDER,hang_out_b_2,Thank you for today. I will fight better tonight.,warm,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+KNIGHT_COMMANDER,hang_out_c_1,A whole day with you. The gate can be jealous.,teasing,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+KNIGHT_COMMANDER,hang_out_c_2,"I am rested, love. Tonight they meet a wall.",determined,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+KNIGHT_COMMANDER,fight_lost,We lost that one. Hold the line. Next fight.,determined,,A fight was lost and the castle took damage. Shared by all sets.
+KNIGHT_COMMANDER,run_won,"The siege is broken. We held, my lord. Together.",triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
+KNIGHT_COMMANDER,run_lost,Greywall fell. We stand up again. We try again.,sad,,Run end: the castle fell. Keeps all bond.
+KNIGHT_COMMANDER,quiet_word_1,"My lord. A moment, at the gate. Just us.",calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+KNIGHT_COMMANDER,quiet_word_2,Before the bells ring. I need a word.,worried,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+KNIGHT_COMMANDER,old_friend_1,Bram Holt is here. He brought honey. And opinions.,warm,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+KNIGHT_COMMANDER,old_friend_2,Old Bram came to see me. He asked about you.,teasing,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+COURT_MAGE,dawn_a_1,Morning. I read three books. You slept. Typical.,teasing,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+COURT_MAGE,dawn_a_2,"Shop first, questions later. I have a list.",determined,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+COURT_MAGE,dawn_a_3,"Good morning, my lord. Try not to waste gold.",teasing,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+COURT_MAGE,dawn_b_1,Morning. I stole your candle again. You are welcome.,teasing,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+COURT_MAGE,dawn_b_2,I saved you a seat in the library. Do not tell.,warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+COURT_MAGE,dawn_b_3,"You look nice today. That is not a compliment. Fine, it is.",flustered,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+COURT_MAGE,dawn_c_1,"Morning, love. Ink on my face? Leave it.",warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+COURT_MAGE,dawn_c_2,I wrote you a note. Spelled right. Read it later.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+COURT_MAGE,dawn_c_3,"Five more minutes, then we save the kingdom.",teasing,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+COURT_MAGE,night_end_a_1,Done. Nobody burned who should not. I checked.,calm,,"End of night, hearts 0-1. After the night's last fight."
+COURT_MAGE,night_end_a_2,My hands smell like smoke. Again. Good fight.,calm,,"End of night, hearts 0-1. After the night's last fight."
+COURT_MAGE,night_end_b_1,I counted every spell. You were the one I watched.,flustered,,"End of night, hearts 2-3. After the night's last fight."
+COURT_MAGE,night_end_b_2,That was close. Too close. Stay near me tomorrow?,worried,,"End of night, hearts 2-3. After the night's last fight."
+COURT_MAGE,night_end_c_1,We made it. Hold my hand. My fingers are cold.,warm,,"End of night, hearts 4-5. After the night's last fight."
+COURT_MAGE,night_end_c_2,Brilliant night. I was brilliant. You were adequate. Love you.,teasing,,"End of night, hearts 4-5. After the night's last fight."
+COURT_MAGE,hang_out_a_1,You listened to me talk all day. Brave of you.,teasing,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+COURT_MAGE,hang_out_a_2,"Fine, today was nice. Do not tell anyone.",flustered,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+COURT_MAGE,hang_out_b_1,I feel rested. My fire feels lighter too.,warm,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+COURT_MAGE,hang_out_b_2,You read a whole page today. I am so proud.,teasing,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+COURT_MAGE,hang_out_c_1,Best day this year. Tonight I burn bright for you.,determined,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+COURT_MAGE,hang_out_c_2,"No books today, only you. Shocking. Do it again.",warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+COURT_MAGE,fight_lost,We lost that one. Fine. I am taking notes.,worried,,A fight was lost and the castle took damage. Shared by all sets.
+COURT_MAGE,run_won,We did it! Malgrave lost! I am writing this down!,triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
+COURT_MAGE,run_lost,We lost the castle. Not each other. We try again.,sad,,Run end: the castle fell. Keeps all bond.
+COURT_MAGE,quiet_word_1,"My lord, a moment? Away from the noise, please.",worried,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+COURT_MAGE,quiet_word_2,Can we talk? I promise this is not about spelling.,teasing,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+COURT_MAGE,old_friend_1,Master Odo Penn is here! He brought twelve books.,warm,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+COURT_MAGE,old_friend_2,Odo Penn forgot why he came. He still wants tea.,teasing,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+MERC_CAPTAIN,dawn_a_1,"Morning, my lord. Gold's counted. Crew's fed. Let's spend wisely.",calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+MERC_CAPTAIN,dawn_a_2,Dawn already. Let's see what the market wants for its junk.,calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+MERC_CAPTAIN,dawn_a_3,Rook Company is ready. Point us at the wall.,determined,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+MERC_CAPTAIN,dawn_b_1,"Morning, my lord. I saved you the good bread. Don't tell Hask.",warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+MERC_CAPTAIN,dawn_b_2,You look tired. Good. Means you worked. Now shop smart.,teasing,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+MERC_CAPTAIN,dawn_b_3,"Sun's up and so are you. My favorite view, almost.",teasing,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+MERC_CAPTAIN,dawn_c_1,"Morning, love. I counted coins and thought of you. Both good.",warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+MERC_CAPTAIN,dawn_c_2,"Wake up, my lord. Your Greta is bored without you.",teasing,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+MERC_CAPTAIN,dawn_c_3,New day. Same us. I like those odds.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+MERC_CAPTAIN,night_end_a_1,Night's done. Crew's alive. That's what counts.,calm,,"End of night, hearts 0-1. After the night's last fight."
+MERC_CAPTAIN,night_end_a_2,"Still standing. Not bad work, my lord.",determined,,"End of night, hearts 0-1. After the night's last fight."
+MERC_CAPTAIN,night_end_b_1,We made it. Come sit. My feet are dead.,warm,,"End of night, hearts 2-3. After the night's last fight."
+MERC_CAPTAIN,night_end_b_2,"Not pretty, but we held. Stay near me a bit?",warm,,"End of night, hearts 2-3. After the night's last fight."
+MERC_CAPTAIN,night_end_c_1,"Another night survived. You and me, love. Always.",triumphant,,"End of night, hearts 4-5. After the night's last fight."
+MERC_CAPTAIN,night_end_c_2,Hard one. Hold me a minute. Don't tell the crew.,sad,,"End of night, hearts 4-5. After the night's last fight."
+MERC_CAPTAIN,hang_out_a_1,"Good day, my lord. Fair trade for my time.",calm,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+MERC_CAPTAIN,hang_out_a_2,I feel rested. Strange. Must be the company.,calm,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+MERC_CAPTAIN,hang_out_b_1,Best day in years. Don't let it go to your head.,teasing,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+MERC_CAPTAIN,hang_out_b_2,You make me laugh too loud. Crew's starting to talk.,flustered,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+MERC_CAPTAIN,hang_out_c_1,A whole day with you. Richest I've ever felt.,warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+MERC_CAPTAIN,hang_out_c_2,"Same time tomorrow, love? I'll bring the bread.",warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+MERC_CAPTAIN,fight_lost,Lost that one. Shake it off. Next fight pays.,determined,,A fight was lost and the castle took damage. Shared by all sets.
+MERC_CAPTAIN,run_won,"We broke them! Greywall stands! Ha! Kiss me, my lord.",triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
+MERC_CAPTAIN,run_lost,We lost the castle. Not each other. We'll try again.,sad,,Run end: the castle fell. Keeps all bond.
+MERC_CAPTAIN,quiet_word_1,My lord. A quiet word? No crew. Just us.,calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+MERC_CAPTAIN,quiet_word_2,Got a minute? Something's been chewing on me.,worried,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+MERC_CAPTAIN,old_friend_1,Dagny Holm came up the hill! My old second. Come meet her.,warm,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+MERC_CAPTAIN,old_friend_2,Dagny's here from her inn. She wants to see you. Be charming.,teasing,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+ROYAL_PHYSICIAN,dawn_a_1,"Good morning, my lord. Did you eat? Eat first, then shop.",calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+ROYAL_PHYSICIAN,dawn_a_2,Morning. The sick hall is quiet. Let us keep it that way.,calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+ROYAL_PHYSICIAN,dawn_a_3,I have counted the bandages. Now let us plan the day.,determined,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+ROYAL_PHYSICIAN,dawn_b_1,Good morning. You slept? Truly? I am proud of you.,warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+ROYAL_PHYSICIAN,dawn_b_2,"Morning, my lord. Bread and an apple. Not just coffee.",teasing,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+ROYAL_PHYSICIAN,dawn_b_3,You look well rested. Did someone tuck you in?,teasing,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+ROYAL_PHYSICIAN,dawn_c_1,"Good morning, dear. I kept your tea warm.",warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+ROYAL_PHYSICIAN,dawn_c_2,"Wake up, my lord. Your doctor says it is kissing time.",teasing,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+ROYAL_PHYSICIAN,dawn_c_3,Another morning with you. I will never tire of these.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+ROYAL_PHYSICIAN,night_end_a_1,"It is over. Wash your hands, then come rest.",calm,,"End of night, hearts 0-1. After the night's last fight."
+ROYAL_PHYSICIAN,night_end_a_2,We held. Now everyone to the sick hall for checks.,determined,,"End of night, hearts 0-1. After the night's last fight."
+ROYAL_PHYSICIAN,night_end_b_1,You were brave tonight. Now sit. Let me look at you.,warm,,"End of night, hearts 2-3. After the night's last fight."
+ROYAL_PHYSICIAN,night_end_b_2,A hard night. Stay with me while I clean up?,worried,,"End of night, hearts 2-3. After the night's last fight."
+ROYAL_PHYSICIAN,night_end_c_1,"We made it, dear. Hold my hands. They are cold.",warm,,"End of night, hearts 4-5. After the night's last fight."
+ROYAL_PHYSICIAN,night_end_c_2,"Long night. Tonight, you look after me. Deal?",sad,,"End of night, hearts 4-5. After the night's last fight."
+ROYAL_PHYSICIAN,hang_out_a_1,"Thank you for today, my lord. I feel almost rested.",calm,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+ROYAL_PHYSICIAN,hang_out_a_2,A whole day without a patient. Strange. Pleasant.,calm,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+ROYAL_PHYSICIAN,hang_out_b_1,"I laughed so much today. Doctor's orders, I think.",warm,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+ROYAL_PHYSICIAN,hang_out_b_2,You made me forget the sick hall for an hour. Shocking.,flustered,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+ROYAL_PHYSICIAN,hang_out_c_1,A day with you heals more than my light does.,warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+ROYAL_PHYSICIAN,hang_out_c_2,I took the day off for you. Never tell anyone.,teasing,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+ROYAL_PHYSICIAN,fight_lost,We lost that fight. Breathe. Then we try again.,worried,,A fight was lost and the castle took damage. Shared by all sets.
+ROYAL_PHYSICIAN,run_won,"We won! Everyone lives! Oh, come here, my lord!",triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
+ROYAL_PHYSICIAN,run_lost,We lost Greywall. But we are alive. We will try again.,sad,,Run end: the castle fell. Keeps all bond.
+ROYAL_PHYSICIAN,quiet_word_1,"My lord, may I have a moment? Sit down, please.",calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+ROYAL_PHYSICIAN,quiet_word_2,Can we talk quietly? Something weighs on me.,worried,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+ROYAL_PHYSICIAN,old_friend_1,Tomas Reed is here! He brought fresh herbs. Come say hello.,warm,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+ROYAL_PHYSICIAN,old_friend_2,My old friend Tomas came to visit. He wants to meet you.,warm,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+FLAME_SPELLBLADE,dawn_a_1,"Morning, my lord. I already trained. Twice. Try to keep up.",teasing,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+FLAME_SPELLBLADE,dawn_a_2,"New day, new duel. Spend your gold on good swords.",determined,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+FLAME_SPELLBLADE,dawn_a_3,Two hundred and twelve wins. Today could be two hundred thirteen.,triumphant,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+FLAME_SPELLBLADE,dawn_b_1,Morning! I saved you the warm bread. Do not tell anyone.,warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+FLAME_SPELLBLADE,dawn_b_2,You look good this morning. Almost as good as me.,teasing,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+FLAME_SPELLBLADE,dawn_b_3,I slept well. I think that is your fault.,flustered,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+FLAME_SPELLBLADE,dawn_c_1,"Morning, love. No count today. Just you and me.",warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+FLAME_SPELLBLADE,dawn_c_2,I trained early. Then I came back. You were warmer.,teasing,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+FLAME_SPELLBLADE,dawn_c_3,Another day at your side. My favorite kind of win.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+FLAME_SPELLBLADE,night_end_a_1,Ha! Did you see that? Of course you did.,triumphant,,"End of night, hearts 0-1. After the night's last fight."
+FLAME_SPELLBLADE,night_end_a_2,"That was hard. I will train harder. Good night, my lord.",determined,,"End of night, hearts 0-1. After the night's last fight."
+FLAME_SPELLBLADE,night_end_b_1,We did it. I looked for you after every swing.,warm,,"End of night, hearts 2-3. After the night's last fight."
+FLAME_SPELLBLADE,night_end_b_2,My sword is tired. I am not. Walk with me?,teasing,,"End of night, hearts 2-3. After the night's last fight."
+FLAME_SPELLBLADE,night_end_c_1,We held. Now come here and tell me I was amazing.,teasing,,"End of night, hearts 4-5. After the night's last fight."
+FLAME_SPELLBLADE,night_end_c_2,Hard night. But I am with you. That is enough.,calm,,"End of night, hearts 4-5. After the night's last fight."
+FLAME_SPELLBLADE,hang_out_a_1,"That was fun. I won most of it, of course.",teasing,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+FLAME_SPELLBLADE,hang_out_a_2,"Thanks for the day, my lord. I feel sharp tonight.",calm,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+FLAME_SPELLBLADE,hang_out_b_1,You lost at cards on purpose. I saw. I liked it.,flustered,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+FLAME_SPELLBLADE,hang_out_b_2,A whole day with you. My fire feels brighter.,warm,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+FLAME_SPELLBLADE,hang_out_c_1,"No crowd, no count, just us. Best day this week.",warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+FLAME_SPELLBLADE,hang_out_c_2,I did not show off once today. You noticed? Ha!,teasing,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+FLAME_SPELLBLADE,fight_lost,Lost? Me? Fine. The next one is mine.,determined,,A fight was lost and the castle took damage. Shared by all sets.
+FLAME_SPELLBLADE,run_won,The siege is broken! That is the best win of my life!,triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
+FLAME_SPELLBLADE,run_lost,We lost. I hate losing. So we try again. Together.,sad,,Run end: the castle fell. Keeps all bond.
+FLAME_SPELLBLADE,quiet_word_1,"My lord, a moment? No crowd. Just you.",calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+FLAME_SPELLBLADE,quiet_word_2,Can we talk? I am not showing off. I promise.,worried,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+FLAME_SPELLBLADE,old_friend_1,Ines Corra is here! My old rival. She owes me a rematch.,teasing,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+FLAME_SPELLBLADE,old_friend_2,Ines came to visit. Be nice. She cheats at cards.,warm,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+GATE_WARDEN,dawn_a_1,"Good morning, my lord. The gate is fine.",calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+GATE_WARDEN,dawn_a_2,I checked every key. Spend your gold well today.,calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+GATE_WARDEN,dawn_a_3,Morning. The fog lifted early. A good sign.,calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+GATE_WARDEN,dawn_b_1,Morning. I oiled the door again. For you.,flustered,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+GATE_WARDEN,dawn_b_2,You are up early. I... like that.,flustered,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+GATE_WARDEN,dawn_b_3,I painted a new rune. It is a small tower.,warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+GATE_WARDEN,dawn_c_1,"Good morning, love. I wrote you a line.",warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+GATE_WARDEN,dawn_c_2,The keys sound happy today. So am I.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+GATE_WARDEN,dawn_c_3,Another dawn with you. I will not forget it.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+GATE_WARDEN,night_end_a_1,"We held. Good night, my lord.",calm,,"End of night, hearts 0-1. After the night's last fight."
+GATE_WARDEN,night_end_a_2,That was close. I am fine. Rest well.,worried,,"End of night, hearts 0-1. After the night's last fight."
+GATE_WARDEN,night_end_b_1,We held. I kept the tower bolt. For luck.,warm,,"End of night, hearts 2-3. After the night's last fight."
+GATE_WARDEN,night_end_b_2,Hard night. Stay a little? Just a little.,flustered,,"End of night, hearts 2-3. After the night's last fight."
+GATE_WARDEN,night_end_c_1,We held. I watched you the whole time.,warm,,"End of night, hearts 4-5. After the night's last fight."
+GATE_WARDEN,night_end_c_2,Tired. Happy. Walk me to the gate?,warm,,"End of night, hearts 4-5. After the night's last fight."
+GATE_WARDEN,hang_out_a_1,Thank you for today. I talked more than usual.,flustered,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+GATE_WARDEN,hang_out_a_2,A good day. I feel ready for tonight.,calm,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+GATE_WARDEN,hang_out_b_1,I showed you the old stairs. Nobody knows them.,warm,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+GATE_WARDEN,hang_out_b_2,I dropped my keys twice today. Your fault.,teasing,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+GATE_WARDEN,hang_out_c_1,A whole day. I will write it down tonight.,warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+GATE_WARDEN,hang_out_c_2,You made me laugh out loud. On the wall.,teasing,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+GATE_WARDEN,fight_lost,We lost that one. I am still here.,worried,,A fight was lost and the castle took damage. Shared by all sets.
+GATE_WARDEN,run_won,The siege is over. We kept the gate. We kept everything.,triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
+GATE_WARDEN,run_lost,The walls fell. Not us. We will try again.,sad,,Run end: the castle fell. Keeps all bond.
+GATE_WARDEN,quiet_word_1,My lord? Do you have a moment?,worried,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+GATE_WARDEN,quiet_word_2,Can I say something? It is small.,flustered,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+GATE_WARDEN,old_friend_1,Mira Fenn is here. She rings the Millbrook bells.,warm,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+GATE_WARDEN,old_friend_2,Mira came up the hill. She wants to meet you.,flustered,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+WILDFIRE_SCOUT,dawn_a_1,"Morning, my lord. The river trail is clear. Mostly.",calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+WILDFIRE_SCOUT,dawn_a_2,Up already? I slept on the wall. Do not tell anyone.,teasing,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+WILDFIRE_SCOUT,dawn_a_3,Good day for shooting. Spend your gold on arrows.,determined,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+WILDFIRE_SCOUT,dawn_b_1,Morning! I saved you the warm spot by the fire.,warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+WILDFIRE_SCOUT,dawn_b_2,"You look tired, my lord. Come walk the woods with me.",teasing,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+WILDFIRE_SCOUT,dawn_b_3,I found two more feathers. One is for you. Obviously.,warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+WILDFIRE_SCOUT,dawn_c_1,"Wake up, my lord. The sun is up and I missed you.",warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+WILDFIRE_SCOUT,dawn_c_2,Your stone box looks almost pretty at dawn. Almost.,teasing,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+WILDFIRE_SCOUT,dawn_c_3,"Breakfast first, then plans, then you. In that order. Maybe.",teasing,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+WILDFIRE_SCOUT,night_end_a_1,Done. My fingers are burned and my quiver is empty.,calm,,"End of night, hearts 0-1. After the night's last fight."
+WILDFIRE_SCOUT,night_end_a_2,We held. Now I need fresh air. Lots of it.,calm,,"End of night, hearts 0-1. After the night's last fight."
+WILDFIRE_SCOUT,night_end_b_1,Did you see that last shot? Tell me you saw it.,triumphant,,"End of night, hearts 2-3. After the night's last fight."
+WILDFIRE_SCOUT,night_end_b_2,Rough night. Sit with me on the wall a moment?,worried,,"End of night, hearts 2-3. After the night's last fight."
+WILDFIRE_SCOUT,night_end_c_1,Still standing. Both of us. That is all I need.,warm,,"End of night, hearts 4-5. After the night's last fight."
+WILDFIRE_SCOUT,night_end_c_2,"I came back to the walls. I always will, my lord.",warm,,"End of night, hearts 4-5. After the night's last fight."
+WILDFIRE_SCOUT,hang_out_a_1,That was fun. You keep up better than I thought.,teasing,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+WILDFIRE_SCOUT,hang_out_a_2,"Fresh air, good trails. I feel ready for anything.",determined,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+WILDFIRE_SCOUT,hang_out_b_1,Best day in weeks. You are good company outside.,warm,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+WILDFIRE_SCOUT,hang_out_b_2,You got mud on your boots. I am very proud.,teasing,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+WILDFIRE_SCOUT,hang_out_c_1,"A whole day with you, my lord. My fire feels calm.",warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+WILDFIRE_SCOUT,hang_out_c_2,Same tree next time? I carved our mark on it.,flustered,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+WILDFIRE_SCOUT,fight_lost,"Ouch. We lost that one. Next one, we run faster.",worried,,A fight was lost and the castle took damage. Shared by all sets.
+WILDFIRE_SCOUT,run_won,"We did it! Open the gates, I am going for a run!",triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
+WILDFIRE_SCOUT,run_lost,We lost the box. Not us. We will try again.,sad,,Run end: the castle fell. Keeps all bond.
+WILDFIRE_SCOUT,quiet_word_1,My lord? Got a moment? Just you and me.,calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+WILDFIRE_SCOUT,quiet_word_2,Hey. Walk with me a bit? Something is bugging me.,worried,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+WILDFIRE_SCOUT,old_friend_1,Old Hob walked all the way here! Grumpy as ever.,warm,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+WILDFIRE_SCOUT,old_friend_2,"Old Hob says hello. Well, he grunted. Same thing.",teasing,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+WINTER_DUCHESS,dawn_a_1,"Good morning, my lord. The east road is still frozen.",calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+WINTER_DUCHESS,dawn_a_2,My lord. I have a list of tasks. It is short. Today.,calm,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+WINTER_DUCHESS,dawn_a_3,Spend wisely today. Gold is easier to lose than gain.,determined,,"Dawn line, hearts 0-1. Plays at dawn before the day shop."
+WINTER_DUCHESS,dawn_b_1,"Good morning, my lord. I had the kitchen warm your tea.",warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+WINTER_DUCHESS,dawn_b_2,You slept late. I noticed. I notice most things.,teasing,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+WINTER_DUCHESS,dawn_b_3,The snow is lovely today. Walk with me before the market?,warm,,"Dawn line, hearts 2-3. Plays at dawn before the day shop."
+WINTER_DUCHESS,dawn_c_1,"Good morning, my heart. Yes, I said it. Once.",flustered,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+WINTER_DUCHESS,dawn_c_2,I made the list. You are at the top. Again.,teasing,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+WINTER_DUCHESS,dawn_c_3,Another dawn with you. I could grow used to this.,warm,,"Dawn line, hearts 4-5. Plays at dawn before the day shop."
+WINTER_DUCHESS,night_end_a_1,The night is over. Our losses were acceptable. Barely.,calm,,"End of night, hearts 0-1. After the night's last fight."
+WINTER_DUCHESS,night_end_a_2,We held. I will report to my people at once.,determined,,"End of night, hearts 0-1. After the night's last fight."
+WINTER_DUCHESS,night_end_b_1,"Well fought, my lord. You were nearly as exact as me.",teasing,,"End of night, hearts 2-3. After the night's last fight."
+WINTER_DUCHESS,night_end_b_2,A hard night. Stay a moment. The cold is kinder together.,worried,,"End of night, hearts 2-3. After the night's last fight."
+WINTER_DUCHESS,night_end_c_1,You are safe. That is the only number I counted.,warm,,"End of night, hearts 4-5. After the night's last fight."
+WINTER_DUCHESS,night_end_c_2,My hands are steady. You are here. We won.,triumphant,,"End of night, hearts 4-5. After the night's last fight."
+WINTER_DUCHESS,hang_out_a_1,A pleasant day. I will not pretend otherwise.,calm,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+WINTER_DUCHESS,hang_out_a_2,"Thank you for your time, my lord. Truly.",calm,,"Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
+WINTER_DUCHESS,hang_out_b_1,I laughed today. Twice. My court would faint.,teasing,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+WINTER_DUCHESS,hang_out_b_2,A day without counting. I should do that more.,warm,,"Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
+WINTER_DUCHESS,hang_out_c_1,"I did not want today to end. Strange, for me.",warm,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+WINTER_DUCHESS,hang_out_c_2,You held my hand in the market. People saw. Good.,flustered,,"Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
+WINTER_DUCHESS,fight_lost,A loss. Noted. We will not repeat it.,determined,,A fight was lost and the castle took damage. Shared by all sets.
+WINTER_DUCHESS,run_won,The siege is broken. Eastmarch is safe. Greywall is safe.,triumphant,,"Run end: the night 4 boss is beaten, the siege is broken."
+WINTER_DUCHESS,run_lost,Greywall has fallen. But not us. We will return.,sad,,Run end: the castle fell. Keeps all bond.
+WINTER_DUCHESS,quiet_word_1,My lord. May I have a quiet word with you?,calm,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+WINTER_DUCHESS,quiet_word_2,"A moment, please. Something is on my mind tonight.",worried,,"A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
+WINTER_DUCHESS,old_friend_1,"Lady Brynja Sol is here. She came for gossip, clearly.",teasing,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+WINTER_DUCHESS,old_friend_2,Brynja is visiting. She wants to meet you. Be careful.,warm,,An Old Friend event opener: her old friend visits (writing/WORLD.md).
+ENEMY_LEADER,boss_ram,Brannoc the Ram is at your gate. He only knocks once.,menace,,Before the night 2 boss when it is Brannoc the Ram.
+ENEMY_LEADER,boss_hunter,Vex hunts your officers tonight. Do keep your heads down.,menace,,Before the night 2 boss when it is Vex the Night Hunter.
+ENEMY_LEADER,boss_final,"Four nights, still standing. How tiresome. I will come myself.",menace,,Before the night 4 boss: Lord Malgrave rides out himself.
+ENEMY_LEADER,heart3_KNIGHT_COMMANDER,Your Knight-Commander holds the gate well. My next champion disagrees.,menace,,Before the next boss after her Heart 3: he taunts the castle about her. Can come later (GDD §11).
+ENEMY_LEADER,heart3_COURT_MAGE,The Court Mage reads so much. Let her read about my champion.,menace,,Before the next boss after her Heart 3: he taunts the castle about her. Can come later (GDD §11).
+ENEMY_LEADER,heart3_MERC_CAPTAIN,Captain Rook counts her coins. Let her count my soldiers.,menace,,Before the next boss after her Heart 3: he taunts the castle about her. Can come later (GDD §11).
+ENEMY_LEADER,heart3_ROYAL_PHYSICIAN,Your Royal Physician mends everything. My next guest will keep her busy.,menace,,Before the next boss after her Heart 3: he taunts the castle about her. Can come later (GDD §11).
+ENEMY_LEADER,heart3_FLAME_SPELLBLADE,"Two hundred duels, the Spellblade says. She has not dueled mine.",menace,,Before the next boss after her Heart 3: he taunts the castle about her. Can come later (GDD §11).
+ENEMY_LEADER,heart3_GATE_WARDEN,Your quiet Gate Warden aims well. My champion wears thicker armor.,menace,,Before the next boss after her Heart 3: he taunts the castle about her. Can come later (GDD §11).
+ENEMY_LEADER,heart3_WILDFIRE_SCOUT,The Wildfire Scout loves her woods. My next champion hunts there.,menace,,Before the next boss after her Heart 3: he taunts the castle about her. Can come later (GDD §11).
+ENEMY_LEADER,heart3_WINTER_DUCHESS,The Duchess froze one road. My next champion brings his own fire.,menace,,Before the next boss after her Heart 3: he taunts the castle about her. Can come later (GDD §11).

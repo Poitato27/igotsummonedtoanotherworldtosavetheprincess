@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_qaujf"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_rx5kq"]
+[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="3_hjico"]
+[ext_resource type="Resource" path="res://data/traits/archer.tres" id="4_jclcm"]
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="5_5mrn5"]
+
+[sub_resource type="Resource" id="Resource_aeyth"]
+script = ExtResource("1_qaujf")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_08dst"]
+script = ExtResource("1_qaujf")
+value = 160
+
+[sub_resource type="Resource" id="Resource_aennc"]
+script = ExtResource("2_rx5kq")
+display_name = "Aimed Shot"
+text = "Shoots the target for 160 damage."
+effects = Array[ExtResource("1_qaujf")]([SubResource("Resource_aeyth"), SubResource("Resource_08dst")])
+
+[resource]
+script = ExtResource("5_5mrn5")
+id = &"bowman"
+display_name = "Bowman"
+role = 2
+classes = Array[ExtResource("3_hjico")]([ExtResource("4_jclcm")])
+ability = SubResource("Resource_aennc")
+color = Color(0.56078434, 0.78431374, 0.56078434, 1)
+short_name = "BW"
