@@ -300,7 +300,7 @@ func _press_y(i: int) -> void:
 func _play_step_chat(u: UnitData) -> void:
 	if BondRules.uses_hearts(day.dcfg, u):
 		return   # hearts play at the next dawn
-	var st: int = BondRules.open_stage(day.dcfg, u, day.bond_after_today(u), run.heart3_done.has(u.id))
+	var st: int = BondRules.open_stage(day.dcfg, u, day.bond_after_today(u), run.heart3_done.has(u.id), run.heart5_done.has(u.id))
 	var k: String = ChatBook.key(u, day.dcfg, st)
 	if st > 0 and RunFlow.profile != null and not RunFlow.profile.seen_chats.has(k) and day.buys[-1]["locked"]:
 		_chat.show_chat(k, run.content, settings.ui_px(17))
@@ -958,10 +958,24 @@ static func run_end_more_text(r: RunState, profile: Profile) -> String:
 		rows.append("Heart 3 backup (%s): %s" % [pname, "done, she told you anyway" if r.heart3_done.has(r.partner) else "%d/%d wins with her on the board" % [mini(r.backup_wins, RunState.BACKUP_WINS), RunState.BACKUP_WINS]])
 	elif profile != null and p != null and profile.heart3_armed.has(p.id) and not profile.heart3_done.has(p.id):
 		rows.append("Heart 3 backup (%s): next run with her as partner, win 4 fights with her on the board" % pname)
+	var h5: String = heart5_text(r, p)
+	if h5 != "":
+		rows.append(h5)
 	rows.append("")
 	rows.append("[b]Gold[/b]")
 	rows.append_array(gold_log_lines(r))
 	return "\n".join(rows)
+
+
+## Heart 5 progress for the partner (GDD §7), "" when it doesn't apply yet (before Heart 4, or done).
+static func heart5_text(r: RunState, p: UnitData) -> String:
+	if p == null or not BondRules.uses_hearts(r.dcfg, p) or r.heart5_done.has(p.id):
+		return ""
+	if r.bond_total(p.id) < 4 * r.dcfg.romance_heart or not r.heart3_done.has(p.id):
+		return ""
+	return "Heart 5 (%s): beat the night 4 boss with her on the board, or %d/%d boss wins with her, or %d/%d runs to night 4 as partner" % [
+		p.first_name(), r.heart5_boss_wins.get(p.id, 0), RunState.HEART5_BOSS_WINS,
+		r.heart5_partner_runs.get(p.id, 0), RunState.HEART5_PARTNER_RUNS]
 
 
 ## The gold log grouped by where it happened: "Night 1: fight +16, win +14, buy -30 (total +0)".

@@ -45,7 +45,7 @@ func _points(u: UnitData) -> int:
 
 
 func _open_stage(u: UnitData) -> int:
-	return BondRules.open_stage(dcfg, u, _points(u), profile.heart3_done.has(u.id))
+	return BondRules.open_stage(dcfg, u, _points(u), profile.heart3_done.has(u.id), profile.heart5_done.has(u.id))
 
 
 func _show_list() -> void:

@@ -100,7 +100,7 @@ static func open_starting_perks(meta: MetaContent, profile: Profile, partner: Un
 		if p.needs_level_up and not level_up_on:
 			continue
 		if p.kind == StartingPerkData.Kind.SWORN_SHIELD:
-			if partner == null or BondRules.open_stage(dcfg, partner, profile.bond(partner.id), profile.heart3_done.has(partner.id)) < 5:
+			if partner == null or BondRules.open_stage(dcfg, partner, profile.bond(partner.id), profile.heart3_done.has(partner.id), profile.heart5_done.has(partner.id)) < 5:
 				continue
 		elif not p.free and not profile.unlocked.has(String(p.id)):
 			continue

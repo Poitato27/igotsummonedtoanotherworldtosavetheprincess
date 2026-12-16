@@ -463,7 +463,7 @@ func placements() -> Array[UnitPlacement]:
 		p.bonus_pm = buffs.unit_bonus(u.data, u.uid)
 		if u.is_partner:
 			_apply_perk(p, u)
-		elif opts.perk_ally_pm > 0 and opts.perk_ally_stat > 0 and u.data.has_trait(opts.perk_ally_trait) and _partner_on_board():
+		elif opts.perk_ally_pm > 0 and opts.perk_ally_stat > 0 and u.data.has_trait(opts.perk_ally_trait) and partner_on_board():
 			_add_limited(p, u, opts.perk_ally_stat as Stat.Kind, opts.perk_ally_pm)
 		out.append(p)
 	return out
@@ -490,13 +490,6 @@ func _add_limited(p: UnitPlacement, u: OwnedUnit, st: Stat.Kind, pm: int) -> voi
 		if p.bonus_pm.is_empty():
 			p.bonus_pm.resize(Stat.Kind.size())
 		p.bonus_pm[st] += add
-
-
-func _partner_on_board() -> bool:
-	for h: int in board:
-		if board[h].is_partner:
-			return true
-	return false
 
 
 ## After the fight: castle damage, gold (+5, +2 for a win), then the Midnight Bonus or the night end.

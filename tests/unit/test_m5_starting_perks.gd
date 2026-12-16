@@ -59,6 +59,8 @@ func test_which_are_open() -> void:
 	assert_false(open.has(&"sworn_shield"))
 	p.bonds[isolde.id] = dcfg.romance_bar
 	p.heart3_done.append(isolde.id)
+	assert_false(_ids(MetaRules.open_starting_perks(meta, p, isolde, dcfg, true)).has(&"sworn_shield"), "100 points alone is not Heart 5 (M6)")
+	p.heart5_done.append(isolde.id)
 	assert_true(_ids(MetaRules.open_starting_perks(meta, p, isolde, dcfg, true)).has(&"sworn_shield"), "Heart 5")
 	assert_false(_ids(MetaRules.open_starting_perks(meta, p, cs.unit_by_id(&"court_mage"), dcfg, true)).has(&"sworn_shield"), "only for her")
 

@@ -389,7 +389,7 @@ func buy(row: String) -> bool:
 		var u: UnitData = content.unit_by_id(StringName(_target(row)))
 		var before: int = bond_after_today(u)
 		var after: int = run.bond_total(u.id) + mini(pending_bond(u.id) + dcfg.hang_out_bond, run.bond_room(u))
-		locked = BondRules.open_stage(dcfg, u, after, run.heart3_done.has(u.id)) > BondRules.open_stage(dcfg, u, before, run.heart3_done.has(u.id))
+		locked = BondRules.open_stage(dcfg, u, after, run.heart3_done.has(u.id), run.heart5_done.has(u.id)) > BondRules.open_stage(dcfg, u, before, run.heart3_done.has(u.id), run.heart5_done.has(u.id))
 	buys.append({"row": row, "locked": locked})
 	actions.append({"a": "buy", "row": row})
 	return true
