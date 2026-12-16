@@ -60,6 +60,7 @@ func _init(p_setup: FightSetup) -> void:
 	_build_units()
 	_team_shields()
 	_ambush_jumps()
+	_rogue_jumps()
 
 
 # ---------------------------------------------------------------- setup
@@ -169,6 +170,10 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 					TraitData.Special.BURN_ON_HIT:
 						u.burn_on_hit_pm = t.special_values[tier]
 						u.burn_ticks = t.effect_ticks
+					TraitData.Special.DODGE_CHANCE:
+						u.dodge_pm = t.special_values[tier]
+					TraitData.Special.CRIT_CHANCE:
+						u.crit_pm = t.special_values[tier]
 	else:
 		var et: EnemyTypeData = setup.enemy_type
 		if et != null:
@@ -190,6 +195,11 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 	u.heal_pm = maxi(0, 1000 + heal_bonus)
 	if u.burn_on_hit_pm > 0:
 		u.burn_on_hit_pm = FixedMath.apply_pm(u.burn_on_hit_pm, maxi(0, 1000 + burn_bonus))
+	# Night Effects and Midnight Bonuses add chance points to dodge and crit (only if the trait gave some).
+	if u.dodge_pm > 0:
+		u.dodge_pm = clampi(u.dodge_pm + p.bonus(Stat.Kind.DODGE), 0, cfg.max_chance_pm)
+	if u.crit_pm > 0:
+		u.crit_pm = clampi(u.crit_pm + p.bonus(Stat.Kind.CRIT), 0, cfg.max_chance_pm)
 	u.guard_below_pm = p.guard_below_pm
 	u.guard_cut_pm = p.guard_cut_pm
 	u.guard_ticks = p.guard_ticks
@@ -230,6 +240,34 @@ func _ambush_jumps() -> void:
 		for v: CombatUnit in units:
 			if v.side != CombatUnit.Team.PLAYER or v.attack_range < 3:
 				continue
+			var best: int = Hex.INVALID
+			for n: int in Hex.neighbors(v.hex):
+				if _occ[n] == NO_UNIT and (best == Hex.INVALID or n < best):
+					best = n
+			if best != Hex.INVALID:
+				if _record:
+					_log(Ev.JUMP, u.id, u.hex, best)
+				_occ[u.hex] = NO_UNIT
+				u.hex = best
+				_occ[best] = u.id
+				break
+
+
+## Rogues (yours): at fight start, in id order, each jumps next to the enemy farthest back (lowest
+## row, then lowest id) that still has a free hex next to it, onto the free hex with the lowest index.
+func _rogue_jumps() -> void:
+	for u: CombatUnit in units:
+		if u.side != CombatUnit.Team.PLAYER or u.data.role != UnitData.Role.ROGUE:
+			continue
+		var foes: Array[CombatUnit] = []
+		for v: CombatUnit in units:
+			if v.side == CombatUnit.Team.ENEMY:
+				foes.append(v)
+		foes.sort_custom(func(a: CombatUnit, b: CombatUnit) -> bool:
+			var ra: int = FixedMath.floor_div(a.hex, Hex.COLS)
+			var rb: int = FixedMath.floor_div(b.hex, Hex.COLS)
+			return ra < rb or (ra == rb and a.id < b.id))
+		for v: CombatUnit in foes:
 			var best: int = Hex.INVALID
 			for n: int in Hex.neighbors(v.hex):
 				if _occ[n] == NO_UNIT and (best == Hex.INVALID or n < best):
@@ -410,6 +448,8 @@ func _do_attack(u: CombatUnit, t: CombatUnit) -> void:
 	if _record:
 		_log(Ev.ATTACK, u.id, t.id, 0)
 	var dmg: int = u.current_attack(tick)
+	if u.crit_pm > 0 and rng.bounded(1000) < u.crit_pm:
+		dmg = FixedMath.apply_pm(dmg, cfg.crit_damage_pm)
 	_hit(u.id, t.id, _damage_now(dmg), false)
 	if u.burn_on_hit_pm > 0:
 		_burn_tgt.append(t.id)
@@ -562,6 +602,9 @@ func _apply_hits() -> void:
 		if not t.alive:
 			continue
 		var dmg: int = _hit_amt[i]
+		# Elven dodge: plain attacks only (not abilities, not burns).
+		if t.dodge_pm > 0 and _hit_ability[i] == 0 and _hit_true[i] == 0 and _hit_src[i] >= 0 and rng.bounded(1000) < t.dodge_pm:
+			continue
 		if _hit_true[i] == 0:
 			dmg = FixedMath.floor_div(dmg * 100, 100 + t.current_armor(tick))
 		if _hit_ability[i] != 0 and t.ability_taken_pm != 1000:

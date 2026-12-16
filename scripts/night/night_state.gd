@@ -550,7 +550,7 @@ static func roll_night_effect(cs: ContentSet, o: NightOptions, p: UnitData, rng:
 
 
 static func legal_night_effects(cs: ContentSet, o: NightOptions, p: UnitData) -> Array[NightEffectData]:
-	var active: Dictionary[StringName, bool] = TonightsUnits.active_traits(cs.units)
+	var active: Dictionary[StringName, bool] = TonightsUnits.active_traits(cs.pool(o.unlocked_units))
 	var out: Array[NightEffectData] = []
 	for e: NightEffectData in cs.night_effects:
 		if o.used_night_effects.has(e.id) or not active.has(e.buff_trait):
@@ -590,7 +590,7 @@ func _pick_tonight() -> void:
 			if u != null and u != partner:
 				tonight.append(u)
 	else:
-		tonight = TonightsUnits.pick(cfg, content.units, partner, buffed, rng)
+		tonight = TonightsUnits.pick(cfg, content.pool(opts.unlocked_units), partner, buffed, rng)
 	tonight_counts = TonightsUnits.counts_by_cost(tonight)
 	for u: UnitData in tonight:
 		copies_left[u.id] = cfg.copies_by_cost[u.cost - 1]
