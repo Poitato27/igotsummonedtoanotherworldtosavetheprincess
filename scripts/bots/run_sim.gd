@@ -234,7 +234,7 @@ static func pick_relics(run: RunState) -> void:
 
 ## A full run (GDD §3): days between nights, relics after nights 1-3, bosses on nights 2 and 4, the
 ## final-boss retry. plan = -1: a day plan from the seed. bounty: 0 never, 1 always, 2 at castle 25+. Returns a summary like play_run.
-static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0) -> Dictionary:
+static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0, force_perk: StringName = &"") -> Dictionary:
 	var profile := Profile.new()
 	profile.runs_started = run_number - 1
 	var p: StringName = partner if partner != &"" else random_partner(cs, run_seed)
@@ -251,7 +251,9 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		var o: NightOptions
 		if run.phase == RunState.Phase.DAY:
 			var perks: Array[PartnerPerkData] = run.perk_choices()
-			if not perks.is_empty():
+			if force_perk != &"" and run.night >= RunState.PERK_DAY and run.partner_perk == &"":
+				run.partner_perk = force_perk   # D43: B2 forced into one perk, whatever her hearts
+			elif not perks.is_empty():
 				run.pick_perk(perks[perks.size() - 1].id)   # B2 takes the newest (strongest) perk open
 			o = play_day(DayState.new(run), dp, bot)
 		else:
@@ -286,5 +288,5 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		"castle": run.castle_health, "nights": fight_wins.size(), "fights_won": won, "fights_lost": lost,
 		"fight_wins": fight_wins, "plan": PLAN_NAMES[dp], "relics": run.relics.map(func(x: StringName) -> String: return String(x)),
 		"bosses_beaten": bosses[0], "bosses_fought": bosses[1], "retries": retries, "gold_end": run.gold,
-		"max_hit_pm": max_hit[0] * 1000 / maxi(1, run.castle_max),
+		"max_hit_pm": max_hit[0] * 1000 / maxi(1, run.castle_max), "perk": String(run.partner_perk),
 	}

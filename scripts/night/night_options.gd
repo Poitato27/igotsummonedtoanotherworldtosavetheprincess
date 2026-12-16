@@ -92,6 +92,8 @@ var perk_gold_per_win: int = 0
 var perk_ally_trait: StringName = &""
 var perk_ally_stat: int = 0
 var perk_ally_pm: int = 0
+## Lord Malgrave's taunt before tonight's boss: a romance option whose Heart 3 opened this run (or &"").
+var leader_taunt: StringName = &""
 
 
 static func setup(index: int) -> NightOptions:
@@ -144,7 +146,7 @@ func to_dict() -> Dictionary:
 		"perk_guard_ticks": perk_guard_ticks,
 		"perk_back_stat": perk_back_stat, "perk_back_pm": perk_back_pm, "perk_start_mana": perk_start_mana,
 		"perk_gold_per_win": perk_gold_per_win, "perk_ally_trait": String(perk_ally_trait),
-		"perk_ally_stat": perk_ally_stat, "perk_ally_pm": perk_ally_pm,
+		"perk_ally_stat": perk_ally_stat, "perk_ally_pm": perk_ally_pm, "leader_taunt": String(leader_taunt),
 	}
 
 
@@ -208,4 +210,5 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.perk_ally_trait = StringName(str(d.get("perk_ally_trait", "")))
 	o.perk_ally_stat = int(d.get("perk_ally_stat", 0))
 	o.perk_ally_pm = int(d.get("perk_ally_pm", 0))
+	o.leader_taunt = StringName(str(d.get("leader_taunt", "")))
 	return o

@@ -35,3 +35,14 @@ static func preview(bus_name: String) -> void:
 	var m: Node = manager()
 	if m != null:
 		m.call("preview", bus_name)
+
+
+## A voiced line (GDD §7): audio/vo/<speaker lowercase>/<key>.ogg, made by tools/voice/bake.py on the
+## voice PC. False when the line isn't baked yet (the text still shows).
+static func voice(speaker: String, key: String) -> bool:
+	var m: Node = manager()
+	return m != null and bool(m.call("play_voice", voice_path(speaker, key)))
+
+
+static func voice_path(speaker: String, key: String) -> String:
+	return "res://audio/vo/%s/%s.ogg" % [speaker.to_lower(), key]

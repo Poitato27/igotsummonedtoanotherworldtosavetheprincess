@@ -24,6 +24,7 @@ const STINGER_DIP_DB: float = -14.0
 const PITCH_JITTER: float = 0.04
 const SILENT_DB: float = -60.0
 
+var _voice: AudioStreamPlayer
 var bank: SoundBank
 var limiter := SoundLimiter.new()
 var music_id: String = ""
@@ -87,6 +88,24 @@ func play(id: String, pitch: float = 1.0) -> bool:
 	played.emit(id)
 	if bank.is_stinger(id):
 		_dip_music(bank.seconds(id))
+	return true
+
+
+## Plays one voice line on the Voice bus, cutting the one before it (never two at once).
+func play_voice(path: String) -> bool:
+	if not ResourceLoader.exists(path):
+		return false
+	var s: AudioStream = load(path) as AudioStream
+	if s == null:
+		return false
+	if _voice == null:
+		_voice = AudioStreamPlayer.new()
+		_voice.name = "VoiceLine"
+		_voice.bus = &"Voice"
+		add_child(_voice)
+	_voice.stop()
+	_voice.stream = s
+	_voice.play()
 	return true
 
 

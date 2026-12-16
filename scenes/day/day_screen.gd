@@ -23,6 +23,7 @@ enum Stage { RELIC, SAVED, CHATS, PERK, DAWN, EVENT, EVENT_RESULT, SHOP, SCOUT, 
 const MENU_SCENE: String = "res://scenes/menus/start_menu.tscn"
 const LIST_W: float = 760.0
 
+var _voiced: String = ""
 var run: RunState
 var day: DayState
 var stage: Stage = Stage.DAWN
@@ -864,6 +865,10 @@ func _refresh_modal() -> void:
 			var line: Dictionary = d["dawn_line"]
 			if not line.is_empty():
 				body.append("[center][color=#ff7099][b]%s:[/b][/color] “%s”[/center]" % [line["name"], line["text"]])
+				var tag: String = "%d:%s" % [day.day, line["key"]]
+				if _voiced != tag:
+					_voiced = tag
+					Audio.voice(str(line["speaker"]), str(line["key"]))
 				body.append("")
 			if run.night > 1:
 				body.append("[center]Last night the castle lost %d health.[/center]" % int(d["last_night"]))

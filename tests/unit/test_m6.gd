@@ -261,3 +261,25 @@ func test_content_pack_and_adult_setting() -> void:
 	for row: Dictionary in WritingTable.rows("chats.csv"):
 		var a: String = str(row.get("scene_adult", ""))
 		assert_true(a == "" or a.begins_with("[ADULT SCENE"), "placeholder only: %s" % row.get("key", ""))
+
+
+func test_lord_malgrave_speaks_before_bosses_and_taunts_after_a_heart_3() -> void:
+	var o := _opts(2, &"court_mage")
+	o.leader_taunt = &"merc_captain"
+	var ns := NightState.new(K.run1(), o)
+	while ns.fight < ns.fights:
+		ns.fight += 1
+	var lines: PackedStringArray = NightScreen.leader_lines(ns)
+	assert_eq(lines.size(), 2, "boss line + taunt")
+	for k: String in ["boss_ram", "boss_hunter", "boss_final"]:
+		assert_ne(LeaderLines.text(k), "", k)
+	# The run queues a taunt when a Heart 3 opens, and hands it to the next boss night.
+	var run: RunState = _run(&"court_mage", 0)
+	run.leader_taunts.append(&"court_mage")
+	run.night = 3
+	assert_eq(run.night_options().leader_taunt, &"", "night 3 has no boss")
+	run.night = 4
+	assert_eq(run.night_options().leader_taunt, &"court_mage")
+	var back: RunState = RunState.from_dict(K.run1(), _day(), JSON.parse_string(JSON.stringify(run.to_dict())))
+	assert_eq(back.leader_taunts, [&"court_mage"] as Array[StringName])
+	assert_eq(Audio.voice_path("ENEMY_LEADER", "boss_final"), "res://audio/vo/enemy_leader/boss_final.ogg")
