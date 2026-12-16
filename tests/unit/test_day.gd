@@ -54,13 +54,13 @@ func test_night_pay_and_treasury() -> void:
 	assert_eq(d.night_options().night_pay, 8)
 	assert_true(d.buy("b:treasury"))
 	assert_eq(d.gold_now(), 40, "Treasury level 1 costs 10")
-	assert_eq(d.night_options().night_pay, 13, "pay 8 -> 13 tonight")
+	assert_eq(d.night_options().night_pay, 11, "pay 8 -> 11 tonight")
 	assert_false(d.buy("b:treasury"), "1 level per building a day")
 	d.run.buildings[&"treasury"] = 1
 	var d2: DayState = DayState.new(d.run)
 	assert_true(d2.buy("b:treasury"))
 	assert_eq(d2.gold_now(), 50 - 14)
-	assert_eq(d2.night_options().night_pay, 18)
+	assert_eq(d2.night_options().night_pay, 14)
 
 
 func test_barracks_start_level_and_cap_7() -> void:
@@ -105,9 +105,9 @@ func test_undo_gives_gold_back_and_second_drops_to_first_price() -> void:
 	var u: Array[UnitData] = d.tonight_units().filter(func(x: UnitData) -> bool: return x.cost == 1)
 	assert_true(d.buy("hire:" + String(u[0].id)))
 	assert_true(d.buy("hire:" + String(u[1].id)))
-	assert_eq(d.gold_now(), 34 - 4 - 6, "Hire = cost + 3, the 2nd +2 more")
+	assert_eq(d.gold_now(), 34 - 3 - 5, "Hire = cost + 2, the 2nd +2 more")
 	assert_true(d.undo("hire:" + String(u[0].id)))
-	assert_eq(d.gold_now(), 34 - 4, "the 2nd Hire now costs the 1st price")
+	assert_eq(d.gold_now(), 34 - 3, "the 2nd Hire now costs the 1st price")
 
 
 func test_hire_rules() -> void:
@@ -211,7 +211,7 @@ func test_start_night_carries_gold_and_logs_it() -> void:
 	assert_eq(o.start_gold, 14)
 	assert_eq(o.castle_health, 36)
 	var ns := NightState.new(cs, o)
-	assert_eq(ns.gold, 14 + 13, "carried gold + night pay")
+	assert_eq(ns.gold, 14 + 11, "carried gold + night pay")
 	assert_eq(d.run.gold_log_total(), d.run.gold, "gold log adds up")
 
 

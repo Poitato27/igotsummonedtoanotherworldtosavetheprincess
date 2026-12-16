@@ -11,6 +11,10 @@ const BUSES: Array[String] = ["Master", "Music", "SFX", "UI", "Ambience", "Voice
 const MAX_TEXT_PRODUCT: int = 17500
 const SCALES: Array[int] = [100, 125, 150]
 const PREP_TIMERS: Array[String] = ["Off", "75 s / 35 s", "90 s / 50 s"]
+const WINDOW_MODES: Array[String] = ["Windowed", "Borderless", "Fullscreen"]
+const FPS_CAPS: Array[int] = [30, 60, 90, 120, 0]   # 0 = unlimited
+const DEADZONES: Array[int] = [10, 20, 30, 40, 50, 60]   # percent
+const STICK_ACTIONS: Array[StringName] = [InputActions.STICK_LEFT, InputActions.STICK_RIGHT, InputActions.STICK_UP, InputActions.STICK_DOWN]
 
 static var _current: Settings
 
@@ -28,6 +32,13 @@ var hold_ms: int = 500               # 300-1000
 var press_twice: bool = false
 var button_legend: bool = true
 var auto_pause: bool = true
+var deadzone: int = 50               # percent, one of DEADZONES
+## Moved buttons only (KeyBindings.changed()); empty = the default map.
+var bindings: Dictionary[String, String] = {}
+# Video
+var window_mode: int = 0             # index in WINDOW_MODES
+var vsync: bool = true
+var fps_cap: int = 4                 # index in FPS_CAPS (4 = unlimited)
 # Look
 var ui_scale: int = 100
 var text_size: int = 100
@@ -37,6 +48,8 @@ static func current() -> Settings:
 	if _current == null:
 		_current = Settings.new()
 		_current.load_file(PATH)
+		_current.apply_controls()
+		_current.apply_video()
 	return _current
 
 
@@ -81,6 +94,36 @@ func prep_seconds(first_fight: bool) -> int:
 	return 0
 
 
+## Button map and stick deadzone. Settings are not read by night/ or combat/: InputMap is.
+func apply_controls() -> void:
+	KeyBindings.apply(bindings)
+	for a: StringName in STICK_ACTIONS:
+		if InputMap.has_action(a):
+			InputMap.action_set_deadzone(a, float(deadzone) / 100.0)
+
+
+## Saves the button map the player has now.
+func store_bindings() -> void:
+	bindings = KeyBindings.changed()
+
+
+## Window mode, VSync and FPS cap. Does nothing headless (tests, sims).
+func apply_video() -> void:
+	Engine.max_fps = FPS_CAPS[fps_cap]
+	if DisplayServer.get_name() == "headless":
+		return
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+	match window_mode:
+		0:
+			DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
+			if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		1:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		2:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+
+
 func apply_audio() -> void:
 	for i: int in BUSES.size():
 		var name: String = BUSES[i]
@@ -109,6 +152,12 @@ func save_file(path: String = PATH) -> void:
 	c.set_value("controls", "press_twice", press_twice)
 	c.set_value("controls", "button_legend", button_legend)
 	c.set_value("controls", "auto_pause", auto_pause)
+	c.set_value("controls", "deadzone", deadzone)
+	for k: String in bindings:
+		c.set_value("bindings", k, bindings[k])
+	c.set_value("video", "window_mode", window_mode)
+	c.set_value("video", "vsync", vsync)
+	c.set_value("video", "fps_cap", fps_cap)
 	c.set_value("look", "ui_scale", ui_scale)
 	c.set_value("look", "text_size", text_size)
 	c.save(path)
@@ -130,6 +179,15 @@ func load_file(path: String = PATH) -> void:
 	press_twice = bool(c.get_value("controls", "press_twice", press_twice))
 	button_legend = bool(c.get_value("controls", "button_legend", button_legend))
 	auto_pause = bool(c.get_value("controls", "auto_pause", auto_pause))
+	var dz: int = int(c.get_value("controls", "deadzone", deadzone))
+	deadzone = dz if DEADZONES.has(dz) else 50
+	bindings.clear()
+	if c.has_section("bindings"):
+		for k: String in c.get_section_keys("bindings"):
+			bindings[k] = String(c.get_value("bindings", k, ""))
+	window_mode = clampi(int(c.get_value("video", "window_mode", window_mode)), 0, WINDOW_MODES.size() - 1)
+	vsync = bool(c.get_value("video", "vsync", vsync))
+	fps_cap = clampi(int(c.get_value("video", "fps_cap", fps_cap)), 0, FPS_CAPS.size() - 1)
 	var ui: int = int(c.get_value("look", "ui_scale", ui_scale))
 	ui_scale = ui if SCALES.has(ui) else 100
 	var t: int = int(c.get_value("look", "text_size", text_size))

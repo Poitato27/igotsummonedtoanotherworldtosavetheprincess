@@ -11,6 +11,8 @@ enum Special {
 	NEXT_TO_ALLY_DAMAGE_CUT,    ## (M1 Royal Guard) next to another unit with this trait, take special_values[tier] per mille less damage.
 	BURN_ON_HIT,                ## Order of the Flame: attacks burn the target for special_values[tier] per mille of attack each second, for burn_ticks.
 	TEAM_SHIELD_AT_START,       ## Cleric: at fight start every unit on your team gets a shield of special_values[tier], for shield_ticks.
+	DODGE_CHANCE,               ## Elven: special_values[tier] per mille chance to dodge an attack (no damage). Abilities can't be dodged.
+	CRIT_CHANCE,                ## Rogue: special_values[tier] per mille chance that an attack crits (+50% damage).
 }
 
 @export var id: StringName = &""

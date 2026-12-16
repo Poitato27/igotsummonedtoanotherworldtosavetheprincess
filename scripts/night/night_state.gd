@@ -41,6 +41,8 @@ var copies_left: Dictionary[StringName, int] = {}
 var shop: Array[UnitData] = []
 var shop_locked: bool = false
 var free_rerolls: int = 0
+## Market: a free reroll waiting before this fight (after Midnight). Not kept for later fights.
+var market_reroll: bool = false
 
 ## Bench slots 0-8, plus the temporary slot 9.
 var bench: Array[OwnedUnit] = []
@@ -48,6 +50,19 @@ var board: Dictionary[int, OwnedUnit] = {}
 var last_hex: Dictionary[StringName, int] = {}
 var waves: Array = []            # Array[UnitPlacement] per fight
 var wave_kinds: PackedInt32Array = PackedInt32Array()
+## Tonight's boss (nights 2 and 4, M4), or null.
+var boss: UnitData
+## Final-boss retries so far (each one gets a new seed: retry_index in every stream).
+var retry: int = 0
+## Bounty is on for this night's big fight.
+var bounty: bool = false
+## Results for the run: the boss was beaten / the Bounty fight was won.
+var boss_beaten: bool = false
+var bounty_won: bool = false
+## Castle damage from the last lost Bounty fight (shown with the result).
+var last_bounty_damage: int = 0
+## The free Old Comrades unit tonight (for the dawn card / prep message), or null.
+var comrade: UnitData
 
 var midnight: MidnightBonusData
 var midnight_text: String = ""
@@ -102,6 +117,7 @@ func _init(p_content: ContentSet, p_opts: NightOptions) -> void:
 	_make_waves()
 	_place_partner()
 	_place_hired()
+	_place_comrade()
 	_new_shop()
 
 
@@ -129,11 +145,23 @@ func is_over() -> bool:
 
 
 func can_level_up() -> bool:
-	return opts.run_number >= 2 and not level_up_used and level() < cfg.max_level and gold >= cfg.level_up_price and phase == Phase.PREP
+	return opts.run_number >= 2 and not level_up_used and level() < cfg.max_level and gold >= level_up_price() and phase == Phase.PREP
+
+
+## 6 gold (Tactician: 3).
+func level_up_price() -> int:
+	return opts.level_up_price if opts.level_up_price > 0 else cfg.level_up_price
+
+
+## The partner's stars tonight: 1 on nights 1-2, 2 on nights 3-4 (Sworn Shield: 2 from night 2).
+func partner_star() -> int:
+	if opts.partner_2star_night > 0 and night >= opts.partner_2star_night:
+		return maxi(2, cfg.partner_star(night))
+	return cfg.partner_star(night)
 
 
 func reroll_price() -> int:
-	return 0 if free_rerolls > 0 else cfg.reroll_price
+	return 0 if free_rerolls > 0 or market_reroll else cfg.reroll_price
 
 
 func wave() -> Array[UnitPlacement]:
@@ -147,7 +175,23 @@ func stake() -> int:
 	var threat: int = 0
 	for p: UnitPlacement in wave():
 		threat += p.data.threat
-	return maxi(1, CastleState.loss_damage(night, threat, is_big_fight()) - castle.damage_less)
+	var extra: int = cfg.bounty_loss_damage if bounty and is_big_fight() else 0
+	return maxi(1, CastleState.loss_damage(night, threat, is_big_fight()) - castle.damage_less) + extra
+
+
+## Is tonight's big fight a boss fight?
+func is_boss_night() -> bool:
+	return boss != null
+
+
+## The current fight is a boss fight.
+func is_boss_fight() -> bool:
+	return is_big_fight() and boss != null
+
+
+## Bounty can be switched now: run 4+, nights 1-3, in the big fight's prep (never on a retry).
+func can_toggle_bounty() -> bool:
+	return opts.bounty_allowed and night <= 3 and fight == fights and phase == Phase.PREP and retry == 0
 
 
 func bench_free_slot() -> int:
@@ -239,7 +283,8 @@ func buy(slot: int) -> bool:
 	if slot < 0 or slot >= shop.size() or shop[slot] == null:
 		return _fail("Empty slot")
 	var d: UnitData = shop[slot]
-	if gold < d.cost:
+	var price: int = price_of(d)
+	if gold < price:
 		return _fail("Not enough gold")
 	var combines: bool = owned_count(d.id, 1) >= 2
 	var target: Array = []
@@ -251,9 +296,9 @@ func buy(slot: int) -> bool:
 				return _fail("Bench is full")
 			target = [Zone.BENCH, s]
 	shop[slot] = null
-	_gold("buy", -d.cost)
+	_gold("buy", -price)
 	var u: OwnedUnit = _new_unit(d, 1)
-	u.paid = d.cost
+	u.paid = price
 	_log({"a": "buy", "s": slot})
 	if combines:
 		_combine_with(u)
@@ -311,7 +356,9 @@ func reroll() -> bool:
 	var price: int = reroll_price()
 	if gold < price:
 		return _fail("Not enough gold")
-	if free_rerolls > 0:
+	if market_reroll:
+		market_reroll = false
+	elif free_rerolls > 0:
 		free_rerolls -= 1
 	else:
 		_gold("reroll", -price)
@@ -331,6 +378,16 @@ func toggle_lock() -> bool:
 
 
 ## Once per night: pay 6 gold for +1 level right now (GDD §3; off on run 1).
+## Bounty on or off for the big fight (run 4+, nights 1-3). The big fight's wave is made again.
+func toggle_bounty() -> bool:
+	if not can_toggle_bounty():
+		return _fail("No Bounty now")
+	bounty = not bounty
+	waves[fights - 1] = _make_wave(fights)
+	_log({"a": "bounty"})
+	return true
+
+
 func level_up() -> bool:
 	if opts.run_number < 2:
 		return _fail("Level Up opens on run 2")
@@ -338,9 +395,9 @@ func level_up() -> bool:
 		return _fail("Level Up: once per night")
 	if level() >= cfg.max_level:
 		return _fail("Max level")
-	if gold < cfg.level_up_price:
+	if gold < level_up_price():
 		return _fail("Not enough gold")
-	_gold("Level Up", -cfg.level_up_price)
+	_gold("Level Up", -level_up_price())
 	bonus_levels += 1
 	level_up_used = true
 	_log({"a": "level_up"})
@@ -381,11 +438,13 @@ func make_setup(record_events: bool) -> FightSetup:
 	s.config = cfg
 	s.night = night
 	s.fight = fight
-	s.rng_seed = RngStreams.stream_seed(opts.run_seed, RngStreams.Stream.COMBAT, night, fight)
+	s.rng_seed = RngStreams.stream_seed(opts.run_seed, RngStreams.Stream.COMBAT, night, fight, retry)
+	s.is_boss = is_boss_fight()
 	s.enemy_type = enemy_type
 	s.player = placements()
 	s.enemies = wave()
 	s.trait_bonus = buffs.fight_trait_bonus(partner_on_board())
+	s.enemy_health_pm = opts.enemy_health_pm
 	s.record_events = record_events
 	return s
 
@@ -402,8 +461,26 @@ func placements() -> Array[UnitPlacement]:
 			p.start_mana += opts.partner_start_mana
 		p.start_mana += opts.relic_start_mana
 		p.bonus_pm = buffs.unit_bonus(u.data, u.uid)
+		if u.is_partner:
+			_apply_perk(p, u)
 		out.append(p)
 	return out
+
+
+## The partner perk on her placement (GDD §7). Front row: the +% counts toward the +30% limit.
+func _apply_perk(p: UnitPlacement, u: OwnedUnit) -> void:
+	if opts.perk_front_pm > 0 and opts.perk_front_stat > 0 and Hex.cell(p.hex).y == Hex.PLAYER_FIRST_ROW:
+		var st: Stat.Kind = opts.perk_front_stat as Stat.Kind
+		var room: int = maxi(0, cfg.max_stat_bonus_pm - buffs.limited_total(u.data, u.uid, st))
+		var add: int = mini(opts.perk_front_pm, room)
+		if add > 0:
+			if p.bonus_pm.is_empty():
+				p.bonus_pm.resize(Stat.Kind.size())
+			p.bonus_pm[st] += add
+	if opts.perk_guard_below_pm > 0:
+		p.guard_below_pm = opts.perk_guard_below_pm
+		p.guard_cut_pm = opts.perk_guard_cut_pm
+		p.guard_ticks = opts.perk_guard_ticks
 
 
 ## After the fight: castle damage, gold (+5, +2 for a win), then the Midnight Bonus or the night end.
@@ -417,10 +494,34 @@ func finish_fight(r: FightResult) -> void:
 				input_log[i]["h"] = str(r.event_hash)   # a string: JSON numbers can't hold 64 bits
 				break
 	last_castle_damage = castle.after_fight(r, night, is_big_fight())
+	last_bounty_damage = 0
+	if bounty and is_big_fight() and not r.won():
+		last_bounty_damage = mini(cfg.bounty_loss_damage, castle.castle_health)
+		castle.castle_health -= last_bounty_damage
+		last_castle_damage += last_bounty_damage
 	var before: int = gold
 	_gold("fight", cfg.gold_per_fight)
 	if r.won():
 		_gold("win", cfg.gold_per_win)
+		if is_boss_fight():
+			boss_beaten = true
+			_gold("boss", cfg.gold_boss)
+		if bounty and is_big_fight():
+			bounty_won = true
+			_gold("Bounty", cfg.gold_bounty_win)
+	elif is_boss_fight() and night == 4 and opts.final_retry and not castle.is_fallen():
+		# The final boss can be retried: +10 gold, a new version of the fight after a new prep.
+		retry += 1
+		_gold("final-boss retry", cfg.gold_final_retry)
+		last_gold_gain = gold - before
+		midnight = null
+		midnight_text = ""
+		waves[fight - 1] = _make_wave(fight)
+		phase = Phase.PREP
+		last_message = "The castle still stands. Try the boss again!"
+		if not shop_locked:
+			_new_shop()
+		return
 	if fight == 1 and opts.gold_after_fight_1 > 0:
 		_gold("event gold", opts.gold_after_fight_1)
 	last_gold_gain = gold - before
@@ -434,6 +535,7 @@ func finish_fight(r: FightResult) -> void:
 	phase = Phase.PREP
 	if done == (fights + 1) >> 1:
 		_roll_midnight()
+	market_reroll = opts.market_free_reroll and done >= midnight_after()
 	if opts.no_shop_before_big_fight and fight == fights:
 		last_message = "The traitor struck: no free shop before the big fight."
 	elif not shop_locked:
@@ -459,6 +561,8 @@ func replay(entries: Array) -> bool:
 				ok = reroll() and ok
 			"lock":
 				ok = toggle_lock() and ok
+			"bounty":
+				ok = toggle_bounty() and ok
 			"level_up":
 				ok = level_up() and ok
 			"ready":
@@ -517,7 +621,7 @@ func _pick_night_effect() -> void:
 	# No nerfs on runs 1-2 (GDD §4).
 	var nt: TraitData = content.trait_by_id(night_effect.nerf_trait)
 	if opts.run_number >= 3 and nt != null:
-		buffs.add_stat(NightBuffs.Who.TRAIT, nt.id, nt.main_stat, night_effect.nerf_value, false, night_effect.display_name)
+		buffs.add_stat(NightBuffs.Who.TRAIT, nt.id, nt.main_stat, opts.nerf_pm if opts.nerf_pm != 0 else night_effect.nerf_value, false, night_effect.display_name)
 
 
 ## A legal random Night Effect (GDD §4): never twice in a run, its buffed trait is active, and (once
@@ -532,7 +636,7 @@ static func roll_night_effect(cs: ContentSet, o: NightOptions, p: UnitData, rng:
 
 
 static func legal_night_effects(cs: ContentSet, o: NightOptions, p: UnitData) -> Array[NightEffectData]:
-	var active: Dictionary[StringName, bool] = TonightsUnits.active_traits(cs.units)
+	var active: Dictionary[StringName, bool] = TonightsUnits.active_traits(cs.pool(o.unlocked_units))
 	var out: Array[NightEffectData] = []
 	for e: NightEffectData in cs.night_effects:
 		if o.used_night_effects.has(e.id) or not active.has(e.buff_trait):
@@ -572,33 +676,53 @@ func _pick_tonight() -> void:
 			if u != null and u != partner:
 				tonight.append(u)
 	else:
-		tonight = TonightsUnits.pick(cfg, content.units, partner, buffed, rng)
+		tonight = TonightsUnits.pick(cfg, content.pool(opts.unlocked_units), partner, buffed, rng)
 	tonight_counts = TonightsUnits.counts_by_cost(tonight)
 	for u: UnitData in tonight:
 		copies_left[u.id] = cfg.copies_by_cost[u.cost - 1]
 
 
 func _make_waves() -> void:
-	var inputs := WaveGenerator.BudgetInputs.new()
-	inputs.partner_star = cfg.partner_star(night) if partner != null else 0
-	var mid_elite: int = ((fights + 1) >> 1) + 1
+	boss = _pick_boss()
 	for f: int in range(1, fights + 1):
-		var kind: WaveGenerator.FightKind = WaveGenerator.FightKind.NORMAL
-		var elites: int = 0
-		if f == fights:
-			kind = WaveGenerator.FightKind.ELITE   # bosses on nights 2 and 4 come in M4
-		elif night >= 2 and f == mid_elite:
-			elites = 1
-		# Tutorial: the first fights are gentle so a new player can win them.
-		inputs.difficulty_pm = ([450, 550, 600] as Array[int])[f - 1] if opts.tutorial and f <= 3 else 1000
-		waves.append(WaveGenerator.generate(content, night, f, opts.run_seed, inputs, kind, elites))
-		wave_kinds.append(kind)
+		waves.append(_make_wave(f))
+		wave_kinds.append(_wave_kind(f))
+
+
+func _wave_kind(f: int) -> WaveGenerator.FightKind:
+	if f != fights:
+		return WaveGenerator.FightKind.NORMAL
+	return WaveGenerator.FightKind.BOSS if boss != null else WaveGenerator.FightKind.ELITE
+
+
+## One fight's wave (also used again for Bounty and the final-boss retry).
+func _make_wave(f: int) -> Array[UnitPlacement]:
+	var inputs := WaveGenerator.BudgetInputs.new()
+	inputs.partner_star = partner_star() if partner != null else 0
+	var elites: int = 0
+	if f != fights and night >= 2 and f == ((fights + 1) >> 1) + 1:
+		elites = 1
+	inputs.bounty = bounty and f == fights
+	# Tutorial: the first fights are gentle so a new player can win them.
+	inputs.difficulty_pm = ([600, 400, 350] as Array[int])[f - 1] if opts.tutorial and f <= 3 else opts.difficulty_pm
+	return WaveGenerator.generate(content, night, f, opts.run_seed, inputs, _wave_kind(f), elites, boss if f == fights else null, retry if f == fights else 0)
+
+
+## Bosses (GDD §3): night 2 picks 1 of the first two at random, night 4 is the last one (Lord Malgrave).
+func _pick_boss() -> UnitData:
+	var list: Array[UnitData] = content.boss_templates
+	if opts.tutorial or list.is_empty() or (night != 2 and night != 4):
+		return null
+	if night == 4 or list.size() == 1:
+		return list[list.size() - 1]
+	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.WAVES, night, 0)
+	return list[rng.bounded(mini(2, list.size() - 1))]
 
 
 func _place_partner() -> void:
 	if partner == null:
 		return
-	var u: OwnedUnit = _new_unit(partner, cfg.partner_star(night))
+	var u: OwnedUnit = _new_unit(partner, partner_star())
 	u.is_partner = true
 	u.copies = 0
 	var spot: Array = _auto_spot(partner)
@@ -609,11 +733,62 @@ func _place_partner() -> void:
 
 
 ## Relics with a stat (Battle Standard, Whetstones): +% for all your units, inside the buff limit.
+## War Drums: +% of one trait's main stat (also inside the limit).
 func _apply_relics() -> void:
 	var keys: Array = opts.relic_stats.keys()
 	keys.sort()
 	for k: Variant in keys:
 		buffs.add_stat(NightBuffs.Who.ALL, &"", int(k) as Stat.Kind, int(opts.relic_stats[k]), true, "Relic")
+	var wd: TraitData = content.trait_by_id(opts.relic_war_drums_trait) if opts.relic_war_drums_trait != &"" else null
+	if wd != null and opts.relic_war_drums_pm != 0:
+		buffs.add_stat(NightBuffs.Who.TRAIT, wd.id, wd.main_stat, opts.relic_war_drums_pm, true, "War Drums")
+
+
+## What a unit costs in the shop (Fletchers' Guild: units of one trait cost less, min 1).
+func price_of(d: UnitData) -> int:
+	if opts.relic_discount > 0 and opts.relic_discount_trait != &"" and d.has_trait(opts.relic_discount_trait):
+		return maxi(1, d.cost - opts.relic_discount)
+	return d.cost
+
+
+## Old Comrades: a free 1★ unit of last night's top trait, from tonight's units (2-cost, else 1-cost).
+## It uses a shop copy and sells for 0, like a Hired unit.
+func _place_comrade() -> void:
+	if opts.relic_comrade_trait == &"":
+		return
+	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.RELICS, night, 1)
+	for c: int in [opts.relic_comrade_cost, 1]:
+		var pool: Array[UnitData] = []
+		for u: UnitData in tonight:
+			if u.cost == c and u.has_trait(opts.relic_comrade_trait) and copies_left.get(u.id, 0) > 0:
+				pool.append(u)
+		if pool.is_empty():
+			continue
+		var d: UnitData = pool[rng.bounded(pool.size())]
+		var s: int = bench_free_slot()
+		if s < 0:
+			return
+		copies_left[d.id] -= 1
+		var u: OwnedUnit = _new_unit(d, 1)
+		u.paid = 0
+		_put(u, Zone.BENCH, s)
+		_combine_all(d.id)
+		comrade = d
+		return
+
+
+## The trait with the most units on the board in the last fight (ties: lowest trait id), or empty.
+## Old Comrades uses it for the next night.
+func last_fight_top_trait() -> StringName:
+	var n: Dictionary[StringName, int] = {}
+	for u: OwnedUnit in _fight_board:
+		for t: TraitData in u.data.traits():
+			n[t.id] = n.get(t.id, 0) + 1
+	var best: StringName = &""
+	for tid: StringName in n:
+		if best == &"" or n[tid] > n[best] or (n[tid] == n[best] and String(tid) < String(best)):
+			best = tid
+	return best
 
 
 ## Units Hired in the day: on the bench at 1 star, using a shop copy; they sell for 0 (GDD §5).

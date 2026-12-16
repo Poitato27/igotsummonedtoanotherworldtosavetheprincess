@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UnlockData" format=3]
+
+[ext_resource type="Script" path="res://scripts/meta/unlock_data.gd" id="1_unl"]
+
+[resource]
+script = ExtResource("1_unl")
+id = &"elven_spellsinger"
+kind = 0
+target = &"elven_spellsinger"
+tier = 1
+display_name = "Sylvie Larkspur"
+text = "2-cost Elven Mage. Hits a group."

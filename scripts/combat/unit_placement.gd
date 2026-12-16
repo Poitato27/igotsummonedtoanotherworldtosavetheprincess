@@ -12,6 +12,11 @@ var start_mana: int = 0
 ## % bonuses from things that are not units (Night Effect, Midnight Bonus, relics), per mille,
 ## indexed by Stat.Kind. Already cut to the buff limit by the night. Empty = none.
 var bonus_pm: PackedInt32Array = PackedInt32Array()
+## Last Stand-style guard (partner perk): once a fight, under `guard_below_pm` health, take
+## `guard_cut_pm` less damage for `guard_ticks`. 0 = none.
+var guard_below_pm: int = 0
+var guard_cut_pm: int = 0
+var guard_ticks: int = 0
 
 
 func _init(p_data: UnitData = null, p_star: int = 1, p_hex: int = Hex.INVALID) -> void:

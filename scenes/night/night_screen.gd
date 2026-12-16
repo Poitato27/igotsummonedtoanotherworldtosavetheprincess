@@ -53,6 +53,8 @@ var _panel: int = 0
 var _show_card: bool = false
 var _last_was_pad: bool = false
 var _message_left: float = 0.0
+## The prep or Midnight Bonus screen that already showed a tip ("fight:mode").
+var _tip_key: String = ""
 var _prep_left: float = 0.0
 var _start_ms: int = 0
 var _midnight_icon: String = ""
@@ -86,6 +88,7 @@ var _tutor_hint: Label
 var tutorial: Tutorial
 var _pause: MenuList
 var _settings_menu: SettingsMenu
+var _tips_menu: TipsMenu
 
 
 func _ready() -> void:
@@ -283,7 +286,7 @@ func _process(delta: float) -> void:
 
 
 func _paused() -> bool:
-	return _pause.visible or _settings_menu.visible
+	return _pause.visible or _settings_menu.visible or (_tips_menu != null and _tips_menu.visible)
 
 
 func _process_prep(delta: float) -> void:
@@ -435,7 +438,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				speed = 2 if speed == 1 else 1
 				_refresh_hud()
 		Mode.RESULT:
-			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
+			if event.is_action_pressed(InputActions.CANCEL) and state.can_toggle_bounty():
+				state.toggle_bounty()   # the Bounty row on the banner before the big fight
+				_refresh_hud()
+			elif event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				_after_result()
 		Mode.MIDNIGHT:
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
@@ -539,6 +545,50 @@ func _report(ok: bool) -> void:
 		_flash(prep.last_message)
 
 
+## One-time tips inside a run (GDD §7 "First run"): buying, the Night Effect, placing, combining,
+## Level Up and the Midnight Bonus, each the first time it comes up. Max 1 tip per prep or Midnight
+## Bonus screen. The tip shows in the message box for 5 s; nothing waits for it. Free nights and
+## the tutorial show none (the tutorial has its own guide).
+func _maybe_tip() -> void:
+	if not RunFlow.active() or RunFlow.profile == null or tutorial != null:
+		return
+	var key: String = "%d:%d" % [state.fight, mode]
+	if key == _tip_key:
+		return
+	var id: String = night_tip(state, mode == Mode.MIDNIGHT, RunFlow.profile.tips_seen) if mode in [Mode.PREP, Mode.MIDNIGHT] else ""
+	var t: String = WritingTable.tip(id) if id != "" else ""
+	if t == "":
+		return
+	_tip_key = key
+	RunFlow.profile.tips_seen.append(id)
+	if RunFlow.saving:
+		RunFlow.profile.save(RunFlow.profile_path)
+	_flash("Tip: " + KeyBindings.fill(t, _last_was_pad))
+	_message_left = 5.0
+
+
+## The tip to show now, or "" (pure, for tests).
+static func night_tip(ns: NightState, midnight: bool, seen: PackedStringArray) -> String:
+	var want: Array[String] = []
+	if midnight:
+		want.append("midnight_bonus")
+	else:
+		var owned: Array = ns.bench.filter(func(u: OwnedUnit) -> bool: return u != null) + ns.board.values()
+		want.append("buying")
+		if ns.night_effect != null:
+			want.append("night_effect")
+		if not owned.is_empty():
+			want.append("placing")
+		if owned.any(func(u: OwnedUnit) -> bool: return u.star >= 2):
+			want.append("combining")
+		if ns.can_level_up():
+			want.append("level_up")
+	for id: String in want:
+		if not seen.has(id):
+			return id
+	return ""
+
+
 func _flash(text: String) -> void:
 	_msg.text = text
 	_msg_box.visible = text != ""
@@ -559,6 +609,7 @@ func _build_pause() -> void:
 	_pause.footer = "B or Start: back to the game"
 	_pause.add_button("Resume", func() -> void: _pause.visible = false)
 	_pause.add_button("Settings", func() -> void: _pause.visible = false; _settings_menu.visible = true; _settings_menu.redraw())
+	_pause.add_button("Tips", func() -> void: _pause.visible = false; _tips_menu.row = 0; _tips_menu.visible = true; _tips_menu.redraw())
 	_pause.add_button("Restart this night (same seed)", func() -> void:
 		_pause.visible = false
 		var o: NightOptions = NightOptions.from_dict(state.start_options)
@@ -572,6 +623,10 @@ func _build_pause() -> void:
 	_settings_menu.visible = false
 	_settings_menu.closed.connect(func() -> void: _open_pause())
 	_settings_menu.changed_look.connect(_apply_look)
+	_tips_menu = TipsMenu.new()
+	_hud.add_child(_tips_menu)
+	_tips_menu.visible = false
+	_tips_menu.closed.connect(func() -> void: _open_pause())
 
 
 # ================================================================ HUD
@@ -747,8 +802,9 @@ func _apply_look() -> void:
 	_refresh_hud()
 
 
+## A button name for HUD text, following the player's button map (Settings > Controls).
 func _btn(pad: String, key: String) -> String:
-	return pad if _last_was_pad else key
+	return KeyBindings.shown(pad, key, _last_was_pad)
 
 
 func _stage_text() -> String:
@@ -762,7 +818,7 @@ func _stage_text() -> String:
 	elif mode == Mode.PREP and settings.prep_timer > 0:
 		t = "Prep %ds" % ceili(_prep_left) if _prep_left > 0.0 else "Ready when you are"
 	elif mode == Mode.PREP:
-		t = "Big fight!" if state.is_big_fight() else "Fight %d of %d" % [state.fight, state.fights]
+		t = ("Boss: %s!" % state.boss.display_name if state.is_boss_fight() else "Big fight!") if state.is_big_fight() else "Fight %d of %d" % [state.fight, state.fights]
 	return t
 
 
@@ -865,6 +921,7 @@ func _draw_traits() -> void:
 func _refresh_hud() -> void:
 	if _ui == null or state == null:
 		return
+	_maybe_tip()
 	_update_stage()
 	_traits_ctrl.queue_redraw()
 	var in_prep: bool = mode == Mode.PREP
@@ -893,7 +950,14 @@ func _refresh_hud() -> void:
 			if not r.won():
 				body += "[center][color=#ff7a66]Castle −%d[/color][/center]\n" % state.last_castle_damage
 			body += "[center][color=#f2c14e]+%d gold[/color][/center]" % state.last_gold_gain
-			_set_banner(title, body, "%s Continue" % _btn("A", "Space"))
+			var hint: String = "%s Continue" % _btn("A", "Space")
+			if state.retry > 0 and state.fight == state.fights and not state.is_over() and not r.won():
+				title = "The castle still stands"
+				body += "\n[center]+%d gold. Fight %s again after a new prep.[/center]" % [state.cfg.gold_final_retry, state.boss.display_name]
+			if state.can_toggle_bounty():
+				body += "\n\n[center][color=#ffcc66]Bounty: %s[/color]\nEnemies +%d%%. Win: +%d gold and an extra relic. Lose: +%d castle damage.[/center]" % ["ON" if state.bounty else "off", (state.cfg.bounty_budget_pm - 1000) / 10, state.cfg.gold_bounty_win, state.cfg.bounty_loss_damage]
+				hint += "   ·   %s Bounty %s" % [_btn("B", "Backspace"), "off" if state.bounty else "on"]
+			_set_banner(title, body, hint)
 			_banner_title.add_theme_color_override("font_color", UiTheme.GOOD if r.won() else UiTheme.BAD)
 			_legend.text = _banner_hint.text
 		Mode.MIDNIGHT:
@@ -1057,7 +1121,7 @@ func _night_card_text() -> String:
 			lines.append(state.night_effect.nerf_text)
 	lines.append("Enemies: %s. %s" % [state.enemy_type.display_name, state.enemy_type.rule_text])
 	if state.partner != null:
-		lines.append("Your partner: %s ♥" % state.partner.display_name)
+		lines.append("Your partner: %s ♥%s" % [state.partner.display_name, "" if state.opts.perk_name == "" else " · " + state.opts.perk_name])
 	lines.append("Level %d · %d gold · %d fights" % [state.level(), state.gold, state.fights])
 	return "\n".join(lines)
 
@@ -1091,8 +1155,12 @@ func _prep_side_text() -> String:
 			var u: OwnedUnit = prep.held if prep.held != null else prep.unit_under_cursor()
 			if u == null:
 				body = "[b]Next wave[/b]: %d enemies (%s)\n%s" % [state.wave().size(), state.enemy_type.display_name, state.enemy_type.rule_text]
-				if state.is_big_fight():
+				if state.is_boss_fight():
+					body += "\n[color=#ffcc66]Boss fight: %s! Lose = 2 x night + enemies left (the boss counts 4).[/color]" % state.boss.display_name
+				elif state.is_big_fight():
 					body += "\n[color=#ffcc66]Big fight: an elite (!) leads it. Lose = 2 x night + enemies left.[/color]"
+				if state.bounty and state.is_big_fight():
+					body += "\n[color=#ffcc66]Bounty is on: +%d%% enemies, win +%d gold and an extra relic.[/color]" % [(state.cfg.bounty_budget_pm - 1000) / 10, state.cfg.gold_bounty_win]
 			else:
 				body = _unit_text(u)
 	return head + "\n\n" + body
@@ -1143,7 +1211,7 @@ func _traits_text() -> String:
 	var lines: PackedStringArray = PackedStringArray(["[b]Traits[/b] (each different unit counts once)"])
 	var shown: Array[TraitData] = []
 	for t: TraitData in content.traits:
-		if TonightsUnits.active_traits(content.units).has(t.id):
+		if TonightsUnits.active_traits(content.pool(state.opts.unlocked_units)).has(t.id):
 			shown.append(t)
 	# Active traits first, then the closest to their next bonus (max 6 rows, GDD §4).
 	shown.sort_custom(func(a: TraitData, b: TraitData) -> bool:

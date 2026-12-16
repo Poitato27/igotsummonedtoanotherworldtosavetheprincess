@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://scripts/data/day_content.gd" id="1_dc"]
 [ext_resource type="Resource" path="res://data/day/day_config.tres" id="2_cfg"]
 [ext_resource type="Resource" path="res://data/day/run_features.tres" id="3_rf"]
+[ext_resource type="Script" path="res://scripts/data/partner_perk_data.gd" id="30_ps"]
+[ext_resource type="Resource" path="res://data/day/perks/front_oath.tres" id="31_p1"]
+[ext_resource type="Resource" path="res://data/day/perks/last_stand.tres" id="32_p2"]
 [ext_resource type="Script" path="res://scripts/data/building_data.gd" id="14_bs"]
 [ext_resource type="Script" path="res://scripts/data/day_event_data.gd" id="15_es"]
 [ext_resource type="Resource" path="res://data/day/buildings/treasury.tres" id="4_b1"]
@@ -21,6 +24,10 @@
 [ext_resource type="Resource" path="res://data/day/relics/whetstones.tres" id="18_r2"]
 [ext_resource type="Resource" path="res://data/day/relics/mana_crystals.tres" id="19_r3"]
 [ext_resource type="Resource" path="res://data/day/relics/old_bell.tres" id="20_r4"]
+[ext_resource type="Resource" path="res://data/day/relics/old_comrades.tres" id="20_r5"]
+[ext_resource type="Resource" path="res://data/day/relics/war_drums.tres" id="20_r6"]
+[ext_resource type="Resource" path="res://data/day/relics/hiring_sergeant.tres" id="20_r7"]
+[ext_resource type="Resource" path="res://data/day/relics/fletchers_guild.tres" id="20_r8"]
 
 [resource]
 script = ExtResource("1_dc")
@@ -28,4 +35,5 @@ config = ExtResource("2_cfg")
 features = ExtResource("3_rf")
 buildings = Array[ExtResource("14_bs")]([ExtResource("4_b1"), ExtResource("5_b2"), ExtResource("6_b3"), ExtResource("7_b4")])
 events = Array[ExtResource("15_es")]([ExtResource("8_e1"), ExtResource("9_e2"), ExtResource("10_e3"), ExtResource("11_e4"), ExtResource("12_e5"), ExtResource("13_e6")])
-relics = Array[ExtResource("16_rs")]([ExtResource("17_r1"), ExtResource("18_r2"), ExtResource("19_r3"), ExtResource("20_r4")])
+relics = Array[ExtResource("16_rs")]([ExtResource("17_r1"), ExtResource("18_r2"), ExtResource("19_r3"), ExtResource("20_r4"), ExtResource("20_r5"), ExtResource("20_r6"), ExtResource("20_r7"), ExtResource("20_r8")])
+perks = Array[ExtResource("30_ps")]([ExtResource("31_p1"), ExtResource("32_p2")])

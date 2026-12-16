@@ -26,6 +26,10 @@ var used_midnight: Array[StringName] = []
 var used_night_effects: Array[StringName] = []
 ## Tutorial night: the guide runs (scenes/night/tutorial.gd).
 var tutorial: bool = false
+## Enemy budget per mille (1000 = normal). The sim uses it to find the right difficulty (GDD D9, D44).
+var difficulty_pm: int = 1000
+## Unlocked units (ids) that join the shop's pool (GDD §6). Empty = run 1's 18.
+var unlocked_units: PackedStringArray = PackedStringArray()
 ## Fixed tonight's units (tutorial); empty = picked as normal.
 var forced_tonight: PackedStringArray = PackedStringArray()
 ## Fixed shops used in order before random shops (tutorial).
@@ -42,14 +46,43 @@ var partner_start_mana: int = 0
 var free_rerolls: int = 0
 ## Extra gold after fight 1 (A Quiet Word).
 var gold_after_fight_1: int = 0
+## Starting perks (GDD §6): Level Up price (0 = normal) and the night the partner turns 2★ (0 = normal).
+var level_up_price: int = 0
+var partner_2star_night: int = 0
+## Difficulty (GDD §6): extra enemy health per mille (level 3) and the nerf value (level 4; 0 = the data's).
+var enemy_health_pm: int = 0
+var nerf_pm: int = 0
+## Market (GDD §5, an unlock): after Midnight, the first reroll before each fight is free.
+var market_free_reroll: bool = false
 ## Traitor in the Walls ignored and the coin came up bad: no free shop before the big fight.
 var no_shop_before_big_fight: bool = false
+## Bounty can be turned on for this night's big fight (run 4+, nights 1-3; GDD §3, D62).
+var bounty_allowed: bool = false
+## The final boss can be retried (off on difficulty level 5, M5).
+var final_retry: bool = true
 ## Relics you own (GDD §4): +% stats for all your units, start mana, and castle damage taken.
 var relic_stats: Dictionary = {}          # Stat.Kind (int) -> per mille
 var relic_start_mana: int = 0
 var relic_less_castle_damage: int = 0
+## Old Comrades: tonight starts with a free 1★ unit of this trait (cost relic_comrade_cost, else 1).
+var relic_comrade_trait: StringName = &""
+var relic_comrade_cost: int = 2
+## War Drums: this trait gets relic_war_drums_pm of its main stat.
+var relic_war_drums_trait: StringName = &""
+var relic_war_drums_pm: int = 0
+## Fletchers' Guild: units with this trait cost relic_discount less (min 1).
+var relic_discount_trait: StringName = &""
+var relic_discount: int = 0
 ## Relic names, for the buff list.
 var relic_names: PackedStringArray = PackedStringArray()
+## The partner perk (GDD §7), from night 3. Front row: +% on one stat while she stands in the front
+## row. Guard: once a fight, under `perk_guard_below_pm` health she takes less damage for a while.
+var perk_name: String = ""
+var perk_front_stat: int = 0             # Stat.Kind, 0 = none
+var perk_front_pm: int = 0
+var perk_guard_below_pm: int = 0
+var perk_guard_cut_pm: int = 0
+var perk_guard_ticks: int = 0
 
 
 static func setup(index: int) -> NightOptions:
@@ -84,13 +117,22 @@ func to_dict() -> Dictionary:
 		"night_effect": String(night_effect), "enemy_type": String(enemy_type), "auto_place": auto_place,
 		"used_midnight": used_midnight.map(func(x: StringName) -> String: return String(x)),
 		"used_night_effects": used_night_effects.map(func(x: StringName) -> String: return String(x)),
-		"tutorial": tutorial, "forced_tonight": Array(forced_tonight),
+		"tutorial": tutorial, "difficulty_pm": difficulty_pm, "unlocked_units": Array(unlocked_units), "forced_tonight": Array(forced_tonight),
 		"forced_shops": forced_shops.map(func(x: PackedStringArray) -> Array: return Array(x)),
 		"night_pay": night_pay, "hired": Array(hired), "partner_start_mana": partner_start_mana,
-		"free_rerolls": free_rerolls, "gold_after_fight_1": gold_after_fight_1,
+		"free_rerolls": free_rerolls, "gold_after_fight_1": gold_after_fight_1, "market_free_reroll": market_free_reroll,
+		"level_up_price": level_up_price, "partner_2star_night": partner_2star_night,
+		"enemy_health_pm": enemy_health_pm, "nerf_pm": nerf_pm,
 		"no_shop_before_big_fight": no_shop_before_big_fight,
+		"bounty_allowed": bounty_allowed, "final_retry": final_retry,
 		"relic_stats": relic_stats, "relic_start_mana": relic_start_mana,
-		"relic_less_castle_damage": relic_less_castle_damage, "relic_names": Array(relic_names),
+		"relic_less_castle_damage": relic_less_castle_damage,
+		"relic_comrade_trait": String(relic_comrade_trait), "relic_comrade_cost": relic_comrade_cost,
+		"relic_war_drums_trait": String(relic_war_drums_trait), "relic_war_drums_pm": relic_war_drums_pm,
+		"relic_discount_trait": String(relic_discount_trait), "relic_discount": relic_discount, "relic_names": Array(relic_names),
+				"perk_name": perk_name, "perk_front_stat": perk_front_stat, "perk_front_pm": perk_front_pm,
+		"perk_guard_below_pm": perk_guard_below_pm, "perk_guard_cut_pm": perk_guard_cut_pm,
+		"perk_guard_ticks": perk_guard_ticks,
 	}
 
 
@@ -111,6 +153,8 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	for x: Variant in d.get("used_night_effects", []):
 		o.used_night_effects.append(StringName(str(x)))
 	o.tutorial = bool(d.get("tutorial", false))
+	o.difficulty_pm = int(d.get("difficulty_pm", 1000))
+	o.unlocked_units = PackedStringArray(d.get("unlocked_units", []))
 	o.forced_tonight = PackedStringArray(d.get("forced_tonight", []))
 	for x: Variant in d.get("forced_shops", []):
 		o.forced_shops.append(PackedStringArray(x as Array))
@@ -119,11 +163,30 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.partner_start_mana = int(d.get("partner_start_mana", 0))
 	o.free_rerolls = int(d.get("free_rerolls", 0))
 	o.gold_after_fight_1 = int(d.get("gold_after_fight_1", 0))
+	o.market_free_reroll = bool(d.get("market_free_reroll", false))
+	o.level_up_price = int(d.get("level_up_price", 0))
+	o.partner_2star_night = int(d.get("partner_2star_night", 0))
+	o.enemy_health_pm = int(d.get("enemy_health_pm", 0))
+	o.nerf_pm = int(d.get("nerf_pm", 0))
 	o.no_shop_before_big_fight = bool(d.get("no_shop_before_big_fight", false))
+	o.bounty_allowed = bool(d.get("bounty_allowed", false))
+	o.relic_comrade_trait = StringName(str(d.get("relic_comrade_trait", "")))
+	o.relic_comrade_cost = int(d.get("relic_comrade_cost", 2))
+	o.relic_war_drums_trait = StringName(str(d.get("relic_war_drums_trait", "")))
+	o.relic_war_drums_pm = int(d.get("relic_war_drums_pm", 0))
+	o.relic_discount_trait = StringName(str(d.get("relic_discount_trait", "")))
+	o.relic_discount = int(d.get("relic_discount", 0))
+	o.final_retry = bool(d.get("final_retry", true))
 	var rs: Dictionary = d.get("relic_stats", {})
 	for k: Variant in rs:
 		o.relic_stats[int(k)] = int(rs[k])
 	o.relic_start_mana = int(d.get("relic_start_mana", 0))
 	o.relic_less_castle_damage = int(d.get("relic_less_castle_damage", 0))
 	o.relic_names = PackedStringArray(d.get("relic_names", []))
+	o.perk_name = str(d.get("perk_name", ""))
+	o.perk_front_stat = int(d.get("perk_front_stat", 0))
+	o.perk_front_pm = int(d.get("perk_front_pm", 0))
+	o.perk_guard_below_pm = int(d.get("perk_guard_below_pm", 0))
+	o.perk_guard_cut_pm = int(d.get("perk_guard_cut_pm", 0))
+	o.perk_guard_ticks = int(d.get("perk_guard_ticks", 0))
 	return o

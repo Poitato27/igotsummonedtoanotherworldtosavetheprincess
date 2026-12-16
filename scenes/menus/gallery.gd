@@ -64,11 +64,18 @@ func _show_list() -> void:
 			if not profile.seen_chats.has(k) and not ChatBook.row(k).is_empty():
 				waiting += 1
 		var label: String = "%s%s   %s%s" % ["♥ " if u.is_romance() else "", u.display_name, BondRules.bar_text(dcfg, u, _points(u)), "   · new" if waiting > 0 else ""]
+		if profile.best_difficulty.has(u.id):
+			label += "   · " + best_text(profile.best_difficulty[u.id])
 		_menu.add_button(label, _show_unit.bind(u), "%s. %s" % [u.title, "Win fights with them on the board, or Hang Out in the day, to fill the bar."])
 	_menu.row = 0
 	_menu._build_rows()
 	_menu.visible = true
 	_menu.redraw()
+
+
+## "Best win: Level 2" (or "Best win: Normal").
+static func best_text(level: int) -> String:
+	return "Best win: " + ("Normal" if level <= 0 else "Level %d" % level)
 
 
 func _show_unit(u: UnitData) -> void:

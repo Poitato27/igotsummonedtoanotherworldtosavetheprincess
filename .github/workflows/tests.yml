@@ -27,7 +27,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Get Godot 4.8
         run: |
-          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/4.8-stable/${{ matrix.zip }}"
+          # --fail + retries: a cut-off download once left a broken zip on Windows.
+          curl -sSL --fail --retry 5 --retry-delay 5 --retry-all-errors -o godot.zip "https://github.com/godotengine/godot/releases/download/4.8-stable/${{ matrix.zip }}"
           if command -v unzip > /dev/null; then unzip -q godot.zip -d godot; else 7z x -y -ogodot godot.zip > /dev/null; fi
           echo "GODOT=$PWD/godot/${{ matrix.bin }}" >> "$GITHUB_ENV"
       - name: GUT tests
@@ -35,3 +36,7 @@ jobs:
       - name: Sim speed gate
         run: |
           "$GODOT" --headless --path . --script res://tests/sim/speed_gate.gd -- fights=200
+      - name: Smoke sim (200 bot runs, every 5th replayed)
+        timeout-minutes: 15
+        run: |
+          "$GODOT" --headless --path . --script res://tests/sim/run_sim.gd -- mode=smoke runs=200

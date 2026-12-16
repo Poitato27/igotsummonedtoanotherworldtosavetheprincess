@@ -32,6 +32,10 @@ enum Role { MELEE, KNIGHT, ARCHER, MAGE, ROGUE, CLERIC }
 ## Data check: every character is an adult (romance options 21+).
 @export var age: int = 0
 
+@export_group("Unlocks (GDD §6)")
+## Not in the shop until the profile has it (Unlock Points, or free after run 1). Run 1's 18 are false.
+@export var needs_unlock: bool = false
+
 
 func traits() -> Array[TraitData]:
 	var out: Array[TraitData] = []

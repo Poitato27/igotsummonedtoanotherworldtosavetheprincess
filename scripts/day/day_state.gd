@@ -192,8 +192,8 @@ func bond_after_today(u: UnitData) -> int:
 func castle_rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for b: BuildingData in dc.buildings:
-		if b.needs_unlock:
-			continue   # Market: an unlock (M5)
+		if b.needs_unlock and not run.is_open(b.id):
+			continue   # Market: hidden until unlocked (GDD §6)
 		out.append(_building_row(b))
 	out.append(_row(ROW_HEAL))
 	out.append(_row(ROW_SCOUT))
@@ -207,7 +207,7 @@ func unit_rows(all_units: bool) -> Array[Dictionary]:
 	if p != null:
 		list.append(p)
 	var tonight: Array[UnitData] = tonight_units()
-	var rest: Array[UnitData] = content.units.duplicate() if all_units else tonight
+	var rest: Array[UnitData] = run.unit_pool() if all_units else tonight
 	var buffed: StringName = night_effect.buff_trait if night_effect != null else &""
 	rest = rest.filter(func(u: UnitData) -> bool: return u != p)
 	# Sorted by the buffed trait, then the partner's traits, then cost (GDD §5).
@@ -247,7 +247,7 @@ func _building_row(b: BuildingData) -> Dictionary:
 		d["why_not"] = "Max level"
 		d["tonight"] = "Tonight: " + b.level_text[lv - 1].trim_prefix("Tonight: ") if lv >= 1 else ""
 		return d
-	d["price"] = b.price_for(next) if today == 0 else 0
+	d["price"] = _building_price(b, building_levels_today().size()) if today == 0 else 0
 	if today > 0:
 		d["can_buy"] = false
 		d["why_not"] = "1 level a day"
@@ -280,7 +280,7 @@ func _row(key: String) -> Dictionary:
 	else:
 		d["title"] = "Scout"
 		d["icon"] = "info"
-		d["price"] = dcfg.scout_price
+		d["price"] = scout_price()
 		d["tonight"] = "Tonight: see every wave, big fight too"
 		if scouted():
 			why = "Done today"
@@ -412,7 +412,7 @@ func row_info(row: String) -> Dictionary:
 	match _kind(row):
 		"b":
 			var b: BuildingData = dc.building(StringName(_target(row)))
-			if b == null or b.needs_unlock:
+			if b == null or (b.needs_unlock and not run.is_open(b.id)):
 				return {}
 			var r: Dictionary = _building_row(b)
 			return {"ok": r["can_buy"], "why": r["why_not"], "price": r["price"]}
@@ -464,6 +464,7 @@ func night_options() -> NightOptions:
 	var levels: Dictionary = building_levels_today()
 	o.start_level = run.start_level(levels, _event_level)
 	o.night_pay = run.night_pay(levels)
+	o.market_free_reroll = run.market_on(levels)
 	o.start_gold = gold_now()
 	o.castle_health = castle_now()
 	o.night_effect = night_effect.id if night_effect != null else NightOptions.NONE
@@ -473,7 +474,9 @@ func night_options() -> NightOptions:
 		names.append(String(u.id))
 	o.forced_tonight = names
 	var hired := PackedStringArray(_event_hired)
-	hired.append_array(hired_today())
+	for id: String in hired_today():
+		for k: int in run.hire_copies():   # Hiring Sergeant: 2 copies (2 shop copies)
+			hired.append(id)
 	o.hired = hired
 	o.partner_start_mana = dcfg.rested_mana if is_rested() else 0
 	o.free_rerolls = _quiet_rerolls
@@ -716,6 +719,27 @@ func _make_preview(o: NightOptions) -> void:
 
 # ================================================================ helpers
 
+## Scout: free with the Spymaster starting perk.
+func scout_price() -> int:
+	return 0 if run.has_perk(StartingPerkData.Kind.FREE_SCOUT_GOLD) else dcfg.scout_price
+
+
+## A building's next level price; Master Builder halves the run's first building level (rounded down).
+## `earlier` = building buys before this one today.
+func _building_price(b: BuildingData, earlier: int) -> int:
+	var p: int = b.price_for(run.level_of(b.id) + 1)
+	if run.has_perk(StartingPerkData.Kind.HALF_FIRST_BUILDING) and earlier == 0 and _run_building_levels() == 0:
+		p = p >> 1
+	return p
+
+
+func _run_building_levels() -> int:
+	var t: int = 0
+	for id: StringName in run.buildings:
+		t += run.buildings[id]
+	return t
+
+
 ## Price of buy i: the nth buy of a kind pays the nth price (so undoing the 1st drops the 2nd to the 1st price).
 func _price_at(i: int) -> int:
 	var row: String = buys[i]["row"]
@@ -727,11 +751,11 @@ func _price_at(i: int) -> int:
 	match kind:
 		"b":
 			var b: BuildingData = dc.building(StringName(_target(row)))
-			return b.price_for(run.level_of(b.id) + 1)
+			return _building_price(b, n)
 		"heal":
 			return dcfg.heal_prices[mini(n, dcfg.heal_prices.size() - 1)]
 		"scout":
-			return dcfg.scout_price
+			return scout_price()
 		"hire":
 			var u: UnitData = content.unit_by_id(StringName(_target(row)))
 			return u.cost + dcfg.hire_extra + (dcfg.hire_second_extra if n >= 1 else 0)

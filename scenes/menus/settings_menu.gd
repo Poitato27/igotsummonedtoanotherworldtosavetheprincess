@@ -1,6 +1,8 @@
 ## Settings v1 (GDD §10, M2a): volume, fight speed, prep timer, UI scale, text size (text size x UI
 ## scale max 175%: the other sizes show greyed), hold-or-tap, auto-pause, button legend, plus the
 ## gameplay toggles the night already uses. Every change is saved at once to user://settings.cfg.
+## M3 adds the Controls page (full button remapping), stick deadzone, window mode, VSync, FPS cap
+## and "Show tips again".
 class_name SettingsMenu
 extends MenuList
 
@@ -8,6 +10,7 @@ signal changed_look
 
 var _s: Settings
 var _text_row: Row
+var _controls: ControlsMenu
 
 
 func _ready() -> void:
@@ -47,8 +50,55 @@ func _ready() -> void:
 		func(i: int) -> void: _s.auto_place = i == 0; _save(), "Bought units go on the board if there is room. Starts with the next night.")
 	add_choice("Good pick glow", PackedStringArray(["On", "Off"]), 0 if _s.good_pick_glow else 1,
 		func(i: int) -> void: _s.good_pick_glow = i == 0; _save(), "Shop units that fit your board glow.")
+	add_button("Controls", _open_controls, "Move any button, on keyboard and on controller.")
+	var dz: PackedStringArray = PackedStringArray()
+	for v: int in Settings.DEADZONES:
+		dz.append("%d%%" % v)
+	add_choice("Stick deadzone", dz, maxi(0, Settings.DEADZONES.find(_s.deadzone)),
+		func(i: int) -> void: _s.deadzone = Settings.DEADZONES[i]; _s.apply_controls(); _save(), "How far the stick must move before the cursor moves.")
+	add_choice("Window", PackedStringArray(Settings.WINDOW_MODES), _s.window_mode,
+		func(i: int) -> void: _s.window_mode = i; _s.apply_video(); _save())
+	add_choice("VSync", PackedStringArray(["On", "Off"]), 0 if _s.vsync else 1,
+		func(i: int) -> void: _s.vsync = i == 0; _s.apply_video(); _save(), "On stops screen tearing.")
+	var caps: PackedStringArray = PackedStringArray()
+	for c: int in Settings.FPS_CAPS:
+		caps.append("%d" % c if c > 0 else "No cap")
+	add_choice("FPS cap", caps, _s.fps_cap,
+		func(i: int) -> void: _s.fps_cap = i; _s.apply_video(); _save(), "Frames per second. A lower cap saves battery.")
+	add_button("Show tips again", _reset_tips, "Every tip shows again the next time its thing comes up.")
 	add_button("Back", func() -> void: visible = false; closed.emit())
 	super._ready()
+	_controls = ControlsMenu.new()
+	add_child(_controls)
+	_controls.visible = false
+	_controls.closed.connect(func() -> void:
+		_panel.visible = true
+		_dim.visible = true
+		redraw())
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _controls != null and _controls.visible:
+		return
+	super._unhandled_input(event)
+
+
+func _open_controls() -> void:
+	_panel.visible = false
+	_dim.visible = false
+	_controls.row = 0
+	_controls.visible = true
+	_controls.redraw()
+
+
+func _reset_tips() -> void:
+	var p: Profile = RunFlow.profile
+	if p == null:
+		p = Profile.load_or_new(RunFlow.profile_path) if RunFlow.saving else Profile.new()
+	p.tips_seen.clear()
+	if RunFlow.saving:
+		p.save(RunFlow.profile_path)
+	rows[row].help = "Done. Tips will show again."
 
 
 func _save() -> void:

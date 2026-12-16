@@ -57,9 +57,24 @@ extends Resource
 @export var elite_budget_pm: int = 1400
 @export var boss_budget_pm: int = 1500
 @export var max_enemies_over_level: int = 2
-## M2a hand-tune on top of the table (per mille, nights 1-4). At x1 a greedy bot won only 33-43% of
-## night-1 fights 1-2 and 100% of night 3; data/config/economy.tres sets 600 / 850 / 1500 / 1500.
-## The D9 sim in M2b sets the real numbers (GDD D9: lower the night-1 table number, not the add-ons).
+## The boss takes this share of a boss fight's final budget (GDD §3: 40%); the rest buys normal enemies.
+@export var boss_share_pm: int = 400
+## Boss stat scale on top of sqrt(value / 5) (per mille; tuned by the D9 boss sim).
+@export var boss_power_pm: int = 1000
+## Bounty (GDD §3, from run 4): big-fight budget x1.25; win +8 gold; loss +3 castle damage.
+@export var bounty_budget_pm: int = 1250
+@export var gold_bounty_win: int = 8
+@export var bounty_loss_damage: int = 3
+## Boss beaten +5 gold; a final-boss retry gives +10 gold (GDD §3).
+@export var gold_boss: int = 5
+@export var gold_final_retry: int = 10
+## Night tune on top of the table (per mille, nights 1-4), before the add-ons. Set by the M2b D9 sim
+## (docs/m2b): data/config/economy.tres uses 1000 / 1120 / 1100 / 1000 with the M2b formula.
+## Budget formula parts (see budget_raw).
+@export var budget_base: int = 6
+@export var budget_per_fight: int = 4
+@export var budget_night_per_fight: int = 1
+@export var budget_night_add: int = 2
 @export var budget_pm_by_night: PackedInt32Array = PackedInt32Array([1000, 1000, 1000, 1000])
 
 @export_group("Partner (GDD §7)")
@@ -95,15 +110,20 @@ extends Resource
 	PackedInt32Array([10, 18, 30, 30, 12]),
 ]
 
+## A crit deals this much of the hit (Rogue, GDD §4). Dodge and crit chances never go past the max.
+@export var crit_damage_pm: int = 1500
+@export var max_chance_pm: int = 800
+
 @export_group("Buff limit (GDD §4 stacking rule)")
 ## From things that are not units: max +1 trait count per trait per night, max +30% per stat.
 @export var max_bonus_trait_count: int = 1
 @export var max_stat_bonus_pm: int = 300
 
 
-## Budget(N, f) = 6 + 4f + (N - 1)(f + 2), before the elite/boss multiplier.
+## Budget(N, f) = base + per_fight x f + (N - 1)(night_per_fight x f + night_add), before the
+## elite/boss multiplier. GDD v1.7: 6 + 4f + (N - 1)(f + 2).
 func budget_raw(night: int, fight: int) -> int:
-	return 6 + 4 * fight + (night - 1) * (fight + 2)
+	return budget_base + budget_per_fight * fight + (night - 1) * (budget_night_per_fight * fight + budget_night_add)
 
 
 func fights_in_night(night: int) -> int:

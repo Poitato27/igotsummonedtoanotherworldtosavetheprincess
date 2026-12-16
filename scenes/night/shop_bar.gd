@@ -111,7 +111,7 @@ func refresh() -> void:
 	_units_lbl.text = "Units %d/%d" % [state.board.size(), state.board_limit()]
 	_units_lbl.add_theme_color_override("font_color", UiTheme.GOOD if state.board.size() < state.board_limit() else UiTheme.MUTED)
 	var can_level: bool = state.can_level_up()
-	_level_btn.text = "Level Up  %dg %s" % [state.cfg.level_up_price, hints["level"]] if state.level() < state.cfg.max_level else "Max level"
+	_level_btn.text = "Level Up  %dg %s" % [state.level_up_price(), hints["level"]] if state.level() < state.cfg.max_level else "Max level"
 	_level_btn.disabled = not can_level
 	var free: bool = state.free_rerolls > 0
 	_reroll_btn.text = "Reroll  %s %s" % ["free" if free else "%dg" % state.cfg.reroll_price, hints["reroll"]]
@@ -180,9 +180,9 @@ func _draw_card(c: Control, s: int) -> void:
 		var name_px: int = mini(px, 18)
 		c.draw_string_outline(f, Vector2(10, CARD.y - 11), u.first_name(), HORIZONTAL_ALIGNMENT_LEFT, 104, name_px, 4, UiTheme.INK)
 		c.draw_string(f, Vector2(10, CARD.y - 11), u.first_name(), HORIZONTAL_ALIGNMENT_LEFT, 104, name_px, UiTheme.PARCH)
-		var afford: bool = state.gold >= u.cost
+		var afford: bool = state.gold >= state.price_of(u)
 		c.draw_texture_rect(UiTheme.icon("gold"), Rect2(Vector2(CARD.x - 46, CARD.y - 28), Vector2(20, 20)), false)
-		c.draw_string(f, Vector2(CARD.x - 24, CARD.y - 11), str(u.cost), HORIZONTAL_ALIGNMENT_LEFT, 20, name_px, UiTheme.GOLD if afford else UiTheme.BAD)
+		c.draw_string(f, Vector2(CARD.x - 24, CARD.y - 11), str(state.price_of(u)), HORIZONTAL_ALIGNMENT_LEFT, 20, name_px, UiTheme.GOLD if afford else UiTheme.BAD)
 		# Traits, top left
 		var y: float = 8.0
 		var small: Font = UiTheme.font("bold")

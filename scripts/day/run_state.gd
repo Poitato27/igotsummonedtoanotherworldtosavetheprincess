@@ -15,6 +15,9 @@ var cfg: EconomyConfig
 var dcfg: DayConfig
 
 var run_seed: int = 1
+## Night 1 of run 1 has a fixed seed, so every first-time player gets the same gentle first night
+## (a locked replay test per romance option checks it).
+const RUN1_NIGHT1_SEED: int = 20261216
 var run_number: int = 1
 var veteran_start: bool = false
 var partner: StringName = &"knight_commander"
@@ -32,6 +35,13 @@ var used_events: Array[StringName] = []
 ## Relics picked this run (GDD §4), and the choices waiting at the end of a night (empty = no pick waiting).
 var relics: Array[StringName] = []
 var relic_choices: Array[StringName] = []
+## Extra relic picks waiting (a Bounty win: pick 1 of 2 after the normal pick).
+var extra_relic_picks: int = 0
+## Old Comrades: last night's top trait. War Drums: the picked trait.
+var comrade_trait: StringName = &""
+var war_drums_trait: StringName = &""
+## The partner perk picked at dawn of day 3 (GDD §7), or &"" (none yet, or none open).
+var partner_perk: StringName = &""
 ## Every gold change in the run: [source, amount, where] (where = "night 2" / "day 3"). GDD §3 gold log.
 var gold_log: Array[Array] = []
 ## Bond points per unit when the run started (from the profile), and what this run added.
@@ -41,10 +51,24 @@ var bond_run: Dictionary[StringName, int] = {}
 var bond_steps: Array[Dictionary] = []
 ## Romance options whose Heart 3 challenge is done (from the profile + this run).
 var heart3_done: Array[StringName] = []
+## Heart 3 backup: the partner's backup is on this run (she reached 60 points in an earlier run), and the
+## fights won this run with her on the board. 4 wins open her Heart 3 ("she tells you anyway").
+var backup_on: bool = false
+var backup_wins: int = 0
+const BACKUP_WINS: int = 4
 var fights_won: int = 0
+var bosses_beaten: int = 0
 var nights_survived: int = 0
 var castle_lost_last_night: int = 0
 var won: bool = false
+## Unlock targets (units, relics, buildings, starting perks) NOT open this run (GDD §6). Set from the
+## profile by RunFlow at the start; empty = everything open (tests and bots).
+var closed: PackedStringArray = PackedStringArray()
+## Difficulty level 0-5 picked at run start, and Easy (GDD §6). Used by Unlock Points and the night.
+var difficulty: int = 0
+var easy: bool = false
+## The starting perk picked on the start menu (GDD §6), or null.
+var starting_perk: StartingPerkData
 ## The options of the night being played (saved with the run; the night's own log replays it).
 var night_opts: Dictionary = {}
 
@@ -70,6 +94,7 @@ static func start(p_content: ContentSet, p_day: DayContent, profile: Profile, p_
 	for id: StringName in profile.bonds:
 		r.bonds_start[id] = profile.bonds[id]
 	r.heart3_done = profile.heart3_done.duplicate()
+	r.backup_on = profile.heart3_armed.has(p_partner) and not profile.heart3_done.has(p_partner)
 	r.night = 1
 	r.phase = Phase.DAY if r.features().has_day_1(r.effective_run()) else Phase.NIGHT
 	return r
@@ -86,6 +111,51 @@ func effective_run() -> int:
 
 func is_over() -> bool:
 	return phase == Phase.OVER
+
+
+## Picks the starting perk at run start and gives what it gives right away (gold, castle health).
+func set_starting_perk(p: StartingPerkData) -> void:
+	starting_perk = p
+	if p == null:
+		return
+	match p.kind:
+		StartingPerkData.Kind.START_GOLD, StartingPerkData.Kind.FREE_SCOUT_GOLD:
+			_gold(p.display_name, p.value, "run start")
+		StartingPerkData.Kind.CASTLE_HEALTH:
+			castle_max += p.value
+			castle_health += p.value
+
+
+## Is the starting perk of this kind on?
+func has_perk(kind: StartingPerkData.Kind) -> bool:
+	return starting_perk != null and starting_perk.kind == kind
+
+
+## Is this unit, relic, building or starting perk open this run (bought, or not an unlock)?
+func is_open(target: StringName) -> bool:
+	return not closed.has(String(target))
+
+
+## The unlock units open this run (they join the shop pool, GDD §6).
+func open_units() -> PackedStringArray:
+	var out := PackedStringArray()
+	for u: UnitData in content.unlock_units:
+		if is_open(u.id):
+			out.append(String(u.id))
+	return out
+
+
+## Units in the shop pool this run: run 1's 18 plus the open unlock units.
+func unit_pool() -> Array[UnitData]:
+	return content.pool(open_units())
+
+
+## Market bought (with today's levels): after Midnight the first reroll each fight is free.
+func market_on(extra_levels: Dictionary = {}) -> bool:
+	for b: BuildingData in day_content.buildings:
+		if b.effect == BuildingData.Effect.FREE_FIRST_REROLL and level_of(b.id) + int(extra_levels.get(b.id, 0)) > 0:
+			return true
+	return false
 
 
 func level_of(building: StringName) -> int:
@@ -105,6 +175,8 @@ func night_pay(extra_levels: Dictionary = {}) -> int:
 ## Start level tonight: base by night + Barracks + extra (Travelling Merchant), max 7.
 func start_level(extra_levels: Dictionary = {}, extra: int = 0) -> int:
 	var lv: int = cfg.base_start_level[clampi(night, 1, 4) - 1] + extra
+	if has_perk(StartingPerkData.Kind.EARLY_LEVEL) and night <= starting_perk.value2:
+		lv += starting_perk.value
 	for b: BuildingData in day_content.buildings:
 		var l: int = level_of(b.id) + int(extra_levels.get(b.id, 0))
 		if b.effect == BuildingData.Effect.START_LEVEL and l > 0:
@@ -124,7 +196,8 @@ func dawn_heal() -> int:
 ## The base options for tonight; the day adds its buys (DayState.night_options).
 func night_options() -> NightOptions:
 	var o := NightOptions.new()
-	o.run_seed = run_seed
+	# Run 1, night 1 always plays the same (GDD §7 "First run"): fixed seed, Shieldwall enemies.
+	o.run_seed = RUN1_NIGHT1_SEED if night == 1 and effective_run() == 1 else run_seed
 	o.night = night
 	o.run_number = effective_run()
 	o.start_level = start_level()
@@ -136,6 +209,13 @@ func night_options() -> NightOptions:
 	o.enemy_type = NightOptions.ROLL
 	o.used_midnight = used_midnight.duplicate()
 	o.used_night_effects = used_night_effects.duplicate()
+	o.unlocked_units = open_units()
+	o.market_free_reroll = market_on()
+	MetaRules.night_rules(load("res://data/meta/meta_content.tres"), difficulty, o)
+	if has_perk(StartingPerkData.Kind.CHEAP_LEVEL_UP):
+		o.level_up_price = starting_perk.value
+	if has_perk(StartingPerkData.Kind.SWORN_SHIELD):
+		o.partner_2star_night = starting_perk.value
 	for id: StringName in relics:
 		var r: RelicData = day_content.relic(id)
 		if r == null:
@@ -148,20 +228,88 @@ func night_options() -> NightOptions:
 				o.relic_start_mana += r.value
 			RelicData.Kind.LESS_CASTLE_DAMAGE:
 				o.relic_less_castle_damage += r.value
+			RelicData.Kind.OLD_COMRADES:
+				o.relic_comrade_trait = comrade_trait if night >= 2 else &""
+				o.relic_comrade_cost = r.value
+			RelicData.Kind.WAR_DRUMS:
+				o.relic_war_drums_trait = war_drums_trait
+				o.relic_war_drums_pm = r.value
+			RelicData.Kind.TRAIT_DISCOUNT:
+				o.relic_discount_trait = r.trait_id
+				o.relic_discount = r.value
+	# Bounty (run 4+): only the big fights of nights 1-3.
+	o.bounty_allowed = night <= 3 and effective_run() >= features().bounty_from
+	var perk: PartnerPerkData = day_content.perk(partner_perk) if partner_perk != &"" else null
+	if perk != null and perk.unit == partner:
+		o.perk_name = perk.display_name
+		match perk.kind:
+			PartnerPerkData.Kind.FRONT_ROW_STAT:
+				o.perk_front_stat = int(perk.stat)
+				o.perk_front_pm = perk.value
+			PartnerPerkData.Kind.LOW_HEALTH_GUARD:
+				o.perk_guard_below_pm = perk.below_pm
+				o.perk_guard_cut_pm = perk.value
+				o.perk_guard_ticks = perk.ticks
 	return o
+
+
+## Copies a Hire gives (Hiring Sergeant: 2).
+func hire_copies() -> int:
+	for id: StringName in relics:
+		var r: RelicData = day_content.relic(id)
+		if r != null and r.kind == RelicData.Kind.HIRING_SERGEANT:
+			return maxi(1, r.value)
+	return 1
+
+
+# ================================================================ partner perks
+
+## The day the partner perk is picked (GDD §7: dawn of day 3).
+const PERK_DAY: int = 3
+
+
+## Perks of the partner open now (Heart 2 opens the first, Heart 4 the second).
+func open_perks() -> Array[PartnerPerkData]:
+	var out: Array[PartnerPerkData] = []
+	var u: UnitData = content.unit_by_id(partner)
+	if u == null:
+		return out
+	var hearts: int = open_stage(u)
+	for p: PartnerPerkData in day_content.perks_of(partner):
+		if hearts >= p.heart:
+			out.append(p)
+	return out
+
+
+## The perks to pick from right now: at dawn of day 3, once a run. Empty = no pick.
+func perk_choices() -> Array[PartnerPerkData]:
+	if phase != Phase.DAY or night != PERK_DAY or partner_perk != &"":
+		return [] as Array[PartnerPerkData]
+	return open_perks()
+
+
+func pick_perk(id: StringName) -> bool:
+	for p: PartnerPerkData in perk_choices():
+		if p.id == id:
+			partner_perk = id
+			return true
+	return false
 
 
 # ================================================================ relics
 
 ## At the end of nights 1-3: pick 1 of 3 (run 1: 1 of 2 from the 4 simplest). Never one you have.
-func offer_relics() -> void:
+## `extra` = the Bounty pick: 1 of 2, from a new draw.
+func offer_relics(extra: bool = false) -> void:
 	relic_choices.clear()
 	var pool: Array[RelicData] = []
 	for r: RelicData in day_content.relics:
-		if r.enabled and not relics.has(r.id) and (r.run_1 or effective_run() >= 2):
+		if r.enabled and is_open(r.id) and not relics.has(r.id) and (r.run_1 or effective_run() >= 2):
 			pool.append(r)
-	var n: int = 2 if effective_run() <= 1 else 3
-	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.RELICS, night, 0)
+	var n: int = 2 if effective_run() <= 1 or extra else 3
+	if not extra and has_perk(StartingPerkData.Kind.MORE_RELIC_CHOICES):
+		n += starting_perk.value
+	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.RELICS, night, 0, 1 if extra else 0)
 	while relic_choices.size() < n and not pool.is_empty():
 		var k: int = rng.bounded(pool.size())
 		relic_choices.append(pool[k].id)
@@ -171,8 +319,21 @@ func offer_relics() -> void:
 func pick_relic(id: StringName) -> bool:
 	if not relic_choices.has(id):
 		return false
-	relics.append(id)
+	var r: RelicData = day_content.relic(id)
+	# War Drums: first the relic, then a trait (the choices become "war_drums:<trait>").
+	if r != null and r.kind == RelicData.Kind.WAR_DRUMS and RelicData.choice_trait(id) == &"":
+		relic_choices.clear()
+		for t: TraitData in content.traits:
+			if t.main_stat != Stat.Kind.NONE and TonightsUnits.active_traits(content.units).has(t.id):
+				relic_choices.append(StringName("%s%s%s" % [r.id, RelicData.TRAIT_SEP, t.id]))
+		return true
+	if r != null and r.kind == RelicData.Kind.WAR_DRUMS:
+		war_drums_trait = RelicData.choice_trait(id)
+	relics.append(RelicData.base_id(id))
 	relic_choices.clear()
+	if extra_relic_picks > 0:
+		extra_relic_picks -= 1
+		offer_relics(true)
 	return true
 
 
@@ -243,7 +404,11 @@ func finish_night(ns: NightState) -> void:
 	for i: int in ns.results.size():
 		if ns.results[i].won():
 			fights_won += 1
+	comrade_trait = ns.last_fight_top_trait()
+	if ns.boss_beaten:
+		bosses_beaten += 1
 	_check_heart3(ns)
+	_check_backup(ns)
 	var gains: Dictionary[StringName, int] = night_bond(ns, ns.results.size())
 	for id: StringName in gains:
 		add_bond(content.unit_by_id(id), gains[id], where)
@@ -253,9 +418,11 @@ func finish_night(ns: NightState) -> void:
 		return
 	nights_survived += 1
 	if night >= NIGHTS:
-		won = true
+		# Beat the night 4 boss to win the run (with no boss tonight, surviving is enough).
+		won = ns.boss_beaten or ns.boss == null
 		phase = Phase.OVER
 		return
+	extra_relic_picks = 1 if ns.bounty_won else 0
 	offer_relics()
 	night += 1
 	phase = Phase.DAY
@@ -309,6 +476,28 @@ func _check_heart3(ns: NightState) -> void:
 				heart3_done.append(id)
 
 
+## Heart 3 backup: count wins with the partner on the board; at 4 her Heart 3 opens.
+func _check_backup(ns: NightState) -> void:
+	if not backup_on or heart3_done.has(partner):
+		return
+	var mark: String = "*" + String(partner)
+	for i: int in ns.results.size():
+		if ns.results[i].won() and i < ns.fight_boards.size() and ns.fight_boards[i].has(mark):
+			backup_wins += 1
+	if backup_wins >= BACKUP_WINS:
+		heart3_done.append(partner)
+
+
+## At run end: romance options that reached Heart 3 points this run without the challenge get the backup.
+func arm_backups(profile: Profile) -> void:
+	for id: StringName in bond_run:
+		var u: UnitData = content.unit_by_id(id)
+		if u == null or not u.is_romance() or heart3_done.has(id) or profile.heart3_armed.has(id):
+			continue
+		if bond_total(id) >= 3 * dcfg.romance_heart and bonds_start.get(id, 0) < 3 * dcfg.romance_heart:
+			profile.heart3_armed.append(id)
+
+
 ## The profile after this run so far: bond totals (a lost run keeps them too).
 func write_bonds(profile: Profile) -> void:
 	for id: StringName in bond_run:
@@ -349,10 +538,14 @@ func to_dict() -> Dictionary:
 	return {
 		"run_seed": run_seed, "run_number": run_number, "veteran_start": veteran_start, "partner": String(partner),
 		"night": night, "phase": phase, "castle_health": castle_health, "castle_max": castle_max, "gold": gold,
-		"buildings": _sd(buildings), "used_midnight": _sa(used_midnight), "used_night_effects": _sa(used_night_effects), "used_events": _sa(used_events), "relics": _sa(relics), "relic_choices": _sa(relic_choices), "heart3_done": _sa(heart3_done),
+		"buildings": _sd(buildings), "used_midnight": _sa(used_midnight), "used_night_effects": _sa(used_night_effects), "used_events": _sa(used_events), "relics": _sa(relics), "relic_choices": _sa(relic_choices), "heart3_done": _sa(heart3_done), "partner_perk": String(partner_perk),
+		"backup_on": backup_on, "backup_wins": backup_wins,
 		"gold_log": gold_log, "bonds_start": _sd(bonds_start), "bond_run": _sd(bond_run), "bond_steps": bond_steps,
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
-		"won": won, "night_opts": night_opts,
+		"bosses_beaten": bosses_beaten,
+		"extra_relic_picks": extra_relic_picks, "comrade_trait": String(comrade_trait), "war_drums_trait": String(war_drums_trait),
+		"won": won, "night_opts": night_opts, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
+		"starting_perk": String(starting_perk.id) if starting_perk != null else "",
 	}
 
 
@@ -373,7 +566,10 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.used_events = _aa(d.get("used_events", []))
 	r.relics = _aa(d.get("relics", []))
 	r.relic_choices = _aa(d.get("relic_choices", []))
+	r.partner_perk = StringName(str(d.get("partner_perk", "")))
 	r.heart3_done = _aa(d.get("heart3_done", []))
+	r.backup_on = bool(d.get("backup_on", false))
+	r.backup_wins = int(d.get("backup_wins", 0))
 	for e: Variant in d.get("gold_log", []):
 		var a: Array = e
 		r.gold_log.append([str(a[0]), int(a[1]), str(a[2]) if a.size() > 2 else ""])
@@ -386,7 +582,17 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.nights_survived = int(d.get("nights_survived", 0))
 	r.castle_lost_last_night = int(d.get("castle_lost_last_night", 0))
 	r.won = bool(d.get("won", false))
+	r.bosses_beaten = int(d.get("bosses_beaten", 0))
+	r.extra_relic_picks = int(d.get("extra_relic_picks", 0))
+	r.comrade_trait = StringName(str(d.get("comrade_trait", "")))
+	r.war_drums_trait = StringName(str(d.get("war_drums_trait", "")))
 	r.night_opts = d.get("night_opts", {})
+	r.closed = PackedStringArray(d.get("closed", []))
+	r.difficulty = int(d.get("difficulty", 0))
+	r.easy = bool(d.get("easy", false))
+	var sp: String = str(d.get("starting_perk", ""))
+	if sp != "":
+		r.starting_perk = (load("res://data/meta/meta_content.tres") as MetaContent).starting_perk(StringName(sp))
 	return r
 
 

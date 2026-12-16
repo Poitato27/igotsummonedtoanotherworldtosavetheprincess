@@ -18,7 +18,7 @@
 class_name DayScreen
 extends Node
 
-enum Stage { RELIC, SAVED, CHATS, DAWN, EVENT, EVENT_RESULT, SHOP, SCOUT, RUN_END }
+enum Stage { RELIC, SAVED, CHATS, PERK, DAWN, EVENT, EVENT_RESULT, SHOP, SCOUT, RUN_END }
 
 const MENU_SCENE: String = "res://scenes/menus/start_menu.tscn"
 const LIST_W: float = 760.0
@@ -63,6 +63,8 @@ var _modal_dim: ColorRect
 var _modal: PanelContainer
 var _modal_title: Label
 var _modal_body: RichTextLabel
+## Run-end screen: "More" open (Y).
+var _run_end_more: bool = false
 var _modal_opts: VBoxContainer
 var _modal_hint: Label
 var _msg_box: PanelContainer
@@ -72,6 +74,7 @@ var _chat: ChatView
 ## Chats still to play at this dawn.
 var _chat_queue: PackedStringArray = PackedStringArray()
 var relic_pick: int = 0
+var perk_pick: int = 0
 
 
 func _ready() -> void:
@@ -88,7 +91,9 @@ func _ready() -> void:
 	add_child(_castle)
 	_build_hud()
 	if run.is_over():
-		stage = Stage.RUN_END
+		# Hearts and steps filled on the last night have no next dawn: they play here (GDD §7).
+		_start_dawn()
+		return
 	else:
 		day = RunFlow.day if RunFlow.day != null else DayState.new(run)
 		RunFlow.day = day
@@ -102,7 +107,8 @@ func _ready() -> void:
 	_refresh()
 
 
-## Dawn (GDD §5 step 1): waiting hearts and chats in the dawn order, then the dawn card.
+## Dawn (GDD §5 step 1): waiting hearts and chats in the dawn order, then the dawn card. At the run
+## end the same queue plays before the run-end card.
 func _start_dawn() -> void:
 	var seen: PackedStringArray = RunFlow.profile.seen_chats if RunFlow.profile != null else PackedStringArray()
 	_chat_queue = ChatBook.dawn_queue(run, seen)
@@ -117,7 +123,15 @@ func _next_chat() -> void:
 		if _chat.show_chat(k, run.content, settings.ui_px(17)):
 			_refresh()
 			return
-	stage = Stage.DAWN
+	if run.is_over():
+		stage = Stage.RUN_END
+		_refresh()
+		return
+	# Dawn of day 3: pick a partner perk (GDD §7), if one is open.
+	stage = Stage.PERK if not run.perk_choices().is_empty() else Stage.DAWN
+	perk_pick = 0
+	if stage == Stage.PERK:
+		_show_tip("partner_perk")
 	_refresh()
 
 
@@ -154,6 +168,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				_refresh()
 			elif event.is_action_pressed(InputActions.CONFIRM):
 				_pick_relic(relic_pick)
+		Stage.PERK:
+			var pn: int = run.perk_choices().size()
+			if event.is_action_pressed(InputActions.CURSOR_UP) or event.is_action_pressed(InputActions.CURSOR_DOWN):
+				perk_pick = (perk_pick + 1) % maxi(1, pn)
+				_refresh()
+			elif event.is_action_pressed(InputActions.CONFIRM):
+				_pick_perk(perk_pick)
 		Stage.SAVED:
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				_start_dawn()
@@ -176,7 +197,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		Stage.SHOP:
 			_shop_input(event)
 		Stage.RUN_END:
-			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
+			if event.is_action_pressed(InputActions.LOCK_SELL):
+				_run_end_more = not _run_end_more
+				Audio.play("ui_toggle")
+				_refresh()
+			elif event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				RunFlow.close_run()
 				get_tree().change_scene_to_file(MENU_SCENE)
 
@@ -320,7 +345,18 @@ func _pick_relic(i: int) -> void:
 	if i < 0 or i >= run.relic_choices.size():
 		return
 	RunFlow.pick_relic(run.relic_choices[i])
-	stage = Stage.SAVED
+	# War Drums asks for a trait next, and a Bounty win gives one more pick.
+	stage = Stage.RELIC if not run.relic_choices.is_empty() else Stage.SAVED
+	relic_pick = 0
+	_refresh()
+
+
+func _pick_perk(i: int) -> void:
+	var ch: Array[PartnerPerkData] = run.perk_choices()
+	if i < 0 or i >= ch.size():
+		return
+	RunFlow.pick_perk(ch[i].id)
+	stage = Stage.DAWN
 	_refresh()
 
 
@@ -351,8 +387,9 @@ func _is_click(event: InputEvent) -> bool:
 	return event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT
 
 
+## A button name for HUD text, following the player's button map (Settings > Controls).
 func _btn(pad: String, key: String) -> String:
-	return pad if _last_was_pad else key
+	return KeyBindings.shown(pad, key, _last_was_pad)
 
 
 # ================================================================ HUD
@@ -554,7 +591,7 @@ func _refresh() -> void:
 	_castle_val.text = "%d / %d" % [castle_hp, run.castle_max]
 	_castle_val.add_theme_font_size_override("font_size", settings.ui_px(17))
 	_gold_lbl.text = str(day.gold_now() if day != null else run.gold)
-	var in_day: bool = stage != Stage.RUN_END
+	var in_day: bool = stage != Stage.RUN_END and day != null
 	_shop_box.visible = in_day
 	_card.visible = in_day
 	_start_btn.get_parent().get_parent().visible = in_day
@@ -749,6 +786,10 @@ func _refresh_card() -> void:
 		for id: StringName in run.relics:
 			rn.append(run.day_content.relic(id).display_name)
 		lines.append("Relics: %s" % ", ".join(rn))
+	if run.partner_perk != &"":
+		var pk: PartnerPerkData = run.day_content.perk(run.partner_perk)
+		if pk != null:
+			lines.append("Partner perk: %s" % pk.display_name)
 	var hired: PackedStringArray = day.night_options().hired
 	if not hired.is_empty():
 		var names := PackedStringArray()
@@ -785,7 +826,7 @@ func _refresh_modal() -> void:
 			_modal_body.text = "[center]A relic is a rule for the rest of the run.[/center]"
 			for k: int in run.relic_choices.size():
 				var rel: RelicData = run.day_content.relic(run.relic_choices[k])
-				var b: Button = _small_button(("▶ " if k == relic_pick else "   ") + "%s: %s" % [rel.display_name, rel.card_text()], func() -> void: relic_pick = k; _pick_relic(k))
+				var b: Button = _small_button(("▶ " if k == relic_pick else "   ") + RelicData.choice_label(rel, run.relic_choices[k], run.content), func() -> void: relic_pick = k; _pick_relic(k))
 				b.icon = UiTheme.icon_sized(rel.icon, 26)
 				b.custom_minimum_size = Vector2(620, 50)
 				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -793,6 +834,22 @@ func _refresh_modal() -> void:
 					b.add_theme_color_override("font_color", UiTheme.FOCUS)
 				_modal_opts.add_child(b)
 			_modal_hint.text = "▲ ▼ pick  ·  %s take it" % a
+		Stage.PERK:
+			var pu: UnitData = run.content.unit_by_id(run.partner)
+			var ch: Array[PartnerPerkData] = run.perk_choices()
+			_modal_title.text = "Pick a partner perk"
+			_modal_body.text = "[center]%s's perk works for the rest of the run, from tonight.[/center]" % (pu.first_name() if pu != null else "Your partner")
+			for k: int in ch.size():
+				var pk: PartnerPerkData = ch[k]
+				var b: Button = _small_button(("▶ " if k == perk_pick else "   ") + "%s: %s" % [pk.display_name, pk.card_text()], func() -> void: perk_pick = k; _pick_perk(k))
+				b.icon = UiTheme.icon_sized(pk.icon, 26)
+				b.custom_minimum_size = Vector2(620, 50)
+				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				if k == perk_pick:
+					b.add_theme_color_override("font_color", UiTheme.FOCUS)
+				_modal_opts.add_child(b)
+			_modal_hint.text = ("▲ ▼ pick  ·  %s take it" % a) if ch.size() > 1 else ("%s take it" % a)
 		Stage.SAVED:
 			_modal_title.text = "Run saved"
 			var names := PackedStringArray()
@@ -846,17 +903,18 @@ func _refresh_modal() -> void:
 			_modal_hint.text = "%s Back" % a
 		Stage.RUN_END:
 			_modal_title.text = "Victory! Greywall stands." if run.won else "The castle fell"
-			_modal_body.text = _run_end_text()
-			_modal_hint.text = "%s Back to the menu" % a
+			_modal_body.text = run_end_more_text(run, RunFlow.profile) if _run_end_more else _run_end_text()
+			_modal_hint.text = "%s Back to the menu  ·  %s %s" % [a, _btn("Y", "F"), "Less" if _run_end_more else "More"]
 	_modal.reset_size()
 	var sz: Vector2 = _modal.get_combined_minimum_size()
 	_modal.position = Vector2(640.0 - sz.x * 0.5, 380.0 - sz.y * 0.5)
 
 
-## Run-end screen (GDD §6: max 5 rows; Unlock Points come in M5).
+## Run-end screen (GDD §6: max 5 rows).
 func _run_end_text() -> String:
 	var rows := PackedStringArray()
 	rows.append("[center][b]Nights survived %d/%d  ·  Fights won %d[/b][/center]" % [run.nights_survived, RunState.NIGHTS, run.fights_won])
+	rows.append("[center][color=#ffd76a]%s[/color][/center]" % points_row(run, RunFlow.last_points, RunFlow.last_free_units, RunFlow.profile))
 	var io: Vector2i = run.gold_in_out()
 	rows.append("[center]Gold in %d  ·  out %d[/center]" % [io.x, io.y])
 	var p: UnitData = run.content.unit_by_id(run.partner)
@@ -876,6 +934,91 @@ func _run_end_text() -> String:
 	if not top.is_empty():
 		rows.append("[center]Top bond: %s[/center]" % ", ".join(top))
 	return "\n".join(rows)
+
+
+## The run-end screen's "More" (GDD §6): best win with the partner, relics, the Heart 3 backup counter,
+## and the full gold log by night and day.
+static func run_end_more_text(r: RunState, profile: Profile) -> String:
+	var rows := PackedStringArray()
+	var p: UnitData = r.content.unit_by_id(r.partner)
+	var pname: String = p.first_name() if p != null else String(r.partner)
+	var mode: String = "Easy" if r.easy else ("Normal" if r.difficulty <= 0 else "Level %d" % r.difficulty)
+	var best: String = "no win yet"
+	if profile != null and profile.best_difficulty.has(r.partner):
+		best = Gallery.best_text(profile.best_difficulty[r.partner]).trim_prefix("Best win: ")
+	rows.append("This run: %s  ·  Best win with %s: %s" % [mode, pname, best])
+	if r.starting_perk != null:
+		rows.append("Starting perk: %s" % r.starting_perk.display_name)
+	var names := PackedStringArray()
+	for id: StringName in r.relics:
+		var rd: RelicData = r.day_content.relic(id)
+		names.append(rd.display_name if rd != null else String(id))
+	rows.append("Relics: %s" % (", ".join(names) if not names.is_empty() else "none"))
+	if r.backup_on:
+		rows.append("Heart 3 backup (%s): %s" % [pname, "done, she told you anyway" if r.heart3_done.has(r.partner) else "%d/%d wins with her on the board" % [mini(r.backup_wins, RunState.BACKUP_WINS), RunState.BACKUP_WINS]])
+	elif profile != null and p != null and profile.heart3_armed.has(p.id) and not profile.heart3_done.has(p.id):
+		rows.append("Heart 3 backup (%s): next run with her as partner, win 4 fights with her on the board" % pname)
+	rows.append("")
+	rows.append("[b]Gold[/b]")
+	rows.append_array(gold_log_lines(r))
+	return "\n".join(rows)
+
+
+## The gold log grouped by where it happened: "Night 1: fight +16, win +14, buy -30 (total +0)".
+static func gold_log_lines(r: RunState) -> PackedStringArray:
+	var order := PackedStringArray()
+	var by_where: Dictionary[String, Dictionary] = {}
+	var night_spent: int = 0
+	var day_spent: int = 0
+	var gin: int = 0
+	for e: Array in r.gold_log:
+		var where: String = str(e[2])
+		var amount: int = int(e[1])
+		if not by_where.has(where):
+			by_where[where] = {}
+			order.append(where)
+		var d: Dictionary = by_where[where]
+		d[str(e[0])] = int(d.get(str(e[0]), 0)) + amount
+		if amount >= 0:
+			gin += amount
+		elif where.begins_with("day"):
+			day_spent -= amount
+		else:
+			night_spent -= amount
+	var out := PackedStringArray()
+	out.append("Gold in %d  ·  Spent at night %d  ·  Spent in the day %d  ·  Left %d" % [gin, night_spent, day_spent, r.gold])
+	for where: String in order:
+		var parts := PackedStringArray()
+		var total: int = 0
+		for src: String in by_where[where]:
+			var v: int = by_where[where][src]
+			total += v
+			parts.append("%s %s%d" % [src, "+" if v >= 0 else "−", absi(v)])
+		out.append("%s: %s  (%s%d)" % [where.capitalize(), ", ".join(parts), "+" if total >= 0 else "−", absi(total)])
+	return out
+
+
+## The Unlock Points row: "+12 Unlock Points (you have 37)", and on run 1 the 2 units that join for good.
+static func points_row(r: RunState, pts: int, free_units: Array[StringName], profile: Profile) -> String:
+	var t: String = "+%d Unlock Points" % pts
+	if profile != null:
+		t += " (you have %d)" % profile.unlock_points
+		var meta: MetaContent = load("res://data/meta/meta_content.tres")
+		var next: UnlockData = null
+		for u: UnlockData in meta.unlocks:
+			if not MetaRules.has(profile, u) and (next == null or meta.price(u) < meta.price(next)):
+				next = u
+		if next != null:
+			var need: int = meta.price(next) - profile.unlock_points
+			t += "  ·  %s" % ("you can buy %s" % next.display_name if need <= 0 else "%d more for %s" % [need, next.display_name])
+	var names := PackedStringArray()
+	for id: StringName in free_units:
+		var u: UnitData = r.content.unit_by_id(id)
+		if u != null:
+			names.append(u.first_name())
+	if not names.is_empty():
+		t += "  ·  %s join the shop for good" % " and ".join(names)
+	return t
 
 
 # ================================================================ messages and tips
@@ -901,5 +1044,5 @@ func _show_tip(id: String) -> void:
 	RunFlow.profile.tips_seen.append(id)
 	if RunFlow.saving:
 		RunFlow.profile.save(RunFlow.profile_path)
-	_flash("Tip: " + t)
+	_flash("Tip: " + KeyBindings.fill(t, _last_was_pad))
 	_message_left = 5.0

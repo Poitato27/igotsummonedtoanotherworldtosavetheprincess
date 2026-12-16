@@ -26,3 +26,28 @@
 
 > - A step chat skipped with B counts as played; it stays in the Gallery.
 > - Until bosses exist (M4), Heart 5 needs 100 points only.
+
+## §10 Controls: add under "Remap every button"
+
+> - One button per action and device. A button that is already used swaps with the old one (the
+>   warning says what moved), so every action always has a button. The left stick is not remapped.
+> - Every button name in the HUD, the tutorial and the tips follows the player's map.
+
+## §7 First run: add
+
+> - Night 1 tips show for 5 s in the message box and never wait for a press (an A press to close
+>   would eat a buy). Max 1 tip per prep or Midnight Bonus screen. All tips are on the Tips page.
+
+## §10 Language: change "All UI text and lines are in a string table from M3" to
+
+> - All written text (lines, chats, cards, tips) is in `writing/*.csv`. UI labels stay in code until
+>   the first translation; the banned-word check reads both, so nothing slips through.
+
+## §7 Partner perks: change the example to
+
+> - Knight-Commander: *Front Oath*, Isolde in the front row: +25% health (her only; counts toward the
+>   +30% limit). *Last Stand*, once a fight, when Isolde drops under 30% health she takes 40% less
+>   damage for 3 s.
+> - The pick shows only open perks. No open perk on day 3: no pick that run. The perk works from
+>   night 3. Heart 4 needs Heart 3 first, so its challenge comes before the second perk.
+
