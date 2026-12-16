@@ -20,7 +20,7 @@ static func play_night(cs: ContentSet, bot: Bot, o: NightOptions, on_prep: Calla
 
 
 ## Plays a NightState to its end. on_prep(ns) is called after each prep, before Ready (for checks).
-static func play(ns: NightState, bot: Bot, on_prep: Callable = Callable()) -> void:
+static func play(ns: NightState, bot: Bot, on_prep: Callable = Callable(), on_fight: Callable = Callable()) -> void:
 	var guard: int = 0
 	while not ns.is_over() and guard < 40:
 		guard += 1
@@ -36,6 +36,8 @@ static func play(ns: NightState, bot: Bot, on_prep: Callable = Callable()) -> vo
 			push_error("RunSim: the bot could not start fight %d" % ns.fight)
 			return
 		ns.finish_fight(CombatSim.new(s).run())
+		if on_fight.is_valid():
+			on_fight.call(ns)
 
 
 ## A random romance option for a run (the partner).
@@ -231,8 +233,8 @@ static func pick_relics(run: RunState) -> void:
 
 
 ## A full run (GDD §3): days between nights, relics after nights 1-3, bosses on nights 2 and 4, the
-## final-boss retry. plan = -1: a day plan from the seed. Returns a summary like play_run.
-static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: bool = false) -> Dictionary:
+## final-boss retry. plan = -1: a day plan from the seed. bounty: 0 never, 1 always, 2 at castle 25+. Returns a summary like play_run.
+static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0) -> Dictionary:
 	var profile := Profile.new()
 	profile.runs_started = run_number - 1
 	var p: StringName = partner if partner != &"" else random_partner(cs, run_seed)
@@ -242,6 +244,7 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 	var fight_wins: Array = []
 	var bosses: Array[int] = [0, 0]   # beaten, fought
 	var retries: int = 0
+	var max_hit: Array[int] = [0]   # the most castle damage from one fight (D37)
 	var guard: int = 0
 	while not run.is_over() and guard < 12:
 		guard += 1
@@ -255,8 +258,11 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 			o = NightOptions.from_dict(run.night_opts) if not run.night_opts.is_empty() else run.night_options()
 		var ns := NightState.new(cs, o)
 		play(ns, bot, func(n: NightState) -> void:
-			if bounty and n.can_toggle_bounty() and not n.bounty:
-				n.toggle_bounty())
+			# bounty 1: always on; 2: only while the castle has 25+ health (D62).
+			if bounty > 0 and n.can_toggle_bounty() and not n.bounty and (bounty == 1 or n.castle.castle_health >= 25):
+				n.toggle_bounty(),
+			func(n: NightState) -> void:
+				max_hit[0] = maxi(max_hit[0], n.last_castle_damage))
 		var w := PackedByteArray()
 		for r: FightResult in ns.results:
 			w.append(1 if r.won() else 0)
@@ -280,4 +286,5 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		"castle": run.castle_health, "nights": fight_wins.size(), "fights_won": won, "fights_lost": lost,
 		"fight_wins": fight_wins, "plan": PLAN_NAMES[dp], "relics": run.relics.map(func(x: StringName) -> String: return String(x)),
 		"bosses_beaten": bosses[0], "bosses_fought": bosses[1], "retries": retries, "gold_end": run.gold,
+		"max_hit_pm": max_hit[0] * 1000 / maxi(1, run.castle_max),
 	}
