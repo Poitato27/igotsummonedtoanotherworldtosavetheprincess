@@ -37,9 +37,12 @@ static func bar_text(cfg: DayConfig, u: UnitData, points: int) -> String:
 	return t
 
 
-## Steps or hearts open: like stage(), but Heart 3 and up wait for the Heart 3 challenge.
-static func open_stage(cfg: DayConfig, u: UnitData, points: int, heart3_done: bool) -> int:
+## Steps or hearts open: like stage(), but Heart 3 and up wait for the Heart 3 challenge, and Heart 5
+## waits for one of the 3 Heart 5 paths (GDD §7).
+static func open_stage(cfg: DayConfig, u: UnitData, points: int, heart3_done: bool, heart5_done: bool = true) -> int:
 	var st: int = stage(cfg, u, points)
 	if uses_hearts(cfg, u) and st >= 3 and not heart3_done:
 		return 2
+	if uses_hearts(cfg, u) and st >= 5 and not heart5_done:
+		return 4
 	return st

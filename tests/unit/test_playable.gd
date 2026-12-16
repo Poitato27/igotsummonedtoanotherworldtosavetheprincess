@@ -156,12 +156,12 @@ func test_board_and_bench_are_on_screen_above_the_shop() -> void:
 
 # ---------------------------------------------------------------- unit models
 
-func test_every_unit_gets_a_stand_in() -> void:
+func test_every_unit_gets_its_real_model() -> void:
 	for u: UnitData in cs.units:
 		var m := UnitModel.new()
 		add_child_autofree(m)
 		m.setup(u, 2, false)
-		assert_false(m.real_model, "%s has no model file yet" % u.id)
+		assert_true(m.real_model, "%s loads art/units3d/%s/%s.glb, not the stand-in" % [u.id, u.id, u.id])
 		assert_gt(m.top_height, 1.5)
 		m.play("attack", 0.5)
 		m.play("die")
@@ -176,10 +176,12 @@ func test_every_unit_gets_a_stand_in() -> void:
 func test_model_check_on_a_stand_in() -> void:
 	var m := UnitModel.new()
 	add_child_autofree(m)
-	m.setup(cs.unit_by_id(&"castle_archer"), 1, false)
+	m.setup(cs.enemy_templates[0], 1, true, Color.RED)   # enemies still use stand-ins
+	assert_false(m.real_model)
+	m.get_node("Rig").scale = Vector3.ONE
 	var rig: Node3D = m.get_node("Rig")
 	rig.scale = Vector3.ONE
-	var problems: String = "\n".join(UnitModelCheck.check(rig))
+	var problems: String = "\n".join(UnitModelCheck.check(rig, "big"))
 	assert_string_contains(problems, "No skeleton")
 	assert_string_contains(problems, "No animations")
 	assert_false(problems.contains("Height"), problems)
@@ -268,3 +270,17 @@ func test_every_combo_fits_1280x800() -> void:
 	st.ui_scale = keep.x
 	st.text_size = keep.y
 	NightScreen.saving = true
+
+
+func test_every_real_model_follows_the_contract() -> void:
+	var all: Array[UnitData] = cs.units.duplicate()
+	all.append_array(cs.unlock_units)
+	for u: UnitData in all:
+		var path: String = UnitModel.MODEL_DIR % [String(u.id), String(u.id)]
+		assert_true(ResourceLoader.exists(path), "model file for %s" % u.id)
+		if not ResourceLoader.exists(path):
+			continue
+		var inst: Node = (load(path) as PackedScene).instantiate()
+		add_child_autofree(inst)
+		var problems: PackedStringArray = UnitModelCheck.check(inst, "romance" if u.is_romance() else "unit")
+		assert_eq(problems.size(), 0, "%s: %s" % [u.id, "; ".join(problems)])

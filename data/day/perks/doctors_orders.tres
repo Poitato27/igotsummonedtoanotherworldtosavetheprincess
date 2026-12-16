@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PartnerPerkData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/partner_perk_data.gd" id="1_pp"]
+
+[resource]
+script = ExtResource("1_pp")
+id = &"doctors_orders"
+unit = &"royal_physician"
+heart = 4
+display_name = "Doctor's Orders"
+kind = 5
+stat = 1
+value = 150
+trait_id = &"knight"
+icon = "heart"

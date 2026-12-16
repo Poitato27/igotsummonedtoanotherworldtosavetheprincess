@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PartnerPerkData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/partner_perk_data.gd" id="1_pp"]
+
+[resource]
+script = ExtResource("1_pp")
+id = &"show_off"
+unit = &"flame_spellblade"
+heart = 2
+display_name = "Show-Off"
+kind = 0
+stat = 2
+value = 200
+icon = "heart"

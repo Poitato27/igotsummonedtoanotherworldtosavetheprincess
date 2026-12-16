@@ -51,6 +51,15 @@ var bond_run: Dictionary[StringName, int] = {}
 var bond_steps: Array[Dictionary] = []
 ## Romance options whose Heart 3 challenge is done (from the profile + this run).
 var heart3_done: Array[StringName] = []
+## Heart 5 (GDD §7): done list and counters, copied from the profile and written back with the bonds.
+var heart5_done: Array[StringName] = []
+var heart5_boss_wins: Dictionary[StringName, int] = {}
+var heart5_partner_runs: Dictionary[StringName, int] = {}
+## Boss wins needed (path 2) and partner runs to night 4 needed (path 3).
+const HEART5_BOSS_WINS: int = 3
+const HEART5_PARTNER_RUNS: int = 2
+## Romance options whose Heart 3 opened this run and that Lord Malgrave hasn't taunted yet (GDD §7).
+var leader_taunts: Array[StringName] = []
 ## Heart 3 backup: the partner's backup is on this run (she reached 60 points in an earlier run), and the
 ## fights won this run with her on the board. 4 wins open her Heart 3 ("she tells you anyway").
 var backup_on: bool = false
@@ -94,6 +103,9 @@ static func start(p_content: ContentSet, p_day: DayContent, profile: Profile, p_
 	for id: StringName in profile.bonds:
 		r.bonds_start[id] = profile.bonds[id]
 	r.heart3_done = profile.heart3_done.duplicate()
+	r.heart5_done = profile.heart5_done.duplicate()
+	r.heart5_boss_wins = profile.heart5_boss_wins.duplicate()
+	r.heart5_partner_runs = profile.heart5_partner_runs.duplicate()
 	r.backup_on = profile.heart3_armed.has(p_partner) and not profile.heart3_done.has(p_partner)
 	r.night = 1
 	r.phase = Phase.DAY if r.features().has_day_1(r.effective_run()) else Phase.NIGHT
@@ -237,6 +249,9 @@ func night_options() -> NightOptions:
 			RelicData.Kind.TRAIT_DISCOUNT:
 				o.relic_discount_trait = r.trait_id
 				o.relic_discount = r.value
+	# Lord Malgrave taunts about the oldest new Heart 3 before the next boss (nights 2 and 4).
+	if (night == 2 or night == 4) and not leader_taunts.is_empty():
+		o.leader_taunt = leader_taunts[0]
 	# Bounty (run 4+): only the big fights of nights 1-3.
 	o.bounty_allowed = night <= 3 and effective_run() >= features().bounty_from
 	var perk: PartnerPerkData = day_content.perk(partner_perk) if partner_perk != &"" else null
@@ -250,6 +265,17 @@ func night_options() -> NightOptions:
 				o.perk_guard_below_pm = perk.below_pm
 				o.perk_guard_cut_pm = perk.value
 				o.perk_guard_ticks = perk.ticks
+			PartnerPerkData.Kind.BACK_ROW_STAT:
+				o.perk_back_stat = int(perk.stat)
+				o.perk_back_pm = perk.value
+			PartnerPerkData.Kind.START_MANA:
+				o.perk_start_mana = perk.value
+			PartnerPerkData.Kind.GOLD_PER_WIN:
+				o.perk_gold_per_win = perk.value
+			PartnerPerkData.Kind.ALLY_TRAIT_STAT:
+				o.perk_ally_trait = perk.trait_id
+				o.perk_ally_stat = int(perk.stat)
+				o.perk_ally_pm = perk.value
 	return o
 
 
@@ -373,7 +399,7 @@ func add_bond(u: UnitData, want: int, where: String) -> int:
 
 ## Steps or hearts open now: points, and Heart 3 also needs its challenge (GDD §7).
 func _stage(u: UnitData, points: int) -> int:
-	return BondRules.open_stage(dcfg, u, points, heart3_done.has(u.id))
+	return BondRules.open_stage(dcfg, u, points, heart3_done.has(u.id), heart5_done.has(u.id))
 
 
 func open_stage(u: UnitData) -> int:
@@ -407,8 +433,14 @@ func finish_night(ns: NightState) -> void:
 	comrade_trait = ns.last_fight_top_trait()
 	if ns.boss_beaten:
 		bosses_beaten += 1
+	if ns.opts.leader_taunt != &"" and ns.boss != null and ns.results.size() >= ns.fights:
+		leader_taunts.erase(ns.opts.leader_taunt)
+	var h3_before: int = heart3_done.size()
 	_check_heart3(ns)
 	_check_backup(ns)
+	for i: int in range(h3_before, heart3_done.size()):
+		leader_taunts.append(heart3_done[i])
+	_check_heart5_bosses(ns)
 	var gains: Dictionary[StringName, int] = night_bond(ns, ns.results.size())
 	for id: StringName in gains:
 		add_bond(content.unit_by_id(id), gains[id], where)
@@ -417,6 +449,8 @@ func finish_night(ns: NightState) -> void:
 		phase = Phase.OVER
 		return
 	nights_survived += 1
+	if night == 3:
+		_check_heart5_partner_run()
 	if night >= NIGHTS:
 		# Beat the night 4 boss to win the run (with no boss tonight, surviving is enough).
 		won = ns.boss_beaten or ns.boss == null
@@ -476,6 +510,38 @@ func _check_heart3(ns: NightState) -> void:
 				heart3_done.append(id)
 
 
+## Heart 5 paths 1 and 2 (GDD §7): a won boss fight with her on the board. Night 4 boss = done; else it
+## counts toward 3 boss wins. Counts only once she has Heart 4 points.
+func _check_heart5_bosses(ns: NightState) -> void:
+	if ns.boss == null:
+		return
+	for i: int in range(ns.fights - 1, ns.results.size()):
+		if not ns.results[i].won() or i >= ns.fight_boards.size():
+			continue
+		for raw: String in ns.fight_boards[i]:
+			var id := StringName(raw.trim_prefix("*"))
+			if not _heart5_counts(id):
+				continue
+			heart5_boss_wins[id] = heart5_boss_wins.get(id, 0) + 1
+			if ns.night == 4 or heart5_boss_wins[id] >= HEART5_BOSS_WINS:
+				heart5_done.append(id)
+
+
+## Heart 5 path 3: the partner reached night 4 (called once, when night 3 is survived).
+func _check_heart5_partner_run() -> void:
+	if not _heart5_counts(partner):
+		return
+	heart5_partner_runs[partner] = heart5_partner_runs.get(partner, 0) + 1
+	if heart5_partner_runs[partner] >= HEART5_PARTNER_RUNS:
+		heart5_done.append(partner)
+
+
+func _heart5_counts(id: StringName) -> bool:
+	var u: UnitData = content.unit_by_id(id)
+	return u != null and BondRules.uses_hearts(dcfg, u) and not heart5_done.has(id) \
+		and heart3_done.has(id) and bond_total(id) >= 4 * dcfg.romance_heart
+
+
 ## Heart 3 backup: count wins with the partner on the board; at 4 her Heart 3 opens.
 func _check_backup(ns: NightState) -> void:
 	if not backup_on or heart3_done.has(partner):
@@ -505,6 +571,11 @@ func write_bonds(profile: Profile) -> void:
 	for id: StringName in heart3_done:
 		if not profile.heart3_done.has(id):
 			profile.heart3_done.append(id)
+	for id: StringName in heart5_done:
+		if not profile.heart5_done.has(id):
+			profile.heart5_done.append(id)
+	profile.heart5_boss_wins = heart5_boss_wins.duplicate()
+	profile.heart5_partner_runs = heart5_partner_runs.duplicate()
 
 
 ## Gold check (GDD §3): start gold + gold in - gold spent = gold now.
@@ -538,7 +609,8 @@ func to_dict() -> Dictionary:
 	return {
 		"run_seed": run_seed, "run_number": run_number, "veteran_start": veteran_start, "partner": String(partner),
 		"night": night, "phase": phase, "castle_health": castle_health, "castle_max": castle_max, "gold": gold,
-		"buildings": _sd(buildings), "used_midnight": _sa(used_midnight), "used_night_effects": _sa(used_night_effects), "used_events": _sa(used_events), "relics": _sa(relics), "relic_choices": _sa(relic_choices), "heart3_done": _sa(heart3_done), "partner_perk": String(partner_perk),
+		"buildings": _sd(buildings), "used_midnight": _sa(used_midnight), "used_night_effects": _sa(used_night_effects), "used_events": _sa(used_events), "relics": _sa(relics), "relic_choices": _sa(relic_choices), "heart3_done": _sa(heart3_done), "heart5_done": _sa(heart5_done),
+		"heart5_boss_wins": _sd(heart5_boss_wins), "leader_taunts": _sa(leader_taunts), "heart5_partner_runs": _sd(heart5_partner_runs), "partner_perk": String(partner_perk),
 		"backup_on": backup_on, "backup_wins": backup_wins,
 		"gold_log": gold_log, "bonds_start": _sd(bonds_start), "bond_run": _sd(bond_run), "bond_steps": bond_steps,
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
@@ -568,6 +640,14 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.relic_choices = _aa(d.get("relic_choices", []))
 	r.partner_perk = StringName(str(d.get("partner_perk", "")))
 	r.heart3_done = _aa(d.get("heart3_done", []))
+	r.heart5_done = _aa(d.get("heart5_done", []))
+	r.leader_taunts = _aa(d.get("leader_taunts", []))
+	var hb: Dictionary = d.get("heart5_boss_wins", {})
+	for k: Variant in hb:
+		r.heart5_boss_wins[StringName(str(k))] = int(hb[k])
+	var hp: Dictionary = d.get("heart5_partner_runs", {})
+	for k: Variant in hp:
+		r.heart5_partner_runs[StringName(str(k))] = int(hp[k])
 	r.backup_on = bool(d.get("backup_on", false))
 	r.backup_wins = int(d.get("backup_wins", 0))
 	for e: Variant in d.get("gold_log", []):

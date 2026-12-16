@@ -29,6 +29,7 @@ static var saving: bool = true
 
 @onready var board: Board3D = $Board3D
 
+var _leader_spoken: String = ""
 var state: NightState
 var prep: PrepBoard
 var sim: CombatSim
@@ -1157,6 +1158,9 @@ func _prep_side_text() -> String:
 				body = "[b]Next wave[/b]: %d enemies (%s)\n%s" % [state.wave().size(), state.enemy_type.display_name, state.enemy_type.rule_text]
 				if state.is_boss_fight():
 					body += "\n[color=#ffcc66]Boss fight: %s! Lose = 2 x night + enemies left (the boss counts 4).[/color]" % state.boss.display_name
+					for line: String in leader_lines(state):
+						body += "\n[color=#d9a0ff][b]Lord Malgrave:[/b] “%s”[/color]" % line
+					_speak_leader()
 				elif state.is_big_fight():
 					body += "\n[color=#ffcc66]Big fight: an elite (!) leads it. Lose = 2 x night + enemies left.[/color]"
 				if state.bounty and state.is_big_fight():
@@ -1164,6 +1168,31 @@ func _prep_side_text() -> String:
 			else:
 				body = _unit_text(u)
 	return head + "\n\n" + body
+
+
+## Lord Malgrave before a boss fight (GDD §7): the boss line, then a taunt about a new Heart 3.
+static func leader_lines(s: NightState) -> PackedStringArray:
+	var out := PackedStringArray()
+	if not s.is_boss_fight():
+		return out
+	var t: String = LeaderLines.text(LeaderLines.boss_key(s.boss))
+	if t != "":
+		out.append(t)
+	if s.opts.leader_taunt != &"" and s.retry == 0:
+		var t2: String = LeaderLines.text(LeaderLines.taunt_key(s.opts.leader_taunt))
+		if t2 != "":
+			out.append(t2)
+	return out
+
+
+## Plays his voiced lines once per boss prep (when baked).
+func _speak_leader() -> void:
+	var tag: String = "%d:%d:%d" % [state.night, state.fight, state.retry]
+	if _leader_spoken == tag:
+		return
+	_leader_spoken = tag
+	if not Audio.voice(LeaderLines.SPEAKER, LeaderLines.boss_key(state.boss)) and state.opts.leader_taunt != &"":
+		Audio.voice(LeaderLines.SPEAKER, LeaderLines.taunt_key(state.opts.leader_taunt))
 
 
 func _unit_text(u: OwnedUnit) -> String:

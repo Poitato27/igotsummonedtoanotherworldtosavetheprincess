@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PartnerPerkData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/partner_perk_data.gd" id="1_pp"]
+
+[resource]
+script = ExtResource("1_pp")
+id = &"paid_in_full"
+unit = &"merc_captain"
+heart = 2
+display_name = "Paid in Full"
+kind = 4
+value = 1
+icon = "heart"

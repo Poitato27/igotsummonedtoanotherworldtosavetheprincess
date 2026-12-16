@@ -65,6 +65,10 @@ func _ready() -> void:
 		caps.append("%d" % c if c > 0 else "No cap")
 	add_choice("FPS cap", caps, _s.fps_cap,
 		func(i: int) -> void: _s.fps_cap = i; _s.apply_video(); _save(), "Frames per second. A lower cap saves battery.")
+	if ContentPack.installed():
+		add_choice("Adult content", PackedStringArray(["Off", "On: I am 18 or older"]), 1 if _s.adult_content else 0,
+			func(i: int) -> void: _s.adult_content = i == 1; _s.adult_confirmed = _s.adult_confirmed or i == 1; _save(),
+			"Off shows the safe version of every scene and Gallery entry. Turning it on confirms you are 18 or older.")
 	add_button("Show tips again", _reset_tips, "Every tip shows again the next time its thing comes up.")
 	add_button("Back", func() -> void: visible = false; closed.emit())
 	super._ready()

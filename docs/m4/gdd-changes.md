@@ -39,7 +39,7 @@
 > | Relic | What it does |
 > |---|---|
 > | **Old Comrades** | Each night from night 2 starts with a free 1★ 2-cost unit (1-cost if none) of the trait you used most in last night's final fight, from tonight's units. |
-> | **War Drums** | Pick a trait right away (from the traits in this run that have a main stat). It gets +15% of its main stat for the rest of the run. Main stats today: Knight armor, Archer attack speed, Royal Guard health. |
+> | **War Drums** | Pick a trait right away (from the traits of this run's units). It gets +15% of its main stat for the rest of the run (Knight armor, Archer attack speed, Mage ability power, Cleric healing, Royal Guard health, and so on). |
 > | **Hiring Sergeant** | A Hire gives 2 copies of the unit instead of 1. |
 > | **Fletchers' Guild** | Archers cost 1 gold less in the shop (never less than 1 gold). |
 >

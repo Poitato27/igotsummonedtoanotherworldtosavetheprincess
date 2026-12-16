@@ -463,6 +463,8 @@ func placements() -> Array[UnitPlacement]:
 		p.bonus_pm = buffs.unit_bonus(u.data, u.uid)
 		if u.is_partner:
 			_apply_perk(p, u)
+		elif opts.perk_ally_pm > 0 and opts.perk_ally_stat > 0 and u.data.has_trait(opts.perk_ally_trait) and partner_on_board():
+			_add_limited(p, u, opts.perk_ally_stat as Stat.Kind, opts.perk_ally_pm)
 		out.append(p)
 	return out
 
@@ -470,17 +472,24 @@ func placements() -> Array[UnitPlacement]:
 ## The partner perk on her placement (GDD §7). Front row: the +% counts toward the +30% limit.
 func _apply_perk(p: UnitPlacement, u: OwnedUnit) -> void:
 	if opts.perk_front_pm > 0 and opts.perk_front_stat > 0 and Hex.cell(p.hex).y == Hex.PLAYER_FIRST_ROW:
-		var st: Stat.Kind = opts.perk_front_stat as Stat.Kind
-		var room: int = maxi(0, cfg.max_stat_bonus_pm - buffs.limited_total(u.data, u.uid, st))
-		var add: int = mini(opts.perk_front_pm, room)
-		if add > 0:
-			if p.bonus_pm.is_empty():
-				p.bonus_pm.resize(Stat.Kind.size())
-			p.bonus_pm[st] += add
+		_add_limited(p, u, opts.perk_front_stat as Stat.Kind, opts.perk_front_pm)
+	if opts.perk_back_pm > 0 and opts.perk_back_stat > 0 and Hex.cell(p.hex).y == Hex.BACK_ROW:
+		_add_limited(p, u, opts.perk_back_stat as Stat.Kind, opts.perk_back_pm)
+	p.start_mana += opts.perk_start_mana
 	if opts.perk_guard_below_pm > 0:
 		p.guard_below_pm = opts.perk_guard_below_pm
 		p.guard_cut_pm = opts.perk_guard_cut_pm
 		p.guard_ticks = opts.perk_guard_ticks
+
+
+## A limited % bonus from a perk: only what fits under the +30% limit (GDD §4 one stacking rule).
+func _add_limited(p: UnitPlacement, u: OwnedUnit, st: Stat.Kind, pm: int) -> void:
+	var room: int = maxi(0, cfg.max_stat_bonus_pm - buffs.limited_total(u.data, u.uid, st))
+	var add: int = mini(pm, room)
+	if add > 0:
+		if p.bonus_pm.is_empty():
+			p.bonus_pm.resize(Stat.Kind.size())
+		p.bonus_pm[st] += add
 
 
 ## After the fight: castle damage, gold (+5, +2 for a win), then the Midnight Bonus or the night end.
@@ -503,6 +512,8 @@ func finish_fight(r: FightResult) -> void:
 	_gold("fight", cfg.gold_per_fight)
 	if r.won():
 		_gold("win", cfg.gold_per_win)
+		if opts.perk_gold_per_win > 0 and _fight_board.any(func(u: OwnedUnit) -> bool: return u.is_partner):
+			_gold("partner perk", opts.perk_gold_per_win)
 		if is_boss_fight():
 			boss_beaten = true
 			_gold("boss", cfg.gold_boss)

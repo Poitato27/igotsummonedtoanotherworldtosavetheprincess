@@ -13,7 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.config import ROOT, rel  # noqa: E402
 from common.provenance import load_shipped, sha256  # noqa: E402
 
-IMAGE = {".png", ".jpg", ".jpeg", ".webp"}
+# Images and 3D unit models (docs/pipelines/unit-models.md step 8: models are reviewed and promoted too).
+IMAGE = {".png", ".jpg", ".jpeg", ".webp", ".glb"}
 # Folders of art that is made in code or by hand and needs no generation record.
 EXEMPT = ("art/shaders/", "art/fonts/", "art/ui/drawn/")
 
