@@ -13,10 +13,14 @@ var _partner: int = 0
 var _effect: int = 0      # 0 none, 1 random, 2.. the 8 Night Effects
 var _enemy: int = 0       # 0 random, 1.. the 4 enemy types
 var _effect_row: MenuList.Row
+var _veteran: bool = false
 
 
 func _ready() -> void:
 	Settings.current().apply_audio()
+	# Back at the menu: no run is being played (a saved run stays on disk for Continue).
+	RunFlow.run = null
+	RunFlow.day = null
 	# The 3D board behind the menu.
 	var backdrop := Board3D.new()
 	add_child(backdrop)
@@ -26,16 +30,20 @@ func _ready() -> void:
 	_menu.title = "I Got Summoned to Another World to Save the Princess"
 	_menu.footer = "▲ ▼ pick · ◀ ▶ change · A confirm · mouse works too"
 	_menu.add_button("Tutorial (start here)", _tutorial, "A guided first night: buying, traits, fighting, combining, Level Up and more.")
+	if RunFlow.has_save():
+		_menu.add_button("Continue the run", _continue_run, "Back to where you stopped: the day shop or the next prep.")
+	var partners: PackedStringArray = PackedStringArray()
+	for u: UnitData in content.romance_options():
+		partners.append("%s (%s)" % [u.display_name, u.title])
+	_menu.add_choice("Partner", partners, 0, func(i: int) -> void: _partner = i, "She stays on your side every night. Isolde is a good first pick.")
+	_menu.add_button("New run", _new_run, "4 nights with a day before each night (no day 1 on your first run). Uses the partner above.")
+	_menu.add_choice("Veteran start", PackedStringArray(["Off", "On"]), 0, func(i: int) -> void: _veteran = i == 1, "On: every system is on from the start (Level Up, events, nerfs).")
 	if FileAccess.file_exists(SaveSystem.RUN_PATH):
 		_menu.add_button("Continue the saved night", _continue, "Picks up at the next prep (a fight that was running plays again).")
 	var setups: PackedStringArray = PackedStringArray()
 	for i: int in 3:
 		setups.append(NightOptions.setup_name(i))
 	_menu.add_choice("Night", setups, 0, _on_setup, "Which night to play: night 1, 2 or 3, with that night's level and gold.")
-	var partners: PackedStringArray = PackedStringArray()
-	for u: UnitData in content.romance_options():
-		partners.append("%s (%s)" % [u.display_name, u.title])
-	_menu.add_choice("Partner", partners, 0, func(i: int) -> void: _partner = i, "She stays on your side all night. Isolde is a good first pick.")
 	var effects: PackedStringArray = PackedStringArray(["None", "Random"])
 	for e: NightEffectData in content.night_effects:
 		effects.append(e.display_name)
@@ -75,6 +83,19 @@ func _start() -> void:
 	o.enemy_type = NightOptions.ROLL if _enemy == 0 else content.enemy_types[_enemy - 1].id
 	NightScreen.pending_options = o
 	get_tree().change_scene_to_file(NIGHT_SCENE)
+
+
+func _new_run() -> void:
+	get_tree().change_scene_to_file(RunFlow.new_run(content.romance_options()[_partner].id, _veteran))
+
+
+func _continue_run() -> void:
+	var scene: String = RunFlow.continue_run()
+	if scene == "":
+		RunFlow.close_run()
+		get_tree().reload_current_scene()
+		return
+	get_tree().change_scene_to_file(scene)
 
 
 func _tutorial() -> void:

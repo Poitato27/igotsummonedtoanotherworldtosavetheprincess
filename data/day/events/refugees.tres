@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DayEventData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/day_event_data.gd" id="1_evt"]
+
+[resource]
+script = ExtResource("1_evt")
+id = &"refugees"
+kind = 1
+price = 2
+from_day = 2
+min_partner_bond = 0

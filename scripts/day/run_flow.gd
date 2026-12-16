@@ -1,0 +1,145 @@
+## The full run between screens (GDD §3): partner pick -> [day ->] night -> "Run saved" -> day -> night ...
+## -> run end. Holds the run while scenes change, and saves it: the run as it was at the start of the
+## current day or night, plus that day's actions or that night's input log (so a load replays exactly).
+## The free nights from the start menu ("Play a night", the tutorial) don't use this.
+class_name RunFlow
+extends RefCounted
+
+const SAVE_PATH: String = "user://run_full.json"
+const VERSION: int = 1
+const NIGHT_SCENE: String = "res://scenes/night/night_screen.tscn"
+const DAY_SCENE: String = "res://scenes/day/day_screen.tscn"
+const MENU_SCENE: String = "res://scenes/menus/start_menu.tscn"
+
+static var run: RunState
+static var day: DayState
+static var profile: Profile
+## Tests turn this off so they never touch the player's files.
+static var saving: bool = true
+static var profile_path: String = Profile.PATH
+static var save_path: String = SAVE_PATH
+
+
+static func active() -> bool:
+	return run != null
+
+
+static func content() -> ContentSet:
+	return load("res://data/run1_content.tres")
+
+
+static func day_content() -> DayContent:
+	return load("res://data/day_content.tres")
+
+
+## Starts a new run and returns the scene to open (night 1 on run 1, else day 1).
+static func new_run(partner: StringName, veteran: bool = false, seed: int = 0) -> String:
+	profile = Profile.load_or_new(profile_path) if saving else Profile.new()
+	var s: int = seed if seed != 0 else int(Time.get_unix_time_from_system()) & 0x7FFFFFFF
+	run = RunState.start(content(), day_content(), profile, partner, s, veteran)
+	profile.runs_started += 1
+	_save_profile()
+	return _enter_phase()
+
+
+## The scene for the run's current phase (the day, the night, or the run end, which the day screen shows).
+static func _enter_phase() -> String:
+	day = null
+	match run.phase:
+		RunState.Phase.DAY:
+			day = DayState.new(run)
+			save_day()
+			return DAY_SCENE
+		RunState.Phase.NIGHT:
+			var o: NightOptions = NightOptions.from_dict(run.night_opts) if not run.night_opts.is_empty() else run.night_options()
+			run.night_opts = o.to_dict()
+			NightScreen.pending_options = o
+			return NIGHT_SCENE
+	_save_run_end()
+	return DAY_SCENE
+
+
+## Start Night in the day screen.
+static func start_night() -> String:
+	var o: NightOptions = day.start_night()
+	day = null
+	NightScreen.pending_options = o
+	_write({"version": VERSION, "run": run.to_dict()})
+	return NIGHT_SCENE
+
+
+## The night screen saves through here between fights.
+static func save_night(ns: NightState) -> void:
+	_write({"version": VERSION, "run": run.to_dict(), "night": SaveSystem.make_save(run.content, ns)})
+
+
+static func save_day() -> void:
+	if day != null:
+		_write({"version": VERSION, "run": run.to_dict(), "day": day.to_dict()})
+
+
+## The night is over: take what carries over, keep the bond on the profile, save ("Run saved").
+static func night_over(ns: NightState) -> void:
+	run.finish_night(ns)
+	if profile == null:
+		profile = Profile.load_or_new(profile_path) if saving else Profile.new()
+	run.write_bonds(profile)
+	if run.is_over() and run.won:
+		profile.runs_won += 1
+	_save_profile()
+	if run.is_over():
+		_save_run_end()
+	else:
+		_write({"version": VERSION, "run": run.to_dict()})
+
+
+## After "Run saved. Good place to stop.": [Next Day].
+static func next_scene() -> String:
+	return _enter_phase()
+
+
+## The run-end screen was closed: the run is done, the save goes.
+static func close_run() -> void:
+	run = null
+	day = null
+	if saving and FileAccess.file_exists(save_path):
+		DirAccess.remove_absolute(save_path)
+
+
+static func has_save() -> bool:
+	return FileAccess.file_exists(save_path)
+
+
+## Loads the saved run. Returns the scene to open, or "" if there is no save or it can't be used.
+static func continue_run() -> String:
+	var d: Dictionary = SaveSystem.read(save_path)
+	if d.is_empty() or int(d.get("version", 0)) != VERSION:
+		return ""
+	var cs: ContentSet = content()
+	run = RunState.from_dict(cs, day_content(), d.get("run", {}))
+	profile = Profile.load_or_new(profile_path) if saving else Profile.new()
+	day = null
+	if run.phase == RunState.Phase.DAY:
+		day = DayState.restore(run, d.get("day", {}))
+		return DAY_SCENE
+	if run.phase == RunState.Phase.NIGHT and d.has("night"):
+		var ns: NightState = SaveSystem.restore(cs, d["night"])
+		if ns == null:
+			return ""
+		NightScreen.pending_state = ns
+		return NIGHT_SCENE
+	return _enter_phase()
+
+
+static func _save_run_end() -> void:
+	_write({"version": VERSION, "run": run.to_dict(), "over": true})
+
+
+static func _save_profile() -> void:
+	if saving and profile != null:
+		profile.save(profile_path)
+
+
+static func _write(d: Dictionary) -> void:
+	if saving:
+		SaveSystem.write(save_path, d)
