@@ -88,3 +88,19 @@ Tests: `tests/unit/test_m5_starting_perks.gd`.
 - Fortified adds its +10 on top of the difficulty's castle health.
 
 Tests: `tests/unit/test_m5_difficulty.gd`.
+
+## Part 5: run-end screen and the Heart 3 backup
+
+- 5 rows: result, Unlock Points (with what they buy next, and run 1's free units), gold in/out, the
+  partner's next heart, top bond gains. Y (keyboard F) opens **More**: this run's difficulty and the best
+  win with this partner, the starting perk, relics, the Heart 3 backup counter, and the full gold log
+  (Gold in / Spent at night / Spent in the day, then one line per night and day, by source).
+- **Heart 3 backup** (GDD §7): a romance option who reached 60 points in a run without her Heart 3
+  challenge gets the backup (`Profile.heart3_armed`, set at run end). The next run with her as partner
+  counts wins with her on the board; at 4 her Heart 3 opens ("she tells you anyway").
+- Screens: `tools/dev/meta_screens.gd` (start menu, Unlocks page, run end, More) into `docs/m5/img/`.
+
+Tests: `tests/unit/test_m5_run_end.gd`.
+
+![Start menu](img/1_start_menu.png) ![Unlocks](img/2_unlocks_page.png)
+![Run end](img/3_run_end.png) ![More](img/4_run_end_more.png)
