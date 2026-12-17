@@ -69,3 +69,19 @@ Routine moves under 150 ms. Nothing loops except a slow sway on the focused bann
 
 `cd docs/look/ui && node shot.js heraldry ledger signal heraldry_talk` (needs Playwright and internet for the
 fonts). Writes 1280x800 PNGs next to the HTML files.
+
+## Mocks (all Heraldry unless named)
+
+| Screen | File |
+|---|---|
+| Prep (and the two other directions) | `ui/heraldry.jpg`, `ui/ledger.jpg`, `ui/signal.jpg`, before: `ui/now_default.jpg` |
+| Dawn talk scene | `ui/heraldry_talk.jpg` |
+| Day hub with a building open | `ui/hub.jpg` |
+| Partner pick | `ui/partner.jpg` |
+| Gallery page | `ui/gallery.jpg` |
+| Run end | `ui/runend.jpg` |
+| Title | `ui/title.jpg` |
+
+Hub, partner, gallery, run end and title come from `ui/pages/*.html` + `ui/her.css` + `ui/icons.svg.txt`:
+`python3 gen.py && node shot.js hub partner gallery runend title`. Other heroines on the rail use normal-unit
+portraits as stand-ins; scene thumbnails are placeholders.

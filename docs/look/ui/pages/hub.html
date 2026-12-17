@@ -1,0 +1,47 @@
+.bg{position:absolute;inset:0;background:url(a/hub.jpg) center/cover}
+.dim{position:absolute;inset:0;background:linear-gradient(180deg,#0008,transparent 140px),linear-gradient(0deg,#000a,transparent 160px)}
+.hp{left:20px;top:14px;width:100px;height:120px;background:var(--gules);color:var(--linen);display:flex;flex-direction:column;align-items:center;padding-top:16px}
+.hp b{font:800 40px/1 'Alegreya Sans'}.hp span{font-size:12px}
+.gold{left:132px;top:22px;color:var(--linen);display:flex;align-items:center;gap:10px;font:800 46px 'Alegreya Sans'}
+.gold small{display:block;font:700 13px 'Alegreya Sans SC';color:#efe7d4bb}
+.rib{left:470px;top:14px;width:340px;height:52px;display:flex;align-items:center;justify-content:center;gap:16px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);background:var(--sable);color:var(--or)}
+.rib h1{font-size:30px}
+.fp{display:flex;gap:6px}.fp i{width:12px;height:14px;clip-path:path('M0 0H12V7C12 11 8 13 6 14C4 13 0 11 0 7Z');background:#ffffff40}.fp i.d{background:var(--linen)}
+.tonight{left:1040px;top:0;width:220px}
+.tonight .c{background:var(--gules);color:var(--linen);height:250px;padding:16px 18px}
+.tonight h2{font-size:30px;color:var(--linen);margin-bottom:6px}
+.tonight p{font:700 18px/1.35 'Alegreya Sans';display:flex;gap:8px;align-items:center}
+.tonight p svg{width:20px;height:20px}
+.tag{padding:4px 22px 4px 10px;font:800 16px 'Alegreya Sans';display:flex;gap:6px;align-items:center}
+.tag i{font-style:normal;font:700 12px 'Alegreya Sans SC';color:#17141b99}
+.panel{left:560px;top:250px;width:300px}
+.panel .c{padding:18px 20px 60px;height:330px}
+.panel h3{font-size:30px;color:var(--sable)}
+.lv{display:flex;gap:6px;margin:6px 0 12px}.lv i{width:24px;height:28px;clip-path:path('M0 0H24V14C24 22 16 26 12 28C8 26 0 22 0 14Z');background:#17141b22}.lv i.on{background:var(--azure)}
+.panel p{font:500 20px/1.35 'Alegreya Sans'}
+.panel .now{font:700 14px 'Alegreya Sans SC';color:#17141b99;margin-top:12px}
+.build{left:780px;top:520px;width:96px;height:96px}
+.tabs{left:20px;top:690px;display:flex;gap:6px}
+.tab{padding:8px 30px 8px 14px;font:800 19px 'Alegreya Sans';color:var(--linen);background:#17141bcc;display:flex;gap:8px;align-items:center}
+.tab.on{background:var(--linen);color:var(--sable)}
+.row{left:20px;top:740px;display:flex;gap:10px;color:var(--linen);font:700 17px 'Alegreya Sans'}
+.row span{background:#17141bcc;padding:8px 14px;display:flex;gap:8px;align-items:center}
+.start{left:1150px;top:670px;width:110px;height:110px;font-size:17px}
+<!--BODY-->
+<div class="bg"></div><div class="dim"></div>
+<div class="abs hp shield hard"><b>34</b><span class="sc">CASTLE</span></div>
+<div class="abs gold"><i class="coin"></i><div>23<small>GOLD</small></div></div>
+<div class="abs rib"><h1 class="title">Day II</h1><div class="fp"><i class="d"></i><i class="d"></i><i></i><i></i></div></div>
+<div class="abs tonight hard"><div class="rod"></div><div class="c banner"><h2 class="title">Tonight</h2>
+<p><svg><use href="#flake" color="#efe7d4"/></svg>Storm: archers −1 range</p>
+<p><svg><use href="#sword" color="#efe7d4"/></svg>Raiders, 7 fights</p>
+<p><svg><use href="#keep" color="#efe7d4"/></svg>Last night: −6 castle</p></div></div>
+<div class="abs tag pen cloth hard" style="left:140px;top:250px"><svg width="18" height="18"><use href="#coinI" color="#b38a1f"/></svg>Treasury <i>LV 1</i></div>
+<div class="abs tag pen cloth hard" style="left:330px;top:470px"><svg width="18" height="18"><use href="#sword" color="#b5262f"/></svg>Barracks <i>LV 0</i></div>
+<div class="abs tag pen cloth hard" style="left:900px;top:440px"><svg width="18" height="18"><use href="#coinI" color="#2d7a4c"/></svg>Market <i>LV 0</i></div>
+<div class="abs panel hard"><div class="rod"></div><div class="c cloth banner"><h3 class="title">Chapel</h3><div class="lv"><i class="on"></i><i style="background:var(--or)"></i><i></i></div>
+<p>Level 2: heal the castle <b>+2</b> after every night.</p><p class="now">NOW: +1 AFTER EVERY NIGHT</p></div></div>
+<div class="abs build seal focus"><span style="font-size:22px">8</span>BUILD</div>
+<div class="abs tabs"><div class="tab on pen"><span class="glyph">LB</span>Castle</div><div class="tab pen">Units<span class="glyph" style="background:var(--linen);color:var(--sable)">RB</span></div></div>
+<div class="abs row"><span>Heal Castle · 3</span><span>Scout · 2</span></div>
+<div class="abs start seal">START<br>NIGHT</div>
