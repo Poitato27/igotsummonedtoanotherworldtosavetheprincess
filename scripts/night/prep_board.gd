@@ -11,7 +11,7 @@ extends RefCounted
 
 signal changed
 
-enum Zone { SHOP, BENCH, BOARD }
+enum Zone { SHOP, BENCH, BOARD, BOUNTY }
 
 const BENCH_SLOTS: int = 9
 
@@ -93,6 +93,12 @@ func move_cursor(dir: int) -> void:
 			elif n == Hex.INVALID and down:
 				zone = Zone.BENCH
 				bench_cursor = col_to_bench(Hex.cell(hex_cursor).x)
+			elif up and state.can_toggle_bounty():
+				# Up from the front row (toward the enemy ghosts) reaches the Bounty pennant (GDD §3).
+				zone = Zone.BOUNTY
+		Zone.BOUNTY:
+			if down or dir == Hex.Dir.W:
+				zone = Zone.BOARD
 	changed.emit()
 
 
@@ -124,9 +130,10 @@ static func bench_to_col(slot: int) -> int:
 	return FixedMath.floor_div(slot * 6 + 4, 8)
 
 
-## L1 / R1: shop -> bench -> board -> shop.
+## L1 / R1: shop -> bench -> board -> shop (-> Bounty before the big fight, when it can be switched).
 func cycle_zone(forward: bool) -> void:
-	var z: int = (int(zone) + (1 if forward else 2)) % 3
+	var n: int = 4 if state.can_toggle_bounty() else 3
+	var z: int = (int(zone) + (1 if forward else n - 1)) % n
 	zone = z as Zone
 	changed.emit()
 
@@ -149,6 +156,8 @@ func confirm() -> bool:
 			if held == null:
 				return _pick(NightState.Zone.BOARD, hex_cursor)
 			return _place(NightState.Zone.BOARD, hex_cursor)
+		Zone.BOUNTY:
+			return _did(state.toggle_bounty())
 	return false
 
 

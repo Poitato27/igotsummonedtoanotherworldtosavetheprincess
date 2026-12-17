@@ -46,6 +46,8 @@ var extra_relic_picks: int = 0
 var relics_passed: Array[StringName] = []
 ## The last pick had no relic to show and gave gold instead (card "No new relic tonight").
 var relic_gold_note: bool = false
+## Last night's final field (no partner): 2 come back in the next night's first shop.
+var back_units: PackedStringArray = PackedStringArray()
 ## Crest's trait.
 var crest_trait: StringName = &""
 ## Old Comrades: last night's top trait. War Drums: the picked trait.
@@ -287,6 +289,8 @@ func night_options() -> NightOptions:
 	var pu: UnitData = content.unit_by_id(partner)
 	if has_perk(StartingPerkData.Kind.SWORN_SHIELD) and pu != null:
 		o.partner_2star_night = maxi(1, pu.partner_2star_night - starting_perk.value)
+	if night >= 2:
+		o.back_units = back_units.duplicate()
 	for id: StringName in relics:
 		var r: RelicData = day_content.relic(id)
 		if r == null:
@@ -577,6 +581,7 @@ func finish_night(ns: NightState) -> void:
 		if ns.results[i].won():
 			fights_won += 1
 	comrade_trait = ns.last_fight_top_trait()
+	back_units = ns.last_fight_units()
 	if ns.boss_beaten:
 		bosses_beaten += 1
 	if ns.opts.leader_taunt != &"" and ns.boss != null and ns.results.size() >= ns.fights:
@@ -762,7 +767,7 @@ func to_dict() -> Dictionary:
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
 		"bosses_beaten": bosses_beaten,
 		"extra_relic_picks": extra_relic_picks, "comrade_trait": String(comrade_trait), "war_drums_trait": String(war_drums_trait),
-		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait),
+		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units),
 		"won": won, "night_opts": night_opts, "dawn_state": dawn_state, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
 		"starting_perk": String(starting_perk.id) if starting_perk != null else "",
 	}
@@ -816,6 +821,7 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.relics_passed = _aa(d.get("relics_passed", []))
 	r.relic_gold_note = bool(d.get("relic_gold_note", false))
 	r.crest_trait = StringName(str(d.get("crest_trait", "")))
+	r.back_units = PackedStringArray(d.get("back_units", []))
 	r.comrade_trait = StringName(str(d.get("comrade_trait", "")))
 	r.war_drums_trait = StringName(str(d.get("war_drums_trait", "")))
 	r.night_opts = d.get("night_opts", {})

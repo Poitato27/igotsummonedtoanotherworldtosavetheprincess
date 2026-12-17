@@ -43,6 +43,8 @@ var tonight_counts: PackedInt32Array = PackedInt32Array()
 var company_counts: PackedInt32Array = PackedInt32Array()
 var copies_left: Dictionary[StringName, int] = {}
 var shop: Array[UnitData] = []
+## Shop slots holding one of last night's units ("Back" tag; first shop of nights 2-4).
+var shop_back: Array[bool] = []
 var shop_locked: bool = false
 var free_rerolls: int = 0
 ## Market: a free reroll waiting before this fight (after Midnight). Not kept for later fights.
@@ -123,6 +125,7 @@ func _init(p_content: ContentSet, p_opts: NightOptions) -> void:
 	_place_hired()
 	_place_comrade()
 	_new_shop()
+	_bring_back()
 
 
 # ================================================================ queries
@@ -927,6 +930,8 @@ func _roll_shop() -> void:
 		if d != null:
 			copies_left[d.id] += 1
 	shop.clear()
+	shop_back.clear()
+	shop_back.resize(cfg.shop_slots)
 	var w: PackedInt32Array = odds(level())
 	if _forced_shop < opts.forced_shops.size():
 		# A fixed shop (tutorial): takes the named units from the pool, rolls any that are gone.
@@ -942,6 +947,48 @@ func _roll_shop() -> void:
 		return
 	for i: int in cfg.shop_slots:
 		shop.append(_roll_one(w))
+
+
+## Last night's units (GDD §4): the first shop of nights 2-4 has 2 units from last night's final field in
+## slots 4-5 (never the partner; only units with copies left whose cost has shop odds above 0 now). The shop
+## stream rolled all 5 slots first, so slots 1-3 never move. Fewer than 2: the other slots keep their roll.
+func _bring_back() -> void:
+	if night < 2 or opts.back_units.is_empty() or _forced_shop > 0 or shop.size() < cfg.shop_slots:
+		return
+	var w: PackedInt32Array = odds(level())
+	var pool: Array[UnitData] = []
+	for id: String in opts.back_units:
+		var d: UnitData = content.unit_by_id(StringName(id))
+		if d == null or d.id == opts.partner or pool.has(d) or not tonight.has(d):
+			continue
+		if w[d.cost - 1] <= 0:
+			continue
+		pool.append(d)
+	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.LAST_NIGHT, night, 0)
+	for slot: int in [cfg.shop_slots - 2, cfg.shop_slots - 1]:
+		# Copies are checked per pick: the slot's own roll goes back first.
+		var old: UnitData = shop[slot]
+		if old != null:
+			copies_left[old.id] += 1
+		var can: Array[UnitData] = pool.filter(func(d: UnitData) -> bool: return copies_left.get(d.id, 0) > 0)
+		if can.is_empty():
+			if old != null:
+				copies_left[old.id] -= 1
+			continue
+		var pick: UnitData = can[rng.bounded(can.size())]
+		pool.erase(pick)
+		copies_left[pick.id] -= 1
+		shop[slot] = pick
+		shop_back[slot] = true
+
+
+## Unit ids on the field in the last fight, without the partner (for tomorrow's first shop).
+func last_fight_units() -> PackedStringArray:
+	var out := PackedStringArray()
+	for u: OwnedUnit in _fight_board:
+		if not u.is_partner and not out.has(String(u.data.id)):
+			out.append(String(u.data.id))
+	return out
 
 
 func _roll_one(w: PackedInt32Array) -> UnitData:

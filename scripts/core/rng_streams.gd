@@ -13,6 +13,7 @@ enum Stream {
 	RELICS = 7,
 	EVENTS = 8,
 	COMBAT = 9,
+	LAST_NIGHT = 10,
 }
 
 

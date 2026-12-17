@@ -339,3 +339,45 @@ func test_rank_and_file_counts_different_1_costs() -> void:
 	ns._put(ns._new_unit(ones[0], 1), NightState.Zone.BOARD, K.h(col, Hex.PLAYER_FIRST_ROW))
 	for p: UnitPlacement in ns.placements():
 		assert_eq(p.bonus(Stat.Kind.HEALTH), 60, "3 different 1-costs: +6% health")
+
+
+# ---------------------------------------------------------------- G3 part 2: last night's units
+
+func _night2_shop(back: PackedStringArray) -> NightState:
+	var r: RunState = _run2()
+	r.night = 2
+	r.back_units = back
+	return NightState.new(cs, NightOptions.from_dict(r.night_options().to_dict()))
+
+
+func test_last_nights_units_fill_slots_4_and_5_only() -> void:
+	var plain: NightState = _night2_shop(PackedStringArray())
+	var back := PackedStringArray()
+	for u: UnitData in plain.tonight:
+		if u.cost <= 2 and back.size() < 4:
+			back.append(String(u.id))
+	back.append("knight_commander")   # the partner never comes back this way
+	var ns: NightState = _night2_shop(back)
+	for i: int in 3:
+		assert_eq(ns.shop[i], plain.shop[i], "slots 1-3 keep the shop stream's roll")
+		assert_false(ns.shop_back[i])
+	for i: int in [3, 4]:
+		assert_true(ns.shop_back[i], "slot %d is one of last night's units" % (i + 1))
+		assert_true(back.has(String(ns.shop[i].id)))
+		assert_ne(ns.shop[i].id, &"knight_commander")
+	assert_ne(ns.shop[3], ns.shop[4], "2 different units")
+
+
+func test_last_nights_units_need_shop_odds_and_skip_night_1() -> void:
+	var r: RunState = _run2()
+	r.back_units = PackedStringArray(["court_mage"])
+	var n1 := NightState.new(cs, NightOptions.from_dict(r.night_options().to_dict()))
+	for b: bool in n1.shop_back:
+		assert_false(b, "night 1 has no last night")
+	var ns: NightState = _night2_shop(PackedStringArray(["royal_champion"]))
+	var cost: int = cs.unit_by_id(&"royal_champion").cost
+	if ns.odds(ns.level())[cost - 1] <= 0:
+		for b: bool in ns.shop_back:
+			assert_false(b, "no odds for its cost at this level: it doesn't come back")
+	else:
+		pass_test("royal_champion has odds at this level")

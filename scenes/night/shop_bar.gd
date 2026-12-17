@@ -283,6 +283,12 @@ func _draw_card(c: Control, s: int) -> void:
 		_draw_heraldry_card(c, u)
 		# Owned copies, romance heart, good pick
 		var small: Font = UiTheme.font("bold")
+		if s < state.shop_back.size() and state.shop_back[s]:
+			# Last night's unit (first shop of nights 2-4): a small linen "Back" tag.
+			var tag := Rect2(Vector2(CARD.x * 0.5 - 24, 4), Vector2(48, 20))
+			c.draw_rect(tag, UiTheme.PARCH)
+			c.draw_rect(tag, UiTheme.INK, false, 2.0)
+			c.draw_string(UiTheme.font("tag"), tag.position + Vector2(0, 15), "Back", HORIZONTAL_ALIGNMENT_CENTER, tag.size.x, 14, UiTheme.INK)
 		var afford: bool = state.gold >= state.price_of(u)
 		var own: int = state.owned_count(u.id, 1)
 		if own > 0:

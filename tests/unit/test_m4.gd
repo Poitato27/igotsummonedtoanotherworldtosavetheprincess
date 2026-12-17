@@ -129,6 +129,31 @@ func test_no_retry_when_turned_off_or_not_night_4() -> void:
 	assert_true(n2.is_over(), "only the final boss can be retried")
 
 
+func test_bounty_pennant_is_a_prep_stop() -> void:
+	var o: NightOptions = _opts(1, 33)
+	o.bounty_allowed = true
+	var ns := NightState.new(K.run1(), o)
+	var pb := PrepBoard.new(ns)
+	pb.cycle_zone(true)
+	pb.cycle_zone(true)
+	pb.cycle_zone(true)
+	assert_ne(pb.zone, PrepBoard.Zone.BOUNTY, "no Bounty stop before the big fight")
+	_to_big_fight(ns)
+	pb = PrepBoard.new(ns)
+	pb.zone = PrepBoard.Zone.BOARD
+	pb.hex_cursor = Hex.index(Vector2i(3, Hex.PLAYER_FIRST_ROW))
+	pb.move_cursor(Hex.Dir.NE)
+	assert_eq(pb.zone, PrepBoard.Zone.BOUNTY, "up from the front row reaches the pennant")
+	assert_true(pb.confirm())
+	assert_true(ns.bounty, "A flips it")
+	pb.move_cursor(Hex.Dir.SE)
+	assert_eq(pb.zone, PrepBoard.Zone.BOARD)
+	pb.zone = PrepBoard.Zone.SHOP
+	for i: int in 3:
+		pb.cycle_zone(true)
+	assert_eq(pb.zone, PrepBoard.Zone.BOUNTY, "shop -> bench -> field -> Bounty")
+
+
 func test_bounty_rules() -> void:
 	var o: NightOptions = _opts(1, 33)
 	var ns := NightState.new(K.run1(), o)

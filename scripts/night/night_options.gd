@@ -93,6 +93,8 @@ var relic_rank_max: int = 0
 var relic_crest_trait: StringName = &""
 ## Field Medic: a Cleric's first heal of a fight × this (1 = off).
 var relic_heal_x: int = 1
+## Last night's final field (unit ids, no partner): 2 of them come back in the first shop (GDD §4).
+var back_units: PackedStringArray = PackedStringArray()
 ## Iron Wall: your front row takes this much less damage (per mille).
 var relic_front_cut_pm: int = 0
 ## Relic names, for the buff list.
@@ -165,7 +167,7 @@ func to_dict() -> Dictionary:
 		"relic_war_drums_trait": String(relic_war_drums_trait), "relic_war_drums_pm": relic_war_drums_pm,
 		"relic_discount_trait": String(relic_discount_trait), "relic_discount": relic_discount, "relic_names": Array(relic_names),
 		"relic_top_pm": relic_top_pm, "relic_rank_pm": relic_rank_pm, "relic_rank_max": relic_rank_max,
-		"relic_crest_trait": String(relic_crest_trait), "relic_heal_x": relic_heal_x, "relic_front_cut_pm": relic_front_cut_pm,
+		"relic_crest_trait": String(relic_crest_trait), "relic_heal_x": relic_heal_x, "back_units": Array(back_units), "relic_front_cut_pm": relic_front_cut_pm,
 				"perk_name": perk_name, "perk_front_stat": perk_front_stat, "perk_front_pm": perk_front_pm,
 		"perk_guard_below_pm": perk_guard_below_pm, "perk_guard_cut_pm": perk_guard_cut_pm,
 		"perk_guard_ticks": perk_guard_ticks,
@@ -232,6 +234,7 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.relic_rank_max = int(d.get("relic_rank_max", 0))
 	o.relic_crest_trait = StringName(str(d.get("relic_crest_trait", "")))
 	o.relic_heal_x = int(d.get("relic_heal_x", 1))
+	o.back_units = PackedStringArray(d.get("back_units", []))
 	o.relic_front_cut_pm = int(d.get("relic_front_cut_pm", 0))
 	o.perk_name = str(d.get("perk_name", ""))
 	o.perk_front_stat = int(d.get("perk_front_stat", 0))

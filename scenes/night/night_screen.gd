@@ -68,6 +68,8 @@ var _shop: ShopBar
 var _portraits: PortraitCache
 var _castle_bar: ProgressBar
 var _castle_shield: Control
+## Bounty pennant (run 4+, prep of the big fight of nights 1-3), under the castle shield.
+var _bounty: Control
 var _stage_title: Label
 var _stage_pips: Control
 var _stage_info: Label
@@ -441,10 +443,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				speed = 2 if speed == 1 else 1
 				_refresh_hud()
 		Mode.RESULT:
-			if event.is_action_pressed(InputActions.CANCEL) and state.can_toggle_bounty():
-				state.toggle_bounty()   # the Bounty row on the banner before the big fight
-				_refresh_hud()
-			elif event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
+			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
 				_after_result()
 		Mode.MIDNIGHT:
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
@@ -678,6 +677,18 @@ func _build_hud() -> void:
 	_castle_shield.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_castle_shield.draw.connect(_draw_castle_shield)
 	_ui.add_child(_castle_shield)
+	_bounty = Control.new()
+	_bounty.name = "Bounty"
+	_bounty.position = Vector2(1080, 124)
+	_bounty.size = Vector2(192, 30)
+	_bounty.draw.connect(_draw_bounty)
+	_bounty.gui_input.connect(func(e: InputEvent) -> void:
+		if _is_click(e) and mode == Mode.PREP and state.can_toggle_bounty():
+			prep.zone = PrepBoard.Zone.BOUNTY
+			prep.confirm()
+			_refresh_hud())
+	_bounty.visible = false
+	_ui.add_child(_bounty)
 
 	# Stage bar (top centre): night, fight pips, timer.
 	var stage := PanelContainer.new()
@@ -843,11 +854,36 @@ func _update_stage() -> void:
 	_castle_bar.max_value = maxi(state.cfg.castle_health, state.opts.castle_health)
 	_castle_bar.value = state.castle.castle_health
 	_castle_shield.queue_redraw()
+	var bounty_on: bool = mode == Mode.PREP and state.can_toggle_bounty()
+	_bounty.visible = bounty_on
+	_bounty.tooltip_text = "Harder big fight · win +%d gold and a relic" % state.cfg.gold_bounty_win
+	_bounty.queue_redraw()
+	if not bounty_on and prep != null and prep.zone == PrepBoard.Zone.BOUNTY:
+		prep.zone = PrepBoard.Zone.BOARD
+	_info_box.position.y = 160.0 if bounty_on else 130.0
 	(_castle_bar.get_node("Value") as Label).text = "%d / %d" % [state.castle.castle_health, int(_castle_bar.max_value)]
 
 
 ## One pip per fight: won (green), lost (red), now (gold, pulsing), later (dark); the big fight is a skull.
 ## The castle shield (GDD §3 castle states: Strong / Damaged / Breached by % of max).
+## The Bounty pennant: "Bounty · off" / "Bounty · on" (red when on), focus outline when the cursor is on it.
+func _draw_bounty() -> void:
+	if state == null:
+		return
+	var r := Rect2(Vector2.ZERO, _bounty.size)
+	var pts := PackedVector2Array([r.position, Vector2(r.size.x, 0), Vector2(r.size.x - 12, r.size.y * 0.5), Vector2(r.size.x, r.size.y), Vector2(0, r.size.y)])
+	var shadow := PackedVector2Array()
+	for q: Vector2 in pts:
+		shadow.append(q + Vector2(3, 3))
+	_bounty.draw_colored_polygon(shadow, Color(0.03, 0.02, 0.04, 0.85))
+	_bounty.draw_colored_polygon(pts, UiTheme.RED if state.bounty else UiTheme.PARCH)
+	_bounty.draw_polyline(pts + PackedVector2Array([pts[0]]), UiTheme.INK, 2.0)
+	var col: Color = UiTheme.PARCH if state.bounty else UiTheme.INK
+	_bounty.draw_string(UiTheme.font("tag"), Vector2(12, 21), "Bounty · %s" % ("on" if state.bounty else "off"), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 30, 17, col)
+	if prep != null and prep.zone == PrepBoard.Zone.BOUNTY:
+		_bounty.draw_rect(r.grow(3), UiTheme.FOCUS, false, 3.0)
+
+
 func _draw_castle_shield() -> void:
 	if state == null:
 		return
@@ -994,9 +1030,6 @@ func _refresh_hud() -> void:
 			if state.retry > 0 and state.fight == state.fights and not state.is_over() and not r.won():
 				title = "The castle still stands"
 				body += "\n[center]+%d gold. Fight %s again after a new prep.[/center]" % [state.cfg.gold_final_retry, state.boss.display_name]
-			if state.can_toggle_bounty():
-				body += "\n\n[center][color=#ffcc66]Bounty: %s[/color]\nEnemies +%d%%. Win: +%d gold and an extra relic. Lose: +%d castle damage.[/center]" % ["ON" if state.bounty else "off", (state.cfg.bounty_budget_pm - 1000) / 10, state.cfg.gold_bounty_win, state.cfg.bounty_loss_damage]
-				hint += "   ·   %s Bounty %s" % [_btn("B", "Backspace"), "off" if state.bounty else "on"]
 			_set_banner(title, body, hint)
 			_banner_title.add_theme_color_override("font_color", UiTheme.GOOD if r.won() else UiTheme.BAD)
 			_legend.text = _banner_hint.text
@@ -1336,6 +1369,8 @@ func _legend_text() -> String:
 			if prep.held != null:
 				return "%s %s Sell (%dg)   ·   %s Put back   ·   %s" % [hold, _btn("Y", "F"), prep.sell_price(), _btn("B", "Backspace"), ready]
 			return "%s Buy   ·   %s Reroll   ·   %s Lock   ·   %s" % [a, _btn("X", "R"), _btn("Y", "F"), ready]
+		PrepBoard.Zone.BOUNTY:
+			return "%s Bounty %s   ·   Harder big fight · win +%d gold and a relic · lose +%d castle damage   ·   %s" % [a, "off" if state.bounty else "on", state.cfg.gold_bounty_win, state.cfg.bounty_loss_damage, ready]
 		_:
 			if prep.held != null:
 				return "%s Place   ·   %s Put back   ·   %s %s Sell (%dg)   ·   %s" % [a, _btn("B", "Backspace"), hold, _btn("Y", "F"), prep.sell_price(), ready]
