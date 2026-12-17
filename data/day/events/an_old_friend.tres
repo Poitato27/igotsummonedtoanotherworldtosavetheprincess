@@ -9,3 +9,4 @@ kind = 5
 price = 0
 from_day = 3
 min_partner_bond = 20
+enabled = false

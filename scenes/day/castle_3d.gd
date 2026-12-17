@@ -89,7 +89,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	if _painted:
 		if _hub_partner != null:
-			_hub_partner.position.y = 400.0 + sin(_time * 1.6) * 3.0
+			_hub_partner.position.y = 400.0 + (0.0 if Settings.current().reduced_motion else sin(_time * 1.6) * 3.0)
 		return
 	# A slow sway of the camera so the castle feels alive.
 	var a: float = sin(_time * 0.12) * 0.22

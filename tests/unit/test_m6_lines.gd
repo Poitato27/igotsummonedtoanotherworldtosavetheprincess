@@ -119,3 +119,50 @@ func test_last_night_saved() -> void:
 	var b: RunState = RunState.from_dict(cs, dc, JSON.parse_string(JSON.stringify(r.to_dict())))
 	assert_eq(b.last_night_losses, 2)
 	assert_true(b.last_night_ask_done)
+
+
+func test_new_settings_save_and_load() -> void:
+	var s := Settings.new()
+	s.voice_on = false
+	s.fight_speed = 0
+	s.result_longer = true
+	s.partner_lines = 1
+	s.line_time_pm = 1500
+	s.twice_ms = 1000
+	s.reduced_motion = true
+	s.skip_scenes = true
+	s.hide_gallery = true
+	s.advice = 2
+	var path: String = "user://test_settings_m6.cfg"
+	s.save_file(path)
+	var t := Settings.new()
+	t.load_file(path)
+	DirAccess.remove_absolute(path)
+	assert_false(t.voice_on)
+	assert_eq(t.fight_speed, 0)
+	assert_true(t.result_longer)
+	assert_eq(t.partner_lines, 1)
+	assert_eq(t.line_time_pm, 1500)
+	assert_eq(t.twice_ms, 1000)
+	assert_true(t.reduced_motion and t.skip_scenes and t.hide_gallery)
+	assert_eq(t.advice, 2)
+
+
+func test_partner_lines_setting() -> void:
+	var s := Settings.new()
+	assert_true(s.shows_line("hang_out"))
+	s.partner_lines = 1
+	assert_true(s.shows_line("dawn"))
+	assert_true(s.shows_line("run_end"))
+	assert_false(s.shows_line("night_end"))
+	s.partner_lines = 2
+	assert_false(s.shows_line("dawn"))
+
+
+func test_five_events_in_play() -> void:
+	var on: Array[StringName] = []
+	for e: DayEventData in dc.events:
+		if e.enabled:
+			on.append(e.id)
+	assert_eq(on.size(), 5, "5 events for 1.0 (An Old Friend is cut)")
+	assert_false(on.has(&"an_old_friend"))

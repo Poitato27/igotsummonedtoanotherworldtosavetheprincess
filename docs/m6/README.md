@@ -82,3 +82,24 @@ are written. None are baked yet. Baking runs on the voice PC (`tools/voice/bake.
 - **Signature asks** (template 6): roll at most once a run, on night 3 or 4, and count toward the 4. Each one is checked from new fight counters on `FightResult` (her casts, kills, last kill, damage taken, end health, units lost, back row hit; not in the event hash). All asks now use her own words from `writing/asks.csv`, and a done ask shows her `done` line.
 - **Why line** (`scripts/night/why_line.gd`, GDD §4): on a loss, her advice (first of 9 checks) or rules 1-5. On a win: "Isolde did 42% of your damage." New setting **Her advice**: runs 1-5 / always / off.
 - Tests: `test_m6_lines.gd`, `test_m6_asks_advice.gd`.
+
+## Part 4: settings from GDD §10 (17 Dec)
+
+New rows in Settings (all saved in `user://settings.cfg`):
+- Voice on/off (subtitles always show).
+- Fight speed x0.5 / x1 / x2 (R2 cycles through x0.5 only when the setting starts there).
+- Press-twice time 0.5 / 1.0 / 1.5 s.
+- Fight result: moves on (2 s) / longer (4 s, 6 s on a loss) / wait for A.
+- Line display time x1 / x1.5 / x2 (the reading-time rule).
+- Her advice: runs 1-5 / always / off.
+- Partner lines: all / fewer (dawn and run end only) / off.
+- Confirm selling 2★+.
+- Cursor repeat slow / normal / fast.
+- Reduced motion (no cut-in, the hub painting stops moving).
+- Skip scenes (nothing plays by itself, all waits in the Gallery).
+- Gallery on the title menu: show / hide.
+
+Not built yet (they need art or effects that don't exist yet): high contrast, color-blind field accents,
+shake and flash sliders, vibration, button icon sets, subtitle background.
+
+Also: An Old Friend is off (`enabled = false`; cut in v1.9), so 5 events are in play.

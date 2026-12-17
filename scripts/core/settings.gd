@@ -21,16 +21,25 @@ static var _current: Settings
 # Audio (0-100)
 var volume: Dictionary[String, int] = {"Master": 80, "Music": 70, "SFX": 80, "UI": 80, "Ambience": 70, "Voice": 90}
 var mute_unfocused: bool = true
+var voice_on: bool = true            # her voiced lines (subtitles always show)
 # Gameplay
-var fight_speed: int = 1             # 1 or 2
+var fight_speed: int = 1             # 0 = x0.5, 1 = x1, 2 = x2
 var prep_timer: int = 1              # index in PREP_TIMERS
-var result_auto: bool = true         # the fight result moves on by itself after 2 s
+var result_auto: bool = true         # the fight result moves on by itself (false = wait for A)
+var result_longer: bool = false      # moves on after 4 s / 6 s instead of 2 s / 3.5 s
 var auto_place: bool = true
 var good_pick_glow: bool = true
+var confirm_sell_2star: bool = false # selling a 2★ or 3★ unit asks once more
+var cursor_repeat: int = 1           # cursor repeat speed: 0 slow, 1 normal, 2 fast
 var advice: int = 0                  # her advice: 0 = on for runs 1-5, 1 = always on, 2 = off
+var partner_lines: int = 0           # 0 = all, 1 = fewer (dawn and run end only), 2 = off
+var line_time_pm: int = 1000         # Line display time: 1000 / 1500 / 2000 (x1, x1.5, x2)
+var skip_scenes: bool = false        # chats and scenes don't play by themselves (they stay in the Gallery)
+var hide_gallery: bool = false       # no Gallery on the title menu
 # Controls
 var hold_ms: int = 500               # 300-1000
 var press_twice: bool = false
+var twice_ms: int = 500              # press-twice window: 500 / 1000 / 1500
 var button_legend: bool = true
 var auto_pause: bool = true
 var deadzone: int = 50               # percent, one of DEADZONES
@@ -43,6 +52,7 @@ var fps_cap: int = 4                 # index in FPS_CAPS (4 = unlimited)
 # Look
 var ui_scale: int = 100
 var text_size: int = 100
+var reduced_motion: bool = false     # her cut-in off, the hub painting stops moving, no slides
 ## Adult content (GDD §10): only shown when the content pack is installed; off by default. Turning it
 ## on confirms once that you are 18 or older (adult_confirmed).
 var adult_content: bool = false
@@ -74,6 +84,23 @@ static func allowed_combos() -> Array[Vector2i]:
 
 
 ## HUD text in pixels: base x UI scale x text size (body text 16 px at 100%).
+## Cursor repeat: seconds before the first repeat and between repeats.
+func repeat_times() -> Vector2:
+	return [Vector2(0.45, 0.16), Vector2(0.35, 0.11), Vector2(0.25, 0.07)][cursor_repeat]
+
+
+## Line display time as a factor for ReadingTime.
+func line_time() -> float:
+	return float(line_time_pm) / 1000.0  # lint:float
+
+
+## Partner lines: "all" shows every line; "fewer" only dawn and run end; "off" none.
+func shows_line(kind: String) -> bool:
+	if partner_lines == 0:
+		return true
+	return partner_lines == 1 and (kind == "dawn" or kind == "run_end")
+
+
 func text_px(base: int) -> int:
 	return maxi(13, FixedMath.floor_div(base * ui_scale * text_size + 5000, 10000))
 
@@ -148,12 +175,22 @@ func save_file(path: String = PATH) -> void:
 	for k: String in volume:
 		c.set_value("audio", k, volume[k])
 	c.set_value("audio", "mute_unfocused", mute_unfocused)
+	c.set_value("audio", "voice_on", voice_on)
 	c.set_value("gameplay", "fight_speed", fight_speed)
 	c.set_value("gameplay", "prep_timer", prep_timer)
 	c.set_value("gameplay", "result_auto", result_auto)
 	c.set_value("gameplay", "auto_place", auto_place)
 	c.set_value("gameplay", "good_pick_glow", good_pick_glow)
 	c.set_value("gameplay", "advice", advice)
+	c.set_value("gameplay", "confirm_sell_2star", confirm_sell_2star)
+	c.set_value("controls", "cursor_repeat", cursor_repeat)
+	c.set_value("gameplay", "result_longer", result_longer)
+	c.set_value("gameplay", "partner_lines", partner_lines)
+	c.set_value("gameplay", "line_time_pm", line_time_pm)
+	c.set_value("content", "skip_scenes", skip_scenes)
+	c.set_value("content", "hide_gallery", hide_gallery)
+	c.set_value("controls", "twice_ms", twice_ms)
+	c.set_value("look", "reduced_motion", reduced_motion)
 	c.set_value("controls", "hold_ms", hold_ms)
 	c.set_value("controls", "press_twice", press_twice)
 	c.set_value("controls", "button_legend", button_legend)
@@ -178,12 +215,24 @@ func load_file(path: String = PATH) -> void:
 	for k: String in volume.keys():
 		volume[k] = clampi(int(c.get_value("audio", k, volume[k])), 0, 100)
 	mute_unfocused = bool(c.get_value("audio", "mute_unfocused", mute_unfocused))
-	fight_speed = clampi(int(c.get_value("gameplay", "fight_speed", fight_speed)), 1, 2)
+	fight_speed = clampi(int(c.get_value("gameplay", "fight_speed", fight_speed)), 0, 2)
 	prep_timer = clampi(int(c.get_value("gameplay", "prep_timer", prep_timer)), 0, 2)
 	result_auto = bool(c.get_value("gameplay", "result_auto", result_auto))
 	auto_place = bool(c.get_value("gameplay", "auto_place", auto_place))
 	good_pick_glow = bool(c.get_value("gameplay", "good_pick_glow", good_pick_glow))
 	advice = clampi(int(c.get_value("gameplay", "advice", advice)), 0, 2)
+	confirm_sell_2star = bool(c.get_value("gameplay", "confirm_sell_2star", confirm_sell_2star))
+	cursor_repeat = clampi(int(c.get_value("controls", "cursor_repeat", cursor_repeat)), 0, 2)
+	voice_on = bool(c.get_value("audio", "voice_on", voice_on))
+	result_longer = bool(c.get_value("gameplay", "result_longer", result_longer))
+	partner_lines = clampi(int(c.get_value("gameplay", "partner_lines", partner_lines)), 0, 2)
+	var lt: int = int(c.get_value("gameplay", "line_time_pm", line_time_pm))
+	line_time_pm = lt if [1000, 1500, 2000].has(lt) else 1000
+	skip_scenes = bool(c.get_value("content", "skip_scenes", skip_scenes))
+	hide_gallery = bool(c.get_value("content", "hide_gallery", hide_gallery))
+	var tw: int = int(c.get_value("controls", "twice_ms", twice_ms))
+	twice_ms = tw if [500, 1000, 1500].has(tw) else 500
+	reduced_motion = bool(c.get_value("look", "reduced_motion", reduced_motion))
 	hold_ms = clampi(int(c.get_value("controls", "hold_ms", hold_ms)), 300, 1000)
 	press_twice = bool(c.get_value("controls", "press_twice", press_twice))
 	button_legend = bool(c.get_value("controls", "button_legend", button_legend))
