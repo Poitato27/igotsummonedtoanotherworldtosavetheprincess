@@ -1,0 +1,4 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:800px;overflow:hidden;position:relative;background:#000}
+.bg{position:absolute;inset:0;background:url(a/field.jpg) center/cover}
+.abs{position:absolute}

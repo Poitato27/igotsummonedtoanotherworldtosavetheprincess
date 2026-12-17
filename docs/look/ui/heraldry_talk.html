@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Alegreya+Sans:wght@500;700;800&family=Alegreya+Sans+SC:wght@700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--sable:#17141b;--linen:#efe7d4;--or:#e3b53c;--gules:#b5262f;--azure:#2c5aa8;--rose:#c9577a}
+body{font-family:'Alegreya Sans'}
+.bg{background:url(a/day0.jpg) center/cover;filter:blur(7px) brightness(.75) saturate(.8);transform:scale(1.05)}
+.cloth{background:var(--linen);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ban{left:760px;top:0;width:330px;height:640px;background:var(--azure);clip-path:polygon(0 0,100% 0,100% 100%,50% 90%,0 100%)}
+.ban::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff10 0 18px,transparent 18px 36px)}
+.arms{left:885px;top:470px;width:80px;height:94px;background:var(--linen);clip-path:path('M0 0H80V44C80 72 55 86 40 94C25 86 0 72 0 44Z');display:flex;align-items:center;justify-content:center}
+.her{left:690px;top:20px;height:820px;filter:drop-shadow(8px 0 0 #17141b)}
+.box{left:60px;top:590px;width:900px;height:150px;padding:28px 34px;color:#17141b;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);box-shadow:6px 6px 0 #0009}
+.name{left:60px;top:550px;padding:6px 18px 4px;background:var(--azure);color:var(--linen);font:800 30px 'Grenze Gotisch';letter-spacing:1px;clip-path:polygon(0 0,100% 0,94% 100%,0 100%);padding-right:40px}
+.box p{font:500 24px/1.4 'Alegreya Sans'}
+.rep{left:990px;top:560px;display:flex;flex-direction:column;gap:10px}
+.r{width:270px;padding:12px 14px;font:700 19px 'Alegreya Sans';color:#17141b;display:flex;gap:10px;align-items:center;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%)}
+.r.f{background:var(--or)!important}
+.g{width:26px;height:26px;border-radius:50%;background:#17141b;color:var(--linen);font:800 13px 'Alegreya Sans';display:flex;align-items:center;justify-content:center;flex:none}
+.bond{left:40px;top:30px;display:flex;align-items:center;gap:12px;color:var(--linen);font:800 18px 'Alegreya Sans SC'}
+.hearts{display:flex;gap:6px}.hearts i{width:22px;height:20px;background:#ffffff33;clip-path:path('M11 20C4 14 0 10 0 6A5.5 5.5 0 0 1 11 4A5.5 5.5 0 0 1 22 6C22 10 18 14 11 20Z')}.hearts i.on{background:var(--rose)}
+.wax{left:40px;top:70px;font:600 16px 'Alegreya Sans';color:#efe7d4bb}
+</style></head><body><div class="bg"></div>
+<div class="abs ban"></div>
+<img class="abs her" src="a/isolde.png">
+<div class="abs arms"><svg width="44" height="44" viewBox="0 0 32 32"><path d="M6 30V12H4V4h5v4h4V4h6v4h4V4h5v8h-2v18h-8v-7a3 3 0 0 0-6 0v7z" fill="#2c5aa8"/></svg></div>
+<div class="abs bond">Isolde Varn<div class="hearts"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="abs wax">Dawn · Day 2</div>
+<div class="abs box cloth"><p>You held the east side all night. Most lords watch from the keep. You stood in the mud with us. The men noticed. So did I.</p></div>
+<div class="abs name">Isolde Varn</div>
+<div class="abs rep"><div class="r cloth f"><span class="g">A</span>"I won't ask you to do what I won't."</div><div class="r cloth"><span class="g">B</span>"Mud washes off. Walls don't rebuild."</div></div>
+</body></html>

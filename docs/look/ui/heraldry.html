@@ -1,0 +1,76 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Alegreya+Sans:wght@500;700;800&family=Alegreya+Sans+SC:wght@700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--sable:#17141b;--linen:#efe7d4;--or:#e3b53c;--gules:#b5262f;--azure:#2c5aa8;--vert:#2d7a4c;--purp:#6d3f8a;--rose:#c9577a}
+body{font-family:'Alegreya Sans';color:var(--sable)}
+.cloth{background:var(--linen);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rod{height:8px;background:#3b2a1c;border-radius:4px;box-shadow:0 2px 0 #000a}
+/* trait banners */
+.traits{left:18px;top:0;display:flex;gap:8px}
+.ban{width:62px;position:relative;filter:drop-shadow(3px 4px 0 #0008)}
+.ban .c{height:150px;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:6px;color:var(--linen)}
+.ban.off .c{height:110px;opacity:.75}
+.ban .n{font:800 22px 'Alegreya Sans';line-height:1}
+.ban .l{font:700 11px 'Alegreya Sans SC';letter-spacing:.5px}
+.pips{display:flex;gap:3px}.pips i{width:7px;height:7px;transform:rotate(45deg);border:1.5px solid var(--linen)}.pips i.on{background:var(--or);border-color:var(--or)}
+svg.ch{width:34px;height:34px}
+/* shield */
+.shield{left:1150px;top:14px;width:110px;height:128px;clip-path:path('M0 0 H110 V60 C110 100 75 118 55 128 C35 118 0 100 0 60 Z');background:var(--gules);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--linen)}
+.shield b{font:800 46px 'Alegreya Sans';line-height:.9}.shield span{font:700 12px 'Alegreya Sans SC'}
+/* ribbon */
+.rib{left:470px;top:14px;width:340px;height:52px;display:flex;align-items:center;justify-content:center;gap:16px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);background:var(--sable);color:var(--linen)}
+.rib h1{font:800 30px 'Grenze Gotisch';color:var(--or);letter-spacing:1px}
+.fpips{display:flex;gap:6px}.fpips i{width:12px;height:14px;clip-path:path('M0 0H12V7C12 11 8 13 6 14C4 13 0 11 0 7Z');background:#ffffff40}.fpips i.d{background:var(--linen)}.fpips i.b{background:var(--gules)}
+.lose{left:820px;top:22px;font:800 15px 'Alegreya Sans';color:var(--linen);background:var(--gules);padding:6px 10px;clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%)}
+/* bottom */
+.tray{left:0;top:676px;width:1280px;height:124px;background:var(--sable);border-top:4px solid var(--or)}
+.gold{left:24px;top:690px;width:150px;color:var(--linen)}
+.gold .v{font:800 52px 'Alegreya Sans';color:var(--or);line-height:1;display:flex;align-items:center;gap:8px}
+.coin{width:30px;height:30px;border-radius:50%;background:var(--or);box-shadow:inset -3px -3px 0 #a37a18}
+.gold .lv{font:700 15px 'Alegreya Sans SC';letter-spacing:.5px;margin-top:4px}
+.xp{height:8px;background:#ffffff22;margin-top:6px}.xp i{display:block;height:100%;width:60%;background:var(--azure)}
+.shop{left:200px;top:640px;display:flex;gap:14px}
+.card{width:150px;height:150px;position:relative;filter:drop-shadow(3px 4px 0 #000a)}
+.card .p{position:absolute;inset:0 0 34px 0;background:var(--img) center 10%/cover no-repeat,repeating-linear-gradient(135deg,#ffffff14 0 10px,transparent 10px 20px),var(--t)}
+.card .nm{position:absolute;left:0;right:0;bottom:0;height:40px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center}
+.card .nm b{font:800 17px 'Alegreya Sans';}
+.card .cost{position:absolute;right:-6px;top:-8px;width:34px;height:40px;clip-path:path('M0 0H34V20C34 31 24 37 17 40C10 37 0 31 0 20Z');display:flex;align-items:center;justify-content:center;font:800 20px 'Alegreya Sans';color:var(--linen)}
+.card .cost{background:var(--sable)!important}
+.tags{display:flex;gap:3px}.tags svg{width:20px;height:20px}
+.focus{outline:4px dashed var(--or);outline-offset:4px}
+.card.focus{transform:translateY(-10px)}
+.btns{left:1000px;top:690px;display:flex;flex-direction:column;gap:8px}
+.btn{width:250px;height:46px;display:flex;align-items:center;gap:10px;padding:0 12px;font:800 18px 'Alegreya Sans';color:var(--sable);background:var(--linen);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%)}
+.glyph{width:26px;height:26px;border-radius:50%;background:var(--sable);color:var(--linen);font:800 13px 'Alegreya Sans';display:flex;align-items:center;justify-content:center}
+.seal{left:1166px;top:600px;width:92px;height:92px;border-radius:50%;background:var(--gules);box-shadow:inset 0 0 0 6px #8e1b23, 3px 4px 0 #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--linen);font:800 15px 'Alegreya Sans SC';text-align:center;line-height:1.05}
+.tag{left:18px;top:14px;font:600 13px 'Alegreya Sans';color:var(--linen)}
+</style></head><body><div class="bg"></div><div class="abs" style="inset:0;background:linear-gradient(180deg,#0009,transparent 260px)"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="tower" viewBox="0 0 32 32"><path d="M6 30V12H4V4h5v4h4V4h6v4h4V4h5v8h-2v18h-8v-7a3 3 0 0 0-6 0v7z" fill="currentColor"/></symbol>
+<symbol id="flame" viewBox="0 0 32 32"><path d="M16 2c2 6 9 9 9 18a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 2 4 4 5 0-5-1-8 1-12z" fill="currentColor"/></symbol>
+<symbol id="arrow" viewBox="0 0 32 32"><path d="M4 28 24 8l-1-4h7v7l-4-1L6 30zM8 18l-4 4 2 2zM14 24l4-4-2-2z" fill="currentColor"/></symbol>
+<symbol id="moon" viewBox="0 0 32 32"><path d="M20 3a13 13 0 1 0 9 22A11 11 0 0 1 20 3z" fill="currentColor"/></symbol>
+<symbol id="rose" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="currentColor"/><g fill="currentColor"><circle cx="16" cy="6" r="5"/><circle cx="26" cy="13" r="5"/><circle cx="22" cy="25" r="5"/><circle cx="10" cy="25" r="5"/><circle cx="6" cy="13" r="5"/></g></symbol>
+</defs></svg>
+<div class="abs traits">
+ <div class="ban"><div class="rod"></div><div class="c" style="background:var(--azure)"><svg class="ch"><use href="#tower" color="#efe7d4"/></svg><span class="n">3</span><span class="l">KNIGHT</span><div class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div></div>
+ <div class="ban"><div class="rod"></div><div class="c" style="background:var(--gules)"><svg class="ch"><use href="#flame" color="#e3b53c"/></svg><span class="n">2</span><span class="l">FLAME</span><div class="pips"><i class="on"></i><i class="on"></i></div></div></div>
+ <div class="ban off"><div class="rod"></div><div class="c" style="background:var(--vert)"><svg class="ch"><use href="#arrow" color="#efe7d4"/></svg><span class="n">2</span><span class="l">ARCHER</span></div></div>
+ <div class="ban off"><div class="rod"></div><div class="c" style="background:var(--purp)"><svg class="ch"><use href="#moon" color="#efe7d4"/></svg><span class="n">1</span><span class="l">SHADOW</span></div></div>
+</div>
+<div class="abs rib"><h1>Night II</h1><div class="fpips"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i class="b"></i></div></div>
+<div class="abs lose">Lose = −6</div>
+<div class="abs shield"><b>34</b><span>CASTLE</span></div>
+<div class="abs tray"></div>
+<div class="abs gold"><div class="v"><i class="coin"></i>12</div><div class="lv">Level 5 · 6/10</div><div class="xp"><i></i></div></div>
+<div class="abs shop">
+ <div class="card"><div class="p" style="--img:url(a/royal_champion.png);--t:#8a8f99"></div><div class="nm cloth"><b>Royal Champion</b></div><div class="cost" style="background:#8a8f99">1</div></div>
+ <div class="card focus"><div class="p" style="--img:url(a/pyromancer.png);--t:var(--vert)"></div><div class="nm cloth"><b>Pyromancer</b><span class="tags"><svg><use href="#flame" color="#b5262f"/></svg></span></div><div class="cost" style="background:var(--vert)">2</div></div>
+ <div class="card"><div class="p" style="--img:url(a/elven_ranger.png);--t:var(--azure)"></div><div class="nm cloth"><b>Elf Ranger</b><span class="tags"><svg><use href="#arrow" color="#2d7a4c"/></svg></span></div><div class="cost" style="background:var(--azure)">3</div></div>
+ <div class="card"><div class="p" style="--img:url(a/moonbow.png);--t:var(--purp)"></div><div class="nm cloth"><b>Moonbow</b><span class="tags"><svg><use href="#moon" color="#6d3f8a"/></svg><svg><use href="#arrow" color="#2d7a4c"/></svg></span></div><div class="cost" style="background:var(--purp)">4</div></div>
+ <div class="card"><div class="p" style="--img:url(a/spymaster.png);--t:var(--or)"></div><div class="nm cloth"><b>Spymaster</b><span class="tags"><svg><use href="#moon" color="#6d3f8a"/></svg></span></div><div class="cost" style="background:var(--or)">5</div></div>
+</div>
+<div class="abs btns"><div class="btn cloth"><span class="glyph">X</span>Reroll · 2</div><div class="btn cloth"><span class="glyph">Y</span>Level Up · 4</div></div>
+<div class="abs seal">START<br>FIGHT</div>
+</body></html>
