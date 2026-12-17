@@ -43,6 +43,8 @@ var tonight_counts: PackedInt32Array = PackedInt32Array()
 var company_counts: PackedInt32Array = PackedInt32Array()
 var copies_left: Dictionary[StringName, int] = {}
 var shop: Array[UnitData] = []
+## Shop slots holding one of last night's units ("Back" tag; first shop of nights 2-4).
+var shop_back: Array[bool] = []
 var shop_locked: bool = false
 var free_rerolls: int = 0
 ## Market: a free reroll waiting before this fight (after Midnight). Not kept for later fights.
@@ -123,6 +125,7 @@ func _init(p_content: ContentSet, p_opts: NightOptions) -> void:
 	_place_hired()
 	_place_comrade()
 	_new_shop()
+	_bring_back()
 
 
 # ================================================================ queries
@@ -491,8 +494,34 @@ func placements() -> Array[UnitPlacement]:
 			_apply_perk(p, u)
 		elif opts.perk_ally_pm > 0 and opts.perk_ally_stat > 0 and u.data.has_trait(opts.perk_ally_trait) and partner_on_board():
 			_add_limited(p, u, opts.perk_ally_stat as Stat.Kind, opts.perk_ally_pm)
+		if opts.relic_front_cut_pm > 0 and Hex.cell(h).y == Hex.PLAYER_FIRST_ROW:
+			p.taken_pm = 1000 - opts.relic_front_cut_pm
+		if opts.relic_heal_x > 1 and u.data.has_trait(&"cleric"):
+			p.first_heal_x = opts.relic_heal_x
 		out.append(p)
+	_apply_field_relics(out, hexes)
 	return out
+
+
+## Relics that look at the whole field (GDD §4), inside the +30% limit:
+## Battle Standard's extra health for your highest-cost unit (ties: first hex), Rank and File's health
+## per different 1-cost unit.
+func _apply_field_relics(out: Array[UnitPlacement], hexes: Array[int]) -> void:
+	if opts.relic_top_pm > 0 and not out.is_empty():
+		var top: int = 0
+		for i: int in out.size():
+			if out[i].data.cost > out[top].data.cost:
+				top = i
+		_add_limited(out[top], board[hexes[top]], Stat.Kind.HEALTH, opts.relic_top_pm)
+	if opts.relic_rank_pm > 0:
+		var ones: Dictionary[StringName, bool] = {}
+		for p: UnitPlacement in out:
+			if p.data.cost == 1:
+				ones[p.data.id] = true
+		var pm: int = mini(opts.relic_rank_max, opts.relic_rank_pm * ones.size())
+		if pm > 0:
+			for i: int in out.size():
+				_add_limited(out[i], board[hexes[i]], Stat.Kind.HEALTH, pm)
 
 
 ## The partner perk on her placement (GDD §7). Front row: the +% counts toward the +30% limit.
@@ -670,7 +699,7 @@ static func legal_night_effects(cs: ContentSet, o: NightOptions, _p: UnitData) -
 	var counts: Dictionary[StringName, int] = TonightsUnits.trait_units(cs.pool(o.unlocked_units))
 	var out: Array[NightEffectData] = []
 	for e: NightEffectData in cs.night_effects:
-		if o.used_night_effects.has(e.id) or counts.get(e.buff_trait, 0) < cs.config.night_effect_min_units:
+		if o.used_night_effects.has(e.id) or counts.get(e.buff_trait, 0) < cs.config.night_effect_min_units or e.buff_trait == o.relic_crest_trait:
 			continue
 		out.append(e)
 	return out
@@ -811,6 +840,8 @@ func _apply_relics() -> void:
 	var wd: TraitData = content.trait_by_id(opts.relic_war_drums_trait) if opts.relic_war_drums_trait != &"" else null
 	if wd != null and opts.relic_war_drums_pm != 0:
 		buffs.add_stat(NightBuffs.Who.TRAIT, wd.id, wd.main_stat, opts.relic_war_drums_pm, true, "War Drums")
+	if opts.relic_crest_trait != &"":
+		buffs.add_trait_count(opts.relic_crest_trait, "Crest")
 
 
 ## What a unit costs in the shop (Fletchers' Guild: units of one trait cost less, min 1).
@@ -899,6 +930,8 @@ func _roll_shop() -> void:
 		if d != null:
 			copies_left[d.id] += 1
 	shop.clear()
+	shop_back.clear()
+	shop_back.resize(cfg.shop_slots)
 	var w: PackedInt32Array = odds(level())
 	if _forced_shop < opts.forced_shops.size():
 		# A fixed shop (tutorial): takes the named units from the pool, rolls any that are gone.
@@ -914,6 +947,48 @@ func _roll_shop() -> void:
 		return
 	for i: int in cfg.shop_slots:
 		shop.append(_roll_one(w))
+
+
+## Last night's units (GDD §4): the first shop of nights 2-4 has 2 units from last night's final field in
+## slots 4-5 (never the partner; only units with copies left whose cost has shop odds above 0 now). The shop
+## stream rolled all 5 slots first, so slots 1-3 never move. Fewer than 2: the other slots keep their roll.
+func _bring_back() -> void:
+	if night < 2 or opts.back_units.is_empty() or _forced_shop > 0 or shop.size() < cfg.shop_slots:
+		return
+	var w: PackedInt32Array = odds(level())
+	var pool: Array[UnitData] = []
+	for id: String in opts.back_units:
+		var d: UnitData = content.unit_by_id(StringName(id))
+		if d == null or d.id == opts.partner or pool.has(d) or not tonight.has(d):
+			continue
+		if w[d.cost - 1] <= 0:
+			continue
+		pool.append(d)
+	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.LAST_NIGHT, night, 0)
+	for slot: int in [cfg.shop_slots - 2, cfg.shop_slots - 1]:
+		# Copies are checked per pick: the slot's own roll goes back first.
+		var old: UnitData = shop[slot]
+		if old != null:
+			copies_left[old.id] += 1
+		var can: Array[UnitData] = pool.filter(func(d: UnitData) -> bool: return copies_left.get(d.id, 0) > 0)
+		if can.is_empty():
+			if old != null:
+				copies_left[old.id] -= 1
+			continue
+		var pick: UnitData = can[rng.bounded(can.size())]
+		pool.erase(pick)
+		copies_left[pick.id] -= 1
+		shop[slot] = pick
+		shop_back[slot] = true
+
+
+## Unit ids on the field in the last fight, without the partner (for tomorrow's first shop).
+func last_fight_units() -> PackedStringArray:
+	var out := PackedStringArray()
+	for u: OwnedUnit in _fight_board:
+		if not u.is_partner and not out.has(String(u.data.id)):
+			out.append(String(u.data.id))
+	return out
 
 
 func _roll_one(w: PackedInt32Array) -> UnitData:

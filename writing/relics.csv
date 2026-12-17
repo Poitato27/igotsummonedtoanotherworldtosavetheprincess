@@ -1,11 +1,14 @@
 id,name,card_text
-battle_standard,Battle Standard,Your units have +10% health.
+battle_standard,Battle Standard,Your units have +10% health. Your highest-cost unit gets +10% more.
 whetstones,Whetstones,Your units deal +10% attack damage.
 mana_crystals,Mana Crystals,Your units start every fight with +10 mana.
 old_bell,Old Bell,"When you lose a fight, the castle takes 1 less damage (min 1)."
 old_comrades,Old Comrades,Each night starts with a free 1-star 2-cost unit of the trait you used most in last night's final fight.
 war_drums,War Drums,Pick a trait. It gets +15% of its main stat for the rest of the run.
 field_medic,Field Medic,Each Cleric's first heal in every fight is doubled.
-hiring_sergeant,Hiring Sergeant,"When you Hire a unit, you get 2 copies instead of 1."
+hiring_sergeant,Hiring Sergeant,Hire can pick a 3-cost unit.
 fletchers_guild,Fletchers' Guild,Archers cost 1 gold less in the shop (never less than 1 gold).
 haggler,Haggler,"Rerolls cost 1 gold, but the shop shows 4 units instead of 5."
+rank_and_file,Rank and File,"Each different 1-cost unit on your field gives your units +2% health (max +10%)."
+crest,Crest,Pick a trait with 4+ units. It gets +1 every night and never rolls as a Night Effect.
+iron_wall,Iron Wall,Your front row takes 10% less damage.

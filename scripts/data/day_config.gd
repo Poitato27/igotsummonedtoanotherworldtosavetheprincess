@@ -16,6 +16,8 @@ extends Resource
 ## War Chest (GDD §3): at Start Night on days 1-3 you carry at most this much gold; the rest waits in the
 ## castle coffers until the next dawn. 0 = off. war_chest_day4: the cap also on day 4.
 @export var war_chest: int = 25
+## A relic pick with no relic that can show gives this much gold instead (GDD §4).
+@export var empty_relic_gold: int = 5
 @export var war_chest_day4: bool = false
 @export var scout_price: int = 4
 @export var hang_out_prices: PackedInt32Array = PackedInt32Array([3, 5])

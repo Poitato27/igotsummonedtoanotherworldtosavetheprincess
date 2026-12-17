@@ -19,6 +19,29 @@ Jorn (17 Dec): no fine-tuning in G3. Build the systems, run quick sanity sims on
 Sanity sim (B2, run 3, Castle Works off, 1,000 runs, `data/p1_run3.csv`): run wins 53.3%, fights 83.4%,
 bosses beaten 60.2%, D37 4.1%. Nothing broken.
 
+## Part 2: relics, last night's units, Bounty pennant
+
+- **Relics for 1.0 (11)**: Rank and File replaces Whetstones as a run-1 relic (Whetstones stays in data, `enabled = false`).
+  New: Crest (*buy*, two-step pick like War Drums: a trait with 4+ units in your 20 gets +1 every night and never
+  rolls as a Night Effect), Field Medic (a Cleric's first heal cast in a fight ×2), Iron Wall (front row takes 10%
+  less damage). Battle Standard's highest-cost unit gets +10% more health (ties: first hex). All % relics stay
+  inside the +30% limit. Relics 9-11 cost 15 Unlock Points each (tree: Castle Works 440 + relics 105 + perks 100).
+- **Relic offer (from run 2)**: 1 *buy* relic (Hiring Sergeant, Fletchers' Guild, Crest) if one can show, then fresh
+  relics with max 1 of relics 1-4 while 2+ relics 5-11 can show, then relics 1-4, then passed relics
+  (`RunState.relics_passed`, saved). Fewer than the offer size: shows all that can. None: +5 gold
+  ("No new relic tonight", `DayConfig.empty_relic_gold`), on the night-end banner and the "Run saved" card.
+- **Last night's units**: the first shop of nights 2-4 swaps slots 4-5 for 2 units from last night's final field
+  (no partner, copies left, shop odds above 0). Own random stream (`RngStreams.Stream.LAST_NIGHT`), so slots 1-3
+  never move. Cards wear a linen "Back" tag.
+- **Bounty pennant**: "Bounty · off / on" under the castle shield in the big fight's prep (run 4+, nights 1-3).
+  Up from the front row reaches it, and it is a 4th stop in the zone cycle on that prep; A or a click flips it.
+  The old B toggle on the result banner is gone.
+
+Sanity sims (B2, 1,000 runs each, `data/p2_*.csv`): run 3 with Castle Works off: run wins 56.3%, fights 83.0%,
+bosses 61.0%, D37 4.8%. Run 5, full meta (all Castle Works + relics 5-11) with Bounty at castle 25+: run wins
+91.7%, bosses 68.7%. Nothing broken. Note for the tuning pass after Jorn plays: full meta on Normal is now above
+the 75-85% target (G1 was 80.2% without relics 9-11 and Bounty), so higher levels carry the challenge.
+
 ## Playable slice: painted look
 
 Jorn's playtest bar: painted field, Heraldry UI, tutorial. This part puts the mock art (branch `visual/concept-look`)

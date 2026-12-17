@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/relic_data.gd" id="1_rel"]
+
+[resource]
+script = ExtResource("1_rel")
+id = &"rank_and_file"
+display_name = "Rank and File"
+kind = 7
+stat = 1
+value = 20
+max_value = 100
+icon = "trait_royal_guard"

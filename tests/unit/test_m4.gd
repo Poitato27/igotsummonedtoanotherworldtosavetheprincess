@@ -129,6 +129,31 @@ func test_no_retry_when_turned_off_or_not_night_4() -> void:
 	assert_true(n2.is_over(), "only the final boss can be retried")
 
 
+func test_bounty_pennant_is_a_prep_stop() -> void:
+	var o: NightOptions = _opts(1, 33)
+	o.bounty_allowed = true
+	var ns := NightState.new(K.run1(), o)
+	var pb := PrepBoard.new(ns)
+	pb.cycle_zone(true)
+	pb.cycle_zone(true)
+	pb.cycle_zone(true)
+	assert_ne(pb.zone, PrepBoard.Zone.BOUNTY, "no Bounty stop before the big fight")
+	_to_big_fight(ns)
+	pb = PrepBoard.new(ns)
+	pb.zone = PrepBoard.Zone.BOARD
+	pb.hex_cursor = Hex.index(Vector2i(3, Hex.PLAYER_FIRST_ROW))
+	pb.move_cursor(Hex.Dir.NE)
+	assert_eq(pb.zone, PrepBoard.Zone.BOUNTY, "up from the front row reaches the pennant")
+	assert_true(pb.confirm())
+	assert_true(ns.bounty, "A flips it")
+	pb.move_cursor(Hex.Dir.SE)
+	assert_eq(pb.zone, PrepBoard.Zone.BOARD)
+	pb.zone = PrepBoard.Zone.SHOP
+	for i: int in 3:
+		pb.cycle_zone(true)
+	assert_eq(pb.zone, PrepBoard.Zone.BOUNTY, "shop -> bench -> field -> Bounty")
+
+
 func test_bounty_rules() -> void:
 	var o: NightOptions = _opts(1, 33)
 	var ns := NightState.new(K.run1(), o)
@@ -240,13 +265,13 @@ func test_hiring_sergeant_lets_hire_pick_a_3_cost() -> void:
 
 func test_eight_relics_and_two_change_what_you_buy() -> void:
 	var dc: DayContent = _day()
-	assert_eq(dc.relics.size(), 8)
+	assert_eq(dc.relics.size(), 12, "11 for 1.0 + Whetstones (off)")
 	var buy: int = 0
 	for r: RelicData in dc.relics:
-		if r.kind == RelicData.Kind.HIRING_SERGEANT or r.kind == RelicData.Kind.TRAIT_DISCOUNT:
+		if r.buy:
 			buy += 1
 		assert_false(r.card_text().is_empty(), String(r.id))
-	assert_eq(buy, 2, "GDD D16: 2 of the first 8 change what you buy")
+	assert_eq(buy, 3, "GDD D16: Hiring Sergeant, Fletchers' Guild, Crest change what you buy")
 
 
 func test_run_is_won_only_by_beating_the_final_boss() -> void:

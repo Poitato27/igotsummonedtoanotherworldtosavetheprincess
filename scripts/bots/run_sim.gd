@@ -179,7 +179,7 @@ enum DayPlan { NOTHING, HEAL, HIRE, TREASURY, BARRACKS, BUILDINGS, SMART, ROMANC
 
 const PLAN_NAMES: PackedStringArray = ["nothing", "heal", "hire", "treasury", "barracks", "buildings", "smart", "romance"]
 ## B2's fixed relic list, best first (GDD §8c: picks relics from a fixed list).
-const RELIC_ORDER: Array[StringName] = [&"whetstones", &"battle_standard", &"war_drums", &"old_comrades", &"mana_crystals", &"fletchers_guild", &"hiring_sergeant", &"old_bell"]
+const RELIC_ORDER: Array[StringName] = [&"battle_standard", &"crest", &"war_drums", &"iron_wall", &"rank_and_file", &"old_comrades", &"mana_crystals", &"field_medic", &"fletchers_guild", &"hiring_sergeant", &"old_bell"]
 
 
 ## One day with a plan. Returns tonight's options (the day's buys are made).

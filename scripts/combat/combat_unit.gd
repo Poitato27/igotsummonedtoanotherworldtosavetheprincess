@@ -48,6 +48,10 @@ var ally_cut_pm: int = 0
 var ally_cut_trait: StringName = &""
 ## Heals and shields this unit casts (per mille).
 var heal_pm: int = 1000
+## Iron Wall: damage taken per mille.
+var taken_pm: int = 1000
+## Field Medic: the first heal cast × this; set to 1 once used.
+var first_heal_x: int = 1
 ## Order of the Flame: attacks burn the target (per mille of attack, per second) for burn_ticks.
 var burn_on_hit_pm: int = 0
 var burn_ticks: int = 0

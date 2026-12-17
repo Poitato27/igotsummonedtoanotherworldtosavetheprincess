@@ -37,7 +37,7 @@ func test_points_formula() -> void:
 
 func test_unlock_list_and_prices() -> void:
 	assert_eq(meta.castle_works.size(), 4, "Walls, Reserve, Tithe, Drill Yard")
-	assert_eq(meta.unlocks.size(), 8, "relics 5-8 and 4 perks")
+	assert_eq(meta.unlocks.size(), 11, "relics 5-11 and 4 perks")
 	var ids: Dictionary[StringName, bool] = {}
 	for u: UnlockData in meta.unlocks:
 		assert_false(ids.has(u.id), "unique id %s" % u.id)
@@ -51,7 +51,7 @@ func test_unlock_list_and_prices() -> void:
 	assert_eq(meta.work(&"tithe").prices, PackedInt32Array([30, 50]))
 	assert_eq(meta.work(&"drill_yard").prices, PackedInt32Array([90, 130]))
 	# 440 Castle Works + 4 relics x 15 + 4 perks x 25 (relics 9-11 add 45 more when they are built).
-	assert_eq(meta.total_price(), 440 + 60 + 100)
+	assert_eq(meta.total_price(), 440 + 105 + 100)
 	assert_eq(meta.free_after_run_1.size(), 0, "no units are given or bought")
 
 

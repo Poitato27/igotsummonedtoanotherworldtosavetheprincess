@@ -391,6 +391,8 @@ func test_run_1_relic_pick_is_1_of_2_from_the_simplest() -> void:
 	r2.offer_relics()
 	assert_eq(r2.relic_choices.size(), 3, "later runs: 1 of 3")
 	assert_true(r2.pick_relic(r2.relic_choices[0]))
+	if r2.relics.is_empty():   # War Drums / Crest: the trait step
+		assert_true(r2.pick_relic(r2.relic_choices[0]))
 	r2.offer_relics()
 	assert_false(r2.relic_choices.has(r2.relics[0]), "never a relic you have")
 
@@ -402,7 +404,16 @@ func test_relics_change_the_night() -> void:
 	var ns := NightState.new(cs, NightOptions.from_dict(o.to_dict()))
 	var pl: Array[UnitPlacement] = ns.placements()
 	assert_false(pl.is_empty())
-	assert_eq(pl[0].bonus(Stat.Kind.HEALTH), 100, "Battle Standard +10% health")
+	var top: int = 0
+	for p: UnitPlacement in pl:
+		top = maxi(top, p.data.cost)
+	var extra: int = 0
+	for p: UnitPlacement in pl:
+		var want: int = 100
+		if p.data.cost == top and extra == 0:
+			want = 200
+			extra += 1
+		assert_eq(p.bonus(Stat.Kind.HEALTH), want, "Battle Standard +10% health, +10% more on the highest-cost unit")
 	assert_eq(pl[0].bonus(Stat.Kind.ATTACK), 100, "Whetstones +10% attack")
 	assert_gte(pl[0].start_mana, 10, "Mana Crystals +10 mana")
 	var lost := FightResult.new()

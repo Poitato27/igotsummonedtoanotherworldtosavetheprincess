@@ -192,3 +192,192 @@ func test_waves_mark_elites_x2_but_not_on_run_1_night_1() -> void:
 	w = WaveGenerator.generate(cs, 1, 6, 5, inputs, WaveGenerator.FightKind.ELITE, 1)
 	for p: UnitPlacement in w:
 		assert_eq(p.rule_x, 1)
+
+
+# ---------------------------------------------------------------- G3 part 2: relics
+
+func _run2(open_all: bool = true) -> RunState:
+	var p := Profile.new()
+	p.runs_started = 2
+	var r: RunState = RunState.start(cs, dc, p, &"knight_commander", 777)
+	if open_all:
+		r.closed = PackedStringArray()
+	return r
+
+
+func test_offer_from_run_2_has_a_buy_relic_and_never_a_held_one() -> void:
+	for seed: int in 20:
+		var r: RunState = _run2()
+		r.run_seed = 1000 + seed
+		r.relics.assign([&"battle_standard"])
+		r.offer_relics()
+		assert_eq(r.relic_choices.size(), 3)
+		var buys: int = 0
+		var simple: int = 0
+		for c: StringName in r.relic_choices:
+			var rel: RelicData = dc.relic(c)
+			assert_true(rel.enabled, String(c))
+			assert_ne(c, &"battle_standard", "never a held relic")
+			buys += 1 if rel.buy else 0
+			simple += 1 if rel.run_1 else 0
+		assert_gte(buys, 1, "a buy relic in every offer from run 2")
+		assert_lte(simple, 1, "at most 1 of relics 1-4 while 2+ relics 5-11 are open")
+
+
+func test_passed_relics_come_back_only_to_fill() -> void:
+	var r: RunState = _run2()
+	r.offer_relics()
+	var first: Array[StringName] = r.relic_choices.duplicate()
+	var pick: StringName = first[0]
+	r.pick_relic(pick)
+	if not r.relic_choices.is_empty():
+		r.pick_relic(r.relic_choices[0])
+	for c: StringName in first:
+		if c != pick:
+			assert_true(r.relics_passed.has(c), "%s counts as passed" % c)
+	r.offer_relics()
+	for c: StringName in r.relic_choices:
+		assert_false(r.relics_passed.has(c), "fresh relics fill the offer first")
+
+
+func test_empty_relic_pick_gives_5_gold() -> void:
+	var r: RunState = _run2()
+	for rel: RelicData in dc.relics:
+		r.relics.append(rel.id)
+	var before: int = r.gold
+	r.offer_relics()
+	assert_true(r.relic_choices.is_empty())
+	assert_true(r.relic_gold_note)
+	assert_eq(r.gold, before + 5, "No new relic tonight: +5 gold")
+
+
+func test_fewer_relics_than_the_offer_shows_all_that_can() -> void:
+	var r: RunState = _run2()
+	for rel: RelicData in dc.relics:
+		if rel.id != &"old_bell" and rel.id != &"iron_wall":
+			r.relics.append(rel.id)
+	r.offer_relics()
+	assert_eq(r.relic_choices.size(), 2)
+
+
+func test_crest_is_picked_with_a_trait_and_blocks_its_night_effect() -> void:
+	var r: RunState = _run2()
+	r.relic_choices.assign([&"crest", &"old_bell", &"iron_wall"])
+	assert_true(r.pick_relic(&"crest"))
+	assert_false(r.relic_choices.is_empty(), "then pick a trait")
+	for c: StringName in r.relic_choices:
+		var tid: StringName = RelicData.choice_trait(c)
+		var n: int = 0
+		for u: UnitData in r.unit_pool():
+			n += 1 if u.has_trait(tid) else 0
+		assert_gte(n, 4, "Crest traits have 4+ units")
+	var choice: StringName = r.relic_choices[0]
+	assert_true(r.pick_relic(choice))
+	assert_true(r.relics.has(&"crest"))
+	assert_eq(r.crest_trait, RelicData.choice_trait(choice))
+	r.night = 2
+	var o: NightOptions = r.night_options()
+	assert_eq(o.relic_crest_trait, r.crest_trait)
+	for e: NightEffectData in NightState.legal_night_effects(cs, o, null):
+		assert_ne(e.buff_trait, r.crest_trait, "Crest's trait never rolls as a Night Effect")
+	var ns := NightState.new(cs, NightOptions.from_dict(o.to_dict()))
+	assert_true(ns.buffs.has_trait_bonus(r.crest_trait), "+1 every night")
+
+
+func _night_with(relics: Array[StringName]) -> NightState:
+	var r: RunState = _run2()
+	r.relics.assign(relics)
+	return NightState.new(cs, NightOptions.from_dict(r.night_options().to_dict()))
+
+
+func test_iron_wall_and_field_medic_on_placements() -> void:
+	var ns: NightState = _night_with([&"iron_wall", &"field_medic"])
+	ns.board.clear()
+	var front := ns._new_unit(cs.unit_by_id(&"knight_commander"), 1)
+	ns._put(front, NightState.Zone.BOARD, K.h(2, Hex.PLAYER_FIRST_ROW))
+	var back := ns._new_unit(cs.unit_by_id(&"court_mage"), 1)
+	ns._put(back, NightState.Zone.BOARD, K.h(3, Hex.BACK_ROW))
+	for p: UnitPlacement in ns.placements():
+		if p.data.id == &"knight_commander":
+			assert_eq(p.taken_pm, 900, "front row takes 10% less")
+		else:
+			assert_eq(p.taken_pm, 1000, "back row: no Iron Wall")
+		assert_eq(p.first_heal_x, 2 if p.data.has_trait(&"cleric") else 1, "Field Medic: Clerics only")
+
+
+func test_iron_wall_cuts_damage_in_a_fight() -> void:
+	var hp_left: Array[int] = []
+	for taken: int in [1000, 900]:
+		var me := K.place(K.r1(&"knight_commander"), 2, Hex.PLAYER_FIRST_ROW)
+		me.taken_pm = taken
+		var foe := UnitPlacement.new(cs.enemy_templates[0], 1, K.h(2, 0))
+		var s := FightSetup.new()
+		s.config = cs.config
+		s.player = [me] as Array[UnitPlacement]
+		s.enemies = [foe] as Array[UnitPlacement]
+		s.rng_seed = 5
+		var sim := CombatSim.new(s)
+		for i: int in 200:
+			sim.step()
+		hp_left.append(sim.units[0].hp)
+	assert_gt(hp_left[1], hp_left[0], "Iron Wall keeps more health")
+
+
+func test_rank_and_file_counts_different_1_costs() -> void:
+	var ns: NightState = _night_with([&"rank_and_file"])
+	ns.board.clear()
+	var ones: Array[UnitData] = []
+	for u: UnitData in cs.units:
+		if u.cost == 1 and ones.size() < 3:
+			ones.append(u)
+	assert_eq(ones.size(), 3)
+	var col: int = 0
+	for d: UnitData in ones:
+		ns._put(ns._new_unit(d, 1), NightState.Zone.BOARD, K.h(col, Hex.PLAYER_FIRST_ROW))
+		col += 1
+	# A second copy of the same unit doesn't count again.
+	ns._put(ns._new_unit(ones[0], 1), NightState.Zone.BOARD, K.h(col, Hex.PLAYER_FIRST_ROW))
+	for p: UnitPlacement in ns.placements():
+		assert_eq(p.bonus(Stat.Kind.HEALTH), 60, "3 different 1-costs: +6% health")
+
+
+# ---------------------------------------------------------------- G3 part 2: last night's units
+
+func _night2_shop(back: PackedStringArray) -> NightState:
+	var r: RunState = _run2()
+	r.night = 2
+	r.back_units = back
+	return NightState.new(cs, NightOptions.from_dict(r.night_options().to_dict()))
+
+
+func test_last_nights_units_fill_slots_4_and_5_only() -> void:
+	var plain: NightState = _night2_shop(PackedStringArray())
+	var back := PackedStringArray()
+	for u: UnitData in plain.tonight:
+		if u.cost <= 2 and back.size() < 4:
+			back.append(String(u.id))
+	back.append("knight_commander")   # the partner never comes back this way
+	var ns: NightState = _night2_shop(back)
+	for i: int in 3:
+		assert_eq(ns.shop[i], plain.shop[i], "slots 1-3 keep the shop stream's roll")
+		assert_false(ns.shop_back[i])
+	for i: int in [3, 4]:
+		assert_true(ns.shop_back[i], "slot %d is one of last night's units" % (i + 1))
+		assert_true(back.has(String(ns.shop[i].id)))
+		assert_ne(ns.shop[i].id, &"knight_commander")
+	assert_ne(ns.shop[3], ns.shop[4], "2 different units")
+
+
+func test_last_nights_units_need_shop_odds_and_skip_night_1() -> void:
+	var r: RunState = _run2()
+	r.back_units = PackedStringArray(["court_mage"])
+	var n1 := NightState.new(cs, NightOptions.from_dict(r.night_options().to_dict()))
+	for b: bool in n1.shop_back:
+		assert_false(b, "night 1 has no last night")
+	var ns: NightState = _night2_shop(PackedStringArray(["royal_champion"]))
+	var cost: int = cs.unit_by_id(&"royal_champion").cost
+	if ns.odds(ns.level())[cost - 1] <= 0:
+		for b: bool in ns.shop_back:
+			assert_false(b, "no odds for its cost at this level: it doesn't come back")
+	else:
+		pass_test("royal_champion has odds at this level")

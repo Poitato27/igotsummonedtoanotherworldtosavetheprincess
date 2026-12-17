@@ -42,6 +42,14 @@ var relics: Array[StringName] = []
 var relic_choices: Array[StringName] = []
 ## Extra relic picks waiting (a Bounty win: pick 1 of 2 after the normal pick).
 var extra_relic_picks: int = 0
+## Relics offered and not taken this run: they come back only to fill an offer (GDD §4).
+var relics_passed: Array[StringName] = []
+## The last pick had no relic to show and gave gold instead (card "No new relic tonight").
+var relic_gold_note: bool = false
+## Last night's final field (no partner): 2 come back in the next night's first shop.
+var back_units: PackedStringArray = PackedStringArray()
+## Crest's trait.
+var crest_trait: StringName = &""
 ## Old Comrades: last night's top trait. War Drums: the picked trait.
 var comrade_trait: StringName = &""
 var war_drums_trait: StringName = &""
@@ -281,6 +289,8 @@ func night_options() -> NightOptions:
 	var pu: UnitData = content.unit_by_id(partner)
 	if has_perk(StartingPerkData.Kind.SWORN_SHIELD) and pu != null:
 		o.partner_2star_night = maxi(1, pu.partner_2star_night - starting_perk.value)
+	if night >= 2:
+		o.back_units = back_units.duplicate()
 	for id: StringName in relics:
 		var r: RelicData = day_content.relic(id)
 		if r == null:
@@ -289,6 +299,16 @@ func night_options() -> NightOptions:
 		match r.kind:
 			RelicData.Kind.STAT_ALL:
 				o.relic_stats[int(r.stat)] = int(o.relic_stats.get(int(r.stat), 0)) + r.value
+				o.relic_top_pm += r.top_value
+			RelicData.Kind.RANK_AND_FILE:
+				o.relic_rank_pm = r.value
+				o.relic_rank_max = r.max_value
+			RelicData.Kind.CREST:
+				o.relic_crest_trait = crest_trait
+			RelicData.Kind.FIELD_MEDIC:
+				o.relic_heal_x = maxi(1, r.value)
+			RelicData.Kind.IRON_WALL:
+				o.relic_front_cut_pm = r.value
 			RelicData.Kind.START_MANA:
 				o.relic_start_mana += r.value
 			RelicData.Kind.LESS_CASTLE_DAMAGE:
@@ -368,10 +388,13 @@ func pick_perk(id: StringName) -> bool:
 
 # ================================================================ relics
 
-## At the end of nights 1-3: pick 1 of 3 (run 1: 1 of 2 from the 4 simplest). Never one you have.
-## `extra` = the Bounty pick: 1 of 2, from a new draw.
+## At the end of nights 1-3: pick 1 of 3 (run 1: 1 of 2 from the 4 simplest). `extra` = the Bounty pick: 1 of 2.
+## From run 2 the offer is built in order (GDD §4): (1) 1 *buy* relic; (2) the rest from relics you have not
+## passed this run, at most 1 of relics 1-4 while 2+ unheld relics 5-11 are open; (3) fill from relics 1-4,
+## then from passed relics. Held relics never show. None at all: the pick gives +5 gold instead.
 func offer_relics(extra: bool = false) -> void:
 	relic_choices.clear()
+	relic_gold_note = false
 	var pool: Array[RelicData] = []
 	for r: RelicData in day_content.relics:
 		if r.enabled and is_open(r.id) and not relics.has(r.id) and (r.run_1 or effective_run() >= 2):
@@ -380,31 +403,112 @@ func offer_relics(extra: bool = false) -> void:
 	if not extra and has_perk(StartingPerkData.Kind.MORE_RELIC_CHOICES):
 		n += starting_perk.value
 	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.RELICS, night, 0, 1 if extra else 0)
-	while relic_choices.size() < n and not pool.is_empty():
-		var k: int = rng.bounded(pool.size())
-		relic_choices.append(pool[k].id)
-		pool.remove_at(k)
+	if pool.is_empty():
+		relic_gold_note = true
+		_gold("empty relic pick", dcfg.empty_relic_gold, "night end")
+		_next_relic_pick()
+		return
+	if effective_run() <= 1:
+		while relic_choices.size() < n and not pool.is_empty():
+			var k: int = rng.bounded(pool.size())
+			relic_choices.append(pool[k].id)
+			pool.remove_at(k)
+		return
+	var fresh: Array[RelicData] = []
+	var passed: Array[RelicData] = []
+	var later_open: int = 0
+	for r: RelicData in pool:
+		(passed if relics_passed.has(r.id) else fresh).append(r)
+		if not r.run_1:
+			later_open += 1
+	# (1) one *buy* relic.
+	var buys: Array[RelicData] = fresh.filter(func(r: RelicData) -> bool: return r.buy)
+	if not buys.is_empty():
+		var b: RelicData = buys[rng.bounded(buys.size())]
+		relic_choices.append(b.id)
+		fresh.erase(b)
+	# (2) the rest from fresh relics, max 1 of relics 1-4 while 2+ relics 5-11 can show.
+	var cap_simple: int = 1 if later_open >= 2 else n
+	var simple: int = 0
+	var held_back: Array[RelicData] = []
+	while relic_choices.size() < n and not fresh.is_empty():
+		var k: int = rng.bounded(fresh.size())
+		var r: RelicData = fresh[k]
+		fresh.remove_at(k)
+		if r.run_1 and simple >= cap_simple:
+			held_back.append(r)
+			continue
+		if r.run_1:
+			simple += 1
+		relic_choices.append(r.id)
+	# (3) fill from relics 1-4, then from passed relics.
+	for src: Array[RelicData] in [held_back, passed]:
+		while relic_choices.size() < n and not src.is_empty():
+			var k: int = rng.bounded(src.size())
+			relic_choices.append(src[k].id)
+			src.remove_at(k)
 
 
 func pick_relic(id: StringName) -> bool:
 	if not relic_choices.has(id):
 		return false
-	var r: RelicData = day_content.relic(id)
-	# War Drums: first the relic, then a trait (the choices become "war_drums:<trait>").
-	if r != null and r.kind == RelicData.Kind.WAR_DRUMS and RelicData.choice_trait(id) == &"":
+	var r: RelicData = day_content.relic(RelicData.base_id(id))
+	# War Drums and Crest: first the relic, then a trait (the choices become "<relic>:<trait>").
+	if r != null and r.picks_trait() and RelicData.choice_trait(id) == &"":
+		for c: StringName in relic_choices:
+			if c != id and not relics_passed.has(c):
+				relics_passed.append(c)
 		relic_choices.clear()
-		for t: TraitData in content.traits:
-			if t.main_stat != Stat.Kind.NONE and TonightsUnits.active_traits(content.units).has(t.id):
-				relic_choices.append(StringName("%s%s%s" % [r.id, RelicData.TRAIT_SEP, t.id]))
+		for t: TraitData in crest_traits() if r.kind == RelicData.Kind.CREST else war_drums_traits():
+			relic_choices.append(StringName("%s%s%s" % [r.id, RelicData.TRAIT_SEP, t.id]))
 		return true
 	if r != null and r.kind == RelicData.Kind.WAR_DRUMS:
 		war_drums_trait = RelicData.choice_trait(id)
+	if r != null and r.kind == RelicData.Kind.CREST:
+		crest_trait = RelicData.choice_trait(id)
+	for c: StringName in relic_choices:
+		var b: StringName = RelicData.base_id(c)
+		if b != RelicData.base_id(id) and not relics_passed.has(b):
+			relics_passed.append(b)
 	relics.append(RelicData.base_id(id))
 	relic_choices.clear()
+	_next_relic_pick()
+	return true
+
+
+## Take the +5 gold card of an empty pick ("No new relic tonight").
+func take_relic_gold() -> void:
+	relic_gold_note = false
+	_next_relic_pick()
+
+
+func _next_relic_pick() -> void:
 	if extra_relic_picks > 0:
 		extra_relic_picks -= 1
 		offer_relics(true)
-	return true
+
+
+## War Drums: traits with a main stat in your company.
+func war_drums_traits() -> Array[TraitData]:
+	var out: Array[TraitData] = []
+	for t: TraitData in content.traits:
+		if t.main_stat != Stat.Kind.NONE and TonightsUnits.active_traits(content.units).has(t.id):
+			out.append(t)
+	return out
+
+
+## Crest: traits with 4+ units in your company (GDD §4).
+func crest_traits() -> Array[TraitData]:
+	var out: Array[TraitData] = []
+	var company: Array[UnitData] = unit_pool()
+	for t: TraitData in content.traits:
+		var c: int = 0
+		for u: UnitData in company:
+			if u.has_trait(t.id):
+				c += 1
+		if c >= 4:
+			out.append(t)
+	return out
 
 
 # ================================================================ bonds
@@ -477,6 +581,7 @@ func finish_night(ns: NightState) -> void:
 		if ns.results[i].won():
 			fights_won += 1
 	comrade_trait = ns.last_fight_top_trait()
+	back_units = ns.last_fight_units()
 	if ns.boss_beaten:
 		bosses_beaten += 1
 	if ns.opts.leader_taunt != &"" and ns.boss != null and ns.results.size() >= ns.fights:
@@ -662,6 +767,7 @@ func to_dict() -> Dictionary:
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
 		"bosses_beaten": bosses_beaten,
 		"extra_relic_picks": extra_relic_picks, "comrade_trait": String(comrade_trait), "war_drums_trait": String(war_drums_trait),
+		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units),
 		"won": won, "night_opts": night_opts, "dawn_state": dawn_state, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
 		"starting_perk": String(starting_perk.id) if starting_perk != null else "",
 	}
@@ -712,6 +818,10 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.won = bool(d.get("won", false))
 	r.bosses_beaten = int(d.get("bosses_beaten", 0))
 	r.extra_relic_picks = int(d.get("extra_relic_picks", 0))
+	r.relics_passed = _aa(d.get("relics_passed", []))
+	r.relic_gold_note = bool(d.get("relic_gold_note", false))
+	r.crest_trait = StringName(str(d.get("crest_trait", "")))
+	r.back_units = PackedStringArray(d.get("back_units", []))
 	r.comrade_trait = StringName(str(d.get("comrade_trait", "")))
 	r.war_drums_trait = StringName(str(d.get("war_drums_trait", "")))
 	r.night_opts = d.get("night_opts", {})

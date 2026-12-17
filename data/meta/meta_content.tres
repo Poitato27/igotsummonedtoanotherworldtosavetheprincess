@@ -8,6 +8,9 @@
 [ext_resource type="Resource" path="res://data/meta/unlocks/war_drums.tres" id="u1"]
 [ext_resource type="Resource" path="res://data/meta/unlocks/hiring_sergeant.tres" id="u2"]
 [ext_resource type="Resource" path="res://data/meta/unlocks/fletchers_guild.tres" id="u3"]
+[ext_resource type="Resource" path="res://data/meta/unlocks/crest.tres" id="u8"]
+[ext_resource type="Resource" path="res://data/meta/unlocks/field_medic.tres" id="u9"]
+[ext_resource type="Resource" path="res://data/meta/unlocks/iron_wall.tres" id="u10"]
 [ext_resource type="Resource" path="res://data/meta/unlocks/veteran.tres" id="u4"]
 [ext_resource type="Resource" path="res://data/meta/unlocks/tactician.tres" id="u5"]
 [ext_resource type="Resource" path="res://data/meta/unlocks/master_builder.tres" id="u6"]
@@ -27,5 +30,5 @@
 [resource]
 script = ExtResource("1_meta")
 castle_works = Array[ExtResource("4_cw")]([ExtResource("w0"), ExtResource("w1"), ExtResource("w2"), ExtResource("w3")])
-unlocks = Array[ExtResource("2_unl")]([ExtResource("u0"), ExtResource("u1"), ExtResource("u2"), ExtResource("u3"), ExtResource("u4"), ExtResource("u5"), ExtResource("u6"), ExtResource("u7")])
+unlocks = Array[ExtResource("2_unl")]([ExtResource("u0"), ExtResource("u1"), ExtResource("u2"), ExtResource("u3"), ExtResource("u8"), ExtResource("u9"), ExtResource("u10"), ExtResource("u4"), ExtResource("u5"), ExtResource("u6"), ExtResource("u7")])
 starting_perks = Array[ExtResource("3_sp")]([ExtResource("p0"), ExtResource("p1"), ExtResource("p2"), ExtResource("p3"), ExtResource("p4"), ExtResource("p5"), ExtResource("p6")])

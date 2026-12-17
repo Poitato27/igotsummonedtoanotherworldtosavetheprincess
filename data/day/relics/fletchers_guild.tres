@@ -10,4 +10,5 @@ kind = 6
 value = 1
 trait_id = &"archer"
 run_1 = false
+buy = true
 icon = "trait_archer"

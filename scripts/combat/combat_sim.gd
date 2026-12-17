@@ -213,6 +213,8 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 		u.dodge_pm = clampi(u.dodge_pm + p.bonus(Stat.Kind.DODGE), 0, cfg.max_chance_pm)
 	if u.crit_pm > 0:
 		u.crit_pm = clampi(u.crit_pm + p.bonus(Stat.Kind.CRIT), 0, cfg.max_chance_pm)
+	u.taken_pm = p.taken_pm
+	u.first_heal_x = p.first_heal_x
 	u.guard_below_pm = p.guard_below_pm
 	u.guard_cut_pm = p.guard_cut_pm
 	u.guard_ticks = p.guard_ticks
@@ -635,6 +637,10 @@ func _apply_casts() -> void:
 		var targets: PackedInt32Array = c[1]
 		var e: EffectData = c[2]
 		var value: int = FixedMath.apply_pm(e.value, caster.ability_pm)
+		var heal_x: int = 1
+		if e.kind == EffectData.Kind.HEAL and caster.first_heal_x > 1:
+			heal_x = caster.first_heal_x
+			caster.first_heal_x = 1
 		for tid: int in targets:
 			var t: CombatUnit = units[tid]
 			if not t.alive:
@@ -644,7 +650,7 @@ func _apply_casts() -> void:
 					_hit(caster.id, tid, _damage_now(value), false, true)
 				EffectData.Kind.HEAL:
 					var before: int = t.hp
-					t.hp = mini(t.max_hp, t.hp + FixedMath.apply_pm(value, caster.heal_pm))
+					t.hp = mini(t.max_hp, t.hp + FixedMath.apply_pm(value, caster.heal_pm) * heal_x)
 					if _record:
 						_log(Ev.HEAL, tid, t.hp - before, 0)
 				EffectData.Kind.SHIELD:
@@ -713,6 +719,8 @@ func _apply_hits() -> void:
 			dmg = FixedMath.apply_pm(dmg, 1000 - t.ally_cut_pm)
 		if t.guard_until >= tick:
 			dmg = FixedMath.apply_pm(dmg, 1000 - t.guard_cut_pm)
+		if t.taken_pm != 1000:
+			dmg = FixedMath.apply_pm(dmg, t.taken_pm)
 		if t.shield > 0:
 			if t.shield_until < tick:
 				t.shield = 0

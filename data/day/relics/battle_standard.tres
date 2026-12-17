@@ -9,4 +9,5 @@ display_name = "Battle Standard"
 kind = 0
 stat = 1
 value = 100
+top_value = 100
 icon = "heart"
