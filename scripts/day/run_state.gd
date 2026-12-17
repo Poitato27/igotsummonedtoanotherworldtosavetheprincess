@@ -46,6 +46,21 @@ var extra_relic_picks: int = 0
 var relics_passed: Array[StringName] = []
 ## The last pick had no relic to show and gave gold instead (card "No new relic tonight").
 var relic_gold_note: bool = false
+## Assist (GDD §6, instead of an easy mode): extra castle health, enemy strength (per mille, one more
+## multiply after difficulty), retry a lost night (0 off, 1 once a run, 2 every night). Any of them on =
+## an assisted run (points ×1.0, no Best win, no level). `easy` mirrors assisted() for old callers.
+enum Retry { OFF, ONCE, EVERY_NIGHT }
+var assist_castle: int = 0
+var assist_enemy_pm: int = 1000
+var assist_retry: int = Retry.OFF
+var assist_retries_used: int = 0
+## The run as it was at the last Start Night (for the Assist night retry). Not inside itself.
+var dawn_save: Dictionary = {}
+## The castle just fell and Assist put the run back to that night's start.
+var night_retried: bool = false
+## Her asks this run (AskRules.Ask, in order) and how many were done.
+var asks_used: Array[int] = []
+var asks_done: int = 0
 ## Castle Works turned off at run start ("Castle Works: Off"): a win gets the "Bare" mark.
 var bare: bool = false
 ## Last night's final field (no partner): 2 come back in the next night's first shop.
@@ -285,6 +300,8 @@ func night_options() -> NightOptions:
 	o.unlocked_units = open_units()
 	o.market_free_reroll = market_on()
 	MetaRules.night_rules(meta_content(), difficulty, o)
+	if assist_enemy_pm != 1000:
+		o.difficulty_pm = FixedMath.apply_pm_round(o.difficulty_pm, assist_enemy_pm)
 	if not works.is_empty():
 		o.drill_yard_pm = work_total(meta_content(), CastleWorkData.Effect.DRILL_YARD)
 	o.level_up_half = has_perk(StartingPerkData.Kind.CHEAP_LEVEL_UP)
@@ -293,6 +310,8 @@ func night_options() -> NightOptions:
 		o.partner_2star_night = maxi(1, pu.partner_2star_night - starting_perk.value)
 	if night >= 2:
 		o.back_units = back_units.duplicate()
+	if effective_run() >= features().asks_from:
+		o.ask = AskRules.roll(run_seed, night, asks_used, content.unit_by_id(partner), unit_pool())
 	for id: StringName in relics:
 		var r: RelicData = day_content.relic(id)
 		if r == null:
@@ -562,6 +581,62 @@ func bond_fills_step(u: UnitData, want: int) -> bool:
 	return _stage(u, bond_total(u.id) + add) > _stage(u, bond_total(u.id))
 
 
+# ================================================================ Assist
+
+## Story: castle +40, enemies 70%, retry once. Story+: castle +40, enemies 55%, retry every night.
+const STORY: Array[int] = [40, 700, Retry.ONCE]
+const STORY_PLUS: Array[int] = [40, 550, Retry.EVERY_NIGHT]
+
+
+func assisted() -> bool:
+	return assist_castle > 0 or assist_enemy_pm != 1000 or assist_retry != Retry.OFF
+
+
+## Sets Assist (at run start or at a dawn). The castle part moves max and current health by the change.
+## Assist can't mix with levels 1-5: any Assist puts the run on Normal.
+func set_assist(castle: int, enemy_pm: int, retry: int) -> void:
+	var add: int = castle - assist_castle
+	castle_max += add
+	castle_health = maxi(1, castle_health + add)
+	assist_castle = castle
+	assist_enemy_pm = enemy_pm
+	assist_retry = retry
+	easy = assisted()
+	if easy:
+		difficulty = 0
+
+
+## The castle fell tonight and Assist can play the night again from its start.
+func can_retry_night() -> bool:
+	if dawn_save.is_empty():
+		return false
+	match assist_retry:
+		Retry.ONCE:
+			return assist_retries_used == 0
+		Retry.EVERY_NIGHT:
+			return true
+	return false
+
+
+## Keeps the run as it is at Start Night (call right after DayState.start_night).
+func keep_dawn_save() -> void:
+	night_retried = false
+	var d: Dictionary = to_dict()
+	d.erase("dawn_save")
+	dawn_save = d
+
+
+## Puts the run back to the night's start (same gold, coffers, castle, bonds, Night Effect and waves).
+## Returns the restored run; the retry count carries on.
+func retry_night() -> RunState:
+	var used: int = assist_retries_used + 1
+	var back: RunState = RunState.from_dict(content, day_content, dawn_save)
+	back.assist_retries_used = used
+	back.dawn_save = dawn_save
+	back.night_retried = true
+	return back
+
+
 # ================================================================ night end
 
 ## After a night: take its gold, castle health, used lists and bond (+1 per win for units on the board at
@@ -597,6 +672,12 @@ func finish_night(ns: NightState) -> void:
 	var gains: Dictionary[StringName, int] = night_bond(ns, ns.results.size())
 	for id: StringName in gains:
 		add_bond(content.unit_by_id(id), gains[id], where)
+	# Her ask (GDD §7): +5 bond inside the cap.
+	if ns.opts.ask != 0:
+		asks_used.append(ns.opts.ask)
+		if ns.ask_done_fight >= 0:
+			asks_done += 1
+			add_bond(content.unit_by_id(partner), AskRules.BOND, where)
 	night_opts = {}
 	if ns.castle.is_fallen():
 		phase = Phase.OVER
@@ -628,7 +709,8 @@ func night_bond(ns: NightState, fights: int) -> Dictionary[StringName, int]:
 				continue
 			seen[raw] = true
 			var id := StringName(raw.trim_prefix("*"))
-			want[id] = want.get(id, 0) + (dcfg.partner_bond_per_win if raw.begins_with("*") else dcfg.bond_per_win)
+			var pw: int = dcfg.partner_bond_per_win if effective_run() < features().asks_from else dcfg.partner_bond_per_win_late
+			want[id] = want.get(id, 0) + (pw if raw.begins_with("*") else dcfg.bond_per_win)
 	var out: Dictionary[StringName, int] = {}
 	for id: StringName in want:
 		var u: UnitData = content.unit_by_id(id)
@@ -769,7 +851,9 @@ func to_dict() -> Dictionary:
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
 		"bosses_beaten": bosses_beaten,
 		"extra_relic_picks": extra_relic_picks, "comrade_trait": String(comrade_trait), "war_drums_trait": String(war_drums_trait),
-		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units), "bare": bare,
+		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units), "bare": bare, "asks_used": asks_used, "asks_done": asks_done,
+		"assist_castle": assist_castle, "assist_enemy_pm": assist_enemy_pm, "assist_retry": assist_retry,
+		"assist_retries_used": assist_retries_used, "dawn_save": dawn_save, "night_retried": night_retried,
 		"won": won, "night_opts": night_opts, "dawn_state": dawn_state, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
 		"starting_perk": String(starting_perk.id) if starting_perk != null else "",
 	}
@@ -825,6 +909,16 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.crest_trait = StringName(str(d.get("crest_trait", "")))
 	r.back_units = PackedStringArray(d.get("back_units", []))
 	r.bare = bool(d.get("bare", false))
+	r.asks_used.clear()
+	for a: Variant in d.get("asks_used", []):
+		r.asks_used.append(int(a))
+	r.asks_done = int(d.get("asks_done", 0))
+	r.assist_castle = int(d.get("assist_castle", 0))
+	r.assist_enemy_pm = int(d.get("assist_enemy_pm", 1000))
+	r.assist_retry = int(d.get("assist_retry", 0))
+	r.assist_retries_used = int(d.get("assist_retries_used", 0))
+	r.dawn_save = d.get("dawn_save", {})
+	r.night_retried = bool(d.get("night_retried", false))
 	r.comrade_trait = StringName(str(d.get("comrade_trait", "")))
 	r.war_drums_trait = StringName(str(d.get("war_drums_trait", "")))
 	r.night_opts = d.get("night_opts", {})

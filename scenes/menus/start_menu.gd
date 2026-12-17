@@ -21,6 +21,11 @@ var _perk: int = 0
 var _difficulty: int = 0
 var _difficulty_row: MenuList.Row
 var _partner_row: MenuList.Row
+## Assist (GDD §6): preset row + one row each. Index into ASSIST_CASTLE / ASSIST_ENEMY / retry.
+const ASSIST_CASTLE: Array[int] = [0, 20, 40]
+const ASSIST_ENEMY: Array[int] = [1000, 850, 700, 550]
+var _assist: Array[int] = [0, 0, 0]
+var _assist_rows: Array[MenuList.Row] = []
 ## Run-start toggle "Castle Works: All / Off" (GDD §6).
 var _works_on: bool = true
 var _perk_row: MenuList.Row
@@ -56,11 +61,16 @@ func _ready() -> void:
 	for p: StartingPerkData in _meta.starting_perks:
 		perks.append(p.display_name)
 	_perk_row = _menu.add_choice("Starting perk", perks, 0, func(i: int) -> void: _perk = i; _fix_perk(), "", func(i: int) -> bool: return not _perk_open(i))
+	_menu.add_choice("Assist", PackedStringArray(["Off", "Story", "Story+"]), 0, _assist_preset,
+		"Story: castle +40, enemies 70%, retry a lost night once. Story+: enemies 55%, retry every night.")
+	_assist_rows.append(_menu.add_choice("· Castle health", PackedStringArray(["+0", "+20", "+40"]), 0, func(i: int) -> void: _assist[0] = i; _fix_difficulty(), "Extra castle health (on top of Walls)."))
+	_assist_rows.append(_menu.add_choice("· Enemy strength", PackedStringArray(["100%", "85%", "70%", "55%"]), 0, func(i: int) -> void: _assist[1] = i; _fix_difficulty(), "How strong the enemies are."))
+	_assist_rows.append(_menu.add_choice("· Retry a lost night", PackedStringArray(["Off", "Once", "Every night"]), 0, func(i: int) -> void: _assist[2] = i; _fix_difficulty(), "When the castle falls, play that night again from its start."))
 	var levels := PackedStringArray(["Normal", "Easy"])
 	for i: int in range(1, _meta.max_difficulty + 1):
 		levels.append("Level %d" % i)
 	_difficulty_row = _menu.add_choice("Difficulty", levels, 0, func(i: int) -> void: _difficulty = i; _fix_difficulty(), "",
-		func(i: int) -> bool: return i >= 2 and i - 1 > MetaRules.max_open_difficulty(_meta, _profile, _partner_id()))
+		func(i: int) -> bool: return i == 1 or (i >= 2 and (_assisted() or i - 1 > MetaRules.max_open_difficulty(_meta, _profile, _partner_id()))))
 	_menu.add_choice("Castle Works", PackedStringArray(["All", "Off"]), 0, func(i: int) -> void: _works_on = i == 0,
 		"Off: play without your Castle Works. A win still counts at its level and gets a Bare mark.")
 	_menu.add_button("New run", _new_run, "4 nights with a day before each night (no day 1 on your first run). Uses the partner above.")
@@ -130,7 +140,22 @@ func _start() -> void:
 func _new_run() -> void:
 	var perk: StringName = _meta.starting_perks[_perk].id if _perk_open(_perk) else &""
 	var level: int = _difficulty - 1 if _difficulty >= 2 else 0
-	get_tree().change_scene_to_file(RunFlow.new_run(_partner_id(), _veteran, 0, perk, level, _difficulty == 1, _works_on))
+	if _assisted():
+		level = 0
+	var assist: Array[int] = [ASSIST_CASTLE[_assist[0]], ASSIST_ENEMY[_assist[1]], _assist[2]]
+	get_tree().change_scene_to_file(RunFlow.new_run(_partner_id(), _veteran, 0, perk, level, false, _works_on, assist))
+
+
+func _assisted() -> bool:
+	return _assist != [0, 0, 0]
+
+
+func _assist_preset(i: int) -> void:
+	var presets: Array = [[0, 0, 0], [2, 2, 1], [2, 3, 2]]
+	_assist.assign(presets[i])
+	for k: int in 3:
+		_assist_rows[k].index = _assist[k]
+	_fix_difficulty()
 
 
 func _partner_id() -> StringName:
@@ -160,7 +185,7 @@ static func difficulty_help(i: int, open_max: int) -> String:
 func _fix_difficulty() -> void:
 	var open_max: int = MetaRules.max_open_difficulty(_meta, _profile, _partner_id())
 	_partner_row.help = "She stays on your side every night. %s" % MetaRules.climb_line(_meta, _profile, _partner_id())
-	if _difficulty >= 2 and _difficulty - 1 > open_max:
+	if _difficulty == 1 or (_difficulty >= 2 and (_assisted() or _difficulty - 1 > open_max)):
 		_difficulty = 0
 	_difficulty_row.index = _difficulty
 	_difficulty_row.help = difficulty_help(_difficulty, open_max)

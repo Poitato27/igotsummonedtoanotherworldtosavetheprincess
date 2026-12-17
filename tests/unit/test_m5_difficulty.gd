@@ -34,7 +34,7 @@ func test_castle_health() -> void:
 	w.set_castle_works(meta, MetaRules.all_works(meta))
 	MetaRules.set_difficulty(meta, w, 2, false)
 	assert_eq(w.castle_max, 40 + 10 - 15)
-	assert_eq(_run(3, true).castle_max, 60, "Easy")
+	assert_eq(_run(3, true).castle_max, 80, "Easy = Story: castle +40")
 	assert_eq(_run(3, true).difficulty, 0, "Easy can't mix with levels")
 	# Fortified on top.
 	var r: RunState = _run(2)
@@ -164,11 +164,12 @@ func test_run_flow_caps_level_and_saves_it() -> void:
 	RunFlow.new_run(&"knight_commander", false, 777, &"", 3)
 	assert_eq(RunFlow.run.difficulty, 0, "no win yet: level 3 is not open")
 	RunFlow.new_run(&"knight_commander", false, 778, &"", 0, true)
-	assert_true(RunFlow.run.easy)
-	assert_eq(RunFlow.run.castle_max, 60)
+	assert_true(RunFlow.run.easy, "Easy = the Story Assist preset")
+	assert_eq(RunFlow.run.castle_max, 80, "Story: castle +40")
 	var r2: RunState = RunState.from_dict(cs, dc, JSON.parse_string(JSON.stringify(RunFlow.run.to_dict())))
 	assert_true(r2.easy)
-	assert_eq(r2.castle_max, 60)
+	assert_eq(r2.castle_max, 80)
+	assert_eq(r2.assist_enemy_pm, 700)
 
 
 func test_menu_help_lines() -> void:
@@ -183,3 +184,49 @@ func test_full_run_sim_takes_a_level() -> void:
 	var r: Dictionary = RunSim.play_full_run(cs, dc, Bot.Kind.B2, 31, 3, 0, &"", 0, 5)
 	assert_gt(int(r["nights"]), 0)
 	assert_lte(int(r["castle"]), 25, "level 5 starts at 25 castle health")
+
+
+# ---------------------------------------------------------------- G3 part 4: Assist
+
+func test_assist_sets_castle_enemies_and_normal() -> void:
+	var r: RunState = _run(3)
+	var max0: int = r.castle_max + meta.l2_castle_less
+	r.castle_max = max0
+	r.castle_health = max0
+	r.set_assist(20, 850, RunState.Retry.OFF)
+	assert_true(r.assisted())
+	assert_true(r.easy, "points x1.0, no Best win")
+	assert_eq(r.difficulty, 0, "Assist can't mix with levels")
+	assert_eq(r.castle_max, max0 + 20)
+	r.night = 2
+	var o: NightOptions = r.night_options()
+	var plain: RunState = _run(0)
+	plain.night = 2
+	assert_eq(o.difficulty_pm, FixedMath.apply_pm_round(plain.night_options().difficulty_pm, 850), "enemy 85%")
+	r.set_assist(40, 1000, RunState.Retry.OFF)
+	assert_eq(r.castle_max, max0 + 40, "changing Assist moves the castle by the difference")
+
+
+func test_assist_retry_plays_the_night_again() -> void:
+	var r: RunState = _run(0)
+	r.set_assist(0, 1000, RunState.Retry.ONCE)
+	r.night = 2
+	r.phase = RunState.Phase.NIGHT
+	r.gold = 17
+	r.night_opts = r.night_options().to_dict()
+	r.keep_dawn_save()
+	assert_true(r.can_retry_night())
+	r.gold = 0
+	r.castle_health = 0
+	var back: RunState = r.retry_night()
+	assert_eq(back.gold, 17, "gold as at the night's start")
+	assert_eq(back.night, 2)
+	assert_true(back.night_retried)
+	assert_false(back.can_retry_night(), "Once: only one retry a run")
+	back.set_assist(0, 1000, RunState.Retry.EVERY_NIGHT)
+	assert_true(back.can_retry_night(), "Every night")
+
+
+func test_story_sim_runs_with_retries() -> void:
+	var r: Dictionary = RunSim.play_full_run(cs, dc, Bot.Kind.B1, 31, 1, -1, &"knight_commander", 0, 0, true)
+	assert_true(r.has("won_run"))

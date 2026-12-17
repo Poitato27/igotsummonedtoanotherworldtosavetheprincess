@@ -54,6 +54,31 @@ the 75-85% target (G1 was 80.2% without relics 9-11 and Bounty), so higher level
 - Run-end next buy ("Next: Walls 2, 80 points" / "Can buy: …") was already in; it now covers relics 9-11 too.
 - Not built (GDD cut order item 3): hub props for Castle Works. The hub is one painting for now.
 
+## Part 4a: Assist
+
+- **Assist** replaces Easy (GDD §6). On the start menu: an Assist preset row (Off / Story / Story+) and one row each
+  for castle health (+0/+20/+40), enemy strength (100/85/70/55%) and retry a lost night (Off / Once / Every night).
+  Story = +40, 70%, once. Story+ = +40, 55%, every night. Any Assist puts the run on Normal, points ×1.0, no Best
+  win, run end says "Assisted" (`RunState.assisted()`, `set_assist`; `easy` mirrors it for old code).
+- **Night retry**: Start Night keeps the run as it is (`RunState.dawn_save`). When the castle falls and Assist allows
+  it, the run goes back to that night's start (same gold, coffers, castle, bonds, Night Effect and waves) and the
+  night end banner offers "Play the night again". The sim bots retry too.
+- Not built yet: changing Assist at a dawn from the pause menu, and the "Next run with Story help?" offer (part 5).
+
+Sanity sim (B2, run 1, Story, 600 runs, `data/p4_story_run1.csv`): run wins 96.0% (GDD: Story ≥ 75% on run 1).
+
+## Part 4b: her asks and the fierce cut-in
+
+- **Her ask** (`AskRules`, from run 3, `RunFeatures.asks_from`): each night your partner asks one of 5 templates
+  (her row: front for melee, back for ranged; her + 2 other units of her Heart 3 trait; she still standing; tonight's
+  big fight with her standing; no lost fight before Midnight). Max 4 a run, never the same twice, own random stream
+  (`ASKS`); template 2 only rolls if your company has 2 other units of her trait. Checked after each fight from the
+  results (`FightResult.partner_alive`, `NightState.fight_partner_rows`, `fight_boards`). Done = +5 bond (inside the
+  cap) and "♥ She saw that." on the result. Shown on the night card, the Tonight panel, and the dawn info.
+- From run 3 the partner gets +1 bond per win (not +2), `DayConfig.partner_bond_per_win_late`.
+- **Cut-in**: her first cast in a fight slides in a crop of her card art for 0.5 s (0.3 s at ×2). Fierce face only.
+- Not built: the signature ask per partner (GDD cut order item 1). D22 sims (B2-bond) wait for the tuning pass.
+
 ## Playable slice: painted look
 
 Jorn's playtest bar: painted field, Heraldry UI, tutorial. This part puts the mock art (branch `visual/concept-look`)

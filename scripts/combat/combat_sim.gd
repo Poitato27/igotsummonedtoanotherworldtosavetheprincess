@@ -213,6 +213,7 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 		u.dodge_pm = clampi(u.dodge_pm + p.bonus(Stat.Kind.DODGE), 0, cfg.max_chance_pm)
 	if u.crit_pm > 0:
 		u.crit_pm = clampi(u.crit_pm + p.bonus(Stat.Kind.CRIT), 0, cfg.max_chance_pm)
+	u.is_partner = p.is_partner and team == CombatUnit.Team.PLAYER
 	u.taken_pm = p.taken_pm
 	u.first_heal_x = p.first_heal_x
 	u.guard_below_pm = p.guard_below_pm
@@ -781,6 +782,8 @@ func _check_end() -> void:
 			threat += u.threat
 		else:
 			units_left += 1
+			if u.is_partner:
+				result.partner_alive = true
 	var outcome: FightResult.Outcome = FightResult.Outcome.RUNNING
 	if enemies_left == 0:
 		outcome = FightResult.Outcome.WIN

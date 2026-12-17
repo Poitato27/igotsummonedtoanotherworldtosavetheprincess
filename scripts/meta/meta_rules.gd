@@ -144,12 +144,14 @@ static func open_starting_perks(meta: MetaContent, profile: Profile, partner: Un
 ## Sets a new run's difficulty (GDD §6): Easy, or level 0-5 with every rule up to that level.
 ## Call it after the Castle Works and the starting perk, so Level 2's -5 comes off your real max.
 static func set_difficulty(meta: MetaContent, run: RunState, level: int, easy: bool) -> void:
-	run.easy = easy
 	run.difficulty = 0 if easy else clampi(level, 0, meta.max_difficulty)
-	var add: int = 0
 	if easy:
-		add = meta.easy_castle_health - run.cfg.castle_health
-	elif run.difficulty >= 2:
+		# "Easy" is the Story Assist preset now (GDD §6).
+		run.set_assist(RunState.STORY[0], RunState.STORY[1], RunState.STORY[2])
+		return
+	run.easy = run.assisted()
+	var add: int = 0
+	if run.difficulty >= 2:
 		add = -meta.l2_castle_less
 	run.castle_max += add
 	run.castle_health += add

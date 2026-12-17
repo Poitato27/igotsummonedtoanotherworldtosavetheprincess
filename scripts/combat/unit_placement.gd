@@ -7,6 +7,8 @@ var star: int = 1
 var hex: int = Hex.INVALID
 ## Stats come from this cost (0 = the unit's own cost). The partner always uses 3-cost stats.
 var stat_cost: int = 0
+## Your partner (her ask and her cut-in read it).
+var is_partner: bool = false
 ## Extra start mana (Rested, Mana Crystals).
 var start_mana: int = 0
 ## % bonuses from things that are not units (Night Effect, Midnight Bonus, relics), per mille,

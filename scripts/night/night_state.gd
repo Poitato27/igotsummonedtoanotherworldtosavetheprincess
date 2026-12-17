@@ -96,6 +96,10 @@ var _next_uid: int = 1
 var _fight_board: Array[OwnedUnit] = []
 ## Unit ids on the board at the start of each fight (bond: +1 per win, GDD §7). The partner is marked "*id".
 var fight_boards: Array[PackedStringArray] = []
+## The partner's row at each fight start (-1 = not on the field), for her ask.
+var fight_partner_rows: PackedInt32Array = PackedInt32Array()
+## Her ask is done tonight, and the fight that did it (-1 = not yet).
+var ask_done_fight: int = -1
 
 
 func _init(p_content: ContentSet, p_opts: NightOptions) -> void:
@@ -447,10 +451,14 @@ func ready_up() -> FightSetup:
 	phase = Phase.FIGHT
 	_fight_board.clear()
 	var ids := PackedStringArray()
+	var prow: int = -1
 	for h: int in board:
 		_fight_board.append(board[h])
 		ids.append(("*" if board[h].is_partner else "") + String(board[h].data.id))
+		if board[h].is_partner:
+			prow = Hex.cell(h).y
 	fight_boards.append(ids)
+	fight_partner_rows.append(prow)
 	return make_setup(true)
 
 
@@ -483,6 +491,7 @@ func placements() -> Array[UnitPlacement]:
 		p.base_health_pm = 1000 + opts.drill_yard_pm
 		p.base_attack_pm = 1000 + opts.drill_yard_pm
 		if u.is_partner:
+			p.is_partner = true
 			p.stat_cost = cfg.partner_stat_cost
 			p.start_mana += opts.partner_start_mana
 			# Partner levers (GDD §7, D100): only her, only as partner.
@@ -552,6 +561,8 @@ func finish_fight(r: FightResult) -> void:
 	assert(phase == Phase.FIGHT)
 	last_result = r
 	results.append(r)
+	if opts.ask != 0 and ask_done_fight < 0 and AskRules.check(opts.ask, self, results.size() - 1):
+		ask_done_fight = results.size() - 1
 	if not _replaying:
 		for i: int in range(input_log.size() - 1, -1, -1):
 			if input_log[i]["a"] == "ready":

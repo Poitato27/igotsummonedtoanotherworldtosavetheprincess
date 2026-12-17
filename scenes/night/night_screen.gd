@@ -190,6 +190,7 @@ func _start_fight() -> void:
 	_tutor_check(true)
 	sim = CombatSim.new(s)
 	board.start_fight(sim)
+	_cut_in_done = false
 	mode = Mode.FIGHT
 	_tick_acc = 0.0
 	_r2_released_in_fight = not Input.is_action_pressed(InputActions.READY_SPEED)
@@ -331,11 +332,56 @@ func _process_fight(delta: float) -> void:
 		var from: int = sim.events.size()
 		sim.step()
 		board.take_events(from, speed)
+		_check_cut_in(from)
 	_update_stage()
 	_traits_ctrl.queue_redraw()
 	_side.text = _fight_side_text()
 	if sim.is_over():
 		_end_fight()
+
+
+## Her cut-in (GDD §7, presentation only): her first cast each fight shows her face for 0.5 s (0.3 s at ×2).
+## Fierce face only until G4 (a crop of her card art until her talk puppet exists).
+var _cut_in: TextureRect
+var _cut_in_done: bool = false
+
+
+func _check_cut_in(from: int) -> void:
+	if _cut_in_done or state.partner == null:
+		return
+	var ev: PackedInt32Array = sim.events
+	var i: int = from
+	while i + 4 < ev.size():
+		if ev[i + 1] == CombatSim.Ev.CAST and sim.units[ev[i + 2]].is_partner:
+			_cut_in_done = true
+			_show_cut_in()
+			return
+		i += 5
+
+
+func _show_cut_in() -> void:
+	var art: Texture2D = ShopBar.card_art(state.partner)
+	if art == null:
+		return
+	if _cut_in == null:
+		_cut_in = TextureRect.new()
+		_cut_in.name = "CutIn"
+		_cut_in.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_cut_in.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_cut_in.position = Vector2(0, 250)
+		_cut_in.size = Vector2(420, 150)
+		_cut_in.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ui.add_child(_cut_in)
+	_cut_in.texture = art
+	_cut_in.visible = true
+	_cut_in.modulate.a = 1.0
+	var t: float = 0.5 if speed <= 1 else 0.3
+	var tw := create_tween()
+	_cut_in.position.x = -420
+	tw.tween_property(_cut_in, "position:x", 0.0, t * 0.25)
+	tw.tween_interval(t * 0.5)
+	tw.tween_property(_cut_in, "modulate:a", 0.0, t * 0.25)
+	tw.tween_callback(func() -> void: _cut_in.visible = false)
 
 
 func _process_cursor_repeat(delta: float) -> void:
@@ -1030,6 +1076,8 @@ func _refresh_hud() -> void:
 			if state.retry > 0 and state.fight == state.fights and not state.is_over() and not r.won():
 				title = "The castle still stands"
 				body += "\n[center]+%d gold. Fight %s again after a new prep.[/center]" % [state.cfg.gold_final_retry, state.boss.display_name]
+			if state.ask_done_fight == state.results.size() - 1 and state.ask_done_fight >= 0:
+				body += "\n[center][color=#ff7099]♥ She saw that. +%d bond[/color][/center]" % AskRules.BOND
 			_set_banner(title, body, hint)
 			_banner_title.add_theme_color_override("font_color", UiTheme.GOOD if r.won() else UiTheme.BAD)
 			_legend.text = _banner_hint.text
@@ -1042,7 +1090,9 @@ func _refresh_hud() -> void:
 			if RunFlow.active():
 				var last: bool = state.castle.is_fallen() or state.night >= RunState.NIGHTS
 				var relic: bool = not RunFlow.run.relic_choices.is_empty()
-				hint = "%s %s   ·   %s Quit to Menu" % [_btn("A", "Space"), "See the run" if last else ("Pick a relic" if relic else "Next Day"), _btn("B", "Backspace")]
+				var retried: bool = RunFlow.run.night_retried and state.castle.is_fallen()
+				hint = "%s %s   ·   %s Quit to Menu" % [_btn("A", "Space"), "Play the night again" if retried else ("See the run" if last else ("Pick a relic" if relic else "Next Day")), _btn("B", "Backspace")]
+				last = last and not retried
 				if not last and not relic:
 					if RunFlow.run.relic_gold_note:
 						lines2.append("\nNo new relic tonight · +%d gold" % RunFlow.run.dcfg.empty_relic_gold)
@@ -1188,6 +1238,11 @@ func _tutor_check(fight_started: bool = false) -> void:
 		_refresh_hud()
 
 
+## "♥ Isolde asks: win with me in the front row · 0 / 1" (GDD §7).
+func ask_line() -> String:
+	return "♥ %s asks: %s · %d / 1" % [state.partner.first_name(), AskRules.text(state.opts.ask, state.partner), 1 if state.ask_done_fight >= 0 else 0]
+
+
 func _night_card_text() -> String:
 	var lines: PackedStringArray = PackedStringArray(["NIGHT %d" % state.night, ""])
 	if state.night_effect != null:
@@ -1195,6 +1250,8 @@ func _night_card_text() -> String:
 	lines.append("Enemies: %s. %s" % [state.enemy_type.display_name, state.enemy_type.rule_text])
 	if state.partner != null:
 		lines.append("Your partner: %s ♥%s" % [state.partner.display_name, "" if state.opts.perk_name == "" else " · " + state.opts.perk_name])
+		if state.opts.ask != 0:
+			lines.append(ask_line())
 	lines.append("Level %d · %d gold · %d fights" % [state.level(), state.gold, state.fights])
 	return "\n".join(lines)
 
@@ -1213,6 +1270,9 @@ func _tonight_text() -> String:
 		lines.append("[color=#9fe09f]▲ %s[/color]" % state.night_effect.buff_text)
 	lines.append("")
 	lines.append(state.enemy_type.style)
+	if state.opts.ask != 0 and state.partner != null:
+		lines.append("")
+		lines.append("[color=#ff7099]%s[/color]" % ask_line())
 	return "\n".join(lines)
 
 
@@ -1391,6 +1451,8 @@ func _fight_side_text() -> String:
 
 func _night_end_banner() -> String:
 	if state.castle.is_fallen():
+		if RunFlow.active() and RunFlow.run != null and RunFlow.run.night_retried:
+			return "THE CASTLE FELL\n\nAssist: play this night again from its start."
 		return "THE CASTLE FELL"
 	return "NIGHT %d SURVIVED\n\nBench sold: +%dg" % [state.night, state.bench_sold]
 
