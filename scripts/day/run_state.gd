@@ -596,6 +596,8 @@ func bond_fills_step(u: UnitData, want: int) -> bool:
 # ================================================================ Assist
 
 ## Story: castle +40, enemies 70%, retry once. Story+: castle +40, enemies 55%, retry every night.
+const ASSIST_CASTLE: Array[int] = [0, 20, 40]
+const ASSIST_ENEMY: Array[int] = [1000, 850, 700, 550]
 const STORY: Array[int] = [40, 700, Retry.ONCE]
 const STORY_PLUS: Array[int] = [40, 550, Retry.EVERY_NIGHT]
 

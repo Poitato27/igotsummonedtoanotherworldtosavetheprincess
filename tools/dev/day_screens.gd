@@ -113,6 +113,9 @@ func _run() -> void:
 	await _shot("08_scout", 10)
 	day.stage = DayScreen.Stage.SHOP
 	day._refresh()
+	day._pause.visible = true
+	await _shot("08b_day_pause_assist", 10)
+	day._pause.visible = false
 	var opts_scene: String = RunFlow.start_night()
 	day.queue_free()
 	await process_frame

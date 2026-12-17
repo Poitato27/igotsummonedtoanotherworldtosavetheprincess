@@ -112,3 +112,8 @@ Also: An Old Friend is off (`enabled = false`; cut in v1.9), so 5 events are in 
 - **First-time boss:** skip to result is off the first time you meet a boss, and the help line says
   "Watch this one". `Profile.bosses_met` remembers each boss. Any Assist still allows the skip.
 - **Fight speed:** tapping R2 in a fight cycles x1 → x2 → x0.5.
+
+## Part 6: change Assist at a dawn (17 Dec)
+
+The day's pause menu has 3 Assist rows: castle health, enemy strength and retry a lost night (GDD §6).
+A change is saved on the run at once and counts from tonight. Any Assist puts the run on Normal.

@@ -176,3 +176,19 @@ func test_new_this_run_card_rows() -> void:
 	for n: int in [2, 3, 4]:
 		assert_true(per_run.has(n), "run %d has a New this run card" % n)
 		assert_lte(int(per_run.get(n, 0)), 2, "max 2 new things a run")
+
+
+func test_assist_changed_at_dawn() -> void:
+	var r: RunState = _run(2)
+	r.difficulty = 2
+	var max_before: int = r.castle_max
+	r.set_assist(20, 850, RunState.Retry.OFF)
+	assert_eq(r.castle_max, max_before + 20)
+	assert_eq(r.difficulty, 0, "Assist puts the run on Normal")
+	assert_true(r.assisted())
+	r.set_assist(0, 1000, RunState.Retry.OFF)
+	assert_eq(r.castle_max, max_before)
+	assert_false(r.assisted())
+	var o: NightOptions = r.night_options() if r.has_method("night_options") else null
+	if o != null:
+		assert_eq(o.difficulty_pm, 1000)
