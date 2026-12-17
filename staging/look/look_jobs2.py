@@ -68,6 +68,14 @@ def jobs() -> list[dict]:
     z("r2_plate", "field plate", f"{FIELD} Empty, no people. {CAM} {PAINT}", 4, 5900, 1280, 800)
     z("r2_plate", "hub plate", f"{HUB} {PAINT}", 4, 4000, 1280, 800)
     z("r2_plate2", "field plate", "A wide empty moonlit grass meadow at night, seen from a high three-quarter angle. In the background a medieval castle wall with a gatehouse and towers, a dark pine forest on both sides. The meadow in the middle is open, flat and completely empty: no people, no soldiers, no figures, no animals, only grass, a few stones and wildflowers. Torches burn on the castle wall only. " + PAINT, 6, 5950, 1280, 800)
+    flip = ("Seen from high above at a steep angle, looking out from over the castle: the top of a medieval stone castle wall "
+            "with battlements and two torches runs across the whole bottom edge of the image, close to the camera. Beyond it an "
+            "open, flat, completely empty moonlit grass meadow fills the middle of the picture: no people, no soldiers, no figures, "
+            "only short grass, a few stones and wildflowers. At the top of the picture the dark edge of a pine forest. ")
+    z("r3_plate", "flip clear", flip + PAINT, 6, 6500, 1280, 800)
+    z("r3_plate", "flip storm", flip + "A thunderstorm, rain, lightning over the forest. " + PAINT, 2, 6600, 1280, 800)
+    z("r3_plate", "flip snow", flip + "Heavy snowfall, snow on the grass, icy blue light. " + PAINT, 2, 6700, 1280, 800)
+    z("r3_plate", "flip bloodmoon", flip + "A huge red moon low over the forest, red tinted light. " + PAINT, 2, 6800, 1280, 800)
     # One world: day hub and night field are the same castle
     z("r2_world", "castle from field by day", f"The same castle seen from the grass field outside its walls on a sunny morning after a battle: broken arrows, a repaired gate, blue banners. {PAINT}", 3, 6000)
     z("r2_world", "dawn after the fight", f"Dawn breaks over the grass field outside a medieval castle after a night battle, soldiers in blue tabards walk back to the gate, mist, golden light. {PAINT}", 3, 6100)

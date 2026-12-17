@@ -75,13 +75,16 @@ def cropped(im):
     return im.crop(bb) if bb else im
 
 
+BOARD = {"near_y": 610, "far_y": 330, "shrink": 0.38, "width": 760}
+
+
 def board_point(col: float, row: float) -> tuple[float, float, float]:
     """Hex centre on screen for col 0-6, row 0 (near, your back row) to 7 (far). Returns x, y, scale."""
-    near_y, far_y = 610, 330
+    near_y, far_y = BOARD["near_y"], BOARD["far_y"]
     t = row / 7
     y = near_y + (far_y - near_y) * (t ** 0.92)
-    s = 1.0 - 0.38 * t
-    width = 760 * s
+    s = 1.0 - BOARD["shrink"] * t
+    width = BOARD["width"] * s
     x = 640 - width / 2 + (col + (0.5 if row % 2 else 0)) * width / 6.5
     return x, y, s
 
@@ -91,7 +94,7 @@ def draw_grid(ov, d):
     for row in range(8):
         for col in range(7):
             x, y, s = board_point(col, row)
-            rx, ry = 52 * s, 26 * s
+            rx, ry = 52 * s * BOARD["width"] / 760, BOARD.get("ry", 26) * s
             pts = [(x + rx * math.cos(math.radians(a)), y + ry * math.sin(math.radians(a))) for a in range(30, 390, 60)]
             mine = row < 4
             d.polygon(pts, outline=(150, 210, 255, 150) if mine else (255, 140, 120, 110), width=2)
@@ -111,7 +114,7 @@ def put_sprite(base, im, col, row, h_px):
     return x, y - h
 
 
-def mock_fight(plate: Path, out: Path, unit_h: int) -> None:
+def mock_fight(plate: Path, out: Path, unit_h: int, bench: bool = False) -> None:
     from PIL import Image, ImageDraw
     base = Image.open(plate).convert("RGBA").resize((1280, 800))
     ov = Image.new("RGBA", base.size, (0, 0, 0, 0))
@@ -130,6 +133,13 @@ def mock_fight(plate: Path, out: Path, unit_h: int) -> None:
         if k in S:
             x, top = put_sprite(base, S[k], col, row, unit_h)
             bar(d, x, top, 1.0, (90, 200, 90))
+    if bench:
+        for i, k in enumerate(["astrid", "isolde", None, None, None, None, None, None, None]):
+            x = 250 + i * 88
+            d.ellipse((x - 34, BOARD["bench_y"] - 9, x + 34, BOARD["bench_y"] + 9), outline=(201, 160, 72), width=2)
+            if k and k in S:
+                sp = cropped(S[k]); h = int(unit_h * 0.8); w = int(sp.width * h / sp.height)
+                base.alpha_composite(sp.resize((w, h)), (int(x - w / 2), BOARD["bench_y"] - h + 4))
     hud(base, "Night 2", fight=True)
     base.convert("RGB").save(out, quality=92)
 
@@ -194,6 +204,17 @@ def mock_day(plate: Path, out: Path) -> None:
     base.convert("RGB").save(out, quality=92)
 
 
+def mock3() -> None:
+    MOCK.mkdir(parents=True, exist_ok=True)
+    BOARD.update(near_y=560, far_y=250, shrink=0.22, width=820, ry=30, bench_y=652)
+    items = []
+    for p in sorted((L.OUT / "r3_plate").glob("flip_*.png")):
+        out = MOCK / f"r3_{p.stem}.jpg"
+        mock_fight(p, out, 120, bench=True)
+        items.append((out, p.stem))
+    print("sheet", L.sheet("r3_mock", items))
+
+
 def mock() -> None:
     MOCK.mkdir(parents=True, exist_ok=True)
     plates = sorted((L.OUT / "r2_plate2").glob("field_plate_*.png")) or sorted((L.OUT / "r2_plate").glob("field_plate_*.png"))
@@ -211,4 +232,4 @@ def mock() -> None:
 
 
 if __name__ == "__main__":
-    {"sprites": sprites, "mock": mock}[sys.argv[1]]()
+    {"sprites": sprites, "mock": mock, "mock3": mock3}[sys.argv[1]]()
