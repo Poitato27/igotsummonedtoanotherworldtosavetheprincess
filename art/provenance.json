@@ -1,4 +1,604 @@
 {
+ "art/cards/battle_priest.jpg": {
+  "sha256": "83b434a6427e1c9ca43c5c8f9c90c246d53640a85f4da2844dff423478dabe54",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\battle_priest.jpg",
+   "sha256": "83b434a6427e1c9ca43c5c8f9c90c246d53640a85f4da2844dff423478dabe54"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, battle_priest seed 9400 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to a 264x222 upper-body card on a dusk gradient"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:18+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/cards/castle_archer.jpg": {
+  "sha256": "a3adc1a8157d20002a585d959bdf77fdd20dd762fea4ab7d4560651da625338c",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\castle_archer.jpg",
+   "sha256": "a3adc1a8157d20002a585d959bdf77fdd20dd762fea4ab7d4560651da625338c"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, castle_archer seed 9402 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to a 264x222 upper-body card on a dusk gradient"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:17+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/cards/elven_druid.jpg": {
+  "sha256": "a58006c1f797e039e57f3370eca7bf1fe5a9ab6fbae66af5cda4bb505ba57185",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\elven_druid.jpg",
+   "sha256": "a58006c1f797e039e57f3370eca7bf1fe5a9ab6fbae66af5cda4bb505ba57185"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, elven_druid seed 9401 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to a 264x222 upper-body card on a dusk gradient"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:19+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/cards/ember_archer.jpg": {
+  "sha256": "84fc153c0324b84b4e0311f149cd32b307015a69c4d915120f585ae66924b225",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\ember_archer.jpg",
+   "sha256": "84fc153c0324b84b4e0311f149cd32b307015a69c4d915120f585ae66924b225"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, ember_archer seed 9502 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to a 264x222 upper-body card on a dusk gradient"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:18+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/cards/flame_acolyte.jpg": {
+  "sha256": "a693d5d693eff7e4c43d4ac071553cfa3875469fe8d81b4014e918660ddaa492",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\flame_acolyte.jpg",
+   "sha256": "a693d5d693eff7e4c43d4ac071553cfa3875469fe8d81b4014e918660ddaa492"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, flame_acolyte seed 9402 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to a 264x222 upper-body card on a dusk gradient"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:17+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/cards/flame_high_priestess.jpg": {
+  "sha256": "35b8955b88bb9460fcef6dd81c1d763670a6e8022d8fed9b25acc9e72aca5faa",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\flame_high_priestess.jpg",
+   "sha256": "35b8955b88bb9460fcef6dd81c1d763670a6e8022d8fed9b25acc9e72aca5faa"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, flame_high_priestess seed 9400 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to a 264x222 upper-body card on a dusk gradient"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:19+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/cards/flame_squire.jpg": {
+  "sha256": "b725d320d053364259ed2e15ea237fbebf4d1bf14ea622a5c6977ea992f458b6",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\flame_squire.jpg",
+   "sha256": "b725d320d053364259ed2e15ea237fbebf4d1bf14ea622a5c6977ea992f458b6"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, flame_squire seed 9401 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to a 264x222 upper-body card on a dusk gradient"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:17+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/cards/gate_spearman.jpg": {
+  "sha256": "86ae97d00c08acc702294d3b565decdd5b15f39deec328d20f358266b4e9b45a",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\gate_spearman.jpg",
+   "sha256": "86ae97d00c08acc702294d3b565decdd5b15f39deec328d20f358266b4e9b45a"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, gate_spearman seed 9401 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to a 264x222 upper-body card on a dusk gradient"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:16+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/cards/shieldbearer.jpg": {
+  "sha256": "e9ecb90e4f19098bace423aecb19714616177953ecd0ee292f030b16c89b3e55",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\shieldbearer.jpg",
+   "sha256": "e9ecb90e4f19098bace423aecb19714616177953ecd0ee292f030b16c89b3e55"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, shieldbearer seed 9402 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to a 264x222 upper-body card on a dusk gradient"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:18+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/_enemy_ambushers.png": {
+  "sha256": "0baa7f76b45de990c1e8cf0c4537d9cf5e829472ed1ab64421506acaa1962f8e",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\_enemy_ambushers.png",
+   "sha256": "0baa7f76b45de990c1e8cf0c4537d9cf5e829472ed1ab64421506acaa1962f8e"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, _enemy_ambushers seed 9501 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:20+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/_enemy_engineers.png": {
+  "sha256": "fac15d0ef92d27d69289867a7b4e41b8d760f8d27cb112c24dd30ae7163a213e",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\_enemy_engineers.png",
+   "sha256": "fac15d0ef92d27d69289867a7b4e41b8d760f8d27cb112c24dd30ae7163a213e"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, _enemy_engineers seed 9400 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:20+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/_enemy_raiders.png": {
+  "sha256": "ff55f12d44db6f51bf1830ada56bbaaaca9b0b25826755e4ae54536262dc91ee",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\_enemy_raiders.png",
+   "sha256": "ff55f12d44db6f51bf1830ada56bbaaaca9b0b25826755e4ae54536262dc91ee"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, _enemy_raiders seed 9401 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:19+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/_enemy_shieldwall.png": {
+  "sha256": "209f950ee6697d257d2a8bbd0680125c24e89c84725b3b81b3699a580e9f4d93",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\_enemy_shieldwall.png",
+   "sha256": "209f950ee6697d257d2a8bbd0680125c24e89c84725b3b81b3699a580e9f4d93"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, _enemy_shieldwall seed 9402 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:19+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/battle_priest.png": {
+  "sha256": "320b43098c0e06d54b396610979925b8d6a720bed48313263b7ff05d63328392",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\battle_priest.png",
+   "sha256": "320b43098c0e06d54b396610979925b8d6a720bed48313263b7ff05d63328392"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, battle_priest seed 9400 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:18+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/brannoc_the_ram.png": {
+  "sha256": "1d072f2b4b5401e7c44b57aef165923c8b03bffbb52a16f8c087204e7d981468",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\brannoc_the_ram.png",
+   "sha256": "1d072f2b4b5401e7c44b57aef165923c8b03bffbb52a16f8c087204e7d981468"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, brannoc_the_ram seed 9401 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:20+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/castle_archer.png": {
+  "sha256": "a2648ff92f172bcbb184a43dc69dbe5186fb3706eb79c84e9e06c75e95ec1c36",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\castle_archer.png",
+   "sha256": "a2648ff92f172bcbb184a43dc69dbe5186fb3706eb79c84e9e06c75e95ec1c36"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, castle_archer seed 9402 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:17+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/elven_druid.png": {
+  "sha256": "af007ab6c44337fd363cb1f499aec18cbbcedd923fa0308c63ce3bad2b7a8643",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\elven_druid.png",
+   "sha256": "af007ab6c44337fd363cb1f499aec18cbbcedd923fa0308c63ce3bad2b7a8643"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, elven_druid seed 9401 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:19+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/ember_archer.png": {
+  "sha256": "f0a0b1063a52b82f3e5cf78089592756263724315495c75d72145131088fdc62",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\ember_archer.png",
+   "sha256": "f0a0b1063a52b82f3e5cf78089592756263724315495c75d72145131088fdc62"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, ember_archer seed 9502 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:18+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/flame_acolyte.png": {
+  "sha256": "5d5a9ed321cfef84d9d478ebf239b6557118a8448f9734bbe6c2e18c20b5261a",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\flame_acolyte.png",
+   "sha256": "5d5a9ed321cfef84d9d478ebf239b6557118a8448f9734bbe6c2e18c20b5261a"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, flame_acolyte seed 9402 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:17+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/flame_high_priestess.png": {
+  "sha256": "ab5a514eb420515e4d25bfb2f09ae038bb7116eed74a83a6c54c685662a06a7c",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\flame_high_priestess.png",
+   "sha256": "ab5a514eb420515e4d25bfb2f09ae038bb7116eed74a83a6c54c685662a06a7c"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, flame_high_priestess seed 9400 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:18+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/flame_squire.png": {
+  "sha256": "7f4fec81e928688ad757beb51c0ce5236004d106ed31f0c22190bd2e396bd02a",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\flame_squire.png",
+   "sha256": "7f4fec81e928688ad757beb51c0ce5236004d106ed31f0c22190bd2e396bd02a"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, flame_squire seed 9401 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:16+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/gate_spearman.png": {
+  "sha256": "e2d704e9039c38138c4f73c938f351a617dc408045b6e02b712498f87411d0d9",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\gate_spearman.png",
+   "sha256": "e2d704e9039c38138c4f73c938f351a617dc408045b6e02b712498f87411d0d9"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, gate_spearman seed 9401 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:16+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/lord_malgrave.png": {
+  "sha256": "5004d3d6a08b7a6f10a8f048597bff1cd3b9ceaeed96cb0eb0b48219d83f6bed",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\lord_malgrave.png",
+   "sha256": "5004d3d6a08b7a6f10a8f048597bff1cd3b9ceaeed96cb0eb0b48219d83f6bed"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, lord_malgrave seed 9401 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:20+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/shieldbearer.png": {
+  "sha256": "b4ddb9f37de950a360109540832f2f02a91c3b1d3277247850d2ef575853fdd6",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\shieldbearer.png",
+   "sha256": "b4ddb9f37de950a360109540832f2f02a91c3b1d3277247850d2ef575853fdd6"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, shieldbearer seed 9402 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:17+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
+ "art/units2d/vex_the_night_hunter.png": {
+  "sha256": "8363c15e9b5c84d41a98dba28107dd88b0f8b4cba44c1ad438cbe7e91c5cb3fb",
+  "from": {
+   "path": "E:\\AI\\out\\princess\\units2d\\ship\\vex_the_night_hunter.png",
+   "sha256": "8363c15e9b5c84d41a98dba28107dd88b0f8b4cba44c1ad438cbe7e91c5cb3fb"
+  },
+  "resize": null,
+  "provenance": {
+   "tool": "manual",
+   "source": "staging/units2d/units2d_jobs.py look C, vex_the_night_hunter seed 9401 (WAI-Illustrious-17 txt2img + BiRefNet cut-out); units2d_place.py crop to 300 px tall"
+  },
+  "review": {
+   "by": "Claude (look C picked by Jorn in the project thread, 17 Dec 2026; each image checked by hand)",
+   "at": "2026-12-17T22:04:20+01:00",
+   "passed": [
+    "Every person in it clearly reads as an adult (face, proportions, body, clothing)?",
+    "No child-coded items or settings (school uniform, toys, nursery, etc.)?",
+    "Not explicit, and nothing the content rules ban (GDD §7: no coercion, captivity, monsters, real people)?",
+    "No real person's likeness, logo, signature or watermark?",
+    "Hands, eyes and anatomy have no visible errors at the size the game shows it?",
+    "Matches the house style and palette of the art already in the game?"
+   ]
+  }
+ },
  "art/units3d/battle_priest/battle_priest.glb": {
   "sha256": "dd853a21b292429ea3d2fc3e13ebeac2b93dee748c54047b3507482466fe5e27",
   "from": {

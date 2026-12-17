@@ -372,7 +372,10 @@ func _ensure(key: String, data: UnitData, star: int, enemy: bool, partner: bool,
 	return m
 
 
+## Called right before every enemy model is built, so it also tells UnitModel tonight's enemy type
+## (for the per-type painting art/units2d/_enemy_<type>.png).
 func _enemy_tint() -> Color:
+	UnitModel.enemy_kind = state.enemy_type.id if state != null and state.enemy_type != null else &""
 	return state.enemy_type.color if state != null and state.enemy_type != null else Color(0.8, 0.2, 0.2)
 
 
