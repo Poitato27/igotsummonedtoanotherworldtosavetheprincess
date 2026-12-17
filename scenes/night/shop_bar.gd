@@ -9,8 +9,9 @@ signal card_clicked(slot: int)
 signal reroll_pressed
 signal level_pressed
 signal lock_pressed
+signal fight_pressed
 
-const CARD: Vector2 = Vector2(164, 112)
+const CARD: Vector2 = Vector2(164, 128)
 const CARD_X: float = 206.0
 const GAP: float = 8.0
 
@@ -33,29 +34,37 @@ var _gold_lbl: Label
 var _free_lbl: Label
 var _pulse: float = 0.0
 var _fx: Control
+var _seal: Control
+var _seal_hover: bool = false
+## Shown under the seal: how to start the fight with keys or pad (set by the night screen).
+var seal_hint: String = "Hold C"
 
 
 func _ready() -> void:
-	position = Vector2(0, 652)
-	size = Vector2(1280, 124)
+	position = Vector2(0, 644)
+	size = Vector2(1280, 156)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var strip := Panel.new()
 	strip.position = Vector2(8, 0)
-	strip.size = Vector2(1264, 124)
-	strip.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.09, 0.07, 0.06, 0.92), UiTheme.GOLD_DIM, 2, 10, 6))
+	strip.size = Vector2(1264, 156)
+	strip.add_theme_stylebox_override("panel", UiTheme.panel_box(UiTheme.INK, Color("4a4350"), 2, 0, 6))
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(strip)
-	# Level + buttons (left)
-	_level_lbl = UiTheme.label("", 18, UiTheme.GOLD, "title")
-	_level_lbl.position = Vector2(22, 4)
+	# Purse (bottom-left on every screen that spends gold), level and Level Up (left)
+	var coin: TextureRect = UiTheme.icon_rect("gold", 40)
+	coin.position = Vector2(20, 12)
+	add_child(coin)
+	_gold_lbl = UiTheme.label("", 44, UiTheme.GOLD, "number")
+	_gold_lbl.position = Vector2(66, 0)
+	add_child(_gold_lbl)
+	_level_lbl = UiTheme.label("", 16, UiTheme.PARCH, "tag")
+	_level_lbl.position = Vector2(124, 10)
 	add_child(_level_lbl)
 	_units_lbl = UiTheme.label("", 15, UiTheme.MUTED)
-	_units_lbl.position = Vector2(118, 8)
+	_units_lbl.position = Vector2(124, 30)
 	add_child(_units_lbl)
 	_level_btn = _button("level", func() -> void: level_pressed.emit())
-	_level_btn.position = Vector2(18, 32)
-	_reroll_btn = _button("reroll", func() -> void: reroll_pressed.emit())
-	_reroll_btn.position = Vector2(18, 76)
+	_level_btn.position = Vector2(16, 64)
 	# Cards
 	for s: int in 5:
 		var c := Control.new()
@@ -70,19 +79,34 @@ func _ready() -> void:
 				accept_event())
 		add_child(c)
 		_cards.append(c)
-	# Gold + lock (right)
-	var coin: TextureRect = UiTheme.icon_rect("gold", 40)
-	coin.position = Vector2(1080, 10)
-	add_child(coin)
-	_gold_lbl = UiTheme.label("", 34, UiTheme.GOLD, "title")
-	_gold_lbl.position = Vector2(1126, 4)
-	add_child(_gold_lbl)
+	# Reroll and Lock pennants, then the red wax seal (the one main action, bottom right)
+	_reroll_btn = _button("reroll", func() -> void: reroll_pressed.emit())
+	_reroll_btn.position = Vector2(1066, 12)
+	_reroll_btn.custom_minimum_size = Vector2(112, 40)
+	_reroll_btn.size = Vector2(112, 40)
 	_lock_btn = _button("lock", func() -> void: lock_pressed.emit())
-	_lock_btn.position = Vector2(1076, 60)
-	_lock_btn.custom_minimum_size = Vector2(184, 40)
+	_lock_btn.position = Vector2(1066, 62)
+	_lock_btn.custom_minimum_size = Vector2(112, 40)
+	_lock_btn.size = Vector2(112, 40)
 	_free_lbl = UiTheme.label("", 14, UiTheme.GOOD)
-	_free_lbl.position = Vector2(1080, 102)
+	_free_lbl.position = Vector2(1068, 106)
 	add_child(_free_lbl)
+	_seal = Control.new()
+	_seal.position = Vector2(1184, 18)
+	_seal.size = Vector2(88, 88)
+	_seal.mouse_filter = Control.MOUSE_FILTER_STOP
+	_seal.draw.connect(_draw_seal)
+	_seal.mouse_entered.connect(func() -> void:
+		_seal_hover = true
+		_seal.queue_redraw())
+	_seal.mouse_exited.connect(func() -> void:
+		_seal_hover = false
+		_seal.queue_redraw())
+	_seal.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			fight_pressed.emit()
+			accept_event())
+	add_child(_seal)
 	if portraits != null:
 		portraits.portrait_ready.connect(func(_id: StringName) -> void: refresh())
 	_fx = Control.new()
@@ -107,21 +131,23 @@ func _button(icon_name: String, on_press: Callable) -> Button:
 func refresh() -> void:
 	if state == null:
 		return
-	_level_lbl.text = "Level %d" % state.level()
+	_level_lbl.text = "LEVEL %d" % state.level()
 	_units_lbl.text = "Units %d/%d" % [state.board.size(), state.board_limit()]
 	_units_lbl.add_theme_color_override("font_color", UiTheme.GOOD if state.board.size() < state.board_limit() else UiTheme.MUTED)
 	var can_level: bool = state.can_level_up()
-	_level_btn.text = "Level Up  %dg %s" % [state.level_up_price(), hints["level"]] if state.level() < state.cfg.max_level else "Max level"
+	_level_btn.text = "Level Up · %dg %s" % [state.level_up_price(), hints["level"]] if state.level() < state.cfg.max_level else "Max level"
 	_level_btn.disabled = not can_level
 	var free: bool = state.free_rerolls > 0
-	_reroll_btn.text = "Reroll  %s %s" % ["free" if free else "%dg" % state.cfg.reroll_price, hints["reroll"]]
+	_reroll_btn.text = "Reroll · %s" % ["free" if free else "%dg" % state.reroll_price()]
 	_reroll_btn.disabled = not free and state.gold < state.cfg.reroll_price
-	_lock_btn.text = "%s %s" % ["Shop locked" if state.shop_locked else "Lock shop", hints["lock"]]
+	_lock_btn.text = "Locked" if state.shop_locked else "Lock"
 	_lock_btn.icon = UiTheme.icon_sized("lock" if state.shop_locked else "unlock", 24)
 	_gold_lbl.text = str(state.gold)
 	_free_lbl.text = "%d free reroll%s" % [state.free_rerolls, "" if state.free_rerolls == 1 else "s"] if free else ""
 	for b: Button in [_level_btn, _reroll_btn, _lock_btn]:
-		b.add_theme_font_size_override("font_size", mini(px, 18))
+		b.add_theme_font_size_override("font_size", mini(px, 17))
+	if _seal != null:
+		_seal.queue_redraw()
 	for c: Control in _cards:
 		c.queue_redraw()
 
@@ -152,8 +178,95 @@ func _outline(c: Color, w: int) -> StyleBoxFlat:
 	return sb
 
 
+## The red wax seal: START FIGHT, with the hold hint on a small linen tag.
+func _draw_seal() -> void:
+	var c := Vector2(44, 44)
+	var lift: Vector2 = Vector2(0, -4) if _seal_hover else Vector2.ZERO
+	_seal.draw_circle(c + Vector2(4, 4), 42, Color(0.03, 0.02, 0.04, 0.85))
+	var pts := PackedVector2Array()
+	for k: int in 28:
+		var a: float = TAU * float(k) / 28.0
+		pts.append(c + lift + Vector2(cos(a), sin(a)) * (42.0 if k % 2 == 0 else 39.0))
+	_seal.draw_colored_polygon(pts, UiTheme.RED)
+	_seal.draw_arc(c + lift, 31, 0, TAU, 40, Color("8c1c24"), 3.0)
+	if _seal_hover:
+		_seal.draw_arc(c + lift, 44, 0, TAU, 48, UiTheme.FOCUS, 3.0)
+	var f: Font = UiTheme.font("number")
+	_seal.draw_string(f, c + lift + Vector2(-40, -2), "START", HORIZONTAL_ALIGNMENT_CENTER, 80, 16, UiTheme.PARCH)
+	_seal.draw_string(f, c + lift + Vector2(-40, 16), "FIGHT", HORIZONTAL_ALIGNMENT_CENTER, 80, 16, UiTheme.PARCH)
+	var tf: Font = UiTheme.font("tag")
+	var tw: float = tf.get_string_size(seal_hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 10.0
+	var tag := Rect2(c + Vector2(-tw * 0.5, 30), Vector2(tw, 18))
+	_seal.draw_rect(tag, UiTheme.PARCH)
+	_seal.draw_rect(tag, UiTheme.INK, false, 1.5)
+	_seal.draw_string(tf, tag.position + Vector2(5, 14), seal_hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, UiTheme.INK)
+
+
 func card_rect(slot: int) -> Rect2:
 	return Rect2(position + _cards[slot].position, CARD) if slot >= 0 and slot < _cards.size() else Rect2()
+
+
+const CARD_ART: String = "res://art/cards/%s.jpg"
+static var _art: Dictionary[StringName, Texture2D] = {}
+
+
+static func card_art(u: UnitData) -> Texture2D:
+	if not _art.has(u.id):
+		var p: String = CARD_ART % String(u.id)
+		_art[u.id] = load(p) as Texture2D if ResourceLoader.exists(p) else null
+	return _art[u.id]
+
+
+## Heraldry card (docs/look/ui-style.md): tier-colored field, painted art or a big shield charge,
+## cost shield top-left, trait charges top-right, linen name strip.
+func _draw_heraldry_card(c: Control, u: UnitData) -> void:
+	var r := Rect2(Vector2.ZERO, CARD)
+	var tier: Color = UiTheme.cost_color(u.cost)
+	c.draw_style_box(UiTheme.panel_box(tier, UiTheme.INK, 3, 0, 0), r)
+	var art_r := Rect2(Vector2(6, 6), Vector2(CARD.x - 12, CARD.y - 40))
+	var art: Texture2D = card_art(u)
+	if art != null:
+		# Cover the art box, keep aspect.
+		var ts: Vector2 = art.get_size()
+		var k: float = maxf(art_r.size.x / ts.x, art_r.size.y / ts.y)
+		var src_size: Vector2 = art_r.size / k
+		var src := Rect2((ts - src_size) * Vector2(0.5, 0.2), src_size)
+		c.draw_texture_rect_region(art, art_r, src)
+	else:
+		c.draw_rect(art_r, tier.darkened(0.35))
+		var tok: Texture2D = UnitModel.token_texture(u, false)
+		var th: float = art_r.size.y - 14.0
+		var tw: float = th * 0.8
+		c.draw_texture_rect(tok, Rect2(art_r.position + Vector2((art_r.size.x - tw) * 0.5, 7), Vector2(tw, th)), false)
+	c.draw_rect(art_r, UiTheme.INK, false, 2.0)
+	# Name strip (linen)
+	var strip := Rect2(Vector2(6, CARD.y - 32), Vector2(CARD.x - 12, 26))
+	c.draw_rect(strip, UiTheme.PARCH)
+	c.draw_rect(strip, UiTheme.INK, false, 2.0)
+	var f: Font = UiTheme.font("bold")
+	c.draw_string(f, strip.position + Vector2(8, 20), u.first_name(), HORIZONTAL_ALIGNMENT_LEFT, strip.size.x - 50, mini(px, 18), UiTheme.INK)
+	# Price with coin, right of the strip
+	var afford: bool = state.gold >= state.price_of(u)
+	var nf: Font = UiTheme.font("number")
+	c.draw_texture_rect(UiTheme.icon("gold"), Rect2(strip.position + Vector2(strip.size.x - 40, 4), Vector2(18, 18)), false)
+	c.draw_string(nf, strip.position + Vector2(strip.size.x - 19, 20), str(state.price_of(u)), HORIZONTAL_ALIGNMENT_LEFT, 18, 18, UiTheme.INK if afford else UiTheme.RED)
+	# Cost shield, top-left
+	var sh := PackedVector2Array([Vector2(2, 2), Vector2(30, 2), Vector2(30, 22), Vector2(16, 34), Vector2(2, 22)])
+	c.draw_colored_polygon(sh, UiTheme.PARCH)
+	c.draw_polyline(sh + PackedVector2Array([sh[0]]), UiTheme.INK, 2.0)
+	c.draw_string(nf, Vector2(2, 24), str(u.cost), HORIZONTAL_ALIGNMENT_CENTER, 28, 18, UiTheme.INK)
+	# Trait charges, top-right (small linen shields with the trait icon)
+	var y: float = 4.0
+	for t: TraitData in u.traits():
+		var box := Rect2(Vector2(CARD.x - 30, y), Vector2(24, 24))
+		c.draw_rect(box, UiTheme.PARCH)
+		c.draw_rect(box, UiTheme.INK, false, 2.0)
+		var ic: Texture2D = UiTheme.trait_icon(t.id)
+		if ic != null:
+			c.draw_texture_rect(ic, box.grow(-3), false, t.color.darkened(0.2))
+		y += 27.0
+	if u.is_romance():
+		c.draw_texture_rect(UiTheme.icon("partner"), Rect2(Vector2(10, 40), Vector2(20, 20)), false, UiTheme.PINK)
 
 
 func _draw_card(c: Control, s: int) -> void:
@@ -167,41 +280,14 @@ func _draw_card(c: Control, s: int) -> void:
 		if state.shop_locked:
 			c.draw_texture_rect(UiTheme.icon("lock"), Rect2(CARD * 0.5 - Vector2(14, 14), Vector2(28, 28)), false, Color(1, 1, 1, 0.3))
 	else:
-		var cc: Color = UiTheme.cost_color(u.cost)
-		var bg := UiTheme.panel_box(u.color.darkened(0.55), cc, 3, 8, 0)
-		bg.shadow_size = 4
-		c.draw_style_box(bg, r)
-		var pic: Texture2D = portraits.get_portrait(u) if portraits != null else null
-		if pic != null:
-			c.draw_texture_rect(pic, Rect2(Vector2(3, 3), CARD - Vector2(6, 6)), false)
-		# Bottom strip: name and cost
-		c.draw_rect(Rect2(Vector2(3, CARD.y - 32), Vector2(CARD.x - 6, 29)), Color(0.05, 0.04, 0.03, 0.85))
-		var f: Font = UiTheme.font("bold")
-		var name_px: int = mini(px, 18)
-		c.draw_string_outline(f, Vector2(10, CARD.y - 11), u.first_name(), HORIZONTAL_ALIGNMENT_LEFT, 104, name_px, 4, UiTheme.INK)
-		c.draw_string(f, Vector2(10, CARD.y - 11), u.first_name(), HORIZONTAL_ALIGNMENT_LEFT, 104, name_px, UiTheme.PARCH)
-		var afford: bool = state.gold >= state.price_of(u)
-		c.draw_texture_rect(UiTheme.icon("gold"), Rect2(Vector2(CARD.x - 46, CARD.y - 28), Vector2(20, 20)), false)
-		c.draw_string(f, Vector2(CARD.x - 24, CARD.y - 11), str(state.price_of(u)), HORIZONTAL_ALIGNMENT_LEFT, 20, name_px, UiTheme.GOLD if afford else UiTheme.BAD)
-		# Traits, top left
-		var y: float = 8.0
-		var small: Font = UiTheme.font("bold")
-		for t: TraitData in u.traits():
-			var ic: Texture2D = UiTheme.trait_icon(t.id)
-			c.draw_rect(Rect2(Vector2(6, y - 1), Vector2(22, 22)), Color(0, 0, 0, 0.55))
-			if ic != null:
-				c.draw_texture_rect(ic, Rect2(Vector2(7, y), Vector2(20, 20)), false)
-			var tn: String = "Flame" if t.id == &"order_of_the_flame" else ("Guard" if t.id == &"royal_guard" else t.display_name)
-			c.draw_string_outline(small, Vector2(31, y + 15), tn, HORIZONTAL_ALIGNMENT_LEFT, 90, 13, 3, UiTheme.INK)
-			c.draw_string(small, Vector2(31, y + 15), tn, HORIZONTAL_ALIGNMENT_LEFT, 90, 13, UiTheme.PARCH)
-			y += 24.0
+		_draw_heraldry_card(c, u)
 		# Owned copies, romance heart, good pick
+		var small: Font = UiTheme.font("bold")
+		var afford: bool = state.gold >= state.price_of(u)
 		var own: int = state.owned_count(u.id, 1)
 		if own > 0:
-			c.draw_style_box(UiTheme.panel_box(Color(0.1, 0.3, 0.12, 0.95), UiTheme.GOOD, 1, 5, 0), Rect2(Vector2(CARD.x - 42, 6), Vector2(36, 22)))
-			c.draw_string(small, Vector2(CARD.x - 38, 23), "%d/3" % own, HORIZONTAL_ALIGNMENT_LEFT, 32, 15, UiTheme.PARCH)
-		if u.is_romance():
-			c.draw_texture_rect(UiTheme.icon("partner"), Rect2(Vector2(CARD.x - 30, 32), Vector2(22, 22)), false)
+			c.draw_style_box(UiTheme.panel_box(UiTheme.GREEN, UiTheme.INK, 2, 0, 0), Rect2(Vector2(CARD.x - 44, CARD.y - 64), Vector2(38, 22)))
+			c.draw_string(small, Vector2(CARD.x - 40, CARD.y - 47), "%d / 3" % own, HORIZONTAL_ALIGNMENT_LEFT, 34, 14, UiTheme.PARCH)
 		if good_pick_glow and state.is_good_pick(s):
 			var a: float = 0.6 + 0.4 * sin(_pulse * 4.0)
 			c.draw_style_box(_outline(Color(1.0, 0.92, 0.5, a), 3), r.grow(-1))

@@ -156,7 +156,26 @@ func test_board_and_bench_are_on_screen_above_the_shop() -> void:
 
 # ---------------------------------------------------------------- unit models
 
+func test_painted_units_use_their_painting_or_a_shield_token() -> void:
+	assert_true(UnitModel.painted, "the painted look is on (3D models dropped)")
+	for u: UnitData in cs.units:
+		var m := UnitModel.new()
+		add_child_autofree(m)
+		m.setup(u, 2, false)
+		assert_false(m.real_model)
+		var sp: Sprite3D = m.find_child("Paint", true, false) as Sprite3D
+		assert_not_null(sp, "%s has a sprite" % u.id)
+		if ResourceLoader.exists(UnitModel.PAINT_DIR % String(u.id)):
+			assert_eq(sp.texture.resource_path, UnitModel.PAINT_DIR % String(u.id))
+		assert_gt(m.top_height, 1.0)
+		m.play("attack", 0.5)
+		m.play("die")
+		assert_true(m.dead)
+	assert_true(ResourceLoader.exists(UnitModel.PAINT_DIR % "knight_commander"), "Isolde has her painting")
+
+
 func test_every_unit_gets_its_real_model() -> void:
+	UnitModel.painted = false
 	for u: UnitData in cs.units:
 		var m := UnitModel.new()
 		add_child_autofree(m)
@@ -171,9 +190,11 @@ func test_every_unit_gets_its_real_model() -> void:
 		add_child_autofree(em)
 		em.setup(e, 1, true, Color.RED)
 		assert_true(em.enemy)
+	UnitModel.painted = true
 
 
 func test_model_check_on_a_stand_in() -> void:
+	UnitModel.painted = false
 	var m := UnitModel.new()
 	add_child_autofree(m)
 	m.setup(cs.enemy_templates[0], 1, true, Color.RED)   # enemies still use stand-ins
@@ -186,6 +207,7 @@ func test_model_check_on_a_stand_in() -> void:
 	assert_string_contains(problems, "No animations")
 	assert_false(problems.contains("Height"), problems)
 	assert_false(problems.contains("Origin"), problems)
+	UnitModel.painted = true
 
 
 func test_model_check_passes_a_model_that_follows_the_contract() -> void:

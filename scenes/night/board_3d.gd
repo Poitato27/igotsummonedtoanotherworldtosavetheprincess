@@ -58,7 +58,7 @@ static func hex_pos(i: int) -> Vector3:
 
 
 static func bench_pos(slot: int) -> Vector3:
-	return Vector3((float(slot) - 4.0) * BENCH_GAP, TILE_Y, 1.5 * R * 3.5 + 2.15)
+	return Vector3((float(slot) - 4.0) * BENCH_GAP, TILE_Y, 1.5 * R * 3.5 + (1.35 if UnitModel.painted else 2.15))
 
 
 ## What is under a screen point: {zone: "board"/"bench"/"", index}.
@@ -122,7 +122,56 @@ func _mesh(mesh: Mesh, mat: Material, pos: Vector3, parent: Node3D = null, shado
 	return mi
 
 
+## The painted field plate behind the board (GDD §9: one painted plate per fight place; night 2+ uses
+## the moonlit one). Stretched to cover the screen.
+const PLATE_CLEAR: String = "res://art/field/plate_clear.jpg"
+const PLATE_MOON: String = "res://art/field/plate_moon.jpg"
+## Painted look: the camera sits higher and looks down more, so the board lies on the plate's meadow.
+## Fitted so row 0 sits at y 200, your back row at y 555 and the bench on the plate's wall (y 625).
+const PAINT_CAM_POS: Vector3 = Vector3(0.0, 14.0, 22.0)
+const PAINT_CAM_LOOK: Vector3 = Vector3(0.0, 0.0, 1.5)
+const PAINT_CAM_FOV: float = 28.0
+var _plate: TextureRect
+
+
+func _build_painted_world() -> void:
+	camera = Camera3D.new()
+	camera.name = "Camera"
+	camera.fov = PAINT_CAM_FOV
+	camera.position = PAINT_CAM_POS
+	add_child(camera)
+	camera.look_at_from_position(camera.position, PAINT_CAM_LOOK, Vector3.UP)
+	camera.current = true
+	var env := Environment.new()
+	env.background_mode = Environment.BG_CANVAS
+	env.background_canvas_max_layer = -1
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1, 1, 1)
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+	var layer := CanvasLayer.new()
+	layer.layer = -1
+	add_child(layer)
+	_plate = TextureRect.new()
+	_plate.texture = load(PLATE_CLEAR)
+	_plate.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_plate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_plate.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_plate)
+
+
+## Night 1 is clear; later nights use the moonlit plate.
+func set_night(night: int) -> void:
+	if _plate != null:
+		_plate.texture = load(PLATE_CLEAR if night <= 1 else PLATE_MOON)
+
+
 func _build_world() -> void:
+	if UnitModel.painted:
+		_build_painted_world()
+		return
 	camera = Camera3D.new()
 	camera.name = "Camera"
 	camera.fov = CAM_FOV
@@ -224,7 +273,33 @@ func _build_world() -> void:
 		_mesh(cone, tree_mat, pos + Vector3(0, cone.height * 0.5, 0))
 
 
+## Painted look: thin linen hex outlines on the meadow (yours) and faint red ones (theirs); the bench is
+## a row of outlined slots on the wall.
+func _build_painted_board() -> void:
+	var hexp := PackedVector2Array()
+	for k: int in 6:
+		var a: float = deg_to_rad(60.0 * float(k) - 30.0)
+		hexp.append(Vector2(cos(a), sin(a)) * R * 0.97)
+	var ring: ArrayMesh = _ring_mesh(hexp, 0.05)
+	var mine := StandardMaterial3D.new()
+	mine.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mine.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mine.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mine.albedo_color = Color(0.94, 0.9, 0.83, 0.32)
+	var theirs: StandardMaterial3D = mine.duplicate()
+	theirs.albedo_color = Color(0.9, 0.35, 0.3, 0.22)
+	for i: int in Hex.COUNT:
+		_mesh(ring, mine if Hex.is_player_side(i) else theirs, hex_pos(i) + Vector3(0, 0.01, 0), null, false)
+	var sq := PackedVector2Array([Vector2(0.62, 0.62), Vector2(-0.62, 0.62), Vector2(-0.62, -0.62), Vector2(0.62, -0.62)])
+	var slot: ArrayMesh = _ring_mesh(sq, 0.05)
+	for s: int in NightState.EXTRA_SLOT:
+		_mesh(slot, mine, bench_pos(s) + Vector3(0, 0.01, 0), null, false)
+
+
 func _build_board() -> void:
+	if UnitModel.painted:
+		_build_painted_board()
+		return
 	var tile := CylinderMesh.new()
 	tile.top_radius = R * 0.93
 	tile.bottom_radius = R * 0.97

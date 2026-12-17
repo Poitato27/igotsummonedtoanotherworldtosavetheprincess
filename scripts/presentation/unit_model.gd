@@ -6,6 +6,15 @@ class_name UnitModel
 extends Node3D
 
 const MODEL_DIR: String = "res://art/units3d/%s/%s.glb"
+## Painted look (Jorn, 17 Dec: 3D models dropped): units are painted cut-outs standing on the field.
+## art/units2d/<id>.png; a unit with no painting yet shows a heraldic shield token. Enemies share
+## art/units2d/_enemy.png, tinted by enemy type.
+const PAINT_DIR: String = "res://art/units2d/%s.png"
+const ENEMY_PAINT: String = "res://art/units2d/_enemy.png"
+## Height of a painted unit on the board, in meters (1 hex = 1 m centre to corner).
+const PAINT_HEIGHT: float = 2.7
+static var painted: bool = true
+static var _tokens: Dictionary[String, Texture2D] = {}
 const ANIMS: PackedStringArray = ["idle", "walk", "attack", "cast", "hit", "die", "victory", "stunned"]
 ## Scale by star and rank (in game, not in the file).
 const STAR_SCALE: Array[float] = [1.0, 1.0, 1.12, 1.25]
@@ -47,6 +56,10 @@ var _victory: bool = false
 var _stunned: bool = false
 var _flashing: bool = false
 var _saved_emit: Array[Array] = []
+var _paper: Node3D          # painted mode: moves for lunge and bob
+var _sprite: Sprite3D
+var _label: Label3D
+var _paint_top: float = PAINT_HEIGHT
 
 
 ## The player's picked outfit per unit (set from the profile by RunFlow and the Gallery). 1 = the Step 2
@@ -67,6 +80,15 @@ func setup(unit: UnitData, stars: int, is_enemy: bool, enemy_tint: Color = Color
 	_rig = Node3D.new()
 	_rig.name = "Rig"
 	add_child(_rig)
+	if painted:
+		_build_paper()
+		_build_ring()
+		var ps: float = STAR_SCALE[star] * (BOSS_SCALE if unit.threat >= 4 else (ELITE_SCALE if unit.threat > 1 else 1.0))
+		_rig.scale = Vector3.ONE * ps
+		top_height = _paint_top * ps
+		set_ghost(is_ghost)
+		play("idle")
+		return
 	var path: String = MODEL_DIR % [String(unit.id), String(unit.id)]
 	if outfit() == 1 and ResourceLoader.exists(OUTFIT2_FILE % [String(unit.id), String(unit.id)]):
 		path = OUTFIT2_FILE % [String(unit.id), String(unit.id)]
@@ -110,6 +132,124 @@ func _collect_materials(n: Node) -> void:
 				_mats.append(copy)
 	for c: Node in n.get_children():
 		_collect_materials(c)
+
+
+# ---------------------------------------------------------------- painted
+
+func _build_paper() -> void:
+	_paper = Node3D.new()
+	_paper.name = "Paper"
+	_rig.add_child(_paper)
+	_sprite = Sprite3D.new()
+	_sprite.name = "Paint"
+	_sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	_sprite.shaded = false
+	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_sprite.centered = true
+	var tex: Texture2D = null
+	var own: String = PAINT_DIR % String(data.id)
+	if not enemy and ResourceLoader.exists(own):
+		tex = load(own)
+	elif enemy and ResourceLoader.exists(ENEMY_PAINT):
+		tex = load(ENEMY_PAINT)
+		_sprite.modulate = Color(1, 1, 1).lerp(tint, 0.35)
+	if tex == null:
+		tex = token_texture(data, enemy)
+	_sprite.texture = tex
+	var is_token: bool = tex == _tokens.get(_token_key(data, enemy))
+	var h: float = 1.15 if is_token else PAINT_HEIGHT
+	_sprite.pixel_size = h / float(tex.get_height())
+	_sprite.position = Vector3(0, h * 0.5 + (0.25 if is_token else 0.0), 0)
+	_paint_top = h + (0.25 if is_token else 0.0)
+	_paper.add_child(_sprite)
+	if is_token:
+		_label = Label3D.new()
+		_label.text = data.short_name if data.short_name != "" else data.display_name.substr(0, 2)
+		_label.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+		_label.font = UiTheme.font("bold")
+		_label.font_size = 64
+		_label.pixel_size = 0.0045
+		_label.outline_size = 12
+		_label.modulate = UiTheme.PARCH
+		_label.outline_modulate = Color(0.09, 0.08, 0.1)
+		_label.position = Vector3(0, h * 0.55 + 0.25, 0.02)
+		_label.no_depth_test = false
+		_paper.add_child(_label)
+
+
+static func _token_key(d: UnitData, is_enemy: bool) -> String:
+	return "%s:%s" % [String(d.id), "e" if is_enemy else "p"]
+
+
+## A heraldic shield in the unit's first trait color (enemies: red), with a sable edge. Cached.
+static func token_texture(d: UnitData, is_enemy: bool) -> Texture2D:
+	var key: String = _token_key(d, is_enemy)
+	if _tokens.has(key):
+		return _tokens[key]
+	var w: int = 120
+	var h: int = 150
+	var fill: Color = Color(0.71, 0.15, 0.18)
+	if not is_enemy:
+		var ts: Array[TraitData] = d.traits()
+		fill = ts[0].color if not ts.is_empty() else UiTheme.cost_color(d.cost)
+	var edge := Color(0.09, 0.08, 0.1)
+	var linen := Color(0.94, 0.9, 0.83)
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for y: int in h:
+		for x: int in w:
+			var d0: float = _shield_dist(float(x) + 0.5, float(y) + 0.5, float(w), float(h))
+			if d0 < 0.0:
+				continue
+			var c: Color = edge if d0 < 7.0 else (linen if d0 < 11.0 else fill)
+			img.set_pixel(x, y, c)
+	var t := ImageTexture.create_from_image(img)
+	_tokens[key] = t
+	return t
+
+
+## Distance inside a heater shield outline (negative = outside), in pixels.
+static func _shield_dist(x: float, y: float, w: float, h: float) -> float:
+	var top: float = y
+	var side: float = minf(x, w - x)
+	if y < h * 0.55:
+		return minf(top, side)
+	# The lower part curves in to a point at the bottom centre.
+	var t: float = (y - h * 0.55) / (h * 0.45)
+	var half: float = (w * 0.5) * sqrt(maxf(0.0, 1.0 - t * t))
+	var dx: float = half - absf(x - w * 0.5)
+	return minf(dx, h - y + 1.0) if dx > 0.0 else -1.0
+
+
+func _pose_paper(a: float) -> void:
+	var bob: float = sin(_t * 2.2) * 0.02
+	var lunge: float = 0.0
+	var lift: float = 0.0
+	var shake: float = 0.0
+	if moving and not dead:
+		bob = absf(sin(_t * 11.0)) * 0.08
+	if _victory and not dead:
+		lift = absf(sin(_t * 5.0)) * 0.22
+	match _action:
+		"attack":
+			lunge = sin(a * PI) * (0.18 if data.is_ranged() else 0.42)
+		"cast":
+			lift = sin(a * PI) * 0.3
+		"die":
+			var f: float = minf(1.0, a * 1.6)
+			_sprite.modulate.a = 1.0 - f
+			lift = -f * 0.4
+	if _stunned and not dead:
+		shake = sin(_t * 40.0) * 0.04
+	_paper.position = Vector3(shake, bob + lift, lunge)
+	if _label != null:
+		_label.modulate.a = _sprite.modulate.a
+	if _flash > 0.0:
+		_sprite.modulate = Color(2.2, 2.2, 2.2, _sprite.modulate.a)
+	elif not dead:
+		var base: Color = Color(1, 1, 1).lerp(tint, 0.35) if enemy and _sprite.texture == load(ENEMY_PAINT) else Color.WHITE
+		_sprite.modulate = Color(base.r, base.g, base.b, 0.55 if ghost else 1.0)
 
 
 # ---------------------------------------------------------------- stand-in
@@ -301,6 +441,9 @@ func _props(steel: StandardMaterial3D, wood: StandardMaterial3D, cloth: Standard
 
 
 func _build_ring() -> void:
+	if painted:
+		_build_flat_ring()
+		return
 	var ring := CylinderMesh.new()
 	ring.top_radius = 0.56
 	ring.bottom_radius = 0.6
@@ -327,10 +470,44 @@ func _build_ring() -> void:
 	add_child(_ring)
 
 
+## Painted look: a thin flat ring at the feet (yours blue, enemies red, partner rose).
+func _build_flat_ring() -> void:
+	var c: Color = Color(0.17, 0.35, 0.66)
+	if enemy:
+		c = Color(0.71, 0.15, 0.18)
+	elif partner:
+		c = Color(0.79, 0.34, 0.48)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n: int = 40
+	for k: int in n:
+		var a0: float = TAU * float(k) / float(n)
+		var a1: float = TAU * float(k + 1) / float(n)
+		var o0 := Vector3(cos(a0), 0, sin(a0) * 0.8) * 0.62
+		var o1 := Vector3(cos(a1), 0, sin(a1) * 0.8) * 0.62
+		var i0: Vector3 = o0 * 0.78
+		var i1: Vector3 = o1 * 0.78
+		for v: Vector3 in [o0, o1, i1, o0, i1, i0]:
+			st.add_vertex(v)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = Color(c.r, c.g, c.b, 0.85)
+	_ring = MeshInstance3D.new()
+	_ring.mesh = st.commit()
+	_ring.material_override = m
+	_ring.position = Vector3(0, 0.02, 0)
+	_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_ring)
+
+
 # ---------------------------------------------------------------- look
 
 func set_ghost(on: bool) -> void:
 	ghost = on
+	if _sprite != null:
+		_sprite.modulate.a = 0.55 if on else 1.0
 	for m: StandardMaterial3D in _mats:
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if on else BaseMaterial3D.TRANSPARENCY_DISABLED
 		m.albedo_color.a = 0.38 if on else 1.0
@@ -405,6 +582,9 @@ func _process(delta: float) -> void:
 				_anim.speed_scale = 1.0
 		_procedural_extra(a)
 		_apply_flash()
+		return
+	if _paper != null:
+		_pose_paper(a)
 		return
 	if _body == null:
 		return

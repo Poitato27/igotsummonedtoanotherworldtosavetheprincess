@@ -18,3 +18,25 @@ Jorn (17 Dec): no fine-tuning in G3. Build the systems, run quick sanity sims on
 
 Sanity sim (B2, run 3, Castle Works off, 1,000 runs, `data/p1_run3.csv`): run wins 53.3%, fights 83.4%,
 bosses beaten 60.2%, D37 4.1%. Nothing broken.
+
+## Playable slice: painted look
+
+Jorn's playtest bar: painted field, Heraldry UI, tutorial. This part puts the mock art (branch `visual/concept-look`)
+into the game. `UnitModel.painted` (on by default) switches the whole game to the painted look.
+
+- **Field**: painted plate behind the board (`art/field/plate_clear.jpg`, night 2+ `plate_moon.jpg`), fixed camera,
+  thin linen hex outlines, bench slots.
+- **Units**: flat paintings that face the camera (`art/units2d/<id>.png`). 11 units have a painting now
+  (the 8 heroines + Elven Ranger, Pyromancer, Royal Champion). The rest show a heraldic shield token in their
+  trait color with their short name. Enemies share one painting, tinted. Small moves: bob, lunge, hit flash, fade.
+- **HUD (Heraldry)**: castle shield top right, purse and level at the bottom left, shop cards with card art or a
+  token, linen pennant buttons, one red wax seal = Start Fight. Fonts: Grenze Gotisch titles, Alegreya Sans body.
+- **Day**: the painted hub behind the day shop with your partner's painting (`Castle3D` painted mode).
+
+Still stand-ins (needs Jorn's PC art queue): paintings for the other 9 player units, the 4 enemy types and 3 bosses,
+and card art for the non-heroine cards.
+
+![prep](img/slice_prep.jpg)
+![fight](img/slice_fight.jpg)
+![tutorial](img/slice_tutorial.jpg)
+![day](img/slice_day.jpg)

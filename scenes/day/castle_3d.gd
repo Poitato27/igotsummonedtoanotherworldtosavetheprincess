@@ -28,9 +28,19 @@ var _ring: MeshInstance3D
 var _partner_model: UnitModel
 var _time: float = 0.0
 var _built: Dictionary[StringName, int] = {}
+## Painted look: the hub painting behind the day shop, and the partner's painting in front of it.
+const HUB: String = "res://art/field/hub.jpg"
+## The shop panel covers the left; slide the painting right so the chapel, the market and the gate show.
+const HUB_SHIFT: float = 210.0
+var _hub_partner: TextureRect
+var _painted: bool = false
 
 
 func _ready() -> void:
+	if UnitModel.painted:
+		_painted = true
+		_build_hub()
+		return
 	_build_world()
 	for id: StringName in PLOTS:
 		var n := Node3D.new()
@@ -50,6 +60,9 @@ func _ready() -> void:
 
 
 func refresh() -> void:
+	if _painted:
+		_refresh_hub()
+		return
 	for id: StringName in _plots:
 		var lv: int = levels.get(id, 0)
 		if _built.get(id, -1) == lv:
@@ -74,6 +87,10 @@ func refresh() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if _painted:
+		if _hub_partner != null:
+			_hub_partner.position.y = 400.0 + sin(_time * 1.6) * 3.0
+		return
 	# A slow sway of the camera so the castle feels alive.
 	var a: float = sin(_time * 0.12) * 0.22
 	var pos := Vector3(sin(a) * 33.0, 24.0, cos(a) * 33.0 + 2.0)
@@ -81,6 +98,56 @@ func _process(delta: float) -> void:
 	if _ring.visible:
 		_ring.rotation.y = _time * 0.6
 		(_ring.material_override as StandardMaterial3D).emission_energy_multiplier = 1.8 + sin(_time * 4.0) * 0.8
+
+
+# ================================================================ painted hub
+
+func _build_hub() -> void:
+	camera = Camera3D.new()
+	add_child(camera)
+	camera.current = true
+	var env := Environment.new()
+	env.background_mode = Environment.BG_CANVAS
+	env.background_canvas_max_layer = -1
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+	var layer := CanvasLayer.new()
+	layer.layer = -1
+	add_child(layer)
+	var back := ColorRect.new()
+	back.color = UiTheme.INK
+	back.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(back)
+	var plate := TextureRect.new()
+	plate.name = "Hub"
+	plate.texture = load(HUB)
+	plate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	plate.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	plate.position = Vector2(HUB_SHIFT, 0.0)
+	plate.size = Vector2(1280.0, 800.0)
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(plate)
+	_hub_partner = TextureRect.new()
+	_hub_partner.name = "Partner"
+	_hub_partner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hub_partner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+	_hub_partner.position = Vector2(800.0, 400.0)
+	_hub_partner.size = Vector2(170.0, 270.0)
+	_hub_partner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_hub_partner)
+	_refresh_hub()
+
+
+func _refresh_hub() -> void:
+	if _hub_partner == null:
+		return
+	_hub_partner.visible = partner != null
+	if partner == null:
+		return
+	var own: String = UnitModel.PAINT_DIR % String(partner.id)
+	_hub_partner.texture = load(own) if ResourceLoader.exists(own) else UnitModel.token_texture(partner, false)
 
 
 # ================================================================ buildings

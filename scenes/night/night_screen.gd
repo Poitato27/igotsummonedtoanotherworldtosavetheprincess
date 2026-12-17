@@ -67,6 +67,7 @@ var _overlay: BoardOverlay
 var _shop: ShopBar
 var _portraits: PortraitCache
 var _castle_bar: ProgressBar
+var _castle_shield: Control
 var _stage_title: Label
 var _stage_pips: Control
 var _stage_info: Label
@@ -154,6 +155,7 @@ func _use_state(s: NightState) -> void:
 		board.end_fight()
 	board.prep = prep
 	board.state = state
+	board.set_night(state.night)
 	_shop.state = state
 	_shop.prep = prep
 	sim = null
@@ -668,6 +670,14 @@ func _build_hud() -> void:
 	cl.add_theme_color_override("font_outline_color", UiTheme.INK)
 	cl.add_theme_constant_override("outline_size", 5)
 	_castle_bar.add_child(cl)
+	# Heraldry: the castle is a red shield top-right with one big number (the bar stays as data only).
+	castle.visible = false
+	_castle_shield = Control.new()
+	_castle_shield.position = Vector2(1162, 0)
+	_castle_shield.size = Vector2(104, 122)
+	_castle_shield.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_castle_shield.draw.connect(_draw_castle_shield)
+	_ui.add_child(_castle_shield)
 
 	# Stage bar (top centre): night, fight pips, timer.
 	var stage := PanelContainer.new()
@@ -693,7 +703,7 @@ func _build_hud() -> void:
 
 	# Traits (left)
 	_traits_box = PanelContainer.new()
-	_traits_box.position = Vector2(14, 84)
+	_traits_box.position = Vector2(14, 72)
 	_traits_box.custom_minimum_size = Vector2(250, 0)
 	_ui.add_child(_traits_box)
 	_traits_ctrl = Control.new()
@@ -703,7 +713,7 @@ func _build_hud() -> void:
 
 	# Info (right): unit card, next wave, shop chance, tonight's units.
 	_info_box = PanelContainer.new()
-	_info_box.position = Vector2(988, 84)
+	_info_box.position = Vector2(950, 130)
 	_info_box.custom_minimum_size = Vector2(278, 0)
 	_info_box.size = Vector2(278, 300)
 	_ui.add_child(_info_box)
@@ -736,6 +746,9 @@ func _build_hud() -> void:
 		if mode == Mode.PREP and not _paused() and not _tutorial_blocks("level_up"):
 			_clock()
 			_report(prep.level_up()))
+	_shop.fight_pressed.connect(func() -> void:
+		if mode == Mode.PREP and not _paused() and not _tutorial_blocks("ready"):
+			_start_fight())
 	_shop.lock_pressed.connect(func() -> void:
 		if mode == Mode.PREP and not _paused() and not _tutorial_blocks("lock"):
 			_clock()
@@ -744,7 +757,7 @@ func _build_hud() -> void:
 	# Button legend (very bottom)
 	_legend = Label.new()
 	_legend.theme_type_variation = "Small"
-	_legend.position = Vector2(14, 776)
+	_legend.position = Vector2(14, 779)
 	_legend.size = Vector2(1252, 22)
 	_legend.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_ui.add_child(_legend)
@@ -829,10 +842,36 @@ func _update_stage() -> void:
 	_stage_pips.queue_redraw()
 	_castle_bar.max_value = maxi(state.cfg.castle_health, state.opts.castle_health)
 	_castle_bar.value = state.castle.castle_health
+	_castle_shield.queue_redraw()
 	(_castle_bar.get_node("Value") as Label).text = "%d / %d" % [state.castle.castle_health, int(_castle_bar.max_value)]
 
 
 ## One pip per fight: won (green), lost (red), now (gold, pulsing), later (dark); the big fight is a skull.
+## The castle shield (GDD §3 castle states: Strong / Damaged / Breached by % of max).
+func _draw_castle_shield() -> void:
+	if state == null:
+		return
+	var w: float = 96.0
+	var h: float = 112.0
+	var o := Vector2(4, 2)
+	var pts := PackedVector2Array([o, o + Vector2(w, 0), o + Vector2(w, h * 0.55), o + Vector2(w * 0.5, h), o + Vector2(0, h * 0.55)])
+	var shadow := PackedVector2Array()
+	for q: Vector2 in pts:
+		shadow.append(q + Vector2(4, 4))
+	_castle_shield.draw_colored_polygon(shadow, Color(0.03, 0.02, 0.04, 0.85))
+	_castle_shield.draw_colored_polygon(pts, UiTheme.RED)
+	_castle_shield.draw_polyline(pts + PackedVector2Array([pts[0]]), UiTheme.INK, 3.0)
+	var ic: Texture2D = UiTheme.icon("castle")
+	if ic != null:
+		_castle_shield.draw_texture_rect(ic, Rect2(o + Vector2(w * 0.5 - 11, 8), Vector2(22, 22)), false, UiTheme.PARCH)
+	var hp: int = state.castle.castle_health
+	var mx: int = maxi(1, maxi(state.cfg.castle_health, state.opts.castle_health))
+	var nf: Font = UiTheme.font("number")
+	_castle_shield.draw_string(nf, o + Vector2(0, 68), str(hp), HORIZONTAL_ALIGNMENT_CENTER, w, 40, UiTheme.PARCH)
+	var st: String = CastleState.STATE_NAMES[CastleState.state_of(hp, mx)].to_upper()
+	_castle_shield.draw_string(UiTheme.font("tag"), o + Vector2(0, 86), "CASTLE" if st == "STRONG" else st, HORIZONTAL_ALIGNMENT_CENTER, w, 13, UiTheme.PARCH)
+
+
 func _draw_pips() -> void:
 	var n: int = state.fights
 	var w: float = _stage_pips.size.x
