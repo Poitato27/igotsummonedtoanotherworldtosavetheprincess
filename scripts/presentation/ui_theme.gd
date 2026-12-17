@@ -1,22 +1,28 @@
 ## The game's look for every screen: fonts, colors, panels, buttons and icons, built in code so the
 ## UI scale and text size settings (GDD §10) can rebuild it at any time.
-## Headings use Cinzel, body text Alegreya Sans (both OFL, in art/fonts/).
+## Heraldry (docs/look/ui-style.md, picked by Jorn 17 Dec): banners, shields, pennants and wax seals in flat
+## heraldic colors; square corners, hard sable shadows, no glass, no glow. Titles Grenze Gotisch, body
+## Alegreya Sans, small tags Alegreya Sans SC (all OFL, in art/fonts/). Gold means money and focus only.
 class_name UiTheme
 extends RefCounted
 
-const INK: Color = Color(0.07, 0.055, 0.05)
-const PANEL: Color = Color(0.11, 0.09, 0.08, 0.93)
-const PANEL_LIGHT: Color = Color(0.19, 0.15, 0.12, 0.96)
-const GOLD: Color = Color(0.95, 0.76, 0.31)
-const GOLD_DIM: Color = Color(0.62, 0.47, 0.2)
-const PARCH: Color = Color(0.95, 0.91, 0.8)
-const MUTED: Color = Color(0.72, 0.68, 0.6)
-const GOOD: Color = Color(0.5, 0.86, 0.48)
-const BAD: Color = Color(1.0, 0.45, 0.38)
-const PINK: Color = Color(1.0, 0.44, 0.6)
-const FOCUS: Color = Color(1.0, 0.93, 0.45)
-## Cost colors (GDD §9): grey, green, blue, purple, gold.
-const COST: Array[Color] = [Color(0.62, 0.62, 0.62), Color(0.36, 0.78, 0.38), Color(0.3, 0.6, 1.0), Color(0.72, 0.36, 0.92), Color(1.0, 0.78, 0.22)]
+const INK: Color = Color("17141b")          # sable
+const PANEL: Color = Color(0.09, 0.08, 0.106, 0.97)
+const PANEL_LIGHT: Color = Color("26222b")
+const GOLD: Color = Color("e3b53c")         # money and focus only
+const GOLD_DIM: Color = Color("4a4350")     # sable keyline on panels (name kept for old callers)
+const PARCH: Color = Color("efe7d4")        # linen
+const MUTED: Color = Color("b9b0a0")
+const GOOD: Color = Color("6fc08a")         # heal / win text on sable (green field is GREEN)
+const BAD: Color = Color("e0656b")          # danger text on sable (red field is RED)
+const PINK: Color = Color("c9577a")         # rose: bonds and hearts only
+const FOCUS: Color = Color("e3b53c")        # gold stitch
+const RED: Color = Color("b5262f")
+const BLUE: Color = Color("2c5aa8")
+const GREEN: Color = Color("2d7a4c")
+const PURPLE: Color = Color("6d3f8a")
+## Shop tiers (card field color): grey, green, blue, purple, ermine (linen).
+const COST: Array[Color] = [Color("a9aeb6"), Color("2d7a4c"), Color("2c5aa8"), Color("6d3f8a"), Color("efe7d4")]
 
 const ICON_DIR: String = "res://art/ui/drawn/icons/"
 
@@ -31,13 +37,14 @@ static func cost_color(cost: int) -> Color:
 static func font(kind: String = "body") -> Font:
 	if _fonts.has(kind):
 		return _fonts[kind]
-	var path: String = {"body": "res://art/fonts/AlegreyaSans-Regular.ttf", "bold": "res://art/fonts/AlegreyaSans-Bold.ttf",
-		"title": "res://art/fonts/Cinzel.ttf"}.get(kind, "res://art/fonts/AlegreyaSans-Regular.ttf")
+	var path: String = {"body": "res://art/fonts/AlegreyaSans-Medium.ttf", "bold": "res://art/fonts/AlegreyaSans-Bold.ttf",
+		"number": "res://art/fonts/AlegreyaSans-ExtraBold.ttf", "tag": "res://art/fonts/AlegreyaSansSC-Bold.ttf",
+		"title": "res://art/fonts/GrenzeGotisch.ttf"}.get(kind, "res://art/fonts/AlegreyaSans-Medium.ttf")
 	var f: Font = load(path) as Font if ResourceLoader.exists(path) else ThemeDB.fallback_font
 	if kind == "title" and f is FontFile:
 		var v := FontVariation.new()
 		v.base_font = f
-		v.variation_opentype = {"wght": 700}
+		v.variation_opentype = {"wght": 800}
 		f = v
 	_fonts[kind] = f
 	return f
@@ -76,18 +83,24 @@ static func trait_icon(trait_id: StringName) -> Texture2D:
 	return icon("trait_" + String(trait_id))
 
 
-static func panel_box(fill: Color = PANEL, border: Color = GOLD_DIM, width: int = 2, radius: int = 8, pad: int = 10) -> StyleBoxFlat:
+## Heraldry panel: square corners and a hard sable shadow (radius is ignored: no rounded boxes).
+static func panel_box(fill: Color = PANEL, border: Color = GOLD_DIM, width: int = 2, radius: int = 0, pad: int = 10) -> StyleBoxFlat:
 	var b := StyleBoxFlat.new()
 	b.bg_color = fill
 	b.border_color = border
 	b.set_border_width_all(width)
-	b.set_corner_radius_all(radius)
+	b.set_corner_radius_all(0)
 	b.set_content_margin_all(pad)
-	b.shadow_color = Color(0, 0, 0, 0.45)
-	b.shadow_size = 6
-	b.shadow_offset = Vector2(0, 3)
-	b.anti_aliasing = true
+	b.shadow_color = Color(0.03, 0.02, 0.04, 0.85)
+	b.shadow_size = 1
+	b.shadow_offset = Vector2(4, 4)
+	b.anti_aliasing = false
 	return b
+
+
+## A linen sheet (text panels, pennant buttons): linen field with a sable keyline.
+static func linen_box(pad: int = 10) -> StyleBoxFlat:
+	return panel_box(PARCH, INK, 2, 0, pad)
 
 
 ## The theme for HUD and menus at the given settings.
@@ -109,22 +122,30 @@ static func make(settings: Settings) -> Theme:
 	t.set_stylebox("panel", "PanelContainer", panel_box())
 	t.set_stylebox("panel", "Panel", panel_box())
 	# Buttons
-	var normal := panel_box(Color(0.24, 0.18, 0.12, 0.98), GOLD_DIM, 2, 6, 8)
-	var hover := panel_box(Color(0.33, 0.25, 0.15, 1.0), GOLD, 2, 6, 8)
-	var pressed := panel_box(Color(0.16, 0.12, 0.08, 1.0), GOLD, 2, 6, 8)
-	var disabled := panel_box(Color(0.16, 0.14, 0.13, 0.9), Color(0.3, 0.28, 0.25), 2, 6, 8)
-	var focus := panel_box(Color(0, 0, 0, 0), FOCUS, 3, 6, 8)
+	# Pennants: linen with sable text; focus = 3 px gold stitch.
+	var normal := panel_box(PARCH, INK, 2, 0, 8)
+	var hover := panel_box(PARCH, GOLD, 3, 0, 8)
+	var pressed := panel_box(Color("d8cdb4"), GOLD, 3, 0, 8)
+	pressed.shadow_offset = Vector2(1, 1)
+	var disabled := panel_box(Color("8c8578"), INK, 2, 0, 8)
+	var focus := panel_box(Color(0, 0, 0, 0), FOCUS, 3, 0, 8)
 	focus.shadow_size = 0
+	focus.shadow_color = Color(0, 0, 0, 0)
 	for kind: String in ["Button"]:
 		t.set_stylebox("normal", kind, normal)
 		t.set_stylebox("hover", kind, hover)
 		t.set_stylebox("pressed", kind, pressed)
 		t.set_stylebox("disabled", kind, disabled)
 		t.set_stylebox("focus", kind, focus)
-		t.set_color("font_color", kind, PARCH)
-		t.set_color("font_hover_color", kind, FOCUS)
-		t.set_color("font_pressed_color", kind, GOLD)
-		t.set_color("font_disabled_color", kind, Color(0.5, 0.47, 0.42))
+		t.set_color("font_color", kind, INK)
+		t.set_color("font_hover_color", kind, INK)
+		t.set_color("font_pressed_color", kind, INK)
+		t.set_color("font_focus_color", kind, INK)
+		t.set_color("font_disabled_color", kind, Color("3a353f"))
+		t.set_color("icon_normal_color", kind, INK)
+		t.set_color("icon_hover_color", kind, INK)
+		t.set_color("icon_pressed_color", kind, INK)
+		t.set_color("icon_focus_color", kind, INK)
 		t.set_font("font", kind, font("bold"))
 		t.set_font_size("font_size", kind, body)
 		t.set_constant("h_separation", kind, 6)
@@ -132,8 +153,8 @@ static func make(settings: Settings) -> Theme:
 	t.add_type("Heading")
 	t.set_type_variation("Heading", "Label")
 	t.set_font("font", "Heading", font("title"))
-	t.set_font_size("font_size", "Heading", roundi(float(body) * 1.5))
-	t.set_color("font_color", "Heading", GOLD)
+	t.set_font_size("font_size", "Heading", roundi(float(body) * 1.75))
+	t.set_color("font_color", "Heading", PARCH)
 	t.set_color("font_outline_color", "Heading", INK)
 	t.set_constant("outline_size", "Heading", 6)
 	# Small muted label
@@ -144,7 +165,7 @@ static func make(settings: Settings) -> Theme:
 	# Progress bars (castle health)
 	var bar_bg := panel_box(Color(0.08, 0.06, 0.05, 0.95), GOLD_DIM, 2, 5, 0)
 	bar_bg.shadow_size = 0
-	var bar_fill := panel_box(Color(0.78, 0.22, 0.2), Color(0, 0, 0, 0), 0, 4, 0)
+	var bar_fill := panel_box(RED, Color(0, 0, 0, 0), 0, 0, 0)
 	bar_fill.shadow_size = 0
 	t.set_stylebox("background", "ProgressBar", bar_bg)
 	t.set_stylebox("fill", "ProgressBar", bar_fill)
