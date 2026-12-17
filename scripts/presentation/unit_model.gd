@@ -7,10 +7,14 @@ extends Node3D
 
 const MODEL_DIR: String = "res://art/units3d/%s/%s.glb"
 ## Painted look (Jorn, 17 Dec: 3D models dropped): units are painted cut-outs standing on the field.
-## art/units2d/<id>.png; a unit with no painting yet shows a heraldic shield token. Enemies share
-## art/units2d/_enemy.png, tinted by enemy type.
+## art/units2d/<id>.png; a unit with no painting yet shows a heraldic shield token. Enemies use their own
+## painting if one exists (bosses), else art/units2d/_enemy_<type>.png for tonight's enemy type, else the
+## shared art/units2d/_enemy.png tinted by enemy type.
 const PAINT_DIR: String = "res://art/units2d/%s.png"
 const ENEMY_PAINT: String = "res://art/units2d/_enemy.png"
+const ENEMY_TYPE_PAINT: String = "res://art/units2d/_enemy_%s.png"
+## Tonight's enemy type id (set by the board before it builds enemy models).
+static var enemy_kind: StringName = &""
 ## Height of a painted unit on the board, in meters (1 hex = 1 m centre to corner).
 const PAINT_HEIGHT: float = 2.7
 static var painted: bool = true
@@ -149,8 +153,11 @@ func _build_paper() -> void:
 	_sprite.centered = true
 	var tex: Texture2D = null
 	var own: String = PAINT_DIR % String(data.id)
-	if not enemy and ResourceLoader.exists(own):
+	var kind_paint: String = ENEMY_TYPE_PAINT % String(enemy_kind)
+	if ResourceLoader.exists(own):
 		tex = load(own)
+	elif enemy and enemy_kind != &"" and ResourceLoader.exists(kind_paint):
+		tex = load(kind_paint)
 	elif enemy and ResourceLoader.exists(ENEMY_PAINT):
 		tex = load(ENEMY_PAINT)
 		_sprite.modulate = Color(1, 1, 1).lerp(tint, 0.35)

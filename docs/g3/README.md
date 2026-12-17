@@ -102,15 +102,16 @@ into the game. `UnitModel.painted` (on by default) switches the whole game to th
 
 - **Field**: painted plate behind the board (`art/field/plate_clear.jpg`, night 2+ `plate_moon.jpg`), fixed camera,
   thin linen hex outlines, bench slots.
-- **Units**: flat paintings that face the camera (`art/units2d/<id>.png`). 11 units have a painting now
-  (the 8 heroines + Elven Ranger, Pyromancer, Royal Champion). The rest show a heraldic shield token in their
-  trait color with their short name. Enemies share one painting, tinted. Small moves: bob, lunge, hit flash, fade.
+- **Units**: flat paintings that face the camera (`art/units2d/<id>.png`). All 20 units in the run pool have a
+  painting. A unit without one (the cut units) shows a heraldic shield token in its trait color with its short
+  name. Enemies: a boss uses its own painting (`<boss id>.png`), the others use their enemy type's painting
+  (`_enemy_<type>.png`), else the shared `_enemy.png` tinted. Small moves: bob, lunge, hit flash, fade.
 - **HUD (Heraldry)**: castle shield top right, purse and level at the bottom left, shop cards with card art or a
   token, linen pennant buttons, one red wax seal = Start Fight. Fonts: Grenze Gotisch titles, Alegreya Sans body.
 - **Day**: the painted hub behind the day shop with your partner's painting (`Castle3D` painted mode).
 
-Still stand-ins (needs Jorn's PC art queue): paintings for the other 9 player units, the 4 enemy types and 3 bosses,
-and card art for the non-heroine cards.
+PC art queue (17 Dec): paintings for the other 9 player units, the 4 enemy types and the 3 bosses, and their card
+art, in look C (Jorn's pick from 13 looks; scripts and look sheets in `staging/units2d/`).
 
 ![prep](img/slice_prep.jpg)
 ![fight](img/slice_fight.jpg)
