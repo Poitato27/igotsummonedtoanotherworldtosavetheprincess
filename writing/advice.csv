@@ -1,0 +1,97 @@
+key,unit,check,order,text
+advice_knight_commander_no_front_tank,knight_commander,no_front_tank,1,Nobody held the front. Put a Knight or Royal Guard there.
+advice_knight_commander_backline_first,knight_commander,backline_first,2,Our back line fell first. Put more steel in front of them.
+advice_knight_commander_level_up,knight_commander,level_up,3,We have gold to spare. Level up and field more soldiers.
+advice_knight_commander_trait_one_short,knight_commander,trait_one_short,4,One more {trait} and we reach the next bonus.
+advice_knight_commander_two_copies,knight_commander,two_copies,5,Two {unit} on our side. A third makes a 2-star.
+advice_knight_commander_gold_unspent,knight_commander,gold_unspent,6,Gold in the chest does not fight. Spend it.
+advice_knight_commander_bench_trait,knight_commander,bench_trait,7,{unit} waits on the bench. Field them for the {trait} bonus.
+advice_knight_commander_buffed_empty,knight_commander,buffed_empty,8,"{trait} is strong tonight, and we have none out there."
+advice_knight_commander_enemy_raiders,knight_commander,enemy_raiders,9,Raiders hit early. A strong front row slows them down.
+advice_knight_commander_enemy_engineers,knight_commander,enemy_engineers,9,Engineers are slow and tough. Hit hard and keep hitting.
+advice_knight_commander_enemy_ambushers,knight_commander,enemy_ambushers,9,Ambushers jump our back row. Keep them in a tight corner.
+advice_knight_commander_enemy_shieldwall,knight_commander,enemy_shieldwall,9,Their shields stop magic. Use blades and arrows instead.
+advice_court_mage_no_front_tank,court_mage,no_front_tank,1,No Knight in front means fire in my face. Fix that.
+advice_court_mage_backline_first,court_mage,backline_first,2,They reached us in the back first. Put a wall in front.
+advice_court_mage_level_up,court_mage,level_up,3,We are rich and small. Level up. Simple math.
+advice_court_mage_trait_one_short,court_mage,trait_one_short,4,One more {trait} and we get the next bonus. Obviously.
+advice_court_mage_two_copies,court_mage,two_copies,5,Two {unit} already. Buy one more for a 2-star.
+advice_court_mage_gold_unspent,court_mage,gold_unspent,6,That pile of gold is not a spell. Spend it.
+advice_court_mage_bench_trait,court_mage,bench_trait,7,{unit} is on the bench. Field them for a {trait} bonus.
+advice_court_mage_buffed_empty,court_mage,buffed_empty,8,{trait} is strong tonight. And we used none. Why?
+advice_court_mage_enemy_raiders,court_mage,enemy_raiders,9,Raiders rush in. Put Knights in front so I can burn them.
+advice_court_mage_enemy_engineers,court_mage,enemy_engineers,9,Engineers are slow. Let fire and magic melt them down.
+advice_court_mage_enemy_ambushers,court_mage,enemy_ambushers,9,"Ambushers jump at me. Put me in the corner, please."
+advice_court_mage_enemy_shieldwall,court_mage,enemy_shieldwall,9,Shields eat my spells. Bring archers and blades instead.
+advice_merc_captain_no_front_tank,merc_captain,no_front_tank,1,"No Knight up front? My archers need a wall, my lord."
+advice_merc_captain_backline_first,merc_captain,backline_first,2,They got my shooters first. Guard the back better.
+advice_merc_captain_level_up,merc_captain,level_up,3,Gold's piling up. Level up and hire more hands.
+advice_merc_captain_trait_one_short,merc_captain,trait_one_short,4,One more {trait} and we get the next bonus. Cheap.
+advice_merc_captain_two_copies,merc_captain,two_copies,5,Two {unit} already. Buy one more for a 2-star.
+advice_merc_captain_gold_unspent,merc_captain,gold_unspent,6,Gold in your purse won't fight for you. Spend it.
+advice_merc_captain_bench_trait,merc_captain,bench_trait,7,{unit} sits idle on the bench. Field them for {trait}.
+advice_merc_captain_buffed_empty,merc_captain,buffed_empty,8,"{trait} is strong tonight, and we used none. Waste."
+advice_merc_captain_enemy_raiders,merc_captain,enemy_raiders,9,"Raiders come fast. Solid front row, then shoot them down."
+advice_merc_captain_enemy_engineers,merc_captain,enemy_engineers,9,"Engineers are slow. More arrows, more time to shoot."
+advice_merc_captain_enemy_ambushers,merc_captain,enemy_ambushers,9,Ambushers hunt my archers. Put a Knight beside us.
+advice_merc_captain_enemy_shieldwall,merc_captain,enemy_shieldwall,9,"Shields stop magic, not bolts. Bring archers."
+advice_royal_physician_no_front_tank,royal_physician,no_front_tank,1,"Nobody stood in front. Put a Knight there, please."
+advice_royal_physician_backline_first,royal_physician,backline_first,2,They reached the back row first. Protect us better.
+advice_royal_physician_level_up,royal_physician,level_up,3,We have gold saved. Level up for one more helper.
+advice_royal_physician_trait_one_short,royal_physician,trait_one_short,4,One more {trait} gives us the next bonus. Try it.
+advice_royal_physician_two_copies,royal_physician,two_copies,5,Two {unit} already. A third makes a 2-star.
+advice_royal_physician_gold_unspent,royal_physician,gold_unspent,6,"Gold does nothing in a chest. Spend some, my lord."
+advice_royal_physician_bench_trait,royal_physician,bench_trait,7,{unit} is resting on the bench. Field them for {trait}.
+advice_royal_physician_buffed_empty,royal_physician,buffed_empty,8,"{trait} is strong tonight, but nobody is out there."
+advice_royal_physician_enemy_raiders,royal_physician,enemy_raiders,9,"Raiders hit early and hard. A firm front row, please."
+advice_royal_physician_enemy_engineers,royal_physician,enemy_engineers,9,Engineers are tough. Keep the fight long and heal well.
+advice_royal_physician_enemy_ambushers,royal_physician,enemy_ambushers,9,Ambushers come for me first. Keep me in the corner.
+advice_royal_physician_enemy_shieldwall,royal_physician,enemy_shieldwall,9,Shields block magic. Use archers and blades tonight.
+advice_flame_spellblade_no_front_tank,flame_spellblade,no_front_tank,1,I cannot hold the front alone. Add a Knight. Or two.
+advice_flame_spellblade_backline_first,flame_spellblade,backline_first,2,They got the back row first. Put more blades in front.
+advice_flame_spellblade_level_up,flame_spellblade,level_up,3,"We have the gold. Level up. More units, more glory."
+advice_flame_spellblade_trait_one_short,flame_spellblade,trait_one_short,4,One more {trait} for the next bonus. Easy win.
+advice_flame_spellblade_two_copies,flame_spellblade,two_copies,5,Two {unit} out there. Get a third for a 2-star.
+advice_flame_spellblade_gold_unspent,flame_spellblade,gold_unspent,6,Gold sitting around is boring. Spend it on fighters.
+advice_flame_spellblade_bench_trait,flame_spellblade,bench_trait,7,{unit} is on the bench. Field them for {trait}.
+advice_flame_spellblade_buffed_empty,flame_spellblade,buffed_empty,8,{trait} is strong tonight. Why is nobody using it?
+advice_flame_spellblade_enemy_raiders,flame_spellblade,enemy_raiders,9,Raiders love a fast fight. Meet them with a hard front.
+advice_flame_spellblade_enemy_engineers,flame_spellblade,enemy_engineers,9,Engineers are slow and thick. Burn them down slowly.
+advice_flame_spellblade_enemy_ambushers,flame_spellblade,enemy_ambushers,9,Ambushers jump the back row. Guard it with steel.
+advice_flame_spellblade_enemy_shieldwall,flame_spellblade,enemy_shieldwall,9,Shields eat spells. Swords and arrows win tonight.
+advice_gate_warden_no_front_tank,gate_warden,no_front_tank,1,Nobody held the front. Could a Knight stand there?
+advice_gate_warden_backline_first,gate_warden,backline_first,2,They reached the back row first. We need a wall.
+advice_gate_warden_level_up,gate_warden,level_up,3,We have gold left. Maybe level up for one more?
+advice_gate_warden_trait_one_short,gate_warden,trait_one_short,4,One more {trait} gives the next bonus. I counted.
+advice_gate_warden_two_copies,gate_warden,two_copies,5,There are two {unit}. A third makes a 2-star.
+advice_gate_warden_gold_unspent,gate_warden,gold_unspent,6,"Lots of gold, my lord. Maybe spend some?"
+advice_gate_warden_bench_trait,gate_warden,bench_trait,7,{unit} is on the bench. They would add {trait}.
+advice_gate_warden_buffed_empty,gate_warden,buffed_empty,8,{trait} is strong tonight. We did not use any.
+advice_gate_warden_enemy_raiders,gate_warden,enemy_raiders,9,Raiders come fast. A strong front row stops them.
+advice_gate_warden_enemy_engineers,gate_warden,enemy_engineers,9,Engineers are slow and tough. Keep shooting. It works.
+advice_gate_warden_enemy_ambushers,gate_warden,enemy_ambushers,9,Ambushers jump the back. Keep us close to a Knight.
+advice_gate_warden_enemy_shieldwall,gate_warden,enemy_shieldwall,9,Their shields stop magic. Arrows work better tonight.
+advice_wildfire_scout_no_front_tank,wildfire_scout,no_front_tank,1,"Nobody stood in front. Put a Knight there, my lord."
+advice_wildfire_scout_backline_first,wildfire_scout,backline_first,2,They caught the back row first. Give us cover.
+advice_wildfire_scout_level_up,wildfire_scout,level_up,3,Lots of gold. Level up. More bows on the wall.
+advice_wildfire_scout_trait_one_short,wildfire_scout,trait_one_short,4,One more {trait} and we get the next bonus. Go!
+advice_wildfire_scout_two_copies,wildfire_scout,two_copies,5,Two {unit} already. Grab a third for a 2-star.
+advice_wildfire_scout_gold_unspent,wildfire_scout,gold_unspent,6,Your purse is heavy. Spend it. Run lighter.
+advice_wildfire_scout_bench_trait,wildfire_scout,bench_trait,7,{unit} is stuck on the bench. Field them for {trait}.
+advice_wildfire_scout_buffed_empty,wildfire_scout,buffed_empty,8,"{trait} is strong tonight, and we left it home."
+advice_wildfire_scout_enemy_raiders,wildfire_scout,enemy_raiders,9,"Raiders are fast. A hard front row, then we shoot."
+advice_wildfire_scout_enemy_engineers,wildfire_scout,enemy_engineers,9,Engineers are slow. Lots of arrows. Lots of fire.
+advice_wildfire_scout_enemy_ambushers,wildfire_scout,enemy_ambushers,9,Ambushers hunt the back row. Hide us behind steel.
+advice_wildfire_scout_enemy_shieldwall,wildfire_scout,enemy_shieldwall,9,Shields eat magic. Bows work fine. Bring bows.
+advice_winter_duchess_no_front_tank,winter_duchess,no_front_tank,1,Nobody held the front with me. Add a Knight.
+advice_winter_duchess_backline_first,winter_duchess,backline_first,2,They reached the back row first. Shield them better.
+advice_winter_duchess_level_up,winter_duchess,level_up,3,We have gold. Level up. A larger army wins.
+advice_winter_duchess_trait_one_short,winter_duchess,trait_one_short,4,One more {trait} and we reach the next bonus.
+advice_winter_duchess_two_copies,winter_duchess,two_copies,5,Two {unit} already. A third makes a 2-star.
+advice_winter_duchess_gold_unspent,winter_duchess,gold_unspent,6,Unspent gold wins no fights. Use it.
+advice_winter_duchess_bench_trait,winter_duchess,bench_trait,7,{unit} waits on the bench. Field them for {trait}.
+advice_winter_duchess_buffed_empty,winter_duchess,buffed_empty,8,"{trait} is strong tonight, and we field none. Odd."
+advice_winter_duchess_enemy_raiders,winter_duchess,enemy_raiders,9,Raiders strike early. Meet them with a firm front row.
+advice_winter_duchess_enemy_engineers,winter_duchess,enemy_engineers,9,Engineers are slow. Wear them down with patience.
+advice_winter_duchess_enemy_ambushers,winter_duchess,enemy_ambushers,9,Ambushers leap to the back. Guard it closely.
+advice_winter_duchess_enemy_shieldwall,winter_duchess,enemy_shieldwall,9,Their shields stop magic. Use blades and arrows.

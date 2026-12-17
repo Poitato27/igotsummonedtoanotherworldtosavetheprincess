@@ -23,7 +23,9 @@ Cast details (names, ages, looks, bios) are in [roster.csv](roster.csv). GDD §7
 - **Bosses:** night 2 sends one of his two champions: **Brannoc the Ram** (a huge siege knight with a ram-headed hammer) or **Vex the Night Hunter** (a fast, sneering archer who hunts officers). Night 4 is **Lord Malgrave himself**, in black armor on a grey horse.
 - Malgrave's lines are cold and polite. He taunts the castle, never threatens anyone with sexual or cruel harm, and never mentions captives.
 
-## The partners' old friends (An Old Friend event)
+## The partners' old friends
+
+The An Old Friend event is cut (GDD v1.9). These friends can still be named in chats and scenes.
 
 | Partner | Old friend | Age | Who |
 |---|---|---|---|
