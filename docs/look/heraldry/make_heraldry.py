@@ -3,8 +3,29 @@ Run: python3 make_heraldry.py  -> svg/*.svg and sheet.html (render with node ../
 import pathlib
 OUT = pathlib.Path(__file__).parent / "svg"
 C = dict(sable="#17141B", linen="#EFE7D4", gold="#E3B53C", red="#B5262F", blue="#2C5AA8",
-         green="#2D7A4C", purple="#6D3F8A", rose="#C9577A", tenne="#B8642A", navy="#1F3566",
-         ice="#4A7DB0", steel="#5E6470")
+         green="#2D7A4C", purple="#6D3F8A", rose="#C9577A", tenne="#C4682B", navy="#1F2E5A",
+         ice="#3E78A8", murrey="#7B2D4F", grey="#A9AEB6", steel="#5E6470")
+
+# Hatching (GDD 9a, Petra Sancta lines) so no field relies on hue alone. Lines are sable at low alpha.
+HATCH = {
+ C["red"]: '<path d="M3 0V8" stroke="#000" stroke-opacity=".28" stroke-width="1.6"/>',
+ C["murrey"]: '<path d="M3 0V8" stroke="#000" stroke-opacity=".32" stroke-width="1.6"/>',
+ C["blue"]: '<path d="M0 3H8" stroke="#000" stroke-opacity=".28" stroke-width="1.6"/>',
+ C["navy"]: '<path d="M0 2H8M0 5H8" stroke="#fff" stroke-opacity=".14" stroke-width="1.1"/>',
+ C["ice"]: '<circle cx="2" cy="3" r=".9" fill="#000" fill-opacity=".3"/><circle cx="6" cy="3" r=".9" fill="#000" fill-opacity=".3"/>',
+ C["green"]: '<path d="M-2 -2L10 10M-2 6L2 10M6 -2L10 2" stroke="#000" stroke-opacity=".28" stroke-width="1.4"/>',
+ C["purple"]: '<path d="M10 -2L-2 10M2 -2L-2 2M10 6L6 10" stroke="#000" stroke-opacity=".28" stroke-width="1.4"/>',
+ C["tenne"]: '<path d="M3 0V8M0 3H8" stroke="#000" stroke-opacity=".22" stroke-width="1.2"/>',
+}
+_PATS = {}
+def F(c):
+    """Fill for a tincture: hatched pattern where the GDD asks for one, else the flat color."""
+    if c not in HATCH:
+        return c
+    pid = "h" + c[1:]
+    _PATS[pid] = (f'<pattern id="{pid}" width="8" height="8" patternUnits="userSpaceOnUse">'
+                  f'<rect width="8" height="8" fill="{c}"/>{HATCH[c]}</pattern>')
+    return f"url(#{pid})"
 SHIELD = "M2 2 H98 V56 C98 92 68 110 50 118 C32 110 2 92 2 56 Z"
 
 # Charges on a 64x64 grid, filled with currentColor. Stroke-based ones use stroke=currentColor.
@@ -33,53 +54,56 @@ def charge(name, color, x, y, size):
 # Divisions drawn inside the shield (clipped). Each returns svg for the second tincture.
 DIV = {
  "plain": lambda c: "",
- "chief": lambda c: f'<rect x="0" y="0" width="100" height="32" fill="{c}"/>',
- "bend": lambda c: f'<path d="M0 0H30L100 70V120H70L0 50z" fill="{c}"/>',
- "perbend": lambda c: f'<path d="M100 0V120H0z" fill="{c}"/>',
- "perfess": lambda c: f'<rect x="0" y="62" width="100" height="60" fill="{c}"/>',
- "wavybase": lambda c: f'<path d="M0 78q12-8 25 0t25 0 25 0 25 0V120H0z" fill="{c}"/>',
- "bordure": lambda c: f'<path d="{SHIELD}" fill="none" stroke="{c}" stroke-width="16"/>',
- "pale": lambda c: f'<rect x="36" y="0" width="28" height="120" fill="{c}"/>',
+ "chief": lambda c: f'<rect x="0" y="0" width="100" height="32" fill="{F(c)}"/>',
+ "bend": lambda c: f'<path d="M0 0H30L100 70V120H70L0 50z" fill="{F(c)}"/>',
+ "perbend": lambda c: f'<path d="M100 0V120H0z" fill="{F(c)}"/>',
+ "perfess": lambda c: f'<rect x="0" y="62" width="100" height="60" fill="{F(c)}"/>',
+ "wavybase": lambda c: f'<path d="M0 78q12-8 25 0t25 0 25 0 25 0V120H0z" fill="{F(c)}"/>',
+ "bordure": lambda c: f'<path d="{SHIELD}" fill="none" stroke="{F(c)}" stroke-width="16"/>',
+ "pale": lambda c: f'<rect x="36" y="0" width="28" height="120" fill="{F(c)}"/>',
 }
 
 def shield(field, div, div_c, ch, ch_c, cx=50, cy=50, cs=52, extra=""):
+    _PATS.clear()
+    body = (f'<g clip-path="url(#s)"><rect width="100" height="120" fill="{F(field)}"/>{DIV[div](div_c)}'
+            f'{charge(ch, ch_c, cx - cs/2, cy - cs/2, cs)}{extra}</g>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120">'
-            f'<defs><clipPath id="s"><path d="{SHIELD}"/></clipPath></defs>'
-            f'<g clip-path="url(#s)"><rect width="100" height="120" fill="{field}"/>{DIV[div](div_c)}'
-            f'{charge(ch, ch_c, cx - cs/2, cy - cs/2, cs)}{extra}</g>'
+            f'<defs><clipPath id="s"><path d="{SHIELD}"/></clipPath>{"".join(_PATS.values())}</defs>{body}'
             f'<path d="{SHIELD}" fill="none" stroke="{C["sable"]}" stroke-width="4"/></svg>')
 
 # Arms. Rule of tinctures: metals gold/linen(argent) never on gold/linen; colors never on colors.
+# Arms: GDD v1.9 section 9a table. No house field uses gold or the system red.
 ARMS = [
- ("knight_commander", "Isolde Varn", "Blue, a white tower, gold chief", "Her watch-tower: she holds the line.",
-  shield(C["blue"], "chief", C["gold"], "tower", C["linen"], cy=70, cs=50,
-         extra=charge("star", C["blue"], 40, 8, 18))),
- ("court_mage", "Maren Ashby", "Red, an open gold book, white flames", "Her books and her fire.",
-  shield(C["red"], "plain", "", "book", C["gold"], cy=62, cs=56, extra=charge("flame", C["linen"], 41, 10, 18))),
- ("merc_captain", "Greta Rook", "Per bend gold and brown, a black rook", "Her name is the bird (old canting arms); gold for her pay.",
-  shield(C["gold"], "perbend", C["tenne"], "bird", C["sable"], cy=56, cs=60)),
- ("royal_physician", "Elodie Marsh", "White, wavy blue base, a blue lily", "The marsh in her name; the lily of healing.",
+ ("knight_commander", "Isolde Varn", "Blue, a linen watch-tower with a star on top, linen chief", "Her watch-tower: she holds the line.",
+  shield(C["blue"], "chief", C["linen"], "tower", C["linen"], cy=72, cs=50,
+         extra=charge("star", C["blue"], 40, 7, 20))),
+ ("court_mage", "Maren Ashby", "Murrey, a linen open book", "Her books.",
+  shield(C["murrey"], "plain", "", "book", C["linen"], cy=56, cs=60)),
+ ("merc_captain", "Greta Rook", "Sable, a linen rook, a tenne border", "Her name is the bird (old canting arms).",
+  shield(C["sable"], "bordure", C["tenne"], "bird", C["linen"], cy=54, cs=56)),
+ ("royal_physician", "Elodie Marsh", "Linen, wavy blue base, a blue lily", "The marsh in her name; the lily of healing.",
   shield(C["linen"], "wavybase", C["blue"], "lily", C["blue"], cy=46, cs=50)),
- ("flame_spellblade", "Seraphine Vale", "Red, a gold flaming sword, gold border", "The Order's best blade.",
-  shield(C["red"], "bordure", C["gold"], "flamesword", C["gold"], cy=56, cs=64)),
- ("gate_warden", "Wren Halloway", "Dark blue, a gold portcullis, a white wren in chief", "Ten years on your gate; her name is the bird.",
-  shield(C["navy"], "plain", "", "portcullis", C["gold"], cy=68, cs=48, extra=charge("bird", C["linen"], 33, 6, 34))),
- ("wildfire_scout", "Kestrel Dunmore", "Per bend green and orange, a white kestrel", "Her name is the bird; green woods, wildfire.",
-  shield(C["green"], "perbend", C["tenne"], "falcon", C["linen"], cy=56, cs=60)),
- ("winter_duchess", "Astrid of Eastmarch", "White, an ice-blue snowflake, ice-blue chief with a white crown", "The frozen east road; a duchess.",
-  shield(C["linen"], "chief", C["ice"], "snowflake", C["ice"], cy=70, cs=48, extra=charge("crown", C["linen"], 38, 5, 24))),
+ ("flame_spellblade", "Seraphine Vale", "Purple, a linen flaming sword, linen border", "The Order's best blade.",
+  shield(C["purple"], "bordure", C["linen"], "flamesword", C["linen"], cy=56, cs=64)),
+ ("gate_warden", "Wren Halloway", "Navy, a linen portcullis, a linen wren in chief", "Ten years on your gate; her name is the bird.",
+  shield(C["navy"], "plain", "", "portcullis", C["linen"], cy=70, cs=46, extra=charge("bird", C["linen"], 33, 4, 34))),
+ ("wildfire_scout", "Kestrel Dunmore", "Per bend green and tenne, a linen kestrel", "Her name is the bird; green woods, wildfire.",
+  shield(C["green"], "perbend", C["tenne"], "falcon", C["linen"], cy=56, cs=60,
+         extra=f'<path d="M100 0L0 120" stroke="{C["sable"]}" stroke-width="1"/>' )),
+ ("winter_duchess", "Astrid of Eastmarch", "Linen, an ice-blue snowflake, ice-blue chief", "The frozen east road.",
+  shield(C["linen"], "chief", C["ice"], "snowflake", C["ice"], cy=72, cs=48)),
 ]
 
 TRAITS = [("knight", "Knight", "tower", C["blue"]), ("archer", "Archer", "bow", C["green"]),
-          ("mage", "Mage", "star", C["purple"]), ("cleric", "Cleric", "chalice", C["gold"]),
+          ("mage", "Mage", "star", C["purple"]), ("cleric", "Cleric", "chalice", C["linen"]),
           ("rogue", "Rogue", "dagger", C["steel"]), ("royal_guard", "Royal Guard", "crown", C["blue"]),
-          ("elven", "Elven", "leaf", C["green"]), ("flame", "Order of the Flame", "flame", C["red"])]
+          ("elven", "Elven", "leaf", C["green"]), ("flame", "Order of the Flame", "flame", C["tenne"])]
 ORIGINS = {"royal_guard", "elven", "flame"}  # origins: white field, colored charge. Classes: colored field, white charge.
 
 def trait_svg(ch, field, n=1, origin=False):
     """Trait badge: small shield with 1-3 charges (tier shown by count).
     Classes: field in the trait color, white charge. Origins: white field, charge in the trait color."""
-    fg = C["sable"] if field == C["gold"] else C["linen"]
+    fg = C["sable"] if field in (C["gold"], C["linen"]) else C["linen"]  # Cleric: linen shield, sable chalice
     if origin:
         field, fg = C["linen"], field
     pos = {1: [(50, 52, 56)], 2: [(30, 44, 36), (70, 44, 36)], 3: [(30, 38, 32), (70, 38, 32), (50, 76, 32)]}[n]
@@ -95,6 +119,16 @@ def main():
             (OUT / f"trait_{key}_{n}.svg").write_text(trait_svg(ch, col, n, key in ORIGINS))
         (OUT / f"charge_{key}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" color="{C["sable"]}" fill="{C["sable"]}">{CH[ch]}</svg>')
+    # pages that cannot fetch files use one inline sprite with every badge and arm
+    sym = []
+    for p in sorted(OUT.glob("*.svg")):
+        t = p.read_text()
+        vb = t.split('viewBox="')[1].split('"')[0]
+        inner = t.split(">", 1)[1].rsplit("</svg>", 1)[0].replace('id="s"', f'id="s_{p.stem}"').replace("url(#s)", f"url(#s_{p.stem})")
+        for pid in set(x.split('"')[0] for x in inner.split('pattern id="')[1:]):
+            inner = inner.replace(f'id="{pid}"', f'id="{pid}_{p.stem}"').replace(f"url(#{pid})", f"url(#{pid}_{p.stem})")
+        sym.append(f'<symbol id="{p.stem}" viewBox="{vb}">{inner}</symbol>')
+    (OUT.parent / "sprite.svg.txt").write_text('<svg width="0" height="0" style="position:absolute"><defs>' + "".join(sym) + "</defs></svg>")
     # review sheet
     arms = "".join(f'<div class="a"><img src="svg/arms_{k}.svg"><b>{n}</b><i>{bl}</i><span>{why}</span></div>'
                    for k, n, bl, why, _ in ARMS)

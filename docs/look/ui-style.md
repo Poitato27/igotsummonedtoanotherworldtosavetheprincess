@@ -29,10 +29,26 @@ No Cinzel.
 | Blue | `#2C5AA8` | Your side, XP, mana |
 | Green | `#2D7A4C` | Heal, tier 2 |
 | Purple | `#6D3F8A` | Tier 4 |
-| Rose | `#C9577A` | Bonds and hearts only |
+| Rose | `#C9577A` | Bonds and hearts only, never text |
+| Tenné | `#C4682B` | Order of the Flame, house color |
+| Murrey | `#7B2D4F` | House color (Maren) |
+| Navy | `#1F2E5A` | House color (Wren) |
+| Ice | `#3E78A8` | House color (Astrid) |
 
-Shop tiers (card field color): 1 grey `#8A8F99`, 2 green, 3 blue, 4 purple, 5 gold.
-Heroine house colors: `staging/style_guide.md`.
+Shop tiers (card field color): 1 grey `#A9AEB6`, 2 green, 3 blue, 4 purple, 5 ermine (linen with sable spots).
+Every color field also has its Petra Sancta hatching, so it reads in grey-scale and for color-blind players.
+House colors and arms: GDD v1.9 §9a (house table) and `heraldry/svg/`.
+
+## Numbers and money
+
+- Plain digits only. Fractions are written `3 / 4`. Every price has the coin glyph. Unlock Points use the blue key.
+- The purse sits bottom-left on every screen that spends gold.
+- Gold is only money and focus. Nothing else is gold.
+
+## Focus (mouse hover and controller)
+
+- 3 px gold stitch plus a 2 px sable keyline, and the thing lifts 6 px (cards, pennants, seals).
+- One red wax seal per screen = the main action. Every other action is a pennant with its button glyph.
 
 ## Panels
 
@@ -65,7 +81,13 @@ Routine moves under 150 ms. Nothing loops except a slow sway on the focused bann
 - Bumpers switch tabs and heroines. A confirm, B back, X reroll, Y level up.
 - A dialog takes focus and holds it. Hold A for anything that cannot be undone.
 
-## Re-render the mocks
+## L1 mocks (current, GDD v1.9)
+
+All 31 screens of the L1 list are in `ui/l1/` (contact sheet `ui/l1/contact_sheet.jpg`, plus grey-scale and
+deutan sheets; one JPG per screen in `ui/l1/shots/`). How to rebuild: `ui/l1/README.md`. The older mocks
+below are kept as history of the pick.
+
+## Re-render the older mocks
 
 `cd docs/look/ui && node shot.js heraldry ledger signal heraldry_talk` (needs Playwright and internet for the
 fonts). Writes 1280x800 PNGs next to the HTML files.
