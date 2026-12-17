@@ -27,6 +27,7 @@ var prep_timer: int = 1              # index in PREP_TIMERS
 var result_auto: bool = true         # the fight result moves on by itself after 2 s
 var auto_place: bool = true
 var good_pick_glow: bool = true
+var advice: int = 0                  # her advice: 0 = on for runs 1-5, 1 = always on, 2 = off
 # Controls
 var hold_ms: int = 500               # 300-1000
 var press_twice: bool = false
@@ -152,6 +153,7 @@ func save_file(path: String = PATH) -> void:
 	c.set_value("gameplay", "result_auto", result_auto)
 	c.set_value("gameplay", "auto_place", auto_place)
 	c.set_value("gameplay", "good_pick_glow", good_pick_glow)
+	c.set_value("gameplay", "advice", advice)
 	c.set_value("controls", "hold_ms", hold_ms)
 	c.set_value("controls", "press_twice", press_twice)
 	c.set_value("controls", "button_legend", button_legend)
@@ -181,6 +183,7 @@ func load_file(path: String = PATH) -> void:
 	result_auto = bool(c.get_value("gameplay", "result_auto", result_auto))
 	auto_place = bool(c.get_value("gameplay", "auto_place", auto_place))
 	good_pick_glow = bool(c.get_value("gameplay", "good_pick_glow", good_pick_glow))
+	advice = clampi(int(c.get_value("gameplay", "advice", advice)), 0, 2)
 	hold_ms = clampi(int(c.get_value("controls", "hold_ms", hold_ms)), 300, 1000)
 	press_twice = bool(c.get_value("controls", "press_twice", press_twice))
 	button_legend = bool(c.get_value("controls", "button_legend", button_legend))

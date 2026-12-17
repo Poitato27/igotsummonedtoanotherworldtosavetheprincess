@@ -573,6 +573,8 @@ func _hit(src: int, tgt: int, amount: int, true_damage: bool, from_ability: bool
 
 func _cast(u: CombatUnit, current: CombatUnit) -> void:
 	u.mana = 0
+	if u.is_partner:
+		result.partner_casts += 1
 	var ab: AbilityData = u.data.ability
 	var first: CombatUnit = current
 	match ab.target:
@@ -730,12 +732,16 @@ func _apply_hits() -> void:
 				t.shield -= soak
 				dmg -= soak
 		t.hp -= dmg
+		if dmg > 0:
+			t.damage_taken += dmg
+			t.last_hit_by = _hit_src[i]
 		if t.guard_below_pm > 0 and not t.guard_used and t.hp > 0 and t.hp * 1000 < t.max_hp * t.guard_below_pm:
 			t.guard_used = true
 			t.guard_until = tick + t.guard_ticks
 		if _record:
 			_log(Ev.DAMAGE, t.id, dmg, _hit_src[i])
 		if _hit_src[i] >= 0:
+			units[_hit_src[i]].damage_dealt += dmg
 			if units[_hit_src[i]].side == CombatUnit.Team.PLAYER:
 				result.player_damage += dmg
 			else:
@@ -762,6 +768,17 @@ func _remove_dead() -> void:
 			u.hp = 0
 			u.alive = false
 			_occ[u.hex] = NO_UNIT
+			if u.side == CombatUnit.Team.PLAYER:
+				result.units_lost += 1
+				if result.first_fall_tick < 0:
+					result.first_fall_tick = tick
+					result.first_fall_unit = u.data.id
+					result.first_fall_back = u.start_hex != Hex.INVALID and FixedMath.floor_div(u.start_hex, Hex.COLS) >= Hex.BACK_ROW - 1
+			else:
+				var hers: bool = u.last_hit_by >= 0 and units[u.last_hit_by].is_partner
+				result.partner_last_kill = hers
+				if hers:
+					result.partner_kills += 1
 			if _record:
 				_log(Ev.DEATH, u.id, u.hex, 0)
 
@@ -795,6 +812,28 @@ func _check_end() -> void:
 		return
 	result.outcome = outcome
 	result.ticks = tick
+	for u: CombatUnit in units:
+		if u.side != CombatUnit.Team.PLAYER:
+			continue
+		if u.is_partner:
+			result.partner_took_damage = u.damage_taken > 0
+			result.partner_hp_pm = FixedMath.floor_div(u.hp * 1000, maxi(1, u.max_hp)) if u.alive else 0
+		if u.start_hex != Hex.INVALID and FixedMath.floor_div(u.start_hex, Hex.COLS) == Hex.BACK_ROW and u.damage_taken > 0:
+			result.back_row_hit = true
+	var best_p: CombatUnit = null
+	var best_e: CombatUnit = null
+	for u: CombatUnit in units:
+		if u.side == CombatUnit.Team.PLAYER:
+			if best_p == null or u.damage_dealt > best_p.damage_dealt:
+				best_p = u
+		elif best_e == null or u.damage_dealt > best_e.damage_dealt:
+			best_e = u
+	if best_p != null and result.player_damage > 0:
+		result.top_player_unit = best_p.data.id
+		result.top_player_pm = FixedMath.floor_div(best_p.damage_dealt * 1000, result.player_damage)
+	if best_e != null and result.enemy_damage > 0:
+		result.top_enemy_name = best_e.data.display_name
+		result.top_enemy_pm = FixedMath.floor_div(best_e.damage_dealt * 1000, result.enemy_damage)
 	result.enemies_alive = enemies_left
 	result.units_alive = units_left
 	result.threat_alive = threat

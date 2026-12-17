@@ -40,6 +40,10 @@ var burn_per_second: int = 0
 var burn_until: int = 0
 var last_mana_hit_tick: int = -1000
 var target_id: int = -1
+## Who hit it last and how much damage it took (her signature ask checks; not in the hash).
+var last_hit_by: int = -1
+var damage_taken: int = 0
+var damage_dealt: int = 0
 
 # Trait extras
 var stack_pm: int = 0

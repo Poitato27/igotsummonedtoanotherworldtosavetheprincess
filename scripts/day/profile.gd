@@ -12,6 +12,8 @@ var runs_won: int = 0
 var bonds: Dictionary[StringName, int] = {}
 ## One-line tips already shown (GDD §5: each tip shows once; all are on the Tips page later).
 var tips_seen: PackedStringArray = PackedStringArray()
+## Partner text lines already played (no repeat until every line of that kind in her set played, D65).
+var lines_played: PackedStringArray = PackedStringArray()
 ## Chats (and their scenes) already played, by chats.csv key. Others that are open wait for a dawn.
 var seen_chats: PackedStringArray = PackedStringArray()
 ## Romance options whose Heart 3 challenge is done (it saves).
@@ -78,7 +80,7 @@ func to_dict() -> Dictionary:
 	var b: Dictionary = {}
 	for k: StringName in bonds:
 		b[String(k)] = bonds[k]
-	return {"runs_started": runs_started, "runs_won": runs_won, "bonds": b, "tips_seen": Array(tips_seen),
+	return {"runs_started": runs_started, "runs_won": runs_won, "bonds": b, "tips_seen": Array(tips_seen), "lines_played": Array(lines_played),
 		"seen_chats": Array(seen_chats), "heart3_done": heart3_done.map(func(x: StringName) -> String: return String(x)),
 		"heart3_armed": heart3_armed.map(func(x: StringName) -> String: return String(x)),
 		"unlock_points": unlock_points, "unlocked": Array(unlocked),
@@ -95,6 +97,7 @@ static func from_dict(d: Dictionary) -> Profile:
 	p.runs_started = int(d.get("runs_started", 0))
 	p.runs_won = int(d.get("runs_won", 0))
 	p.tips_seen = PackedStringArray(d.get("tips_seen", []))
+	p.lines_played = PackedStringArray(d.get("lines_played", []))
 	p.seen_chats = PackedStringArray(d.get("seen_chats", []))
 	for x: Variant in d.get("heart3_done", []):
 		p.heart3_done.append(StringName(str(x)))

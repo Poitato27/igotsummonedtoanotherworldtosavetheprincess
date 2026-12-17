@@ -1,14 +1,33 @@
 ## Her ask (GDD §7, from run 3): each night your partner asks one thing. Done = +5 bond (inside the 40 cap),
 ## a ♥ on the fight result. Max 4 a run, never the same twice. Checked from the night's fight results.
-## The 5 shared templates; the per-partner signature ask is cut for now (GDD cut order item 1).
+## The 5 shared templates plus her signature ask (template 6: rolls at most once a run, on night 3 or 4,
+## counts toward the max 4). Her own words for each come from writing/asks.csv.
 class_name AskRules
 extends RefCounted
 
-enum Ask { NONE, ROW, TRAIT_MATES, SHE_STANDS, BIG_FIGHT, CLEAN_HALF }
+enum Ask { NONE, ROW, TRAIT_MATES, SHE_STANDS, BIG_FIGHT, CLEAN_HALF, SIGNATURE }
 
 const ALL: Array[int] = [Ask.ROW, Ask.TRAIT_MATES, Ask.SHE_STANDS, Ask.BIG_FIGHT, Ask.CLEAN_HALF]
 const MAX_A_RUN: int = 4
 const BOND: int = 5
+const SIGNATURE_FROM_NIGHT: int = 3
+## Wren's signature: win in this many seconds of fight time or less (asks.csv, a sweep number).
+const FAST_WIN_SECONDS: int = 18
+
+
+## Her row in writing/asks.csv for this template ({} if not written).
+static func row(ask: int, p: UnitData) -> Dictionary:
+	if p == null:
+		return {}
+	for r: Dictionary in WritingTable.rows("asks.csv"):
+		if str(r.get("unit", "")) == String(p.id) and int(r.get("template", 0)) == ask:
+			return r
+	return {}
+
+
+## Her words when it is done ("Front row, side by side. That is how it is done."), or "".
+static func done_line(ask: int, p: UnitData) -> String:
+	return str(row(ask, p).get("done", ""))
 
 
 ## Her row for template 1: melee partners ask for the front row, ranged ones for the back row.
@@ -18,6 +37,9 @@ static func wants_front(p: UnitData) -> bool:
 
 ## "win a fight with me in the front row" (shown as "♥ Isolde asks: …").
 static func text(ask: int, p: UnitData) -> String:
+	var own: String = str(row(ask, p).get("text", ""))
+	if own != "":
+		return own
 	match ask:
 		Ask.ROW:
 			return "win a fight with me in the %s row" % ("front" if wants_front(p) else "back")
@@ -44,6 +66,8 @@ static func roll(run_seed: int, night: int, used: Array[int], p: UnitData, compa
 		if a == Ask.TRAIT_MATES and not _mates_possible(p, company):
 			continue
 		legal.append(a)
+	if night >= SIGNATURE_FROM_NIGHT and not used.has(Ask.SIGNATURE) and not row(Ask.SIGNATURE, p).is_empty():
+		legal.append(Ask.SIGNATURE)
 	if legal.is_empty():
 		return Ask.NONE
 	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.ASKS, night, 0)
@@ -91,6 +115,8 @@ static func check(ask: int, ns: NightState, i: int) -> bool:
 			return r.won() and r.partner_alive
 		Ask.BIG_FIGHT:
 			return i == ns.fights - 1 and r.won() and r.partner_alive
+		Ask.SIGNATURE:
+			return r.won() and signature_done(ns.partner, r, ns.content.config.ticks_per_second)
 		Ask.CLEAN_HALF:
 			if i != ns.midnight_after() - 1:
 				return false
@@ -98,4 +124,28 @@ static func check(ask: int, ns: NightState, i: int) -> bool:
 				if not ns.results[k].won():
 					return false
 			return true
+	return false
+
+
+## Her signature ask's check on a won fight (writing/asks.csv `check`).
+static func signature_done(p: UnitData, r: FightResult, tps: int) -> bool:
+	if p == null:
+		return false
+	match String(p.id):
+		"knight_commander":
+			return not r.back_row_hit
+		"court_mage":
+			return r.partner_casts >= 2
+		"merc_captain":
+			return r.partner_last_kill
+		"royal_physician":
+			return r.units_lost == 0
+		"flame_spellblade":
+			return r.partner_kills >= 3
+		"gate_warden":
+			return r.partner_alive and not r.partner_took_damage
+		"wildfire_scout":
+			return r.ticks <= FAST_WIN_SECONDS * tps
+		"winter_duchess":
+			return r.partner_hp_pm > 500
 	return false

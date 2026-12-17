@@ -48,6 +48,8 @@ func _ready() -> void:
 		func(i: int) -> void: _s.result_auto = i == 0; _save())
 	add_choice("Auto-place", PackedStringArray(["On", "Off"]), 0 if _s.auto_place else 1,
 		func(i: int) -> void: _s.auto_place = i == 0; _save(), "Bought units go on the board if there is room. Starts with the next night.")
+	add_choice("Her advice", PackedStringArray(["Runs 1-5", "Always", "Off"]), _s.advice,
+		func(i: int) -> void: _s.advice = i; _save(), "After a lost fight, your partner says one tip.")
 	add_choice("Good pick glow", PackedStringArray(["On", "Off"]), 0 if _s.good_pick_glow else 1,
 		func(i: int) -> void: _s.good_pick_glow = i == 0; _save(), "Shop units that fit your board glow.")
 	add_button("Controls", _open_controls, "Move any button, on keyboard and on controller.")

@@ -539,6 +539,13 @@ func dawn_line() -> Dictionary:
 	var p: UnitData = partner()
 	if p == null:
 		return {}
+	# Her dawn line reacts to last night first (GDD §7).
+	var react: String = PartnerLines.reacting_dawn_key(run, breached())
+	if react != "":
+		var v: Dictionary = PartnerLines.voiced(p.id, react)
+		if not v.is_empty():
+			v["name"] = p.first_name()
+			return v
 	var hearts: int = BondRules.stage(dcfg, p, run.bond_total(p.id))
 	var set: String = "a" if hearts <= 1 else ("b" if hearts <= 3 else "c")
 	var speaker: String = String(p.id).to_upper()
