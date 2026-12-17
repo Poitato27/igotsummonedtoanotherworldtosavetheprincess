@@ -6,7 +6,8 @@ style bible every writer follows.
 | File | What it is | Rows |
 |---|---|---|
 | [roster.csv](roster.csv) | All 28 written units: name, title, age (all 21+), cost, origin, classes, Heart 3 trait, pitch, personality, art tags (`look`), bio, voice id. 1.0 plays 20 of them (GDD §4); the 8 cut units stay here, switched off | 28 |
-| [chats.csv](chats.csv) | Bond chats. Normal units: step1 + step2, the sealed letters (about 40 words). Romance options: heart1-5 (about 60 words) with the SFW scene line and the `[ADULT SCENE: ...]` placeholder. #6-#8 have both. 2 replies each, both fine | 86 |
+| [chats.csv](chats.csv) | Bond chats. Normal units: step1 + step2, the sealed letters (about 40 words). Romance options: heart1-5 (about 60 words) with the SFW scene line; hearts 3-5 also the `[ADULT SCENE: ...]` placeholder. #6-#8 have both. 2 replies each, both fine | 86 |
+| [scenes.csv](scenes.csv) | Heart scenes: Hearts 1-2 about 250 words (SFW only: a talk, a first kiss); Hearts 3-5 about 450 words with the SFW setup, `[Fade to black.]`, the `[ADULT SCENE: ...]` placeholder (same as chats.csv `scene_adult`) and a short morning after. Heart 4 holds `{worry_passage}` (heart4_worry.csv), Heart 5 holds `{recall}` (heart_lines.csv) | 40 |
 | [welcome.csv](welcome.csv) | Run 1, day 2 dawn: your partner's welcome chat (about 60 words, 2 replies, no bond) | 8 |
 | [partner_lines.csv](partner_lines.csv) | Text-only partner short lines: per set (a = hearts 0-1, b = 2-3, c = 4-5) 2 end-of-night and 6 Hang Out lines, plus 1 `fight_lost` line | 200 |
 | [asks.csv](asks.csv) | Her ask, one per night from run 3: the 5 shared templates filled from her data + her signature ask. `text` shows as "♥ Isolde asks: ...", `done` is her line when it is done, `short` names it in her Heart 4 chat, `check` says how the fight log checks a signature ask | 48 |
@@ -43,6 +44,8 @@ Merchant to 6 gold in data (the card already says 6).
 
 ## Placeholders the game fills in
 
+- `{worry_passage}` in a Heart 4 scene: her passage for the worry you heard most with her (none or a tie: her
+  `main` worry). `{recall}` in a Heart 5 scene: `h5_recall_a` or `_b`, by your reply in her Heart 2 chat.
 - `{partner}` your partner's first name, `{reply_a}` / `{reply_b}` the replies of tonight's worry (quiet_word.csv).
 - `{trait}` and `{unit}` in advice.csv: the trait or unit the advice check found.
 - `{ask}` in heart_lines.csv `h4_ask`: the `short` text of the ask you completed most with her (ties: the lower

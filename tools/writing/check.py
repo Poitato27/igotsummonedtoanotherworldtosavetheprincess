@@ -156,7 +156,9 @@ def check_chats(units: dict[str, dict[str, str]]) -> None:
         if heart:
             first = units[r["unit"]]["name"].split()[0]
             n_heart = r["stage"][-1]
-            if not re.fullmatch(rf"\[ADULT SCENE: {first}, heart {n_heart}, [^\]]+\]", r["scene_adult"]):
+            if n_heart in "12" and r["scene_adult"]:
+                errors.append(f"chats.csv {k}: hearts 1-2 are SFW only (GDD v1.9 §7), no [ADULT SCENE]")
+            if n_heart in "345" and not re.fullmatch(rf"\[ADULT SCENE: {first}, heart {n_heart}, [^\]]+\]", r["scene_adult"]):
                 errors.append(f"chats.csv {k}: scene_adult must be [ADULT SCENE: {first}, heart {n_heart}, ...]")
             if not r["scene_sfw"]:
                 errors.append(f"chats.csv {k}: empty scene_sfw")
@@ -192,6 +194,34 @@ def check_quiet_word(units: dict[str, dict[str, str]]) -> None:
                 errors.append(f"quiet_word.csv {k}.{c}: empty or over {mx} words")
         for c in ("worry", "reply_a", "answer_a", "reply_b", "answer_b"):
             scan(f"quiet_word.csv {k}.{c}", r[c])
+
+
+def check_scenes(units: dict[str, dict[str, str]]) -> None:
+    """GDD v1.9 §7 heart scenes: Hearts 1-2 about 250 words, SFW only; Hearts 3-5 about 450 with the SFW setup
+    and the [ADULT SCENE] placeholder (same as chats.csv). Heart 4 holds {worry_passage}, Heart 5 holds {recall}."""
+    rows = load(W / "scenes.csv")
+    chats = {r["key"]: r for r in load(W / "chats.csv")}
+    have = {(r["unit"], r["heart"]) for r in rows}
+    for uid in romance_ids(units):
+        for h in "12345":
+            if (uid, h) not in have:
+                errors.append(f"scenes.csv: missing scene_{uid}_heart{h}")
+    for r in rows:
+        k, h, t = r["key"], r["heart"], r["text"]
+        n = words(t)
+        lo, hi = (200, 310) if h in "12" else (340, 540)
+        if not lo <= n <= hi:
+            warnings.append(f"scenes.csv {k}: {n} words (about {250 if h in '12' else 450})")
+        ad = chats.get(f"chat_{r['unit']}_heart{h}", {}).get("scene_adult", "")
+        if h in "12" and ("[ADULT SCENE" in t or r["scene_adult"]):
+            errors.append(f"scenes.csv {k}: hearts 1-2 are SFW only")
+        if h in "345" and (not r["scene_adult"] or r["scene_adult"] not in t or r["scene_adult"] != ad):
+            errors.append(f"scenes.csv {k}: needs its [ADULT SCENE] placeholder in the text, same as chats.csv")
+        if h == "4" and "{worry_passage}" not in t:
+            errors.append(f"scenes.csv {k}: Heart 4 needs {{worry_passage}}")
+        if h == "5" and "{recall}" not in t:
+            errors.append(f"scenes.csv {k}: Heart 5 needs {{recall}}")
+        scan(f"scenes.csv {k}", t)
 
 
 def romance_ids(units: dict[str, dict[str, str]]) -> list[str]:
@@ -315,6 +345,7 @@ def main() -> int:
     check_chats(units)
     check_quiet_word(units)
     check_partner_text(units)
+    check_scenes(units)
     check_voice()
     check_cards()
     for e in errors:
