@@ -1,13 +1,14 @@
-# Every voiced line key the game asks for (GDD v1.5 §7 "Lines" and "Voice"). check.py fails when a speaker lacks one,
-# which is the same rule as the GDD data check "every shipped romance option has every line in all 3 sets".
+# Every voiced line key the game asks for (GDD v1.9 §7 "Lines" and "Voice"). check.py fails when a speaker lacks one,
+# which is the same rule as the GDD data check "every shipped romance option has 24 voiced lines".
 # scaffold.py adds missing rows (empty text) to lines.csv from this file, so writing starts from the full list.
 #
-# Per romance option: 28 voiced lines (GDD max 45, each max 12 words):
-#   dawn 9 (3 per set), end of night 6 (2 per set), Hang Out 6 (2 per set), a lost fight 1,
-#   run end 2 (won, lost), A Quiet Word 2 (openers), An Old Friend 2 (openers).
+# Per romance option: 24 voiced lines (GDD cap 24, each max 12 words):
+#   dawn 9 (3 per set), reacting dawn 4, run end 6 (3 win lines by castle state, 3 loss lines by night),
+#   heart reached 5.
 # Sets by heart level: a = hearts 0-1, b = hearts 2-3, c = hearts 4-5. A line doesn't repeat until every line
-# of that kind in her set has played.
-# Text-only writing (chats, Quiet Word worries and replies, scenes) lives in writing/, not here.
+# of that kind in her set has played. Reacting dawn and run-end lines are neutral in tone (they fit every heart).
+# Text-only partner lines (end of night, Hang Out, "we lost a fight", ask and advice lines) live in
+# writing/partner_lines.csv, writing/asks.csv and writing/advice.csv, not here.
 
 [companion]
 speakers = [
@@ -16,29 +17,34 @@ speakers = [
 ]
 keys = [
   "dawn_a_1", "dawn_a_2", "dawn_a_3", "dawn_b_1", "dawn_b_2", "dawn_b_3", "dawn_c_1", "dawn_c_2", "dawn_c_3",
-  "night_end_a_1", "night_end_a_2", "night_end_b_1", "night_end_b_2", "night_end_c_1", "night_end_c_2",
-  "hang_out_a_1", "hang_out_a_2", "hang_out_b_1", "hang_out_b_2", "hang_out_c_1", "hang_out_c_2",
-  "fight_lost", "run_won", "run_lost",
-  "quiet_word_1", "quiet_word_2", "old_friend_1", "old_friend_2",
+  "dawn_breached", "dawn_ask_done", "dawn_heavy_loss", "dawn_clean",
+  "run_won_strong", "run_won_damaged", "run_won_breached", "run_lost_early", "run_lost_n3", "run_lost_n4",
+  "heart_1", "heart_2", "heart_3", "heart_4", "heart_5",
 ]
 
 [companion.context]
 dawn_a = "Dawn line, hearts 0-1. Plays at dawn before the day shop."
 dawn_b = "Dawn line, hearts 2-3. Plays at dawn before the day shop."
 dawn_c = "Dawn line, hearts 4-5. Plays at dawn before the day shop."
-night_end_a = "End of night, hearts 0-1. After the night's last fight."
-night_end_b = "End of night, hearts 2-3. After the night's last fight."
-night_end_c = "End of night, hearts 4-5. After the night's last fight."
-hang_out_a = "Hang Out with her (day shop), hearts 0-1. She is Rested tonight."
-hang_out_b = "Hang Out with her (day shop), hearts 2-3. She is Rested tonight."
-hang_out_c = "Hang Out with her (day shop), hearts 4-5. She is Rested tonight."
-fight_lost = "A fight was lost and the castle took damage. Shared by all sets."
-run_won = "Run end: the night 4 boss is beaten, the siege is broken."
-run_lost = "Run end: the castle fell. Keeps all bond."
-quiet_word = "A Quiet Word event opener (her worry and your replies are text, writing/quiet_word.csv)."
-old_friend = "An Old Friend event opener: her old friend visits (writing/WORLD.md)."
+dawn_breached = "Dawn, instead of a dawn line: the castle is Breached. Neutral tone, any heart."
+dawn_ask_done = "Dawn, instead of a dawn line: you did her ask last night. Neutral tone, any heart."
+dawn_heavy_loss = "Dawn, instead of a dawn line: last night cost 10+ castle health. Neutral tone, any heart."
+dawn_clean = "Dawn, instead of a dawn line: last night had 0 lost fights. Neutral tone, any heart."
+run_won_strong = "Run end, won with the castle Strong. Neutral tone, any heart."
+run_won_damaged = "Run end, won with the castle Damaged. Neutral tone, any heart."
+run_won_breached = "Run end, won with the castle Breached. Neutral tone, any heart."
+run_lost_early = "Run end, the castle fell on night 1 or 2. Neutral tone, any heart."
+run_lost_n3 = "Run end, the castle fell on night 3. Neutral tone, any heart."
+run_lost_n4 = "Run end, the castle fell on night 4. Neutral tone, any heart."
+heart_1 = "Heart 1 reached banner (night end or hub). Her heart scene plays at the next dawn."
+heart_2 = "Heart 2 reached banner (night end or hub). Her heart scene plays at the next dawn."
+heart_3 = "Heart 3 reached banner (night end or hub). Her heart scene plays at the next dawn."
+heart_4 = "Heart 4 reached banner (night end or hub). Her heart scene plays at the next dawn."
+heart_5 = "Heart 5 reached banner (night end or hub). Her heart scene plays at the next dawn."
 
 [enemy_leader]
+# 3 voiced boss lines in 1.0. The 8 heart3_* taunts come after launch (GDD §7); they stay written so the ledger
+# keeps their slots (voice ledger cap: Lord Malgrave 11).
 speakers = ["ENEMY_LEADER"]
 keys = [
   "boss_ram", "boss_hunter", "boss_final",
@@ -50,4 +56,4 @@ keys = [
 boss_ram = "Before the night 2 boss when it is Brannoc the Ram."
 boss_hunter = "Before the night 2 boss when it is Vex the Night Hunter."
 boss_final = "Before the night 4 boss: Lord Malgrave rides out himself."
-heart3 = "Before the next boss after her Heart 3: he taunts the castle about her. Can come later (GDD §11)."
+heart3 = "After launch. Before the next boss after her Heart 3: he taunts the castle about her."

@@ -1,0 +1,201 @@
+key,unit,kind,set,text,tone
+knight_commander_night_end_a_1,knight_commander,night_end,a,The night is over. Count the wounded. Then rest.,calm
+knight_commander_night_end_a_2,knight_commander,night_end,a,"We held. Good work, my lord.",determined
+knight_commander_night_end_b_1,knight_commander,night_end,b,Hard night. You stayed beside me. I noticed.,warm
+knight_commander_night_end_b_2,knight_commander,night_end,b,"My arms ache. Yours too, I think. Kitchen?",teasing
+knight_commander_night_end_c_1,knight_commander,night_end,c,Lean on me. Or let me lean. Either works.,warm
+knight_commander_night_end_c_2,knight_commander,night_end,c,Still standing. Both of us. That is enough tonight.,triumphant
+knight_commander_hang_out_a_1,knight_commander,hang_out,a,Drills with you were useful. I feel ready.,calm
+knight_commander_hang_out_a_2,knight_commander,hang_out,a,A good day. My shield arm feels light.,calm
+knight_commander_hang_out_a_3,knight_commander,hang_out,a,You kept up on the drill yard. Mostly.,
+knight_commander_hang_out_a_4,knight_commander,hang_out,a,We walked the whole wall. Every stone is where it should be.,
+knight_commander_hang_out_a_5,knight_commander,hang_out,a,"Thank you, my lord. A short rest does wonders.",
+knight_commander_hang_out_a_6,knight_commander,hang_out,a,You asked good questions today. Keep asking.,
+knight_commander_hang_out_b_1,knight_commander,hang_out,b,I did not look at a report all day. Shocking.,teasing
+knight_commander_hang_out_b_2,knight_commander,hang_out,b,Thank you for today. I will fight better tonight.,warm
+knight_commander_hang_out_b_3,knight_commander,hang_out,b,I baked too much bread. You will have to help.,
+knight_commander_hang_out_b_4,knight_commander,hang_out,b,I laughed today. Do not tell my guards.,
+knight_commander_hang_out_b_5,knight_commander,hang_out,b,You made me sit still for an hour. Impressive.,
+knight_commander_hang_out_b_6,knight_commander,hang_out,b,My shoulders feel lighter. I think that was you.,
+knight_commander_hang_out_c_1,knight_commander,hang_out,c,A whole day with you. The gate can be jealous.,teasing
+knight_commander_hang_out_c_2,knight_commander,hang_out,c,"I am rested, love. Tonight they meet a wall.",determined
+knight_commander_hang_out_c_3,knight_commander,hang_out,c,I left the reports on my desk. They can wait.,
+knight_commander_hang_out_c_4,knight_commander,hang_out,c,Stay close tonight. I fight better when you are near.,
+knight_commander_hang_out_c_5,knight_commander,hang_out,c,A quiet day with you. I want more of those.,
+knight_commander_hang_out_c_6,knight_commander,hang_out,c,I checked the gate bar only once today. Your fault.,
+knight_commander_fight_lost,knight_commander,fight_lost,,We lost that one. Hold the line. Next fight.,determined
+court_mage_night_end_a_1,court_mage,night_end,a,Done. Nobody burned who should not. I checked.,calm
+court_mage_night_end_a_2,court_mage,night_end,a,My hands smell like smoke. Again. Good fight.,calm
+court_mage_night_end_b_1,court_mage,night_end,b,I counted every spell. You were the one I watched.,flustered
+court_mage_night_end_b_2,court_mage,night_end,b,That was close. Too close. Stay near me tomorrow?,worried
+court_mage_night_end_c_1,court_mage,night_end,c,We made it. Hold my hand. My fingers are cold.,warm
+court_mage_night_end_c_2,court_mage,night_end,c,Brilliant night. I was brilliant. You were adequate. Love you.,teasing
+court_mage_hang_out_a_1,court_mage,hang_out,a,You listened to me talk all day. Brave of you.,teasing
+court_mage_hang_out_a_2,court_mage,hang_out,a,"Fine, today was nice. Do not tell anyone.",flustered
+court_mage_hang_out_a_3,court_mage,hang_out,a,You let me win the argument. I noticed. Thank you.,
+court_mage_hang_out_a_4,court_mage,hang_out,a,I read you three pages. You stayed awake for two. Progress.,
+court_mage_hang_out_a_5,court_mage,hang_out,a,A whole day and nothing caught fire. A new record.,
+court_mage_hang_out_a_6,court_mage,hang_out,a,"You ask good questions. Rare, in this castle.",
+court_mage_hang_out_b_1,court_mage,hang_out,b,I feel rested. My fire feels lighter too.,warm
+court_mage_hang_out_b_2,court_mage,hang_out,b,You read a whole page today. I am so proud.,teasing
+court_mage_hang_out_b_3,court_mage,hang_out,b,I lent you my favorite book. Bring it back. Unbent.,
+court_mage_hang_out_b_4,court_mage,hang_out,b,You made me laugh in the library. Everyone stared.,
+court_mage_hang_out_b_5,court_mage,hang_out,b,I did not correct your spelling once today. Be impressed.,
+court_mage_hang_out_b_6,court_mage,hang_out,b,My hands are steady tonight. I wonder why.,
+court_mage_hang_out_c_1,court_mage,hang_out,c,Best day this year. Tonight I burn bright for you.,determined
+court_mage_hang_out_c_2,court_mage,hang_out,c,"No books today, only you. Shocking. Do it again.",warm
+court_mage_hang_out_c_3,court_mage,hang_out,c,I fell asleep on your shoulder. Do not tell Odo.,
+court_mage_hang_out_c_4,court_mage,hang_out,c,"Tonight I burn for you. Tomorrow, more books.",
+court_mage_hang_out_c_5,court_mage,hang_out,c,You remembered my tea. Two sugars. I am melting.,
+court_mage_hang_out_c_6,court_mage,hang_out,c,Stay near my tower tonight. I like knowing where you are.,
+court_mage_fight_lost,court_mage,fight_lost,,We lost that one. Fine. I am taking notes.,worried
+merc_captain_night_end_a_1,merc_captain,night_end,a,Night's done. Crew's alive. That's what counts.,calm
+merc_captain_night_end_a_2,merc_captain,night_end,a,"Still standing. Not bad work, my lord.",determined
+merc_captain_night_end_b_1,merc_captain,night_end,b,We made it. Come sit. My feet are dead.,warm
+merc_captain_night_end_b_2,merc_captain,night_end,b,"Not pretty, but we held. Stay near me a bit?",warm
+merc_captain_night_end_c_1,merc_captain,night_end,c,"Another night survived. You and me, love. Always.",triumphant
+merc_captain_night_end_c_2,merc_captain,night_end,c,Hard one. Hold me a minute. Don't tell the crew.,sad
+merc_captain_hang_out_a_1,merc_captain,hang_out,a,"Good day, my lord. Fair trade for my time.",calm
+merc_captain_hang_out_a_2,merc_captain,hang_out,a,I feel rested. Strange. Must be the company.,calm
+merc_captain_hang_out_a_3,merc_captain,hang_out,a,You haggle like a farmer. I'll teach you. Free. Once.,
+merc_captain_hang_out_a_4,merc_captain,hang_out,a,Crew likes you. Don't let it go to your head.,
+merc_captain_hang_out_a_5,merc_captain,hang_out,a,"Good stew, good talk. Fair day, my lord.",
+merc_captain_hang_out_a_6,merc_captain,hang_out,a,You checked my bolts like a pro. Almost.,
+merc_captain_hang_out_b_1,merc_captain,hang_out,b,Best day in years. Don't let it go to your head.,teasing
+merc_captain_hang_out_b_2,merc_captain,hang_out,b,You make me laugh too loud. Crew's starting to talk.,flustered
+merc_captain_hang_out_b_3,merc_captain,hang_out,b,I owe you a favor. I never owe anyone anything.,
+merc_captain_hang_out_b_4,merc_captain,hang_out,b,Hask says I smile more. Hask needs his eyes checked.,
+merc_captain_hang_out_b_5,merc_captain,hang_out,b,You beat me at dice. Nobody beats me at dice.,
+merc_captain_hang_out_b_6,merc_captain,hang_out,b,"Feet up, crossbow cleaned. Best day this season.",
+merc_captain_hang_out_c_1,merc_captain,hang_out,c,A whole day with you. Richest I've ever felt.,warm
+merc_captain_hang_out_c_2,merc_captain,hang_out,c,"Same time tomorrow, love? I'll bring the bread.",warm
+merc_captain_hang_out_c_3,merc_captain,hang_out,c,I didn't count a single coin today. Strange feeling.,
+merc_captain_hang_out_c_4,merc_captain,hang_out,c,Tonight every bolt has your name on it.,
+merc_captain_hang_out_c_5,merc_captain,hang_out,c,You held my hand at the market. Pell saw. Fine.,
+merc_captain_hang_out_c_6,merc_captain,hang_out,c,Stay close tonight. I aim better when you're near.,
+merc_captain_fight_lost,merc_captain,fight_lost,,Lost that one. Shake it off. Next fight pays.,determined
+royal_physician_night_end_a_1,royal_physician,night_end,a,"It is over. Wash your hands, then come rest.",calm
+royal_physician_night_end_a_2,royal_physician,night_end,a,We held. Now everyone to the sick hall for checks.,determined
+royal_physician_night_end_b_1,royal_physician,night_end,b,You were brave tonight. Now sit. Let me look at you.,warm
+royal_physician_night_end_b_2,royal_physician,night_end,b,A hard night. Stay with me while I clean up?,worried
+royal_physician_night_end_c_1,royal_physician,night_end,c,"We made it, dear. Hold my hands. They are cold.",warm
+royal_physician_night_end_c_2,royal_physician,night_end,c,"Long night. Tonight, you look after me. Deal?",sad
+royal_physician_hang_out_a_1,royal_physician,hang_out,a,"Thank you for today, my lord. I feel almost rested.",calm
+royal_physician_hang_out_a_2,royal_physician,hang_out,a,A whole day without a patient. Strange. Pleasant.,calm
+royal_physician_hang_out_a_3,royal_physician,hang_out,a,You ate a proper lunch today. I watched. Good.,
+royal_physician_hang_out_a_4,royal_physician,hang_out,a,Thank you for rolling bandages with me. You are fast.,
+royal_physician_hang_out_a_5,royal_physician,hang_out,a,A walk in the herb garden. My head feels clear.,
+royal_physician_hang_out_a_6,royal_physician,hang_out,a,You listened to my whole lecture on sleep. Brave.,
+royal_physician_hang_out_b_1,royal_physician,hang_out,b,"I laughed so much today. Doctor's orders, I think.",warm
+royal_physician_hang_out_b_2,royal_physician,hang_out,b,You made me forget the sick hall for an hour. Shocking.,flustered
+royal_physician_hang_out_b_3,royal_physician,hang_out,b,I made you tea. Drink all of it. I will check.,
+royal_physician_hang_out_b_4,royal_physician,hang_out,b,You made me sit down. Nobody makes me sit down.,
+royal_physician_hang_out_b_5,royal_physician,hang_out,b,I hummed today. I never hum. The patients noticed.,
+royal_physician_hang_out_b_6,royal_physician,hang_out,b,"My hands are warm for once. Thank you, my lord.",
+royal_physician_hang_out_c_1,royal_physician,hang_out,c,A day with you heals more than my light does.,warm
+royal_physician_hang_out_c_2,royal_physician,hang_out,c,I took the day off for you. Never tell anyone.,teasing
+royal_physician_hang_out_c_3,royal_physician,hang_out,c,I left the sick hall to the helpers. For you.,
+royal_physician_hang_out_c_4,royal_physician,hang_out,c,Come back to me tonight. That is my only order.,
+royal_physician_hang_out_c_5,royal_physician,hang_out,c,You wrapped my scarf for me. Do it again tomorrow.,
+royal_physician_hang_out_c_6,royal_physician,hang_out,c,A whole day of you. Better than any medicine.,
+royal_physician_fight_lost,royal_physician,fight_lost,,We lost that fight. Breathe. Then we try again.,worried
+flame_spellblade_night_end_a_1,flame_spellblade,night_end,a,Ha! Did you see that? Of course you did.,triumphant
+flame_spellblade_night_end_a_2,flame_spellblade,night_end,a,"That was hard. I will train harder. Good night, my lord.",determined
+flame_spellblade_night_end_b_1,flame_spellblade,night_end,b,We did it. I looked for you after every swing.,warm
+flame_spellblade_night_end_b_2,flame_spellblade,night_end,b,My sword is tired. I am not. Walk with me?,teasing
+flame_spellblade_night_end_c_1,flame_spellblade,night_end,c,We held. Now come here and tell me I was amazing.,teasing
+flame_spellblade_night_end_c_2,flame_spellblade,night_end,c,Hard night. But I am with you. That is enough.,calm
+flame_spellblade_hang_out_a_1,flame_spellblade,hang_out,a,"That was fun. I won most of it, of course.",teasing
+flame_spellblade_hang_out_a_2,flame_spellblade,hang_out,a,"Thanks for the day, my lord. I feel sharp tonight.",calm
+flame_spellblade_hang_out_a_3,flame_spellblade,hang_out,a,You blocked one of my swings. One. I am impressed.,
+flame_spellblade_hang_out_a_4,flame_spellblade,hang_out,a,Thanks for the sparring. I feel fast tonight.,
+flame_spellblade_hang_out_a_5,flame_spellblade,hang_out,a,You laughed at my joke. Smart lord.,
+flame_spellblade_hang_out_a_6,flame_spellblade,hang_out,a,"A good day, my lord. I only showed off twice.",
+flame_spellblade_hang_out_b_1,flame_spellblade,hang_out,b,You lost at cards on purpose. I saw. I liked it.,flustered
+flame_spellblade_hang_out_b_2,flame_spellblade,hang_out,b,A whole day with you. My fire feels brighter.,warm
+flame_spellblade_hang_out_b_3,flame_spellblade,hang_out,b,I taught you my best feint. Do not use it on me.,
+flame_spellblade_hang_out_b_4,flame_spellblade,hang_out,b,You watched me train all morning. I trained better.,
+flame_spellblade_hang_out_b_5,flame_spellblade,hang_out,b,I polished my sword. Then I polished yours. You are welcome.,
+flame_spellblade_hang_out_b_6,flame_spellblade,hang_out,b,My fire feels calm. That never happens. Your fault.,
+flame_spellblade_hang_out_c_1,flame_spellblade,hang_out,c,"No crowd, no count, just us. Best day this week.",warm
+flame_spellblade_hang_out_c_2,flame_spellblade,hang_out,c,I did not show off once today. You noticed? Ha!,teasing
+flame_spellblade_hang_out_c_3,flame_spellblade,hang_out,c,I let you win today. On purpose. Maybe.,
+flame_spellblade_hang_out_c_4,flame_spellblade,hang_out,c,Tonight I fight for an audience of one. You.,
+flame_spellblade_hang_out_c_5,flame_spellblade,hang_out,c,I did not mention my win count once. Notice that.,
+flame_spellblade_hang_out_c_6,flame_spellblade,hang_out,c,Stay close tonight. I want to see your face when I win.,
+flame_spellblade_fight_lost,flame_spellblade,fight_lost,,Lost? Me? Fine. The next one is mine.,determined
+gate_warden_night_end_a_1,gate_warden,night_end,a,"We held. Good night, my lord.",calm
+gate_warden_night_end_a_2,gate_warden,night_end,a,That was close. I am fine. Rest well.,worried
+gate_warden_night_end_b_1,gate_warden,night_end,b,We held. I kept the tower bolt. For luck.,warm
+gate_warden_night_end_b_2,gate_warden,night_end,b,Hard night. Stay a little? Just a little.,flustered
+gate_warden_night_end_c_1,gate_warden,night_end,c,We held. I watched you the whole time.,warm
+gate_warden_night_end_c_2,gate_warden,night_end,c,Tired. Happy. Walk me to the gate?,warm
+gate_warden_hang_out_a_1,gate_warden,hang_out,a,Thank you for today. I talked more than usual.,flustered
+gate_warden_hang_out_a_2,gate_warden,hang_out,a,A good day. I feel ready for tonight.,calm
+gate_warden_hang_out_a_3,gate_warden,hang_out,a,You helped me count keys. Thirty-one. All there.,
+gate_warden_hang_out_a_4,gate_warden,hang_out,a,We sat on the wall. You let me be quiet. Thank you.,
+gate_warden_hang_out_a_5,gate_warden,hang_out,a,I showed you the rune paints. You liked the blue.,
+gate_warden_hang_out_a_6,gate_warden,hang_out,a,A quiet day. My favorite kind.,
+gate_warden_hang_out_b_1,gate_warden,hang_out,b,I showed you the old stairs. Nobody knows them.,warm
+gate_warden_hang_out_b_2,gate_warden,hang_out,b,I dropped my keys twice today. Your fault.,teasing
+gate_warden_hang_out_b_3,gate_warden,hang_out,b,You read my rune notes. You did not laugh.,
+gate_warden_hang_out_b_4,gate_warden,hang_out,b,I talked for a whole hour. Is that normal?,
+gate_warden_hang_out_b_5,gate_warden,hang_out,b,You fixed the creaky step. Now I cannot hear you coming.,
+gate_warden_hang_out_b_6,gate_warden,hang_out,b,I painted your name on a bolt. Just one.,
+gate_warden_hang_out_c_1,gate_warden,hang_out,c,A whole day. I will write it down tonight.,warm
+gate_warden_hang_out_c_2,gate_warden,hang_out,c,You made me laugh out loud. On the wall.,teasing
+gate_warden_hang_out_c_3,gate_warden,hang_out,c,I wrote a new poem today. You are in it. Again.,
+gate_warden_hang_out_c_4,gate_warden,hang_out,c,Tonight every bolt I shoot is for you.,
+gate_warden_hang_out_c_5,gate_warden,hang_out,c,You held my hand on the wall. Everyone saw. Good.,
+gate_warden_hang_out_c_6,gate_warden,hang_out,c,Stay near the gate tonight. I want to see you.,
+gate_warden_fight_lost,gate_warden,fight_lost,,We lost that one. I am still here.,worried
+wildfire_scout_night_end_a_1,wildfire_scout,night_end,a,Done. My fingers are burned and my quiver is empty.,calm
+wildfire_scout_night_end_a_2,wildfire_scout,night_end,a,We held. Now I need fresh air. Lots of it.,calm
+wildfire_scout_night_end_b_1,wildfire_scout,night_end,b,Did you see that last shot? Tell me you saw it.,triumphant
+wildfire_scout_night_end_b_2,wildfire_scout,night_end,b,Rough night. Sit with me on the wall a moment?,worried
+wildfire_scout_night_end_c_1,wildfire_scout,night_end,c,Still standing. Both of us. That is all I need.,warm
+wildfire_scout_night_end_c_2,wildfire_scout,night_end,c,"I came back to the walls. I always will, my lord.",warm
+wildfire_scout_hang_out_a_1,wildfire_scout,hang_out,a,That was fun. You keep up better than I thought.,teasing
+wildfire_scout_hang_out_a_2,wildfire_scout,hang_out,a,"Fresh air, good trails. I feel ready for anything.",determined
+wildfire_scout_hang_out_a_3,wildfire_scout,hang_out,a,You kept up on the trail. Barely. I am proud.,
+wildfire_scout_hang_out_a_4,wildfire_scout,hang_out,a,We climbed the east tower. You only screamed once.,
+wildfire_scout_hang_out_a_5,wildfire_scout,hang_out,a,Fresh air and bad jokes. A good day.,
+wildfire_scout_hang_out_a_6,wildfire_scout,hang_out,a,You found a feather. I am keeping it. Mine now.,
+wildfire_scout_hang_out_b_1,wildfire_scout,hang_out,b,Best day in weeks. You are good company outside.,warm
+wildfire_scout_hang_out_b_2,wildfire_scout,hang_out,b,You got mud on your boots. I am very proud.,teasing
+wildfire_scout_hang_out_b_3,wildfire_scout,hang_out,b,You lost the race to the oak. On purpose? Liar.,
+wildfire_scout_hang_out_b_4,wildfire_scout,hang_out,b,I taught you three bird calls. You are terrible. Again tomorrow.,
+wildfire_scout_hang_out_b_5,wildfire_scout,hang_out,b,We sat on the wall till sunset. Best sunset this year.,
+wildfire_scout_hang_out_b_6,wildfire_scout,hang_out,b,You let me drag you into the rain. Good sport.,
+wildfire_scout_hang_out_c_1,wildfire_scout,hang_out,c,"A whole day with you, my lord. My fire feels calm.",warm
+wildfire_scout_hang_out_c_2,wildfire_scout,hang_out,c,Same tree next time? I carved our mark on it.,flustered
+wildfire_scout_hang_out_c_3,wildfire_scout,hang_out,c,I did not leave the walls all day. For you. Wow.,
+wildfire_scout_hang_out_c_4,wildfire_scout,hang_out,c,Tonight my arrows fly for you. Every one.,
+wildfire_scout_hang_out_c_5,wildfire_scout,hang_out,c,You carved our mark on the gate too. Bold.,
+wildfire_scout_hang_out_c_6,wildfire_scout,hang_out,c,A whole day and I did not miss the woods once.,
+wildfire_scout_fight_lost,wildfire_scout,fight_lost,,"Ouch. We lost that one. Next one, we run faster.",worried
+winter_duchess_night_end_a_1,winter_duchess,night_end,a,The night is over. Our losses were acceptable. Barely.,calm
+winter_duchess_night_end_a_2,winter_duchess,night_end,a,We held. I will report to my people at once.,determined
+winter_duchess_night_end_b_1,winter_duchess,night_end,b,"Well fought, my lord. You were nearly as exact as me.",teasing
+winter_duchess_night_end_b_2,winter_duchess,night_end,b,A hard night. Stay a moment. The cold is kinder together.,worried
+winter_duchess_night_end_c_1,winter_duchess,night_end,c,You are safe. That is the only number I counted.,warm
+winter_duchess_night_end_c_2,winter_duchess,night_end,c,My hands are steady. You are here. We won.,triumphant
+winter_duchess_hang_out_a_1,winter_duchess,hang_out,a,A pleasant day. I will not pretend otherwise.,calm
+winter_duchess_hang_out_a_2,winter_duchess,hang_out,a,"Thank you for your time, my lord. Truly.",calm
+winter_duchess_hang_out_a_3,winter_duchess,hang_out,a,You corrected my map. I was not wrong. You were right.,
+winter_duchess_hang_out_a_4,winter_duchess,hang_out,a,A walk on the wall. The air was almost warm.,
+winter_duchess_hang_out_a_5,winter_duchess,hang_out,a,You listened to Eastmarch stories all afternoon. Patient.,
+winter_duchess_hang_out_a_6,winter_duchess,hang_out,a,Your castle tea is improving. Slightly.,
+winter_duchess_hang_out_b_1,winter_duchess,hang_out,b,I laughed today. Twice. My court would faint.,teasing
+winter_duchess_hang_out_b_2,winter_duchess,hang_out,b,A day without counting. I should do that more.,warm
+winter_duchess_hang_out_b_3,winter_duchess,hang_out,b,I took off my gloves today. Only for an hour.,
+winter_duchess_hang_out_b_4,winter_duchess,hang_out,b,You made me laugh at court gossip. Brynja would be proud.,
+winter_duchess_hang_out_b_5,winter_duchess,hang_out,b,We sat by the fire and said nothing. It was perfect.,
+winter_duchess_hang_out_b_6,winter_duchess,hang_out,b,I left my list on the desk. Unfinished. On purpose.,
+winter_duchess_hang_out_c_1,winter_duchess,hang_out,c,"I did not want today to end. Strange, for me.",warm
+winter_duchess_hang_out_c_2,winter_duchess,hang_out,c,You held my hand in the market. People saw. Good.,flustered
+winter_duchess_hang_out_c_3,winter_duchess,hang_out,c,You fell asleep by my fire. I let you.,
+winter_duchess_hang_out_c_4,winter_duchess,hang_out,c,Tonight I fight for you. Not for my name.,
+winter_duchess_hang_out_c_5,winter_duchess,hang_out,c,I called you my heart in front of the cook. Twice.,
+winter_duchess_hang_out_c_6,winter_duchess,hang_out,c,Stay near me tonight. The cold is kinder with you.,
+winter_duchess_fight_lost,winter_duchess,fight_lost,,A loss. Noted. We will not repeat it.,determined
