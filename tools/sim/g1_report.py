@@ -49,6 +49,10 @@ def summary(path):
         cw = sum(int(r["close_wins"]) for r in rows)
         nw = sum(int(r["n24_wins"]) for r in rows)
         out["close"] = pct(cw, max(1, nw))
+        if "few_alive" in rows[0]:
+            out["few_alive"] = pct(sum(int(r["few_alive"]) for r in rows), max(1, nw))
+            ticks = [int(x) for r in rows for x in r["win_ticks"].split()]
+            out["win_s_median"] = statistics.median(ticks) / 20 if ticks else 0
         out["timeouts"] = pct(sum(int(r["timeouts"]) for r in rows), fw + fl)
         cof = [int(x) for r in rows for x in r["coffers"].split()]
         out["coffers_med"] = statistics.median(cof) if cof else 0
@@ -65,7 +69,7 @@ def summary(path):
     return out
 
 
-KEYS = ["n", "runs", "fights", "f12", "bosses", "lost_median", "close", "timeouts", "castle_d3", "castle_d4",
+KEYS = ["n", "runs", "fights", "f12", "bosses", "lost_median", "close", "few_alive", "win_s_median", "timeouts", "castle_d3", "castle_d4",
         "hurt_before_d4", "d37", "coffers_med", "gold_end_med"]
 
 if __name__ == "__main__":

@@ -50,7 +50,7 @@ func _init() -> void:
 				rows.append(_run_row(r))
 		"full":
 			# M4 full runs: days (day plan: plan=<0-5>, default from the seed), relics, bosses, retries.
-			rows.append("seed,bot,trait,difficulty,cfg,partner,won_run,castle,nights,fights_won,fights_lost,reroll_gold,level_ups,wins,plan,relics,bosses_beaten,bosses_fought,retries,gold_end,max_hit_pm,perk,close_wins,n24_wins,timeouts,coffers_max,castle_max,coffers,castle_after")
+			rows.append("seed,bot,trait,difficulty,cfg,partner,won_run,castle,nights,fights_won,fights_lost,reroll_gold,level_ups,wins,plan,relics,bosses_beaten,bosses_fought,retries,gold_end,max_hit_pm,perk,close_wins,n24_wins,timeouts,coffers_max,castle_max,coffers,castle_after,few_alive,win_ticks")
 			var dc: DayContent = load("res://data/day_content.tres")
 			# Day numbers too: day.<field>=<int|a,b> (DayConfig), bld.<id>.<field>=<int|a,b> (a building).
 			for k: String in args:
@@ -71,7 +71,7 @@ func _init() -> void:
 			for i: int in range(pi, runs, pn):
 				var r: Dictionary = RunSim.play_full_run(cs, dc, _kind(_s("bot", "B2")), seed0 + i, _i("run_number", 3), _i("plan", -1), StringName(_s("partner", "")), _i("bounty", 0), _i("level", 0), _i("easy", 0) == 1, _i("unlocks", 1) == 1, StringName(_s("perk", "")), _i("works", 0) == 1, StringName(_s("start_perk", "")), StringName(_s("trait", "")))
 				r["reroll_gold"] = 0
-				rows.append(_run_row(r) + ",%s,%s,%d,%d,%d,%d,%d,%s,%d,%d,%d,%d,%d,%s,%s" % [r["plan"], " ".join(PackedStringArray(r["relics"])), r["bosses_beaten"], r["bosses_fought"], r["retries"], r["gold_end"], r["max_hit_pm"], r["perk"], r["close_wins"], r["n24_wins"], r["timeouts"], r["coffers_max"], r["castle_max"], r["coffers"], r["castle_after"]])
+				rows.append(_run_row(r) + ",%s,%s,%d,%d,%d,%d,%d,%s,%d,%d,%d,%d,%d,%s,%s,%d,%s" % [r["plan"], " ".join(PackedStringArray(r["relics"])), r["bosses_beaten"], r["bosses_fought"], r["retries"], r["gold_end"], r["max_hit_pm"], r["perk"], r["close_wins"], r["n24_wins"], r["timeouts"], r["coffers_max"], r["castle_max"], r["coffers"], r["castle_after"], r["few_alive"], " ".join(Array(r["win_ticks"]).map(func(x: int) -> String: return str(x)))])
 		"d10", "d13":
 			rows.append("seed,partner,target,cost,night,level,gold,first2,first3,spent3,spent,fights_won")
 			var kind: Bot.Kind = Bot.Kind.FOCUS if mode == "d10" else Bot.Kind.ALL_IN

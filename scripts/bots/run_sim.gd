@@ -291,7 +291,8 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 	var retries: int = 0
 	var max_hit: Array[int] = [0]   # the most castle damage from one fight (D37)
 	var level_ups: Array[int] = [0]
-	var close: Array[int] = [0, 0, 0]   # close wins, normal wins on nights 2-4, timeouts
+	var close: Array[int] = [0, 0, 0, 0]   # close wins, normal wins on nights 2-4, timeouts, wins with <= 2 alive
+	var tick_list := PackedInt32Array()   # ticks of the normal wins on nights 2-4
 	var coffers_max: Array[int] = [0]   # D33: the most gold left at home at a Start Night
 	var coffers_list := PackedStringArray()   # D33: coffers at each Start Night
 	var castle_after := PackedStringArray()   # D106: castle health after each night (permille of max)
@@ -328,6 +329,9 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 				close[1] += 1
 				if r.units_alive <= 2 or r.ticks > 400:
 					close[0] += 1
+				if r.units_alive <= 2:
+					close[3] += 1
+				tick_list.append(r.ticks)
 		fight_wins.append(w)
 		if ns.boss != null:
 			bosses[1] += ns.retry + 1 if ns.results.size() >= ns.fights else 0
@@ -352,5 +356,5 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		"bosses_beaten": bosses[0], "bosses_fought": bosses[1], "retries": retries, "gold_end": run.purse(),
 		"max_hit_pm": max_hit[0] * 1000 / maxi(1, run.castle_max), "perk": String(run.partner_perk),
 		"level_ups": level_ups[0], "coffers_max": coffers_max[0], "close_wins": close[0], "n24_wins": close[1],
-		"timeouts": close[2], "castle_max": run.castle_max, "coffers": " ".join(coffers_list), "castle_after": " ".join(castle_after),
+		"timeouts": close[2], "few_alive": close[3], "win_ticks": tick_list, "castle_max": run.castle_max, "coffers": " ".join(coffers_list), "castle_after": " ".join(castle_after),
 	}
