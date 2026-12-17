@@ -85,3 +85,15 @@ fonts). Writes 1280x800 PNGs next to the HTML files.
 Hub, partner, gallery, run end and title come from `ui/pages/*.html` + `ui/her.css` + `ui/icons.svg.txt`:
 `python3 gen.py && node shot.js hub partner gallery runend title`. Other heroines on the rail use normal-unit
 portraits as stand-ins; scene thumbnails are placeholders.
+
+## House arms and trait badges
+
+Vector shapes in `heraldry/svg/` (made by `heraldry/make_heraldry.py`, review sheet `heraldry/sheet.jpg`).
+
+- 8 coats of arms, one per romance option (`arms_<unit id>.svg`). Where it can, the charge puns on her name
+  (old "canting arms"): a rook for Greta Rook, a wren for Wren Halloway, a kestrel for Kestrel Dunmore, marsh
+  water for Elodie Marsh.
+- Trait badges (`trait_<trait>_<1-3>.svg`): the tier is the number of charges. **Classes** have a colored shield
+  with a white charge; **origins** (Royal Guard, Elven, Order of the Flame) have a white shield with a colored
+  charge. Plain charges for small use: `charge_<trait>.svg`.
+- Every shape is checked at 24 px and in grey-scale on the sheet.
