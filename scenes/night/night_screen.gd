@@ -1011,6 +1011,8 @@ func _refresh_hud() -> void:
 				var relic: bool = not RunFlow.run.relic_choices.is_empty()
 				hint = "%s %s   ·   %s Quit to Menu" % [_btn("A", "Space"), "See the run" if last else ("Pick a relic" if relic else "Next Day"), _btn("B", "Backspace")]
 				if not last and not relic:
+					if RunFlow.run.relic_gold_note:
+						lines2.append("\nNo new relic tonight · +%d gold" % RunFlow.run.dcfg.empty_relic_gold)
 					lines2.append("\nRun saved. Good place to stop.")
 			_set_banner(lines2[0].capitalize(), "[center]%s[/center]" % "\n".join(lines2.slice(1)).strip_edges(), hint)
 			_side.text = _night_end_text()

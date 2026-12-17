@@ -10,3 +10,4 @@ kind = 0
 stat = 2
 value = 100
 icon = "sword"
+enabled = false

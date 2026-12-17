@@ -856,7 +856,8 @@ func _refresh_modal() -> void:
 			var names := PackedStringArray()
 			for id: StringName in run.relics:
 				names.append(run.day_content.relic(id).display_name)
-			_modal_body.text = "[center]Good place to stop.\n\nRelics: %s[/center]" % ", ".join(names)
+			var gold_note: String = "No new relic tonight · +%d gold\n\n" % run.dcfg.empty_relic_gold if run.relic_gold_note else ""
+			_modal_body.text = "[center]%sGood place to stop.\n\nRelics: %s[/center]" % [gold_note, ", ".join(names)]
 			_modal_hint.text = "%s Next Day  ·  %s Quit to Menu" % [a, _btn("B", "Backspace")]
 		Stage.DAWN:
 			var d: Dictionary = day.dawn_card()

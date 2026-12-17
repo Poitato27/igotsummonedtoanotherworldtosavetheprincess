@@ -240,13 +240,13 @@ func test_hiring_sergeant_lets_hire_pick_a_3_cost() -> void:
 
 func test_eight_relics_and_two_change_what_you_buy() -> void:
 	var dc: DayContent = _day()
-	assert_eq(dc.relics.size(), 8)
+	assert_eq(dc.relics.size(), 12, "11 for 1.0 + Whetstones (off)")
 	var buy: int = 0
 	for r: RelicData in dc.relics:
-		if r.kind == RelicData.Kind.HIRING_SERGEANT or r.kind == RelicData.Kind.TRAIT_DISCOUNT:
+		if r.buy:
 			buy += 1
 		assert_false(r.card_text().is_empty(), String(r.id))
-	assert_eq(buy, 2, "GDD D16: 2 of the first 8 change what you buy")
+	assert_eq(buy, 3, "GDD D16: Hiring Sergeant, Fletchers' Guild, Crest change what you buy")
 
 
 func test_run_is_won_only_by_beating_the_final_boss() -> void:

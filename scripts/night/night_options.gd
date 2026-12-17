@@ -84,6 +84,17 @@ var relic_war_drums_pm: int = 0
 ## Fletchers' Guild: units with this trait cost relic_discount less (min 1).
 var relic_discount_trait: StringName = &""
 var relic_discount: int = 0
+## Battle Standard: the highest-cost unit gets this much more health (per mille, inside the limit).
+var relic_top_pm: int = 0
+## Rank and File: +relic_rank_pm health per different 1-cost unit on your field, max relic_rank_max.
+var relic_rank_pm: int = 0
+var relic_rank_max: int = 0
+## Crest: this trait gets +1 every night and never rolls as a Night Effect.
+var relic_crest_trait: StringName = &""
+## Field Medic: a Cleric's first heal of a fight × this (1 = off).
+var relic_heal_x: int = 1
+## Iron Wall: your front row takes this much less damage (per mille).
+var relic_front_cut_pm: int = 0
 ## Relic names, for the buff list.
 var relic_names: PackedStringArray = PackedStringArray()
 ## The partner perk (GDD §7), from night 3. Front row: +% on one stat while she stands in the front
@@ -153,6 +164,8 @@ func to_dict() -> Dictionary:
 		"relic_comrade_trait": String(relic_comrade_trait), "relic_comrade_cost": relic_comrade_cost,
 		"relic_war_drums_trait": String(relic_war_drums_trait), "relic_war_drums_pm": relic_war_drums_pm,
 		"relic_discount_trait": String(relic_discount_trait), "relic_discount": relic_discount, "relic_names": Array(relic_names),
+		"relic_top_pm": relic_top_pm, "relic_rank_pm": relic_rank_pm, "relic_rank_max": relic_rank_max,
+		"relic_crest_trait": String(relic_crest_trait), "relic_heal_x": relic_heal_x, "relic_front_cut_pm": relic_front_cut_pm,
 				"perk_name": perk_name, "perk_front_stat": perk_front_stat, "perk_front_pm": perk_front_pm,
 		"perk_guard_below_pm": perk_guard_below_pm, "perk_guard_cut_pm": perk_guard_cut_pm,
 		"perk_guard_ticks": perk_guard_ticks,
@@ -214,6 +227,12 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.relic_start_mana = int(d.get("relic_start_mana", 0))
 	o.relic_less_castle_damage = int(d.get("relic_less_castle_damage", 0))
 	o.relic_names = PackedStringArray(d.get("relic_names", []))
+	o.relic_top_pm = int(d.get("relic_top_pm", 0))
+	o.relic_rank_pm = int(d.get("relic_rank_pm", 0))
+	o.relic_rank_max = int(d.get("relic_rank_max", 0))
+	o.relic_crest_trait = StringName(str(d.get("relic_crest_trait", "")))
+	o.relic_heal_x = int(d.get("relic_heal_x", 1))
+	o.relic_front_cut_pm = int(d.get("relic_front_cut_pm", 0))
 	o.perk_name = str(d.get("perk_name", ""))
 	o.perk_front_stat = int(d.get("perk_front_stat", 0))
 	o.perk_front_pm = int(d.get("perk_front_pm", 0))

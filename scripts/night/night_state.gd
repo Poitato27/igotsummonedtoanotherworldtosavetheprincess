@@ -491,8 +491,34 @@ func placements() -> Array[UnitPlacement]:
 			_apply_perk(p, u)
 		elif opts.perk_ally_pm > 0 and opts.perk_ally_stat > 0 and u.data.has_trait(opts.perk_ally_trait) and partner_on_board():
 			_add_limited(p, u, opts.perk_ally_stat as Stat.Kind, opts.perk_ally_pm)
+		if opts.relic_front_cut_pm > 0 and Hex.cell(h).y == Hex.PLAYER_FIRST_ROW:
+			p.taken_pm = 1000 - opts.relic_front_cut_pm
+		if opts.relic_heal_x > 1 and u.data.has_trait(&"cleric"):
+			p.first_heal_x = opts.relic_heal_x
 		out.append(p)
+	_apply_field_relics(out, hexes)
 	return out
+
+
+## Relics that look at the whole field (GDD §4), inside the +30% limit:
+## Battle Standard's extra health for your highest-cost unit (ties: first hex), Rank and File's health
+## per different 1-cost unit.
+func _apply_field_relics(out: Array[UnitPlacement], hexes: Array[int]) -> void:
+	if opts.relic_top_pm > 0 and not out.is_empty():
+		var top: int = 0
+		for i: int in out.size():
+			if out[i].data.cost > out[top].data.cost:
+				top = i
+		_add_limited(out[top], board[hexes[top]], Stat.Kind.HEALTH, opts.relic_top_pm)
+	if opts.relic_rank_pm > 0:
+		var ones: Dictionary[StringName, bool] = {}
+		for p: UnitPlacement in out:
+			if p.data.cost == 1:
+				ones[p.data.id] = true
+		var pm: int = mini(opts.relic_rank_max, opts.relic_rank_pm * ones.size())
+		if pm > 0:
+			for i: int in out.size():
+				_add_limited(out[i], board[hexes[i]], Stat.Kind.HEALTH, pm)
 
 
 ## The partner perk on her placement (GDD §7). Front row: the +% counts toward the +30% limit.
@@ -670,7 +696,7 @@ static func legal_night_effects(cs: ContentSet, o: NightOptions, _p: UnitData) -
 	var counts: Dictionary[StringName, int] = TonightsUnits.trait_units(cs.pool(o.unlocked_units))
 	var out: Array[NightEffectData] = []
 	for e: NightEffectData in cs.night_effects:
-		if o.used_night_effects.has(e.id) or counts.get(e.buff_trait, 0) < cs.config.night_effect_min_units:
+		if o.used_night_effects.has(e.id) or counts.get(e.buff_trait, 0) < cs.config.night_effect_min_units or e.buff_trait == o.relic_crest_trait:
 			continue
 		out.append(e)
 	return out
@@ -811,6 +837,8 @@ func _apply_relics() -> void:
 	var wd: TraitData = content.trait_by_id(opts.relic_war_drums_trait) if opts.relic_war_drums_trait != &"" else null
 	if wd != null and opts.relic_war_drums_pm != 0:
 		buffs.add_stat(NightBuffs.Who.TRAIT, wd.id, wd.main_stat, opts.relic_war_drums_pm, true, "War Drums")
+	if opts.relic_crest_trait != &"":
+		buffs.add_trait_count(opts.relic_crest_trait, "Crest")
 
 
 ## What a unit costs in the shop (Fletchers' Guild: units of one trait cost less, min 1).
