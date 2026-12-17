@@ -136,15 +136,15 @@ static func difficulty_help(i: int, open_max: int) -> String:
 		1:
 			return "Castle health 60. Unlock Points x0.75."
 		2:
-			return "Level 1: enemies are 10% stronger. Points +10%."
+			return "Level 1: enemies are 10% stronger (15% on nights 2-3). Points +10%."
 		3:
-			return "Level 2: castle health 35, plus Level 1. Points +20%."
+			return "Level 2: castle health -15, Heal costs more, plus Level 1. Points +20%."
 		4:
-			return "Level 3: enemies have 10% more health, plus Levels 1-2. Points +30%."
+			return "Level 3: Reroll costs 3, plus Levels 1-2. Points +30%."
 		5:
-			return "Level 4: Night Effect nerfs are -20%, plus Levels 1-3. Points +40%."
+			return "Level 4: enemies are 12% stronger again, plus Levels 1-3. Points +40%."
 		6:
-			return "Level 5: no retry on the final boss, plus Levels 1-4. Points +50%."
+			return "Level 5: no final boss retry, enemies +5% health, plus Levels 1-4. Points +50%."
 	return ""
 
 

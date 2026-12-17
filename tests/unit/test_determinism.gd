@@ -29,7 +29,7 @@ func test_locked_fight_hash() -> void:
 	assert_eq(r.event_hash, LOCKED_HASH)
 
 
-const LOCKED_HASH: int = -8662853655456750704
+const LOCKED_HASH: int = -1236103123006404752
 
 
 func test_bulk_runs_never_hang_and_end_by_the_clock() -> void:

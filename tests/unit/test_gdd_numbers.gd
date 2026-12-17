@@ -162,12 +162,11 @@ func test_castle_works_table() -> void:
 			assert_eq(r[2], "—")
 		var v: int = w.value / 10 if w.effect == CastleWorkData.Effect.DRILL_YARD else w.value
 		assert_eq(_nums(r[3])[0], v, "%s effect" % r[0])
-	_has("Castle Works 510 + relics", "total")
 	var works_total: int = 0
 	for w2: CastleWorkData in meta.castle_works:
 		for p: int in w2.prices:
 			works_total += p
-	assert_eq(works_total, 510)
+	_has("Castle Works %d + relics" % works_total, "total")
 
 
 func test_numbers_in_the_text() -> void:
@@ -200,8 +199,8 @@ func test_meta_numbers_in_the_text() -> void:
 	assert_eq([meta.l1_budget_pm, meta.l1_budget_mid_pm], [1100, 1150])
 	_has("Level 2: max castle health −%d" % meta.l2_castle_less, "L2")
 	_has("Level 3: Reroll costs ◉%d" % meta.l3_reroll_price, "L3")
-	_has("Level 4: enemy budget ×1.2", "L4")
-	assert_eq(meta.l4_budget_pm, 1200)
+	_has("Level 4: enemy budget ×1.12", "L4")
+	assert_eq(meta.l4_budget_pm, 1120)
 	_has("Level 5: no retry on the final boss, and enemy health +%d%%" % (meta.l5_enemy_health_pm / 10), "L5")
 	_has("relics 5-11 (Old Comrades, War Drums, Hiring Sergeant, Fletchers' Guild, Crest, Field Medic, Iron Wall) cost %d each" % meta.prices[0], "relic price")
 	_has("the next 4 cost %d each" % meta.prices[1], "perk price")

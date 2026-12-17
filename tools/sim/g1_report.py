@@ -66,11 +66,13 @@ def summary(path):
         # D37: lost runs lost on one fight that took >= 50% of the starting castle.
         lost = [r for r in rows if r["won_run"] == "0"]
         out["d37"] = pct(sum(1 for r in lost if int(r["max_hit_pm"]) >= 500), max(1, len(lost)))
+    if rows and "last_prep_gold" in rows[0]:
+        out["last_gold_med"] = statistics.median(int(r["last_prep_gold"]) for r in rows)
     return out
 
 
 KEYS = ["n", "runs", "fights", "f12", "bosses", "lost_median", "close", "few_alive", "win_s_median", "timeouts", "castle_d3", "castle_d4",
-        "hurt_before_d4", "d37", "coffers_med", "gold_end_med"]
+        "hurt_before_d4", "d37", "coffers_med", "gold_end_med", "last_gold_med"]
 
 if __name__ == "__main__":
     res = [summary(p) for p in sys.argv[1:]]

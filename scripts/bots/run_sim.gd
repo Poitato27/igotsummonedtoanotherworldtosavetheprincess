@@ -268,7 +268,7 @@ static func pick_relics(run: RunState) -> void:
 ## Sim profiles (GDD §8c): works = false -> Castle Works off; true -> every rank ("full meta", with
 ## start_perk set to the best perk). unlocks = false keeps relics 5-8 and the bought perks closed (a new
 ## player); the balance grid uses true. plan = -1: the smart day.
-static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0, level: int = 0, easy: bool = false, unlocks: bool = true, force_perk: StringName = &"", works: bool = false, start_perk: StringName = &"", forced_trait: StringName = &"") -> Dictionary:
+static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0, level: int = 0, easy: bool = false, unlocks: bool = true, force_perk: StringName = &"", works: bool = false, start_perk: StringName = &"", forced_trait: StringName = &"", work_ranks: Dictionary[StringName, int] = {}) -> Dictionary:
 	var profile := Profile.new()
 	profile.runs_started = run_number - 1
 	var p: StringName = partner if partner != &"" else random_partner(cs, run_seed)
@@ -278,6 +278,8 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		run.closed = MetaRules.closed_for(meta, profile)
 	if works:
 		run.set_castle_works(meta, MetaRules.all_works(meta))
+	elif not work_ranks.is_empty():   # some ranks only (price-by-power test, GDD §8c step 4)
+		run.set_castle_works(meta, work_ranks)
 	if start_perk != &"":
 		run.set_starting_perk(meta.starting_perk(start_perk))
 	if level > 0 or easy:
@@ -296,6 +298,7 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 	var coffers_max: Array[int] = [0]   # D33: the most gold left at home at a Start Night
 	var coffers_list := PackedStringArray()   # D33: coffers at each Start Night
 	var castle_after := PackedStringArray()   # D106: castle health after each night (permille of max)
+	var last_prep_gold: Array[int] = [0]   # D33: gold left unspent when the run's last fight starts
 	var guard: int = 0
 	while not run.is_over() and guard < 12:
 		guard += 1
@@ -313,6 +316,7 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 			o = NightOptions.from_dict(run.night_opts) if not run.night_opts.is_empty() else run.night_options()
 		var ns := NightState.new(cs, o)
 		play(ns, bot, func(n: NightState) -> void:
+			last_prep_gold[0] = n.gold + run.coffers
 			# bounty 1: always on; 2: only while the castle has 25+ health (D62).
 			if bounty > 0 and n.can_toggle_bounty() and not n.bounty and (bounty == 1 or n.castle.castle_health >= 25):
 				n.toggle_bounty(),
@@ -324,10 +328,10 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 			w.append(1 if r.won() else 0)
 			if r.outcome == FightResult.Outcome.LOSS_TIME:
 				close[2] += 1
-			# Close-fight band (§8c step 2): normal fights of nights 2-4 won with <= 2 units alive or after tick 400.
+			# Close-fight band (§8c step 2): normal fights of nights 2-4 won with <= 2 units alive or after tick 500 (Final rush).
 			if ns.night >= 2 and i < ns.fights - 1 and r.won():
 				close[1] += 1
-				if r.units_alive <= 2 or r.ticks > 400:
+				if r.units_alive <= 2 or r.ticks > 500:
 					close[0] += 1
 				if r.units_alive <= 2:
 					close[3] += 1
@@ -356,5 +360,5 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		"bosses_beaten": bosses[0], "bosses_fought": bosses[1], "retries": retries, "gold_end": run.purse(),
 		"max_hit_pm": max_hit[0] * 1000 / maxi(1, run.castle_max), "perk": String(run.partner_perk),
 		"level_ups": level_ups[0], "coffers_max": coffers_max[0], "close_wins": close[0], "n24_wins": close[1],
-		"timeouts": close[2], "few_alive": close[3], "win_ticks": tick_list, "castle_max": run.castle_max, "coffers": " ".join(coffers_list), "castle_after": " ".join(castle_after),
+		"timeouts": close[2], "few_alive": close[3], "win_ticks": tick_list, "castle_max": run.castle_max, "coffers": " ".join(coffers_list), "castle_after": " ".join(castle_after), "last_prep_gold": last_prep_gold[0],
 	}

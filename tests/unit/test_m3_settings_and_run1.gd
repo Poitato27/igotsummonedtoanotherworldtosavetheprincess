@@ -205,7 +205,7 @@ func test_run_1_night_1_is_locked() -> void:
 
 
 # Updated 16 Dec after M2b (new enemy budget, 11 copies of 1-cost units).
-const LOCKED_RUN1: String = "knight_commander=06bc5d217cfe, court_mage=fe7be01994f2, merc_captain=bd222786c074, royal_physician=4e1bb32368e9, flame_spellblade=ffc1ee5fc871, gate_warden=62f2345e335f, wildfire_scout=2da0a78bd972, winter_duchess=b2787e23d429"
+const LOCKED_RUN1: String = "knight_commander=1ff2915cc3bb, court_mage=6b58d0b6fcb5, merc_captain=21898fb5800a, royal_physician=c65c04d09d94, flame_spellblade=b0174816939d, gate_warden=b5c029769e94, wildfire_scout=9dd5b384d674, winter_duchess=b503d5b16a56"
 
 
 func test_later_runs_use_their_own_seed() -> void:

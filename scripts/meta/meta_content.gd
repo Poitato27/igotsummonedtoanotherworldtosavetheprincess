@@ -34,15 +34,15 @@ extends Resource
 ## Level 1: enemy budget x1.1, and this on nights 2-3 instead.
 @export var l1_budget_pm: int = 1100
 @export var l1_budget_mid_pm: int = 1150
-## Level 2: max castle health -5 (from your max, so Walls still count) and Heal Castle costs more.
-@export var l2_castle_less: int = 5
+## Level 2: max castle health -15 (from your max, so Walls still count) and Heal Castle costs more.
+@export var l2_castle_less: int = 15
 @export var l2_heal_prices: PackedInt32Array = PackedInt32Array([7, 10])
 ## Level 3: Reroll costs this.
 @export var l3_reroll_price: int = 3
 ## Level 4: enemy budget x this, multiplied with level 1's.
-@export var l4_budget_pm: int = 1200
+@export var l4_budget_pm: int = 1120
 ## Level 5: no retry on the final boss, and enemy health +this per mille.
-@export var l5_enemy_health_pm: int = 100
+@export var l5_enemy_health_pm: int = 50
 
 
 func unlock(id: StringName) -> UnlockData:

@@ -47,11 +47,11 @@ func test_unlock_list_and_prices() -> void:
 		assert_true(u.kind == UnlockData.Kind.RELIC or u.kind == UnlockData.Kind.STARTING_PERK, "no unit or building unlocks")
 		assert_eq(meta.price(u), 15 if u.kind == UnlockData.Kind.RELIC else 25)
 	assert_eq(meta.work(&"walls").prices, PackedInt32Array([40, 80]))
-	assert_eq(meta.work(&"reserve").prices, PackedInt32Array([60]))
-	assert_eq(meta.work(&"tithe").prices, PackedInt32Array([40, 70]))
+	assert_eq(meta.work(&"reserve").prices, PackedInt32Array([20]))
+	assert_eq(meta.work(&"tithe").prices, PackedInt32Array([30, 50]))
 	assert_eq(meta.work(&"drill_yard").prices, PackedInt32Array([90, 130]))
-	# 510 Castle Works + 4 relics x 15 + 4 perks x 25 (relics 9-11 add 45 more when they are built).
-	assert_eq(meta.total_price(), 510 + 60 + 100)
+	# 440 Castle Works + 4 relics x 15 + 4 perks x 25 (relics 9-11 add 45 more when they are built).
+	assert_eq(meta.total_price(), 440 + 60 + 100)
 	assert_eq(meta.free_after_run_1.size(), 0, "no units are given or bought")
 
 

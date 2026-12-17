@@ -24,22 +24,22 @@ func _run(level: int, easy: bool = false, run_number: int = 4) -> RunState:
 func test_castle_health() -> void:
 	assert_eq(_run(0).castle_max, 40)
 	assert_eq(_run(1).castle_max, 40)
-	assert_eq(_run(2).castle_max, 35, "Level 2: -5 from your max")
-	assert_eq(_run(2).castle_health, 35)
-	assert_eq(_run(5).castle_max, 35, "levels keep the rules below them")
-	# Level 2 takes 5 off your real max, so Walls still count.
+	assert_eq(_run(2).castle_max, 25, "Level 2: -15 from your max")
+	assert_eq(_run(2).castle_health, 25)
+	assert_eq(_run(5).castle_max, 25, "levels keep the rules below them")
+	# Level 2 takes 15 off your real max, so Walls still count.
 	var p := Profile.new()
 	p.runs_started = 3
 	var w: RunState = RunState.start(cs, dc, p, &"knight_commander", 4242)
 	w.set_castle_works(meta, MetaRules.all_works(meta))
 	MetaRules.set_difficulty(meta, w, 2, false)
-	assert_eq(w.castle_max, 40 + 10 - 5)
+	assert_eq(w.castle_max, 40 + 10 - 15)
 	assert_eq(_run(3, true).castle_max, 60, "Easy")
 	assert_eq(_run(3, true).difficulty, 0, "Easy can't mix with levels")
 	# Fortified on top.
 	var r: RunState = _run(2)
 	r.set_starting_perk(meta.starting_perk(&"fortified"))
-	assert_eq(r.castle_max, 45)
+	assert_eq(r.castle_max, 35)
 
 
 func test_night_rules_by_level() -> void:
@@ -56,10 +56,10 @@ func test_night_rules_by_level() -> void:
 	assert_eq(o3.reroll_price, 3, "Level 3: Reroll 3")
 	assert_eq(o3.enemy_health_pm, 0)
 	var o4: NightOptions = _run(4).night_options()
-	assert_eq(o4.difficulty_pm, 1320, "Level 4: x1.2 on top of x1.1")
+	assert_eq(o4.difficulty_pm, 1232, "Level 4: x1.12 on top of x1.1")
 	var o5: NightOptions = _run(5).night_options()
 	assert_false(o5.final_retry, "no retry on the final boss")
-	assert_eq(o5.enemy_health_pm, 100, "Level 5: enemy health +10%")
+	assert_eq(o5.enemy_health_pm, 50, "Level 5: enemy health +5%")
 
 
 func test_level_1_makes_enemies_stronger() -> void:
@@ -91,7 +91,7 @@ func test_level_5_enemy_health() -> void:
 	var sim_b := CombatSim.new(setup)
 	var a: CombatUnit = sim_a.units.filter(func(u: CombatUnit) -> bool: return u.side == CombatUnit.Team.ENEMY)[0]
 	var b: CombatUnit = sim_b.units.filter(func(u: CombatUnit) -> bool: return u.side == CombatUnit.Team.ENEMY)[0]
-	assert_eq(a.max_hp, FixedMath.apply_pm(b.max_hp, 1100), "+10%")
+	assert_eq(a.max_hp, FixedMath.apply_pm(b.max_hp, 1050), "+5%")
 
 
 func test_level_2_heal_costs_more() -> void:
@@ -156,4 +156,4 @@ func test_menu_help_lines() -> void:
 func test_full_run_sim_takes_a_level() -> void:
 	var r: Dictionary = RunSim.play_full_run(cs, dc, Bot.Kind.B2, 31, 3, 0, &"", 0, 5)
 	assert_gt(int(r["nights"]), 0)
-	assert_lte(int(r["castle"]), 35, "level 5 starts at 35 castle health")
+	assert_lte(int(r["castle"]), 25, "level 5 starts at 25 castle health")

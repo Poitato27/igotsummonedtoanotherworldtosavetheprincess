@@ -1,0 +1,263 @@
+{
+	"data_hash": "-3928595990469125748",
+	"expect": {
+		"castle": 0,
+		"fights": 3,
+		"gold": 13
+	},
+	"log": [
+		{
+			"a": "buy",
+			"s": 1,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 3,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 2,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 0,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 4,
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 1,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 3,
+			"t": 0
+		},
+		{
+			"a": "sell",
+			"i": 0,
+			"t": 0,
+			"z": 0
+		},
+		{
+			"a": "buy",
+			"s": 2,
+			"t": 0
+		},
+		{
+			"a": "reroll",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 3,
+			"t": 0
+		},
+		{
+			"a": "sell",
+			"i": 0,
+			"t": 0,
+			"z": 0
+		},
+		{
+			"a": "buy",
+			"s": 0,
+			"t": 0
+		},
+		{
+			"a": "move",
+			"fi": 30,
+			"fz": 1,
+			"t": 0,
+			"ti": 4,
+			"tz": 0
+		},
+		{
+			"a": "move",
+			"fi": 32,
+			"fz": 1,
+			"t": 0,
+			"ti": 5,
+			"tz": 0
+		},
+		{
+			"a": "move",
+			"fi": 1,
+			"fz": 0,
+			"t": 0,
+			"ti": 30,
+			"tz": 1
+		},
+		{
+			"a": "move",
+			"fi": 49,
+			"fz": 1,
+			"t": 0,
+			"ti": 52,
+			"tz": 1
+		},
+		{
+			"a": "move",
+			"fi": 2,
+			"fz": 0,
+			"t": 0,
+			"ti": 53,
+			"tz": 1
+		},
+		{
+			"a": "ready",
+			"h": "1311677316470365585",
+			"t": 0
+		},
+		{
+			"a": "level_up",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 4,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 1,
+			"t": 0
+		},
+		{
+			"a": "move",
+			"fi": 49,
+			"fz": 1,
+			"t": 0,
+			"ti": 1,
+			"tz": 0
+		},
+		{
+			"a": "move",
+			"fi": 0,
+			"fz": 0,
+			"t": 0,
+			"ti": 50,
+			"tz": 1
+		},
+		{
+			"a": "ready",
+			"h": "702537861429376356",
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 2,
+			"t": 0
+		},
+		{
+			"a": "buy",
+			"s": 1,
+			"t": 0
+		},
+		{
+			"a": "sell",
+			"i": 5,
+			"t": 0,
+			"z": 0
+		},
+		{
+			"a": "buy",
+			"s": 0,
+			"t": 0
+		},
+		{
+			"a": "move",
+			"fi": 49,
+			"fz": 1,
+			"t": 0,
+			"ti": 54,
+			"tz": 1
+		},
+		{
+			"a": "ready",
+			"h": "5077576930380547854",
+			"t": 0
+		}
+	],
+	"options": {
+		"auto_place": true,
+		"bounty_allowed": false,
+		"castle_health": 1,
+		"difficulty_pm": 1000,
+		"drill_yard_pm": 0,
+		"enemy_health_pm": 0,
+		"enemy_type": "roll",
+		"final_retry": true,
+		"forced_shops": [],
+		"forced_tonight": [],
+		"free_rerolls": 0,
+		"gold_after_fight_1": 0,
+		"hang_out_copies": 2,
+		"hang_out_units": [],
+		"hired": [],
+		"leader_taunt": "",
+		"level_up_half": false,
+		"market_free_reroll": false,
+		"night": 3,
+		"night_effect": "roll",
+		"night_pay": 0,
+		"no_shop_before_big_fight": false,
+		"partner": "royal_physician",
+		"partner_2star_night": 0,
+		"partner_start_mana": 0,
+		"perk_ally_pm": 0,
+		"perk_ally_stat": 0,
+		"perk_ally_trait": "",
+		"perk_back_pm": 0,
+		"perk_back_stat": 0,
+		"perk_front_pm": 0,
+		"perk_front_stat": 0,
+		"perk_gold_per_win": 0,
+		"perk_guard_below_pm": 0,
+		"perk_guard_cut_pm": 0,
+		"perk_guard_ticks": 0,
+		"perk_name": "",
+		"perk_start_mana": 0,
+		"refugees": [],
+		"relic_comrade_cost": 2,
+		"relic_comrade_trait": "",
+		"relic_discount": 0,
+		"relic_discount_trait": "",
+		"relic_less_castle_damage": 0,
+		"relic_names": [],
+		"relic_start_mana": 0,
+		"relic_stats": {},
+		"relic_war_drums_pm": 0,
+		"relic_war_drums_trait": "",
+		"reroll_price": 0,
+		"run_number": 3,
+		"run_seed": 4244,
+		"start_gold": 32,
+		"start_level": 5,
+		"tutorial": false,
+		"unlocked_units": [
+			"elven_ranger",
+			"elven_druid"
+		],
+		"used_midnight": [
+			"free_rerolls",
+			"heart3_rally"
+		],
+		"used_night_effects": [
+			"the_king_rides_out"
+		]
+	},
+	"version": 1
+}
