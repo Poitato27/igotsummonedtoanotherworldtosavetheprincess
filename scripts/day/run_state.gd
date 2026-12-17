@@ -85,6 +85,8 @@ var easy: bool = false
 var starting_perk: StartingPerkData
 ## The options of the night being played (saved with the run; the night's own log replays it).
 var night_opts: Dictionary = {}
+## The castle state at the end of the last night (CastleState.State); Breach help keys off it all day.
+var dawn_state: int = CastleState.State.STRONG
 
 
 func _init(p_content: ContentSet, p_day: DayContent) -> void:
@@ -467,6 +469,8 @@ func finish_night(ns: NightState) -> void:
 	gold = ns.gold
 	castle_health = ns.castle.castle_health
 	castle_lost_last_night = maxi(0, before - castle_health)
+	# The castle state is set at night end, before Chapel healing (GDD §3 Breach).
+	dawn_state = CastleState.state_of(castle_health, castle_max)
 	used_midnight = ns.opts.used_midnight.duplicate()
 	used_night_effects = ns.opts.used_night_effects.duplicate()
 	for i: int in ns.results.size():
@@ -658,7 +662,7 @@ func to_dict() -> Dictionary:
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
 		"bosses_beaten": bosses_beaten,
 		"extra_relic_picks": extra_relic_picks, "comrade_trait": String(comrade_trait), "war_drums_trait": String(war_drums_trait),
-		"won": won, "night_opts": night_opts, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
+		"won": won, "night_opts": night_opts, "dawn_state": dawn_state, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
 		"starting_perk": String(starting_perk.id) if starting_perk != null else "",
 	}
 
@@ -711,6 +715,7 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.comrade_trait = StringName(str(d.get("comrade_trait", "")))
 	r.war_drums_trait = StringName(str(d.get("war_drums_trait", "")))
 	r.night_opts = d.get("night_opts", {})
+	r.dawn_state = int(d.get("dawn_state", CastleState.State.STRONG))
 	r.closed = PackedStringArray(d.get("closed", []))
 	r.difficulty = int(d.get("difficulty", 0))
 	r.easy = bool(d.get("easy", false))

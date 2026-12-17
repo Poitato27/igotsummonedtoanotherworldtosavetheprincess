@@ -6,6 +6,8 @@ var config: EconomyConfig
 var night: int = 1
 var fight: int = 1
 var is_boss: bool = false
+## Boss signature rules in play (UnitData.BossRule); Level 4 adds a second one to Lord Malgrave.
+var boss_rules: PackedInt32Array = PackedInt32Array()
 var rng_seed: int = 0
 var enemy_type: EnemyTypeData
 var player: Array[UnitPlacement] = []

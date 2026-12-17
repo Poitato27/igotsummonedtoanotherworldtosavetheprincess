@@ -14,6 +14,8 @@ var start_mana: int = 0
 var bonus_pm: PackedInt32Array = PackedInt32Array()
 ## Base health and attack per mille, after stars and before % bonuses (Drill Yard, partner levers; GDD §8a).
 var base_health_pm: int = 1000
+## Enemies: how many times tonight's enemy-type rule applies (elites x2, GDD §3).
+var rule_x: int = 1
 var base_attack_pm: int = 1000
 ## Last Stand-style guard (partner perk): once a fight, under `guard_below_pm` health, take
 ## `guard_cut_pm` less damage for `guard_ticks`. 0 = none.

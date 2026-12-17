@@ -69,6 +69,8 @@ var no_shop_before_big_fight: bool = false
 var bounty_allowed: bool = false
 ## The final boss can be retried (off on difficulty level 5, M5).
 var final_retry: bool = true
+## Level 4 (GDD §6): Lord Malgrave also uses the rule of the night-2 boss you did not meet.
+var boss_double_rule: bool = false
 ## Relics you own (GDD §4): +% stats for all your units, start mana, and castle damage taken.
 var relic_stats: Dictionary = {}          # Stat.Kind (int) -> per mille
 var relic_start_mana: int = 0
@@ -145,7 +147,7 @@ func to_dict() -> Dictionary:
 		"level_up_half": level_up_half, "partner_2star_night": partner_2star_night,
 		"enemy_health_pm": enemy_health_pm, "reroll_price": reroll_price, "drill_yard_pm": drill_yard_pm,
 		"no_shop_before_big_fight": no_shop_before_big_fight,
-		"bounty_allowed": bounty_allowed, "final_retry": final_retry,
+		"bounty_allowed": bounty_allowed, "final_retry": final_retry, "boss_double_rule": boss_double_rule,
 		"relic_stats": relic_stats, "relic_start_mana": relic_start_mana,
 		"relic_less_castle_damage": relic_less_castle_damage,
 		"relic_comrade_trait": String(relic_comrade_trait), "relic_comrade_cost": relic_comrade_cost,
@@ -205,6 +207,7 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.relic_discount_trait = StringName(str(d.get("relic_discount_trait", "")))
 	o.relic_discount = int(d.get("relic_discount", 0))
 	o.final_retry = bool(d.get("final_retry", true))
+	o.boss_double_rule = bool(d.get("boss_double_rule", false))
 	var rs: Dictionary = d.get("relic_stats", {})
 	for k: Variant in rs:
 		o.relic_stats[int(k)] = int(rs[k])

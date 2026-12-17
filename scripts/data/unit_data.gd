@@ -16,6 +16,9 @@ enum Role { MELEE, KNIGHT, ARCHER, MAGE, ROGUE, CLERIC }
 ## Enemy templates only: threat counts toward castle damage when it survives (normal 1, elite 2, boss 4).
 @export var is_enemy: bool = false
 @export var threat: int = 1
+## Bosses (GDD §4): one signature rule each, run inside the sim on fixed ticks.
+enum BossRule { NONE, RAM_CHARGE, NIGHT_JUMP, DARK_SHIELD }
+@export var boss_rule: BossRule = BossRule.NONE
 ## Ticks per hex step. 0 = use EconomyConfig.move_ticks.
 @export var move_ticks: int = 0
 ## Placeholder look until the art pass.

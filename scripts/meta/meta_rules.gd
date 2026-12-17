@@ -161,6 +161,7 @@ static func night_rules(meta: MetaContent, level: int, o: NightOptions) -> void:
 		var pm: int = meta.l1_budget_mid_pm if o.night == 2 or o.night == 3 else meta.l1_budget_pm
 		if level >= 4:
 			pm = FixedMath.apply_pm_round(pm, meta.l4_budget_pm)
+			o.boss_double_rule = true
 		o.difficulty_pm = FixedMath.apply_pm_round(o.difficulty_pm, pm)
 	if level >= 3:
 		o.reroll_price = meta.l3_reroll_price

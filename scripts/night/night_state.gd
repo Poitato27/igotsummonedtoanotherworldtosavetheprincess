@@ -459,6 +459,8 @@ func make_setup(record_events: bool) -> FightSetup:
 	s.fight = fight
 	s.rng_seed = RngStreams.stream_seed(opts.run_seed, RngStreams.Stream.COMBAT, night, fight, retry)
 	s.is_boss = is_boss_fight()
+	if s.is_boss:
+		s.boss_rules = boss_rules()
 	s.enemy_type = enemy_type
 	s.player = placements()
 	s.enemies = wave()
@@ -735,19 +737,54 @@ func _make_wave(f: int) -> Array[UnitPlacement]:
 	if f != fights and night >= 2 and f == ((fights + 1) >> 1) + 1:
 		elites = 1
 	inputs.bounty = bounty and f == fights
+	inputs.elite_rule_x = 1 if opts.tutorial and night == 1 else cfg.elite_rule_x
 	# Tutorial: the first fights are gentle so a new player can win them.
 	inputs.difficulty_pm = ([600, 400, 350] as Array[int])[f - 1] if opts.tutorial and f <= 3 else opts.difficulty_pm
 	return WaveGenerator.generate(content, night, f, opts.run_seed, inputs, _wave_kind(f), elites, boss if f == fights else null, retry if f == fights else 0)
 
 
 ## Bosses (GDD §3): night 2 picks 1 of the first two at random, night 4 is the last one (Lord Malgrave).
+## Tonight's boss rules (GDD §4): the boss's own, and on Level 4 Malgrave also uses the rule of the
+## night-2 boss you did not meet this run.
+func boss_rules() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	if boss == null:
+		return out
+	out.append(boss.boss_rule)
+	if opts.boss_double_rule and night == 4:
+		var met: UnitData = _boss_for_night(2)
+		for b: UnitData in content.boss_templates.slice(0, mini(2, content.boss_templates.size() - 1)):
+			if b != met and b.boss_rule != UnitData.BossRule.NONE and not out.has(b.boss_rule):
+				out.append(b.boss_rule)
+				break
+	return out
+
+
+## One line for the boss card (GDD §4).
+static func boss_rule_text(r: int) -> String:
+	match r:
+		UnitData.BossRule.RAM_CHARGE:
+			return "Ram Charge: at 10 s he hits your whole front row and stuns it."
+		UnitData.BossRule.NIGHT_JUMP:
+			return "Night Jump: at 3 s he jumps your highest-cost unit."
+		UnitData.BossRule.DARK_SHIELD:
+			return "Dark Shield: every 8 s his lowest-health unit gets a shield."
+	return ""
+
+
 func _pick_boss() -> UnitData:
-	var list: Array[UnitData] = content.boss_templates
-	if opts.tutorial or list.is_empty() or (night != 2 and night != 4):
+	if opts.tutorial or (night != 2 and night != 4):
 		return null
-	if night == 4 or list.size() == 1:
+	return _boss_for_night(night)
+
+
+func _boss_for_night(n: int) -> UnitData:
+	var list: Array[UnitData] = content.boss_templates
+	if list.is_empty():
+		return null
+	if n == 4 or list.size() == 1:
 		return list[list.size() - 1]
-	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.WAVES, night, 0)
+	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.WAVES, n, 0)
 	return list[rng.bounded(mini(2, list.size() - 1))]
 
 

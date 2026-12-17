@@ -9,6 +9,21 @@ var castle_health: int = 40
 var damage_less: int = 0
 
 
+## Castle states by % of max (GDD §3): Strong 75%+, Damaged, Breached 37% or less.
+enum State { STRONG, DAMAGED, BREACHED }
+const STATE_NAMES: Array[String] = ["Strong", "Damaged", "Breached"]
+
+
+## % = health x 100 / max, rounded down, so Assist, Walls, Level 2 and Fortified all work.
+static func state_of(health: int, max_health: int) -> State:
+	var pct: int = FixedMath.floor_div(health * 100, maxi(1, max_health))
+	if pct >= 75:
+		return State.STRONG
+	if pct <= 37:
+		return State.BREACHED
+	return State.DAMAGED
+
+
 func _init(p_cfg: EconomyConfig) -> void:
 	cfg = p_cfg
 	castle_health = cfg.castle_health
