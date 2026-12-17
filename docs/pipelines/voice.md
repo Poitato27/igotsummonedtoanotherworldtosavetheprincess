@@ -19,22 +19,40 @@ Rules: never clone a real person's voice (no actor's clip, no celebrity); every 
 description (`voices.json`). If a human voice actor is hired later, `lines.csv` is already the recording script
 (with tone and context per line) and the game reads the same files.
 
-## How a voice stays the same
+## How a voice stays the same (method A, the standard for every voice)
 
-1. `voices.json` describes each speaker (adult, stated age, timbre, accent, manner) and a reference sentence.
-2. `bake.py` designs the **calm** voice once (VoiceDesign) and saves `tools/voice/ref/<SPEAKER>.wav`.
-   **Commit `ref/`: it locks the voice.** Listen to it before baking anything else; delete it and run again until
-   it is right.
-3. For each **tone** a line asks for (warm, teasing, determined, worried, triumphant, sad, flustered, menace), 5
-   takes are designed from the description plus the tone's delivery note, and the one whose speaker embedding is
-   closest to the calm voice is kept (`ref/<SPEAKER>_<tone>.wav`); its embedding is then swapped for the calm one.
-   Same woman, other mood.
-4. Every line is cloned from its speaker's tone reference (Base model), with a fixed seed per line.
+Picked by Jorn on 17 Dec 2026 after an Isolde test: the old way (one calm reference clip, lines cloned from it)
+gave **flat, monotone, boring** lines. The Base clone model has no "instruct": it copies the *melody* of its
+reference clip. So a flat clip gives flat lines, and a lively clip gives lively lines. Method A makes the
+reference lively and keeps the woman the same.
+
+1. `voices.json` describes each speaker twice:
+   - `instruct` + `ref_text`: her normal, calm voice. This is only the **anchor** (her real pitch and timbre).
+   - `lively.instruct` + `lively.ref_text`: the same woman, "expressive and lively like a skilled audiobook
+     actress, melody that clearly rises and falls, a smile in the voice, never flat or robotic". The
+     `lively.ref_text` must have a shout or exclamation, a question, a small laugh ("Hah.") and a warm aside, in
+     character and safe for work. Example (Isolde): *"Hold the gate, all of you! Again? Really? Hah. Fine. We have
+     weathered worse nights than this one, and when the sun comes up, I will bake the bread myself."*
+2. `bake.py` designs the anchor once (`ref/<SPEAKER>_anchor.wav`), then designs **4 lively candidates** and keeps
+   the one that (a) still sounds like the same woman (speaker similarity to the anchor >= 0.95) and (b) stays
+   close to her normal pitch (median pitch within 5 semitones of the anchor), with (c) the most pitch movement
+   (range + spread, measured with librosa pyin). It saves `ref/<SPEAKER>.wav` + `.txt` and the numbers in
+   `ref/<SPEAKER>_design.json`. Isolde's test: candidate 1 won (similarity 0.99, +4.6 semitones); candidate 4 was
+   +9 semitones and sounded like another woman, which is why the pitch gate exists.
+   **Commit `ref/`: it locks the voice.** Listen before baking more; delete her `ref/<SPEAKER>*.wav` and run again
+   until it is right.
+3. Every line is cloned from that lively clip (Base model) with livelier sampling (temperature 0.95, top_p 0.9).
+   Each line gets **4 takes** (`--takes`). Whisper checks the words; takes with wrong words or a pitch more than 4
+   semitones off her voice are dropped; the take with the most pitch movement is kept.
+4. Tones (warm, teasing, worried, ...) are **off by default**: the lively clip plus the line's own punctuation
+   already carries the mood. `--tones` turns the old per-tone references back on if a line really needs one.
 5. Post-pass: trim to 40 ms of silence, cap pauses at 0.35 s, normalise to **-18 LUFS** per line with a true-peak
    ceiling of **-1 dBTP** (ASWG-R001's target for handheld/portable play; the Deck is the reference device), mono
    Ogg Vorbis. The mix level is set by the Voice bus, not by the files.
-6. A **mouth track** (20 fps, open/closed from the loudness) goes into `audio/vo/vo_manifest.json` for the
-   portrait's lip flap.
+6. A **mouth track** goes into `audio/vo/vo_manifest.json` for the portrait's mouth (see "Lip sync" below).
+
+Do not go back to a calm reference for cloning, and do not raise her pitch to sound "lively": both were tried
+and rejected (flat, or a different woman).
 
 ## Writing and baking
 
@@ -87,3 +105,14 @@ Same voices (`ref/`), same post-pass, own manifest in the pack. In the SFW scrip
 - Settings: a **Voice** volume slider joins master, music, SFX, UI and ambience (GDD §10); "Bark frequency" also
   limits voiced barks. Subtitles are always shown with voice.
 - Create the audio buses once in the Godot editor (Audio tab): Master > Music, SFX, UI, Ambience, Voice.
+
+## Lip sync (from the Isolde puppet test, 17 Dec 2026)
+
+- Mouth shapes come from the sound, not the loudness: **Rhubarb Lip Sync 1.14** (MIT, command line) reads the
+  line's audio plus its text (`-d line.txt --extendedShapes GHX -f json`) and gives shapes A-H and X with times.
+- 7 small mouths per heroine: closed, parted, slight, half, open, soft "o", "oo". Map: X/A closed, B and H
+  slight, C half, D open, E soft "o", F "oo", G parted.
+- Keep every mouth **small, matte, thin simple lines**. A big open mouth looks scary (Jorn, twice). When making
+  mouths with klein edits, add "same flat anime line art style, small thin mouth drawn with simple lines, matte
+  lips, no lipstick, no gloss", and paste back only the mouth area (whole klein frames shift the face).
+- Swap mouths with no crossfade (a crossfade shows two sets of lips). Test project: `/mnt/project-files/puppet_test/`.

@@ -1,5 +1,5 @@
 {
- "_about": "Voice designs for Qwen3-TTS VoiceDesign: written descriptions only, never a real person's voice or a clip of one. bake.py designs each speaker's calm voice once from 'instruct' speaking 'ref_text' and saves ref/<SPEAKER>.wav; every line is then cloned from that clip, so the voice stays the same across lines and re-bakes. Keep ref/ in git: it is what locks a voice. Delete a speaker's ref/*.wav to design that voice again (then re-bake all her lines). 'tones': how this speaker plays each tone; a tone without an entry uses _tones[tone] appended to her description. Every speaker is an adult with a stated age (GDD §7: companions 21+).",
+ "_about": "Voice designs for Qwen3-TTS VoiceDesign: written descriptions only, never a real person's voice or a clip of one. Method A (Jorn, 17 Dec 2026, the standard for ALL voices): bake.py first designs a calm 'anchor' from 'instruct' + 'ref_text' (ref/<SPEAKER>_anchor.wav, keeps her normal pitch), then designs 4 LIVELY reference clips from 'lively.instruct' + 'lively.ref_text' and keeps the one that sounds like the same woman (similarity >= 0.95, pitch within 5 semitones of the anchor) with the most pitch movement: ref/<SPEAKER>.wav. Every line is cloned from that lively clip, so lines copy its melody. A lively ref_text must have a shout or exclamation, a question, a small laugh and a warm aside, in character and safe for work. Flat refs give flat, monotone lines: never use a calm ref for cloning. Keep ref/ in git: it is what locks a voice. Delete a speaker's ref/*.wav to design that voice again (then re-bake all her lines). 'tones' are optional (bake.py --tones). Every speaker is an adult with a stated age (GDD §7: companions 21+).",
  "_tones": {
   "calm": "",
   "warm": "Delivery: warm and fond, a small smile in the voice, unhurried.",
@@ -34,54 +34,90 @@
   "age": 31,
   "instruct": "Adult woman, 31 years old, knight-commander of a royal castle guard. Clear low mezzo-soprano, steady and composed, precise diction, quiet authority, warmth and dry humour underneath the discipline. Neutral English accent.",
   "ref_text": "Hold the gate and keep your shields up. We have weathered worse nights than this one. When the sun comes up, I will bake the bread myself.",
-  "tones": {}
+  "tones": {},
+  "lively": {
+   "instruct": "Adult woman, 31, knight-commander. Low warm mezzo-soprano, expressive and lively like a skilled audiobook actress, melody that clearly rises and falls, leans on key words, a smile in the voice, natural breaths and small pauses, dry humour, never flat or robotic. Neutral English accent.",
+   "ref_text": "Hold the gate, all of you! Again? Really? Hah. Fine. We have weathered worse nights than this one, and when the sun comes up, I will bake the bread myself."
+  }
  },
  "COURT_MAGE": {
   "age": 27,
   "instruct": "Adult woman, 27 years old, brilliant court mage of a fire order. Bright, quick, articulate alto voice, curious and witty, speaks fast when excited, slightly theatrical. Neutral English accent.",
   "ref_text": "Fascinating. They brought siege ladders to a fire mage. Stand back a little, will you? I would hate to singe that lovely tabard of yours.",
-  "tones": {}
+  "tones": {},
+  "lively": {
+   "instruct": "Adult woman, 27, court mage. Bright quick alto, expressive and lively like a skilled audiobook actress, melody that clearly rises and falls, speeds up when excited, leans on key words, curious and witty, natural breaths, never flat or robotic. Neutral English accent.",
+   "ref_text": "Oh, look at that! Did the rune just glow? It did! Ha. Right, stand back, everyone. If this works, and it will, mostly, the whole wall gets a lot warmer."
+  }
  },
  "MERC_CAPTAIN": {
   "age": 33,
   "instruct": "Adult woman, 33 years old, seasoned mercenary captain. Husky, relaxed, slightly rough voice, confident and blunt, laid-back drawl, laughs easily. Neutral English accent with a faint rural edge.",
   "ref_text": "Coin's good, walls are thick, and the stew is not half bad. I have had worse contracts. Point me at whoever is knocking and I will answer the door.",
-  "tones": {}
+  "tones": {},
+  "lively": {
+   "instruct": "Adult woman, 33, mercenary captain. Husky relaxed voice, expressive and lively like a skilled audiobook actress, melody that clearly rises and falls, easy laugh, blunt and warm, natural breaths and small pauses, never flat or robotic. Neutral English accent with a faint rural edge.",
+   "ref_text": "Up, lads, they're coming! That's it? That's the big army? Hah! Well, pay is pay. Keep your heads down, and drinks are on me when this is done."
+  }
  },
  "ROYAL_PHYSICIAN": {
   "age": 31,
   "instruct": "Adult woman, 31 years old, royal physician who runs a castle sick hall. Soft, warm, low alto voice, calm and unhurried, gentle but firm, a hint of a smile, never flustered by blood. Neutral English accent.",
   "ref_text": "Sit down and let me look at that. No, it is not just a scratch. You can save the castle after you eat something and sleep for six hours.",
-  "tones": {}
+  "tones": {},
+  "lively": {
+   "instruct": "Adult woman, 31, royal physician. Soft warm low alto, expressive and gentle like a skilled audiobook actress, melody that rises and falls softly, a smile in the voice, calm small pauses, natural breaths, never flat or robotic. Neutral English accent.",
+   "ref_text": "Easy, easy, sit down! Does that hurt? Only a little? Hm, brave liar. Here, drink this slowly, and you will be back on the wall by morning."
+  }
  },
  "FLAME_SPELLBLADE": {
   "age": 27,
   "instruct": "Adult woman, 27 years old, champion duelist of a fire order. Bright, confident, energetic mezzo-soprano, cocky and playful, quick laugh, loud when excited, sharp consonants. Neutral English accent.",
   "ref_text": "Two hundred and twelve duels, and not one loss. Well, one. It does not count. Watch the north tower tonight, my lord. I plan to show off.",
-  "tones": {}
+  "tones": {},
+  "lively": {
+   "instruct": "Adult woman, 27, champion duelist. Bright confident mezzo-soprano, expressive and lively like a skilled audiobook actress, melody that clearly rises and falls, cocky, quick laugh, punchy key words, natural breaths, never flat or robotic. Neutral English accent.",
+   "ref_text": "Come on, come on, hit me! Is that all? Seriously? Ha! Watch closely, this is the good part, and try to keep up when the blade catches fire."
+  }
  },
  "GATE_WARDEN": {
   "age": 29,
   "instruct": "Adult woman, 29 years old, quiet castle gate warden. Soft, low, breathy alto voice, shy and careful, speaks slowly and a little hesitantly, gentle warmth, never loud. Neutral English accent.",
   "ref_text": "The old doors creak at the third hinge. I oiled it again this morning. If you need me, I will be by the gate. I usually am.",
-  "tones": {}
+  "tones": {},
+  "lively": {
+   "instruct": "Adult woman, 29, gate warden. Soft low breathy alto, expressive but gentle like a skilled audiobook actress, melody that rises and falls softly, shy small pauses, a quiet little laugh, warm, never loud, never flat or robotic. Neutral English accent.",
+   "ref_text": "Wait, stop, the bolt is stuck! Oh. No, it's fine. Heh, sorry. The old gate does that sometimes, and I, um, I check it every night, just in case."
+  }
  },
  "WILDFIRE_SCOUT": {
   "age": 24,
   "instruct": "Adult woman, 24 years old, forest scout and fire archer. Bright, lively, slightly raspy mezzo voice, teasing and playful, fast and breezy, often laughing mid-sentence. Neutral English accent with a light country lilt.",
   "ref_text": "You live in a big stone box, my lord. Come out to the woods sometime. I promise the trees are friendlier than the walls. Mostly.",
-  "tones": {}
+  "tones": {},
+  "lively": {
+   "instruct": "Adult woman, 24, forest scout. Bright lively slightly raspy mezzo, expressive like a skilled audiobook actress, melody that clearly rises and falls, fast and teasing, laughs mid-sentence, natural breaths, never flat or robotic. Neutral English accent with a light country lilt.",
+   "ref_text": "Over here, quick, look! You didn't see it? Really? Hah, you're hopeless. Come on, I'll show you the trail, and try not to step on every single twig."
+  }
  },
  "WINTER_DUCHESS": {
   "age": 34,
   "instruct": "Adult woman, 34 years old, proud noble duchess and ice mage. Cool, clear, low mezzo-soprano, formal and exact, slow and measured, elegant, restrained warmth under the cold. Refined English accent.",
   "ref_text": "Eastmarch has held through forty winters. Greywall will hold through four nights. I do not ask for thanks, my lord. Only that you keep your word.",
-  "tones": {}
+  "tones": {},
+  "lively": {
+   "instruct": "Adult woman, 34, noble duchess and ice mage. Cool clear low mezzo-soprano, expressive and controlled like a skilled audiobook actress, melody that rises and falls with poise, leans on key words, a faint amused smile, measured pauses, never flat or robotic. Refined English accent.",
+   "ref_text": "Silence, all of you! You call this a plan? Truly? Hm. How charming. Very well, we do it my way, and you may thank me when the river freezes."
+  }
  },
  "ENEMY_LEADER": {
   "age": 52,
   "instruct": "Man, 52 years old, the cold aristocratic warlord besieging the castle. Deep, smooth baritone, slow and deliberate, arrogant and precise, quiet menace, never shouts. Formal English accent.",
   "ref_text": "Your walls are old and your soldiers are tired. I can wait. Every night you hold, the dawn costs you a little more.",
-  "tones": {}
+  "tones": {},
+  "lively": {
+   "instruct": "Man, 52, aristocratic warlord. Deep smooth baritone, expressive and controlled like a skilled audiobook actor, melody that rises and falls with menace, leans on key words, a cold amused smile, slow pauses, never shouts, never flat or robotic. Formal English accent.",
+   "ref_text": "Open the gates! No? How tiresome. Ha. You may hold tonight, little castle, but every dawn you buy costs you something you cannot get back."
+  }
  }
 }

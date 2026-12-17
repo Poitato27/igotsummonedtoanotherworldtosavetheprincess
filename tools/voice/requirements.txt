@@ -8,3 +8,4 @@ numpy
 scipy
 pyloudnorm>=0.1.1
 transformers>=4.57
+librosa>=0.10
