@@ -1118,8 +1118,6 @@ func _night_card_text() -> String:
 	var lines: PackedStringArray = PackedStringArray(["NIGHT %d" % state.night, ""])
 	if state.night_effect != null:
 		lines.append("%s: %s" % [state.night_effect.display_name, state.night_effect.buff_text])
-		if state.opts.run_number >= 3:
-			lines.append(state.night_effect.nerf_text)
 	lines.append("Enemies: %s. %s" % [state.enemy_type.display_name, state.enemy_type.rule_text])
 	if state.partner != null:
 		lines.append("Your partner: %s ♥%s" % [state.partner.display_name, "" if state.opts.perk_name == "" else " · " + state.opts.perk_name])

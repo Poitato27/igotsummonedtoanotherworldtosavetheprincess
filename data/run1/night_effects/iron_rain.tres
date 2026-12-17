@@ -6,8 +6,6 @@
 script = ExtResource("1_rggcv")
 id = &"iron_rain"
 display_name = "Iron Rain"
-flavor = "Cold, heavy rain. Armor holds, but fires sputter out."
+flavor = "Cold, heavy rain on the walls. Shields stay up all night."
 buff_trait = &"knight"
-nerf_trait = &"order_of_the_flame"
-buff_text = "Knight +15% armor"
-nerf_text = "Order of the Flame -15% burn"
+buff_text = "+1 Knight tonight"

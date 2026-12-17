@@ -4,7 +4,9 @@
 ##   godot --headless --path . --script res://tests/sim/run_sim.gd -- mode=runs bot=B2 runs=2000 seed=1 part=0/4 out=/tmp/b2_0.csv
 ##   ... mode=d10 cost=3 night=2 level=4 gold=30 runs=2000
 ##   ... mode=d13 cost=1 night=1 level=3 gold=20 partner=gate_warden runs=2000
-##   ... mode=full bot=B2 runs=2000 [plan=0-5] [bounty=1|2] [day.hire_extra=2] [bld.treasury.values=12,16] [level=1-5 | easy=1] [unlocks=0] [partner=<id>] [perk=<id>]   (M4, M5 D44)
+##   ... mode=full bot=B2 runs=2000 [plan=0-7] [bounty=1|2] [day.hire_extra=2] [bld.treasury.values=12,16] [level=1-5 | easy=1] [unlocks=0] [partner=<id>] [perk=<id>]
+##       [works=1] [start_perk=<id>] [trait=<id>] [meta.<field>=..] [work.<id>.value=..]   (G1 profiles: run-1 = run_number=1;
+##       run-3 = run_number=3 works=0; full meta = works=1 start_perk=<best>)
 ##   ... mode=smoke runs=200   (CI: B0/B1/B2 runs, every 5th one replayed from its saves; exit 1 on any failure)
 ## Try other numbers: cfg.<field>=<int or a,b,c,d>, cfg.odds<level>=a,b,c,d,e.
 ## Options: difficulty=<per mille>, run_number=<n>, trait=<id> (BT(x)). part=i/n plays every n-th seed from i.
@@ -56,15 +58,19 @@ func _init() -> void:
 				var val: Variant = PackedInt32Array(Array(v.split(",")).map(func(x: String) -> int: return int(x))) if v.contains(",") else int(v)
 				if k.begins_with("day."):
 					dc.config.set(k.trim_prefix("day."), val)
+				elif k.begins_with("meta."):
+					(load("res://data/meta/meta_content.tres") as MetaContent).set(k.trim_prefix("meta."), val)
+				elif k.begins_with("work."):
+					var wp: PackedStringArray = k.split(".")
+					(load("res://data/meta/meta_content.tres") as MetaContent).work(StringName(wp[1])).set(wp[2], val)
 				elif k.begins_with("bld."):
 					var parts: PackedStringArray = k.split(".")
 					for b: BuildingData in dc.buildings:
 						if String(b.id) == parts[1]:
 							b.set(parts[2], val)
 			for i: int in range(pi, runs, pn):
-				var r: Dictionary = RunSim.play_full_run(cs, dc, _kind(_s("bot", "B2")), seed0 + i, _i("run_number", 3), _i("plan", -1), StringName(_s("partner", "")), _i("bounty", 0), _i("level", 0), _i("easy", 0) == 1, _i("unlocks", 1) == 1, StringName(_s("perk", "")))
+				var r: Dictionary = RunSim.play_full_run(cs, dc, _kind(_s("bot", "B2")), seed0 + i, _i("run_number", 3), _i("plan", -1), StringName(_s("partner", "")), _i("bounty", 0), _i("level", 0), _i("easy", 0) == 1, _i("unlocks", 1) == 1, StringName(_s("perk", "")), _i("works", 0) == 1, StringName(_s("start_perk", "")), StringName(_s("trait", "")))
 				r["reroll_gold"] = 0
-				r["level_ups"] = 0
 				rows.append(_run_row(r) + ",%s,%s,%d,%d,%d,%d,%d,%s" % [r["plan"], " ".join(PackedStringArray(r["relics"])), r["bosses_beaten"], r["bosses_fought"], r["retries"], r["gold_end"], r["max_hit_pm"], r["perk"]])
 		"d10", "d13":
 			rows.append("seed,partner,target,cost,night,level,gold,first2,first3,spent3,spent,fights_won")

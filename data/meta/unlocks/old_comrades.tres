@@ -7,6 +7,6 @@ script = ExtResource("1_unl")
 id = &"old_comrades"
 kind = 1
 target = &"old_comrades"
-tier = 2
+tier = 1
 display_name = "Old Comrades"
 text = "Relic. Can show up in relic picks."

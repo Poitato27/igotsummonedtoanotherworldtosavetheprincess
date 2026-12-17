@@ -26,7 +26,12 @@ var night: int = 1
 var phase: Phase = Phase.NIGHT
 var castle_health: int = 40
 var castle_max: int = 40
+## Gold in your purse. At Start Night on days 1-3 you carry max ◉25 (War Chest, GDD §3); the rest waits in
+## `coffers` and is back at the next dawn (DayState.gold_now counts it). It is one purse, not a 2nd currency.
 var gold: int = 20
+var coffers: int = 0
+## Castle Works ranks this run (copied from the profile at run start; empty = Castle Works off).
+var works: Dictionary[StringName, int] = {}
 var buildings: Dictionary[StringName, int] = {}
 var used_midnight: Array[StringName] = []
 var used_night_effects: Array[StringName] = []
@@ -148,16 +153,60 @@ func is_open(target: StringName) -> bool:
 	return not closed.has(String(target))
 
 
-## The unlock units open this run (they join the shop pool, GDD §6).
+## The recruits in your company this run (GDD §4: Lirael and Thalia join from run 2).
 func open_units() -> PackedStringArray:
 	var out := PackedStringArray()
-	for u: UnitData in content.unlock_units:
-		if is_open(u.id):
-			out.append(String(u.id))
+	if effective_run() < features().recruits_from:
+		return out
+	for u: UnitData in content.recruits:
+		out.append(String(u.id))
 	return out
 
 
-## Units in the shop pool this run: run 1's 18 plus the open unlock units.
+## Your purse: gold plus the coffers (both are yours; the War Chest only limits what goes into a night).
+func purse() -> int:
+	return gold + coffers
+
+
+## Castle Works for this run (GDD §6), from the profile's ranks (empty = "Castle Works: Off").
+## Walls and Reserve act now; Tithe and Drill Yard act every night.
+func set_castle_works(meta: MetaContent, ranks: Dictionary[StringName, int]) -> void:
+	works = ranks.duplicate()
+	var walls: int = work_total(meta, CastleWorkData.Effect.WALLS)
+	castle_max += walls
+	castle_health += walls
+	var reserve: int = work_total(meta, CastleWorkData.Effect.RESERVE)
+	if reserve > 0:
+		_gold("Reserve", reserve, "run start")
+
+
+## The summed effect of a kind of Castle Works this run (rank x value).
+func work_total(meta: MetaContent, effect: CastleWorkData.Effect) -> int:
+	var t: int = 0
+	for w: CastleWorkData in meta.castle_works:
+		if w.effect == effect:
+			t += w.value * clampi(int(works.get(w.id, 0)), 0, w.max_rank())
+	return t
+
+
+static func meta_content() -> MetaContent:
+	return load("res://data/meta/meta_content.tres")
+
+
+## Heal Castle prices today (GDD §5): ◉5 / ◉8; Level 2+: ◉7 / ◉10.
+func heal_prices() -> PackedInt32Array:
+	return meta_content().l2_heal_prices if difficulty >= 2 else dcfg.heal_prices
+
+
+func has_relic_kind(kind: RelicData.Kind) -> bool:
+	for id: StringName in relics:
+		var r: RelicData = day_content.relic(id)
+		if r != null and r.kind == kind:
+			return true
+	return false
+
+
+## Units in the shop pool this run: run 1's 18 plus the recruits from run 2.
 func unit_pool() -> Array[UnitData]:
 	return content.pool(open_units())
 
@@ -174,14 +223,14 @@ func level_of(building: StringName) -> int:
 	return buildings.get(building, 0)
 
 
-## Night pay tonight: 8, or the Treasury's 13 / 18.
+## Night pay tonight: 8, or the Treasury's 11 / 14; +1 per Tithe rank (GDD §3).
 func night_pay(extra_levels: Dictionary = {}) -> int:
 	var pay: int = cfg.night_pay
 	for b: BuildingData in day_content.buildings:
 		var lv: int = level_of(b.id) + int(extra_levels.get(b.id, 0))
 		if b.effect == BuildingData.Effect.NIGHT_PAY and lv > 0:
 			pay = b.value_at(lv)
-	return pay
+	return pay + (work_total(meta_content(), CastleWorkData.Effect.TITHE) if not works.is_empty() else 0)
 
 
 ## Start level tonight: base by night + Barracks + extra (Travelling Merchant), max 7.
@@ -223,11 +272,13 @@ func night_options() -> NightOptions:
 	o.used_night_effects = used_night_effects.duplicate()
 	o.unlocked_units = open_units()
 	o.market_free_reroll = market_on()
-	MetaRules.night_rules(load("res://data/meta/meta_content.tres"), difficulty, o)
-	if has_perk(StartingPerkData.Kind.CHEAP_LEVEL_UP):
-		o.level_up_price = starting_perk.value
-	if has_perk(StartingPerkData.Kind.SWORN_SHIELD):
-		o.partner_2star_night = starting_perk.value
+	MetaRules.night_rules(meta_content(), difficulty, o)
+	if not works.is_empty():
+		o.drill_yard_pm = work_total(meta_content(), CastleWorkData.Effect.DRILL_YARD)
+	o.level_up_half = has_perk(StartingPerkData.Kind.CHEAP_LEVEL_UP)
+	var pu: UnitData = content.unit_by_id(partner)
+	if has_perk(StartingPerkData.Kind.SWORN_SHIELD) and pu != null:
+		o.partner_2star_night = maxi(1, pu.partner_2star_night - starting_perk.value)
 	for id: StringName in relics:
 		var r: RelicData = day_content.relic(id)
 		if r == null:
@@ -277,15 +328,6 @@ func night_options() -> NightOptions:
 				o.perk_ally_stat = int(perk.stat)
 				o.perk_ally_pm = perk.value
 	return o
-
-
-## Copies a Hire gives (Hiring Sergeant: 2).
-func hire_copies() -> int:
-	for id: StringName in relics:
-		var r: RelicData = day_content.relic(id)
-		if r != null and r.kind == RelicData.Kind.HIRING_SERGEANT:
-			return maxi(1, r.value)
-	return 1
 
 
 # ================================================================ partner perks
@@ -608,7 +650,7 @@ func _gold(source: String, amount: int, where: String) -> void:
 func to_dict() -> Dictionary:
 	return {
 		"run_seed": run_seed, "run_number": run_number, "veteran_start": veteran_start, "partner": String(partner),
-		"night": night, "phase": phase, "castle_health": castle_health, "castle_max": castle_max, "gold": gold,
+		"night": night, "phase": phase, "castle_health": castle_health, "castle_max": castle_max, "gold": gold, "coffers": coffers, "works": _sd(works),
 		"buildings": _sd(buildings), "used_midnight": _sa(used_midnight), "used_night_effects": _sa(used_night_effects), "used_events": _sa(used_events), "relics": _sa(relics), "relic_choices": _sa(relic_choices), "heart3_done": _sa(heart3_done), "heart5_done": _sa(heart5_done),
 		"heart5_boss_wins": _sd(heart5_boss_wins), "leader_taunts": _sa(leader_taunts), "heart5_partner_runs": _sd(heart5_partner_runs), "partner_perk": String(partner_perk),
 		"backup_on": backup_on, "backup_wins": backup_wins,
@@ -632,6 +674,8 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.castle_health = int(d.get("castle_health", 40))
 	r.castle_max = int(d.get("castle_max", 40))
 	r.gold = int(d.get("gold", 0))
+	r.coffers = int(d.get("coffers", 0))
+	r.works = _dd(d.get("works", {}))
 	r.buildings = _dd(d.get("buildings", {}))
 	r.used_midnight = _aa(d.get("used_midnight", []))
 	r.used_night_effects = _aa(d.get("used_night_effects", []))

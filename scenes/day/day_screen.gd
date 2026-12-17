@@ -767,8 +767,6 @@ func _refresh_card() -> void:
 		lines.append("[i]%s[/i]" % d["effect_text"])
 	if str(d.get("effect_buff", "")) != "":
 		lines.append("[color=#7fdc7a]▲ %s[/color]" % d["effect_buff"])
-	if str(d.get("effect_nerf", "")) != "":
-		lines.append("[color=#ff7a66]▼ %s[/color]" % d["effect_nerf"])
 	lines.append("Enemies: [b]%s[/b]" % d["enemies"])
 	lines.append("Start level %d  ·  night pay +%dg" % [day.night_options().start_level, day.night_options().night_pay])
 	if run.night > 1:
@@ -1017,26 +1015,15 @@ static func gold_log_lines(r: RunState) -> PackedStringArray:
 	return out
 
 
-## The Unlock Points row: "+12 Unlock Points (you have 37)", and on run 1 the 2 units that join for good.
-static func points_row(r: RunState, pts: int, free_units: Array[StringName], profile: Profile) -> String:
+## The Unlock Points row: "+12 Unlock Points (you have 37) · Next: Walls 2, 80 points" (GDD §6).
+static func points_row(_r: RunState, pts: int, _free_units: Array[StringName], profile: Profile) -> String:
 	var t: String = "+%d Unlock Points" % pts
 	if profile != null:
 		t += " (you have %d)" % profile.unlock_points
-		var meta: MetaContent = load("res://data/meta/meta_content.tres")
-		var next: UnlockData = null
-		for u: UnlockData in meta.unlocks:
-			if not MetaRules.has(profile, u) and (next == null or meta.price(u) < meta.price(next)):
-				next = u
-		if next != null:
-			var need: int = meta.price(next) - profile.unlock_points
-			t += "  ·  %s" % ("you can buy %s" % next.display_name if need <= 0 else "%d more for %s" % [need, next.display_name])
-	var names := PackedStringArray()
-	for id: StringName in free_units:
-		var u: UnitData = r.content.unit_by_id(id)
-		if u != null:
-			names.append(u.first_name())
-	if not names.is_empty():
-		t += "  ·  %s join the shop for good" % " and ".join(names)
+		var next: Dictionary = MetaRules.next_buy(load("res://data/meta/meta_content.tres"), profile)
+		if not next.is_empty():
+			var need: int = int(next["price"]) - profile.unlock_points
+			t += "  ·  %s" % ("Can buy: %s" % next["name"] if need <= 0 else "Next: %s, %d points" % [next["name"], next["price"]])
 	return t
 
 

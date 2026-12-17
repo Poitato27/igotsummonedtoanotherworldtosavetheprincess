@@ -70,9 +70,9 @@ func partner() -> UnitData:
 	return content.unit_by_id(run.partner)
 
 
-## Gold now: the run's gold minus event costs and every buy still standing.
+## Gold now: the run's purse (with the coffers back at dawn) minus event costs and every buy still standing.
 func gold_now() -> int:
-	return run.gold - _event_gold - spent()
+	return run.purse() - _event_gold - spent()
 
 
 func spent() -> int:
@@ -143,31 +143,33 @@ func is_rested() -> bool:
 	return _friend_rested or hang_outs_today().has(String(run.partner))
 
 
-## Tonight's units with today's Hang Outs in (GDD §5: a non-partner Hang Out puts that unit in tonight's units).
+## Tonight's shop units: your whole company except the partner (GDD §4). A Hang Out adds copies, not units.
 func tonight_units() -> Array[UnitData]:
-	var list: Array[UnitData] = dawn_units.duplicate()
-	var keep: Dictionary[StringName, bool] = {}
-	for id: String in hired_today():
-		keep[StringName(id)] = true
-	for id: String in _event_hired:
-		keep[StringName(id)] = true
+	return dawn_units.duplicate()
+
+
+## Non-partner Hang Outs today: each has +2 copies in the shop tonight (GDD §5).
+func hang_out_copy_units() -> PackedStringArray:
+	var out := PackedStringArray()
 	for id: String in hang_outs_today():
-		var u: UnitData = content.unit_by_id(StringName(id))
-		if u == null or u.id == run.partner:
-			continue
-		keep[u.id] = true
-		if list.has(u):
-			continue
-		# Swap out the last unit of the same cost that no buy needs (keeps 5/4/4/3/2 by cost).
-		var out_i: int = -1
-		for i: int in list.size():
-			if list[i].cost == u.cost and not keep.has(list[i].id):
-				out_i = i
-		if out_i >= 0:
-			list.remove_at(out_i)
-		list.append(u)
-	list.sort_custom(func(a: UnitData, b: UnitData) -> bool: return a.cost < b.cost or (a.cost == b.cost and String(a.id) < String(b.id)))
-	return list
+		if StringName(id) != run.partner:
+			out.append(id)
+	return out
+
+
+## War Chest (GDD §3): what you carry into tonight, and what stays in the castle coffers.
+func carry() -> int:
+	var g: int = gold_now()
+	return mini(g, dcfg.war_chest) if war_chest_capped() else g
+
+
+func stays_home() -> int:
+	return gold_now() - carry()
+
+
+## The cap is on days 1-3; day 4 only if war_chest_day4 is on.
+func war_chest_capped() -> bool:
+	return dcfg.war_chest > 0 and (day < RunState.NIGHTS or dcfg.war_chest_day4)
 
 
 ## Pending bond for a unit from today (Hang Outs and partner events), before the caps.
@@ -196,7 +198,6 @@ func castle_rows() -> Array[Dictionary]:
 			continue   # Market: hidden until unlocked (GDD §6)
 		out.append(_building_row(b))
 	out.append(_row(ROW_HEAL))
-	out.append(_row(ROW_SCOUT))
 	return out
 
 
@@ -271,9 +272,9 @@ func _row(key: String) -> Dictionary:
 		var n: int = heals()
 		d["title"] = "Heal Castle"
 		d["icon"] = "castle"
-		d["price"] = dcfg.heal_prices[mini(n, dcfg.heal_prices.size() - 1)]
+		d["price"] = run.heal_prices()[mini(n, run.heal_prices().size() - 1)]
 		d["tonight"] = "Tonight: start with %d castle health (+%d)" % [mini(run.castle_max, castle_now() + dcfg.heal_amount), dcfg.heal_amount] if castle_now() < run.castle_max else "Tonight: the castle is at full health"
-		if n >= dcfg.heal_prices.size():
+		if n >= run.heal_prices().size():
 			why = "2 a day"
 		elif castle_now() >= run.castle_max:
 			why = "Castle health is full"
@@ -297,21 +298,21 @@ func _unit_row(u: UnitData, in_tonight: bool) -> Dictionary:
 		"bond": bond_after_today(u), "bond_text": BondRules.bar_text(dcfg, u, bond_after_today(u)),
 		"full_for_run": run.bond_this_run(u.id) + pending_bond(u.id) >= dcfg.bond_cap_per_run,
 		"bar_full": BondRules.bar_full(dcfg, u, bond_after_today(u))}
-	# Hire (A): tonight's units costing 1-3, not the partner.
+	# Hire (A, from run 2): a 2★ copy of a 1-2 cost unit on tonight's bench (3-cost with Hiring Sergeant).
 	var hk: String = "hire:" + String(u.id)
 	d["hire_row"] = hk
 	d["hire_bought"] = bought(hk)
 	d["hire_undo"] = _can_undo(hk)
-	if is_partner or not in_tonight or u.cost > dcfg.hire_max_cost:
+	if is_partner or not in_tonight or u.cost > hire_max_cost() or not hire_on():
 		d["hire_price"] = -1
 		d["hire_ok"] = false
-		d["hire_why"] = "Your partner is always with you" if is_partner else ("Not in tonight's units" if not in_tonight else "Only 1-3 cost units")
+		d["hire_why"] = "Your partner is always with you" if is_partner else ("Hire opens on run 2" if not hire_on() else ("Not in tonight's units" if not in_tonight else "Only 1-%d cost units" % hire_max_cost()))
 	else:
 		var n: int = count("hire")
-		d["hire_price"] = u.cost + dcfg.hire_extra + (dcfg.hire_second_extra if n >= 1 else 0)
+		d["hire_price"] = hire_price(u)
 		var why: String = ""
 		if n >= dcfg.hire_limit:
-			why = "2 Hires a day"
+			why = "1 Hire a day"
 		elif gold_now() < d["hire_price"]:
 			why = "Not enough gold"
 		d["hire_ok"] = why == ""
@@ -331,8 +332,6 @@ func _unit_row(u: UnitData, in_tonight: bool) -> Dictionary:
 		hwhy = "2 Hang Outs a day"
 	elif is_partner and no_bond and is_rested():
 		hwhy = "Full bond this run and already Rested"
-	elif not is_partner and no_bond and _hang_out_only_bond(u):
-		hwhy = "Bar full" if d["bar_full"] else "Full for this run"
 	elif gold_now() < d["hang_price"]:
 		hwhy = "Not enough gold"
 	d["hang_ok"] = hwhy == ""
@@ -341,23 +340,13 @@ func _unit_row(u: UnitData, in_tonight: bool) -> Dictionary:
 	return d
 
 
-## On run 1 every unit is already in tonight's list, so a non-partner Hang Out gives bond only (GDD §5).
-## #6-#8 are never greyed out before M6b.
-func _hang_out_only_bond(u: UnitData) -> bool:
-	if u.is_romance() and u.romance_no >= dcfg.late_romance_from and run.bond_total(u.id) < dcfg.romance_bar:
-		return false
-	return dawn_units.has(u) or tonight_units().has(u)
-
-
 func _unit_tonight_text(u: UnitData, is_partner: bool, in_tonight: bool, no_bond: bool) -> String:
 	var bond: String = "No bond today" if no_bond else "+%d bond" % dcfg.hang_out_bond
 	if is_partner:
 		if _friend_rested:
 			return "Tonight: Hang Out gives %s (already Rested)" % bond
 		return "Tonight: Hang Out = %s, Rested (+%d mana)" % [bond, dcfg.rested_mana]
-	if in_tonight:
-		return "Tonight: in your shop list. Hang Out = %s" % bond
-	return "Tonight: not in the shop. Hang Out adds them"
+	return "Fights beside you tonight: +%d in the shop. %s" % [dcfg.hang_out_copies, bond]
 
 
 # ================================================================ actions
@@ -439,7 +428,9 @@ func start_night() -> NightOptions:
 		run.gold_log.append([String(event.id), -_event_gold, where])
 	for i: int in buys.size():
 		run.gold_log.append([_log_name(buys[i]["row"]), -_price_at(i), where])
-	run.gold = gold_now()
+	var home: int = stays_home()
+	run.gold = carry()
+	run.coffers = home
 	for id: Variant in building_levels_today():
 		run.buildings[id] = run.level_of(id) + int(building_levels_today()[id])
 	run.castle_health = castle_now()
@@ -465,19 +456,14 @@ func night_options() -> NightOptions:
 	o.start_level = run.start_level(levels, _event_level)
 	o.night_pay = run.night_pay(levels)
 	o.market_free_reroll = run.market_on(levels)
-	o.start_gold = gold_now()
+	o.start_gold = carry()
 	o.castle_health = castle_now()
 	o.night_effect = night_effect.id if night_effect != null else NightOptions.NONE
 	o.enemy_type = enemy_type.id
-	var names := PackedStringArray()
-	for u: UnitData in tonight_units():
-		names.append(String(u.id))
-	o.forced_tonight = names
-	var hired := PackedStringArray(_event_hired)
-	for id: String in hired_today():
-		for k: int in run.hire_copies():   # Hiring Sergeant: 2 copies (2 shop copies)
-			hired.append(id)
-	o.hired = hired
+	o.hired = hired_today()
+	o.refugees = PackedStringArray(_event_hired)
+	o.hang_out_units = hang_out_copy_units()
+	o.hang_out_copies = dcfg.hang_out_copies
 	o.partner_start_mana = dcfg.rested_mana if is_rested() else 0
 	o.free_rerolls = _quiet_rerolls
 	o.gold_after_fight_1 = _quiet_gold
@@ -512,7 +498,6 @@ func dawn_card() -> Dictionary:
 		d["effect"] = night_effect.display_name
 		d["effect_text"] = str(w.get("flavor", ""))
 		d["effect_buff"] = str(w.get("buff", ""))
-		d["effect_nerf"] = str(w.get("nerf", "")) if run.effective_run() >= run.features().nerfs_from else ""
 	else:
 		d["effect"] = "No Night Effect"
 		d["effect_text"] = "A quiet sky tonight."
@@ -719,16 +704,30 @@ func _make_preview(o: NightOptions) -> void:
 
 # ================================================================ helpers
 
-## Scout: free with the Spymaster starting perk.
+## Hire (GDD §5): 3 x cost + 2 for a 2★ (◉5 / ◉8; ◉11 for a 3-cost with Hiring Sergeant).
+func hire_price(u: UnitData) -> int:
+	return 3 * u.cost + dcfg.hire_extra
+
+
+func hire_on() -> bool:
+	return run.effective_run() >= run.features().hire_from
+
+
+## 1-2 cost; 3 with the Hiring Sergeant relic.
+func hire_max_cost() -> int:
+	return dcfg.hire_max_cost + (1 if run.has_relic_kind(RelicData.Kind.HIRING_SERGEANT) else 0)
+
+
+## Scout (cut for 1.0): free with the Spymaster starting perk.
 func scout_price() -> int:
 	return 0 if run.has_perk(StartingPerkData.Kind.FREE_SCOUT_GOLD) else dcfg.scout_price
 
 
-## A building's next level price; Master Builder halves the run's first building level (rounded down).
+## A building's next level price; Master Builder halves the run's first 2 building levels (rounded down).
 ## `earlier` = building buys before this one today.
 func _building_price(b: BuildingData, earlier: int) -> int:
 	var p: int = b.price_for(run.level_of(b.id) + 1)
-	if run.has_perk(StartingPerkData.Kind.HALF_FIRST_BUILDING) and earlier == 0 and _run_building_levels() == 0:
+	if run.has_perk(StartingPerkData.Kind.HALF_FIRST_BUILDING) and earlier + _run_building_levels() < maxi(1, run.starting_perk.value):
 		p = p >> 1
 	return p
 
@@ -753,12 +752,11 @@ func _price_at(i: int) -> int:
 			var b: BuildingData = dc.building(StringName(_target(row)))
 			return _building_price(b, n)
 		"heal":
-			return dcfg.heal_prices[mini(n, dcfg.heal_prices.size() - 1)]
+			return run.heal_prices()[mini(n, run.heal_prices().size() - 1)]
 		"scout":
 			return scout_price()
 		"hire":
-			var u: UnitData = content.unit_by_id(StringName(_target(row)))
-			return u.cost + dcfg.hire_extra + (dcfg.hire_second_extra if n >= 1 else 0)
+			return hire_price(content.unit_by_id(StringName(_target(row))))
 		"hang":
 			return dcfg.hang_out_prices[mini(n, dcfg.hang_out_prices.size() - 1)]
 	return 0

@@ -78,9 +78,8 @@ extends Resource
 @export var budget_pm_by_night: PackedInt32Array = PackedInt32Array([1000, 1000, 1000, 1000])
 
 @export_group("Partner (GDD §7)")
-## The partner always uses 3-cost stats. Star by night 1..4.
+## The partner always uses 3-cost stats. Her stars come from her partner_2star_night (UnitData).
 @export var partner_stat_cost: int = 3
-@export var partner_star_by_night: PackedInt32Array = PackedInt32Array([1, 1, 2, 2])
 ## Added to every wave budget: 3 at 1 star, 9 at 2 stars.
 @export var partner_budget: PackedInt32Array = PackedInt32Array([3, 9, 27])
 
@@ -90,7 +89,9 @@ extends Resource
 @export var gold_per_fight: int = 5
 @export var gold_per_win: int = 2
 @export var gold_night_survived: int = 5
-@export var level_up_price: int = 6
+## Level Up (GDD §3): price = this x current level. Max per prep by run number 1, 2, 3, 4+ (0 = off).
+@export var level_up_price_per_level: int = 2
+@export var level_ups_per_prep_by_run: PackedInt32Array = PackedInt32Array([0, 1, 1, 2])
 @export var reroll_price: int = 2
 
 @export_group("Shop (GDD §4)")
@@ -98,11 +99,8 @@ extends Resource
 @export var bench_size: int = 9
 ## Copies of each unit by cost 1..5, refilled every night.
 @export var copies_by_cost: PackedInt32Array = PackedInt32Array([10, 15, 12, 10, 9])
-## Tonight's units by cost 1..5 (18 in all; 17 with a partner).
-@export var tonight_by_cost: PackedInt32Array = PackedInt32Array([5, 4, 4, 3, 2])
-## Tonight's traits (M5): when your units have more traits than this, each night uses only this many
-## (the partner's and the buffed trait always in), so traits stay as full as with the 18 starters. 0 = off.
-@export var tonight_traits: int = 6
+## A Night Effect only rolls for a trait with this many units in your company (GDD §4).
+@export var night_effect_min_units: int = 4
 ## Shop odds in % for cost 1..5, one row per level 3..8 (levels 1-2 use the level-3 row).
 @export var shop_odds: Array[PackedInt32Array] = [
 	PackedInt32Array([75, 25, 0, 0, 0]),
@@ -141,8 +139,8 @@ func odds_row(level: int) -> PackedInt32Array:
 	return shop_odds[clampi(level, 3, 8) - 3]
 
 
-func partner_star(night: int) -> int:
-	return partner_star_by_night[clampi(night, 1, 4) - 1]
+func level_ups_per_prep(run_number: int) -> int:
+	return level_ups_per_prep_by_run[clampi(run_number, 1, level_ups_per_prep_by_run.size()) - 1]
 
 
 func max_enemies(night: int, fight: int) -> int:

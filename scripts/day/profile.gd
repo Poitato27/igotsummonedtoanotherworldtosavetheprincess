@@ -31,6 +31,8 @@ var heart5_partner_runs: Dictionary[StringName, int] = {}
 var unlock_points: int = 0
 var unlocked: PackedStringArray = PackedStringArray()
 var free_units: Array[StringName] = []
+## Castle Works ranks bought (GDD §6), by CastleWorkData id.
+var works: Dictionary[StringName, int] = {}
 var points_earned: int = 0
 var title_points: int = 0
 ## Highest difficulty level beaten per partner (GDD §6; 0 = a win on Normal). Missing = never won with her.
@@ -55,7 +57,7 @@ func to_dict() -> Dictionary:
 		"heart3_armed": heart3_armed.map(func(x: StringName) -> String: return String(x)),
 		"unlock_points": unlock_points, "unlocked": Array(unlocked),
 		"free_units": free_units.map(func(x: StringName) -> String: return String(x)),
-		"points_earned": points_earned, "title_points": title_points,
+		"points_earned": points_earned, "title_points": title_points, "works": _keys_to_str(works),
 		"best_difficulty": _keys_to_str(best_difficulty),
 		"heart5_done": heart5_done.map(func(x: StringName) -> String: return String(x)),
 		"heart5_boss_wins": _keys_to_str(heart5_boss_wins), "heart5_partner_runs": _keys_to_str(heart5_partner_runs),
@@ -77,6 +79,9 @@ static func from_dict(d: Dictionary) -> Profile:
 	for x: Variant in d.get("free_units", []):
 		p.free_units.append(StringName(str(x)))
 	p.points_earned = int(d.get("points_earned", 0))
+	var wk: Dictionary = d.get("works", {})
+	for k: Variant in wk:
+		p.works[StringName(str(k))] = int(wk[k])
 	p.title_points = int(d.get("title_points", 0))
 	var bd: Dictionary = d.get("best_difficulty", {})
 	for k: Variant in bd:

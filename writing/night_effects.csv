@@ -1,9 +1,9 @@
-id,name,flavor,buff,nerf
-fog,Fog,Thick fog on the river. You can barely see the walls.,Rogue +15% crit chance,Knight -15% armor
-blood_moon,Blood Moon,A red moon rises. Every fire burns hotter tonight.,Order of the Flame +15% burn,Cleric -15% healing
-holy_night,Holy Night,The chapel bells ring all night. Candles in every window.,+1 Cleric,Rogue -15% crit chance
-iron_rain,Iron Rain,"Cold, heavy rain. Armor holds, but fires sputter out.",Knight +15% armor,Order of the Flame -15% burn
-the_king_rides_out,The King Rides Out,Royal banners fly on the road. The Guard stands tall.,Royal Guard +15% health,Elven -15% dodge
-elven_moon,Elven Moon,A silver moon over the Elven woods. Soft songs in the trees.,+1 Elven,Mage -15% ability power
-storm,Storm,Thunder over Greywall. The air crackles with magic.,Mage +15% ability power,Archer -15% attack speed
-hunters_moon,Hunter's Moon,"A bright, clear moon. Every arrow finds its mark.",Archer +15% attack speed,Royal Guard -15% health
+id,name,flavor,buff
+fog,Fog,Thick fog on the river. You can barely see the walls.,+1 Rogue tonight
+blood_moon,Blood Moon,A red moon rises. Every fire burns hotter tonight.,+1 Order of the Flame tonight
+holy_night,Holy Night,The chapel bells ring all night. Candles in every window.,+1 Cleric tonight
+iron_rain,Iron Rain,"Cold, heavy rain on the walls. Shields stay up all night.",+1 Knight tonight
+the_king_rides_out,The King Rides Out,Royal banners fly on the road. The Guard stands tall.,+1 Royal Guard tonight
+elven_moon,Elven Moon,A silver moon over the Elven woods. Soft songs in the trees.,+1 Elven tonight
+storm,Storm,Thunder over Greywall. The air crackles with magic.,+1 Mage tonight
+hunters_moon,Hunter's Moon,"A bright, clear moon. Every arrow finds its mark.",+1 Archer tonight

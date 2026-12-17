@@ -24,9 +24,16 @@ func _run(level: int, easy: bool = false, run_number: int = 4) -> RunState:
 func test_castle_health() -> void:
 	assert_eq(_run(0).castle_max, 40)
 	assert_eq(_run(1).castle_max, 40)
-	assert_eq(_run(2).castle_max, 35)
+	assert_eq(_run(2).castle_max, 35, "Level 2: -5 from your max")
 	assert_eq(_run(2).castle_health, 35)
 	assert_eq(_run(5).castle_max, 35, "levels keep the rules below them")
+	# Level 2 takes 5 off your real max, so Walls still count.
+	var p := Profile.new()
+	p.runs_started = 3
+	var w: RunState = RunState.start(cs, dc, p, &"knight_commander", 4242)
+	w.set_castle_works(meta, MetaRules.all_works(meta))
+	MetaRules.set_difficulty(meta, w, 2, false)
+	assert_eq(w.castle_max, 40 + 10 - 5)
 	assert_eq(_run(3, true).castle_max, 60, "Easy")
 	assert_eq(_run(3, true).difficulty, 0, "Easy can't mix with levels")
 	# Fortified on top.
@@ -39,21 +46,20 @@ func test_night_rules_by_level() -> void:
 	var o0: NightOptions = _run(0).night_options()
 	assert_eq(o0.difficulty_pm, 1000)
 	assert_eq(o0.enemy_health_pm, 0)
-	assert_eq(o0.nerf_pm, 0)
+	assert_eq(o0.reroll_price, 0)
 	var o1: NightOptions = _run(1).night_options()
-	assert_eq(o1.difficulty_pm, 1100)
-	assert_eq(o1.enemy_health_pm, 0)
+	assert_eq(o1.difficulty_pm, 1100, "night 1: x1.1")
+	var r1: RunState = _run(1)
+	r1.night = 2
+	assert_eq(r1.night_options().difficulty_pm, 1150, "nights 2-3: x1.15")
 	var o3: NightOptions = _run(3).night_options()
-	assert_eq(o3.enemy_health_pm, 100)
-	assert_eq(o3.nerf_pm, 0)
+	assert_eq(o3.reroll_price, 3, "Level 3: Reroll 3")
+	assert_eq(o3.enemy_health_pm, 0)
 	var o4: NightOptions = _run(4).night_options()
-	assert_eq(o4.nerf_pm, -200)
-	assert_eq(o4.difficulty_pm, 1100)
+	assert_eq(o4.difficulty_pm, 1320, "Level 4: x1.2 on top of x1.1")
 	var o5: NightOptions = _run(5).night_options()
-	if "final_retry" in o5:
-		assert_false(o5.get("final_retry"), "no retry on the final boss")
-	else:
-		pass_test("final boss retry comes with M4")
+	assert_false(o5.final_retry, "no retry on the final boss")
+	assert_eq(o5.enemy_health_pm, 100, "Level 5: enemy health +10%")
 
 
 func test_level_1_makes_enemies_stronger() -> void:
@@ -73,8 +79,8 @@ func test_level_1_makes_enemies_stronger() -> void:
 	assert_gt(c1, c0, "bigger budget")
 
 
-func test_level_3_enemy_health() -> void:
-	var r: RunState = _run(3)
+func test_level_5_enemy_health() -> void:
+	var r: RunState = _run(5)
 	r.night = 2
 	var ns := NightState.new(cs, r.night_options())
 	var setup: FightSetup = ns.ready_up()
@@ -88,19 +94,10 @@ func test_level_3_enemy_health() -> void:
 	assert_eq(a.max_hp, FixedMath.apply_pm(b.max_hp, 1100), "+10%")
 
 
-func test_level_4_nerf() -> void:
-	var o: NightOptions = _run(4).night_options()
-	o.night = 2
-	o.run_number = 4
-	o.night_effect = cs.night_effects[0].id
-	var ns := NightState.new(cs, o)
-	var nt: TraitData = cs.trait_by_id(ns.night_effect.nerf_trait)
-	var u: UnitData = null
-	for x: UnitData in cs.units:
-		if x.has_trait(nt.id):
-			u = x
-			break
-	assert_eq(ns.buffs.unit_bonus(u, 999)[nt.main_stat], -200)
+func test_level_2_heal_costs_more() -> void:
+	var r: RunState = _run(2)
+	assert_eq(r.heal_prices(), PackedInt32Array([7, 10]))
+	assert_eq(_run(1).heal_prices(), PackedInt32Array([5, 8]))
 
 
 func test_what_is_open() -> void:

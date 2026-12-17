@@ -6,7 +6,7 @@
 script = ExtResource("1_bld")
 id = &"treasury"
 display_name = "Treasury"
-prices = PackedInt32Array(10, 14)
+prices = PackedInt32Array(8, 9)
 effect = 0
 values = PackedInt32Array(11, 14)
 level_text = PackedStringArray("Tonight: +3 more night pay (8 → 11)", "Tonight: +3 more night pay (11 → 14)")

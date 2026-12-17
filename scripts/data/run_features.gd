@@ -4,9 +4,12 @@ extends Resource
 
 ## The first run number each system is on.
 @export var level_up_from: int = 2
+## Hire (2★) in the day shop.
+@export var hire_from: int = 2
 @export var speed_x2_default_from: int = 2
 @export var events_from: int = 3
-@export var nerfs_from: int = 3
+## Lirael Thornwood and Thalia Mossvale join the company (GDD §6: run 2).
+@export var recruits_from: int = 2
 @export var bounty_from: int = 4
 ## Run 1 has no day 1: the run starts at night 1 prep.
 @export var day_1_from: int = 2
@@ -23,3 +26,4 @@ func has_day_1(run_number: int) -> bool:
 
 func has_events(run_number: int) -> bool:
 	return run_number >= events_from
+

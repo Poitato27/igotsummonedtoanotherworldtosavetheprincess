@@ -227,14 +227,15 @@ func test_war_drums_is_picked_in_two_steps() -> void:
 	assert_eq(RelicData.choice_label(dc.relic(&"war_drums:knight"), &"war_drums:knight", K.run1()), "War Drums: Knight gets +15% armor for the rest of the run")
 
 
-func test_hiring_sergeant_gives_two_copies() -> void:
+func test_hiring_sergeant_lets_hire_pick_a_3_cost() -> void:
 	var dc: DayContent = _day()
 	var p := Profile.new()
 	p.runs_started = 3
 	var run: RunState = RunState.start(K.run1(), dc, p, &"knight_commander", 12)
-	assert_eq(run.hire_copies(), 1)
+	run.relics.append(&"old_bell")
+	assert_false(run.has_relic_kind(RelicData.Kind.HIRING_SERGEANT))
 	run.relics.append(&"hiring_sergeant")
-	assert_eq(run.hire_copies(), 2)
+	assert_true(run.has_relic_kind(RelicData.Kind.HIRING_SERGEANT))
 
 
 func test_eight_relics_and_two_change_what_you_buy() -> void:

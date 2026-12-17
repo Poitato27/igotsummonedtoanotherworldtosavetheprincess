@@ -78,13 +78,16 @@ static func play_run(cs: ContentSet, kind: Bot.Kind, run_seed: int, run_number: 
 		o.difficulty_pm = difficulty_pm
 		o.used_midnight.assign(used_mid)
 		o.used_night_effects.assign(used_ne)
+		if run_number >= 2:
+			for u: UnitData in cs.recruits:
+				o.unlocked_units.append(String(u.id))
 		var ns: NightState = play_night(cs, bot, o)
 		var w := PackedByteArray()
 		for r: FightResult in ns.results:
 			w.append(1 if r.won() else 0)
 		fight_wins.append(w)
 		gold_spent_rerolls += ns.rerolls * cfg.reroll_price
-		level_ups += 1 if ns.level_up_used else 0
+		level_ups += ns.level_ups
 		trait_end.append(String(bot.focus_trait))
 		if keep_saves:
 			saves.append(SaveSystem.make_save(cs, ns))
@@ -169,10 +172,12 @@ static func chase_night(cs: ContentSet, kind: Bot.Kind, run_seed: int, night: in
 
 # ================================================================ full run (M4): days, relics, bosses
 
-## B2's 6 fixed day plans (GDD §8c), from "spend everything on units" to "save for buildings".
-enum DayPlan { UNITS, HEAL, HIRE, TREASURY, BARRACKS, BUILDINGS }
+## B2's day plans (GDD §5 D3): NOTHING = spend nothing; SMART = the smart day (B2's normal plan);
+## HIRE = Hire every day; ROMANCE = both Hang Outs every day, partner first. HEAL, TREASURY, BARRACKS and
+## BUILDINGS are more fixed plans ("no fixed plan beats smart day").
+enum DayPlan { NOTHING, HEAL, HIRE, TREASURY, BARRACKS, BUILDINGS, SMART, ROMANCE }
 
-const PLAN_NAMES: PackedStringArray = ["units", "heal", "hire", "treasury", "barracks", "buildings"]
+const PLAN_NAMES: PackedStringArray = ["nothing", "heal", "hire", "treasury", "barracks", "buildings", "smart", "romance"]
 ## B2's fixed relic list, best first (GDD §8c: picks relics from a fixed list).
 const RELIC_ORDER: Array[StringName] = [&"whetstones", &"battle_standard", &"war_drums", &"old_comrades", &"mana_crystals", &"fletchers_guild", &"hiring_sergeant", &"old_bell"]
 
@@ -186,17 +191,27 @@ static func play_day(day: DayState, plan: DayPlan, bot: Bot) -> NightOptions:
 			day.choose_event(0)
 	var hurt: bool = day.castle_now() * 10 < day.run.castle_max * 7
 	match plan:
+		DayPlan.SMART:
+			_smart_day(day)
+		DayPlan.ROMANCE:
+			day.buy("hang:" + String(day.run.partner))
+			var others: Array[Dictionary] = day.unit_rows(true)
+			for r: Dictionary in others:
+				if day.count("hang") >= 2:
+					break
+				if not bool(r["partner"]) and bool(r["hang_ok"]):
+					day.buy(String(r["hang_row"]))
 		DayPlan.HEAL:
 			while day.castle_now() < day.run.castle_max and day.buy(DayState.ROW_HEAL):
 				pass
 		DayPlan.HIRE:
-			var picks: Array[UnitData] = day.tonight_units().filter(func(u: UnitData) -> bool: return u.id != day.run.partner and u.cost <= 3)
+			var picks: Array[UnitData] = day.tonight_units().filter(func(u: UnitData) -> bool: return u.id != day.run.partner and u.cost <= day.hire_max_cost())
 			picks.sort_custom(func(a: UnitData, b: UnitData) -> bool:
 				var fa: int = 1 if bot.focus_trait != &"" and a.has_trait(bot.focus_trait) else 0
 				var fb: int = 1 if bot.focus_trait != &"" and b.has_trait(bot.focus_trait) else 0
 				return fa > fb if fa != fb else (a.cost > b.cost if a.cost != b.cost else String(a.id) < String(b.id)))
 			for u: UnitData in picks:
-				if day.count("hire") >= 2:
+				if day.count("hire") >= day.dcfg.hire_limit:
 					break
 				day.buy("hire:" + String(u.id))
 		DayPlan.TREASURY:
@@ -207,9 +222,25 @@ static func play_day(day: DayState, plan: DayPlan, bot: Bot) -> NightOptions:
 			if not day.buy("b:treasury"):
 				if not day.buy("b:chapel"):
 					day.buy("b:barracks")
-	if hurt and plan != DayPlan.UNITS:
+	if hurt and plan != DayPlan.NOTHING and plan != DayPlan.SMART:
 		day.buy(DayState.ROW_HEAL)
 	return day.start_night()
+
+
+## The smart day (GDD §5 D3): Treasury on its first day only, Chapel on days 1-2 only, Heal when Damaged or
+## Breached, Barracks when gold >= price + 10, a partner Hang Out if gold is left. Never buys a greyed row.
+static func _smart_day(day: DayState) -> void:
+	var first_day: int = 1 if day.run.features().has_day_1(day.run.effective_run()) else 2
+	if day.day == first_day:
+		day.buy("b:treasury")
+	if day.day <= 2:
+		day.buy("b:chapel")
+	if day.castle_now() * 100 < day.run.castle_max * 75:
+		day.buy(DayState.ROW_HEAL)
+	var b: Dictionary = day.row_info("b:barracks")
+	if not b.is_empty() and bool(b["ok"]) and day.gold_now() >= int(b["price"]) + 10:
+		day.buy("b:barracks")
+	day.buy("hang:" + String(day.run.partner))
 
 
 ## B2 picks a relic from its fixed list (War Drums: the trait it played most last night).
@@ -234,26 +265,33 @@ static func pick_relics(run: RunState) -> void:
 
 ## A full run (GDD §3): days between nights, relics after nights 1-3, bosses on nights 2 and 4, the
 ## final-boss retry. plan = -1: a day plan from the seed. bounty: 0 never, 1 always, 2 at castle 25+. Returns a summary like play_run.
-static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0, level: int = 0, easy: bool = false, unlocks: bool = true, force_perk: StringName = &"") -> Dictionary:
+## Sim profiles (GDD §8c): works = false -> Castle Works off; true -> every rank ("full meta", with
+## start_perk set to the best perk). unlocks = false keeps relics 5-8 and the bought perks closed (a new
+## player); the balance grid uses true. plan = -1: the smart day.
+static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_seed: int, run_number: int = 3, plan: int = -1, partner: StringName = &"", bounty: int = 0, level: int = 0, easy: bool = false, unlocks: bool = true, force_perk: StringName = &"", works: bool = false, start_perk: StringName = &"", forced_trait: StringName = &"") -> Dictionary:
 	var profile := Profile.new()
 	profile.runs_started = run_number - 1
 	var p: StringName = partner if partner != &"" else random_partner(cs, run_seed)
 	var run: RunState = RunState.start(cs, dc, profile, p, run_seed)
+	var meta: MetaContent = load("res://data/meta/meta_content.tres")
 	if not unlocks:
-		# A run-N player with nothing bought: the unlockable units, relics and buildings stay closed; only the
-		# free units after run 1 are open from run 2 on.
-		var meta: MetaContent = load("res://data/meta/meta_content.tres")
-		if run_number >= 2:
-			profile.free_units.append_array(meta.free_after_run_1)
 		run.closed = MetaRules.closed_for(meta, profile)
+	if works:
+		run.set_castle_works(meta, MetaRules.all_works(meta))
+	if start_perk != &"":
+		run.set_starting_perk(meta.starting_perk(start_perk))
 	if level > 0 or easy:
-		MetaRules.set_difficulty(load("res://data/meta/meta_content.tres"), run, level, easy)   # D44
+		MetaRules.set_difficulty(meta, run, level, easy)   # D44
 	var bot: Bot = Bot.make(kind, run_seed)
-	var dp: DayPlan = (plan if plan >= 0 else Pcg32.new(run_seed, SIM_STREAM + 2).bounded(6)) as DayPlan
+	if forced_trait != &"":
+		bot.force_trait(forced_trait)
+	var dp: DayPlan = (plan if plan >= 0 else DayPlan.SMART) as DayPlan
 	var fight_wins: Array = []
 	var bosses: Array[int] = [0, 0]   # beaten, fought
 	var retries: int = 0
 	var max_hit: Array[int] = [0]   # the most castle damage from one fight (D37)
+	var level_ups: Array[int] = [0]
+	var coffers_max: Array[int] = [0]   # D33: the most gold left at home at a Start Night
 	var guard: int = 0
 	while not run.is_over() and guard < 12:
 		guard += 1
@@ -265,6 +303,7 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 			elif not perks.is_empty():
 				run.pick_perk(perks[perks.size() - 1].id)   # B2 takes the newest (strongest) perk open
 			o = play_day(DayState.new(run), dp, bot)
+			coffers_max[0] = maxi(coffers_max[0], run.coffers)
 		else:
 			o = NightOptions.from_dict(run.night_opts) if not run.night_opts.is_empty() else run.night_options()
 		var ns := NightState.new(cs, o)
@@ -282,6 +321,7 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 			bosses[1] += ns.retry + 1 if ns.results.size() >= ns.fights else 0
 			bosses[0] += 1 if ns.boss_beaten else 0
 		retries += ns.retry
+		level_ups[0] += ns.level_ups
 		run.finish_night(ns)
 		bot.new_night()
 		if not run.is_over() and run.phase == RunState.Phase.DAY:
@@ -296,6 +336,7 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		"seed": run_seed, "bot": Bot.kind_name(kind), "partner": String(p), "won_run": run.won,
 		"castle": run.castle_health, "nights": fight_wins.size(), "fights_won": won, "fights_lost": lost,
 		"fight_wins": fight_wins, "plan": PLAN_NAMES[dp], "relics": run.relics.map(func(x: StringName) -> String: return String(x)),
-		"bosses_beaten": bosses[0], "bosses_fought": bosses[1], "retries": retries, "gold_end": run.gold,
+		"bosses_beaten": bosses[0], "bosses_fought": bosses[1], "retries": retries, "gold_end": run.purse(),
 		"max_hit_pm": max_hit[0] * 1000 / maxi(1, run.castle_max), "perk": String(run.partner_perk),
+		"level_ups": level_ups[0], "coffers_max": coffers_max[0],
 	}

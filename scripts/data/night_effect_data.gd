@@ -1,21 +1,12 @@
-## A Night Effect (GDD §4): one buff and one nerf for tonight. Rolled at random each dawn from night 2.
-## Buff: +1 trait count, or +15% of the trait's main stat. Nerf: -15% of another trait's main stat
-## (nerfs are off on runs 1-2).
+## A Night Effect (GDD §4): "+1 [trait] tonight". No % buffs, no nerfs, never a ban.
+## Rolled at random each dawn from day 2, only for a trait with 4+ units in your company, never twice a run.
 class_name NightEffectData
 extends Resource
-
-enum BuffKind { TRAIT_COUNT, MAIN_STAT }
 
 @export var id: StringName = &""
 @export var display_name: String = ""
 @export_multiline var flavor: String = ""
+## The trait that gets +1 trait count tonight (inside the buff limit).
 @export var buff_trait: StringName = &""
-@export var buff_kind: BuffKind = BuffKind.MAIN_STAT
-## MAIN_STAT: per mille of the trait's main stat (150 = +15%). TRAIT_COUNT: +this many.
-@export var buff_value: int = 150
-@export var nerf_trait: StringName = &""
-## Per mille, negative (-150 = -15%).
-@export var nerf_value: int = -150
-## Card lines ("Rogue +15% crit chance"). Data check: the card shows max 3 facts.
+## Card line, e.g. "+1 Knight tonight".
 @export var buff_text: String = ""
-@export var nerf_text: String = ""

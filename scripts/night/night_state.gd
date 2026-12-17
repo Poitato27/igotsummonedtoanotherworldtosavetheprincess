@@ -29,7 +29,9 @@ var gold: int = 0
 ## Every gold change: [source, amount] (GDD §3 gold log).
 var gold_log: Array[Array] = []
 var bonus_levels: int = 0
-var level_up_used: bool = false
+## Level Ups bought in this prep (max cfg.level_ups_per_prep(run), GDD §3) and in the whole night.
+var level_ups_this_prep: int = 0
+var level_ups: int = 0
 
 var partner: UnitData
 var night_effect: NightEffectData
@@ -37,6 +39,8 @@ var enemy_type: EnemyTypeData
 var buffs: NightBuffs
 var tonight: Array[UnitData] = []
 var tonight_counts: PackedInt32Array = PackedInt32Array()
+## Units per cost in your company (tonight's list + the partner): the short-tier odds rule compares to this.
+var company_counts: PackedInt32Array = PackedInt32Array()
 var copies_left: Dictionary[StringName, int] = {}
 var shop: Array[UnitData] = []
 var shop_locked: bool = false
@@ -145,23 +149,37 @@ func is_over() -> bool:
 
 
 func can_level_up() -> bool:
-	return opts.run_number >= 2 and not level_up_used and level() < cfg.max_level and gold >= level_up_price() and phase == Phase.PREP
+	return level_ups_this_prep < level_ups_allowed() and level() < cfg.max_level and gold >= level_up_price() and phase == Phase.PREP
 
 
-## 6 gold (Tactician: 3).
+## Level Ups per prep: 0 on run 1, 1 on runs 2-3, 2 from run 4 (GDD §3).
+func level_ups_allowed() -> int:
+	return cfg.level_ups_per_prep(opts.run_number)
+
+
+## 2 x current level (Tactician: half, rounded down).
 func level_up_price() -> int:
-	return opts.level_up_price if opts.level_up_price > 0 else cfg.level_up_price
+	var p: int = cfg.level_up_price_per_level * level()
+	return p >> 1 if opts.level_up_half else p
 
 
-## The partner's stars tonight: 1 on nights 1-2, 2 on nights 3-4 (Sworn Shield: 2 from night 2).
+## The night the partner turns 2★: her own partner_2star_night (default 3), or the run's override
+## (Sworn Shield: one night earlier).
+func partner_2star_night() -> int:
+	if opts.partner_2star_night > 0:
+		return opts.partner_2star_night
+	return partner.partner_2star_night if partner != null else 3
+
+
+## The partner's stars tonight: 1★ before her 2★ night, 2★ from it.
 func partner_star() -> int:
-	if opts.partner_2star_night > 0 and night >= opts.partner_2star_night:
-		return maxi(2, cfg.partner_star(night))
-	return cfg.partner_star(night)
+	return 2 if night >= partner_2star_night() else 1
 
 
 func reroll_price() -> int:
-	return 0 if free_rerolls > 0 or market_reroll else cfg.reroll_price
+	if free_rerolls > 0 or market_reroll:
+		return 0
+	return opts.reroll_price if opts.reroll_price > 0 else cfg.reroll_price
 
 
 func wave() -> Array[UnitPlacement]:
@@ -263,7 +281,7 @@ func is_good_pick(slot: int) -> bool:
 
 ## The odds for a level, after the short-tier rule (per 100,000 by cost).
 func odds(for_level: int) -> PackedInt32Array:
-	return ShopOdds.weights(cfg, for_level, tonight_counts)
+	return ShopOdds.weights(cfg, for_level, tonight_counts, company_counts)
 
 
 ## Gold check (GDD §3): start gold + gold in - gold spent = gold now.
@@ -389,17 +407,18 @@ func toggle_bounty() -> bool:
 
 
 func level_up() -> bool:
-	if opts.run_number < 2:
+	if level_ups_allowed() <= 0:
 		return _fail("Level Up opens on run 2")
-	if level_up_used:
-		return _fail("Level Up: once per night")
+	if level_ups_this_prep >= level_ups_allowed():
+		return _fail("Level Up: max %d a prep" % level_ups_allowed())
 	if level() >= cfg.max_level:
 		return _fail("Max level")
 	if gold < level_up_price():
 		return _fail("Not enough gold")
 	_gold("Level Up", -level_up_price())
 	bonus_levels += 1
-	level_up_used = true
+	level_ups_this_prep += 1
+	level_ups += 1
 	_log({"a": "level_up"})
 	return true
 
@@ -456,9 +475,14 @@ func placements() -> Array[UnitPlacement]:
 	for h: int in hexes:
 		var u: OwnedUnit = board[h]
 		var p := UnitPlacement.new(u.data, u.star, h)
+		p.base_health_pm = 1000 + opts.drill_yard_pm
+		p.base_attack_pm = 1000 + opts.drill_yard_pm
 		if u.is_partner:
 			p.stat_cost = cfg.partner_stat_cost
 			p.start_mana += opts.partner_start_mana
+			# Partner levers (GDD §7, D100): only her, only as partner.
+			p.base_health_pm += u.data.partner_health_pm - 1000
+			p.base_attack_pm += u.data.partner_attack_pm - 1000
 		p.start_mana += opts.relic_start_mana
 		p.bonus_pm = buffs.unit_bonus(u.data, u.uid)
 		if u.is_partner:
@@ -529,6 +553,7 @@ func finish_fight(r: FightResult) -> void:
 		midnight_text = ""
 		waves[fight - 1] = _make_wave(fight)
 		phase = Phase.PREP
+		level_ups_this_prep = 0
 		last_message = "The castle still stands. Try the boss again!"
 		if not shop_locked:
 			_new_shop()
@@ -544,6 +569,7 @@ func finish_fight(r: FightResult) -> void:
 		_end_night()
 		return
 	phase = Phase.PREP
+	level_ups_this_prep = 0
 	if done == (fights + 1) >> 1:
 		_roll_midnight()
 	market_reroll = opts.market_free_reroll and done >= midnight_after()
@@ -624,19 +650,11 @@ func _pick_night_effect() -> void:
 		night_effect = content.night_effect_by_id(id)
 	if night_effect == null:
 		return
-	var t: TraitData = content.trait_by_id(night_effect.buff_trait)
-	if night_effect.buff_kind == NightEffectData.BuffKind.TRAIT_COUNT:
-		buffs.add_trait_count(night_effect.buff_trait, night_effect.display_name)
-	elif t != null:
-		buffs.add_stat(NightBuffs.Who.TRAIT, t.id, t.main_stat, night_effect.buff_value, true, night_effect.display_name)
-	# No nerfs on runs 1-2 (GDD §4).
-	var nt: TraitData = content.trait_by_id(night_effect.nerf_trait)
-	if opts.run_number >= 3 and nt != null:
-		buffs.add_stat(NightBuffs.Who.TRAIT, nt.id, nt.main_stat, opts.nerf_pm if opts.nerf_pm != 0 else night_effect.nerf_value, false, night_effect.display_name)
+	buffs.add_trait_count(night_effect.buff_trait, night_effect.display_name)
 
 
-## A legal random Night Effect (GDD §4): never twice in a run, its buffed trait is active, and (once
-## nerfs are on) it never nerfs one of the partner's traits. Night 1 has none.
+## A legal random Night Effect (GDD §4): every one is "+1 [trait] tonight", never twice in a run, and only
+## for a trait with 4+ units in your company. Night 1 has none.
 static func roll_night_effect(cs: ContentSet, o: NightOptions, p: UnitData, rng: Pcg32) -> NightEffectData:
 	if o.night <= 1:
 		return null
@@ -646,13 +664,11 @@ static func roll_night_effect(cs: ContentSet, o: NightOptions, p: UnitData, rng:
 	return legal[rng.bounded(legal.size())]
 
 
-static func legal_night_effects(cs: ContentSet, o: NightOptions, p: UnitData) -> Array[NightEffectData]:
-	var active: Dictionary[StringName, bool] = TonightsUnits.active_traits(cs.pool(o.unlocked_units))
+static func legal_night_effects(cs: ContentSet, o: NightOptions, _p: UnitData) -> Array[NightEffectData]:
+	var counts: Dictionary[StringName, int] = TonightsUnits.trait_units(cs.pool(o.unlocked_units))
 	var out: Array[NightEffectData] = []
 	for e: NightEffectData in cs.night_effects:
-		if o.used_night_effects.has(e.id) or not active.has(e.buff_trait):
-			continue
-		if o.run_number >= 3 and p != null and p.has_trait(e.nerf_trait):
+		if o.used_night_effects.has(e.id) or counts.get(e.buff_trait, 0) < cs.config.night_effect_min_units:
 			continue
 		out.append(e)
 	return out
@@ -678,8 +694,6 @@ func _pick_enemy_type() -> void:
 
 
 func _pick_tonight() -> void:
-	var rng: Pcg32 = RngStreams.make(opts.run_seed, RngStreams.Stream.TONIGHTS_UNITS, night, 0)
-	var buffed: StringName = night_effect.buff_trait if night_effect != null else &""
 	if not opts.forced_tonight.is_empty():
 		tonight = []
 		for id: String in opts.forced_tonight:
@@ -687,10 +701,17 @@ func _pick_tonight() -> void:
 			if u != null and u != partner:
 				tonight.append(u)
 	else:
-		tonight = TonightsUnits.pick(cfg, content.pool(opts.unlocked_units), partner, buffed, rng)
+		tonight = TonightsUnits.pick(content.pool(opts.unlocked_units), partner)
 	tonight_counts = TonightsUnits.counts_by_cost(tonight)
+	company_counts = PackedInt32Array(tonight_counts)
+	if partner != null:
+		company_counts[partner.cost - 1] += 1
 	for u: UnitData in tonight:
 		copies_left[u.id] = cfg.copies_by_cost[u.cost - 1]
+	# Hang Out (GDD §5): +2 copies of that unit in the shop tonight.
+	for id: String in opts.hang_out_units:
+		if copies_left.has(StringName(id)):
+			copies_left[StringName(id)] += opts.hang_out_copies
 
 
 func _make_waves() -> void:
@@ -802,25 +823,31 @@ func last_fight_top_trait() -> StringName:
 	return best
 
 
-## Units Hired in the day: on the bench at 1 star, using a shop copy; they sell for 0 (GDD §5).
-## They auto-place on the board if there is room, like the partner.
+## Units Hired in the day (GDD §5): on the bench at 2★ (3 shop copies), they sell for 3 x cost like any 2★.
+## Refugees: 1★, 1 shop copy, sell for 0. Both auto-place on the field if there is room, like the partner.
 func _place_hired() -> void:
 	for id: String in opts.hired:
-		var d: UnitData = content.unit_by_id(StringName(id))
-		if d == null or copies_left.get(d.id, 0) <= 0:
-			continue
-		copies_left[d.id] -= 1
-		var u: OwnedUnit = _new_unit(d, 1)
-		u.paid = 0
-		var spot: Array = _auto_spot(d) if opts.auto_place else []
-		if spot.is_empty():
-			var s: int = bench_free_slot()
-			if s < 0:
-				copies_left[d.id] += 1
-				continue
-			spot = [Zone.BENCH, s]
-		_put(u, spot[0], spot[1])
-		_combine_all(d.id)
+		_place_day_unit(content.unit_by_id(StringName(id)), 2)
+	for id: String in opts.refugees:
+		_place_day_unit(content.unit_by_id(StringName(id)), 1)
+
+
+func _place_day_unit(d: UnitData, star: int) -> void:
+	var need: int = 3 if star == 2 else 1
+	if d == null or copies_left.get(d.id, 0) < need:
+		return
+	var spot: Array = _auto_spot(d) if opts.auto_place else []
+	if spot.is_empty():
+		var s: int = bench_free_slot()
+		if s < 0:
+			return
+		spot = [Zone.BENCH, s]
+	copies_left[d.id] -= need
+	var u: OwnedUnit = _new_unit(d, star)
+	u.copies = need
+	u.paid = need * d.cost if star == 2 else 0
+	_put(u, spot[0], spot[1])
+	_combine_all(d.id)
 
 
 # ================================================================ shop
