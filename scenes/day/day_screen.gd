@@ -576,6 +576,18 @@ func _build_hud() -> void:
 	_pause.title = "Paused"
 	_pause.footer = "A confirm · B back"
 	_pause.add_button("Back to the day", func() -> void: _pause.visible = false)
+	# Change Assist at any dawn (GDD §6). Stored on the run, never in Settings. Any Assist puts the run on Normal.
+	var castle_i: int = maxi(0, RunState.ASSIST_CASTLE.find(run.assist_castle))
+	var enemy_i: int = maxi(0, RunState.ASSIST_ENEMY.find(run.assist_enemy_pm))
+	_pause.add_choice("Assist · Castle health", PackedStringArray(["+0", "+20", "+40"]), castle_i,
+		func(i: int) -> void: _change_assist(RunState.ASSIST_CASTLE[i], run.assist_enemy_pm, run.assist_retry),
+		"Extra castle health (on top of Walls). Any Assist puts the run on Normal.")
+	_pause.add_choice("Assist · Enemy strength", PackedStringArray(["100%", "85%", "70%", "55%"]), enemy_i,
+		func(i: int) -> void: _change_assist(run.assist_castle, RunState.ASSIST_ENEMY[i], run.assist_retry),
+		"Starts with tonight's fights.")
+	_pause.add_choice("Assist · Retry a lost night", PackedStringArray(["Off", "Once", "Every night"]), run.assist_retry,
+		func(i: int) -> void: _change_assist(run.assist_castle, run.assist_enemy_pm, i),
+		"When the castle falls, play that night again from its start.")
 	_pause.add_button("Quit to menu (the run is saved)", _quit_to_menu)
 	_ui.add_child(_pause)
 	_chat = ChatView.new()
@@ -1073,6 +1085,12 @@ func _flash(text: String) -> void:
 	_msg_box.reset_size()
 	_msg_box.position = Vector2(394.0 - _msg_box.get_combined_minimum_size().x * 0.5, 690)
 	_message_left = 2.5
+
+
+func _change_assist(castle: int, enemy_pm: int, retry: int) -> void:
+	run.set_assist(castle, enemy_pm, retry)
+	RunFlow.save_day()
+	_refresh()
 
 
 ## Her (or a normal unit's) Hang Out line, text only (GDD §7). Joins a tip shown on the same buy.
