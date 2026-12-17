@@ -30,8 +30,8 @@ func _foe(id: StringName, col: int, row: int) -> UnitPlacement:
 func test_cleric_role() -> void:
 	var sim := CombatSim.new(_setup([_p(&"flame_acolyte", 0, 6)], []))
 	var u: CombatUnit = sim.units[0]
-	assert_eq(u.attack_range, 3)
-	assert_eq(u.max_hp, 467, "550 x 0.85")
+	assert_eq(u.attack_range, 2, "GDD §4: Cleric-only units at range 2")
+	assert_eq(u.max_hp, 495, "550 x 0.9")
 	assert_true(u.is_ranged)
 
 

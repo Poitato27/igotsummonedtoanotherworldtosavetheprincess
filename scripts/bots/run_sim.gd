@@ -291,7 +291,10 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 	var retries: int = 0
 	var max_hit: Array[int] = [0]   # the most castle damage from one fight (D37)
 	var level_ups: Array[int] = [0]
+	var close: Array[int] = [0, 0, 0]   # close wins, normal wins on nights 2-4, timeouts
 	var coffers_max: Array[int] = [0]   # D33: the most gold left at home at a Start Night
+	var coffers_list := PackedStringArray()   # D33: coffers at each Start Night
+	var castle_after := PackedStringArray()   # D106: castle health after each night (permille of max)
 	var guard: int = 0
 	while not run.is_over() and guard < 12:
 		guard += 1
@@ -304,6 +307,7 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 				run.pick_perk(perks[perks.size() - 1].id)   # B2 takes the newest (strongest) perk open
 			o = play_day(DayState.new(run), dp, bot)
 			coffers_max[0] = maxi(coffers_max[0], run.coffers)
+			coffers_list.append(str(run.coffers))
 		else:
 			o = NightOptions.from_dict(run.night_opts) if not run.night_opts.is_empty() else run.night_options()
 		var ns := NightState.new(cs, o)
@@ -314,8 +318,16 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 			func(n: NightState) -> void:
 				max_hit[0] = maxi(max_hit[0], n.last_castle_damage))
 		var w := PackedByteArray()
-		for r: FightResult in ns.results:
+		for i: int in ns.results.size():
+			var r: FightResult = ns.results[i]
 			w.append(1 if r.won() else 0)
+			if r.outcome == FightResult.Outcome.LOSS_TIME:
+				close[2] += 1
+			# Close-fight band (§8c step 2): normal fights of nights 2-4 won with <= 2 units alive or after tick 400.
+			if ns.night >= 2 and i < ns.fights - 1 and r.won():
+				close[1] += 1
+				if r.units_alive <= 2 or r.ticks > 400:
+					close[0] += 1
 		fight_wins.append(w)
 		if ns.boss != null:
 			bosses[1] += ns.retry + 1 if ns.results.size() >= ns.fights else 0
@@ -323,6 +335,7 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		retries += ns.retry
 		level_ups[0] += ns.level_ups
 		run.finish_night(ns)
+		castle_after.append(str(run.castle_health * 1000 / maxi(1, run.castle_max)))
 		bot.new_night()
 		if not run.is_over() and run.phase == RunState.Phase.DAY:
 			pick_relics(run)
@@ -338,5 +351,6 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		"fight_wins": fight_wins, "plan": PLAN_NAMES[dp], "relics": run.relics.map(func(x: StringName) -> String: return String(x)),
 		"bosses_beaten": bosses[0], "bosses_fought": bosses[1], "retries": retries, "gold_end": run.purse(),
 		"max_hit_pm": max_hit[0] * 1000 / maxi(1, run.castle_max), "perk": String(run.partner_perk),
-		"level_ups": level_ups[0], "coffers_max": coffers_max[0],
+		"level_ups": level_ups[0], "coffers_max": coffers_max[0], "close_wins": close[0], "n24_wins": close[1],
+		"timeouts": close[2], "castle_max": run.castle_max, "coffers": " ".join(coffers_list), "castle_after": " ".join(castle_after),
 	}

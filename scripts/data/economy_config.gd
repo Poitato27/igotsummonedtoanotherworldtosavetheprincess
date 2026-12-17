@@ -31,9 +31,9 @@ extends Resource
 @export var rogue_attack_pm: int = 1150
 @export var rogue_health_pm: int = 900
 @export var melee_range: int = 1
-## Clerics are not in the GDD role list. They stand in the second line: range 3, health x0.85.
-@export var cleric_range: int = 3
-@export var cleric_health_pm: int = 850
+## Cleric-only units are ranged at range 2, health x0.9 (GDD §4; Ambushers skip them: they jump range 3+).
+@export var cleric_range: int = 2
+@export var cleric_health_pm: int = 900
 ## Ticks per hex step (GDD leaves move speed open; 10 ticks = 2 hexes per second, TFT-like).
 @export var move_ticks: int = 10
 
