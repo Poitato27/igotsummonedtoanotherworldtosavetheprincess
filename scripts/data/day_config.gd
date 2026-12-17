@@ -9,6 +9,9 @@ extends Resource
 @export var hire_limit: int = 1
 @export var hire_max_cost: int = 2
 @export var heal_amount: int = 6
+## Breach (GDD §3): while Breached at dawn, the first Heal Castle that day costs this and heals this.
+@export var breach_heal_price: int = 3
+@export var breach_heal_amount: int = 8
 @export var heal_prices: PackedInt32Array = PackedInt32Array([5, 8])
 ## War Chest (GDD §3): at Start Night on days 1-3 you carry at most this much gold; the rest waits in the
 ## castle coffers until the next dawn. 0 = off. war_chest_day4: the cap also on day 4.

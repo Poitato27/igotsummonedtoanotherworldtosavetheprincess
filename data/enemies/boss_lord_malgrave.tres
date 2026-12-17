@@ -38,5 +38,6 @@ role = 1
 ability = SubResource("A")
 is_enemy = true
 threat = 4
+boss_rule = 3
 color = Color(0.12, 0.12, 0.16, 1)
 short_name = "LM"

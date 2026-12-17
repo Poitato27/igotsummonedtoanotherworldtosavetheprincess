@@ -13,6 +13,7 @@ class BudgetInputs:
 	var partner_star: int = 0          # 0 = no partner on the board
 	var bounty: bool = false
 	var difficulty_pm: int = 1000
+	var elite_rule_x: int = 2         # elites carry tonight's enemy-type rule this many times
 
 
 static func table_budget(cfg: EconomyConfig, night: int, fight: int, kind: FightKind) -> int:
@@ -78,10 +79,12 @@ static func generate(content: ContentSet, night: int, fight: int, run_seed: int,
 		for t: UnitData in content.enemy_templates:
 			if t.threat > 1:
 				elite_pool.append(t)
+	var n_elite: int = 0
 	for e: int in elites:
 		if elite_pool.is_empty():
 			break
 		var et: UnitData = elite_pool[rng.bounded(elite_pool.size())]
+		n_elite += 1
 		picked.append(et)
 		stars.append(1)
 		left -= et.cost
@@ -138,7 +141,10 @@ static func generate(content: ContentSet, night: int, fight: int, run_seed: int,
 		var k: int = rng.bounded(list.size())
 		var hex: int = list[k]
 		list.remove_at(k)
-		out.append(UnitPlacement.new(picked[i], stars[i], hex))
+		var up := UnitPlacement.new(picked[i], stars[i], hex)
+		if i < n_elite:
+			up.rule_x = inputs.elite_rule_x
+		out.append(up)
 	return out
 
 

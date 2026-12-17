@@ -112,6 +112,7 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 	u.data = d
 	u.star = p.star
 	u.hex = p.hex
+	u.start_hex = p.hex
 	var health: int = cfg.base_health[c]
 	var atk: int = cfg.base_attack[c]
 	var arm: int = cfg.base_armor[c]
@@ -183,13 +184,19 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 		var et: EnemyTypeData = setup.enemy_type
 		health_bonus += setup.enemy_health_pm
 		if et != null:
-			health_bonus += et.health_pm - 1000
-			arm += et.armor_bonus
-			as_bonus += et.attack_speed_pm - 1000
+			# Elites carry the enemy-type rule x2 (GDD §3): every part of it counts twice.
+			var x: int = maxi(1, p.rule_x)
+			health_bonus += (et.health_pm - 1000) * x
+			arm += et.armor_bonus * x
+			as_bonus += (et.attack_speed_pm - 1000) * x
 			u.target_rule = et.target_rule
-			u.ability_taken_pm = et.ability_taken_pm
-			u.early_attack_pm = et.early_attack_pm
+			u.ability_taken_pm = maxi(0, 1000 - (1000 - et.ability_taken_pm) * x)
+			u.early_attack_pm = 1000 + (et.early_attack_pm - 1000) * x
 			u.early_until = et.early_ticks
+			# Ambushers x2: the elite's first second after its jump hits twice as hard.
+			if x >= 2 and et.target_rule == EnemyTypeData.TargetRule.BACKLINE_FIRST:
+				u.early_attack_pm = 2000
+				u.early_until = cfg.ticks_per_second
 	u.max_hp = FixedMath.apply_pm(health, 1000 + health_bonus)
 	u.hp = u.max_hp
 	u.attack = FixedMath.apply_pm(atk, 1000 + atk_bonus)
@@ -287,6 +294,92 @@ func _rogue_jumps() -> void:
 				break
 
 
+# ---------------------------------------------------------------- boss signature rules (GDD §4)
+
+## The boss on the field (alive), or null.
+func _boss() -> CombatUnit:
+	for u: CombatUnit in units:
+		if u.alive and u.side == CombatUnit.Team.ENEMY and u.data.boss_rule != UnitData.BossRule.NONE:
+			return u
+	return null
+
+
+## Runs on fixed ticks so skip to result and replays give the same result.
+func _boss_rules() -> void:
+	if setup.boss_rules.is_empty():
+		return
+	var b: CombatUnit = _boss()
+	if b == null:
+		return
+	for r: int in setup.boss_rules:
+		match r:
+			UnitData.BossRule.RAM_CHARGE:
+				if tick == cfg.boss_charge_tick:
+					_ram_charge(b)
+			UnitData.BossRule.NIGHT_JUMP:
+				if tick == cfg.boss_jump_tick:
+					_night_jump(b)
+			UnitData.BossRule.DARK_SHIELD:
+				if cfg.boss_shield_every > 0 and posmod(tick, cfg.boss_shield_every) == 0:
+					_dark_shield(b)
+
+
+## The units a boss rule will hit, for the ghost markers in prep (player side: start hexes).
+static func ram_targets(player: Array[UnitPlacement]) -> Array[UnitPlacement]:
+	var out: Array[UnitPlacement] = []
+	for p: UnitPlacement in player:
+		if FixedMath.floor_div(p.hex, Hex.COLS) == Hex.PLAYER_FIRST_ROW:
+			out.append(p)
+	return out
+
+
+## Brannoc: everyone that started in your front row takes his attack x2 and is stunned 1 s.
+func _ram_charge(b: CombatUnit) -> void:
+	for u: CombatUnit in units:
+		if u.alive and u.side == CombatUnit.Team.PLAYER and FixedMath.floor_div(u.start_hex, Hex.COLS) == Hex.PLAYER_FIRST_ROW:
+			_hit(b.id, u.id, _damage_now(FixedMath.apply_pm(b.attack, cfg.boss_charge_pm)), false, true)
+			u.stun_ticks = maxi(u.stun_ticks, cfg.boss_charge_stun_ticks)
+			if _record:
+				_log(Ev.STUN, u.id, cfg.boss_charge_stun_ticks, 0)
+
+
+## Vex: jumps next to your highest-cost unit (ties: lowest id) and makes it his target.
+func _night_jump(b: CombatUnit) -> void:
+	var best: CombatUnit = null
+	for u: CombatUnit in units:
+		if u.alive and u.side == CombatUnit.Team.PLAYER and (best == null or u.data.cost > best.data.cost):
+			best = u
+	if best == null:
+		return
+	var to: int = Hex.INVALID
+	for n: int in Hex.neighbors(best.hex):
+		if _occ[n] == NO_UNIT and (to == Hex.INVALID or n < to):
+			to = n
+	if to != Hex.INVALID:
+		if _record:
+			_log(Ev.JUMP, b.id, b.hex, to)
+		_occ[b.hex] = NO_UNIT
+		b.hex = to
+		_occ[to] = b.id
+		_blocked[to] = 1
+	b.target_id = best.id
+
+
+## Malgrave: his lowest-health unit (ties: lowest id) gets a shield of 15% of his max health for 4 s.
+func _dark_shield(b: CombatUnit) -> void:
+	var low: CombatUnit = null
+	for u: CombatUnit in units:
+		if u.alive and u.side == CombatUnit.Team.ENEMY and (low == null or u.hp < low.hp):
+			low = u
+	if low == null:
+		return
+	var v: int = FixedMath.apply_pm(b.max_hp, cfg.boss_shield_pm)
+	low.shield = maxi(low.shield, v)
+	low.shield_until = tick + cfg.boss_shield_ticks
+	if _record:
+		_log(Ev.SHIELD, low.id, v, 0)
+
+
 # ---------------------------------------------------------------- main loop
 
 func is_over() -> bool:
@@ -320,6 +413,7 @@ func step() -> void:
 	_burn_ps.clear()
 	_burn_until.clear()
 	_casts.clear()
+	_boss_rules()
 	for u: CombatUnit in units:
 		if u.alive:
 			_decide(u)

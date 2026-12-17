@@ -83,7 +83,20 @@ func spent() -> int:
 
 
 func castle_now() -> int:
-	return mini(run.castle_max, run.castle_health + dawn_healed + heals() * dcfg.heal_amount)
+	var extra: int = dcfg.breach_heal_amount - dcfg.heal_amount if breached() and heals() > 0 else 0
+	return mini(run.castle_max, run.castle_health + dawn_healed + heals() * dcfg.heal_amount + extra)
+
+
+## Breached at dawn (GDD §3): the first Heal is ◉3 for +8 and the partner is Rested for free, all day.
+func breached() -> bool:
+	return run.dawn_state == CastleState.State.BREACHED and run.night > 1
+
+
+## Heal Castle price for the n-th heal today (0 = first).
+func heal_price(n: int) -> int:
+	if breached() and n == 0:
+		return dcfg.breach_heal_price
+	return run.heal_prices()[mini(n, run.heal_prices().size() - 1)]
 
 
 func count(kind: String) -> int:
@@ -140,7 +153,7 @@ func event_pending() -> bool:
 
 
 func is_rested() -> bool:
-	return _friend_rested or hang_outs_today().has(String(run.partner))
+	return _friend_rested or breached() or hang_outs_today().has(String(run.partner))
 
 
 ## Tonight's shop units: your whole company except the partner (GDD §4). A Hang Out adds copies, not units.
@@ -272,8 +285,9 @@ func _row(key: String) -> Dictionary:
 		var n: int = heals()
 		d["title"] = "Heal Castle"
 		d["icon"] = "castle"
-		d["price"] = run.heal_prices()[mini(n, run.heal_prices().size() - 1)]
-		d["tonight"] = "Tonight: start with %d castle health (+%d)" % [mini(run.castle_max, castle_now() + dcfg.heal_amount), dcfg.heal_amount] if castle_now() < run.castle_max else "Tonight: the castle is at full health"
+		d["price"] = heal_price(n)
+		var amount: int = dcfg.breach_heal_amount if breached() and n == 0 else dcfg.heal_amount
+		d["tonight"] = "Tonight: start with %d castle health (+%d)" % [mini(run.castle_max, castle_now() + amount), amount] if castle_now() < run.castle_max else "Tonight: the castle is at full health"
 		if n >= run.heal_prices().size():
 			why = "2 a day"
 		elif castle_now() >= run.castle_max:
@@ -343,6 +357,8 @@ func _unit_row(u: UnitData, in_tonight: bool) -> Dictionary:
 func _unit_tonight_text(u: UnitData, is_partner: bool, in_tonight: bool, no_bond: bool) -> String:
 	var bond: String = "No bond today" if no_bond else "+%d bond" % dcfg.hang_out_bond
 	if is_partner:
+		if breached():
+			return "Rested: free tonight (Breach). Hang Out gives %s" % bond
 		if _friend_rested:
 			return "Tonight: Hang Out gives %s (already Rested)" % bond
 		return "Tonight: Hang Out = %s, Rested (+%d mana)" % [bond, dcfg.rested_mana]
@@ -503,6 +519,8 @@ func dawn_card() -> Dictionary:
 		d["effect_text"] = "A quiet sky tonight."
 	d["enemies"] = enemy_type.display_name if enemy_type != null else ""
 	d["last_night"] = run.castle_lost_last_night
+	d["castle_state"] = CastleState.STATE_NAMES[run.dawn_state]
+	d["breach"] = breached()
 	d["healed"] = dawn_healed
 	var hearts := PackedStringArray()
 	for s: Dictionary in run.bond_steps:
@@ -752,7 +770,7 @@ func _price_at(i: int) -> int:
 			var b: BuildingData = dc.building(StringName(_target(row)))
 			return _building_price(b, n)
 		"heal":
-			return run.heal_prices()[mini(n, run.heal_prices().size() - 1)]
+			return heal_price(n)
 		"scout":
 			return scout_price()
 		"hire":

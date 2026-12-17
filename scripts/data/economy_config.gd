@@ -8,6 +8,21 @@ extends Resource
 @export var ticks_per_second: int = 20
 @export var max_ticks: int = 700
 @export var max_ticks_boss: int = 900
+
+@export_group("Boss signature rules (GDD §4, §8a)")
+## Brannoc the Ram: at this tick he charges your front row (the units that started in it):
+## each takes his attack x charge_pm as damage (armor counts) and is stunned.
+@export var boss_charge_tick: int = 200
+@export var boss_charge_pm: int = 2000
+@export var boss_charge_stun_ticks: int = 20
+## Vex the Night Hunter: at this tick he jumps next to your highest-cost unit (ties: lowest id) and attacks it.
+@export var boss_jump_tick: int = 60
+## Lord Malgrave: every this many ticks his lowest-health unit gets a shield of shield_pm of his max health.
+@export var boss_shield_every: int = 160
+@export var boss_shield_pm: int = 150
+@export var boss_shield_ticks: int = 80
+## Elites carry tonight's enemy-type rule this many times (GDD §3; run 1 night 1: x1).
+@export var elite_rule_x: int = 2
 @export var overtime_tick: int = 500
 @export var overtime_damage_pm: int = 1500
 @export var attack_progress_full: int = 20000

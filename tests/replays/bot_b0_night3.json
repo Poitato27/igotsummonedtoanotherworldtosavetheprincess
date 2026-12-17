@@ -79,8 +79,9 @@
 	],
 	"options": {
 		"auto_place": true,
+		"boss_double_rule": false,
 		"bounty_allowed": false,
-		"castle_health": 8,
+		"castle_health": 10,
 		"difficulty_pm": 1000,
 		"drill_yard_pm": 0,
 		"enemy_health_pm": 0,

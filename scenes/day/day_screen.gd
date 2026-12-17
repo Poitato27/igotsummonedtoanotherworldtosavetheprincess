@@ -770,7 +770,9 @@ func _refresh_card() -> void:
 	lines.append("Enemies: [b]%s[/b]" % d["enemies"])
 	lines.append("Start level %d  ·  night pay +%dg" % [day.night_options().start_level, day.night_options().night_pay])
 	if run.night > 1:
-		lines.append("Last night: lost %d castle health" % int(d["last_night"]))
+		lines.append("Last night: lost %d castle health · Castle: [b]%s[/b]" % [int(d["last_night"]), d["castle_state"]])
+	if bool(d["breach"]):
+		lines.append("[color=#f2c14e]Breach: first Heal ◉%d for +%d, partner Rested for free[/color]" % [day.dcfg.breach_heal_price, day.dcfg.breach_heal_amount])
 	if int(d["healed"]) > 0:
 		lines.append("[color=#7fdc7a]Chapel: +%d castle health at dawn[/color]" % int(d["healed"]))
 	if day.is_rested():
@@ -869,7 +871,7 @@ func _refresh_modal() -> void:
 					Audio.voice(str(line["speaker"]), str(line["key"]))
 				body.append("")
 			if run.night > 1:
-				body.append("[center]Last night the castle lost %d health.[/center]" % int(d["last_night"]))
+				body.append("[center]Last night the castle lost %d health. The castle is %s.[/center]" % [int(d["last_night"]), str(d["castle_state"]).to_lower()])
 			if int(d["healed"]) > 0:
 				body.append("[center][color=#7fdc7a]The Chapel heals the walls: +%d castle health.[/color][/center]" % int(d["healed"]))
 			for hline: String in d["hearts"]:

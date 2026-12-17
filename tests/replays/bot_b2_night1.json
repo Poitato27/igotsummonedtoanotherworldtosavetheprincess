@@ -1,7 +1,7 @@
 {
 	"data_hash": "-3928595990469125748",
 	"expect": {
-		"castle": 30,
+		"castle": 29,
 		"fights": 6,
 		"gold": 25
 	},
@@ -351,12 +351,13 @@
 		},
 		{
 			"a": "ready",
-			"h": "8943731816443955512",
+			"h": "-7192293963379051425",
 			"t": 0
 		}
 	],
 	"options": {
 		"auto_place": true,
+		"boss_double_rule": false,
 		"bounty_allowed": false,
 		"castle_health": 40,
 		"difficulty_pm": 1000,

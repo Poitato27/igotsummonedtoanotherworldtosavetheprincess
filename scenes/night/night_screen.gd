@@ -1156,6 +1156,8 @@ func _prep_side_text() -> String:
 				body = "[b]Next wave[/b]: %d enemies (%s)\n%s" % [state.wave().size(), state.enemy_type.display_name, state.enemy_type.rule_text]
 				if state.is_boss_fight():
 					body += "\n[color=#ffcc66]Boss fight: %s! Lose = 2 x night + enemies left (the boss counts 4).[/color]" % state.boss.display_name
+					for r: int in state.boss_rules():
+						body += "\n[color=#ffcc66]%s[/color]" % NightState.boss_rule_text(r)
 					for line: String in leader_lines(state):
 						body += "\n[color=#d9a0ff][b]Lord Malgrave:[/b] “%s”[/color]" % line
 					_speak_leader()

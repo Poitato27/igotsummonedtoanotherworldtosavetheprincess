@@ -9,6 +9,8 @@ var side: Team = Team.PLAYER
 var data: UnitData
 var star: int = 1
 var hex: int = Hex.INVALID
+## Where the unit stood at fight start (Brannoc's charge hits your starting front row).
+var start_hex: int = Hex.INVALID
 var alive: bool = true
 
 var hp: int = 0

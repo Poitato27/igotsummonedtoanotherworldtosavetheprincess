@@ -247,12 +247,13 @@
 		},
 		{
 			"a": "ready",
-			"h": "-2664635539041614947",
+			"h": "-2042881008191226049",
 			"t": 0
 		}
 	],
 	"options": {
 		"auto_place": true,
+		"boss_double_rule": false,
 		"bounty_allowed": false,
 		"castle_health": 40,
 		"difficulty_pm": 1000,
