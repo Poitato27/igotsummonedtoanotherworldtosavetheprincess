@@ -120,7 +120,7 @@ Examples: night 1, fight 3, lost with 3 normal enemies alive = 4. Night 3, fight
 
 - Max enemies = planned level + 2. **Planned level = the night's base start level (3/4/5/5) + floor((f − 1) / 2).** No Barracks, Veteran, events or Level Up. Left-over budget makes enemies stronger (more stars).
 - A fight's final budget = (table number **+** your partner's value (3 at 1★, 9 at 2★; she is 2★ from her `partner_2star_night`, default night 3, one night earlier with Sworn Shield)) **×** Bounty (1.35) **×** difficulty (§6) **×** Assist enemy strength (§6).
-- Elites: the big fight on nights 1 and 3, plus 1 elite in fight `ceil(F / 2) + 1` from night 2. An elite is an enemy at +1 star over what its budget buys (max 3★), with the "!" pennant, and it has tonight's enemy-type rule ×2 (§4; on run 1, night 1's elite has the normal rule ×1).
+- Elites: the big fight on nights 1 and 3, plus 1 elite in fight `ceil(F / 2) + 1` from night 2. An elite is an enemy at +1 star over what its budget buys (max 3★), with the "!" pennant, and it has tonight's enemy-type rule ×2 (§4; on run 1, night 1's elite has the normal rule ×1). ×2 means every number of the rule counts twice (Raiders +40% attack speed and +40% damage for 5 s; Engineers +40 armor, −20% attack speed; Shieldwall 40% less ability damage); an Ambusher elite's first second after its jump deals double damage.
 - **3 bosses:** night 2 picks 1 of 2 at random (**Brannoc the Ram** or **Vex the Night Hunter**), night 4 is always **Lord Malgrave**, the enemy leader, himself. Each has one signature rule (§4).
 - Budget numbers round half up. Everything else rounds down.
 
@@ -410,9 +410,9 @@ The Relic column covers every relic; the Midnight Bonus column covers Armory, Wa
 Counter check: every buffed trait still leaves at least 2 enemy types that can roll (Archer: Engineers, Shieldwall; Mage: Raiders, Engineers; Order of the Flame: Raiders, Engineers, Ambushers; the others: all 4).
 
 **Bosses get one signature rule each.** It shows on the boss card in prep, with a ghost marker on the units it will hit (Brannoc: your whole front row; Vex: your highest-cost unit, ties: lowest unit id; Malgrave: his lowest-health unit).
-- **Brannoc the Ram** charges your front row at 10 s.
-- **Vex the Night Hunter** jumps your highest-cost unit at tick 60 (3 s).
-- **Lord Malgrave** shields his lowest-health unit every 8 s.
+- **Brannoc the Ram** charges your front row at 10 s: every unit that started the fight in your front row takes 2 × his attack (armor counts) and is stunned for 1 s.
+- **Vex the Night Hunter** jumps your highest-cost unit at tick 60 (3 s): he lands on the free hex next to it with the lowest index and attacks it.
+- **Lord Malgrave** shields his lowest-health unit every 8 s: a shield of 15% of his max health for 4 s.
 - At Level 4 (§6) the boss card shows both of Malgrave's rules and both ghost markers.
 - `boss_power_pm` is tuned so bosses beaten stays 60-70% (D9). If D9 lands low, the first fallback is "a Brannoc loss costs +4 castle, a win heals +4".
 
