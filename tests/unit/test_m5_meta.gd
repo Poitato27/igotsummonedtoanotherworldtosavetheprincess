@@ -24,83 +24,115 @@ func test_points_formula() -> void:
 	# 1 per fight won, 3 per night survived, 5 per boss, 15 for a win.
 	assert_eq(MetaRules.points(meta, 6, 1, 0, false, 0, false, 5, false), 9)
 	assert_eq(MetaRules.points(meta, 26, 4, 2, true, 0, false, 5, false), 26 + 12 + 10 + 15)
-	# Floor 8: 4+ fights won, or one of the first 3 runs. Quit = no floor.
-	assert_eq(MetaRules.points(meta, 4, 0, 0, false, 0, false, 9, false), 8, "4 fights won -> floor 8")
-	assert_eq(MetaRules.points(meta, 3, 0, 0, false, 0, false, 9, false), 3, "3 fights, run 9 -> no floor")
-	assert_eq(MetaRules.points(meta, 0, 0, 0, false, 0, false, 2, false), 8, "run 2 -> floor 8")
-	assert_eq(MetaRules.points(meta, 0, 0, 0, false, 0, false, 1, true), 0, "a quit run gets no floor")
-	# Difficulty: +10% a level, rounded down. Easy: x0.75.
+	# Floor 15 in the first 3 runs only. Give up run = no floor.
+	assert_eq(MetaRules.points(meta, 4, 0, 0, false, 0, false, 9, false), 4, "run 9 -> no floor")
+	assert_eq(MetaRules.points(meta, 0, 0, 0, false, 0, false, 2, false), 15, "run 2 -> floor 15")
+	assert_eq(MetaRules.points(meta, 0, 0, 0, false, 0, false, 3, false), 15, "run 3 -> floor 15")
+	assert_eq(MetaRules.points(meta, 0, 0, 0, false, 0, false, 4, false), 0, "run 4 -> no floor")
+	assert_eq(MetaRules.points(meta, 0, 0, 0, false, 0, false, 1, true), 0, "Give up run gets no floor")
+	# Difficulty: +10% a level, rounded down. Assist: x1.0.
 	assert_eq(MetaRules.points(meta, 11, 3, 0, false, 3, false, 9, false), 26, "20 x 1.3 = 26")
-	assert_eq(MetaRules.points(meta, 11, 3, 0, false, 0, true, 9, false), 15, "20 x 0.75 = 15")
+	assert_eq(MetaRules.points(meta, 11, 3, 0, false, 0, true, 9, false), 20, "20 x 1.0 = 20")
 
 
 func test_unlock_list_and_prices() -> void:
-	assert_eq(meta.unlocks.size(), 18, "GDD §6: 18 unlocks")
-	var total: int = 0
-	for u: UnlockData in meta.unlocks:
-		total += meta.price(u)
-	assert_eq(total, 420, "about 425 points in all")
+	assert_eq(meta.castle_works.size(), 4, "Walls, Reserve, Tithe, Drill Yard")
+	assert_eq(meta.unlocks.size(), 8, "relics 5-8 and 4 perks")
 	var ids: Dictionary[StringName, bool] = {}
 	for u: UnlockData in meta.unlocks:
 		assert_false(ids.has(u.id), "unique id %s" % u.id)
 		ids[u.id] = true
 		assert_ne(u.display_name, "", "%s has a name" % u.id)
 		assert_ne(u.text, "", "%s has a text" % u.id)
-		if u.kind == UnlockData.Kind.UNIT:
-			var unit: UnitData = cs.unit_by_id(u.target)
-			assert_not_null(unit, "unit %s exists" % u.target)
-			assert_true(unit.needs_unlock, "%s is an unlock unit" % u.target)
-		if u.kind == UnlockData.Kind.BUILDING:
-			assert_true(dc.building(u.target).needs_unlock, "%s needs an unlock" % u.target)
-	for id: StringName in meta.free_after_run_1:
-		assert_true(cs.unit_by_id(id).needs_unlock, "free unit %s is an unlock unit" % id)
-	# Every unlock unit is either free after run 1 or for sale.
-	for u: UnitData in cs.unlock_units:
-		assert_true(meta.free_after_run_1.has(u.id) or meta.locked_targets().has(String(u.id)), "%s can be got" % u.id)
-	assert_eq(meta.price(meta.unlock(&"castle_spy")), 15)
-	assert_eq(meta.price(meta.unlock(&"crossbow_captain")), 25)
-	assert_eq(meta.price(meta.unlock(&"spymaster")), 40)
+		assert_true(u.kind == UnlockData.Kind.RELIC or u.kind == UnlockData.Kind.STARTING_PERK, "no unit or building unlocks")
+		assert_eq(meta.price(u), 15 if u.kind == UnlockData.Kind.RELIC else 25)
+	assert_eq(meta.work(&"walls").prices, PackedInt32Array([40, 80]))
+	assert_eq(meta.work(&"reserve").prices, PackedInt32Array([20]))
+	assert_eq(meta.work(&"tithe").prices, PackedInt32Array([30, 50]))
+	assert_eq(meta.work(&"drill_yard").prices, PackedInt32Array([90, 130]))
+	# 440 Castle Works + 4 relics x 15 + 4 perks x 25 (relics 9-11 add 45 more when they are built).
+	assert_eq(meta.total_price(), 440 + 60 + 100)
+	assert_eq(meta.free_after_run_1.size(), 0, "no units are given or bought")
 
 
 func test_buying() -> void:
 	var p := Profile.new()
-	var spy: UnlockData = meta.unlock(&"castle_spy")
+	var oc: UnlockData = meta.unlock(&"old_comrades")
 	p.unlock_points = 14
-	assert_false(MetaRules.buy(meta, p, spy), "14 < 15")
+	assert_false(MetaRules.buy(meta, p, oc), "14 < 15")
 	p.unlock_points = 20
-	assert_true(MetaRules.buy(meta, p, spy))
+	assert_true(MetaRules.buy(meta, p, oc))
 	assert_eq(p.unlock_points, 5)
-	assert_true(MetaRules.has(p, spy))
+	assert_true(MetaRules.has(p, oc))
 	p.unlock_points = 100
-	assert_false(MetaRules.buy(meta, p, spy), "can't buy twice")
+	assert_false(MetaRules.buy(meta, p, oc), "can't buy twice")
 	assert_eq(p.unlock_points, 100)
 
 
-func test_new_player_has_everything_closed() -> void:
+func test_castle_works_ranks() -> void:
 	var p := Profile.new()
-	var r: RunState = _run(p)
-	assert_eq(r.open_units().size(), 0, "no unlock units in the shop on run 1")
-	assert_eq(r.night_options().unlocked_units.size(), 0)
-	assert_false(r.is_open(&"market"))
-	assert_true(r.is_open(&"treasury"), "things that are not unlocks are open")
-	assert_true(r.is_open(&"whetstones"))
-	for u: UnitData in r.unit_pool():
-		assert_false(u.needs_unlock, "%s is not in the pool" % u.id)
+	var walls: CastleWorkData = meta.work(&"walls")
+	p.unlock_points = 39
+	assert_false(MetaRules.buy_work(p, walls))
+	p.unlock_points = 130
+	assert_true(MetaRules.buy_work(p, walls))
+	assert_eq(p.unlock_points, 90)
+	assert_eq(MetaRules.work_rank(p, walls), 1)
+	assert_true(MetaRules.buy_work(p, walls))
+	assert_eq(p.unlock_points, 10)
+	assert_false(MetaRules.buy_work(p, walls), "max rank 2")
+	assert_eq(MetaRules.next_buy(meta, p)["name"], "Old Comrades", "cheapest left: a relic at 15")
 
 
-func test_bought_and_free_units_join_the_pool() -> void:
+func test_castle_works_in_a_run() -> void:
 	var p := Profile.new()
-	p.free_units = [&"elven_ranger", &"elven_druid"]
-	p.unlocked = PackedStringArray(["spymaster"])
-	var r: RunState = _run(p)
-	var open: PackedStringArray = r.open_units()
-	assert_true(open.has("elven_ranger"))
-	assert_true(open.has("elven_druid"))
-	assert_true(open.has("spymaster"))
-	assert_false(open.has("moonbow"))
-	var ns := NightState.new(cs, r.night_options())
-	var pool: Array[UnitData] = cs.pool(ns.opts.unlocked_units)
-	assert_eq(pool.size(), cs.units.size() + 3)
+	p.runs_started = 3
+	var r: RunState = RunState.start(cs, dc, p, &"knight_commander", 4242)
+	r.set_castle_works(meta, MetaRules.all_works(meta))
+	assert_eq(r.castle_max, 50, "Walls 2: +10")
+	assert_eq(r.gold, 25, "Reserve: +5 start gold")
+	assert_eq(r.night_pay(), 10, "Tithe 2: +2 night pay")
+	assert_eq(r.night_options().drill_yard_pm, 60, "Drill Yard 2: +6%")
+	assert_eq(r.gold_log_total(), r.purse())
+	var off: RunState = RunState.start(cs, dc, p, &"knight_commander", 4242)
+	assert_eq(off.castle_max, 40, "Castle Works off")
+	assert_eq(off.night_pay(), 8)
+	assert_eq(off.night_options().drill_yard_pm, 0)
+
+
+func test_drill_yard_is_a_real_stat() -> void:
+	var o := NightOptions.new()
+	o.run_seed = 5
+	o.night = 1
+	o.start_gold = 0
+	var ns := NightState.new(cs, o)
+	var hp0: int = _first_ally_hp(ns)
+	o.drill_yard_pm = 60
+	var ns2 := NightState.new(cs, o)
+	assert_eq(_first_ally_hp(ns2), FixedMath.apply_pm(hp0, 1060))
+
+
+func _first_ally_hp(ns: NightState) -> int:
+	var setup: FightSetup = ns.make_setup(false)
+	var sim := CombatSim.new(setup)
+	return sim.units.filter(func(u: CombatUnit) -> bool: return u.side == CombatUnit.Team.PLAYER)[0].max_hp
+
+
+func test_the_company_is_the_same_20() -> void:
+	var p := Profile.new()
+	var r1: RunState = _run(p)
+	assert_eq(r1.open_units().size(), 0, "run 1: the 18 starters")
+	assert_eq(r1.unit_pool().size(), 18)
+	p.runs_started = 1
+	var r2: RunState = _run(p)
+	assert_eq(r2.unit_pool().size(), 20, "run 2+: the fixed 20")
+	assert_true(r2.open_units().has("elven_ranger"))
+	assert_true(r2.open_units().has("elven_druid"))
+	for u: UnitData in cs.cut_units:
+		assert_false(r2.unit_pool().has(u), "%s is cut for 1.0" % u.id)
+	var ns := NightState.new(cs, r2.night_options())
+	assert_eq(ns.tonight.size(), 19, "all 20 but the partner are in the shop")
+	assert_true(r1.is_open(&"treasury"), "things that are not unlocks are open")
 
 
 func test_closed_relics_are_never_offered() -> void:
@@ -116,68 +148,24 @@ func test_closed_relics_are_never_offered() -> void:
 		assert_gt(r.relic_choices.size(), 0)
 
 
-func test_market_hidden_until_unlocked() -> void:
-	var p := Profile.new()
-	p.runs_started = 3
-	var r: RunState = _run(p)
-	r.night = 2
-	r.phase = RunState.Phase.DAY
-	r.gold = 60
-	var d := DayState.new(r)
-	assert_false(d.castle_rows().any(func(x: Dictionary) -> bool: return str(x["row"]) == "b:market"))
-	assert_false(d.buy("b:market"))
-	p.unlocked = PackedStringArray(["market"])
-	r.closed = MetaRules.closed_for(meta, p)
-	var d2 := DayState.new(r)
-	assert_true(d2.castle_rows().any(func(x: Dictionary) -> bool: return str(x["row"]) == "b:market"))
-	assert_false(d2.night_options().market_free_reroll)
-	assert_true(d2.buy("b:market"))
-	assert_true(d2.night_options().market_free_reroll, "bought today: on tonight")
-
-
-func test_market_free_reroll_after_midnight() -> void:
-	var o := NightOptions.new()
-	o.run_seed = 99
-	o.night = 2
-	o.run_number = 3
-	o.start_gold = 200
-	o.market_free_reroll = true
-	var ns := NightState.new(cs, o)
-	assert_eq(ns.reroll_price(), cs.config.reroll_price, "before Midnight rerolls cost")
-	while ns.fight <= ns.midnight_after():
-		var setup: FightSetup = ns.ready_up()
-		if setup == null:
-			setup = ns.ready_up()
-		ns.finish_fight(CombatSim.new(setup).run())
-		if ns.is_over():
-			break
-	assert_false(ns.is_over())
-	assert_eq(ns.reroll_price(), 0, "after Midnight: first reroll free")
-	var g: int = ns.gold
-	assert_true(ns.reroll())
-	assert_eq(ns.gold, g, "it was free")
-	assert_eq(ns.reroll_price(), cs.config.reroll_price, "only the first")
-
-
-func test_finish_run_gives_points_and_free_units() -> void:
+func test_finish_run_gives_points() -> void:
 	var p := Profile.new()
 	var r: RunState = _run(p)
 	r.fights_won = 2
 	r.phase = RunState.Phase.OVER
 	var pts: int = MetaRules.finish_run(meta, p, r)
-	assert_eq(pts, 8, "run 1 floor")
-	assert_eq(p.unlock_points, 8)
-	assert_eq(p.points_earned, 8)
-	assert_eq(p.free_units, [&"elven_ranger", &"elven_druid"] as Array[StringName])
-	assert_false(MetaRules.closed_for(meta, p).has("elven_ranger"))
+	assert_eq(pts, 15, "run 1 floor")
+	assert_eq(p.unlock_points, 15)
+	assert_eq(p.points_earned, 15)
 	# Everything bought: points go to Title points.
 	for u: UnlockData in meta.unlocks:
 		p.unlocked.append(String(u.id))
+	p.works = MetaRules.all_works(meta)
 	p.runs_started = 6
 	var r2: RunState = _run(p)
 	r2.fights_won = 10
 	MetaRules.finish_run(meta, p, r2)
-	assert_eq(p.unlock_points, 8)
+	assert_eq(p.unlock_points, 15)
 	assert_eq(p.title_points, 10)
 	assert_eq(MetaRules.closed_for(meta, p).size(), 0)
 
@@ -185,14 +173,14 @@ func test_finish_run_gives_points_and_free_units() -> void:
 func test_profile_saves_meta() -> void:
 	var p := Profile.new()
 	p.unlock_points = 31
-	p.unlocked = PackedStringArray(["market", "moonbow"])
-	p.free_units = [&"elven_ranger"]
+	p.unlocked = PackedStringArray(["old_comrades", "veteran"])
+	p.works = {&"walls": 2, &"tithe": 1}
 	p.points_earned = 77
 	p.title_points = 4
 	var q: Profile = Profile.from_dict(JSON.parse_string(JSON.stringify(p.to_dict())))
 	assert_eq(q.unlock_points, 31)
-	assert_eq(q.unlocked, PackedStringArray(["market", "moonbow"]))
-	assert_eq(q.free_units, [&"elven_ranger"] as Array[StringName])
+	assert_eq(q.unlocked, PackedStringArray(["old_comrades", "veteran"]))
+	assert_eq(q.works, {&"walls": 2, &"tithe": 1} as Dictionary[StringName, int])
 	assert_eq(q.points_earned, 77)
 	assert_eq(q.title_points, 4)
 
@@ -217,22 +205,25 @@ func test_run_flow_awards_points_when_the_run_ends() -> void:
 		ns.finish_fight(CombatSim.new(setup).run())
 	RunFlow.night_over(ns)
 	assert_true(RunFlow.run.is_over(), "castle at 1 falls")
-	assert_eq(RunFlow.last_points, 8, "run 1 floor")
-	assert_eq(RunFlow.profile.unlock_points, 8)
-	assert_eq(RunFlow.last_free_units.size(), 2)
+	assert_eq(RunFlow.last_points, 15, "run 1 floor")
+	assert_eq(RunFlow.profile.unlock_points, 15)
 	var row: String = DayScreen.points_row(RunFlow.run, RunFlow.last_points, RunFlow.last_free_units, RunFlow.profile)
-	assert_string_contains(row, "+8 Unlock Points")
-	assert_string_contains(row, "join the shop for good")
+	assert_string_contains(row, "+15 Unlock Points")
+	assert_string_contains(row, "Can buy: Old Comrades", "even a lost run 1 buys a relic")
 
 
 func test_unlocks_page_rows() -> void:
 	var page := UnlocksMenu.new()
 	page.profile = Profile.new()
 	page.profile.unlock_points = 10
-	var spy: UnlockData = meta.unlock(&"castle_spy")
-	assert_eq(page.row_label(spy), "Sable Finch · 15 points")
-	assert_string_contains(page.row_help(spy), "Need 5 more points")
-	assert_string_contains(page.text_of(spy), "1-cost")
-	page.profile.unlocked.append("castle_spy")
-	assert_eq(page.row_label(spy), "✓ Sable Finch")
+	var oc: UnlockData = meta.unlock(&"old_comrades")
+	assert_eq(page.row_label(oc), "Old Comrades · 15 points")
+	assert_string_contains(page.row_help(oc), "Need 5 more points")
+	assert_string_contains(page.text_of(oc), "Relic")
+	page.profile.unlocked.append("old_comrades")
+	assert_eq(page.row_label(oc), "✓ Old Comrades")
+	var walls: CastleWorkData = meta.work(&"walls")
+	assert_eq(page.work_label(walls), "Walls 0 / 2 · 40 points")
+	page.profile.works[&"walls"] = 2
+	assert_eq(page.work_label(walls), "✓ Walls 2 / 2")
 	page.free()

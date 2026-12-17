@@ -1,5 +1,6 @@
-## The Unlocks page (GDD §6): spend Unlock Points between runs. One row per unlock with its price;
-## A buys it (no undo: points are only spent here). Bought ones show ✓. Reads and saves the profile.
+## The Unlocks page (GDD §6; the Roll of Arms comes in G3): spend Unlock Points between runs. Castle Works
+## ranks first, then relics and perks, each with its price; A buys (no undo: points are only spent here).
+## Bought ones show ✓. Reads and saves the profile. Your 20 units are never bought.
 ## Controller: up/down pick, A buy, B back. Mouse works too.
 class_name UnlocksMenu
 extends Control
@@ -51,10 +52,6 @@ func row_help(u: UnlockData) -> String:
 ## The real text of a unit, relic or building when it exists, else the unlock's own line.
 func text_of(u: UnlockData) -> String:
 	match u.kind:
-		UnlockData.Kind.UNIT:
-			var unit: UnitData = content.unit_by_id(u.target)
-			if unit != null:
-				return "%d-cost %s. %s" % [unit.cost, unit.title, unit.ability.text if unit.ability != null else ""]
 		UnlockData.Kind.RELIC:
 			var r: RelicData = day_content.relic(u.target)
 			if r != null:
@@ -66,12 +63,8 @@ func _show(at: int) -> void:
 	_menu.rows.clear()
 	_menu.title = "Unlocks · %d points" % profile.unlock_points
 	_menu.footer = "▲ ▼ pick · A buy · B back"
-	if profile.free_units.size() > 0:
-		var names := PackedStringArray()
-		for id: StringName in profile.free_units:
-			var fu: UnitData = content.unit_by_id(id)
-			names.append(fu.display_name if fu != null else String(id))
-		_menu.add_button("✓ Free after run 1: %s" % ", ".join(names), func() -> void: pass, "These joined the shop for good when your first run ended.")
+	for w: CastleWorkData in meta.castle_works:
+		_menu.add_button(work_label(w), _buy_work.bind(w), work_help(w))
 	for i: int in meta.unlocks.size():
 		var u: UnlockData = meta.unlocks[i]
 		_menu.add_button(row_label(u), _buy.bind(u), row_help(u))
@@ -83,15 +76,47 @@ func _show(at: int) -> void:
 	_menu.redraw()
 
 
+## "Walls 1 / 2 · 80 points", or "✓ Walls 2 / 2" when every rank is bought.
+func work_label(w: CastleWorkData) -> String:
+	var rank: int = MetaRules.work_rank(profile, w)
+	if rank >= w.max_rank():
+		return "✓ %s %d / %d" % [w.display_name, rank, w.max_rank()]
+	return "%s %d / %d · %d points" % [w.display_name, rank, w.max_rank(), MetaRules.work_next_price(profile, w)]
+
+
+func work_help(w: CastleWorkData) -> String:
+	var price: int = MetaRules.work_next_price(profile, w)
+	if price == 0:
+		return "Castle Works: %s." % w.text
+	if profile.unlock_points < price:
+		return "Castle Works: %s. Need %d more points." % [w.text, price - profile.unlock_points]
+	return "Castle Works: %s. Press A to buy." % w.text
+
+
+func _buy_work(w: CastleWorkData) -> void:
+	var at: int = _menu.row
+	if MetaRules.buy_work(profile, w):
+		Audio.play("buy")
+		_save_profile()
+	else:
+		Audio.play("ui_error")
+	_show(at)
+
+
+func _save_profile() -> void:
+	if RunFlow.saving:
+		profile.save(RunFlow.profile_path)
+	if RunFlow.profile != null and RunFlow.profile != profile:
+		RunFlow.profile.unlock_points = profile.unlock_points
+		RunFlow.profile.unlocked = profile.unlocked
+		RunFlow.profile.works = profile.works
+
+
 func _buy(u: UnlockData) -> void:
 	var at: int = _menu.row
 	if MetaRules.buy(meta, profile, u):
 		Audio.play("buy")
-		if RunFlow.saving:
-			profile.save(RunFlow.profile_path)
-		if RunFlow.profile != null and RunFlow.profile != profile:
-			RunFlow.profile.unlock_points = profile.unlock_points
-			RunFlow.profile.unlocked = profile.unlocked
+		_save_profile()
 	else:
 		Audio.play("ui_error")
 	_show(at)

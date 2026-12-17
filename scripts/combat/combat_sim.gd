@@ -135,6 +135,11 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 	# Stars first, then all % bonuses in one multiply per stat.
 	health = FixedMath.apply_pm(health, cfg.star_health_pm[s])
 	atk = FixedMath.apply_pm(atk, cfg.star_attack_pm[s])
+	# Then Drill Yard and the partner levers on the base (GDD §8a), before the % bonuses.
+	if p.base_health_pm != 1000:
+		health = FixedMath.apply_pm(health, p.base_health_pm)
+	if p.base_attack_pm != 1000:
+		atk = FixedMath.apply_pm(atk, p.base_attack_pm)
 	var health_bonus: int = p.bonus(Stat.Kind.HEALTH)
 	var as_bonus: int = p.bonus(Stat.Kind.ATTACK_SPEED)
 	var atk_bonus: int = p.bonus(Stat.Kind.ATTACK)

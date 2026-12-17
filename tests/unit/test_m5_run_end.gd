@@ -34,9 +34,9 @@ func test_points_row_names_the_next_unlock() -> void:
 	var r: RunState = _run(p)
 	var row: String = DayScreen.points_row(r, 8, [] as Array[StringName], p)
 	assert_string_contains(row, "+8 Unlock Points (you have 8)")
-	assert_string_contains(row, "7 more for")
+	assert_string_contains(row, "Next: Old Comrades, 15 points")
 	p.unlock_points = 20
-	assert_string_contains(DayScreen.points_row(r, 8, [] as Array[StringName], p), "you can buy")
+	assert_string_contains(DayScreen.points_row(r, 8, [] as Array[StringName], p), "Can buy: Old Comrades")
 
 
 func test_more_shows_difficulty_relics_perk_and_gold_log() -> void:

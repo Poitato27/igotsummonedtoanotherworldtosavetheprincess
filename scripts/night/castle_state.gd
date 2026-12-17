@@ -14,17 +14,18 @@ func _init(p_cfg: EconomyConfig) -> void:
 	castle_health = cfg.castle_health
 
 
-## Castle damage for a lost fight: N + threat of enemies still alive, min 1. Big fight: 2N + threat.
-## (Threat: normal enemy 1, elite 2, boss 4.)
-static func loss_damage(night: int, threat_alive: int, big_fight: bool) -> int:
-	return maxi(1, (2 * night if big_fight else night) + threat_alive)
+## Castle damage for a lost fight: night base + threat of enemies still alive, min 1. Big fight: 2 x base +
+## threat. Night base 1 / 2 / 3 / 4 (cfg.night_base, GDD §3, D106). Threat: normal enemy 1, elite 2, boss 4.
+static func loss_damage(night: int, threat_alive: int, big_fight: bool, c: EconomyConfig = null) -> int:
+	var base: int = c.night_base[clampi(night, 1, 4) - 1] if c != null else night
+	return maxi(1, (2 * base if big_fight else base) + threat_alive)
 
 
 ## After a fight. Returns the castle damage taken.
 func after_fight(r: FightResult, night: int, big_fight: bool) -> int:
 	if r.won():
 		return 0
-	var dmg: int = maxi(1, loss_damage(night, r.threat_alive, big_fight) - damage_less)
+	var dmg: int = maxi(1, loss_damage(night, r.threat_alive, big_fight, cfg) - damage_less)
 	castle_health = maxi(0, castle_health - dmg)
 	return dmg
 

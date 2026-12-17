@@ -1,13 +1,16 @@
 ## GDD §3 gold and §4 shop: odds, copies, rerolls, lock, Level Up, gold rules (D10, D11, D12, D13).
 extends GutTest
 
+## Run 1's company by cost (the 18 starters).
+const NORMAL: PackedInt32Array = [5, 4, 4, 3, 2]
+
 const K = preload("res://tests/fight_test_kit.gd")
 
 
 func test_odds_rows_add_up_to_100() -> void:
 	var cfg: EconomyConfig = K.run1().config
 	for lv: int in range(1, 9):
-		var w: PackedInt32Array = ShopOdds.weights(cfg, lv, cfg.tonight_by_cost)
+		var w: PackedInt32Array = ShopOdds.weights(cfg, lv, NORMAL, NORMAL)
 		var t: int = 0
 		for v: int in w:
 			t += v
@@ -18,7 +21,7 @@ func test_short_tier_shrinks_and_shares_the_rest() -> void:
 	# Level 4 odds 55/30/15/0/0. A 3-cost partner leaves 3 of 4 three-costs: 15 -> 11.25,
 	# and the 3.75 left is shared over 1- and 2-costs in line with 55 : 30.
 	var cfg: EconomyConfig = K.run1().config
-	var w: PackedInt32Array = ShopOdds.weights(cfg, 4, PackedInt32Array([5, 4, 3, 3, 2]))
+	var w: PackedInt32Array = ShopOdds.weights(cfg, 4, PackedInt32Array([5, 4, 3, 3, 2]), NORMAL)
 	assert_eq(w[2], 11250)
 	assert_eq(w[0], 55000 + 2426 + 1)   # floor(3750 x 55 / 85) = 2426, +1 rounding to the biggest tier
 	assert_eq(w[1], 30000 + 1323)
@@ -27,7 +30,7 @@ func test_short_tier_shrinks_and_shares_the_rest() -> void:
 
 func test_full_list_keeps_the_table() -> void:
 	var cfg: EconomyConfig = K.run1().config
-	var w: PackedInt32Array = ShopOdds.weights(cfg, 7, PackedInt32Array([5, 4, 4, 3, 2]))
+	var w: PackedInt32Array = ShopOdds.weights(cfg, 7, PackedInt32Array([5, 4, 4, 3, 2]), NORMAL)
 	assert_eq(w, PackedInt32Array([18000, 27000, 35000, 18000, 2000]))
 
 

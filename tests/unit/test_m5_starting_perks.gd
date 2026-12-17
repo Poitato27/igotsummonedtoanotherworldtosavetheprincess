@@ -36,7 +36,7 @@ func _ids(list: Array[StartingPerkData]) -> Array[StringName]:
 
 
 func test_data() -> void:
-	assert_eq(meta.starting_perks.size(), 8)
+	assert_eq(meta.starting_perks.size(), 7, "Spymaster is cut for 1.0")
 	for p: StartingPerkData in meta.starting_perks:
 		assert_ne(p.display_name, "")
 		assert_lte(p.text.length(), 60, "%s text fits" % p.id)
@@ -65,7 +65,7 @@ func test_which_are_open() -> void:
 	assert_false(_ids(MetaRules.open_starting_perks(meta, p, cs.unit_by_id(&"court_mage"), dcfg, true)).has(&"sworn_shield"), "only for her")
 
 
-func test_full_coffers_fortified_spymaster() -> void:
+func test_full_coffers_fortified() -> void:
 	var base: RunState = _run(&"")
 	var coffers: RunState = _run(&"full_coffers")
 	assert_eq(coffers.gold, base.gold + 15)
@@ -73,12 +73,6 @@ func test_full_coffers_fortified_spymaster() -> void:
 	var fort: RunState = _run(&"fortified")
 	assert_eq(fort.castle_max, base.castle_max + 10)
 	assert_eq(fort.castle_health, base.castle_health + 10)
-	var spy: RunState = _run(&"spymaster_perk")
-	assert_eq(spy.gold, base.gold + 6)
-	var d: DayState = _day(spy, 2, 20)
-	assert_eq(d.scout_price(), 0)
-	assert_true(d.buy("scout"))
-	assert_eq(d.gold_now(), 20, "Scout was free")
 
 
 func test_veteran_start_level() -> void:
@@ -90,33 +84,40 @@ func test_veteran_start_level() -> void:
 		assert_eq(vet.start_level(), base.start_level() + (1 if n <= 2 else 0), "night %d" % n)
 
 
-func test_tactician_level_up_costs_3() -> void:
+func test_tactician_level_up_costs_half() -> void:
 	var r: RunState = _run(&"tactician")
 	r.night = 2
 	var o: NightOptions = r.night_options()
 	o.start_gold = 30
 	var ns := NightState.new(cs, o)
-	assert_eq(ns.level_up_price(), 3)
+	assert_eq(ns.level(), 4)
+	assert_eq(ns.level_up_price(), 4, "2 x level 4 = 8, half = 4")
 	var g: int = ns.gold
 	assert_true(ns.level_up())
-	assert_eq(ns.gold, g - 3)
+	assert_eq(ns.gold, g - 4)
 
 
-func test_master_builder_halves_first_building() -> void:
+func test_master_builder_halves_first_two_building_levels() -> void:
 	var r: RunState = _run(&"master_builder")
-	var d: DayState = _day(r, 2, 50)
+	var d: DayState = _day(r, 2, 80)
 	var full: int = dc.building(&"treasury").price_for(1)
+	var bar: int = dc.building(&"barracks").price_for(1)
+	var chap: int = dc.building(&"chapel").price_for(1)
 	assert_true(d.buy("b:treasury"))
-	assert_eq(d.gold_now(), 50 - (full >> 1), "first level half price")
+	assert_eq(d.gold_now(), 80 - (full >> 1), "first level half price")
 	assert_true(d.buy("b:barracks"))
-	assert_eq(d.gold_now(), 50 - (full >> 1) - dc.building(&"barracks").price_for(1), "second one full")
+	assert_eq(d.gold_now(), 80 - (full >> 1) - (bar >> 1), "second level half price too")
+	assert_true(d.buy("b:chapel"))
+	assert_eq(d.gold_now(), 80 - (full >> 1) - (bar >> 1) - chap, "third one full")
+	d.undo("b:chapel")
 	d.undo("b:barracks")
 	d.undo("b:treasury")
-	assert_eq(d.gold_now(), 50)
+	assert_eq(d.gold_now(), 80)
 	r.buildings[&"chapel"] = 1
+	r.buildings[&"barracks"] = 1
 	var d2: DayState = _day(r, 2, 50)
 	assert_true(d2.buy("b:treasury"), str(d2.row_info("b:treasury")))
-	assert_eq(d2.gold_now(), 50 - full, "only the run's first building level")
+	assert_eq(d2.gold_now(), 50 - full, "only the run's first 2 building levels")
 
 
 func test_collector_shows_4_relics() -> void:
@@ -128,7 +129,7 @@ func test_collector_shows_4_relics() -> void:
 	assert_eq(base.relic_choices.size(), 3)
 
 
-func test_sworn_shield_partner_2_star_from_night_2() -> void:
+func test_sworn_shield_partner_2_star_one_night_earlier() -> void:
 	var r: RunState = _run(&"sworn_shield")
 	r.night = 2
 	var ns := NightState.new(cs, r.night_options())

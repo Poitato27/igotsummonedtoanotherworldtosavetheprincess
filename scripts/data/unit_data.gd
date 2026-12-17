@@ -32,8 +32,16 @@ enum Role { MELEE, KNIGHT, ARCHER, MAGE, ROGUE, CLERIC }
 ## Data check: every character is an adult (romance options 21+).
 @export var age: int = 0
 
-@export_group("Unlocks (GDD §6)")
-## Not in the shop until the profile has it (Unlock Points, or free after run 1). Run 1's 18 are false.
+@export_group("Partner fairness levers (GDD §7, D100)")
+## Each changes only her as partner. Lever 1: health per mille (1000 = normal, steps of 50, 800-1400).
+@export_range(800, 1400, 50) var partner_health_pm: int = 1000
+## Lever 2: attack per mille (900-1150), only if lever 1 hits an end.
+@export_range(900, 1150, 50) var partner_attack_pm: int = 1000
+## Lever 3: the night she turns 2★ as partner (2-4; Sworn Shield: one night earlier).
+@export_range(2, 4) var partner_2star_night: int = 3
+
+@export_group("Old (M5)")
+## Unused since GDD v1.9 (no unit unlocks). Kept so old .tres files load.
 @export var needs_unlock: bool = false
 
 

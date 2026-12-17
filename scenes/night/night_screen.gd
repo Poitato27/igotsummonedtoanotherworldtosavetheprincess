@@ -1118,8 +1118,6 @@ func _night_card_text() -> String:
 	var lines: PackedStringArray = PackedStringArray(["NIGHT %d" % state.night, ""])
 	if state.night_effect != null:
 		lines.append("%s: %s" % [state.night_effect.display_name, state.night_effect.buff_text])
-		if state.opts.run_number >= 3:
-			lines.append(state.night_effect.nerf_text)
 	lines.append("Enemies: %s. %s" % [state.enemy_type.display_name, state.enemy_type.rule_text])
 	if state.partner != null:
 		lines.append("Your partner: %s ♥%s" % [state.partner.display_name, "" if state.opts.perk_name == "" else " · " + state.opts.perk_name])
@@ -1310,7 +1308,7 @@ func _fight_side_text() -> String:
 				mine += 1
 			else:
 				threat += u.threat
-	return "Your units: %d\nEnemies left: %d\nLose = −%d castle health if this ends now" % [mine, sim.units.filter(func(u: CombatUnit) -> bool: return u.alive and u.side == CombatUnit.Team.ENEMY).size(), maxi(1, CastleState.loss_damage(state.night, threat, state.is_big_fight()) - state.castle.damage_less)]
+	return "Your units: %d\nEnemies left: %d\nLose = −%d castle health if this ends now" % [mine, sim.units.filter(func(u: CombatUnit) -> bool: return u.alive and u.side == CombatUnit.Team.ENEMY).size(), maxi(1, CastleState.loss_damage(state.night, threat, state.is_big_fight(), state.cfg) - state.castle.damage_less)]
 
 
 func _night_end_banner() -> String:

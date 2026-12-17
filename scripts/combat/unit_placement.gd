@@ -12,6 +12,9 @@ var start_mana: int = 0
 ## % bonuses from things that are not units (Night Effect, Midnight Bonus, relics), per mille,
 ## indexed by Stat.Kind. Already cut to the buff limit by the night. Empty = none.
 var bonus_pm: PackedInt32Array = PackedInt32Array()
+## Base health and attack per mille, after stars and before % bonuses (Drill Yard, partner levers; GDD §8a).
+var base_health_pm: int = 1000
+var base_attack_pm: int = 1000
 ## Last Stand-style guard (partner perk): once a fight, under `guard_below_pm` health, take
 ## `guard_cut_pm` less damage for `guard_ticks`. 0 = none.
 var guard_below_pm: int = 0

@@ -9,43 +9,25 @@ func test_tonights_units_run1_is_17_with_a_partner() -> void:
 	for p: UnitData in K.run1().romance_options():
 		var ns: NightState = K.night(0, 5, p.id)
 		assert_eq(ns.tonight.size(), 17, String(p.id))
-		var want := PackedInt32Array(ns.cfg.tonight_by_cost)
+		var want := TonightsUnits.counts_by_cost(K.run1().units)
 		want[p.cost - 1] -= 1
 		assert_eq(ns.tonight_counts, want, "her slot comes out of her cost tier")
+		assert_eq(ns.company_counts, TonightsUnits.counts_by_cost(K.run1().units))
 		assert_false(ns.tonight.has(p))
 
 
-func test_guarantees_hold_on_small_unlock_sets() -> void:
-	# With more units than slots the guarantees matter. Use a doubled roster (ids made unique).
+func test_night_effects_only_for_traits_with_4_units() -> void:
 	var cs: ContentSet = K.run1()
-	var cfg: EconomyConfig = cs.config
-	var pool: Array[UnitData] = []
-	for u: UnitData in cs.units:
-		pool.append(u)
-		var twin: UnitData = u.duplicate()
-		twin.id = StringName(String(u.id) + "_b")
-		twin.romance_no = 0
-		pool.append(twin)
-	for p: UnitData in cs.romance_options():
-		for i: int in 200:
-			var rng := Pcg32.new(i, 1)
-			var list: Array[UnitData] = TonightsUnits.pick(cfg, pool, p, &"knight", rng)
-			assert_eq(list.size(), 17)
-			var h3: int = 0
-			var h3_cheap: int = 0
-			var kn: int = 0
-			var kn_cheap: int = 0
-			for u: UnitData in list:
-				if u.has_trait(p.heart3_trait.id):
-					h3 += 1
-					h3_cheap += 1 if u.cost <= 2 else 0
-				if u.has_trait(&"knight"):
-					kn += 1
-					kn_cheap += 1 if u.cost <= 2 else 0
-			assert_true(h3 >= 3 and h3_cheap >= 1, "%s: Heart 3 trait guarantee (roll %d)" % [p.id, i])
-			assert_true(kn >= 3 and kn_cheap >= 2, "%s: buffed trait guarantee (roll %d)" % [p.id, i])
-			if h3 < 3 or kn < 3:
-				return
+	var counts: Dictionary[StringName, int] = TonightsUnits.trait_units(cs.company())
+	for e: NightEffectData in cs.night_effects:
+		var o := NightOptions.setup(1)
+		o.unlocked_units = PackedStringArray(["elven_ranger", "elven_druid"])
+		var legal: bool = NightState.legal_night_effects(cs, o, null).has(e)
+		assert_eq(legal, counts.get(e.buff_trait, 0) >= 4, "%s rolls only with 4+ units" % e.id)
+	# 6 can roll in 1.0: no Elven Moon (2 Elven units), no Fog (Rogue is cut).
+	var o2 := NightOptions.setup(1)
+	o2.unlocked_units = PackedStringArray(["elven_ranger", "elven_druid"])
+	assert_eq(NightState.legal_night_effects(cs, o2, null).size(), 6)
 
 
 func test_waves_big_fight_and_mid_elite() -> void:
@@ -111,7 +93,6 @@ func test_rolled_night_effects_are_legal() -> void:
 			if e == null:
 				continue
 			assert_true(active.has(e.buff_trait), "buffed trait is active")
-			assert_false(p.has_trait(e.nerf_trait), "never nerfs the partner's traits")
 
 
 func test_enemy_type_never_counters_the_buff() -> void:
@@ -124,27 +105,14 @@ func test_enemy_type_never_counters_the_buff() -> void:
 		assert_false(ns.enemy_type.counter_tags.has(&"archer"), "Archer buff: no Raiders or Ambushers")
 
 
-func test_night_effect_stat_buff_and_count_buff() -> void:
+func test_every_night_effect_is_plus_1_trait() -> void:
 	var ns: NightState = K.night(1, 3, &"knight_commander", &"iron_rain")
-	var p: UnitPlacement = ns.placements()[0]
-	assert_eq(p.bonus(Stat.Kind.ARMOR), 150, "Iron Rain: Knights +15% armor")
+	assert_eq(ns.buffs.trait_count.get(&"knight", 0), 1, "Iron Rain: +1 Knight")
+	assert_true(ns.placements()[0].bonus_pm.is_empty() or ns.placements()[0].bonus(Stat.Kind.ARMOR) == 0, "no % buffs")
 	var ns2: NightState = K.night(2, 3, &"royal_physician", &"holy_night")
 	assert_eq(ns2.buffs.trait_count.get(&"cleric", 0), 1, "Holy Night: +1 Cleric")
 	assert_eq(ns2.make_setup(false).trait_bonus.get(&"cleric", 0), 1)
 	assert_false(ns2.buffs.add_trait_count(&"cleric", "test"), "Already +1 tonight")
-
-
-func test_no_nerfs_on_runs_1_and_2() -> void:
-	var ns: NightState = K.night(1, 3, &"court_mage", &"iron_rain")
-	ns.opts.run_number = 2
-	var p: UnitPlacement = ns.placements()[0]
-	assert_eq(p.bonus(Stat.Kind.BURN), 0, "Iron Rain's Flame nerf is off on run 2")
-	var o := NightOptions.setup(1)
-	o.run_number = 3
-	o.partner = &"court_mage"
-	o.night_effect = &"iron_rain"
-	var ns3 := NightState.new(K.run1(), o)
-	assert_eq(ns3.placements()[0].bonus(Stat.Kind.BURN), -150, "run 3: -15% burn")
 
 
 func test_buff_limit_cuts_at_30_percent_then_nerfs() -> void:

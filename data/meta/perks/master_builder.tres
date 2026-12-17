@@ -6,9 +6,9 @@
 script = ExtResource("1_sp")
 id = &"master_builder"
 display_name = "Master Builder"
-text = "Your first building level costs half"
+text = "Your first 2 building levels cost half"
 kind = 5
-value = 0
+value = 2
 value2 = 0
 free = false
 needs_level_up = false

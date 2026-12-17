@@ -274,7 +274,8 @@ func test_every_combo_fits_1280x800() -> void:
 
 func test_every_real_model_follows_the_contract() -> void:
 	var all: Array[UnitData] = cs.units.duplicate()
-	all.append_array(cs.unlock_units)
+	all.append_array(cs.recruits)
+	all.append_array(cs.cut_units)
 	for u: UnitData in all:
 		var path: String = UnitModel.MODEL_DIR % [String(u.id), String(u.id)]
 		assert_true(ResourceLoader.exists(path), "model file for %s" % u.id)

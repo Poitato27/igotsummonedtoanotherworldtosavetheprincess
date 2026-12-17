@@ -13,12 +13,12 @@ func _all_ids() -> PackedStringArray:
 	return out
 
 
-func test_unlock_units_match_the_roster() -> void:
-	assert_eq(cs.unlock_units.size(), 10)
+func test_written_units_match_the_roster() -> void:
+	assert_eq(cs.recruits.size(), 2, "Lirael and Thalia")
+	assert_eq(cs.cut_units.size(), 8, "8 written units off for 1.0")
 	var by_cost: PackedInt32Array = PackedInt32Array([0, 0, 0, 0, 0])
-	for u: UnitData in cs.unlock_units:
-		assert_true(IDS.has(u.id), "%s is a planned unlock" % u.id)
-		assert_true(u.needs_unlock)
+	for u: UnitData in cs.recruits + cs.cut_units:
+		assert_true(IDS.has(u.id), "%s is a written extra unit" % u.id)
 		assert_false(cs.units.has(u), "not a starter")
 		var r: Dictionary = WritingTable.find("roster.csv", "id", String(u.id))
 		assert_eq(u.display_name, String(r["name"]), "%s name" % u.id)
@@ -29,33 +29,27 @@ func test_unlock_units_match_the_roster() -> void:
 		assert_eq(u.classes.map(func(t: TraitData) -> String: return t.display_name), Array(String(r["classes"]).split(";")))
 		assert_lte(u.ability.text.length(), 90)
 		by_cost[u.cost - 1] += 1
-	assert_eq(by_cost, PackedInt32Array([3, 3, 2, 1, 1]), "GDD unit table: 3/3/2/1/1 (incl. the 2 free)")
+	assert_eq(by_cost, PackedInt32Array([3, 3, 2, 1, 1]))
+	for u: UnitData in cs.cut_units:
+		assert_false(u.has_trait(&"rogue") and cs.recruits.has(u), "every Rogue unit is cut")
+	for u: UnitData in cs.company():
+		assert_false(u.has_trait(&"rogue"), "Rogue is not in play in 1.0 (%s)" % u.id)
 
 
-func test_unlocked_units_join_the_shop_only_when_unlocked() -> void:
+func test_recruits_join_the_shop_from_run_2() -> void:
 	assert_eq(cs.pool(PackedStringArray()).size(), 18)
-	assert_eq(cs.pool(PackedStringArray(["moonbow"])).size(), 19)
+	assert_eq(cs.pool(PackedStringArray(["elven_ranger", "elven_druid"])).size(), 20)
+	assert_eq(cs.pool(PackedStringArray(["moonbow"])).size(), 18, "cut units never join")
 	var off: Dictionary = TonightsUnits.active_traits(cs.pool(PackedStringArray()))
 	assert_false(off.has(&"elven") or off.has(&"rogue"), "run 1: no Elven, no Rogue")
-	var on: Dictionary = TonightsUnits.active_traits(cs.pool(_all_ids()))
-	assert_true(on.has(&"elven") and on.has(&"rogue"), "all unlocked: both turn on")
-	# Over a few nights with everything unlocked, some unlocked units show up tonight.
-	var seen: int = 0
-	for s: int in 10:
-		var o := NightOptions.new()
-		o.run_seed = 100 + s
-		o.night = 2
-		o.unlocked_units = _all_ids()
-		var ns := NightState.new(cs, o)
-		for u: UnitData in ns.tonight:
-			if IDS.has(u.id):
-				seen += 1
-	assert_gt(seen, 0, "unlocked units are in tonight's units")
-	var plain := NightOptions.new()
-	plain.run_seed = 100
-	plain.night = 2
-	for u: UnitData in NightState.new(cs, plain).tonight:
-		assert_false(IDS.has(u.id), "locked units never show")
+	var o := NightOptions.new()
+	o.run_seed = 100
+	o.night = 2
+	o.unlocked_units = PackedStringArray(["elven_ranger", "elven_druid"])
+	var ns := NightState.new(cs, o)
+	assert_eq(ns.tonight.size(), 19, "all 20 but the partner")
+	for u: UnitData in ns.tonight:
+		assert_false(cs.cut_units.has(u), "cut units never show")
 
 
 func _setup(mine: Array[UnitPlacement], foes: Array[UnitPlacement]) -> FightSetup:
@@ -118,22 +112,3 @@ func test_dodge_and_crit_change_damage() -> void:
 	assert_lt(taken_with, taken_without, "Elven 4 (25%) dodges attacks")
 
 
-func test_tonights_traits() -> void:
-	var cs: ContentSet = load("res://data/run1_content.tres")
-	var isolde: UnitData = cs.unit_by_id(&"knight_commander")
-	var rng := Pcg32.new(5, 1)
-	assert_true(TonightsUnits.tonight_trait_set(cs.config, cs.units, isolde, &"", rng).is_empty(), "18 starters: all traits, no draw")
-	var all: Array[UnitData] = cs.pool(PackedStringArray(cs.unlock_units.map(func(u: UnitData) -> String: return String(u.id))))
-	for seed: int in range(1, 30):
-		var kept: Dictionary[StringName, bool] = TonightsUnits.tonight_trait_set(cs.config, all, isolde, &"mage", Pcg32.new(seed, 1))
-		assert_eq(kept.size(), cs.config.tonight_traits)
-		for t: TraitData in isolde.traits():
-			assert_true(kept.has(t.id), "partner trait kept")
-		assert_true(kept.has(&"mage"), "buffed trait kept")
-		var o := NightOptions.new()
-		o.run_seed = seed
-		o.night = 2
-		o.run_number = 3
-		o.unlocked_units = PackedStringArray(cs.unlock_units.map(func(u: UnitData) -> String: return String(u.id)))
-		var ns := NightState.new(cs, o)
-		assert_eq(ns.tonight.size(), 17, "still 17 units tonight")

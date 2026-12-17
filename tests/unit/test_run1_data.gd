@@ -56,15 +56,13 @@ func test_abilities_use_only_shared_effects_and_short_text() -> void:
 			assert_ne(e.kind, EffectData.Kind.SUMMON, "SUMMON is not built yet")
 
 
-func test_each_trait_is_buffed_once_and_nerfed_once() -> void:
+func test_each_trait_is_buffed_by_exactly_one_night_effect() -> void:
 	var buffed: Dictionary[StringName, int] = {}
-	var nerfed: Dictionary[StringName, int] = {}
 	for e: NightEffectData in K.run1().night_effects:
 		buffed[e.buff_trait] = buffed.get(e.buff_trait, 0) + 1
-		nerfed[e.nerf_trait] = nerfed.get(e.nerf_trait, 0) + 1
+		assert_true(e.buff_text.begins_with("+1 "), "%s is \"+1 [trait]\"" % e.id)
 	for t: TraitData in K.run1().traits:
 		assert_eq(buffed.get(t.id, 0), 1, "%s buffed once" % t.id)
-		assert_eq(nerfed.get(t.id, 0), 1, "%s nerfed once" % t.id)
 
 
 func test_every_partner_has_4_legal_night_effects() -> void:
@@ -102,7 +100,7 @@ func test_player_facing_text_has_no_banned_words() -> void:
 	for e: EnemyTypeData in cs.enemy_types:
 		texts.append_array([e.display_name, e.style, e.rule_text])
 	for e: NightEffectData in cs.night_effects:
-		texts.append_array([e.display_name, e.flavor, e.buff_text, e.nerf_text])
+		texts.append_array([e.display_name, e.flavor, e.buff_text])
 	for m: MidnightBonusData in cs.midnight_bonuses:
 		texts.append(m.card_text)
 	for o: int in 3:

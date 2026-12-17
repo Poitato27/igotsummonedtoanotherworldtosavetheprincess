@@ -24,36 +24,42 @@ func _run(level: int, easy: bool = false, run_number: int = 4) -> RunState:
 func test_castle_health() -> void:
 	assert_eq(_run(0).castle_max, 40)
 	assert_eq(_run(1).castle_max, 40)
-	assert_eq(_run(2).castle_max, 35)
-	assert_eq(_run(2).castle_health, 35)
-	assert_eq(_run(5).castle_max, 35, "levels keep the rules below them")
+	assert_eq(_run(2).castle_max, 25, "Level 2: -15 from your max")
+	assert_eq(_run(2).castle_health, 25)
+	assert_eq(_run(5).castle_max, 25, "levels keep the rules below them")
+	# Level 2 takes 15 off your real max, so Walls still count.
+	var p := Profile.new()
+	p.runs_started = 3
+	var w: RunState = RunState.start(cs, dc, p, &"knight_commander", 4242)
+	w.set_castle_works(meta, MetaRules.all_works(meta))
+	MetaRules.set_difficulty(meta, w, 2, false)
+	assert_eq(w.castle_max, 40 + 10 - 15)
 	assert_eq(_run(3, true).castle_max, 60, "Easy")
 	assert_eq(_run(3, true).difficulty, 0, "Easy can't mix with levels")
 	# Fortified on top.
 	var r: RunState = _run(2)
 	r.set_starting_perk(meta.starting_perk(&"fortified"))
-	assert_eq(r.castle_max, 45)
+	assert_eq(r.castle_max, 35)
 
 
 func test_night_rules_by_level() -> void:
 	var o0: NightOptions = _run(0).night_options()
 	assert_eq(o0.difficulty_pm, 1000)
 	assert_eq(o0.enemy_health_pm, 0)
-	assert_eq(o0.nerf_pm, 0)
+	assert_eq(o0.reroll_price, 0)
 	var o1: NightOptions = _run(1).night_options()
-	assert_eq(o1.difficulty_pm, 1100)
-	assert_eq(o1.enemy_health_pm, 0)
+	assert_eq(o1.difficulty_pm, 1100, "night 1: x1.1")
+	var r1: RunState = _run(1)
+	r1.night = 2
+	assert_eq(r1.night_options().difficulty_pm, 1150, "nights 2-3: x1.15")
 	var o3: NightOptions = _run(3).night_options()
-	assert_eq(o3.enemy_health_pm, 100)
-	assert_eq(o3.nerf_pm, 0)
+	assert_eq(o3.reroll_price, 3, "Level 3: Reroll 3")
+	assert_eq(o3.enemy_health_pm, 0)
 	var o4: NightOptions = _run(4).night_options()
-	assert_eq(o4.nerf_pm, -200)
-	assert_eq(o4.difficulty_pm, 1100)
+	assert_eq(o4.difficulty_pm, 1232, "Level 4: x1.12 on top of x1.1")
 	var o5: NightOptions = _run(5).night_options()
-	if "final_retry" in o5:
-		assert_false(o5.get("final_retry"), "no retry on the final boss")
-	else:
-		pass_test("final boss retry comes with M4")
+	assert_false(o5.final_retry, "no retry on the final boss")
+	assert_eq(o5.enemy_health_pm, 50, "Level 5: enemy health +5%")
 
 
 func test_level_1_makes_enemies_stronger() -> void:
@@ -73,8 +79,8 @@ func test_level_1_makes_enemies_stronger() -> void:
 	assert_gt(c1, c0, "bigger budget")
 
 
-func test_level_3_enemy_health() -> void:
-	var r: RunState = _run(3)
+func test_level_5_enemy_health() -> void:
+	var r: RunState = _run(5)
 	r.night = 2
 	var ns := NightState.new(cs, r.night_options())
 	var setup: FightSetup = ns.ready_up()
@@ -85,22 +91,13 @@ func test_level_3_enemy_health() -> void:
 	var sim_b := CombatSim.new(setup)
 	var a: CombatUnit = sim_a.units.filter(func(u: CombatUnit) -> bool: return u.side == CombatUnit.Team.ENEMY)[0]
 	var b: CombatUnit = sim_b.units.filter(func(u: CombatUnit) -> bool: return u.side == CombatUnit.Team.ENEMY)[0]
-	assert_eq(a.max_hp, FixedMath.apply_pm(b.max_hp, 1100), "+10%")
+	assert_eq(a.max_hp, FixedMath.apply_pm(b.max_hp, 1050), "+5%")
 
 
-func test_level_4_nerf() -> void:
-	var o: NightOptions = _run(4).night_options()
-	o.night = 2
-	o.run_number = 4
-	o.night_effect = cs.night_effects[0].id
-	var ns := NightState.new(cs, o)
-	var nt: TraitData = cs.trait_by_id(ns.night_effect.nerf_trait)
-	var u: UnitData = null
-	for x: UnitData in cs.units:
-		if x.has_trait(nt.id):
-			u = x
-			break
-	assert_eq(ns.buffs.unit_bonus(u, 999)[nt.main_stat], -200)
+func test_level_2_heal_costs_more() -> void:
+	var r: RunState = _run(2)
+	assert_eq(r.heal_prices(), PackedInt32Array([7, 10]))
+	assert_eq(_run(1).heal_prices(), PackedInt32Array([5, 8]))
 
 
 func test_what_is_open() -> void:
@@ -159,4 +156,4 @@ func test_menu_help_lines() -> void:
 func test_full_run_sim_takes_a_level() -> void:
 	var r: Dictionary = RunSim.play_full_run(cs, dc, Bot.Kind.B2, 31, 3, 0, &"", 0, 5)
 	assert_gt(int(r["nights"]), 0)
-	assert_lte(int(r["castle"]), 35, "level 5 starts at 35 castle health")
+	assert_lte(int(r["castle"]), 25, "level 5 starts at 25 castle health")

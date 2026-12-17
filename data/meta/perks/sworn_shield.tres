@@ -6,9 +6,9 @@
 script = ExtResource("1_sp")
 id = &"sworn_shield"
 display_name = "Sworn Shield"
-text = "Your partner is 2★ from night 2"
+text = "Your partner is 2★ one night earlier"
 kind = 7
-value = 2
+value = 1
 value2 = 0
 free = false
 needs_level_up = false

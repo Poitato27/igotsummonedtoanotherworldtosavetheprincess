@@ -1,0 +1,1001 @@
+seed,bot,trait,difficulty,cfg,partner,won_run,castle,nights,fights_won,fights_lost,reroll_gold,level_ups,wins,plan,relics,bosses_beaten,bosses_fought,retries,gold_end,max_hit_pm,perk,close_wins,n24_wins,timeouts,coffers_max,castle_max,coffers,castle_after
+1,B2,,1000,,wildfire_scout,0,0,3,14,6,0,4,111111|1011000|1111100,smart,battle_standard whetstones,0,1,0,13,350,,6,8,0,0,40,0 0 0,1000 125 0
+5,B2,,1000,,court_mage,1,22,4,26,3,0,5,111011|1111110|1111111|111111101,smart,battle_standard war_drums whetstones,1,3,1,38,375,,15,19,0,0,40,0 0 0 0,900 675 800 550
+9,B2,,1000,,wildfire_scout,1,23,4,26,2,0,4,111111|1111111|1111110|11111101,smart,whetstones mana_crystals war_drums,2,2,0,26,325,,8,18,0,0,40,0 0 0 0,1000 1000 675 575
+13,B2,,1000,,knight_commander,0,0,4,21,6,0,3,101111|1111111|1111111|1010000,smart,battle_standard war_drums mana_crystals,1,1,0,12,275,,10,14,0,0,40,0 0 0 0,925 1000 1000 0
+17,B2,,1000,,gate_warden,1,37,4,24,4,0,4,100010|1111111|1111111|11111111,smart,battle_standard whetstones old_comrades,2,2,0,34,200,,10,19,0,0,40,0 0 0 0,400 675 800 925
+21,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones old_comrades battle_standard,2,2,0,21,0,,10,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+25,B2,,1000,,royal_physician,1,37,4,26,2,0,5,111111|1111100|1111111|11111111,smart,war_drums battle_standard whetstones,1,2,0,24,175,,17,18,0,0,40,0 0 0 0,1000 675 800 925
+29,B2,,1000,,gate_warden,0,0,2,4,9,0,3,001101|0010000,smart,mana_crystals,0,1,0,11,300,,1,1,0,0,40,0 0,725 0
+33,B2,,1000,,wildfire_scout,0,0,4,11,12,0,4,000011|1101101|1100110|000,smart,battle_standard whetstones mana_crystals,1,1,0,14,275,,6,8,0,0,40,0 0 0 0,550 575 300 0
+37,B2,,1000,,knight_commander,1,37,4,24,4,0,4,101010|1111111|1111011|11111111,smart,battle_standard war_drums old_comrades,2,2,0,33,125,,17,18,1,0,40,0 0 0 0,650 775 800 925
+41,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,battle_standard mana_crystals whetstones,2,2,0,30,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+45,B2,,1000,,knight_commander,1,23,4,26,3,0,5,111111|1110110|1111111|111111101,smart,whetstones war_drums mana_crystals,1,3,1,31,400,,12,18,0,0,40,0 0 0 0,1000 575 850 575
+49,B2,,1000,,knight_commander,1,11,4,25,4,0,3,111111|1110110|1111111|111111001,smart,battle_standard war_drums whetstones,1,3,1,42,475,,8,17,0,0,40,0 0 0 0,1000 600 875 275
+53,B2,,1000,,winter_duchess,1,21,4,26,3,0,5,111111|1111100|1111111|111111101,smart,whetstones mana_crystals war_drums,1,3,1,43,475,,9,18,0,0,40,0 0 0 0,1000 600 875 525
+57,B2,,1000,,court_mage,0,0,4,13,11,0,3,000000|1111110|1111111|0000,smart,battle_standard whetstones old_comrades,0,1,0,15,275,,9,12,0,0,40,0 0 0 0,25 175 450 0
+61,B2,,1000,,wildfire_scout,0,0,4,15,10,0,4,101000|1111111|1110110|10000,smart,war_drums old_comrades battle_standard,1,1,0,19,325,,9,12,0,0,40,0 0 0 0,450 725 400 0
+65,B2,,1000,,royal_physician,1,19,4,23,6,0,6,110001|1110110|1111111|111111101,smart,war_drums battle_standard whetstones,1,3,1,26,400,,16,18,1,0,40,0 0 0 0,775 475 750 475
+69,B2,,1000,,merc_captain,1,39,4,23,5,0,2,000011|1111111|1111101|11111111,smart,battle_standard mana_crystals fletchers_guild,2,2,0,33,150,,16,18,2,0,40,0 0 0 0,775 900 850 975
+73,B2,,1000,,flame_spellblade,0,0,4,25,4,0,4,111111|1111111|1111111|111011000,smart,battle_standard war_drums whetstones,1,3,1,26,525,,12,17,0,0,40,0 0 0 0,1000 1000 1000 0
+77,B2,,1000,,flame_spellblade,0,0,4,18,10,0,4,111111|0000001|1111111|11001100,smart,old_comrades battle_standard war_drums,1,2,0,9,450,,7,10,0,0,40,0 0 0 0,1000 125 400 0
+81,B2,,1000,,knight_commander,1,29,4,23,5,0,5,111111|0100111|1111011|11110111,smart,war_drums battle_standard old_comrades,2,2,0,33,175,,13,14,2,0,40,0 0 0 0,1000 600 775 725
+85,B2,,1000,,flame_spellblade,1,40,4,27,1,0,4,101111|1111111|1111111|11111111,smart,mana_crystals old_comrades whetstones,2,2,0,25,75,,12,19,0,0,40,0 0 0 0,925 1000 1000 1000
+89,B2,,1000,,flame_spellblade,0,0,4,19,9,0,4,111111|1000000|0111011|11111110,smart,battle_standard old_comrades fletchers_guild,0,2,0,15,375,,11,12,0,0,40,0 0 0 0,1000 25 25 0
+93,B2,,1000,,flame_spellblade,0,0,3,11,9,0,3,111000|1000111|1111000,smart,battle_standard old_comrades,1,1,0,24,375,,4,7,0,0,40,0 0 0,550 375 0
+97,B2,,1000,,flame_spellblade,1,16,4,26,3,0,4,111111|1111111|1111110|111011101,smart,whetstones war_drums battle_standard,2,3,1,37,300,,11,18,1,0,40,0 0 0 0,1000 1000 750 400
+101,B2,,1000,,royal_physician,1,7,4,26,3,0,5,111111|1111111|1111111|111100101,smart,mana_crystals battle_standard whetstones,2,3,1,43,400,,15,17,0,0,40,0 0 0 0,1000 1000 1000 175
+105,B2,,1000,,gate_warden,1,29,4,25,3,0,2,111111|0111101|1111111|11110111,smart,whetstones mana_crystals war_drums,2,2,0,34,200,,4,16,0,0,40,0 0 0 0,1000 675 800 725
+109,B2,,1000,,winter_duchess,0,0,4,22,8,0,4,111000|1110111|1111111|1110111000,smart,battle_standard old_comrades whetstones,1,4,2,32,425,,8,17,0,0,40,0 0 0 0,600 775 900 0
+113,B2,,1000,,court_mage,1,11,4,23,5,0,5,111111|1111010|1111111|11110001,smart,whetstones war_drums mana_crystals,1,2,0,26,250,,8,15,0,0,40,0 0 0 0,1000 550 825 275
+117,B2,,1000,,flame_spellblade,1,30,4,25,3,0,4,111111|1110110|1111111|11111101,smart,battle_standard war_drums whetstones,1,2,0,39,225,,11,17,1,0,40,0 0 0 0,1000 650 775 750
+121,B2,,1000,,gate_warden,0,0,4,14,11,0,3,000000|1111111|1111101|10000,smart,old_comrades battle_standard whetstones,1,1,0,15,250,,10,12,1,0,40,0 0 0 0,150 425 600 0
+125,B2,,1000,,gate_warden,0,0,4,19,7,0,5,111111|0111111|1111100|100100,smart,old_comrades battle_standard war_drums,1,1,0,19,300,,10,12,2,0,40,0 0 0 0,1000 850 575 0
+129,B2,,1000,,wildfire_scout,0,0,3,10,8,0,3,101100|1111110|10000,smart,war_drums battle_standard,0,1,0,9,275,,6,7,0,0,40,0 0 0,650 525 0
+133,B2,,1000,,royal_physician,1,40,4,25,3,0,3,111000|1111111|1111111|11111111,smart,mana_crystals whetstones battle_standard,2,2,0,40,250,,16,19,1,0,40,0 0 0 0,600 875 1000 1000
+137,B2,,1000,,knight_commander,1,9,4,21,8,0,5,100010|1011110|1111111|111111001,smart,old_comrades battle_standard whetstones,1,3,1,36,500,,17,17,3,0,40,0 0 0 0,625 300 575 225
+141,B2,,1000,,wildfire_scout,0,0,2,8,5,0,3,111111|0110000,smart,whetstones,0,1,0,14,325,,1,2,0,0,40,0 0,1000 0
+145,B2,,1000,,flame_spellblade,0,0,4,23,6,0,4,111111|1101000|1111111|111111100,smart,whetstones battle_standard war_drums,0,3,1,18,400,,13,16,0,0,40,0 0 0 0,1000 125 400 0
+149,B2,,1000,,merc_captain,1,40,4,27,1,0,3,111111|1111011|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,39,75,,14,18,1,0,40,0 0 0 0,1000 925 1000 1000
+153,B2,,1000,,court_mage,1,29,4,21,7,0,2,001000|1111111|1111111|10101111,smart,whetstones old_comrades mana_crystals,2,2,0,27,225,,12,17,2,0,40,0 0 0 0,325 600 875 725
+157,B2,,1000,,winter_duchess,1,30,4,21,7,0,5,000000|1110111|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,26,200,,8,18,0,0,40,0 0 0 0,200 350 625 750
+161,B2,,1000,,royal_physician,1,25,4,26,2,0,4,111111|1111111|1111111|11110101,smart,whetstones battle_standard fletchers_guild,2,2,0,24,225,,13,17,1,0,40,0 0 0 0,1000 1000 1000 625
+165,B2,,1000,,winter_duchess,1,33,4,27,1,0,4,111111|1111111|1111111|11111011,smart,old_comrades mana_crystals battle_standard,2,2,0,33,175,,10,18,0,0,40,0 0 0 0,1000 1000 1000 825
+169,B2,,1000,,court_mage,0,0,4,15,12,0,4,000000|1111111|1111000|1111000,smart,mana_crystals whetstones battle_standard,1,1,0,17,325,,10,14,2,0,40,0 0 0 0,325 600 225 0
+173,B2,,1000,,gate_warden,1,30,4,23,5,0,2,101111|0110111|1111100|11111111,smart,whetstones battle_standard war_drums,2,2,0,31,250,,11,16,3,0,40,0 0 0 0,950 725 475 750
+177,B2,,1000,,gate_warden,0,0,2,0,9,0,2,000000|000,smart,mana_crystals,0,0,0,12,225,,0,0,0,0,40,0 0,175 0
+181,B2,,1000,,knight_commander,0,0,4,21,6,0,4,101111|1111111|1111111|1100000,smart,whetstones battle_standard war_drums,1,1,0,18,300,,7,14,1,0,40,0 0 0 0,900 1000 1000 0
+185,B2,,1000,,court_mage,0,0,4,17,10,0,5,011111|1100000|1111111|1100010,smart,war_drums whetstones battle_standard,0,1,0,14,325,,9,11,0,0,40,0 0 0 0,950 200 475 0
+189,B2,,1000,,gate_warden,0,0,4,18,8,0,5,011111|1011110|1111111|100000,smart,battle_standard whetstones war_drums,0,1,0,20,325,,10,12,0,0,40,0 0 0 0,875 600 875 0
+193,B2,,1000,,winter_duchess,1,40,4,25,3,0,2,110100|1111111|1111111|11111111,smart,whetstones mana_crystals war_drums,2,2,0,28,150,,7,19,0,0,40,0 0 0 0,675 800 925 1000
+197,B2,,1000,,flame_spellblade,0,0,4,26,4,0,5,111111|1111110|1111111|1111111000,smart,whetstones mana_crystals war_drums,0,4,2,36,450,,10,19,0,0,40,0 0 0 0,1000 750 875 0
+201,B2,,1000,,gate_warden,1,13,4,21,7,0,3,101110|1111111|0111111|10010011,smart,whetstones battle_standard war_drums,2,2,0,20,225,,11,14,1,0,40,0 0 0 0,725 850 875 325
+205,B2,,1000,,merc_captain,1,40,4,25,3,0,3,101010|1111111|1111111|11111111,smart,war_drums whetstones battle_standard,2,2,0,32,100,,15,19,2,0,40,0 0 0 0,800 925 1000 1000
+209,B2,,1000,,wildfire_scout,0,0,4,24,5,0,3,111110|1111111|1111111|111110000,smart,war_drums whetstones battle_standard,1,3,1,25,475,,13,17,0,0,40,0 0 0 0,900 1000 1000 0
+213,B2,,1000,,knight_commander,1,35,4,27,1,0,4,111111|1111111|1111111|11111101,smart,whetstones war_drums old_comrades,2,2,0,33,125,,14,18,1,0,40,0 0 0 0,1000 1000 1000 875
+217,B2,,1000,,gate_warden,0,0,4,18,10,0,5,001110|1111111|0111110|11000100,smart,fletchers_guild battle_standard whetstones,1,2,0,23,500,,13,14,3,0,40,0 0 0 0,675 800 525 0
+221,B2,,1000,,royal_physician,1,35,4,27,1,0,3,111111|1111111|1111110|11111111,smart,battle_standard war_drums old_comrades,2,2,0,24,400,,16,19,0,0,40,0 0 0 0,1000 1000 600 875
+225,B2,,1000,,merc_captain,1,5,4,20,8,0,4,111000|1111110|0110011|11111101,smart,whetstones war_drums battle_standard,1,2,0,28,375,,12,15,0,0,40,0 0 0 0,475 375 100 125
+229,B2,,1000,,wildfire_scout,0,0,4,19,9,0,3,001010|1111111|1001100|11111110,smart,whetstones battle_standard fletchers_guild,1,2,0,21,425,,11,16,0,0,40,0 0 0 0,575 850 100 0
+233,B2,,1000,,merc_captain,1,28,4,23,5,0,5,111111|1010000|1111111|11111111,smart,whetstones battle_standard mana_crystals,1,2,0,25,225,,13,15,0,0,40,0 0 0 0,1000 150 425 700
+237,B2,,1000,,court_mage,0,0,2,7,6,0,3,100101|1111000,smart,whetstones,0,1,0,34,400,,1,4,0,0,40,0 0,625 0
+241,B2,,1000,,court_mage,0,0,4,17,10,0,5,111011|1111000|1110010|1111000,smart,war_drums old_comrades battle_standard,0,1,0,27,325,,11,12,4,0,40,0 0 0 0,900 475 275 0
+245,B2,,1000,,flame_spellblade,1,40,4,26,2,0,3,011011|1111111|1111111|11111111,smart,battle_standard war_drums mana_crystals,2,2,0,31,125,,12,19,0,0,40,0 0 0 0,825 950 1000 1000
+249,B2,,1000,,knight_commander,1,36,4,27,1,0,4,111111|1111111|1111110|11111111,smart,whetstones war_drums battle_standard,2,2,0,35,225,,17,19,0,0,40,0 0 0 0,1000 1000 775 900
+253,B2,,1000,,merc_captain,0,0,4,16,12,0,2,000010|0000111|1111111|11101100,smart,battle_standard whetstones war_drums,1,2,0,17,475,,9,13,0,0,40,0 0 0 0,525 175 450 0
+257,B2,,1000,,flame_spellblade,1,31,4,24,4,0,5,111111|0000111|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,27,175,,8,15,0,0,40,0 0 0 0,1000 375 650 775
+261,B2,,1000,,merc_captain,0,0,4,25,4,0,5,111111|1111111|1111111|011101100,smart,whetstones old_comrades battle_standard,1,3,1,24,450,,8,17,1,2,40,0 0 2 0,1000 1000 1000 0
+265,B2,,1000,,knight_commander,1,32,4,27,1,0,5,111111|1111111|1111111|11011111,smart,old_comrades whetstones war_drums,2,2,0,29,200,,13,18,1,0,40,0 0 0 0,1000 1000 1000 800
+269,B2,,1000,,merc_captain,1,31,4,23,5,0,3,101111|1111101|1110100|11111111,smart,war_drums whetstones old_comrades,2,2,0,38,250,,9,16,1,0,40,0 0 0 0,850 900 500 775
+273,B2,,1000,,winter_duchess,1,30,4,27,1,0,5,111111|1111111|1111111|11111101,smart,whetstones battle_standard war_drums,2,2,0,26,250,,7,18,0,0,40,0 0 0 0,1000 1000 1000 750
+277,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,war_drums mana_crystals battle_standard,2,2,0,36,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+281,B2,,1000,,knight_commander,1,35,4,24,4,0,5,001111|1111111|1111100|11111111,smart,war_drums battle_standard fletchers_guild,2,2,0,27,300,,15,18,2,0,40,0 0 0 0,825 950 600 875
+285,B2,,1000,,court_mage,1,39,4,26,2,0,4,111111|0111110|1111111|11111111,smart,war_drums whetstones fletchers_guild,1,2,0,34,300,,16,18,0,0,40,0 0 0 0,1000 575 850 975
+289,B2,,1000,,gate_warden,1,8,4,19,9,0,4,001011|1101101|1111100|11001111,smart,war_drums whetstones battle_standard,2,2,0,26,300,,7,14,2,0,40,0 0 0 0,725 650 250 200
+293,B2,,1000,,royal_physician,1,30,4,25,3,0,3,111101|1111110|1111110|11111111,smart,battle_standard whetstones war_drums,1,2,0,32,325,,13,19,0,0,40,0 0 0 0,850 650 475 750
+297,B2,,1000,,flame_spellblade,1,38,4,27,1,0,2,111111|1111111|1111101|11111111,smart,battle_standard old_comrades whetstones,2,2,0,30,175,,7,18,0,0,40,0 0 0 0,1000 1000 825 950
+301,B2,,1000,,royal_physician,1,38,4,25,3,0,3,111010|1111101|1111111|11111111,smart,mana_crystals battle_standard war_drums,2,2,0,33,225,,9,18,1,0,40,0 0 0 0,650 700 825 950
+305,B2,,1000,,wildfire_scout,0,0,4,24,5,0,2,101111|1111111|1111100|111111100,smart,fletchers_guild whetstones battle_standard,1,3,1,28,400,,12,18,1,0,40,0 0 0 0,950 1000 650 0
+309,B2,,1000,,flame_spellblade,1,17,4,24,5,0,6,111010|1111110|1111111|111011101,smart,battle_standard whetstones war_drums,1,3,1,42,325,,13,18,0,0,40,0 0 0 0,750 575 850 425
+313,B2,,1000,,merc_captain,0,0,2,6,7,0,4,111000|1011000,smart,war_drums,0,1,0,21,375,,0,3,0,0,40,0 0,500 0
+317,B2,,1000,,gate_warden,0,0,2,5,7,0,2,101111|000000,smart,battle_standard,0,0,0,23,250,,0,0,0,0,40,0 0,925 0
+321,B2,,1000,,wildfire_scout,0,0,2,6,7,0,3,111111|0000000,smart,whetstones,0,1,0,20,400,,0,0,0,0,40,0 0,1000 0
+325,B2,,1000,,royal_physician,1,40,4,24,4,0,2,010100|1111111|1111111|11111111,smart,war_drums whetstones mana_crystals,2,2,0,32,125,,13,19,0,0,40,0 0 0 0,650 775 900 1000
+329,B2,,1000,,merc_captain,0,0,1,0,6,0,1,000000,smart,,0,0,0,19,250,,0,0,0,0,40,0,0
+333,B2,,1000,,royal_physician,1,34,4,24,4,0,5,111111|1100010|1111111|11111111,smart,war_drums battle_standard whetstones,1,2,0,29,175,,12,16,2,0,40,0 0 0 0,1000 450 725 850
+337,B2,,1000,,wildfire_scout,0,0,2,6,7,0,3,111000|0111000,smart,whetstones,0,1,0,20,350,,1,3,0,0,40,0 0,700 0
+341,B2,,1000,,flame_spellblade,1,40,4,24,4,0,4,000110|1111111|1111111|11111111,smart,war_drums whetstones mana_crystals,2,2,0,24,125,,13,19,0,0,40,0 0 0 0,625 750 875 1000
+345,B2,,1000,,merc_captain,1,19,4,25,4,0,6,011111|1110111|1111110|111111101,smart,war_drums old_comrades whetstones,2,3,1,41,325,,15,18,1,0,40,0 0 0 0,925 900 675 475
+349,B2,,1000,,knight_commander,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,war_drums whetstones old_comrades,2,2,0,26,0,,15,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+353,B2,,1000,,court_mage,0,0,2,3,9,0,2,000000|110010,smart,war_drums,0,0,0,16,225,,3,3,0,0,40,0 0,150 0
+357,B2,,1000,,flame_spellblade,0,0,3,11,8,0,3,111110|1111000|101000,smart,battle_standard war_drums,0,1,0,17,350,,4,6,0,0,40,0 0 0,925 300 0
+361,B2,,1000,,court_mage,0,0,3,9,9,0,2,010111|1111000|10000,smart,mana_crystals war_drums,0,1,0,24,325,,2,5,0,0,40,0 0 0,900 425 0
+365,B2,,1000,,royal_physician,0,0,4,19,9,0,3,000000|1111110|1111110|11111110,smart,whetstones war_drums battle_standard,0,2,0,21,450,,17,19,0,0,40,0 0 0 0,125 75 25 0
+369,B2,,1000,,flame_spellblade,1,26,4,25,3,0,5,111111|1111111|1111000|11111111,smart,war_drums old_comrades whetstones,2,2,0,29,375,,9,17,0,0,40,0 0 0 0,1000 1000 375 650
+373,B2,,1000,,wildfire_scout,0,0,2,3,10,0,2,000000|1001100,smart,war_drums,0,1,0,21,350,,3,3,0,0,40,0 0,275 0
+377,B2,,1000,,royal_physician,1,40,4,25,3,0,6,111111|1100110|1111111|11111111,smart,whetstones old_comrades war_drums,1,2,0,33,150,,14,17,0,0,40,0 0 0 0,1000 600 875 1000
+381,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones battle_standard old_comrades,2,2,0,17,0,,6,19,0,9,40,0 0 9 0,1000 1000 1000 1000
+385,B2,,1000,,court_mage,0,0,4,20,6,0,3,101111|1111111|1111111|100000,smart,war_drums whetstones battle_standard,1,1,0,18,275,,6,13,0,0,40,0 0 0 0,850 975 1000 0
+389,B2,,1000,,flame_spellblade,1,7,4,24,6,0,5,110000|1111111|1111111|1111111001,smart,war_drums battle_standard old_comrades,2,4,2,36,450,,11,19,0,0,40,0 0 0 0,375 650 775 175
+393,B2,,1000,,merc_captain,1,26,4,25,3,0,5,111111|1111111|1111100|11111101,smart,war_drums whetstones old_comrades,2,2,0,33,200,,16,17,3,0,40,0 0 0 0,1000 1000 675 650
+397,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,war_drums old_comrades battle_standard,2,2,0,27,0,,9,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+401,B2,,1000,,royal_physician,1,30,4,24,4,0,3,111111|1110011|1111100|11111111,smart,battle_standard war_drums old_comrades,2,2,0,29,300,,15,16,2,0,40,0 0 0 0,1000 825 475 750
+405,B2,,1000,,royal_physician,1,27,4,26,2,0,5,111111|1111110|1111111|11111101,smart,whetstones old_comrades war_drums,1,2,0,28,325,,11,18,0,0,40,0 0 0 0,1000 750 875 675
+409,B2,,1000,,royal_physician,1,37,4,27,1,0,3,111111|1111110|1111111|11111111,smart,battle_standard whetstones war_drums,1,2,0,24,325,,18,19,0,0,40,0 0 0 0,1000 675 800 925
+413,B2,,1000,,court_mage,0,0,4,15,9,0,4,001111|1111100|1111110|0000,smart,war_drums battle_standard mana_crystals,0,1,0,12,250,,8,11,0,0,40,0 0 0 0,850 550 575 0
+417,B2,,1000,,gate_warden,0,0,2,1,9,0,3,100000|0000,smart,old_comrades,0,0,0,13,200,,0,0,0,0,40,0 0,325 0
+421,B2,,1000,,wildfire_scout,0,0,3,8,9,0,3,011000|1111110|0000,smart,whetstones battle_standard,0,1,0,14,375,,1,6,0,0,40,0 0 0,650 400 0
+425,B2,,1000,,court_mage,1,25,4,24,5,0,2,100110|1111110|1111111|111111101,smart,whetstones old_comrades battle_standard,1,3,1,46,250,,12,19,0,0,40,0 0 0 0,625 625 750 625
+429,B2,,1000,,knight_commander,0,0,4,22,5,0,5,111111|1111110|1111111|1110000,smart,whetstones battle_standard old_comrades,0,1,0,11,325,,11,15,0,0,40,0 0 0 0,1000 675 800 0
+433,B2,,1000,,court_mage,1,11,4,18,10,0,3,100000|0110110|1111011|11101111,smart,whetstones old_comrades battle_standard,1,2,0,26,350,,9,15,0,0,40,0 0 0 0,400 50 200 275
+437,B2,,1000,,court_mage,0,0,3,12,8,0,5,111111|1110110|1000000,smart,war_drums whetstones,0,1,0,12,350,,4,6,1,0,40,0 0 0,1000 725 0
+441,B2,,1000,,royal_physician,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones battle_standard old_comrades,2,2,0,30,0,,18,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+445,B2,,1000,,knight_commander,0,0,4,22,7,0,4,001111|1110100|1111111|111111100,smart,whetstones battle_standard war_drums,0,3,1,20,425,,12,17,1,0,40,0 0 0 0,850 350 625 0
+449,B2,,1000,,flame_spellblade,1,36,4,23,5,0,4,111000|1111101|1111011|11111111,smart,mana_crystals war_drums battle_standard,2,2,0,28,175,,14,17,1,0,40,0 0 0 0,550 750 775 900
+453,B2,,1000,,gate_warden,0,0,4,18,8,0,3,010111|1111110|1111111|100000,smart,whetstones battle_standard old_comrades,0,1,0,22,325,,9,13,0,0,40,0 0 0 0,825 625 750 0
+457,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard whetstones old_comrades,2,2,0,30,0,,10,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+461,B2,,1000,,flame_spellblade,1,7,4,28,2,0,3,111111|1111111|1111111|1111111001,smart,battle_standard war_drums whetstones,2,4,2,44,450,,12,19,0,0,40,0 0 0 0,1000 1000 1000 175
+465,B2,,1000,,wildfire_scout,0,0,3,11,9,0,3,000111|1111001|1110000,smart,battle_standard whetstones,1,1,0,19,350,,4,7,0,0,40,0 0 0,675 450 0
+469,B2,,1000,,merc_captain,1,39,4,25,3,0,3,111111|1000111|1111111|11111111,smart,battle_standard war_drums whetstones,2,2,0,36,100,,12,16,3,0,40,0 0 0 0,1000 725 850 975
+473,B2,,1000,,wildfire_scout,1,31,4,25,3,0,4,111111|1011110|1011111|11111111,smart,war_drums whetstones battle_standard,1,2,0,22,225,,8,17,0,0,40,0 0 0 0,1000 675 650 775
+477,B2,,1000,,merc_captain,0,0,2,2,9,0,2,001010|00000,smart,old_comrades,0,0,0,8,200,,0,0,0,0,40,0 0,475 0
+481,B2,,1000,,knight_commander,1,15,4,26,3,0,5,111111|1111110|1111111|111101101,smart,war_drums whetstones mana_crystals,1,3,1,36,450,,13,18,0,0,40,0 0 0 0,1000 875 1000 375
+485,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones battle_standard old_comrades,2,2,0,27,0,,10,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+489,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,battle_standard whetstones war_drums,2,2,0,34,0,,6,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+493,B2,,1000,,wildfire_scout,0,0,4,19,6,0,5,111111|1111111|1111110|00000,smart,whetstones battle_standard war_drums,1,1,0,10,275,,7,12,0,0,40,0 0 0 0,1000 1000 800 0
+497,B2,,1000,,flame_spellblade,1,40,4,27,1,0,3,101111|1111111|1111111|11111111,smart,battle_standard whetstones mana_crystals,2,2,0,34,100,,10,19,0,0,40,0 0 0 0,900 1000 1000 1000
+501,B2,,1000,,royal_physician,0,0,4,14,10,0,5,100010|1111111|1111000|1000,smart,war_drums old_comrades battle_standard,1,1,0,15,300,,9,11,2,0,40,0 0 0 0,525 800 325 0
+505,B2,,1000,,merc_captain,1,2,4,25,5,0,4,111111|1100111|1111111|1110111001,smart,whetstones fletchers_guild war_drums,2,4,2,44,400,,9,16,0,0,40,0 0 0 0,1000 800 925 50
+509,B2,,1000,,merc_captain,0,0,2,3,9,0,3,000001|100100,smart,whetstones,0,0,0,16,225,,0,2,0,0,40,0 0,350 0
+513,B2,,1000,,royal_physician,1,27,4,23,5,0,3,101100|1111111|1111100|11111111,smart,war_drums battle_standard whetstones,2,2,0,30,350,,11,18,0,0,40,0 0 0 0,525 800 400 675
+517,B2,,1000,,wildfire_scout,1,11,4,23,6,0,4,111111|1010110|1111110|111110101,smart,whetstones mana_crystals war_drums,1,3,1,45,300,,11,16,0,0,40,0 0 0 0,1000 500 475 275
+521,B2,,1000,,winter_duchess,1,23,4,27,2,0,5,111111|1111111|1111110|111111101,smart,old_comrades whetstones battle_standard,2,3,1,50,275,,11,19,0,0,40,0 0 0 0,1000 1000 725 575
+525,B2,,1000,,court_mage,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones mana_crystals war_drums,2,2,0,33,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+529,B2,,1000,,wildfire_scout,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,battle_standard war_drums fletchers_guild,2,2,0,37,0,,13,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+533,B2,,1000,,royal_physician,1,7,4,21,8,0,5,100001|1010111|1111111|111011101,smart,war_drums battle_standard whetstones,2,3,1,21,425,,12,16,1,0,40,0 0 0 0,600 625 750 175
+537,B2,,1000,,gate_warden,1,40,4,24,4,0,2,001111|1011101|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,39,150,,11,17,1,0,40,0 0 0 0,850 750 875 1000
+541,B2,,1000,,royal_physician,0,0,2,3,10,0,3,110000|1000000,smart,battle_standard,0,1,0,12,375,,0,1,0,0,40,0 0,575 0
+545,B2,,1000,,knight_commander,1,34,4,27,1,0,5,111111|1111111|1111111|11101111,smart,battle_standard whetstones war_drums,2,2,0,33,150,,12,18,0,0,40,0 0 0 0,1000 1000 1000 850
+549,B2,,1000,,wildfire_scout,0,0,4,15,10,0,4,001000|1111111|1111110|10000,smart,whetstones old_comrades battle_standard,1,1,0,8,275,,9,13,1,0,40,0 0 0 0,150 425 500 0
+553,B2,,1000,,court_mage,0,0,4,21,6,0,5,111111|0111100|1111111|1111000,smart,mana_crystals old_comrades war_drums,0,1,0,28,400,,9,14,0,0,40,0 0 0 0,1000 350 625 0
+557,B2,,1000,,gate_warden,0,0,3,7,10,0,3,000000|1110110|1010,smart,fletchers_guild battle_standard,0,1,0,15,300,,6,7,0,0,40,0 0 0,250 75 0
+561,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones old_comrades battle_standard,2,2,0,25,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+565,B2,,1000,,winter_duchess,1,32,4,27,1,0,4,111111|1111111|1111111|11101111,smart,old_comrades battle_standard war_drums,2,2,0,37,200,,7,18,0,0,40,0 0 0 0,1000 1000 1000 800
+569,B2,,1000,,royal_physician,0,0,4,17,11,0,4,110000|1110100|1111111|11110000,smart,whetstones old_comrades war_drums,0,2,0,25,425,,11,14,3,0,40,0 0 0 0,525 225 500 0
+573,B2,,1000,,knight_commander,1,37,4,27,1,0,3,111111|1111111|1111110|11111111,smart,whetstones battle_standard war_drums,2,2,0,34,200,,16,19,1,0,40,0 0 0 0,1000 1000 800 925
+577,B2,,1000,,gate_warden,1,25,4,21,7,0,2,000000|1111111|1111110|11111111,smart,whetstones war_drums old_comrades,2,2,0,31,325,,12,19,0,0,40,0 0 0 0,125 400 350 625
+581,B2,,1000,,wildfire_scout,0,0,2,3,9,0,2,000100|011000,smart,whetstones,0,0,0,14,225,,1,2,0,0,40,0 0,425 0
+585,B2,,1000,,court_mage,0,0,2,1,9,0,2,001000|0000,smart,whetstones,0,0,0,18,225,,0,0,0,0,40,0 0,325 0
+589,B2,,1000,,flame_spellblade,0,0,2,4,9,0,3,000000|1111000,smart,battle_standard,0,1,0,14,350,,3,4,0,0,40,0 0,425 0
+593,B2,,1000,,gate_warden,1,27,4,24,4,0,3,111011|1101111|1111110|11110111,smart,whetstones battle_standard war_drums,2,2,0,28,325,,8,17,1,0,40,0 0 0 0,900 900 675 675
+597,B2,,1000,,wildfire_scout,0,0,2,2,9,0,2,001000|00010,smart,fletchers_guild,0,0,0,19,275,,1,1,0,0,40,0 0,325 0
+601,B2,,1000,,merc_captain,0,0,2,4,9,0,3,001100|0110000,smart,fletchers_guild,0,1,0,11,375,,0,2,0,0,40,0 0,475 0
+605,B2,,1000,,flame_spellblade,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,old_comrades whetstones battle_standard,2,2,0,34,0,,9,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+609,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard war_drums old_comrades,2,2,0,39,0,,10,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+613,B2,,1000,,court_mage,0,0,3,8,9,0,2,010111|0000110|1100,smart,whetstones old_comrades,0,1,0,13,250,,3,4,0,0,40,0 0 0,750 25 0
+617,B2,,1000,,gate_warden,1,22,4,24,4,0,5,110111|1111110|1111111|11110011,smart,war_drums battle_standard mana_crystals,1,2,0,23,325,,9,17,0,0,40,0 0 0 0,925 675 800 550
+621,B2,,1000,,wildfire_scout,1,24,4,23,6,0,4,100000|1111111|1111111|111111101,smart,whetstones old_comrades battle_standard,2,3,1,33,400,,11,19,0,0,40,0 0 0 0,475 750 875 600
+625,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,30,0,,8,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+629,B2,,1000,,wildfire_scout,1,13,4,21,7,0,3,111101|1111101|1111110|01110001,smart,mana_crystals battle_standard whetstones,2,2,0,28,175,,9,14,6,0,40,0 0 0 0,925 875 825 325
+633,B2,,1000,,gate_warden,0,0,2,3,10,0,2,001000|1001000,smart,mana_crystals,0,1,0,13,375,,1,2,0,0,40,0 0,450 0
+637,B2,,1000,,court_mage,0,0,4,22,6,0,4,100111|1111111|1111111|11110000,smart,whetstones battle_standard old_comrades,1,2,0,27,525,,11,16,1,0,40,0 0 0 0,875 1000 1000 0
+641,B2,,1000,,wildfire_scout,0,0,4,21,8,0,2,001000|1111111|1111111|111110100,smart,whetstones battle_standard old_comrades,1,3,1,35,450,,10,18,0,0,40,0 0 0 0,500 775 900 0
+645,B2,,1000,,gate_warden,0,0,4,24,5,0,5,111111|1111110|1111110|111011100,smart,war_drums battle_standard mana_crystals,0,3,1,28,400,,15,18,2,0,40,0 0 0 0,1000 650 600 0
+649,B2,,1000,,knight_commander,1,40,4,26,2,0,5,101011|1111111|1111111|11111111,smart,whetstones war_drums battle_standard,2,2,0,22,75,,18,19,1,0,40,0 0 0 0,850 975 1000 1000
+653,B2,,1000,,knight_commander,1,32,4,24,4,0,4,111110|1111000|1111111|11111111,smart,battle_standard war_drums mana_crystals,1,2,0,28,300,,15,17,1,0,40,0 0 0 0,925 400 675 800
+657,B2,,1000,,royal_physician,1,26,4,27,2,0,3,111110|1111111|1111111|111111101,smart,whetstones battle_standard old_comrades,2,3,1,33,350,,8,19,0,0,40,0 0 0 0,775 900 1000 650
+661,B2,,1000,,flame_spellblade,0,0,4,17,11,0,5,100100|1111111|1110000|11101100,smart,battle_standard old_comrades whetstones,1,2,0,20,425,,9,14,4,0,40,0 0 0 0,450 725 150 0
+665,B2,,1000,,flame_spellblade,0,0,4,19,7,0,5,110111|1111010|1111111|110000,smart,battle_standard whetstones old_comrades,0,1,0,19,300,,6,13,0,0,40,0 0 0 0,900 700 825 0
+669,B2,,1000,,merc_captain,1,17,4,20,8,0,5,110111|0010110|1001111|11110111,smart,whetstones war_drums old_comrades,1,2,0,26,250,,11,13,1,0,40,0 0 0 0,900 250 275 425
+673,B2,,1000,,merc_captain,0,0,4,18,9,0,4,101011|1011110|1111100|1110010,smart,battle_standard whetstones war_drums,0,1,0,20,275,,10,14,0,0,40,0 0 0 0,775 525 350 0
+677,B2,,1000,,gate_warden,0,0,3,12,7,0,4,101111|1111111|000000,smart,battle_standard war_drums,1,1,0,15,250,,5,6,0,0,40,0 0 0,925 1000 0
+681,B2,,1000,,merc_captain,0,0,3,13,7,0,4,110111|1111111|1000000,smart,old_comrades war_drums,1,1,0,15,325,,6,7,0,0,40,0 0 0,875 1000 0
+685,B2,,1000,,gate_warden,0,0,4,17,6,0,4,111111|1111111|0011100|100,smart,whetstones old_comrades mana_crystals,1,1,0,16,350,,4,10,0,0,40,0 0 0 0,1000 1000 75 0
+689,B2,,1000,,court_mage,0,0,2,1,10,0,2,001000|00000,smart,war_drums,0,0,0,22,250,,0,0,0,0,40,0 0,450 0
+693,B2,,1000,,wildfire_scout,0,0,2,4,9,0,4,000011|1001000,smart,war_drums,0,1,0,18,375,,2,2,0,0,40,0 0,625 0
+697,B2,,1000,,gate_warden,1,33,4,23,5,0,3,110000|1111111|1111110|11111111,smart,whetstones old_comrades war_drums,2,2,0,33,225,,14,19,0,0,40,0 0 0 0,375 650 550 825
+701,B2,,1000,,royal_physician,1,25,4,27,2,0,4,111111|1111111|1111110|111111101,smart,war_drums fletchers_guild old_comrades,2,3,1,43,325,,13,19,1,0,40,0 0 0 0,1000 1000 825 625
+705,B2,,1000,,wildfire_scout,0,0,2,7,6,0,3,111111|0000100,smart,battle_standard,0,1,0,17,325,,1,1,0,0,40,0 0,1000 0
+709,B2,,1000,,winter_duchess,1,40,4,27,1,0,6,101111|1111111|1111111|11111111,smart,whetstones fletchers_guild battle_standard,2,2,0,31,125,,9,19,0,0,40,0 0 0 0,875 1000 1000 1000
+713,B2,,1000,,royal_physician,0,0,4,17,6,0,5,111111|1111111|0110100|100,smart,whetstones war_drums battle_standard,1,1,0,10,325,,6,10,0,0,40,0 0 0 0,1000 1000 25 0
+717,B2,,1000,,knight_commander,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones war_drums battle_standard,2,2,0,22,0,,16,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+721,B2,,1000,,knight_commander,1,39,4,24,4,0,5,111111|1000011|1111111|11111111,smart,war_drums battle_standard mana_crystals,2,2,0,28,125,,13,15,4,0,40,0 0 0 0,1000 575 850 975
+725,B2,,1000,,wildfire_scout,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,mana_crystals fletchers_guild war_drums,2,2,0,42,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+729,B2,,1000,,royal_physician,0,0,2,4,9,0,2,100010|0011000,smart,old_comrades,0,1,0,19,350,,2,2,0,0,40,0 0,500 0
+733,B2,,1000,,royal_physician,0,0,3,13,7,0,4,111111|0011101|1110000,smart,whetstones old_comrades,1,1,0,13,400,,3,6,0,0,40,0 0 0,1000 650 0
+737,B2,,1000,,royal_physician,1,40,4,27,1,0,3,111111|1110111|1111111|11111111,smart,war_drums battle_standard old_comrades,2,2,0,36,150,,14,18,0,0,40,0 0 0 0,1000 850 975 1000
+741,B2,,1000,,merc_captain,0,0,4,14,10,0,3,011111|0011110|1000011|1100,smart,whetstones battle_standard war_drums,0,1,0,15,375,,6,8,1,0,40,0 0 0 0,900 425 25 0
+745,B2,,1000,,merc_captain,1,25,4,28,1,0,3,111111|1111111|1111111|111111101,smart,war_drums whetstones mana_crystals,2,3,1,42,375,,11,19,0,0,40,0 0 0 0,1000 1000 1000 625
+749,B2,,1000,,winter_duchess,1,40,4,27,1,0,3,111110|1111111|1111111|11111111,smart,whetstones war_drums old_comrades,2,2,0,34,250,,10,19,0,0,40,0 0 0 0,750 875 1000 1000
+753,B2,,1000,,merc_captain,0,0,2,6,6,0,2,111111|000000,smart,whetstones,0,0,0,16,250,,0,0,0,0,40,0 0,1000 0
+757,B2,,1000,,winter_duchess,1,40,4,28,0,0,2,111111|1111111|1111111|11111111,smart,battle_standard whetstones war_drums,2,2,0,33,0,,6,19,0,3,40,0 0 3 0,1000 1000 1000 1000
+761,B2,,1000,,gate_warden,0,0,4,21,8,0,5,111011|1111000|1111111|111011000,smart,whetstones battle_standard war_drums,0,3,1,37,475,,9,15,1,0,40,0 0 0 0,950 500 775 0
+765,B2,,1000,,royal_physician,0,0,4,19,6,0,5,011111|1111111|1111111|00000,smart,fletchers_guild whetstones old_comrades,1,1,0,10,250,,9,12,0,0,40,0 0 0 0,900 1000 1000 0
+769,B2,,1000,,wildfire_scout,1,27,4,24,4,0,2,111011|1111111|1010110|11111111,smart,whetstones war_drums battle_standard,2,2,0,32,375,,7,17,0,0,40,0 0 0 0,900 1000 400 675
+773,B2,,1000,,merc_captain,1,40,4,24,4,0,3,101000|1111111|1111111|11111111,smart,battle_standard whetstones war_drums,2,2,0,30,225,,14,19,0,0,40,0 0 0 0,475 750 875 1000
+777,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,war_drums whetstones old_comrades,2,2,0,25,0,,13,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+781,B2,,1000,,gate_warden,0,0,4,20,8,0,4,001010|1111111|1111111|11110000,smart,whetstones war_drums battle_standard,1,2,0,19,350,,12,16,3,0,40,0 0 0 0,675 800 925 0
+785,B2,,1000,,merc_captain,0,0,3,11,9,0,2,001000|1110100|1111110,smart,battle_standard whetstones,0,1,0,23,400,,8,10,2,0,40,0 0 0,175 75 0
+789,B2,,1000,,gate_warden,1,40,4,26,2,0,3,111111|1111001|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,35,150,,13,17,0,0,40,0 0 0 0,1000 775 900 1000
+793,B2,,1000,,knight_commander,1,26,4,23,5,0,5,111111|1010010|1110111|11111111,smart,whetstones war_drums battle_standard,1,2,0,31,325,,11,15,1,0,40,0 0 0 0,1000 200 375 650
+797,B2,,1000,,wildfire_scout,0,0,2,1,8,0,1,000000|100,smart,whetstones,0,0,0,20,250,,1,1,0,0,40,0 0,75 0
+801,B2,,1000,,court_mage,0,0,3,9,9,0,4,110100|1001111|01000,smart,war_drums old_comrades,1,1,0,13,250,,5,5,0,0,40,0 0 0,525 500 0
+805,B2,,1000,,flame_spellblade,0,0,3,12,8,0,5,111000|1111110|1110000,smart,whetstones old_comrades,0,1,0,11,375,,7,9,0,0,40,0 0 0,550 550 0
+809,B2,,1000,,gate_warden,1,40,4,26,2,0,3,111111|0011111|1111111|11111111,smart,battle_standard war_drums whetstones,2,2,0,30,125,,9,17,0,0,40,0 0 0 0,1000 775 900 1000
+813,B2,,1000,,court_mage,1,23,4,25,4,0,3,111101|1111110|1111110|111111101,smart,fletchers_guild old_comrades whetstones,1,3,1,41,325,,15,19,1,0,40,0 0 0 0,950 675 600 575
+817,B2,,1000,,gate_warden,0,0,4,24,5,0,3,111111|1111111|1111011|111101000,smart,battle_standard mana_crystals whetstones,1,3,1,22,400,,5,16,0,0,40,0 0 0 0,1000 1000 850 0
+821,B2,,1000,,gate_warden,0,0,2,2,9,0,3,000000|11000,smart,battle_standard,0,0,0,15,225,,0,2,0,0,40,0 0,50 0
+825,B2,,1000,,wildfire_scout,0,0,4,17,10,0,4,001111|1001011|1110111|1010010,smart,whetstones old_comrades battle_standard,1,1,0,16,275,,9,11,0,0,40,0 0 0 0,800 575 650 0
+829,B2,,1000,,winter_duchess,1,30,4,28,1,0,4,111111|1111111|1111111|111111101,smart,war_drums battle_standard old_comrades,2,3,1,36,250,,6,19,0,0,40,0 0 0 0,1000 1000 1000 750
+833,B2,,1000,,knight_commander,0,0,4,25,4,0,3,101111|1111111|1111111|111111000,smart,mana_crystals battle_standard war_drums,1,3,1,35,450,,13,18,2,0,40,0 0 0 0,950 1000 1000 0
+837,B2,,1000,,merc_captain,0,0,4,15,12,0,5,000000|1111101|1111110|1110000,smart,whetstones battle_standard mana_crystals,1,1,0,15,300,,9,14,1,0,40,0 0 0 0,150 350 325 0
+841,B2,,1000,,court_mage,1,40,4,25,3,0,4,101011|1111101|1111111|11111111,smart,battle_standard old_comrades whetstones,2,2,0,28,100,,13,18,2,0,40,0 0 0 0,850 875 1000 1000
+845,B2,,1000,,court_mage,1,14,4,24,5,0,4,101111|1111011|1111111|111101001,smart,whetstones war_drums mana_crystals,2,3,1,24,350,,7,16,1,0,40,0 0 0 0,925 875 1000 350
+849,B2,,1000,,flame_spellblade,0,0,4,24,5,0,4,111111|1111100|1111111|111110100,smart,battle_standard whetstones war_drums,0,3,1,21,450,,12,17,1,0,40,0 0 0 0,1000 575 850 0
+853,B2,,1000,,royal_physician,0,0,3,7,11,0,3,000000|1111110|10000,smart,old_comrades whetstones,0,1,0,9,275,,3,7,0,0,40,0 0 0,225 350 0
+857,B2,,1000,,wildfire_scout,0,0,2,8,5,0,3,111111|0110000,smart,fletchers_guild,0,1,0,17,350,,2,2,0,0,40,0 0,1000 0
+861,B2,,1000,,wildfire_scout,0,0,3,13,7,0,3,111110|1111010|1100010,smart,old_comrades war_drums,0,1,0,16,325,,6,8,0,0,40,0 0 0,800 375 0
+865,B2,,1000,,merc_captain,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones battle_standard old_comrades,2,2,0,31,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+869,B2,,1000,,royal_physician,0,0,3,12,8,0,2,001100|1111111|1100010,smart,whetstones old_comrades,1,1,0,12,300,,6,9,1,0,40,0 0 0,550 825 0
+873,B2,,1000,,royal_physician,1,7,4,20,8,0,4,111000|1111100|1111100|11101111,smart,whetstones war_drums battle_standard,1,2,0,27,350,,12,16,1,0,40,0 0 0 0,575 325 25 175
+877,B2,,1000,,knight_commander,1,29,4,25,3,0,3,101111|1111111|1111100|11111111,smart,battle_standard whetstones war_drums,2,2,0,37,400,,10,18,0,0,40,0 0 0 0,925 1000 450 725
+881,B2,,1000,,merc_captain,0,0,3,9,8,0,3,111111|0110000|1000,smart,mana_crystals whetstones,0,1,0,9,300,,1,3,0,0,40,0 0 0,1000 175 0
+885,B2,,1000,,merc_captain,0,0,2,2,10,0,2,001000|100000,smart,mana_crystals,0,0,0,24,225,,1,1,3,0,40,0 0,650 0
+889,B2,,1000,,merc_captain,1,22,4,21,7,0,3,100010|1111111|1111110|11101011,smart,whetstones war_drums mana_crystals,2,2,0,31,225,,16,17,3,0,40,0 0 0 0,400 675 575 550
+893,B2,,1000,,court_mage,0,0,4,22,5,0,3,111111|1111111|1111111|1100000,smart,old_comrades battle_standard whetstones,1,1,0,11,275,,9,14,0,5,40,0 0 5 0,1000 1000 1000 0
+897,B2,,1000,,gate_warden,0,0,2,6,7,0,3,011111|1000000,smart,whetstones,0,1,0,17,375,,1,1,0,0,40,0 0,950 0
+901,B2,,1000,,royal_physician,0,0,4,14,9,0,3,110000|1111111|1111000|100,smart,war_drums battle_standard old_comrades,1,1,0,14,300,,11,11,0,0,40,0 0 0 0,450 725 50 0
+905,B2,,1000,,merc_captain,1,31,4,26,2,0,5,111111|1111111|1111011|11110111,smart,whetstones mana_crystals war_drums,2,2,0,33,225,,13,17,1,0,40,0 0 0 0,1000 1000 900 775
+909,B2,,1000,,gate_warden,1,25,4,26,3,0,3,011111|1111110|1111111|111111101,smart,battle_standard old_comrades whetstones,1,3,1,40,375,,13,19,0,0,40,0 0 0 0,925 875 1000 625
+913,B2,,1000,,flame_spellblade,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,battle_standard war_drums whetstones,2,2,0,30,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+917,B2,,1000,,court_mage,1,30,4,27,2,0,5,111111|1111101|1111111|111111101,smart,whetstones war_drums battle_standard,2,3,1,36,250,,12,18,0,0,40,0 0 0 0,1000 875 1000 750
+921,B2,,1000,,knight_commander,0,0,4,23,7,0,5,100111|1111111|1111111|1110101000,smart,whetstones old_comrades battle_standard,1,4,2,31,525,,12,17,4,0,40,0 0 0 0,900 1000 1000 0
+925,B2,,1000,,flame_spellblade,1,27,4,24,4,0,3,111111|1111110|1110011|11011111,smart,whetstones battle_standard old_comrades,1,2,0,34,250,,10,16,1,0,40,0 0 0 0,1000 775 525 675
+929,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard whetstones war_drums,2,2,0,34,0,,8,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+933,B2,,1000,,royal_physician,1,29,4,24,4,0,6,110111|1111111|1111010|11110111,smart,battle_standard war_drums whetstones,2,2,0,25,250,,15,17,1,0,40,0 0 0 0,925 1000 600 725
+937,B2,,1000,,court_mage,0,0,4,25,4,0,6,111111|1111111|1111111|111110000,smart,whetstones battle_standard old_comrades,1,3,1,22,475,,12,17,2,0,40,0 0 0 0,1000 1000 1000 0
+941,B2,,1000,,court_mage,1,15,4,23,5,0,5,011111|1111101|1111111|11110001,smart,battle_standard mana_crystals whetstones,2,2,0,29,275,,13,15,2,0,40,0 0 0 0,950 925 1000 375
+945,B2,,1000,,gate_warden,0,0,4,19,9,0,4,010010|1111110|1111110|10101110,smart,battle_standard whetstones old_comrades,0,2,0,18,475,,15,17,1,0,40,0 0 0 0,475 525 525 0
+949,B2,,1000,,gate_warden,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard whetstones mana_crystals,2,2,0,25,0,,15,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+953,B2,,1000,,merc_captain,0,0,4,23,7,0,5,111000|0111111|1111111|1111111000,smart,whetstones war_drums mana_crystals,1,4,2,26,425,,15,18,0,0,40,0 0 0 0,550 725 850 0
+957,B2,,1000,,merc_captain,0,0,4,22,6,0,4,111111|1111111|1111100|11110000,smart,war_drums battle_standard whetstones,1,2,0,25,475,,9,15,2,0,40,0 0 0 0,1000 1000 600 0
+961,B2,,1000,,royal_physician,0,0,3,11,8,0,4,111111|1010110|100000,smart,whetstones war_drums,0,1,0,15,250,,1,5,1,0,40,0 0 0,1000 600 0
+965,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,old_comrades whetstones battle_standard,2,2,0,26,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+969,B2,,1000,,merc_captain,1,33,4,22,6,0,4,000001|1111111|1111110|11111111,smart,whetstones battle_standard war_drums,2,2,0,30,250,,14,19,0,0,40,0 0 0 0,550 825 700 825
+973,B2,,1000,,royal_physician,0,0,4,24,5,0,4,111111|1111111|1111111|111010000,smart,battle_standard whetstones war_drums,1,3,1,25,375,,8,16,2,0,40,0 0 0 0,1000 1000 1000 0
+977,B2,,1000,,court_mage,1,33,4,24,4,0,4,011101|1011111|1110111|11111111,smart,whetstones war_drums battle_standard,2,2,0,32,200,,11,17,0,0,40,0 0 0 0,825 750 700 825
+981,B2,,1000,,flame_spellblade,1,30,4,26,2,0,4,111111|1111111|1111111|11110011,smart,whetstones battle_standard old_comrades,2,2,0,30,125,,12,17,2,0,40,0 0 0 0,1000 1000 1000 750
+985,B2,,1000,,merc_captain,0,0,4,18,9,0,5,010010|1111111|1111111|1100000,smart,old_comrades battle_standard war_drums,1,1,0,16,250,,7,14,1,0,40,0 0 0 0,650 775 900 0
+989,B2,,1000,,wildfire_scout,0,0,1,0,6,0,1,000000,smart,,0,0,0,17,250,,0,0,0,0,40,0,0
+993,B2,,1000,,royal_physician,0,0,2,7,6,0,2,111011|1100000,smart,old_comrades,0,1,0,18,375,,2,2,0,0,40,0 0,925 0
+997,B2,,1000,,court_mage,0,0,4,15,11,0,3,000101|1111111|1110000|101100,smart,war_drums whetstones battle_standard,1,1,0,23,250,,8,12,1,0,40,0 0 0 0,650 775 125 0
+2,B2,,1000,,gate_warden,0,0,4,24,5,0,4,111111|0110111|1111110|111111100,smart,war_drums old_comrades mana_crystals,1,3,1,32,425,,15,17,0,0,40,0 0 0 0,1000 725 650 0
+6,B2,,1000,,wildfire_scout,1,17,4,23,5,0,4,111111|0101111|1110001|11111111,smart,whetstones old_comrades battle_standard,2,2,0,27,250,,5,14,0,0,40,0 0 0 0,1000 675 150 425
+10,B2,,1000,,wildfire_scout,1,40,4,26,2,0,4,111011|1011111|1111111|11111111,smart,fletchers_guild whetstones battle_standard,2,2,0,24,100,,11,18,0,0,40,0 0 0 0,900 900 1000 1000
+14,B2,,1000,,wildfire_scout,1,15,4,23,6,0,5,001000|1111111|1111111|111111101,smart,war_drums old_comrades mana_crystals,2,3,1,33,450,,9,19,0,0,40,0 0 0 0,150 425 700 375
+18,B2,,1000,,court_mage,0,0,4,20,8,0,5,100111|1111110|1111111|10100100,smart,whetstones battle_standard war_drums,0,2,0,17,525,,10,15,0,0,40,0 0 0 0,850 675 800 0
+22,B2,,1000,,royal_physician,0,0,4,21,8,0,3,000000|1111111|1111111|111111100,smart,whetstones war_drums battle_standard,1,3,1,28,425,,13,19,0,0,40,0 0 0 0,125 400 675 0
+26,B2,,1000,,court_mage,0,0,3,11,9,0,4,000010|1111111|1110000,smart,battle_standard whetstones,1,1,0,18,375,,6,9,0,0,40,0 0 0,325 600 0
+30,B2,,1000,,court_mage,1,15,4,26,3,0,5,111111|1111110|0111111|111111101,smart,battle_standard war_drums mana_crystals,1,3,1,37,375,,12,18,0,0,40,0 0 0 0,1000 700 625 375
+34,B2,,1000,,merc_captain,0,0,4,22,6,0,6,111111|1111110|1110110|11110010,smart,whetstones old_comrades war_drums,0,2,0,23,400,,13,16,2,0,40,0 0 0 0,1000 800 375 0
+38,B2,,1000,,court_mage,0,0,2,5,7,0,4,101111|000000,smart,battle_standard,0,0,0,10,200,,0,0,0,0,40,0 0,925 0
+42,B2,,1000,,gate_warden,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones battle_standard old_comrades,2,2,0,21,0,,15,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+46,B2,,1000,,winter_duchess,1,40,4,27,1,0,3,011111|1111111|1111111|11111111,smart,battle_standard mana_crystals whetstones,2,2,0,35,75,,7,19,0,0,40,0 0 0 0,925 1000 1000 1000
+50,B2,,1000,,merc_captain,0,0,3,12,8,0,5,111011|0011111|0110000,smart,whetstones war_drums,1,1,0,16,375,,2,6,0,0,40,0 0 0,875 725 0
+54,B2,,1000,,flame_spellblade,1,9,4,24,5,0,6,111101|1111111|1111000|111111101,smart,war_drums whetstones battle_standard,2,3,1,27,450,,10,17,0,0,40,0 0 0 0,925 1000 400 225
+58,B2,,1000,,royal_physician,0,0,4,21,5,0,4,111111|1111111|1111111|100000,smart,war_drums battle_standard mana_crystals,1,1,0,19,250,,10,13,0,0,40,0 0 0 0,1000 1000 1000 0
+62,B2,,1000,,gate_warden,0,0,4,21,8,0,3,011111|1111101|1111000|111110100,smart,battle_standard whetstones old_comrades,1,3,1,25,475,,14,15,1,0,40,0 0 0 0,925 900 325 0
+66,B2,,1000,,gate_warden,0,0,2,1,10,0,2,000000|00010,smart,old_comrades,0,0,0,12,250,,1,1,0,0,40,0 0,75 0
+70,B2,,1000,,royal_physician,0,0,4,21,6,0,5,111111|1111110|1111111|1000010,smart,war_drums whetstones battle_standard,0,1,0,14,300,,12,14,0,0,40,0 0 0 0,1000 750 875 0
+74,B2,,1000,,royal_physician,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones old_comrades battle_standard,2,2,0,27,0,,14,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+78,B2,,1000,,gate_warden,0,0,2,3,8,0,2,100110|00000,smart,war_drums,0,0,0,14,250,,0,0,1,0,40,0 0,675 0
+82,B2,,1000,,merc_captain,1,37,4,23,5,0,4,100000|1111111|1111111|11111111,smart,battle_standard war_drums whetstones,2,2,0,33,200,,16,19,0,0,40,0 0 0 0,250 525 800 925
+86,B2,,1000,,gate_warden,0,0,3,11,9,0,4,101111|1000111|1000100,smart,old_comrades whetstones,1,1,0,13,350,,4,5,0,0,40,0 0 0,925 600 0
+90,B2,,1000,,winter_duchess,1,28,4,27,2,0,5,111111|1111110|1111111|111111101,smart,whetstones battle_standard war_drums,1,3,1,24,300,,8,19,0,0,40,0 0 0 0,1000 700 825 700
+94,B2,,1000,,winter_duchess,0,0,4,24,5,0,3,111111|1111111|1111111|111001000,smart,war_drums old_comrades whetstones,1,3,1,23,475,,7,16,0,0,40,0 0 0 0,1000 1000 1000 0
+98,B2,,1000,,merc_captain,1,40,4,27,1,0,3,111101|1111111|1111111|11111111,smart,whetstones mana_crystals battle_standard,2,2,0,33,50,,12,19,1,0,40,0 0 0 0,950 1000 1000 1000
+102,B2,,1000,,knight_commander,1,36,4,26,2,0,5,111111|1011101|1111111|11111111,smart,battle_standard mana_crystals whetstones,2,2,0,20,200,,15,17,0,0,40,0 0 0 0,1000 650 775 900
+106,B2,,1000,,winter_duchess,1,38,4,27,1,0,3,111111|1111110|1111111|11111111,smart,battle_standard fletchers_guild whetstones,1,2,0,36,300,,5,19,0,0,40,0 0 0 0,1000 700 825 950
+110,B2,,1000,,court_mage,1,31,4,22,6,0,5,110000|1111010|1111111|11111111,smart,battle_standard whetstones old_comrades,1,2,0,32,200,,14,18,0,0,40,0 0 0 0,400 375 650 775
+114,B2,,1000,,court_mage,1,40,4,27,1,0,3,111111|1011111|1111111|11111111,smart,whetstones battle_standard mana_crystals,2,2,0,34,125,,6,18,0,0,40,0 0 0 0,1000 875 1000 1000
+118,B2,,1000,,wildfire_scout,1,33,4,26,2,0,5,111111|0111111|1111111|11110111,smart,battle_standard whetstones war_drums,2,2,0,31,175,,12,17,0,0,40,0 0 0 0,1000 825 950 825
+122,B2,,1000,,court_mage,0,0,4,18,7,0,6,111111|1011100|1111111|10000,smart,whetstones old_comrades war_drums,0,1,0,9,325,,6,11,0,0,40,0 0 0 0,1000 400 675 0
+126,B2,,1000,,court_mage,0,0,4,22,7,0,4,100011|1110111|1111111|111111000,smart,war_drums old_comrades whetstones,1,3,1,22,500,,13,17,0,0,40,0 0 0 0,675 700 825 0
+130,B2,,1000,,gate_warden,0,0,2,2,8,0,2,110000|0000,smart,war_drums,0,0,0,7,225,,0,0,0,0,40,0 0,375 0
+134,B2,,1000,,knight_commander,1,32,4,26,2,0,3,111111|1111111|1111100|11111111,smart,battle_standard old_comrades whetstones,2,2,0,29,200,,11,18,2,1,40,0 0 1 0,1000 1000 675 800
+138,B2,,1000,,knight_commander,1,8,4,19,10,0,5,010000|0111110|1111111|101011101,smart,war_drums whetstones old_comrades,1,3,1,37,350,,9,16,3,0,40,0 0 0 0,375 175 450 200
+142,B2,,1000,,merc_captain,0,0,4,20,8,0,3,100111|1111111|1110000|11111100,smart,whetstones old_comrades battle_standard,1,2,0,25,350,,7,15,0,0,40,0 0 0 0,800 925 250 0
+146,B2,,1000,,merc_captain,0,0,2,1,10,0,1,000000|00100,smart,old_comrades,0,0,0,15,225,,1,1,0,0,40,0 0,300 0
+150,B2,,1000,,royal_physician,0,0,4,22,6,0,2,101111|1111110|1111111|11010100,smart,battle_standard old_comrades whetstones,0,2,0,16,500,,11,16,0,0,40,0 0 0 0,950 675 800 0
+154,B2,,1000,,gate_warden,0,0,3,9,10,0,4,010000|1111111|001000,smart,battle_standard mana_crystals,1,1,0,19,325,,3,7,0,0,40,0 0 0,325 600 0
+158,B2,,1000,,flame_spellblade,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones battle_standard fletchers_guild,2,2,0,29,0,,14,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+162,B2,,1000,,gate_warden,0,0,4,18,9,0,5,000000|1111111|1111111|1111000,smart,whetstones battle_standard old_comrades,1,1,0,18,325,,4,16,0,0,40,0 0 0 0,175 450 725 0
+166,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,mana_crystals battle_standard war_drums,2,2,0,31,0,,13,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+170,B2,,1000,,wildfire_scout,0,0,3,9,10,0,3,000000|1111111|100010,smart,war_drums battle_standard,1,1,0,16,250,,6,8,0,0,40,0 0 0,150 425 0
+174,B2,,1000,,wildfire_scout,1,15,4,28,2,0,3,111111|1111111|1111111|1111111001,smart,whetstones old_comrades mana_crystals,2,4,2,48,375,,5,19,0,0,40,0 0 0 0,1000 1000 1000 375
+178,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard war_drums whetstones,2,2,0,33,0,,9,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+182,B2,,1000,,royal_physician,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,mana_crystals whetstones battle_standard,2,2,0,32,0,,10,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+186,B2,,1000,,gate_warden,1,30,4,25,3,0,4,011111|1111111|1110110|11111111,smart,war_drums whetstones old_comrades,2,2,0,41,300,,11,18,0,0,40,0 0 0 0,875 1000 475 750
+190,B2,,1000,,wildfire_scout,0,0,2,4,8,0,2,001011|100000,smart,whetstones,0,0,0,15,225,,1,1,0,0,40,0 0,675 0
+194,B2,,1000,,winter_duchess,1,34,4,27,1,0,5,111111|1111111|1111111|11111011,smart,battle_standard whetstones war_drums,2,2,0,23,150,,12,18,1,0,40,0 0 0 0,1000 1000 1000 850
+198,B2,,1000,,knight_commander,1,35,4,27,1,0,3,111111|1111111|1111111|11110111,smart,whetstones war_drums mana_crystals,2,2,0,24,125,,12,18,1,0,40,0 0 0 0,1000 1000 1000 875
+202,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones war_drums old_comrades,2,2,0,39,0,,8,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+206,B2,,1000,,gate_warden,1,20,4,22,7,0,2,000110|0111110|1111111|111111101,smart,war_drums battle_standard whetstones,1,3,1,32,275,,14,18,0,0,40,0 0 0 0,650 375 650 500
+210,B2,,1000,,gate_warden,1,40,4,26,2,0,4,001111|1111111|1111111|11111111,smart,battle_standard whetstones war_drums,2,2,0,30,100,,13,19,0,0,40,0 0 0 0,850 975 1000 1000
+214,B2,,1000,,wildfire_scout,0,0,4,17,8,0,4,011011|1110111|1011111|10000,smart,war_drums whetstones old_comrades,1,1,0,11,325,,6,11,1,0,40,0 0 0 0,850 900 800 0
+218,B2,,1000,,knight_commander,1,29,4,26,2,0,4,111111|1111111|1111111|11111001,smart,whetstones battle_standard war_drums,2,2,0,33,150,,15,17,2,0,40,0 0 0 0,1000 1000 1000 725
+222,B2,,1000,,knight_commander,1,4,4,21,8,0,5,111000|1111100|1111110|111011101,smart,war_drums fletchers_guild battle_standard,1,3,1,28,400,,11,17,1,0,40,0 0 0 0,575 325 275 100
+226,B2,,1000,,gate_warden,0,0,2,4,8,0,3,001111|000000,smart,war_drums,0,0,0,15,200,,0,0,0,0,40,0 0,900 0
+230,B2,,1000,,wildfire_scout,0,0,4,22,4,0,5,111111|1111111|1111111|101000,smart,mana_crystals whetstones fletchers_guild,1,1,0,16,325,,11,14,0,0,40,0 0 0 0,1000 1000 1000 0
+234,B2,,1000,,royal_physician,0,0,2,5,8,0,2,000000|1111100,smart,whetstones,0,1,0,22,375,,4,5,0,0,40,0 0,150 0
+238,B2,,1000,,wildfire_scout,0,0,4,12,11,0,5,000000|1111101|1110101|100,smart,whetstones war_drums battle_standard,1,1,0,11,275,,8,10,0,0,40,0 0 0 0,175 325 200 0
+242,B2,,1000,,gate_warden,0,0,2,4,8,0,2,000011|110000,smart,war_drums,0,0,0,15,275,,2,2,0,0,40,0 0,575 0
+246,B2,,1000,,winter_duchess,1,40,4,27,1,0,6,110111|1111111|1111111|11111111,smart,battle_standard whetstones old_comrades,2,2,0,26,100,,10,19,0,0,40,0 0 0 0,900 1000 1000 1000
+250,B2,,1000,,knight_commander,1,19,4,25,4,0,6,111111|1111110|1111101|111011101,smart,battle_standard whetstones old_comrades,1,3,1,39,325,,17,17,1,0,40,0 0 0 0,1000 875 900 475
+254,B2,,1000,,merc_captain,0,0,4,19,9,0,4,101000|1111111|1111000|10111110,smart,war_drums whetstones old_comrades,1,2,0,15,500,,8,16,0,0,40,0 0 0 0,450 725 150 0
+258,B2,,1000,,royal_physician,1,34,4,26,2,0,3,111011|1111111|1111111|11110111,smart,old_comrades war_drums whetstones,2,2,0,26,175,,12,18,1,0,40,0 0 0 0,825 950 1000 850
+262,B2,,1000,,merc_captain,0,0,2,5,8,0,3,101110|1000000,smart,mana_crystals,0,1,0,27,400,,1,1,0,0,40,0 0,800 0
+266,B2,,1000,,gate_warden,0,0,4,20,9,0,3,100000|1111111|1111111|110110100,smart,whetstones mana_crystals old_comrades,1,3,1,33,475,,12,17,0,0,40,0 0 0 0,325 600 875 0
+270,B2,,1000,,court_mage,1,30,4,22,6,0,3,001010|1111111|1111111|11110101,smart,battle_standard war_drums whetstones,2,2,0,30,125,,14,17,2,0,40,0 0 0 0,500 775 900 750
+274,B2,,1000,,court_mage,1,30,4,24,4,0,6,111111|1110000|1111111|11111111,smart,whetstones battle_standard war_drums,1,2,0,27,325,,11,16,0,0,40,0 0 0 0,1000 200 475 750
+278,B2,,1000,,court_mage,0,0,4,15,10,0,4,101111|1001000|1111111|10000,smart,war_drums whetstones battle_standard,0,1,0,13,300,,9,9,2,0,40,0 0 0 0,925 425 700 0
+282,B2,,1000,,court_mage,1,39,4,26,2,0,5,111111|1001111|1111111|11111111,smart,war_drums battle_standard whetstones,2,2,0,25,150,,11,17,0,0,40,0 0 0 0,1000 725 850 975
+286,B2,,1000,,knight_commander,1,9,4,27,3,0,3,111111|1110111|1111111|1111111001,smart,fletchers_guild old_comrades whetstones,2,4,2,40,400,,11,18,1,0,40,0 0 0 0,1000 925 1000 225
+290,B2,,1000,,royal_physician,0,0,4,16,7,0,4,111111|1011000|1110111|010,smart,whetstones war_drums battle_standard,0,1,0,13,375,,7,9,0,0,40,0 0 0 0,1000 25 100 0
+294,B2,,1000,,gate_warden,0,0,3,10,8,0,3,001111|1111100|10000,smart,whetstones war_drums,0,1,0,10,325,,6,6,1,0,40,0 0 0,775 500 0
+298,B2,,1000,,merc_captain,0,0,3,14,6,0,3,111100|1111111|1010100,smart,whetstones battle_standard,1,1,0,28,400,,6,9,0,0,40,0 0 0,575 850 0
+302,B2,,1000,,knight_commander,1,33,4,25,3,0,5,010111|1111111|1111110|11111111,smart,war_drums old_comrades battle_standard,2,2,0,30,300,,15,19,0,0,40,0 0 0 0,825 950 700 825
+306,B2,,1000,,merc_captain,0,0,2,2,9,0,2,100000|00100,smart,old_comrades,0,0,0,19,225,,0,1,0,0,40,0 0,350 0
+310,B2,,1000,,court_mage,0,0,2,6,7,0,3,110111|1000000,smart,whetstones,0,1,0,15,350,,1,1,0,0,40,0 0,900 0
+314,B2,,1000,,winter_duchess,1,37,4,26,2,0,5,111110|1111110|1111111|11111111,smart,mana_crystals old_comrades war_drums,1,2,0,23,275,,12,19,0,0,40,0 0 0 0,825 675 800 925
+318,B2,,1000,,knight_commander,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,31,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+322,B2,,1000,,merc_captain,0,0,3,12,6,0,5,111111|1111110|00000,smart,whetstones battle_standard,0,1,0,14,375,,5,6,0,0,40,0 0 0,1000 625 0
+326,B2,,1000,,court_mage,0,0,4,19,9,0,6,001011|1111111|1111111|11000000,smart,war_drums battle_standard whetstones,1,2,0,17,500,,10,14,0,0,40,0 0 0 0,800 925 1000 0
+330,B2,,1000,,gate_warden,1,35,4,26,2,0,5,110111|1111111|1111111|11111011,smart,whetstones war_drums old_comrades,2,2,0,34,125,,12,18,2,0,40,0 0 0 0,950 1000 1000 875
+334,B2,,1000,,flame_spellblade,0,0,3,14,6,0,5,111111|1111110|1100000,smart,old_comrades whetstones,0,1,0,17,400,,2,8,0,0,40,0 0 0,1000 675 0
+338,B2,,1000,,wildfire_scout,0,0,2,0,9,0,2,000000|000,smart,war_drums,0,0,0,13,250,,0,0,0,0,40,0 0,75 0
+342,B2,,1000,,court_mage,1,35,4,24,4,0,4,111110|1111000|1111111|11111111,smart,whetstones battle_standard war_drums,1,2,0,29,225,,11,17,0,0,40,0 0 0 0,775 325 600 875
+346,B2,,1000,,royal_physician,1,31,4,28,1,0,3,111111|1111111|1111111|111111101,smart,battle_standard war_drums old_comrades,2,3,1,44,225,,8,19,0,1,40,0 0 1 0,1000 1000 1000 775
+350,B2,,1000,,royal_physician,1,30,4,24,4,0,5,101111|1111000|1111111|11111111,smart,war_drums whetstones battle_standard,1,2,0,29,275,,15,17,0,0,40,0 0 0 0,900 350 625 750
+354,B2,,1000,,winter_duchess,1,31,4,28,1,0,5,111111|1111111|1111111|111111101,smart,war_drums whetstones mana_crystals,2,3,1,36,225,,10,19,1,0,40,0 0 0 0,1000 1000 1000 775
+358,B2,,1000,,court_mage,0,0,3,10,9,0,3,000111|1111011|100000,smart,war_drums battle_standard,1,1,0,16,250,,4,6,0,0,40,0 0 0,675 550 0
+362,B2,,1000,,gate_warden,1,31,4,21,7,0,2,001010|1011101|1111110|11111111,smart,battle_standard war_drums old_comrades,2,2,0,36,275,,10,17,1,0,40,0 0 0 0,600 650 500 775
+366,B2,,1000,,gate_warden,0,0,3,8,10,0,3,000000|1011110|11100,smart,war_drums battle_standard,0,1,0,11,300,,7,8,0,0,40,0 0 0,200 50 0
+370,B2,,1000,,gate_warden,0,0,3,13,5,0,3,111111|1111111|00000,smart,war_drums battle_standard,1,1,0,17,275,,4,6,0,0,40,0 0 0,1000 1000 0
+374,B2,,1000,,knight_commander,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard mana_crystals whetstones,2,2,0,33,0,,13,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+378,B2,,1000,,flame_spellblade,1,24,4,28,1,0,3,111111|1111111|1111111|111111101,smart,battle_standard mana_crystals war_drums,2,3,1,40,400,,12,19,0,0,40,0 0 0 0,1000 1000 1000 600
+382,B2,,1000,,royal_physician,1,22,4,25,3,0,5,111111|1111111|1111111|11100101,smart,whetstones mana_crystals battle_standard,2,2,0,20,200,,10,16,3,0,40,0 0 0 0,1000 1000 1000 550
+386,B2,,1000,,royal_physician,1,22,4,24,5,0,2,111000|1111111|1111110|111111101,smart,battle_standard war_drums whetstones,2,3,1,38,350,,11,19,1,0,40,0 0 0 0,700 825 775 550
+390,B2,,1000,,flame_spellblade,1,23,4,28,1,0,3,111111|1111111|1111111|111111101,smart,whetstones old_comrades mana_crystals,2,3,1,39,425,,15,19,0,0,40,0 0 0 0,1000 1000 1000 575
+394,B2,,1000,,winter_duchess,0,0,2,1,9,0,2,000000|1000,smart,whetstones,0,0,0,11,250,,0,1,0,0,40,0 0,150 0
+398,B2,,1000,,gate_warden,0,0,4,11,12,0,3,101111|0000010|1100111|000,smart,whetstones battle_standard war_drums,0,1,0,13,275,,4,5,2,0,40,0 0 0 0,900 175 175 0
+402,B2,,1000,,court_mage,0,0,4,13,11,0,2,000000|0111111|1111111|0000,smart,whetstones battle_standard war_drums,1,1,0,13,275,,8,11,0,0,40,0 0 0 0,100 275 550 0
+406,B2,,1000,,flame_spellblade,1,34,4,26,2,0,5,111111|1111110|1111101|11111111,smart,war_drums old_comrades battle_standard,1,2,0,32,300,,13,18,1,0,40,0 0 0 0,1000 700 725 850
+410,B2,,1000,,gate_warden,0,0,4,20,7,0,3,011111|1111111|1100110|1011010,smart,battle_standard war_drums whetstones,1,1,0,24,325,,10,14,0,0,40,0 0 0 0,900 1000 275 0
+414,B2,,1000,,wildfire_scout,0,0,2,6,7,0,2,111111|0000000,smart,war_drums,0,1,0,16,350,,0,0,0,0,40,0 0,1000 0
+418,B2,,1000,,knight_commander,1,1,4,22,7,0,5,111111|1110100|1110110|111101101,smart,whetstones old_comrades battle_standard,1,3,1,33,350,,12,15,1,0,40,0 0 0 0,1000 450 225 25
+422,B2,,1000,,wildfire_scout,1,28,4,27,2,0,4,110111|1111111|1111111|111111101,smart,whetstones battle_standard war_drums,2,3,1,29,300,,7,19,0,0,40,0 0 0 0,925 1000 1000 700
+426,B2,,1000,,merc_captain,0,0,4,16,12,0,2,000000|1111001|1111110|10110110,smart,battle_standard whetstones old_comrades,1,2,0,27,400,,11,15,3,0,40,0 0 0 0,150 200 300 0
+430,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,war_drums whetstones old_comrades,2,2,0,30,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+434,B2,,1000,,flame_spellblade,0,0,4,23,5,0,4,111111|1111111|1111111|10101000,smart,war_drums whetstones battle_standard,1,2,0,17,500,,9,15,0,0,40,0 0 0 0,1000 1000 1000 0
+438,B2,,1000,,royal_physician,0,0,4,23,6,0,4,010111|1111111|1111111|111011000,smart,whetstones old_comrades battle_standard,1,3,1,25,450,,11,17,0,0,40,0 0 0 0,775 900 1000 0
+442,B2,,1000,,wildfire_scout,0,0,4,18,8,0,2,011111|1111000|1111111|110000,smart,battle_standard whetstones fletchers_guild,0,1,0,16,275,,8,12,0,0,40,0 0 0 0,900 425 700 0
+446,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,mana_crystals war_drums battle_standard,2,2,0,40,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+450,B2,,1000,,winter_duchess,1,31,4,28,1,0,3,111111|1111111|1111111|111111101,smart,old_comrades whetstones war_drums,2,3,1,40,225,,10,19,1,0,40,0 0 0 0,1000 1000 1000 775
+454,B2,,1000,,court_mage,1,34,4,22,6,0,4,000000|1111111|1111111|11111111,smart,war_drums mana_crystals whetstones,2,2,0,25,200,,15,19,0,0,40,0 0 0 0,175 450 725 850
+458,B2,,1000,,knight_commander,1,40,4,26,2,0,5,011111|1111111|1111101|11111111,smart,battle_standard whetstones old_comrades,2,2,0,22,125,,11,18,1,0,40,0 0 0 0,900 1000 875 1000
+462,B2,,1000,,winter_duchess,1,3,4,27,3,0,4,110111|1111111|1111111|1111111001,smart,old_comrades whetstones battle_standard,2,4,2,62,500,,8,19,1,0,40,0 0 0 0,950 1000 1000 75
+466,B2,,1000,,wildfire_scout,0,0,2,3,10,0,3,000000|1110000,smart,whetstones,0,1,0,14,350,,2,3,0,0,40,0 0,250 0
+470,B2,,1000,,wildfire_scout,0,0,2,5,8,0,3,111000|1100000,smart,whetstones,0,1,0,11,325,,2,2,0,0,40,0 0,525 0
+474,B2,,1000,,winter_duchess,1,40,4,25,3,0,5,101110|1111110|1111111|11111111,smart,battle_standard war_drums old_comrades,1,2,0,28,325,,17,19,0,0,40,0 0 0 0,800 600 875 1000
+478,B2,,1000,,gate_warden,0,0,2,6,7,0,3,011110|1100000,smart,battle_standard,0,1,0,16,375,,0,2,0,0,40,0 0,800 0
+482,B2,,1000,,gate_warden,0,0,4,14,11,0,3,000010|1110101|1111111|10000,smart,battle_standard whetstones old_comrades,1,1,0,22,300,,5,11,0,0,40,0 0 0 0,375 425 700 0
+486,B2,,1000,,flame_spellblade,1,8,4,26,3,0,4,111111|1111111|1111111|111110001,smart,whetstones battle_standard war_drums,2,3,1,34,450,,8,17,1,0,40,0 0 0 0,1000 1000 1000 200
+490,B2,,1000,,winter_duchess,1,26,4,27,2,0,3,101111|1111111|1111111|111111101,smart,war_drums battle_standard old_comrades,2,3,1,50,350,,9,19,0,0,40,0 0 0 0,900 1000 1000 650
+494,B2,,1000,,royal_physician,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,mana_crystals battle_standard war_drums,2,2,0,32,0,,17,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+498,B2,,1000,,merc_captain,0,0,2,6,7,0,4,011111|0001000,smart,battle_standard,0,1,0,8,300,,1,1,0,0,40,0 0,900 0
+502,B2,,1000,,court_mage,0,0,2,2,8,0,3,010000|1000,smart,war_drums,0,0,0,13,225,,1,1,0,0,40,0 0,125 0
+506,B2,,1000,,gate_warden,0,0,2,8,5,0,3,111111|1100000,smart,old_comrades,0,1,0,20,325,,1,2,0,0,40,0 0,1000 0
+510,B2,,1000,,winter_duchess,1,39,4,26,2,0,4,111111|1101011|1111111|11111111,smart,fletchers_guild old_comrades whetstones,2,2,0,43,225,,13,17,0,0,40,0 0 0 0,1000 575 850 975
+514,B2,,1000,,merc_captain,0,0,4,16,8,0,5,011111|1111111|1110000|1000,smart,old_comrades whetstones battle_standard,1,1,0,10,350,,8,10,2,0,40,0 0 0 0,950 1000 250 0
+518,B2,,1000,,court_mage,0,0,4,15,11,0,2,100000|0111110|1111111|101000,smart,battle_standard old_comrades whetstones,0,1,0,20,325,,9,13,0,0,40,0 0 0 0,325 275 550 0
+522,B2,,1000,,wildfire_scout,1,37,4,24,4,0,4,111000|1111111|1110111|11111111,smart,war_drums battle_standard old_comrades,2,2,0,35,200,,14,18,0,0,40,0 0 0 0,550 825 800 925
+526,B2,,1000,,merc_captain,1,1,4,24,6,0,4,111000|1111111|1111111|1111110001,smart,battle_standard old_comrades whetstones,2,4,2,46,425,,10,18,0,0,40,0 0 0 0,600 875 1000 25
+530,B2,,1000,,gate_warden,1,20,4,23,5,0,4,111111|0100111|1111111|11101011,smart,whetstones battle_standard fletchers_guild,2,2,0,30,200,,11,14,0,0,40,0 0 0 0,1000 625 750 500
+534,B2,,1000,,knight_commander,1,32,4,27,1,0,5,111111|1111111|1111111|11110111,smart,war_drums battle_standard old_comrades,2,2,0,34,200,,14,18,1,2,40,0 0 2 0,1000 1000 1000 800
+538,B2,,1000,,royal_physician,1,39,4,25,3,0,3,111110|1111011|1111101|11111111,smart,old_comrades battle_standard war_drums,2,2,0,24,175,,12,17,2,0,40,0 0 0 0,825 850 850 975
+542,B2,,1000,,gate_warden,1,19,4,22,6,0,3,101100|1111110|1111111|11110101,smart,war_drums old_comrades whetstones,1,2,0,26,325,,8,17,0,0,40,0 0 0 0,675 475 750 475
+546,B2,,1000,,flame_spellblade,1,18,4,26,3,0,4,110111|1111111|1111110|111111101,smart,fletchers_guild battle_standard war_drums,2,3,1,56,350,,11,19,1,0,40,0 0 0 0,950 1000 675 450
+550,B2,,1000,,flame_spellblade,0,0,4,20,5,0,5,111111|1111110|1111111|10000,smart,whetstones battle_standard war_drums,0,1,0,12,325,,8,13,0,0,40,0 0 0 0,1000 825 950 0
+554,B2,,1000,,court_mage,1,21,4,25,4,0,4,011111|1111111|1111110|111111001,smart,battle_standard war_drums mana_crystals,2,3,1,48,275,,13,18,3,0,40,0 0 0 0,925 1000 825 525
+558,B2,,1000,,gate_warden,0,0,2,0,10,0,2,000000|0000,smart,battle_standard,0,0,0,11,200,,0,0,0,0,40,0 0,300 0
+562,B2,,1000,,gate_warden,0,0,4,18,9,0,3,000111|1011111|1110110|1100110,smart,war_drums whetstones battle_standard,1,1,0,18,275,,8,14,0,0,40,0 0 0 0,675 625 350 0
+566,B2,,1000,,merc_captain,1,39,4,25,3,0,4,111000|1111111|1111111|11111111,smart,whetstones war_drums old_comrades,2,2,0,32,225,,8,19,0,0,40,0 0 0 0,450 725 850 975
+570,B2,,1000,,flame_spellblade,1,17,4,23,6,0,4,101111|1000111|1111101|111111101,smart,war_drums battle_standard old_comrades,2,3,1,36,450,,12,15,1,0,40,0 0 0 0,900 575 750 425
+574,B2,,1000,,knight_commander,0,0,4,25,4,0,4,111111|1111111|1111111|111011000,smart,whetstones battle_standard war_drums,1,3,1,25,450,,9,17,0,0,40,0 0 0 0,1000 1000 1000 0
+578,B2,,1000,,merc_captain,0,0,4,20,8,0,3,110001|1111111|1111111|11100000,smart,battle_standard whetstones old_comrades,1,2,0,14,500,,10,15,0,0,40,0 0 0 0,675 800 925 0
+582,B2,,1000,,flame_spellblade,1,32,4,26,2,0,4,111111|1111111|1111010|11111111,smart,battle_standard whetstones war_drums,2,2,0,27,375,,9,18,0,0,40,0 0 0 0,1000 1000 525 800
+586,B2,,1000,,flame_spellblade,0,0,3,11,7,0,4,111111|1111000|10000,smart,battle_standard whetstones,0,1,0,16,325,,3,5,0,0,40,0 0 0,1000 350 0
+590,B2,,1000,,merc_captain,0,0,3,9,9,0,3,110000|1110111|10000,smart,war_drums mana_crystals,1,1,0,10,250,,6,6,0,0,40,0 0 0,325 450 0
+594,B2,,1000,,royal_physician,0,0,3,13,7,0,4,101111|1111110|1001000,smart,war_drums whetstones,0,1,0,26,350,,6,8,1,0,40,0 0 0,950 875 0
+598,B2,,1000,,royal_physician,1,25,4,23,6,0,5,000010|1111111|1111111|111111101,smart,whetstones old_comrades mana_crystals,2,3,1,42,375,,16,19,1,0,40,0 0 0 0,500 775 900 625
+602,B2,,1000,,merc_captain,0,0,4,17,11,0,3,000000|1111111|1110111|11001010,smart,whetstones battle_standard war_drums,1,2,0,22,450,,12,15,1,0,40,0 0 0 0,25 300 425 0
+606,B2,,1000,,flame_spellblade,0,0,3,15,5,0,4,111111|1111111|1100000,smart,whetstones battle_standard,1,1,0,14,425,,4,8,0,0,40,0 0 0,1000 1000 0
+610,B2,,1000,,flame_spellblade,0,0,4,22,7,0,4,111111|1111001|1111111|111100000,smart,war_drums battle_standard whetstones,1,3,1,36,475,,9,14,3,0,40,0 0 0 0,1000 750 875 0
+614,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones war_drums battle_standard,2,2,0,28,0,,10,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+618,B2,,1000,,court_mage,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,battle_standard whetstones mana_crystals,2,2,0,30,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+622,B2,,1000,,flame_spellblade,1,17,4,23,6,0,4,110111|1100100|1111111|111111101,smart,whetstones battle_standard war_drums,1,3,1,39,375,,12,16,0,0,40,0 0 0 0,950 250 525 425
+626,B2,,1000,,merc_captain,1,20,4,25,4,0,4,100111|1111111|1111111|111101101,smart,whetstones war_drums battle_standard,2,3,1,32,375,,11,18,1,0,40,0 0 0 0,775 900 1000 500
+630,B2,,1000,,flame_spellblade,1,40,4,28,0,0,2,111111|1111111|1111111|11111111,smart,whetstones war_drums mana_crystals,2,2,0,37,0,,9,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+634,B2,,1000,,gate_warden,0,0,3,6,11,0,3,000100|0100110|1100,smart,battle_standard whetstones,0,1,0,19,250,,4,5,0,0,40,0 0 0,475 100 0
+638,B2,,1000,,wildfire_scout,0,0,4,20,7,0,3,101111|1001111|1111111|1101000,smart,whetstones battle_standard old_comrades,1,1,0,31,325,,9,13,0,0,40,0 0 0 0,900 700 825 0
+642,B2,,1000,,wildfire_scout,0,0,3,12,7,0,2,110110|1111101|101000,smart,old_comrades battle_standard,1,1,0,13,300,,6,7,1,0,40,0 0 0,750 800 0
+646,B2,,1000,,knight_commander,0,0,4,21,7,0,5,011010|1111110|1111110|11111100,smart,battle_standard whetstones mana_crystals,0,2,0,15,475,,17,18,3,0,40,0 0 0 0,775 725 625 0
+650,B2,,1000,,gate_warden,0,0,3,12,8,0,4,110000|1111111|1101000,smart,battle_standard war_drums,1,1,0,19,300,,3,9,0,0,40,0 0 0,425 700 0
+654,B2,,1000,,knight_commander,1,29,4,27,2,0,4,111110|1111111|1111111|111111101,smart,battle_standard war_drums old_comrades,2,3,1,40,275,,9,19,1,0,40,0 0 0 0,875 1000 1000 725
+658,B2,,1000,,merc_captain,0,0,2,0,11,0,2,000000|00000,smart,battle_standard,0,0,0,17,275,,0,0,2,0,40,0 0,450 0
+662,B2,,1000,,royal_physician,0,0,4,18,9,0,6,101111|1111100|1110100|1110010,smart,fletchers_guild battle_standard old_comrades,0,1,0,13,300,,12,13,4,0,40,0 0 0 0,875 575 200 0
+666,B2,,1000,,wildfire_scout,1,34,4,21,7,0,4,000000|1011111|1111111|11111111,smart,battle_standard war_drums old_comrades,2,2,0,25,225,,14,18,3,0,40,0 0 0 0,300 450 725 850
+670,B2,,1000,,royal_physician,1,35,4,26,2,0,4,111101|1111111|1111111|11111101,smart,whetstones battle_standard war_drums,2,2,0,33,125,,11,18,1,0,40,0 0 0 0,900 1000 1000 875
+674,B2,,1000,,gate_warden,0,0,3,9,10,0,2,111000|1010110|101000,smart,battle_standard war_drums,0,1,0,17,275,,5,6,0,0,40,0 0 0,525 225 0
+678,B2,,1000,,gate_warden,0,0,2,1,10,0,2,001000|00000,smart,old_comrades,0,0,0,14,250,,0,0,0,0,40,0 0,475 0
+682,B2,,1000,,merc_captain,1,17,4,25,4,0,3,111110|1111110|1101111|111111101,smart,whetstones battle_standard war_drums,1,3,1,32,400,,10,18,0,0,40,0 0 0 0,875 750 700 425
+686,B2,,1000,,winter_duchess,0,0,4,18,10,0,3,100000|1111110|1111110|11110010,smart,battle_standard war_drums old_comrades,0,2,0,18,425,,13,17,2,0,40,0 0 0 0,425 375 450 0
+690,B2,,1000,,royal_physician,1,30,4,25,3,0,3,111111|1111001|1111111|11110111,smart,mana_crystals whetstones battle_standard,2,2,0,29,250,,9,16,2,0,40,0 0 0 0,1000 850 975 750
+694,B2,,1000,,knight_commander,0,0,4,18,11,0,4,000010|1111100|1111111|111110000,smart,old_comrades whetstones battle_standard,0,3,1,35,350,,16,16,6,0,40,0 0 0 0,550 325 600 0
+698,B2,,1000,,merc_captain,0,0,2,3,9,0,3,000011|100000,smart,war_drums,0,0,0,20,250,,0,1,0,0,40,0 0,575 0
+702,B2,,1000,,wildfire_scout,1,34,4,20,8,0,5,000000|0011111|1111111|11111111,smart,battle_standard old_comrades whetstones,2,2,0,31,175,,15,17,1,0,40,0 0 0 0,300 300 575 850
+706,B2,,1000,,knight_commander,1,23,4,27,2,0,5,111111|0111111|1111111|111111101,smart,whetstones war_drums battle_standard,2,3,1,35,425,,11,18,0,0,40,0 0 0 0,1000 875 1000 575
+710,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones battle_standard old_comrades,2,2,0,34,0,,2,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+714,B2,,1000,,knight_commander,1,7,4,28,2,0,3,111111|1111111|1111111|1111111001,smart,whetstones old_comrades war_drums,2,4,2,38,500,,11,19,0,0,40,0 0 0 0,1000 1000 1000 175
+718,B2,,1000,,royal_physician,0,0,4,22,6,0,2,100101|1111111|1111111|11110010,smart,whetstones battle_standard war_drums,1,2,0,16,475,,11,17,0,1,40,0 0 1 0,725 850 975 0
+722,B2,,1000,,merc_captain,0,0,3,4,12,0,2,000100|1010100|000,smart,whetstones battle_standard,0,1,0,16,250,,2,3,0,0,40,0 0 0,425 50 0
+726,B2,,1000,,merc_captain,0,0,4,18,9,0,4,111000|1111111|1110111|1010000,smart,war_drums battle_standard whetstones,1,1,0,22,325,,7,13,0,0,40,0 0 0 0,600 875 825 0
+730,B2,,1000,,gate_warden,0,0,2,4,9,0,2,000000|1110100,smart,war_drums,0,1,0,19,200,,3,4,0,0,40,0 0,200 0
+734,B2,,1000,,flame_spellblade,1,2,4,23,6,0,4,011111|1111111|1110000|111111101,smart,battle_standard whetstones war_drums,2,3,1,47,375,,3,16,0,0,40,0 0 0 0,950 1000 150 50
+738,B2,,1000,,court_mage,0,0,4,17,10,0,3,000000|1111111|1111111|1110000,smart,battle_standard mana_crystals war_drums,1,1,0,18,275,,12,15,0,0,40,0 0 0 0,75 350 625 0
+742,B2,,1000,,knight_commander,0,0,4,20,7,0,5,111010|1111110|1111111|1110000,smart,battle_standard mana_crystals old_comrades,0,1,0,20,375,,12,15,0,0,40,0 0 0 0,725 475 750 0
+746,B2,,1000,,gate_warden,0,0,2,4,9,0,2,010000|1101000,smart,whetstones,0,1,0,17,325,,3,3,1,0,40,0 0,500 0
+750,B2,,1000,,flame_spellblade,0,0,4,20,8,0,2,111000|1111111|1111110|11110000,smart,whetstones mana_crystals old_comrades,1,2,0,10,450,,9,16,1,0,40,0 0 0 0,625 750 700 0
+754,B2,,1000,,court_mage,0,0,4,18,7,0,4,111111|1111100|0111111|10000,smart,battle_standard war_drums old_comrades,0,1,0,14,350,,9,11,0,0,40,0 0 0 0,1000 475 575 0
+758,B2,,1000,,court_mage,0,0,4,20,8,0,3,111000|1111111|1111111|11100000,smart,battle_standard whetstones war_drums,1,2,0,25,500,,9,15,1,0,40,0 0 0 0,625 750 875 0
+762,B2,,1000,,gate_warden,1,16,4,20,8,0,2,100010|1111110|1011010|11111111,smart,mana_crystals old_comrades battle_standard,1,2,0,29,350,,14,17,0,0,40,0 0 0 0,600 575 125 400
+766,B2,,1000,,knight_commander,0,0,2,7,6,0,3,111111|1000000,smart,battle_standard,0,1,0,18,325,,1,1,3,0,40,0 0,1000 0
+770,B2,,1000,,royal_physician,0,0,4,17,7,0,6,101111|1111110|1111100|1000,smart,battle_standard whetstones mana_crystals,0,1,0,15,300,,12,12,2,0,40,0 0 0 0,850 700 475 0
+774,B2,,1000,,merc_captain,0,0,1,0,6,0,1,000000,smart,,0,0,0,15,250,,0,0,0,0,40,0,0
+778,B2,,1000,,knight_commander,0,0,4,24,4,0,5,111111|1111111|1111111|11110000,smart,mana_crystals battle_standard war_drums,1,2,0,19,450,,15,16,0,0,40,0 0 0 0,1000 1000 1000 0
+782,B2,,1000,,flame_spellblade,1,40,4,26,2,0,3,101111|1111111|1111101|11111111,smart,whetstones old_comrades mana_crystals,2,2,0,37,100,,12,18,1,0,40,0 0 0 0,900 1000 900 1000
+786,B2,,1000,,gate_warden,1,13,4,24,4,0,3,111111|1111111|1000110|11111111,smart,whetstones battle_standard war_drums,2,2,0,30,350,,9,16,0,0,40,0 0 0 0,1000 1000 50 325
+790,B2,,1000,,knight_commander,1,30,4,23,5,0,4,111111|0100001|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,25,225,,9,14,0,0,40,0 0 0 0,1000 200 475 750
+794,B2,,1000,,winter_duchess,1,40,4,27,1,0,5,111111|1111011|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,37,100,,5,18,0,0,40,0 0 0 0,1000 900 1000 1000
+798,B2,,1000,,knight_commander,1,30,4,25,3,0,2,101011|1111111|1111110|11111111,smart,whetstones battle_standard war_drums,2,2,0,34,375,,12,19,2,0,40,0 0 0 0,875 1000 625 750
+802,B2,,1000,,flame_spellblade,1,39,4,22,6,0,3,000100|1111111|1111101|11111111,smart,battle_standard war_drums mana_crystals,2,2,0,29,175,,15,18,1,0,40,0 0 0 0,550 825 850 975
+806,B2,,1000,,flame_spellblade,1,30,4,22,6,0,3,100000|1111111|1111110|11111111,smart,whetstones old_comrades battle_standard,2,2,0,30,200,,13,19,1,0,40,0 0 0 0,400 675 625 750
+810,B2,,1000,,royal_physician,1,31,4,27,1,0,5,111111|1111111|1111110|11111111,smart,old_comrades battle_standard war_drums,2,2,0,27,350,,11,19,0,0,40,0 0 0 0,1000 1000 650 775
+814,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,28,0,,9,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+818,B2,,1000,,royal_physician,0,0,4,25,5,0,3,110111|1111110|1111111|1111111000,smart,whetstones battle_standard war_drums,0,4,2,50,450,,13,19,0,0,40,0 0 0 0,950 800 925 0
+822,B2,,1000,,court_mage,1,12,4,22,6,0,4,111111|0011110|1111000|11111111,smart,battle_standard war_drums whetstones,1,2,0,26,325,,13,15,0,0,40,0 0 0 0,1000 425 25 300
+826,B2,,1000,,royal_physician,0,0,1,0,6,0,1,000000,smart,,0,0,0,14,250,,0,0,0,0,40,0,0
+830,B2,,1000,,merc_captain,1,27,4,23,5,0,5,011111|1111111|1011000|11111111,smart,battle_standard war_drums whetstones,2,2,0,21,225,,12,16,3,0,40,0 0 0 0,875 1000 400 675
+834,B2,,1000,,wildfire_scout,0,0,2,6,7,0,3,111111|0000000,smart,whetstones,0,1,0,17,275,,0,0,0,0,40,0 0,1000 0
+838,B2,,1000,,merc_captain,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard war_drums old_comrades,2,2,0,33,0,,17,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+842,B2,,1000,,winter_duchess,1,19,4,18,10,0,4,101000|1000110|1111111|11111001,smart,mana_crystals whetstones war_drums,1,2,0,24,225,,8,14,2,0,40,0 0 0 0,525 225 500 475
+846,B2,,1000,,knight_commander,0,0,4,22,6,0,4,111111|1111010|1111111|11110000,smart,battle_standard war_drums mana_crystals,0,2,0,24,375,,13,15,3,0,40,0 0 0 0,1000 650 775 0
+850,B2,,1000,,merc_captain,0,0,4,18,10,0,4,000111|1111100|1111110|11100010,smart,old_comrades whetstones war_drums,0,2,0,16,450,,15,15,3,0,40,0 0 0 0,600 550 625 0
+854,B2,,1000,,winter_duchess,1,38,4,26,2,0,4,111111|1111110|1111011|11111111,smart,mana_crystals fletchers_guild whetstones,1,2,0,24,175,,6,18,1,0,40,0 0 0 0,1000 825 825 950
+858,B2,,1000,,flame_spellblade,0,0,4,23,7,0,2,011000|1111111|1111111|1111111000,smart,battle_standard old_comrades war_drums,1,4,2,43,450,,14,19,0,0,40,0 0 0 0,575 850 975 0
+862,B2,,1000,,knight_commander,1,31,4,28,1,0,5,111111|1111111|1111111|111111101,smart,battle_standard war_drums old_comrades,2,3,1,34,225,,17,19,1,0,40,0 0 0 0,1000 1000 1000 775
+866,B2,,1000,,wildfire_scout,0,0,3,10,10,0,3,000100|1110111|1110000,smart,war_drums battle_standard,1,1,0,12,250,,5,8,0,0,40,0 0 0,350 475 0
+870,B2,,1000,,court_mage,0,0,3,11,7,0,4,111111|1111000|00100,smart,war_drums battle_standard,0,1,0,22,350,,4,5,1,0,40,0 0 0,1000 375 0
+874,B2,,1000,,royal_physician,0,0,2,6,6,0,2,111111|000000,smart,battle_standard,0,0,0,22,250,,0,0,0,0,40,0 0,1000 0
+878,B2,,1000,,court_mage,0,0,2,8,5,0,2,111111|1010000,smart,whetstones,0,1,0,17,400,,1,2,0,0,40,0 0,1000 0
+882,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard old_comrades war_drums,2,2,0,30,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+886,B2,,1000,,merc_captain,0,0,2,3,8,0,3,110010|00000,smart,whetstones,0,0,0,11,200,,0,0,1,0,40,0 0,750 0
+890,B2,,1000,,wildfire_scout,1,40,4,26,2,0,6,111111|1110110|1111111|11111111,smart,whetstones fletchers_guild battle_standard,1,2,0,25,125,,12,18,1,0,40,0 0 0 0,1000 800 925 1000
+894,B2,,1000,,wildfire_scout,0,0,4,19,8,0,6,111110|1111100|1111011|1010100,smart,battle_standard old_comrades whetstones,0,1,0,25,375,,8,13,2,0,40,0 0 0 0,850 475 625 0
+898,B2,,1000,,merc_captain,0,0,3,14,6,0,5,111111|1111111|1000000,smart,battle_standard whetstones,1,1,0,19,350,,4,7,0,0,40,0 0 0,1000 1000 0
+902,B2,,1000,,wildfire_scout,1,40,4,25,3,0,5,111000|1111111|1111111|11111111,smart,war_drums battle_standard whetstones,2,2,0,30,125,,9,19,0,0,40,0 0 0 0,700 825 950 1000
+906,B2,,1000,,royal_physician,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones war_drums old_comrades,2,2,0,36,0,,9,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+910,B2,,1000,,gate_warden,1,28,4,24,5,0,2,000011|1111111|1111111|111111101,smart,battle_standard whetstones old_comrades,2,3,1,47,300,,13,19,0,0,40,0 0 0 0,575 850 975 700
+914,B2,,1000,,wildfire_scout,1,37,4,27,1,0,5,111111|1111110|1111111|11111111,smart,old_comrades war_drums whetstones,1,2,0,38,325,,16,19,0,0,40,0 0 0 0,1000 675 800 925
+918,B2,,1000,,gate_warden,0,0,3,15,5,0,4,111111|1111110|1110000,smart,war_drums battle_standard,0,1,0,22,325,,5,9,0,0,40,0 0 0,1000 800 0
+922,B2,,1000,,wildfire_scout,0,0,4,16,9,0,3,111010|1111111|1110000|11000,smart,war_drums mana_crystals whetstones,1,1,0,18,325,,3,11,2,0,40,0 0 0 0,800 925 325 0
+926,B2,,1000,,merc_captain,1,37,4,25,3,0,4,111000|1111111|1111111|11111111,smart,old_comrades whetstones fletchers_guild,2,2,0,22,250,,16,19,0,0,40,0 0 0 0,400 675 800 925
+930,B2,,1000,,gate_warden,1,40,4,27,1,0,3,011111|1111111|1111111|11111111,smart,mana_crystals whetstones battle_standard,2,2,0,30,150,,8,19,0,0,40,0 0 0 0,850 975 1000 1000
+934,B2,,1000,,knight_commander,1,15,4,25,5,0,4,101010|1111111|1111111|1111111001,smart,old_comrades battle_standard whetstones,2,4,2,42,375,,17,19,1,0,40,0 0 0 0,750 875 1000 375
+938,B2,,1000,,wildfire_scout,0,0,4,16,12,0,4,000000|1011101|1011101|11111100,smart,mana_crystals old_comrades whetstones,1,2,0,33,400,,13,14,0,0,40,0 0 0 0,150 125 175 0
+942,B2,,1000,,flame_spellblade,0,0,4,20,9,0,4,110000|1111100|1111111|111111000,smart,whetstones war_drums old_comrades,0,3,1,33,425,,13,17,0,0,40,0 0 0 0,450 275 550 0
+946,B2,,1000,,knight_commander,0,0,2,7,6,0,3,111111|1000000,smart,whetstones,0,1,0,16,375,,1,1,0,0,40,0 0,1000 0
+950,B2,,1000,,gate_warden,0,0,2,5,7,0,2,100000|111100,smart,battle_standard,0,0,0,25,250,,2,4,0,0,40,0 0,200 0
+954,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones war_drums battle_standard,2,2,0,28,0,,10,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+958,B2,,1000,,gate_warden,0,0,3,7,9,0,2,101111|1100000|000,smart,whetstones mana_crystals,0,1,0,9,325,,1,2,0,0,40,0 0 0,925 150 0
+962,B2,,1000,,gate_warden,0,0,2,6,7,0,2,111111|0000000,smart,war_drums,0,1,0,22,350,,0,0,0,0,40,0 0,1000 0
+966,B2,,1000,,wildfire_scout,1,38,4,25,3,0,4,111000|1111111|1111111|11111111,smart,old_comrades whetstones battle_standard,2,2,0,32,225,,16,19,0,0,40,0 0 0 0,425 700 825 950
+970,B2,,1000,,court_mage,0,0,4,18,7,0,5,001011|1111111|1111111|10000,smart,mana_crystals war_drums battle_standard,1,1,0,9,325,,11,13,0,0,40,0 0 0 0,775 900 1000 0
+974,B2,,1000,,gate_warden,0,0,4,21,7,0,4,101001|1111111|1111111|11110000,smart,old_comrades fletchers_guild whetstones,1,2,0,20,375,,13,16,0,0,40,0 0 0 0,700 825 950 0
+978,B2,,1000,,wildfire_scout,0,0,4,24,4,0,4,111111|1111111|1111110|11110100,smart,whetstones battle_standard war_drums,1,2,0,27,525,,12,17,1,0,40,0 0 0 0,1000 1000 725 0
+982,B2,,1000,,flame_spellblade,1,34,4,24,4,0,4,111001|1111100|1111111|11111111,smart,battle_standard fletchers_guild whetstones,1,2,0,28,350,,10,18,0,0,40,0 0 0 0,750 450 725 850
+986,B2,,1000,,merc_captain,0,0,3,11,7,0,5,111111|1110000|11000,smart,old_comrades whetstones,0,1,0,8,325,,4,5,3,0,40,0 0 0,1000 350 0
+990,B2,,1000,,court_mage,0,0,2,2,10,0,2,000000|110000,smart,whetstones,0,0,0,20,250,,2,2,0,0,40,0 0,375 0
+994,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones old_comrades war_drums,2,2,0,22,0,,6,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+998,B2,,1000,,wildfire_scout,0,0,2,1,10,0,1,000001|00000,smart,whetstones,0,0,0,16,200,,0,0,0,0,40,0 0,500 0
+3,B2,,1000,,royal_physician,0,0,2,5,8,0,3,111100|0001000,smart,battle_standard,0,1,0,15,275,,1,1,2,0,40,0 0,775 0
+7,B2,,1000,,merc_captain,0,0,2,7,6,0,3,111111|0000100,smart,whetstones,0,1,0,17,250,,1,1,0,0,40,0 0,1000 0
+11,B2,,1000,,gate_warden,0,0,4,21,7,0,4,001110|1111111|1111111|11101000,smart,whetstones battle_standard war_drums,1,2,0,11,450,,4,16,1,0,40,0 0 0 0,650 775 900 0
+15,B2,,1000,,knight_commander,0,0,2,3,9,0,1,000000|110100,smart,battle_standard,0,0,0,23,275,,2,3,0,0,40,0 0,300 0
+19,B2,,1000,,winter_duchess,1,35,4,25,3,0,3,111010|1111111|1111111|11111101,smart,whetstones battle_standard old_comrades,2,2,0,38,125,,5,18,1,0,40,0 0 0 0,800 925 1000 875
+23,B2,,1000,,merc_captain,1,22,4,23,5,0,3,001111|1111111|1111110|11110011,smart,whetstones old_comrades battle_standard,2,2,0,32,275,,12,17,2,0,40,0 0 0 0,725 850 700 550
+27,B2,,1000,,wildfire_scout,0,0,4,19,9,0,2,000101|1101111|1111111|11000110,smart,battle_standard war_drums old_comrades,1,2,0,14,400,,7,15,0,0,40,0 0 0 0,625 625 750 0
+31,B2,,1000,,winter_duchess,1,22,4,27,2,0,3,111111|1111101|1111111|111111101,smart,whetstones battle_standard war_drums,2,3,1,42,450,,12,18,1,0,40,0 0 0 0,1000 925 1000 550
+35,B2,,1000,,knight_commander,0,0,4,26,3,0,4,111111|1111111|1111111|111111000,smart,whetstones war_drums old_comrades,1,3,1,27,475,,12,18,0,0,40,0 0 0 0,1000 1000 1000 0
+39,B2,,1000,,flame_spellblade,1,24,4,24,5,0,4,000011|1111111|1111111|111111101,smart,battle_standard war_drums fletchers_guild,2,3,1,34,400,,12,19,0,0,40,0 0 0 0,650 775 900 600
+43,B2,,1000,,royal_physician,1,22,4,20,8,0,3,000010|1111101|1111010|11111111,smart,battle_standard whetstones old_comrades,2,2,0,38,350,,15,17,1,0,40,0 0 0 0,400 600 275 550
+47,B2,,1000,,merc_captain,0,0,3,9,10,0,3,000000|1111111|110000,smart,old_comrades whetstones,1,1,0,18,275,,6,8,0,0,40,0 0 0,225 500 0
+51,B2,,1000,,flame_spellblade,0,0,4,25,5,0,4,111111|1111111|1111110|1111110000,smart,battle_standard war_drums whetstones,1,4,2,33,500,,11,18,1,0,40,0 0 0 0,1000 1000 825 0
+55,B2,,1000,,royal_physician,0,0,4,25,4,0,2,101111|1111111|1111111|111111000,smart,war_drums battle_standard whetstones,1,3,1,32,475,,10,18,0,0,40,0 0 0 0,925 1000 1000 0
+59,B2,,1000,,knight_commander,0,0,3,14,6,0,3,111111|1111100|1101000,smart,whetstones battle_standard,0,1,0,29,375,,4,8,0,0,40,0 0 0,1000 550 0
+63,B2,,1000,,royal_physician,0,0,4,19,6,0,5,111111|1111111|1100010|10110,smart,whetstones war_drums old_comrades,1,1,0,13,300,,10,12,0,0,40,0 0 0 0,1000 1000 175 0
+67,B2,,1000,,knight_commander,1,38,4,27,1,0,4,111111|1111111|1111110|11111111,smart,whetstones battle_standard fletchers_guild,2,2,0,27,175,,12,19,1,0,40,0 0 0 0,1000 1000 825 950
+71,B2,,1000,,merc_captain,1,14,4,21,8,0,4,011100|0111111|1110001|111111101,smart,old_comrades battle_standard war_drums,2,3,1,35,375,,11,15,3,0,40,0 0 0 0,550 725 450 350
+75,B2,,1000,,court_mage,1,39,4,25,3,0,5,111111|0110101|1111111|11111111,smart,old_comrades whetstones battle_standard,2,2,0,30,175,,13,16,0,0,40,0 0 0 0,1000 575 850 975
+79,B2,,1000,,court_mage,0,0,3,12,7,0,5,011111|1111110|100000,smart,battle_standard old_comrades,0,1,0,17,350,,5,7,0,0,40,0 0 0,950 650 0
+83,B2,,1000,,flame_spellblade,1,27,4,20,8,0,1,111111|0000100|1110101|11111111,smart,whetstones battle_standard mana_crystals,1,2,0,45,150,,7,12,1,0,40,0 0 0 0,1000 350 400 675
+87,B2,,1000,,flame_spellblade,0,0,3,9,9,0,2,111110|1110000|10000,smart,war_drums battle_standard,0,1,0,13,225,,1,4,0,0,40,0 0 0,825 400 0
+91,B2,,1000,,flame_spellblade,0,0,4,23,6,0,4,011001|1111111|1111101|111111100,smart,fletchers_guild mana_crystals old_comrades,1,3,1,29,500,,11,18,0,0,40,0 0 0 0,750 875 800 0
+95,B2,,1000,,court_mage,1,37,4,23,5,0,4,001000|1111111|1111111|11111111,smart,whetstones war_drums battle_standard,2,2,0,27,175,,11,19,0,0,40,0 0 0 0,400 675 800 925
+99,B2,,1000,,royal_physician,0,0,3,12,6,0,3,111111|1111100|10000,smart,whetstones war_drums,0,1,0,13,325,,3,6,0,0,40,0 0 0,1000 525 0
+103,B2,,1000,,wildfire_scout,1,24,4,23,5,0,4,111011|1011000|1111111|11111111,smart,war_drums whetstones battle_standard,1,2,0,32,375,,10,16,0,0,40,0 0 0 0,900 50 325 600
+107,B2,,1000,,court_mage,1,13,4,22,6,0,4,111111|1111100|1110100|11111101,smart,whetstones old_comrades battle_standard,1,2,0,26,300,,10,15,1,0,40,0 0 0 0,1000 550 200 325
+111,B2,,1000,,flame_spellblade,0,0,4,26,3,0,4,111111|1111111|1111111|111111000,smart,battle_standard old_comrades whetstones,1,3,1,30,475,,12,18,0,0,40,0 0 0 0,1000 1000 1000 0
+115,B2,,1000,,court_mage,0,0,2,2,9,0,2,001010|00000,smart,war_drums,0,0,0,17,250,,0,0,0,0,40,0 0,600 0
+119,B2,,1000,,court_mage,0,0,4,20,8,0,4,011011|0111111|1111111|00001110,smart,war_drums whetstones old_comrades,1,2,0,12,475,,9,14,0,0,40,0 0 0 0,850 800 925 0
+123,B2,,1000,,flame_spellblade,1,40,4,27,1,0,3,111011|1111111|1111111|11111111,smart,whetstones battle_standard fletchers_guild,2,2,0,36,100,,13,19,0,0,40,0 0 0 0,900 1000 1000 1000
+127,B2,,1000,,winter_duchess,1,21,4,28,1,0,5,111111|1111111|1111111|111111101,smart,war_drums whetstones old_comrades,2,3,1,44,475,,8,19,0,0,40,0 0 0 0,1000 1000 1000 525
+131,B2,,1000,,flame_spellblade,1,23,4,25,3,0,3,111111|1111110|1111111|11101101,smart,battle_standard mana_crystals whetstones,1,2,0,32,300,,11,17,0,0,40,0 0 0 0,1000 700 825 575
+135,B2,,1000,,court_mage,1,23,4,24,5,0,4,110011|0111110|1111111|111111101,smart,battle_standard mana_crystals whetstones,1,3,1,32,400,,12,18,0,0,40,0 0 0 0,825 575 850 575
+139,B2,,1000,,court_mage,1,31,4,22,6,0,4,001000|1111011|1111111|11111111,smart,battle_standard whetstones war_drums,2,2,0,32,200,,11,18,0,0,40,0 0 0 0,300 375 650 775
+143,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,war_drums whetstones battle_standard,2,2,0,26,0,,10,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+147,B2,,1000,,knight_commander,1,23,4,25,3,0,2,111111|1111111|1111111|11100011,smart,battle_standard war_drums mana_crystals,2,2,0,26,175,,13,16,3,0,40,0 0 0 0,1000 1000 1000 575
+151,B2,,1000,,court_mage,1,39,4,26,2,0,6,111111|1111100|1111111|11111111,smart,old_comrades mana_crystals whetstones,1,2,0,26,325,,12,18,0,0,40,0 0 0 0,1000 575 850 975
+155,B2,,1000,,wildfire_scout,0,0,2,0,9,0,2,000000|000,smart,whetstones,0,0,0,6,225,,0,0,0,0,40,0 0,150 0
+159,B2,,1000,,knight_commander,0,0,2,6,7,0,3,011111|1000000,smart,mana_crystals,0,1,0,18,400,,1,1,1,0,40,0 0,950 0
+163,B2,,1000,,winter_duchess,1,19,4,27,2,0,4,111111|1111111|1111110|111111101,smart,whetstones battle_standard war_drums,2,3,1,38,350,,7,19,0,0,40,0 0 0 0,1000 1000 700 475
+167,B2,,1000,,merc_captain,0,0,3,9,11,0,3,000000|1111100|1110010,smart,whetstones war_drums,0,1,0,11,300,,6,9,4,0,40,0 0 0,175 50 0
+171,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones war_drums old_comrades,2,2,0,29,0,,6,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+175,B2,,1000,,flame_spellblade,1,33,4,26,2,0,3,111111|1111111|1100111|11111111,smart,war_drums whetstones battle_standard,2,2,0,24,175,,11,17,0,0,40,0 0 0 0,1000 1000 700 825
+179,B2,,1000,,knight_commander,1,3,4,25,4,0,5,111111|1111111|1111111|111000101,smart,whetstones war_drums battle_standard,2,3,1,27,375,,11,16,0,0,40,0 0 0 0,1000 1000 1000 75
+183,B2,,1000,,wildfire_scout,1,10,4,19,9,0,4,101011|0010110|1111111|10001111,smart,war_drums battle_standard old_comrades,1,2,0,34,325,,12,13,3,0,40,0 0 0 0,775 100 375 250
+187,B2,,1000,,royal_physician,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,war_drums whetstones fletchers_guild,2,2,0,22,0,,10,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+191,B2,,1000,,wildfire_scout,1,24,4,24,4,0,4,110111|1111110|1111111|11100111,smart,old_comrades war_drums whetstones,1,2,0,19,250,,14,17,2,0,40,0 0 0 0,950 750 875 600
+195,B2,,1000,,wildfire_scout,1,37,4,24,4,0,3,001110|1110111|1111111|11111111,smart,war_drums mana_crystals old_comrades,2,2,0,26,250,,9,18,0,0,40,0 0 0 0,475 675 800 925
+199,B2,,1000,,royal_physician,0,0,2,8,5,0,4,111111|1010000,smart,war_drums,0,1,0,12,400,,2,2,0,0,40,0 0,1000 0
+203,B2,,1000,,wildfire_scout,0,0,4,14,11,0,4,000111|1011000|1011011|11100,smart,whetstones battle_standard war_drums,0,1,0,19,350,,9,10,0,0,40,0 0 0 0,750 75 25 0
+207,B2,,1000,,royal_physician,0,0,4,25,4,0,5,111111|1111111|1111111|111110000,smart,whetstones old_comrades war_drums,1,3,1,27,475,,13,17,0,0,40,0 0 0 0,1000 1000 1000 0
+211,B2,,1000,,gate_warden,1,24,4,23,5,0,6,111100|1111110|1111100|11111111,smart,battle_standard old_comrades whetstones,1,2,0,38,375,,16,18,1,0,40,0 0 0 0,725 550 325 600
+215,B2,,1000,,merc_captain,1,25,4,20,8,0,5,110011|1000010|1111111|11111101,smart,whetstones battle_standard old_comrades,1,2,0,39,325,,12,14,3,0,40,0 0 0 0,900 200 475 625
+219,B2,,1000,,gate_warden,0,0,4,18,8,0,3,111000|1111111|1111100|111000,smart,whetstones old_comrades war_drums,1,1,0,22,325,,10,14,0,0,40,0 0 0 0,650 775 325 0
+223,B2,,1000,,merc_captain,1,9,4,21,7,0,5,111111|1010111|1000101|11111101,smart,battle_standard whetstones war_drums,2,2,0,32,225,,10,12,1,0,40,0 0 0 0,1000 675 75 225
+227,B2,,1000,,gate_warden,0,0,2,3,10,0,2,000110|1000000,smart,battle_standard,0,1,0,12,175,,1,1,1,0,40,0 0,525 0
+231,B2,,1000,,court_mage,0,0,2,3,9,0,2,100000|001010,smart,whetstones,0,0,0,16,225,,2,2,0,0,40,0 0,300 0
+235,B2,,1000,,royal_physician,0,0,3,11,8,0,3,110011|1111100|101000,smart,whetstones battle_standard,0,1,0,22,350,,6,7,0,0,40,0 0 0,750 425 0
+239,B2,,1000,,royal_physician,1,22,4,26,3,0,5,011111|1111110|1111111|111111101,smart,whetstones war_drums old_comrades,1,3,1,34,450,,14,19,0,0,40,0 0 0 0,950 775 900 550
+243,B2,,1000,,royal_physician,1,26,4,27,2,0,3,101111|1111111|1111111|111111101,smart,whetstones old_comrades mana_crystals,2,3,1,35,350,,12,19,0,0,40,0 0 0 0,900 1000 1000 650
+247,B2,,1000,,gate_warden,0,0,4,20,6,0,4,011111|1111111|1111111|100000,smart,war_drums battle_standard whetstones,1,1,0,13,250,,8,13,0,0,40,0 0 0 0,875 1000 1000 0
+251,B2,,1000,,merc_captain,1,7,4,26,4,0,3,101011|1111111|1111111|1111111001,smart,battle_standard whetstones war_drums,2,4,2,40,425,,7,19,0,0,40,0 0 0 0,825 950 1000 175
+255,B2,,1000,,merc_captain,1,40,4,28,0,0,2,111111|1111111|1111111|11111111,smart,mana_crystals battle_standard old_comrades,2,2,0,28,0,,10,19,0,6,40,0 0 6 0,1000 1000 1000 1000
+259,B2,,1000,,royal_physician,0,0,2,3,9,0,3,100001|100000,smart,battle_standard,0,0,0,13,225,,1,1,0,0,40,0 0,575 0
+263,B2,,1000,,flame_spellblade,1,40,4,24,4,0,4,100010|1111111|1111111|11111111,smart,battle_standard whetstones war_drums,2,2,0,28,250,,15,19,0,0,40,0 0 0 0,325 600 875 1000
+267,B2,,1000,,flame_spellblade,0,0,2,8,5,0,3,111111|1100000,smart,whetstones,0,1,0,16,325,,1,2,0,0,40,0 0,1000 0
+271,B2,,1000,,merc_captain,0,0,2,6,7,0,3,111111|0000000,smart,battle_standard,0,1,0,13,350,,0,0,0,0,40,0 0,1000 0
+275,B2,,1000,,court_mage,0,0,2,2,10,0,2,000000|000110,smart,war_drums,0,0,0,15,175,,2,2,0,0,40,0 0,250 0
+279,B2,,1000,,flame_spellblade,0,0,4,25,4,0,3,011111|1111111|1111111|111011100,smart,war_drums whetstones old_comrades,1,3,1,32,475,,10,18,0,0,40,0 0 0 0,925 1000 1000 0
+283,B2,,1000,,royal_physician,1,38,4,26,2,0,4,011111|1111111|1111110|11111111,smart,old_comrades whetstones battle_standard,2,2,0,24,175,,16,19,1,0,40,0 0 0 0,950 1000 825 950
+287,B2,,1000,,wildfire_scout,0,0,2,7,6,0,4,111111|1000000,smart,whetstones,0,1,0,9,350,,1,1,0,0,40,0 0,1000 0
+291,B2,,1000,,court_mage,0,0,3,9,9,0,5,001111|1110100|10000,smart,mana_crystals old_comrades,0,1,0,8,350,,2,5,0,0,40,0 0 0,850 400 0
+295,B2,,1000,,merc_captain,0,0,4,21,6,0,6,111111|1111100|1111111|1101000,smart,war_drums battle_standard old_comrades,0,1,0,17,350,,9,14,1,0,40,0 0 0 0,1000 500 775 0
+299,B2,,1000,,flame_spellblade,1,35,4,26,2,0,4,111111|1111110|1111111|11101111,smart,old_comrades whetstones battle_standard,1,2,0,33,225,,12,18,1,0,40,0 0 0 0,1000 775 900 875
+303,B2,,1000,,flame_spellblade,0,0,4,21,5,0,5,111111|1111111|1111111|100000,smart,whetstones old_comrades war_drums,1,1,0,14,275,,8,13,0,0,40,0 0 0 0,1000 1000 1000 0
+307,B2,,1000,,gate_warden,0,0,4,18,10,0,4,001011|0010101|1111110|11111100,smart,old_comrades whetstones battle_standard,1,2,0,26,525,,8,14,2,0,40,0 0 0 0,725 350 425 0
+311,B2,,1000,,court_mage,0,0,2,3,10,0,3,000001|1000010,smart,whetstones,0,1,0,9,275,,1,2,0,0,40,0 0,475 0
+315,B2,,1000,,gate_warden,0,0,3,12,7,0,2,111001|1111111|100000,smart,whetstones war_drums,1,1,0,19,275,,1,7,0,0,40,0 0 0,700 825 0
+319,B2,,1000,,gate_warden,0,0,3,10,9,0,2,110001|1101101|101000,smart,war_drums whetstones,1,1,0,24,250,,4,6,0,0,40,0 0 0,650 475 0
+323,B2,,1000,,royal_physician,0,0,4,23,6,0,2,111111|1110111|1111100|111111000,smart,old_comrades whetstones war_drums,1,3,1,36,450,,11,16,2,0,40,0 0 0 0,1000 900 575 0
+327,B2,,1000,,winter_duchess,1,12,4,26,3,0,3,111111|1111111|1111110|111101101,smart,war_drums mana_crystals battle_standard,2,3,1,38,425,,10,18,1,0,40,0 0 0 0,1000 1000 800 300
+331,B2,,1000,,gate_warden,0,0,2,2,9,0,2,011000|00000,smart,battle_standard,0,0,0,14,225,,0,0,0,0,40,0 0,450 0
+335,B2,,1000,,gate_warden,0,0,3,7,9,0,4,001111|1010010|000,smart,whetstones battle_standard,0,1,0,14,300,,3,3,2,0,40,0 0 0,800 300 0
+339,B2,,1000,,royal_physician,1,32,4,25,3,0,3,111111|1110111|1111110|11110111,smart,battle_standard whetstones war_drums,2,2,0,33,200,,17,17,2,0,40,0 0 0 0,1000 925 800 800
+343,B2,,1000,,court_mage,0,0,4,22,7,0,4,111111|1111000|1110111|111111000,smart,old_comrades battle_standard mana_crystals,0,3,1,34,450,,8,15,1,0,40,0 0 0 0,1000 425 600 0
+347,B2,,1000,,court_mage,1,40,4,23,5,0,4,000001|1111111|1111111|11111111,smart,battle_standard whetstones old_comrades,2,2,0,33,100,,11,19,0,0,40,0 0 0 0,575 850 975 1000
+351,B2,,1000,,flame_spellblade,1,26,4,24,4,0,3,111010|1111111|1111100|11111111,smart,old_comrades war_drums battle_standard,2,2,0,33,325,,12,18,0,0,40,0 0 0 0,650 775 375 650
+355,B2,,1000,,wildfire_scout,0,0,4,24,5,0,3,111111|0011111|1111111|111110100,smart,war_drums whetstones mana_crystals,1,3,1,27,450,,8,16,0,0,40,0 0 0 0,1000 725 850 0
+359,B2,,1000,,knight_commander,0,0,4,23,5,0,5,111111|1111110|1111111|11110000,smart,whetstones battle_standard old_comrades,0,2,0,10,475,,9,16,0,0,40,0 0 0 0,1000 675 800 0
+363,B2,,1000,,royal_physician,1,33,4,25,3,0,5,111111|1111000|1111111|11111111,smart,battle_standard whetstones war_drums,1,2,0,27,350,,14,17,0,0,40,0 0 0 0,1000 275 550 825
+367,B2,,1000,,winter_duchess,1,40,4,27,1,0,4,111101|1111111|1111111|11111111,smart,whetstones battle_standard old_comrades,2,2,0,24,100,,4,19,0,0,40,0 0 0 0,900 1000 1000 1000
+371,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,war_drums old_comrades mana_crystals,2,2,0,29,0,,9,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+375,B2,,1000,,royal_physician,0,0,4,19,10,0,3,001111|1111101|1110000|111111000,smart,old_comrades mana_crystals battle_standard,1,3,1,29,425,,8,14,3,0,40,0 0 0 0,825 850 375 0
+379,B2,,1000,,knight_commander,1,36,4,26,2,0,5,111111|1111100|1111111|11111111,smart,whetstones battle_standard war_drums,1,2,0,41,325,,13,18,0,0,40,0 0 0 0,1000 500 775 900
+383,B2,,1000,,flame_spellblade,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,war_drums battle_standard whetstones,2,2,0,36,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+387,B2,,1000,,winter_duchess,1,10,4,25,5,0,5,101111|1111001|1111111|1111111001,smart,old_comrades battle_standard mana_crystals,2,4,2,40,425,,10,17,2,0,40,0 0 0 0,900 825 950 250
+391,B2,,1000,,wildfire_scout,1,40,4,25,3,0,3,111000|1111111|1111111|11111111,smart,whetstones battle_standard fletchers_guild,2,2,0,27,200,,8,19,0,0,40,0 0 0 0,550 825 950 1000
+395,B2,,1000,,knight_commander,0,0,2,4,9,0,3,000000|1101100,smart,fletchers_guild,0,1,0,17,375,,2,4,0,0,40,0 0,225 0
+399,B2,,1000,,winter_duchess,1,31,4,24,4,0,4,110011|1111100|1111111|11111111,smart,mana_crystals battle_standard whetstones,1,2,0,27,325,,11,18,0,0,40,0 0 0 0,775 375 650 775
+403,B2,,1000,,royal_physician,0,0,2,2,10,0,2,010000|100000,smart,war_drums,0,0,0,10,225,,0,1,0,0,40,0 0,425 0
+407,B2,,1000,,court_mage,1,25,4,23,5,0,4,110011|1011110|1111110|11111111,smart,whetstones battle_standard war_drums,1,2,0,31,375,,11,18,0,0,40,0 0 0 0,725 450 350 625
+411,B2,,1000,,wildfire_scout,0,0,4,15,8,0,5,111111|1111100|1110000|100,smart,whetstones war_drums battle_standard,0,1,0,12,350,,5,9,1,0,40,0 0 0 0,1000 550 100 0
+415,B2,,1000,,gate_warden,1,40,4,25,3,0,2,101100|1111111|1111111|11111111,smart,war_drums mana_crystals old_comrades,2,2,0,36,125,,12,19,0,0,40,0 0 0 0,725 850 975 1000
+419,B2,,1000,,merc_captain,0,0,4,14,8,0,4,100011|1111111|1110100|00,smart,old_comrades war_drums battle_standard,1,1,0,15,375,,8,10,1,0,40,0 0 0 0,625 750 175 0
+423,B2,,1000,,knight_commander,1,40,4,27,1,0,4,111111|1101111|1111111|11111111,smart,old_comrades battle_standard mana_crystals,2,2,0,37,125,,14,18,0,0,40,0 0 0 0,1000 875 1000 1000
+427,B2,,1000,,royal_physician,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,battle_standard war_drums whetstones,2,2,0,39,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+431,B2,,1000,,royal_physician,0,0,2,7,6,0,3,111111|1000000,smart,whetstones,0,1,0,19,350,,1,1,0,0,40,0 0,1000 0
+435,B2,,1000,,merc_captain,0,0,2,5,8,0,3,000000|1110110,smart,whetstones,0,1,0,19,250,,3,5,0,0,40,0 0,75 0
+439,B2,,1000,,merc_captain,0,0,4,15,10,0,4,000000|1111111|1111111|10000,smart,war_drums whetstones old_comrades,1,1,0,16,300,,10,13,0,0,40,0 0 0 0,175 450 725 0
+443,B2,,1000,,flame_spellblade,1,34,4,26,2,0,5,111111|1101111|1111111|11101111,smart,war_drums battle_standard whetstones,2,2,0,33,150,,13,17,1,0,40,0 0 0 0,1000 925 1000 850
+447,B2,,1000,,wildfire_scout,0,0,4,17,7,0,4,011111|1111111|1111000|1000,smart,fletchers_guild war_drums whetstones,1,1,0,10,350,,9,11,0,0,40,0 0 0 0,925 1000 300 0
+451,B2,,1000,,winter_duchess,1,26,4,28,1,0,5,111111|1111111|1111111|111111101,smart,whetstones war_drums mana_crystals,2,3,1,37,350,,8,19,0,0,40,0 0 0 0,1000 1000 1000 650
+455,B2,,1000,,merc_captain,0,0,4,12,12,0,5,000000|1111001|1111111|0000,smart,fletchers_guild whetstones battle_standard,1,1,0,12,275,,8,10,2,0,40,0 0 0 0,350 450 725 0
+459,B2,,1000,,merc_captain,1,15,4,26,3,0,6,111111|1111110|1111110|111111101,smart,old_comrades whetstones battle_standard,1,3,1,29,500,,12,19,1,0,40,0 0 0 0,1000 675 600 375
+463,B2,,1000,,gate_warden,0,0,2,7,6,0,3,111111|0000100,smart,mana_crystals,0,1,0,16,350,,1,1,0,0,40,0 0,1000 0
+467,B2,,1000,,royal_physician,1,13,4,22,6,0,6,101110|1111111|1111110|11100011,smart,whetstones mana_crystals war_drums,2,2,0,24,325,,16,16,2,0,40,0 0 0 0,750 875 825 325
+471,B2,,1000,,royal_physician,1,24,4,26,3,0,2,110011|1111111|1111111|111111101,smart,battle_standard whetstones war_drums,2,3,1,46,400,,17,19,2,0,40,0 0 0 0,900 1000 1000 600
+475,B2,,1000,,court_mage,0,0,4,16,8,0,5,011111|1011110|1111110|0000,smart,whetstones war_drums old_comrades,0,1,0,14,350,,9,11,0,0,40,0 0 0 0,950 500 550 0
+479,B2,,1000,,wildfire_scout,0,0,4,18,7,0,6,110111|1111110|1111110|00010,smart,old_comrades whetstones battle_standard,0,1,0,13,250,,5,13,0,0,40,0 0 0 0,925 825 725 0
+483,B2,,1000,,merc_captain,1,40,4,26,2,0,4,111110|0111111|1111111|11111111,smart,battle_standard war_drums whetstones,2,2,0,31,75,,9,18,1,0,40,0 0 0 0,925 925 1000 1000
+487,B2,,1000,,court_mage,0,0,4,20,7,0,2,111111|1100100|1110111|1111010,smart,mana_crystals whetstones battle_standard,0,1,0,26,375,,4,13,0,0,40,0 0 0 0,1000 275 325 0
+491,B2,,1000,,wildfire_scout,0,0,3,12,7,0,4,101111|1111011|001000,smart,battle_standard whetstones,1,1,0,16,275,,4,6,0,0,40,0 0 0,925 825 0
+495,B2,,1000,,merc_captain,0,0,4,13,11,0,3,110000|1111100|1110111|0000,smart,whetstones battle_standard war_drums,0,1,0,14,275,,7,10,1,0,40,0 0 0 0,550 400 575 0
+499,B2,,1000,,gate_warden,1,32,4,25,3,0,3,111111|1111000|1111111|11111111,smart,battle_standard whetstones war_drums,1,2,0,29,375,,11,17,0,0,40,0 0 0 0,1000 400 675 800
+503,B2,,1000,,gate_warden,0,0,4,17,11,0,4,000000|1110111|1111110|11100110,smart,whetstones battle_standard war_drums,1,2,0,13,375,,8,16,1,0,40,0 0 0 0,225 400 400 0
+507,B2,,1000,,gate_warden,0,0,4,17,7,0,4,111110|1111111|1100111|0000,smart,battle_standard old_comrades war_drums,1,1,0,18,300,,7,10,0,0,40,0 0 0 0,875 1000 700 0
+511,B2,,1000,,merc_captain,1,31,4,22,6,0,4,010000|1111111|1110111|11111111,smart,whetstones battle_standard war_drums,2,2,0,27,250,,14,18,0,0,40,0 0 0 0,100 375 500 775
+515,B2,,1000,,knight_commander,0,0,2,8,5,0,4,111111|1100000,smart,whetstones,0,1,0,11,350,,2,2,0,0,40,0 0,1000 0
+519,B2,,1000,,flame_spellblade,1,14,4,24,5,0,6,111111|1111000|1111110|111111101,smart,old_comrades mana_crystals whetstones,1,3,1,44,375,,12,17,0,0,40,0 0 0 0,1000 350 450 350
+523,B2,,1000,,royal_physician,0,0,4,19,8,0,4,111111|1111101|1110000|1111000,smart,old_comrades whetstones battle_standard,1,1,0,18,300,,9,12,0,0,40,0 0 0 0,1000 875 225 0
+527,B2,,1000,,winter_duchess,1,40,4,27,1,0,5,111111|1111101|1111111|11111111,smart,old_comrades battle_standard whetstones,2,2,0,25,75,,12,18,1,0,40,0 0 0 0,1000 925 1000 1000
+531,B2,,1000,,royal_physician,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,29,0,,13,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+535,B2,,1000,,knight_commander,1,26,4,25,4,0,3,100101|1111111|1111111|111111101,smart,mana_crystals battle_standard whetstones,2,3,1,29,350,,13,19,3,0,40,0 0 0 0,825 950 1000 650
+539,B2,,1000,,royal_physician,0,0,2,7,6,0,4,111111|0010000,smart,battle_standard,0,1,0,20,375,,1,1,0,0,40,0 0,1000 0
+543,B2,,1000,,royal_physician,1,40,4,26,2,0,3,110111|0111111|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,32,125,,10,18,0,0,40,0 0 0 0,950 875 1000 1000
+547,B2,,1000,,court_mage,0,0,3,7,10,0,2,011000|1011011|0000,smart,battle_standard whetstones,1,1,0,15,250,,4,4,1,0,40,0 0 0,350 375 0
+551,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones old_comrades war_drums,2,2,0,30,0,,5,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+555,B2,,1000,,winter_duchess,1,40,4,27,1,0,2,111011|1111111|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,30,150,,6,19,0,0,40,0 0 0 0,850 975 1000 1000
+559,B2,,1000,,knight_commander,0,0,4,23,7,0,4,011011|1111110|1111011|1111111000,smart,whetstones war_drums battle_standard,0,4,2,33,375,,13,18,0,0,40,0 0 0 0,775 600 675 0
+563,B2,,1000,,wildfire_scout,1,4,4,24,5,0,5,111111|1111110|1111111|111100001,smart,whetstones battle_standard war_drums,1,3,1,35,350,,9,16,0,0,40,0 0 0 0,1000 725 850 100
+567,B2,,1000,,gate_warden,1,35,4,22,6,0,1,001001|1111110|1111110|11111111,smart,battle_standard whetstones war_drums,1,2,0,27,175,,14,19,1,0,40,0 0 0 0,700 650 600 875
+571,B2,,1000,,flame_spellblade,0,0,4,22,7,0,3,111000|1111111|1111111|111110000,smart,whetstones battle_standard mana_crystals,1,3,1,28,475,,12,17,0,0,40,0 0 0 0,450 725 850 0
+575,B2,,1000,,wildfire_scout,0,0,2,4,9,0,3,000010|1110000,smart,whetstones,0,1,0,12,325,,2,3,1,0,40,0 0,425 0
+579,B2,,1000,,knight_commander,1,9,4,28,2,0,4,111111|1111111|1111111|1111111001,smart,battle_standard war_drums old_comrades,2,4,2,43,400,,14,19,0,0,40,0 0 0 0,1000 1000 1000 225
+583,B2,,1000,,wildfire_scout,1,36,4,25,3,0,4,111100|1111111|0111111|11111111,smart,old_comrades battle_standard whetstones,2,2,0,33,225,,14,18,0,0,40,0 0 0 0,700 825 775 900
+587,B2,,1000,,royal_physician,1,36,4,26,2,0,6,111111|1110110|1111111|11111111,smart,war_drums whetstones old_comrades,1,2,0,27,275,,11,18,1,0,40,0 0 0 0,1000 650 775 900
+591,B2,,1000,,wildfire_scout,0,0,3,12,7,0,3,011111|1111111|000000,smart,mana_crystals whetstones,1,1,0,12,275,,1,6,0,0,40,0 0 0,950 1000 0
+595,B2,,1000,,royal_physician,1,16,4,20,9,0,3,000000|1111010|1111111|111111101,smart,whetstones battle_standard old_comrades,1,3,1,31,250,,11,18,2,0,40,0 0 0 0,100 75 350 400
+599,B2,,1000,,merc_captain,1,23,4,27,2,0,5,111111|1011111|1111111|111111101,smart,mana_crystals old_comrades fletchers_guild,2,3,1,40,425,,17,18,0,0,40,0 0 0 0,1000 925 1000 575
+603,B2,,1000,,winter_duchess,1,38,4,27,1,0,4,111111|1111111|1111110|11111111,smart,whetstones war_drums old_comrades,2,2,0,38,175,,10,19,1,0,40,0 0 0 0,1000 1000 825 950
+607,B2,,1000,,winter_duchess,1,40,4,27,1,0,4,110111|1111111|1111111|11111111,smart,battle_standard mana_crystals war_drums,2,2,0,32,100,,9,19,0,0,40,0 0 0 0,900 1000 1000 1000
+611,B2,,1000,,wildfire_scout,0,0,2,5,8,0,2,110100|1010000,smart,whetstones,0,1,0,13,325,,2,2,0,0,40,0 0,575 0
+615,B2,,1000,,flame_spellblade,1,31,4,28,1,0,3,111111|1111111|1111111|111111101,smart,battle_standard whetstones war_drums,2,3,1,45,225,,17,19,0,0,40,0 0 0 0,1000 1000 1000 775
+619,B2,,1000,,knight_commander,1,25,4,28,1,0,4,111111|1111111|1111111|111111101,smart,battle_standard whetstones old_comrades,2,3,1,30,375,,17,19,0,0,40,0 0 0 0,1000 1000 1000 625
+623,B2,,1000,,wildfire_scout,0,0,4,19,9,0,5,110000|1111110|1110111|11110100,smart,whetstones war_drums mana_crystals,0,2,0,15,450,,10,16,0,0,40,0 0 0 0,375 325 450 0
+627,B2,,1000,,wildfire_scout,0,0,4,21,8,0,2,101000|1111111|1111111|111101000,smart,battle_standard fletchers_guild old_comrades,1,3,1,18,425,,7,17,0,0,40,0 0 0 0,375 650 775 0
+631,B2,,1000,,flame_spellblade,1,40,4,27,1,0,4,111110|1111111|1111111|11111111,smart,battle_standard old_comrades whetstones,2,2,0,30,125,,16,19,0,0,40,0 0 0 0,875 1000 1000 1000
+635,B2,,1000,,wildfire_scout,0,0,4,24,5,0,5,111111|0101111|1111111|111111000,smart,war_drums whetstones battle_standard,1,3,1,21,475,,7,16,0,0,40,0 0 0 0,1000 750 875 0
+639,B2,,1000,,court_mage,1,38,4,27,1,0,5,111111|1111110|1111111|11111111,smart,old_comrades mana_crystals fletchers_guild,1,2,0,29,300,,17,19,0,0,40,0 0 0 0,1000 700 825 950
+643,B2,,1000,,flame_spellblade,1,40,4,25,3,0,5,111000|1111111|1111111|11111111,smart,whetstones war_drums battle_standard,2,2,0,32,125,,11,19,0,0,40,0 0 0 0,675 800 925 1000
+647,B2,,1000,,merc_captain,1,40,4,28,0,0,6,111111|1111111|1111111|11111111,smart,whetstones old_comrades mana_crystals,2,2,0,30,0,,15,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+651,B2,,1000,,gate_warden,1,23,4,26,3,0,4,111111|1110111|1111111|111101101,smart,whetstones battle_standard war_drums,2,3,1,31,300,,7,17,1,0,40,0 0 0 0,1000 875 1000 575
+655,B2,,1000,,court_mage,1,40,4,27,1,0,4,111111|1101111|1111111|11111111,smart,fletchers_guild old_comrades whetstones,2,2,0,24,75,,14,18,0,0,40,0 0 0 0,1000 925 1000 1000
+659,B2,,1000,,gate_warden,0,0,4,24,5,0,3,111111|1111111|1111111|111100000,smart,battle_standard war_drums old_comrades,1,3,1,30,475,,10,16,3,2,40,0 0 2 0,1000 1000 1000 0
+663,B2,,1000,,wildfire_scout,1,4,4,24,5,0,3,101011|1111111|1111111|111101001,smart,battle_standard whetstones old_comrades,2,3,1,34,475,,9,17,0,0,40,0 0 0 0,800 925 1000 100
+667,B2,,1000,,gate_warden,0,0,4,19,9,0,5,011111|1111100|1111111|10001000,smart,whetstones war_drums battle_standard,0,2,0,7,325,,4,13,3,0,40,0 0 0 0,950 600 875 0
+671,B2,,1000,,court_mage,1,5,4,27,3,0,4,111111|1111111|1111111|1111101001,smart,whetstones mana_crystals old_comrades,2,4,2,41,400,,8,18,0,0,40,0 0 0 0,1000 1000 1000 125
+675,B2,,1000,,court_mage,1,40,4,26,2,0,4,111010|1111111|1111111|11111111,smart,war_drums whetstones old_comrades,2,2,0,27,175,,16,19,0,0,40,0 0 0 0,700 825 950 1000
+679,B2,,1000,,court_mage,1,31,4,24,4,0,4,011111|1111001|1111111|11111011,smart,whetstones old_comrades mana_crystals,2,2,0,29,225,,8,16,1,0,40,0 0 0 0,950 650 775 775
+683,B2,,1000,,court_mage,0,0,2,6,6,0,3,111111|000000,smart,whetstones,0,0,0,11,275,,0,0,0,0,40,0 0,1000 0
+687,B2,,1000,,merc_captain,0,0,3,12,7,0,3,111111|1111010|010000,smart,battle_standard old_comrades,0,1,0,23,325,,4,6,0,0,40,0 0 0,1000 500 0
+691,B2,,1000,,merc_captain,0,0,4,15,9,0,6,111111|1010010|1111000|1100,smart,whetstones old_comrades fletchers_guild,0,1,0,13,350,,9,9,1,0,40,0 0 0 0,1000 350 50 0
+695,B2,,1000,,royal_physician,0,0,2,3,10,0,2,011000|0100000,smart,war_drums,0,1,0,14,325,,1,1,0,0,40,0 0,550 0
+699,B2,,1000,,merc_captain,0,0,4,18,9,0,2,111000|1111111|1111111|1000000,smart,whetstones war_drums mana_crystals,1,1,0,17,300,,6,13,0,0,40,0 0 0 0,650 775 900 0
+703,B2,,1000,,royal_physician,0,0,2,4,9,0,2,000000|1111000,smart,whetstones,0,1,0,23,275,,1,4,0,0,40,0 0,225 0
+707,B2,,1000,,court_mage,0,0,4,23,4,0,3,111111|1111111|1111111|1110000,smart,old_comrades whetstones war_drums,1,1,0,23,325,,7,15,0,0,40,0 0 0 0,1000 1000 1000 0
+711,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,mana_crystals whetstones war_drums,2,2,0,37,0,,8,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+715,B2,,1000,,royal_physician,0,0,4,23,5,0,4,111111|1111111|1111111|10001100,smart,whetstones mana_crystals battle_standard,1,2,0,10,300,,10,15,0,0,40,0 0 0 0,1000 1000 1000 0
+719,B2,,1000,,flame_spellblade,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,old_comrades battle_standard war_drums,2,2,0,28,0,,16,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+723,B2,,1000,,merc_captain,0,0,3,12,8,0,3,101111|1010100|1110100,smart,whetstones battle_standard,0,1,0,17,350,,2,7,0,0,40,0 0 0,925 325 0
+727,B2,,1000,,winter_duchess,1,40,4,28,0,0,6,111111|1111111|1111111|11111111,smart,battle_standard old_comrades war_drums,2,2,0,24,0,,13,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+731,B2,,1000,,merc_captain,0,0,4,17,11,0,4,000000|1111111|1111111|11001000,smart,war_drums whetstones mana_crystals,1,2,0,10,450,,6,15,3,0,40,0 0 0 0,50 325 600 0
+735,B2,,1000,,royal_physician,0,0,4,20,5,0,5,111110|1111111|1111111|10000,smart,old_comrades battle_standard war_drums,1,1,0,8,325,,8,13,0,0,40,0 0 0 0,775 900 1000 0
+739,B2,,1000,,gate_warden,0,0,3,8,10,0,3,000011|1111000|11000,smart,battle_standard whetstones,0,1,0,14,375,,3,6,1,0,40,0 0 0,525 175 0
+743,B2,,1000,,gate_warden,1,36,4,23,5,0,3,000110|1111111|1110111|11111111,smart,war_drums whetstones battle_standard,2,2,0,38,200,,13,18,0,0,40,0 0 0 0,525 800 775 900
+747,B2,,1000,,merc_captain,0,0,4,17,7,0,5,111111|1111110|1110100|1000,smart,battle_standard war_drums fletchers_guild,0,1,0,12,350,,9,11,1,0,40,0 0 0 0,1000 650 350 0
+751,B2,,1000,,royal_physician,1,24,4,27,2,0,4,111101|1111111|1111111|111111101,smart,battle_standard old_comrades war_drums,2,3,1,28,400,,11,19,0,0,40,0 0 0 0,825 950 1000 600
+755,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones old_comrades war_drums,2,2,0,34,0,,13,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+759,B2,,1000,,knight_commander,1,22,4,23,5,0,5,111111|0111111|1111100|11110101,smart,battle_standard old_comrades war_drums,2,2,0,33,325,,9,15,4,0,40,0 0 0 0,1000 900 525 550
+763,B2,,1000,,merc_captain,1,37,4,24,4,0,5,110000|1111111|1111111|11111111,smart,whetstones battle_standard old_comrades,2,2,0,32,175,,16,19,0,0,40,0 0 0 0,400 675 800 925
+767,B2,,1000,,merc_captain,0,0,3,12,6,0,4,110111|1111111|00000,smart,war_drums battle_standard,1,1,0,17,300,,6,6,0,0,40,0 0 0,875 1000 0
+771,B2,,1000,,flame_spellblade,1,36,4,27,1,0,4,111111|1111110|1111111|11111111,smart,whetstones battle_standard war_drums,1,2,0,41,350,,14,19,0,0,40,0 0 0 0,1000 650 775 900
+775,B2,,1000,,merc_captain,0,0,2,3,9,0,3,110000|000100,smart,battle_standard,0,0,0,26,200,,1,1,2,0,40,0 0,650 0
+779,B2,,1000,,court_mage,0,0,3,8,10,0,3,100000|1101111|10000,smart,whetstones mana_crystals,1,1,0,13,275,,3,6,0,0,40,0 0 0,375 500 0
+783,B2,,1000,,knight_commander,0,0,2,1,9,0,2,000100|0000,smart,old_comrades,0,0,0,12,200,,0,0,0,0,40,0 0,400 0
+787,B2,,1000,,flame_spellblade,0,0,4,19,9,0,4,110100|1111110|1111011|11000110,smart,war_drums battle_standard old_comrades,0,2,0,18,425,,11,15,0,0,40,0 0 0 0,625 450 525 0
+791,B2,,1000,,wildfire_scout,0,0,2,3,8,0,2,000000|11100,smart,battle_standard,0,0,0,17,225,,3,3,0,0,40,0 0,125 0
+795,B2,,1000,,gate_warden,1,35,4,24,4,0,3,011111|0001111|1111111|11111111,smart,battle_standard old_comrades whetstones,2,2,0,30,175,,11,16,0,0,40,0 0 0 0,950 625 750 875
+799,B2,,1000,,gate_warden,1,27,4,21,7,0,2,000011|1111111|1110110|11101111,smart,mana_crystals old_comrades whetstones,2,2,0,35,225,,13,17,3,0,40,0 0 0 0,700 825 525 675
+803,B2,,1000,,royal_physician,0,0,4,24,5,0,4,101111|1111111|1111111|111110000,smart,war_drums whetstones battle_standard,1,3,1,21,500,,11,17,1,0,40,0 0 0 0,925 1000 1000 0
+807,B2,,1000,,flame_spellblade,1,19,4,25,4,0,3,110110|1110111|1111111|111111101,smart,whetstones battle_standard old_comrades,2,3,1,41,525,,12,18,0,0,40,0 0 0 0,750 750 875 475
+811,B2,,1000,,wildfire_scout,0,0,4,16,12,0,3,011000|1110001|1100110|11101110,smart,war_drums whetstones old_comrades,1,2,0,17,400,,11,13,0,0,40,0 0 0 0,575 400 75 0
+815,B2,,1000,,royal_physician,0,0,4,19,8,0,3,111111|0111000|1111111|1110000,smart,whetstones battle_standard war_drums,0,1,0,21,325,,7,12,0,0,40,0 0 0 0,1000 200 475 0
+819,B2,,1000,,wildfire_scout,1,20,4,23,6,0,3,001011|1111111|1010111|111111101,smart,battle_standard whetstones old_comrades,2,3,1,37,250,,10,17,0,0,40,0 0 0 0,675 800 625 500
+823,B2,,1000,,wildfire_scout,0,0,4,24,5,0,4,111101|1111111|1111111|101011100,smart,battle_standard whetstones mana_crystals,1,3,1,25,475,,7,17,0,0,40,0 0 0 0,925 1000 1000 0
+827,B2,,1000,,flame_spellblade,1,17,4,27,2,0,3,111111|1111111|1111111|111101101,smart,whetstones battle_standard mana_crystals,2,3,1,36,450,,11,18,1,0,40,0 0 0 0,1000 1000 1000 425
+831,B2,,1000,,wildfire_scout,0,0,2,4,9,0,2,000111|1000000,smart,whetstones,0,1,0,15,300,,1,1,0,0,40,0 0,650 0
+835,B2,,1000,,wildfire_scout,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones old_comrades battle_standard,2,2,0,31,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+839,B2,,1000,,court_mage,1,19,4,19,9,0,5,000000|1001111|1111110|11111111,smart,war_drums battle_standard mana_crystals,2,2,0,30,275,,15,17,0,0,40,0 0 0 0,225 200 200 475
+843,B2,,1000,,flame_spellblade,0,0,3,10,9,0,5,101110|1101110|100000,smart,battle_standard war_drums,0,1,0,22,275,,3,6,0,0,40,0 0 0,800 600 0
+847,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,old_comrades whetstones war_drums,2,2,0,40,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+851,B2,,1000,,merc_captain,0,0,3,9,8,0,2,100010|1111111|0000,smart,whetstones war_drums,1,1,0,14,250,,3,6,0,0,40,0 0 0,400 675 0
+855,B2,,1000,,flame_spellblade,0,0,4,21,7,0,4,101111|1111110|1111000|11111100,smart,old_comrades battle_standard war_drums,0,2,0,20,475,,12,16,3,0,40,0 0 0 0,900 700 200 0
+859,B2,,1000,,flame_spellblade,0,0,4,22,6,0,3,110111|1111111|1111111|10100010,smart,war_drums battle_standard whetstones,1,2,0,16,425,,9,15,0,0,40,0 0 0 0,900 1000 1000 0
+863,B2,,1000,,winter_duchess,1,30,4,27,2,0,4,111111|1111110|1111111|111111101,smart,war_drums whetstones battle_standard,1,3,1,50,250,,8,19,0,0,40,0 0 0 0,1000 825 950 750
+867,B2,,1000,,court_mage,0,0,4,20,7,0,5,111010|1111111|1111111|1100000,smart,war_drums whetstones mana_crystals,1,1,0,12,325,,6,14,0,0,40,0 0 0 0,750 875 1000 0
+871,B2,,1000,,merc_captain,1,40,4,27,1,0,3,111111|1111011|1111111|11111111,smart,whetstones mana_crystals fletchers_guild,2,2,0,30,100,,10,18,1,0,40,0 0 0 0,1000 900 1000 1000
+875,B2,,1000,,court_mage,0,0,4,23,5,0,5,111111|1111110|1111111|11110000,smart,war_drums whetstones battle_standard,0,2,0,24,500,,11,16,0,0,40,0 0 0 0,1000 650 775 0
+879,B2,,1000,,royal_physician,1,31,4,22,6,0,5,110000|1111111|1111010|11111111,smart,whetstones battle_standard old_comrades,2,2,0,31,175,,16,18,2,0,40,0 0 0 0,550 825 650 775
+883,B2,,1000,,winter_duchess,1,40,4,25,3,0,5,111010|1111110|1111111|11111111,smart,battle_standard whetstones mana_crystals,1,2,0,41,275,,11,19,0,0,40,0 0 0 0,750 600 875 1000
+887,B2,,1000,,flame_spellblade,0,0,3,10,7,0,2,111111|0111000|1000,smart,battle_standard war_drums,0,1,0,11,375,,3,4,0,0,40,0 0 0,1000 175 0
+891,B2,,1000,,winter_duchess,1,40,4,28,0,0,1,111111|1111111|1111111|11111111,smart,old_comrades battle_standard whetstones,2,2,0,30,0,,5,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+895,B2,,1000,,royal_physician,0,0,2,6,6,0,3,111111|000000,smart,whetstones,0,0,0,21,225,,0,0,0,0,40,0 0,1000 0
+899,B2,,1000,,knight_commander,1,40,4,27,1,0,4,111111|1111011|1111111|11111111,smart,battle_standard whetstones war_drums,2,2,0,29,75,,10,18,1,0,40,0 0 0 0,1000 925 1000 1000
+903,B2,,1000,,court_mage,1,20,4,22,6,0,4,000111|1111111|1111100|11111011,smart,whetstones war_drums battle_standard,2,2,0,30,300,,9,17,1,0,40,0 0 0 0,675 800 400 500
+907,B2,,1000,,court_mage,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,battle_standard war_drums whetstones,2,2,0,30,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+911,B2,,1000,,knight_commander,1,32,4,23,5,0,4,100111|1001110|1111111|11111111,smart,old_comrades whetstones battle_standard,1,2,0,32,225,,9,17,1,0,40,0 0 0 0,850 400 675 800
+915,B2,,1000,,winter_duchess,1,17,4,27,2,0,6,111111|1111111|1111111|111111001,smart,mana_crystals whetstones old_comrades,2,3,1,40,400,,9,18,0,0,40,0 0 0 0,1000 1000 1000 425
+919,B2,,1000,,wildfire_scout,1,22,4,27,2,0,4,111101|1111111|1111111|111111101,smart,war_drums whetstones battle_standard,2,3,1,34,450,,13,19,0,0,40,0 0 0 0,950 1000 1000 550
+923,B2,,1000,,court_mage,0,0,4,14,10,0,3,110010|1111000|1111011|1000,smart,war_drums old_comrades whetstones,0,1,0,15,350,,8,10,1,0,40,0 0 0 0,625 75 250 0
+927,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,mana_crystals whetstones war_drums,2,2,0,28,0,,4,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+931,B2,,1000,,merc_captain,0,0,4,24,5,0,4,111111|1111111|1010111|111011100,smart,war_drums whetstones battle_standard,1,3,1,28,350,,8,16,0,0,40,0 0 0 0,1000 1000 650 0
+935,B2,,1000,,wildfire_scout,0,0,3,10,8,0,3,110000|1111111|10000,smart,battle_standard whetstones,1,1,0,16,275,,5,7,0,0,40,0 0 0,400 675 0
+939,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones war_drums old_comrades,2,2,0,26,0,,8,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+943,B2,,1000,,knight_commander,0,0,4,14,10,0,5,111111|0100100|1111100|1000,smart,battle_standard war_drums whetstones,0,1,0,10,275,,7,8,2,0,40,0 0 0 0,1000 300 225 0
+947,B2,,1000,,royal_physician,0,0,3,9,10,0,3,000000|1111001|111100,smart,old_comrades battle_standard,1,1,0,23,250,,5,8,0,0,40,0 0 0,175 150 0
+951,B2,,1000,,court_mage,1,40,4,26,2,0,5,101111|1111110|1111111|11111111,smart,whetstones battle_standard war_drums,1,2,0,38,400,,13,19,0,0,40,0 0 0 0,875 600 875 1000
+955,B2,,1000,,knight_commander,1,40,4,28,0,0,6,111111|1111111|1111111|11111111,smart,whetstones old_comrades mana_crystals,2,2,0,30,0,,14,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+959,B2,,1000,,knight_commander,1,24,4,25,3,0,6,111111|1111110|1110110|11111111,smart,whetstones battle_standard mana_crystals,1,2,0,32,350,,14,18,0,0,40,0 0 0 0,1000 650 325 600
+963,B2,,1000,,gate_warden,0,0,3,8,10,0,3,000011|1111110|00000,smart,mana_crystals whetstones,0,1,0,16,250,,1,6,0,0,40,0 0 0,475 625 0
+967,B2,,1000,,knight_commander,0,0,3,14,6,0,3,111111|0111110|1110000,smart,whetstones war_drums,0,1,0,12,325,,8,8,1,0,40,0 0 0,1000 550 0
+971,B2,,1000,,merc_captain,0,0,4,19,9,0,5,111111|1110100|1111000|11111000,smart,old_comrades war_drums battle_standard,0,2,0,26,375,,13,13,3,0,40,0 0 0 0,1000 450 250 0
+975,B2,,1000,,court_mage,1,23,4,20,8,0,4,000000|1111111|1111111|11111001,smart,whetstones battle_standard war_drums,2,2,0,27,175,,13,17,2,0,40,0 0 0 0,225 500 775 575
+979,B2,,1000,,court_mage,1,40,4,25,3,0,3,101110|1110111|1111111|11111111,smart,battle_standard whetstones old_comrades,2,2,0,30,200,,11,18,0,0,40,0 0 0 0,725 750 875 1000
+983,B2,,1000,,royal_physician,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones old_comrades battle_standard,2,2,0,27,0,,15,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+987,B2,,1000,,knight_commander,0,0,2,6,7,0,4,101011|1100000,smart,old_comrades,0,1,0,16,325,,1,2,0,0,40,0 0,775 0
+991,B2,,1000,,wildfire_scout,0,0,4,16,9,0,5,111000|1111111|1010110|11000,smart,whetstones mana_crystals battle_standard,1,1,0,13,300,,10,12,0,0,40,0 0 0 0,525 800 375 0
+995,B2,,1000,,winter_duchess,0,0,4,26,3,0,5,111111|1111111|1111111|111110100,smart,old_comrades battle_standard whetstones,1,3,1,25,450,,9,18,0,0,40,0 0 0 0,1000 1000 1000 0
+999,B2,,1000,,court_mage,1,37,4,24,4,0,3,011000|1111111|1111111|11111111,smart,battle_standard whetstones old_comrades,2,2,0,33,225,,12,19,0,0,40,0 0 0 0,400 675 800 925
+4,B2,,1000,,court_mage,1,17,4,26,3,0,6,111111|1111110|1111111|101111101,smart,whetstones battle_standard war_drums,1,3,1,33,375,,13,18,0,0,40,0 0 0 0,1000 750 875 425
+8,B2,,1000,,flame_spellblade,1,17,4,19,9,0,3,000000|0111111|1111111|11110101,smart,battle_standard whetstones old_comrades,2,2,0,35,275,,15,16,1,0,40,0 0 0 0,300 450 725 425
+12,B2,,1000,,royal_physician,1,35,4,22,6,0,4,000100|1111111|1111110|11111111,smart,mana_crystals battle_standard war_drums,2,2,0,32,300,,13,19,0,0,40,0 0 0 0,500 775 600 875
+16,B2,,1000,,gate_warden,0,0,2,6,7,0,2,011000|1111000,smart,old_comrades,0,1,0,17,350,,3,4,0,0,40,0 0,375 0
+20,B2,,1000,,winter_duchess,1,40,4,28,0,0,6,111111|1111111|1111111|11111111,smart,whetstones old_comrades war_drums,2,2,0,39,0,,8,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+24,B2,,1000,,royal_physician,1,27,4,27,2,0,5,111111|1111111|1111101|111111101,smart,war_drums whetstones old_comrades,2,3,1,38,275,,13,18,0,0,40,0 0 0 0,1000 1000 825 675
+28,B2,,1000,,flame_spellblade,1,35,4,27,1,0,5,111111|1111111|1111011|11111111,smart,whetstones old_comrades battle_standard,2,2,0,27,250,,9,18,0,0,40,0 0 0 0,1000 1000 750 875
+32,B2,,1000,,gate_warden,0,0,2,0,9,0,2,000000|000,smart,old_comrades,0,0,0,9,200,,0,0,0,0,40,0 0,100 0
+36,B2,,1000,,wildfire_scout,0,0,4,24,5,0,5,111111|1110110|1111111|111111000,smart,battle_standard whetstones mana_crystals,0,3,1,38,475,,10,17,0,0,40,0 0 0 0,1000 675 800 0
+40,B2,,1000,,knight_commander,0,0,3,14,6,0,3,111111|1111100|1110000,smart,battle_standard war_drums,0,1,0,16,375,,8,8,1,0,40,0 0 0,1000 575 0
+44,B2,,1000,,knight_commander,0,0,4,25,5,0,5,011111|1111111|1111101|1111111000,smart,old_comrades whetstones mana_crystals,1,4,2,41,450,,17,18,1,0,40,0 0 0 0,875 1000 900 0
+48,B2,,1000,,merc_captain,0,0,2,5,7,0,3,101111|000000,smart,old_comrades,0,0,0,18,225,,0,0,0,0,40,0 0,850 0
+52,B2,,1000,,wildfire_scout,0,0,3,7,8,0,4,011111|0011000|00,smart,whetstones battle_standard,0,1,0,13,275,,0,2,0,0,40,0 0 0,925 100 0
+56,B2,,1000,,knight_commander,0,0,2,7,6,0,2,101111|1100000,smart,whetstones,0,1,0,14,375,,1,2,0,0,40,0 0,950 0
+60,B2,,1000,,court_mage,1,30,4,25,3,0,5,111111|1011110|1111111|10111111,smart,whetstones mana_crystals battle_standard,1,2,0,28,325,,14,17,0,0,40,0 0 0 0,1000 550 825 750
+64,B2,,1000,,court_mage,0,0,3,12,6,0,4,101111|1111111|00000,smart,war_drums whetstones,1,1,0,17,275,,4,6,0,0,40,0 0 0,925 1000 0
+68,B2,,1000,,merc_captain,0,0,3,9,8,0,3,111111|0001000|0110,smart,battle_standard whetstones,0,1,0,17,300,,2,3,0,0,40,0 0 0,1000 50 0
+72,B2,,1000,,knight_commander,1,20,4,25,3,0,6,111111|1111110|1110110|11111111,smart,battle_standard war_drums whetstones,1,2,0,33,425,,17,18,1,0,40,0 0 0 0,1000 625 225 500
+76,B2,,1000,,royal_physician,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones battle_standard mana_crystals,2,2,0,28,0,,14,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+80,B2,,1000,,wildfire_scout,0,0,4,15,11,0,5,110000|1001110|1111111|011000,smart,whetstones battle_standard fletchers_guild,0,1,0,18,275,,6,12,0,0,40,0 0 0 0,375 175 450 0
+84,B2,,1000,,wildfire_scout,1,40,4,25,3,0,5,110010|1111111|1111111|11111111,smart,battle_standard whetstones old_comrades,2,2,0,37,175,,13,19,0,0,40,0 0 0 0,600 875 1000 1000
+88,B2,,1000,,winter_duchess,1,40,4,27,1,0,3,101111|1111111|1111111|11111111,smart,whetstones old_comrades war_drums,2,2,0,30,125,,7,19,0,0,40,0 0 0 0,875 1000 1000 1000
+92,B2,,1000,,flame_spellblade,1,34,4,26,2,0,4,110111|1111111|1111111|11101111,smart,whetstones war_drums battle_standard,2,2,0,36,150,,12,18,2,0,40,0 0 0 0,950 1000 1000 850
+96,B2,,1000,,court_mage,0,0,4,21,7,0,5,111111|0111111|1111110|10110000,smart,whetstones battle_standard mana_crystals,1,2,0,17,425,,5,14,0,0,40,0 0 0 0,1000 875 775 0
+100,B2,,1000,,royal_physician,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,old_comrades whetstones fletchers_guild,2,2,0,39,0,,17,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+104,B2,,1000,,merc_captain,0,0,2,2,10,0,2,000000|110000,smart,whetstones,0,0,0,12,225,,1,2,0,0,40,0 0,275 0
+108,B2,,1000,,gate_warden,1,40,4,25,3,0,2,100111|1111101|1111111|11111111,smart,battle_standard war_drums old_comrades,2,2,0,37,100,,11,18,0,0,40,0 0 0 0,825 850 975 1000
+112,B2,,1000,,gate_warden,0,0,4,22,6,0,4,001111|1111111|1111111|10111000,smart,battle_standard war_drums whetstones,1,2,0,22,500,,11,16,0,0,40,0 0 0 0,775 900 1000 0
+116,B2,,1000,,flame_spellblade,1,33,4,27,1,0,4,111111|1111111|1111110|11111111,smart,whetstones war_drums battle_standard,2,2,0,32,300,,10,19,0,0,40,0 0 0 0,1000 1000 700 825
+120,B2,,1000,,royal_physician,1,40,4,27,1,0,3,101111|1111111|1111111|11111111,smart,battle_standard war_drums old_comrades,2,2,0,33,125,,7,19,0,0,40,0 0 0 0,875 1000 1000 1000
+124,B2,,1000,,winter_duchess,1,23,4,28,1,0,5,111111|1111111|1111111|111111101,smart,war_drums whetstones battle_standard,2,3,1,34,425,,11,19,0,0,40,0 0 0 0,1000 1000 1000 575
+128,B2,,1000,,gate_warden,1,40,4,25,3,0,2,000111|1111111|1111111|11111111,smart,mana_crystals war_drums battle_standard,2,2,0,25,100,,11,19,0,0,40,0 0 0 0,700 825 950 1000
+132,B2,,1000,,flame_spellblade,1,37,4,27,1,0,3,111111|1111111|1111110|11111111,smart,whetstones battle_standard war_drums,2,2,0,27,200,,11,19,1,0,40,0 0 0 0,1000 1000 800 925
+136,B2,,1000,,wildfire_scout,0,0,2,7,6,0,2,111011|1100000,smart,battle_standard,0,1,0,20,375,,1,2,0,0,40,0 0,925 0
+140,B2,,1000,,merc_captain,1,35,4,26,2,0,5,111111|1111110|1111110|11111111,smart,whetstones war_drums mana_crystals,1,2,0,29,325,,13,19,1,0,40,0 0 0 0,1000 675 600 875
+144,B2,,1000,,wildfire_scout,0,0,4,14,10,0,5,110111|1010000|1111110|1000,smart,old_comrades battle_standard war_drums,0,1,0,13,350,,5,9,0,0,40,0 0 0 0,900 75 50 0
+148,B2,,1000,,court_mage,0,0,3,12,7,0,4,111111|0111000|101100,smart,whetstones war_drums,0,1,0,16,325,,5,6,0,0,40,0 0 0,1000 175 0
+152,B2,,1000,,merc_captain,1,24,4,26,3,0,5,101111|1111111|1111111|111101101,smart,war_drums old_comrades mana_crystals,2,3,1,36,250,,16,18,2,0,40,0 0 0 0,925 1000 1000 600
+156,B2,,1000,,flame_spellblade,1,40,4,27,1,0,6,111111|1110111|1111111|11111111,smart,fletchers_guild whetstones battle_standard,2,2,0,30,100,,15,18,1,0,40,0 0 0 0,1000 900 1000 1000
+160,B2,,1000,,knight_commander,1,40,4,26,2,0,3,111100|1111111|1111111|11111111,smart,battle_standard whetstones mana_crystals,2,2,0,34,75,,14,19,2,0,40,0 0 0 0,850 975 1000 1000
+164,B2,,1000,,flame_spellblade,1,34,4,24,4,0,3,101010|1111111|1111110|11111111,smart,battle_standard war_drums whetstones,2,2,0,26,225,,15,19,1,0,40,0 0 0 0,700 825 725 850
+168,B2,,1000,,winter_duchess,1,40,4,27,1,0,4,101111|1111111|1111111|11111111,smart,battle_standard whetstones old_comrades,2,2,0,27,100,,11,19,0,0,40,0 0 0 0,900 1000 1000 1000
+172,B2,,1000,,merc_captain,0,0,4,14,9,0,5,101000|1111110|1111010|100,smart,war_drums old_comrades mana_crystals,0,1,0,9,375,,9,12,0,0,40,0 0 0 0,525 500 150 0
+176,B2,,1000,,court_mage,0,0,3,7,12,0,3,000001|0110000|111100,smart,whetstones war_drums,0,1,0,14,225,,3,6,1,0,40,0 0 0,575 50 0
+180,B2,,1000,,court_mage,0,0,4,15,8,0,4,111111|0110000|1111111|000,smart,war_drums whetstones battle_standard,0,1,0,10,325,,1,8,0,0,40,0 0 0 0,1000 25 300 0
+184,B2,,1000,,royal_physician,0,0,4,23,5,0,3,111111|1111110|1110100|11111110,smart,battle_standard old_comrades whetstones,0,2,0,14,450,,12,17,0,0,40,0 0 0 0,1000 675 150 0
+188,B2,,1000,,merc_captain,1,15,4,23,6,0,3,011000|1111111|1111111|111111001,smart,war_drums whetstones old_comrades,2,3,1,33,375,,13,18,1,0,40,0 0 0 0,375 650 775 375
+192,B2,,1000,,gate_warden,1,40,4,27,1,0,3,110111|1111111|1111111|11111111,smart,mana_crystals battle_standard war_drums,2,2,0,23,100,,12,19,0,0,40,0 0 0 0,900 1000 1000 1000
+196,B2,,1000,,royal_physician,0,0,2,5,7,0,3,011111|000000,smart,whetstones,0,0,0,15,225,,0,0,0,0,40,0 0,925 0
+200,B2,,1000,,wildfire_scout,0,0,4,17,11,0,4,000000|1111111|1111111|11100000,smart,whetstones battle_standard war_drums,1,2,0,13,475,,12,15,0,0,40,0 0 0 0,275 550 825 0
+204,B2,,1000,,gate_warden,1,31,4,22,6,0,4,000000|1111111|1111111|11111111,smart,war_drums whetstones old_comrades,2,2,0,32,250,,17,19,0,0,40,0 0 0 0,100 375 650 775
+208,B2,,1000,,flame_spellblade,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,battle_standard mana_crystals war_drums,2,2,0,27,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+212,B2,,1000,,court_mage,0,0,4,19,9,0,4,101000|1111111|1111111|11100000,smart,whetstones battle_standard old_comrades,1,2,0,13,375,,10,15,1,0,40,0 0 0 0,550 825 950 0
+216,B2,,1000,,wildfire_scout,0,0,4,24,4,0,3,111111|1111111|1111111|11110000,smart,whetstones war_drums old_comrades,1,2,0,10,450,,6,16,0,0,40,0 0 0 0,1000 1000 1000 0
+220,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,battle_standard whetstones war_drums,2,2,0,25,0,,5,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+224,B2,,1000,,flame_spellblade,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones war_drums fletchers_guild,2,2,0,26,0,,8,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+228,B2,,1000,,knight_commander,1,6,4,25,5,0,3,111111|1111100|1111111|1111011001,smart,whetstones battle_standard war_drums,1,4,2,43,350,,14,17,1,0,40,0 0 0 0,1000 550 825 150
+232,B2,,1000,,wildfire_scout,0,0,2,7,6,0,3,111111|0010000,smart,whetstones,0,1,0,16,400,,1,1,0,0,40,0 0,1000 0
+236,B2,,1000,,flame_spellblade,1,31,4,26,2,0,4,111111|1111110|1111110|11111111,smart,war_drums old_comrades whetstones,1,2,0,43,275,,18,19,1,0,40,0 0 0 0,1000 725 650 775
+240,B2,,1000,,knight_commander,0,0,3,14,6,0,4,111111|1111111|1000000,smart,war_drums whetstones,1,1,0,11,325,,2,7,0,0,40,0 0 0,1000 1000 0
+244,B2,,1000,,merc_captain,1,5,4,25,4,0,5,111111|1111111|1110110|110111101,smart,battle_standard war_drums whetstones,2,3,1,22,400,,13,17,0,0,40,0 0 0 0,1000 1000 475 125
+248,B2,,1000,,gate_warden,1,25,4,21,7,0,2,000000|1111111|1111110|11111111,smart,battle_standard whetstones war_drums,2,2,0,36,350,,11,19,0,0,40,0 0 0 0,150 425 350 625
+252,B2,,1000,,knight_commander,0,0,2,7,6,0,3,111111|1000000,smart,whetstones,0,1,0,6,225,,1,1,0,0,40,0 0,1000 0
+256,B2,,1000,,merc_captain,0,0,2,2,9,0,2,000000|10010,smart,old_comrades,0,0,0,21,250,,1,2,0,0,40,0 0,100 0
+260,B2,,1000,,royal_physician,1,36,4,27,1,0,5,111111|1111110|1111111|11111111,smart,old_comrades whetstones mana_crystals,1,2,0,28,350,,14,19,0,0,40,0 0 0 0,1000 650 775 900
+264,B2,,1000,,royal_physician,0,0,2,1,9,0,2,001000|0000,smart,whetstones,0,0,0,11,250,,0,0,0,0,40,0 0,250 0
+268,B2,,1000,,court_mage,1,30,4,21,7,0,4,000000|1111111|1111110|11111111,smart,battle_standard whetstones mana_crystals,2,2,0,32,250,,17,19,0,0,40,0 0 0 0,175 450 475 750
+272,B2,,1000,,knight_commander,1,34,4,21,7,0,4,000000|1111111|1111110|11111111,smart,whetstones battle_standard war_drums,2,2,0,29,225,,16,19,0,0,40,0 0 0 0,250 525 575 850
+276,B2,,1000,,knight_commander,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones old_comrades mana_crystals,2,2,0,37,0,,16,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+280,B2,,1000,,royal_physician,1,40,4,26,2,0,5,111010|1111111|1111111|11111111,smart,whetstones war_drums old_comrades,2,2,0,22,125,,13,19,0,0,40,0 0 0 0,775 900 1000 1000
+284,B2,,1000,,wildfire_scout,1,39,4,23,5,0,3,001000|1111111|1111111|11111111,smart,whetstones battle_standard mana_crystals,2,2,0,36,225,,13,19,0,0,40,0 0 0 0,300 575 850 975
+288,B2,,1000,,wildfire_scout,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,old_comrades battle_standard mana_crystals,2,2,0,26,0,,16,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+292,B2,,1000,,gate_warden,0,0,3,6,10,0,3,011111|0010000|000,smart,old_comrades war_drums,0,1,0,12,275,,0,1,0,0,40,0 0 0,900 75 0
+296,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,war_drums whetstones mana_crystals,2,2,0,33,0,,7,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+300,B2,,1000,,flame_spellblade,0,0,4,20,6,0,5,011111|1111111|1111111|000010,smart,whetstones mana_crystals war_drums,1,1,0,14,250,,9,13,0,0,40,0 0 0 0,950 1000 1000 0
+304,B2,,1000,,merc_captain,0,0,4,20,7,0,2,011111|1111111|1111000|1111000,smart,war_drums old_comrades whetstones,1,1,0,19,325,,5,14,0,0,40,0 0 0 0,900 1000 275 0
+308,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard war_drums old_comrades,2,2,0,40,0,,4,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+312,B2,,1000,,flame_spellblade,0,0,4,23,4,0,5,111111|1111111|1111111|1110000,smart,war_drums whetstones battle_standard,1,1,0,22,300,,11,15,0,0,40,0 0 0 0,1000 1000 1000 0
+316,B2,,1000,,wildfire_scout,1,7,4,27,3,0,5,111111|1111111|1111110|1111111001,smart,battle_standard whetstones war_drums,2,4,2,36,450,,13,19,0,0,40,0 0 0 0,1000 1000 800 175
+320,B2,,1000,,knight_commander,0,0,4,20,7,0,6,111111|1111110|1111010|1110000,smart,war_drums whetstones old_comrades,0,1,0,15,275,,13,14,2,0,40,0 0 0 0,1000 850 675 0
+324,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard old_comrades war_drums,2,2,0,29,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+328,B2,,1000,,flame_spellblade,1,23,4,27,2,0,3,111111|0111111|1111111|111111101,smart,whetstones war_drums battle_standard,2,3,1,34,425,,11,18,0,0,40,0 0 0 0,1000 925 1000 575
+332,B2,,1000,,merc_captain,0,0,3,9,8,0,2,101111|1110000|1000,smart,whetstones war_drums,0,1,0,20,350,,3,4,0,0,40,0 0 0,875 100 0
+336,B2,,1000,,wildfire_scout,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,21,0,,5,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+340,B2,,1000,,gate_warden,0,0,2,2,11,0,2,000000|1000010,smart,mana_crystals,0,1,0,15,300,,1,2,0,0,40,0 0,525 0
+344,B2,,1000,,court_mage,1,3,4,22,7,0,5,111110|1111111|0001100|111111101,smart,whetstones battle_standard war_drums,2,3,1,36,400,,7,15,1,0,40,0 0 0 0,825 950 200 75
+348,B2,,1000,,royal_physician,1,20,4,25,3,0,5,111111|1111111|0111010|11111111,smart,whetstones war_drums battle_standard,2,2,0,31,300,,14,17,0,0,40,0 0 0 0,1000 1000 225 500
+352,B2,,1000,,court_mage,1,36,4,26,2,0,4,111111|1111110|1111101|11111111,smart,whetstones old_comrades battle_standard,1,2,0,25,200,,10,18,0,0,40,0 0 0 0,1000 800 775 900
+356,B2,,1000,,flame_spellblade,1,40,4,26,2,0,3,111010|1111111|1111111|11111111,smart,whetstones mana_crystals battle_standard,2,2,0,33,150,,9,19,0,0,40,0 0 0 0,750 875 1000 1000
+360,B2,,1000,,knight_commander,1,2,4,27,3,0,2,111111|1111111|1111111|1111110001,smart,battle_standard mana_crystals old_comrades,2,4,2,46,500,,13,18,1,0,40,0 0 0 0,1000 1000 1000 50
+364,B2,,1000,,winter_duchess,1,40,4,28,0,0,2,111111|1111111|1111111|11111111,smart,whetstones war_drums battle_standard,2,2,0,23,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+368,B2,,1000,,winter_duchess,1,35,4,26,2,0,5,111111|1111110|1111111|11111011,smart,battle_standard whetstones old_comrades,1,2,0,30,250,,12,18,1,0,40,0 0 0 0,1000 750 875 875
+372,B2,,1000,,court_mage,0,0,4,14,10,0,5,111110|0010110|1100011|1010,smart,battle_standard war_drums old_comrades,0,1,0,20,350,,5,8,0,0,40,0 0 0 0,875 275 75 0
+376,B2,,1000,,merc_captain,0,0,2,2,9,0,3,010000|10000,smart,whetstones,0,0,0,10,250,,0,1,0,0,40,0 0,450 0
+380,B2,,1000,,flame_spellblade,0,0,4,22,6,0,4,111111|1111111|1110000|11111100,smart,old_comrades mana_crystals battle_standard,1,2,0,17,400,,10,15,1,0,40,0 0 0 0,1000 1000 25 0
+384,B2,,1000,,royal_physician,1,40,4,26,2,0,4,110110|1111111|1111111|11111111,smart,war_drums old_comrades mana_crystals,2,2,0,33,100,,17,19,0,0,40,0 0 0 0,800 925 1000 1000
+388,B2,,1000,,merc_captain,0,0,3,6,10,0,3,001000|1001110|010,smart,whetstones mana_crystals,0,1,0,12,225,,5,5,0,0,40,0 0 0,175 25 0
+392,B2,,1000,,court_mage,0,0,4,17,8,0,5,111101|1011110|1110110|11000,smart,whetstones war_drums old_comrades,0,1,0,13,375,,10,12,3,0,40,0 0 0 0,950 425 400 0
+396,B2,,1000,,knight_commander,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,war_drums old_comrades mana_crystals,2,2,0,35,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+400,B2,,1000,,court_mage,0,0,4,17,9,0,6,111111|0100001|1111011|101100,smart,whetstones battle_standard war_drums,1,1,0,10,225,,4,9,0,0,40,0 0 0 0,1000 200 300 0
+404,B2,,1000,,knight_commander,1,2,4,24,5,0,6,111111|1111111|1110000|111111101,smart,fletchers_guild whetstones battle_standard,2,3,1,30,425,,11,16,0,0,40,0 0 0 0,1000 1000 200 50
+408,B2,,1000,,flame_spellblade,1,32,4,22,6,0,5,111000|1111110|1111010|11111111,smart,whetstones battle_standard old_comrades,1,2,0,33,300,,9,18,1,0,40,0 0 0 0,600 575 525 800
+412,B2,,1000,,flame_spellblade,1,28,4,26,2,0,3,111111|1111111|1111111|11111001,smart,old_comrades whetstones war_drums,2,2,0,40,150,,14,17,2,0,40,0 0 0 0,1000 1000 1000 700
+416,B2,,1000,,merc_captain,0,0,2,3,8,0,1,111000|00000,smart,war_drums,0,0,0,24,250,,0,0,0,0,40,0 0,500 0
+420,B2,,1000,,winter_duchess,1,37,4,27,1,0,3,111111|1111111|1111110|11111111,smart,old_comrades whetstones battle_standard,2,2,0,34,200,,10,19,1,0,40,0 0 0 0,1000 1000 800 925
+424,B2,,1000,,court_mage,0,0,3,11,8,0,4,010011|1111110|001100,smart,mana_crystals whetstones,0,1,0,17,275,,3,8,0,0,40,0 0 0,675 625 0
+428,B2,,1000,,royal_physician,1,30,4,28,1,0,4,111111|1111111|1111111|111111101,smart,mana_crystals old_comrades whetstones,2,3,1,29,250,,18,19,0,0,40,0 0 0 0,1000 1000 1000 750
+432,B2,,1000,,court_mage,0,0,4,23,5,0,2,111111|1111111|1110000|11111110,smart,old_comrades whetstones fletchers_guild,1,2,0,16,375,,12,16,0,0,40,0 0 0 0,1000 1000 25 0
+436,B2,,1000,,merc_captain,1,22,4,25,4,0,4,101011|1110111|1111111|111111101,smart,battle_standard old_comrades war_drums,2,3,1,23,450,,16,18,0,0,40,0 0 0 0,825 825 950 550
+440,B2,,1000,,knight_commander,1,25,4,27,2,0,3,111111|1111111|1111111|111111001,smart,mana_crystals war_drums whetstones,2,3,1,46,250,,15,18,1,0,40,0 0 0 0,1000 1000 1000 625
+444,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,whetstones battle_standard old_comrades,2,2,0,25,0,,10,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+448,B2,,1000,,knight_commander,0,0,4,22,5,0,4,111111|1111111|1111111|1010000,smart,whetstones battle_standard mana_crystals,1,1,0,20,275,,7,14,0,0,40,0 0 0 0,1000 1000 1000 0
+452,B2,,1000,,merc_captain,1,4,4,20,9,0,4,010100|1011111|1111100|111101101,smart,whetstones battle_standard mana_crystals,2,3,1,41,500,,14,16,3,0,40,0 0 0 0,375 575 525 100
+456,B2,,1000,,gate_warden,0,0,3,13,7,0,2,111111|1011111|1000000,smart,whetstones battle_standard,1,1,0,17,400,,1,6,0,0,40,0 0 0,1000 875 0
+460,B2,,1000,,gate_warden,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,old_comrades whetstones battle_standard,2,2,0,39,0,,8,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+464,B2,,1000,,court_mage,0,0,2,7,6,0,4,011111|0110000,smart,battle_standard,0,1,0,15,375,,1,2,0,0,40,0 0,925 0
+468,B2,,1000,,knight_commander,0,0,3,9,11,0,3,100001|1000100|1111100,smart,whetstones mana_crystals,0,1,0,18,375,,7,7,0,0,40,0 0 0,575 25 0
+472,B2,,1000,,knight_commander,0,0,4,23,5,0,4,011111|1111111|1111111|11000110,smart,war_drums whetstones fletchers_guild,1,2,0,16,425,,11,16,1,0,40,0 0 0 0,950 1000 1000 0
+476,B2,,1000,,flame_spellblade,0,0,4,22,6,0,6,110110|1111111|1111111|11110000,smart,whetstones war_drums battle_standard,1,2,0,9,425,,9,16,0,0,40,0 0 0 0,800 925 1000 0
+480,B2,,1000,,court_mage,1,40,4,26,2,0,6,011111|0111111|1111111|11111111,smart,whetstones battle_standard war_drums,2,2,0,31,100,,12,18,0,0,40,0 0 0 0,925 900 1000 1000
+484,B2,,1000,,wildfire_scout,0,0,2,5,7,0,3,011111|000000,smart,whetstones,0,0,0,13,275,,0,0,0,0,40,0 0,925 0
+488,B2,,1000,,knight_commander,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,old_comrades whetstones battle_standard,2,2,0,35,0,,9,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+492,B2,,1000,,wildfire_scout,0,0,2,4,9,0,2,000001|0111000,smart,battle_standard,0,1,0,22,350,,2,3,0,0,40,0 0,325 0
+496,B2,,1000,,knight_commander,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones mana_crystals battle_standard,2,2,0,35,0,,15,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+500,B2,,1000,,knight_commander,0,0,4,25,4,0,4,111111|1111111|1111111|111101000,smart,whetstones battle_standard old_comrades,1,3,1,15,400,,14,17,0,0,40,0 0 0 0,1000 1000 1000 0
+504,B2,,1000,,merc_captain,0,0,3,11,6,0,3,111111|1111100|0000,smart,whetstones war_drums,0,1,0,16,325,,3,5,0,0,40,0 0 0,1000 525 0
+508,B2,,1000,,court_mage,1,10,4,20,9,0,5,000000|1111110|1111101|111111101,smart,old_comrades war_drums whetstones,1,3,1,27,450,,17,18,1,0,40,0 0 0 0,150 250 425 250
+512,B2,,1000,,royal_physician,1,12,4,28,2,0,4,111111|1111111|1111111|1111111001,smart,whetstones old_comrades war_drums,2,4,2,45,350,,18,19,0,0,40,0 0 0 0,1000 1000 1000 300
+516,B2,,1000,,knight_commander,1,1,4,24,6,0,4,101111|1111100|1111111|1111101001,smart,whetstones war_drums mana_crystals,1,4,2,54,450,,13,17,1,0,40,0 0 0 0,950 525 800 25
+520,B2,,1000,,flame_spellblade,1,40,4,28,0,0,2,111111|1111111|1111111|11111111,smart,whetstones war_drums old_comrades,2,2,0,28,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+524,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones battle_standard mana_crystals,2,2,0,33,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+528,B2,,1000,,royal_physician,1,31,4,27,2,0,3,101111|1111111|1111111|111111101,smart,battle_standard whetstones mana_crystals,2,3,1,39,225,,9,19,1,2,40,0 0 2 0,900 1000 1000 775
+532,B2,,1000,,knight_commander,1,36,4,26,2,0,4,111110|1111111|1111110|11111111,smart,battle_standard whetstones war_drums,2,2,0,32,225,,13,19,0,0,40,0 0 0 0,900 1000 775 900
+536,B2,,1000,,merc_captain,0,0,4,22,6,0,5,111111|1111100|1111111|11101000,smart,whetstones battle_standard old_comrades,0,2,0,21,500,,8,15,0,0,40,0 0 0 0,1000 575 850 0
+540,B2,,1000,,knight_commander,1,16,4,22,6,0,5,111111|1110000|1110110|11111111,smart,whetstones war_drums battle_standard,1,2,0,33,250,,13,15,0,0,40,0 0 0 0,1000 250 125 400
+544,B2,,1000,,flame_spellblade,1,29,4,28,1,0,2,111111|1111111|1111111|111111101,smart,battle_standard whetstones war_drums,2,3,1,49,275,,10,19,0,0,40,0 0 0 0,1000 1000 1000 725
+548,B2,,1000,,knight_commander,1,39,4,27,1,0,4,111111|1111110|1111111|11111111,smart,whetstones battle_standard mana_crystals,1,2,0,28,275,,14,19,0,0,40,0 0 0 0,1000 725 850 975
+552,B2,,1000,,knight_commander,1,37,4,26,2,0,3,111111|1111010|1111111|11111111,smart,war_drums battle_standard whetstones,1,2,0,21,200,,15,18,1,0,40,0 0 0 0,1000 675 800 925
+556,B2,,1000,,flame_spellblade,1,40,4,26,2,0,4,101111|1111101|1111111|11111111,smart,whetstones old_comrades war_drums,2,2,0,32,175,,10,18,0,0,40,0 0 0 0,875 825 950 1000
+560,B2,,1000,,winter_duchess,1,35,4,26,2,0,2,011111|1111111|1111111|11101111,smart,old_comrades fletchers_guild whetstones,2,2,0,31,125,,6,18,1,0,40,0 0 0 0,900 1000 1000 875
+564,B2,,1000,,merc_captain,1,40,4,27,1,0,2,011111|1111111|1111111|11111111,smart,old_comrades mana_crystals whetstones,2,2,0,30,75,,16,19,1,0,40,0 0 0 0,925 1000 1000 1000
+568,B2,,1000,,gate_warden,1,14,4,20,8,0,4,001000|1111100|1111111|11110111,smart,whetstones battle_standard old_comrades,1,2,0,31,325,,17,17,0,0,40,0 0 0 0,250 50 325 350
+572,B2,,1000,,knight_commander,0,0,4,23,6,0,3,111010|1111111|1111111|111110000,smart,battle_standard mana_crystals war_drums,1,3,1,32,500,,12,17,0,0,40,0 0 0 0,850 975 1000 0
+576,B2,,1000,,royal_physician,1,40,4,27,1,0,4,111011|1111111|1111111|11111111,smart,battle_standard old_comrades whetstones,2,2,0,33,125,,11,19,0,0,40,0 0 0 0,875 1000 1000 1000
+580,B2,,1000,,knight_commander,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,battle_standard war_drums mana_crystals,2,2,0,28,0,,16,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+584,B2,,1000,,flame_spellblade,1,40,4,27,1,0,5,111111|1111101|1111111|11111111,smart,war_drums battle_standard whetstones,2,2,0,32,75,,17,18,1,0,40,0 0 0 0,1000 925 1000 1000
+588,B2,,1000,,merc_captain,1,30,4,26,2,0,4,111111|1111111|1011110|11111111,smart,battle_standard whetstones old_comrades,2,2,0,34,275,,14,18,0,0,40,0 0 0 0,1000 1000 625 750
+592,B2,,1000,,flame_spellblade,1,32,4,23,5,0,5,011110|1111010|1111111|11110111,smart,old_comrades whetstones war_drums,1,2,0,33,275,,12,17,1,0,40,0 0 0 0,750 525 800 800
+596,B2,,1000,,wildfire_scout,0,0,3,11,8,0,4,111111|1110000|110000,smart,battle_standard mana_crystals,0,1,0,14,350,,5,5,4,0,40,0 0 0,1000 400 0
+600,B2,,1000,,court_mage,1,26,4,24,4,0,5,111111|0111100|1111111|11101111,smart,whetstones war_drums battle_standard,1,2,0,27,300,,14,16,0,0,40,0 0 0 0,1000 375 650 650
+604,B2,,1000,,winter_duchess,1,28,4,25,3,0,5,111111|1110110|1111111|11101111,smart,battle_standard whetstones war_drums,1,2,0,21,350,,3,17,0,0,40,0 0 0 0,1000 525 800 700
+608,B2,,1000,,gate_warden,0,0,4,14,11,0,4,000000|1111100|1111111|11000,smart,war_drums battle_standard fletchers_guild,0,1,0,12,325,,11,13,1,0,40,0 0 0 0,275 150 425 0
+612,B2,,1000,,merc_captain,1,22,4,24,5,0,3,011000|1111111|1111111|111111101,smart,whetstones battle_standard war_drums,2,3,1,40,450,,12,19,0,0,40,0 0 0 0,325 600 875 550
+616,B2,,1000,,wildfire_scout,0,0,4,23,5,0,3,111111|1111111|1111110|10100110,smart,battle_standard whetstones old_comrades,1,2,0,26,375,,9,16,0,0,40,0 0 0 0,1000 1000 750 0
+620,B2,,1000,,winter_duchess,1,35,4,24,4,0,5,101001|1111111|1111111|11110111,smart,battle_standard old_comrades whetstones,2,2,0,38,125,,14,18,1,0,40,0 0 0 0,675 800 925 875
+624,B2,,1000,,merc_captain,1,11,4,25,4,0,5,111111|1111110|1111100|111111101,smart,war_drums whetstones old_comrades,1,3,1,38,450,,12,18,2,0,40,0 0 0 0,1000 625 450 275
+628,B2,,1000,,wildfire_scout,1,34,4,22,6,0,4,000110|1011110|1111111|11111111,smart,war_drums whetstones battle_standard,1,2,0,25,225,,12,18,0,0,40,0 0 0 0,500 450 725 850
+632,B2,,1000,,knight_commander,1,21,4,24,4,0,4,111111|1111010|1111111|11101011,smart,whetstones old_comrades battle_standard,1,2,0,26,300,,12,16,2,0,40,0 0 0 0,1000 625 750 525
+636,B2,,1000,,royal_physician,1,24,4,27,2,0,2,101111|1111111|1111111|111111101,smart,whetstones battle_standard old_comrades,2,3,1,32,400,,14,19,0,0,40,0 0 0 0,900 1000 1000 600
+640,B2,,1000,,knight_commander,1,4,4,27,3,0,6,111111|1111111|1111111|1111110001,smart,mana_crystals war_drums whetstones,2,4,2,41,425,,15,18,0,0,40,0 0 0 0,1000 1000 1000 100
+644,B2,,1000,,flame_spellblade,1,40,4,26,2,0,3,111111|1110101|1111111|11111111,smart,war_drums old_comrades mana_crystals,2,2,0,28,75,,13,17,2,0,40,0 0 0 0,1000 850 975 1000
+648,B2,,1000,,royal_physician,1,36,4,23,5,0,2,100100|1011111|1111111|11111111,smart,battle_standard whetstones mana_crystals,2,2,0,33,200,,16,18,2,0,40,0 0 0 0,575 650 775 900
+652,B2,,1000,,merc_captain,0,0,4,16,8,0,5,111111|1010100|1111011|1000,smart,battle_standard mana_crystals whetstones,0,1,0,9,350,,8,9,1,0,40,0 0 0 0,1000 125 200 0
+656,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,old_comrades whetstones battle_standard,2,2,0,31,0,,5,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+660,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,mana_crystals battle_standard whetstones,2,2,0,33,0,,6,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+664,B2,,1000,,knight_commander,1,33,4,24,4,0,4,111100|1111110|1111110|11111111,smart,whetstones war_drums battle_standard,1,2,0,35,175,,15,19,2,0,40,0 0 0 0,775 750 700 825
+668,B2,,1000,,winter_duchess,0,0,2,7,6,0,3,111111|1000000,smart,whetstones,0,1,0,17,300,,0,1,0,0,40,0 0,1000 0
+672,B2,,1000,,knight_commander,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,battle_standard war_drums fletchers_guild,2,2,0,39,0,,15,19,0,6,40,0 0 6 0,1000 1000 1000 1000
+676,B2,,1000,,court_mage,1,5,4,24,4,0,6,111111|1111111|1110010|11111011,smart,war_drums battle_standard whetstones,2,2,0,30,425,,14,16,0,0,40,0 0 0 0,1000 1000 100 125
+680,B2,,1000,,wildfire_scout,0,0,4,20,9,0,4,111000|1011110|1111101|111111000,smart,whetstones battle_standard fletchers_guild,0,3,1,18,425,,7,16,0,0,40,0 0 0 0,550 525 650 0
+684,B2,,1000,,court_mage,0,0,2,6,7,0,4,111111|0000000,smart,war_drums,0,1,0,9,325,,0,0,0,0,40,0 0,1000 0
+688,B2,,1000,,royal_physician,0,0,2,3,9,0,2,100000|110000,smart,old_comrades,0,0,0,22,250,,1,2,0,0,40,0 0,450 0
+692,B2,,1000,,winter_duchess,1,26,4,28,1,0,5,111111|1111111|1111111|111111101,smart,old_comrades whetstones battle_standard,2,3,1,29,350,,11,19,0,0,40,0 0 0 0,1000 1000 1000 650
+696,B2,,1000,,merc_captain,1,30,4,24,4,0,3,110110|1111111|1111010|11111111,smart,whetstones old_comrades battle_standard,2,2,0,35,375,,13,18,1,0,40,0 0 0 0,775 900 475 750
+700,B2,,1000,,flame_spellblade,1,4,4,25,5,0,2,111010|1111111|1111111|1111110001,smart,battle_standard old_comrades war_drums,2,4,2,42,425,,12,18,1,0,40,0 0 0 0,800 925 1000 100
+704,B2,,1000,,merc_captain,0,0,4,23,4,0,4,111111|1111111|1111111|1110000,smart,war_drums whetstones mana_crystals,1,1,0,15,325,,7,15,0,0,40,0 0 0 0,1000 1000 1000 0
+708,B2,,1000,,merc_captain,1,40,4,27,1,0,5,101111|1111111|1111111|11111111,smart,battle_standard mana_crystals whetstones,2,2,0,32,75,,12,19,0,0,40,0 0 0 0,925 1000 1000 1000
+712,B2,,1000,,court_mage,1,17,4,27,2,0,5,111111|1111111|1111110|111111101,smart,whetstones battle_standard old_comrades,2,3,1,32,425,,10,19,0,0,40,0 0 0 0,1000 1000 725 425
+716,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,old_comrades whetstones battle_standard,2,2,0,27,0,,15,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+720,B2,,1000,,court_mage,0,0,4,18,10,0,6,010011|1001010|1111111|11110100,smart,old_comrades whetstones battle_standard,0,2,0,20,400,,6,14,0,0,40,0 0 0 0,725 175 450 0
+724,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,war_drums battle_standard whetstones,2,2,0,34,0,,6,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+728,B2,,1000,,wildfire_scout,0,0,4,17,9,0,5,110000|1111110|1111111|110000,smart,war_drums whetstones fletchers_guild,0,1,0,13,350,,12,14,0,0,40,0 0 0 0,550 475 750 0
+732,B2,,1000,,wildfire_scout,1,32,4,26,2,0,6,111111|1111111|1101111|11101111,smart,battle_standard war_drums old_comrades,2,2,0,31,175,,11,17,0,0,40,0 0 0 0,1000 1000 850 800
+736,B2,,1000,,merc_captain,0,0,4,21,8,0,4,101011|0110101|1111111|111111000,smart,war_drums old_comrades whetstones,1,3,1,29,400,,10,15,1,0,40,0 0 0 0,850 525 800 0
+740,B2,,1000,,royal_physician,1,30,4,25,3,0,2,111111|1111100|1111111|11110111,smart,mana_crystals battle_standard whetstones,1,2,0,28,225,,12,17,2,0,40,0 0 0 0,1000 650 775 750
+744,B2,,1000,,knight_commander,1,18,4,27,2,0,4,111111|1111111|1111110|111111101,smart,battle_standard whetstones war_drums,2,3,1,36,475,,10,19,1,0,40,0 0 0 0,1000 1000 800 450
+748,B2,,1000,,knight_commander,1,22,4,27,2,0,3,111111|1011111|1111111|111111101,smart,battle_standard war_drums old_comrades,2,3,1,37,450,,16,18,1,0,40,0 0 0 0,1000 925 1000 550
+752,B2,,1000,,winter_duchess,1,40,4,28,0,0,6,111111|1111111|1111111|11111111,smart,battle_standard war_drums mana_crystals,2,2,0,36,0,,9,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+756,B2,,1000,,flame_spellblade,1,25,4,25,3,0,5,111111|1111111|0111010|11111111,smart,war_drums whetstones battle_standard,2,2,0,32,375,,15,17,0,0,40,0 0 0 0,1000 1000 350 625
+760,B2,,1000,,wildfire_scout,1,4,4,22,8,0,2,011000|1111111|1111100|1111111001,smart,whetstones war_drums mana_crystals,2,4,2,43,300,,14,18,0,0,40,0 0 0 0,350 625 400 100
+764,B2,,1000,,gate_warden,0,0,3,13,5,0,4,111111|1111111|00000,smart,mana_crystals battle_standard,1,1,0,27,275,,6,6,0,0,40,0 0 0,1000 1000 0
+768,B2,,1000,,gate_warden,1,35,4,24,4,0,4,111010|0110111|1111111|11111111,smart,battle_standard whetstones war_drums,2,2,0,24,175,,15,17,1,0,40,0 0 0 0,775 625 750 875
+772,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,whetstones war_drums old_comrades,2,2,0,34,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+776,B2,,1000,,royal_physician,1,40,4,26,2,0,2,101110|1111111|1111111|11111111,smart,whetstones war_drums battle_standard,2,2,0,33,175,,12,19,0,0,40,0 0 0 0,750 875 1000 1000
+780,B2,,1000,,flame_spellblade,1,33,4,25,3,0,5,101111|1111111|1111110|11111101,smart,whetstones war_drums battle_standard,2,2,0,33,175,,13,18,2,0,40,0 0 0 0,925 1000 825 825
+784,B2,,1000,,flame_spellblade,1,9,4,25,5,0,4,100011|1111111|1111111|1111111001,smart,battle_standard whetstones war_drums,2,4,2,49,475,,12,19,0,0,40,0 0 0 0,625 750 875 225
+788,B2,,1000,,merc_captain,0,0,4,26,4,0,3,011111|1111111|1111111|1111111000,smart,whetstones war_drums battle_standard,1,4,2,33,400,,9,19,0,0,40,0 0 0 0,850 975 1000 0
+792,B2,,1000,,knight_commander,1,38,4,24,4,0,5,111110|1110010|1111111|11111111,smart,war_drums battle_standard mana_crystals,1,2,0,21,200,,14,17,2,0,40,0 0 0 0,800 550 825 950
+796,B2,,1000,,gate_warden,0,0,3,12,8,0,2,000111|1111100|1111000,smart,battle_standard war_drums,0,1,0,19,275,,1,9,0,0,40,0 0 0,675 400 0
+800,B2,,1000,,flame_spellblade,1,25,4,27,2,0,5,111111|1111110|1111111|111111101,smart,mana_crystals whetstones war_drums,1,3,1,19,350,,9,19,0,0,40,0 0 0 0,1000 650 775 625
+804,B2,,1000,,royal_physician,0,0,4,13,11,0,5,100011|1111101|0110010|0100,smart,old_comrades whetstones battle_standard,1,1,0,11,225,,9,9,1,0,40,0 0 0 0,700 750 200 0
+808,B2,,1000,,gate_warden,0,0,2,7,6,0,3,101111|0110000,smart,battle_standard,0,1,0,21,350,,0,2,1,0,40,0 0,950 0
+812,B2,,1000,,knight_commander,1,18,4,23,5,0,2,111011|1111110|1111000|11111111,smart,mana_crystals whetstones battle_standard,1,2,0,37,350,,7,17,0,0,40,0 0 0 0,900 750 175 450
+816,B2,,1000,,merc_captain,0,0,4,25,4,0,4,111111|1111111|1111111|111101000,smart,old_comrades whetstones battle_standard,1,3,1,27,425,,13,17,1,0,40,0 0 0 0,1000 1000 1000 0
+820,B2,,1000,,winter_duchess,1,40,4,28,0,0,5,111111|1111111|1111111|11111111,smart,fletchers_guild old_comrades whetstones,2,2,0,26,0,,12,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+824,B2,,1000,,winter_duchess,1,32,4,24,4,0,4,111111|1110000|1111111|11111111,smart,old_comrades mana_crystals battle_standard,1,2,0,33,325,,6,16,0,0,40,0 0 0 0,1000 250 525 800
+828,B2,,1000,,merc_captain,0,0,4,20,8,0,4,101011|1111111|1110000|11111010,smart,battle_standard old_comrades whetstones,1,2,0,23,450,,10,15,0,0,40,0 0 0 0,850 975 100 0
+832,B2,,1000,,merc_captain,1,1,4,23,7,0,6,111111|1000110|1111110|1111111001,smart,battle_standard old_comrades whetstones,1,4,2,28,450,,12,16,1,0,40,0 0 0 0,1000 400 500 25
+836,B2,,1000,,court_mage,1,10,4,23,6,0,4,011111|1011111|1111000|111111101,smart,whetstones battle_standard mana_crystals,2,3,1,36,400,,12,16,0,0,40,0 0 0 0,925 900 300 250
+840,B2,,1000,,knight_commander,1,14,4,25,4,0,5,011111|1111111|1111111|011011101,smart,whetstones war_drums battle_standard,2,3,1,34,325,,8,17,0,0,40,0 0 0 0,925 1000 1000 350
+844,B2,,1000,,gate_warden,0,0,4,24,5,0,5,111111|1111111|1010111|111111000,smart,battle_standard old_comrades whetstones,1,3,1,27,475,,12,16,1,0,40,0 0 0 0,1000 1000 775 0
+848,B2,,1000,,wildfire_scout,1,7,4,18,10,0,3,011000|1110010|1111111|10100111,smart,whetstones battle_standard fletchers_guild,1,2,0,32,300,,6,14,1,0,40,0 0 0 0,525 200 475 175
+852,B2,,1000,,wildfire_scout,0,0,4,23,6,0,5,111001|1111111|1111111|111101000,smart,battle_standard whetstones old_comrades,1,3,1,18,500,,10,17,0,0,40,0 0 0 0,800 925 1000 0
+856,B2,,1000,,court_mage,1,31,4,26,3,0,6,111111|1011011|1111111|111111101,smart,battle_standard war_drums mana_crystals,2,3,1,47,225,,12,17,0,0,40,0 0 0 0,1000 750 875 775
+860,B2,,1000,,knight_commander,1,40,4,26,2,0,3,011111|1111011|1111111|11111111,smart,old_comrades battle_standard whetstones,2,2,0,22,150,,14,18,0,0,40,0 0 0 0,900 850 975 1000
+864,B2,,1000,,court_mage,0,0,2,6,6,0,3,111111|000000,smart,whetstones,0,0,0,17,225,,0,0,0,0,40,0 0,1000 0
+868,B2,,1000,,wildfire_scout,0,0,2,3,10,0,2,001000|1000100,smart,whetstones,0,1,0,15,325,,2,2,0,0,40,0 0,275 0
+872,B2,,1000,,knight_commander,1,40,4,27,1,0,4,111011|1111111|1111111|11111111,smart,war_drums battle_standard old_comrades,2,2,0,29,125,,14,19,0,0,40,0 0 0 0,875 1000 1000 1000
+876,B2,,1000,,flame_spellblade,1,40,4,27,1,0,3,111111|1111111|1111011|11111111,smart,old_comrades war_drums whetstones,2,2,0,31,100,,11,18,1,1,40,0 0 1 0,1000 1000 900 1000
+880,B2,,1000,,flame_spellblade,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,war_drums battle_standard old_comrades,2,2,0,40,0,,7,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+884,B2,,1000,,gate_warden,1,40,4,27,1,0,2,111111|0111111|1111111|11111111,smart,war_drums old_comrades battle_standard,2,2,0,26,100,,14,18,0,0,40,0 0 0 0,1000 900 1000 1000
+888,B2,,1000,,merc_captain,0,0,3,6,9,0,3,011010|1110000|00,smart,battle_standard whetstones,0,1,0,13,300,,2,3,0,0,40,0 0 0,500 75 0
+892,B2,,1000,,knight_commander,1,40,4,27,1,0,3,111111|1101111|1111111|11111111,smart,war_drums whetstones old_comrades,2,2,0,28,100,,15,18,0,0,40,0 0 0 0,1000 900 1000 1000
+896,B2,,1000,,flame_spellblade,1,17,4,22,6,0,3,101111|1111000|1111111|11101011,smart,war_drums battle_standard old_comrades,1,2,0,26,325,,13,15,0,0,40,0 0 0 0,900 275 550 425
+900,B2,,1000,,knight_commander,0,0,4,21,7,0,6,111111|1111110|1110000|11111100,smart,war_drums old_comrades fletchers_guild,0,2,0,22,500,,14,15,1,0,40,0 0 0 0,1000 650 50 0
+904,B2,,1000,,merc_captain,1,33,4,22,6,0,3,010000|1111111|1111111|11111101,smart,war_drums fletchers_guild battle_standard,2,2,0,28,175,,16,18,1,0,40,0 0 0 0,425 700 825 825
+908,B2,,1000,,flame_spellblade,0,0,2,8,5,0,3,111111|1100000,smart,battle_standard,0,1,0,17,400,,2,2,1,0,40,0 0,1000 0
+912,B2,,1000,,knight_commander,1,33,4,25,3,0,4,111111|1111111|1100011|11111111,smart,whetstones battle_standard fletchers_guild,2,2,0,28,100,,14,16,0,0,40,0 0 0 0,1000 1000 700 825
+916,B2,,1000,,winter_duchess,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,whetstones mana_crystals old_comrades,2,2,0,31,0,,4,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+920,B2,,1000,,wildfire_scout,0,0,2,0,10,0,2,000000|0000,smart,old_comrades,0,0,0,13,250,,0,0,0,0,40,0 0,150 0
+924,B2,,1000,,knight_commander,0,0,4,22,6,0,4,111111|1111111|1111010|11010100,smart,whetstones mana_crystals battle_standard,1,2,0,18,450,,6,15,2,0,40,0 0 0 0,1000 1000 625 0
+928,B2,,1000,,winter_duchess,1,36,4,24,4,0,5,101000|1111111|1111111|11111111,smart,war_drums old_comrades whetstones,2,2,0,29,200,,11,19,0,0,40,0 0 0 0,375 650 775 900
+932,B2,,1000,,flame_spellblade,1,35,4,20,8,0,2,000010|1000111|1111111|11111111,smart,whetstones war_drums battle_standard,2,2,0,21,125,,9,16,0,0,40,0 0 0 0,500 475 750 875
+936,B2,,1000,,merc_captain,1,34,4,23,5,0,5,000111|1011111|1111111|11111011,smart,battle_standard whetstones war_drums,2,2,0,38,150,,14,17,2,0,40,0 0 0 0,775 800 925 850
+940,B2,,1000,,wildfire_scout,1,40,4,27,1,0,5,111111|1111101|1111111|11111111,smart,old_comrades whetstones battle_standard,2,2,0,26,175,,15,18,0,0,40,0 0 0 0,1000 825 950 1000
+944,B2,,1000,,royal_physician,1,29,4,28,1,0,5,111111|1111111|1111111|111111101,smart,old_comrades whetstones battle_standard,2,3,1,26,275,,18,19,0,0,40,0 0 0 0,1000 1000 1000 725
+948,B2,,1000,,court_mage,0,0,4,17,11,0,5,100010|0011111|1111111|00001110,smart,battle_standard whetstones war_drums,1,2,0,26,475,,9,13,0,0,40,0 0 0 0,600 650 775 0
+952,B2,,1000,,winter_duchess,1,40,4,28,0,0,4,111111|1111111|1111111|11111111,smart,war_drums battle_standard whetstones,2,2,0,38,0,,11,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+956,B2,,1000,,flame_spellblade,1,37,4,25,3,0,4,111010|1111110|1111111|11111111,smart,whetstones battle_standard fletchers_guild,1,2,0,24,325,,13,19,0,0,40,0 0 0 0,725 525 800 925
+960,B2,,1000,,merc_captain,0,0,4,21,6,0,2,110111|1111111|1111111|1100000,smart,whetstones war_drums battle_standard,1,1,0,12,275,,8,14,0,0,40,0 0 0 0,925 1000 1000 0
+964,B2,,1000,,knight_commander,1,33,4,26,2,0,3,011111|1111111|1111110|11111111,smart,battle_standard whetstones old_comrades,2,2,0,25,300,,14,19,0,0,40,0 0 0 0,900 1000 700 825
+968,B2,,1000,,gate_warden,1,40,4,28,0,0,3,111111|1111111|1111111|11111111,smart,war_drums old_comrades battle_standard,2,2,0,36,0,,14,19,0,0,40,0 0 0 0,1000 1000 1000 1000
+972,B2,,1000,,wildfire_scout,0,0,4,16,10,0,4,000111|0111100|1011111|101100,smart,old_comrades whetstones battle_standard,0,1,0,22,275,,9,12,0,0,40,0 0 0 0,750 225 375 0
+976,B2,,1000,,flame_spellblade,0,0,4,22,6,0,6,111111|1111000|1111111|11110100,smart,battle_standard whetstones war_drums,0,2,0,18,475,,12,15,2,0,40,0 0 0 0,1000 500 775 0
+980,B2,,1000,,court_mage,0,0,4,23,7,0,6,000111|1111110|1111111|1111111000,smart,old_comrades battle_standard whetstones,0,4,2,34,425,,14,19,0,0,40,0 0 0 0,825 600 875 0
+984,B2,,1000,,gate_warden,1,40,4,27,1,0,5,011111|1111111|1111111|11111111,smart,battle_standard old_comrades whetstones,2,2,0,36,75,,16,19,0,0,40,0 0 0 0,925 1000 1000 1000
+988,B2,,1000,,merc_captain,1,29,4,24,4,0,4,111111|1111111|1111000|11110111,smart,war_drums old_comrades whetstones,2,2,0,34,225,,12,16,4,0,40,0 0 0 0,1000 1000 575 725
+992,B2,,1000,,flame_spellblade,1,25,4,28,1,0,5,111111|1111111|1111111|111111101,smart,whetstones battle_standard war_drums,2,3,1,48,375,,13,19,0,0,40,0 0 0 0,1000 1000 1000 625
+996,B2,,1000,,flame_spellblade,0,0,3,10,8,0,4,111000|1111110|10000,smart,fletchers_guild war_drums,0,1,0,15,275,,4,7,0,0,40,0 0 0,550 550 0
+1000,B2,,1000,,merc_captain,1,16,4,21,8,0,4,110000|0011111|1111111|111111001,smart,battle_standard mana_crystals whetstones,2,3,1,42,250,,15,16,2,0,40,0 0 0 0,400 400 675 400

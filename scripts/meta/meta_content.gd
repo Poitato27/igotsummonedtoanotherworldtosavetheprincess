@@ -2,12 +2,14 @@
 class_name MetaContent
 extends Resource
 
-## The 18 unlocks, in the order the Unlocks page lists them.
+## Castle Works (GDD §6), in Roll of Arms order: Walls, Reserve, Tithe, Drill Yard.
+@export var castle_works: Array[CastleWorkData] = []
+## Relics 5-8 and 4 starting perks you buy with Unlock Points, in the order the page lists them.
 @export var unlocks: Array[UnlockData] = []
-## Points per price tier.
-@export var prices: PackedInt32Array = PackedInt32Array([15, 25, 40])
-## Given free at the end of run 1 (shown in the run-end screen's Unlock Points row).
-@export var free_after_run_1: Array[StringName] = [&"elven_ranger", &"elven_druid"]
+## Points per price tier: 1 = a relic (15), 2 = a starting perk (25).
+@export var prices: PackedInt32Array = PackedInt32Array([15, 25])
+## No units are ever given or bought (GDD §4: the same 20 every run). Kept empty for old saves.
+@export var free_after_run_1: Array[StringName] = []
 
 ## Starting perks (GDD §6), in menu order. Free ones first.
 @export var starting_perks: Array[StartingPerkData] = []
@@ -17,28 +19,30 @@ extends Resource
 @export var per_night_survived: int = 3
 @export var per_boss_beaten: int = 5
 @export var for_run_win: int = 15
-## The floor: this many points if you won at least `floor_fights` fights, or in your first `floor_runs` runs.
-@export var floor_points: int = 8
-@export var floor_fights: int = 4
+## The floor (GDD §6): this many points in your first `floor_runs` runs, otherwise 0. Give up run skips it.
+@export var floor_points: int = 15
 @export var floor_runs: int = 3
-## Difficulty bonus: 1 + this x level (per mille). Easy: easy_pm.
+## Difficulty bonus: 1 + this x level (per mille). Easy / Assist: easy_pm.
 @export var per_difficulty_pm: int = 100
-@export var easy_pm: int = 750
+@export var easy_pm: int = 1000
 
 
 @export_group("Difficulty (GDD §6)")
 ## Levels 1-5; each adds its rule on top of the ones below.
 @export var max_difficulty: int = 5
 @export var easy_castle_health: int = 60
-## Level 1: enemy budget x1.1.
+## Level 1: enemy budget x1.1, and this on nights 2-3 instead.
 @export var l1_budget_pm: int = 1100
-## Level 2: castle health 35.
-@export var l2_castle_health: int = 35
-## Level 3: enemy health +10%.
-@export var l3_enemy_health_pm: int = 100
-## Level 4: Night Effect nerfs -20% instead of -15%.
-@export var l4_nerf_pm: int = -200
-## Level 5: no retry on the final boss (M4's NightOptions.final_retry).
+@export var l1_budget_mid_pm: int = 1150
+## Level 2: max castle health -15 (from your max, so Walls still count) and Heal Castle costs more.
+@export var l2_castle_less: int = 15
+@export var l2_heal_prices: PackedInt32Array = PackedInt32Array([7, 10])
+## Level 3: Reroll costs this.
+@export var l3_reroll_price: int = 3
+## Level 4: enemy budget x this, multiplied with level 1's.
+@export var l4_budget_pm: int = 1120
+## Level 5: no retry on the final boss, and enemy health +this per mille.
+@export var l5_enemy_health_pm: int = 50
 
 
 func unlock(id: StringName) -> UnlockData:
@@ -53,6 +57,24 @@ func starting_perk(id: StringName) -> StartingPerkData:
 		if p.id == id:
 			return p
 	return null
+
+
+func work(id: StringName) -> CastleWorkData:
+	for w: CastleWorkData in castle_works:
+		if w.id == id:
+			return w
+	return null
+
+
+## Every Castle Works rank, relic and perk together (GDD §6: 715).
+func total_price() -> int:
+	var t: int = 0
+	for w: CastleWorkData in castle_works:
+		for p: int in w.prices:
+			t += p
+	for u: UnlockData in unlocks:
+		t += price(u)
+	return t
 
 
 func price(u: UnlockData) -> int:

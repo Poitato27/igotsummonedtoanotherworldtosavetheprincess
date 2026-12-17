@@ -8,11 +8,11 @@ enum Kind {
 	START_GOLD,          ## Full Coffers: +value gold at the start
 	EARLY_LEVEL,         ## Veteran: +value start level on nights 1..value2
 	CASTLE_HEALTH,       ## Fortified: +value max castle health
-	CHEAP_LEVEL_UP,      ## Tactician: Level Up costs value gold
-	FREE_SCOUT_GOLD,     ## Spymaster: Scout is free and +value gold at the start
-	HALF_FIRST_BUILDING, ## Master Builder: the first building level of the run costs half (rounded down)
+	CHEAP_LEVEL_UP,      ## Tactician: Level Up costs half (rounded down)
+	FREE_SCOUT_GOLD,     ## Spymaster (cut for 1.0): Scout is free and +value gold at the start
+	HALF_FIRST_BUILDING, ## Master Builder: the run's first value building levels cost half (rounded down)
 	MORE_RELIC_CHOICES,  ## Collector: relic picks show +value choices
-	SWORN_SHIELD,        ## Sworn Shield: as partner she is 2 stars from night value
+	SWORN_SHIELD,        ## Sworn Shield: as partner she is 2★ value night(s) before her partner_2star_night (min night 1)
 }
 
 @export var id: StringName = &""

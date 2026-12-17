@@ -160,12 +160,7 @@ func _init() -> void:
 		e.display_name = row["name"]
 		e.flavor = row["flavor"]
 		e.buff_trait = StringName(spec[0])
-		e.buff_kind = NightEffectData.BuffKind.TRAIT_COUNT if spec[1] == 1 else NightEffectData.BuffKind.MAIN_STAT
-		e.buff_value = 1 if spec[1] == 1 else 150
-		e.nerf_trait = StringName(spec[2])
-		e.nerf_value = -150
 		e.buff_text = row["buff"]
-		e.nerf_text = row["nerf"]
 		var path: String = "res://data/run1/night_effects/%s.tres" % row["id"]
 		ResourceSaver.save(e, path)
 		effects.append(load(path))

@@ -3,16 +3,22 @@ class_name DayConfig
 extends Resource
 
 @export_group("Day shop")
-## Hire = unit cost + this; the 2nd Hire in a day costs hire_second_extra more. Max 2 a day, cost 1-3 only.
+## Hire = a 2★ unit for 3 x cost + hire_extra (GDD §5). Max hire_limit a day, cost 1..hire_max_cost
+## (+1 with Hiring Sergeant).
 @export var hire_extra: int = 2
-@export var hire_second_extra: int = 2
-@export var hire_limit: int = 2
-@export var hire_max_cost: int = 3
+@export var hire_limit: int = 1
+@export var hire_max_cost: int = 2
 @export var heal_amount: int = 6
-@export var heal_prices: PackedInt32Array = PackedInt32Array([6, 9])
+@export var heal_prices: PackedInt32Array = PackedInt32Array([5, 8])
+## War Chest (GDD §3): at Start Night on days 1-3 you carry at most this much gold; the rest waits in the
+## castle coffers until the next dawn. 0 = off. war_chest_day4: the cap also on day 4.
+@export var war_chest: int = 25
+@export var war_chest_day4: bool = false
 @export var scout_price: int = 4
 @export var hang_out_prices: PackedInt32Array = PackedInt32Array([3, 5])
 @export var hang_out_bond: int = 6
+## A non-partner Hang Out: that unit has this many more copies in the shop tonight.
+@export var hang_out_copies: int = 2
 ## Rested: the partner's extra start mana in every fight tonight.
 @export var rested_mana: int = 20
 ## Every start-level cap (GDD §5).

@@ -7,6 +7,6 @@ script = ExtResource("1_unl")
 id = &"tactician"
 kind = 3
 target = &"tactician"
-tier = 1
+tier = 2
 display_name = "Tactician"
 text = "Starting perk: Level Up costs 3 gold."
