@@ -27,3 +27,6 @@ art/units3d/**/*_Image_*.jpg
 art/units3d/**/*_Image_*.jpg.import
 art/units3d/**/*_Image_*.png
 art/units3d/**/*_Image_*.png.import
+
+# Review shots and pages (tools/review)
+review_out/

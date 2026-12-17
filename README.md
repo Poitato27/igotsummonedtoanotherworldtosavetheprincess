@@ -25,6 +25,12 @@ GODOT=/path/to/godot tests/run_tests.sh    # GUT tests (prints TESTS_RUN)
 godot --headless --path . --script res://tests/sim/run_sim.gd -- mode=smoke runs=200   # 200 bot runs + replays
 ```
 
+## Reviews
+
+How every change is checked (CI, self-check, code review rounds, the build panel before Jorn plays, the fix list),
+built on what worked in Flagship: **[docs/review/README.md](docs/review/README.md)**. Review shots of every screen at
+Deck, 1080p and 4K: `tools/review/shots.sh`.
+
 ## Asset pipelines
 
 Everything the game ships is made with tools in `tools/`, runnable by a person from a terminal:

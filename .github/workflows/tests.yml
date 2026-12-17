@@ -31,6 +31,9 @@ jobs:
           curl -sSL --fail --retry 5 --retry-delay 5 --retry-all-errors -o godot.zip "https://github.com/godotengine/godot/releases/download/4.8-stable/${{ matrix.zip }}"
           if command -v unzip > /dev/null; then unzip -q godot.zip -d godot; else 7z x -y -ogodot godot.zip > /dev/null; fi
           echo "GODOT=$PWD/godot/${{ matrix.bin }}" >> "$GITHUB_ENV"
+      - name: Fix list check (docs/review/fixlist.md)
+        if: runner.os == 'Linux'
+        run: python3 tools/review/fixlist.py
       - name: GUT tests
         run: tests/run_tests.sh
       - name: Sim speed gate
