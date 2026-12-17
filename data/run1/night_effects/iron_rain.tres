@@ -6,6 +6,6 @@
 script = ExtResource("1_rggcv")
 id = &"iron_rain"
 display_name = "Iron Rain"
-flavor = "Cold, heavy rain on the walls. Shields stay up all night."
+flavor = "Cold, heavy rain. Armor feels strong tonight."
 buff_trait = &"knight"
-buff_text = "+1 Knight tonight"
+buff_text = "+1 Knight"

@@ -3,14 +3,17 @@
   python tools/writing/check.py            # errors fail (exit 1), word-count drift is a warning
   python tools/writing/check.py --strict   # warnings fail too
 
-What it checks (GDD v1.5 §4, §7, §8 data checks and string-table lint):
+What it checks (GDD v1.9 §4, §7, §8 data checks and string-table lint; roster counts still follow the v1.5 table
+until game step G1 switches the 8 cut units off in data):
 - roster.csv: 28 units, 8 romance options, ages 21+, unit counts by cost (all, run 1, unlocks), the run-1 trait rule
   (each of the 6 starter traits on 4+ run-1 units, 2+ of them costing 1-2) and Rogue/Elven on 4+ unlocks.
 - chats.csv: every normal unit has step1+step2; every romance option has heart1-5 (#6-#8 also step1+step2);
   word counts (steps about 40, hearts about 60, +-20% is a warning); replies <= 12 words, answers <= 20;
   every heart has an [ADULT SCENE: <name>, heart <N>, ...] placeholder.
-- quiet_word.csv: each romance option has one worry per Night Effect that never nerfs one of her traits (5 each).
-- tools/voice/lines.csv: every voiced line <= 12 words (GDD: a partner line over 12 words fails the build).
+- quiet_word.csv: each romance option has 5 worries on 5 different starter traits, one marked main (first row).
+- partner_lines, asks, advice, heart4_worry, heart_lines, welcome: full set per romance option, word limits.
+- tools/voice/lines.csv: exactly the 24 voiced keys per romance option, every line 1-12 words, reacting dawn and
+  run-end lines neutral in tone.
 - Card limits: event, Midnight Bonus and relic cards <= 120 characters, Night Effect flavor <= 60.
 - Every file: banned player-facing words (capped, buff limit, threat, planned level, tier, trait count) and
   content-rule words (girl, boy, child, teen, slave, captive, prisoner, step-sister, ...), whole words only.
@@ -33,10 +36,16 @@ CONTENT = ["girl", "girls", "boy", "boys", "child", "childlike", "kid", "kids", 
            "underage", "schoolgirl", "loli", "petite", "slave", "slaves", "captive", "captives", "prisoner",
            "prisoners", "spoils", "stepsister", "step-sister", "stepmother", "step-mother", "stepbrother",
            "step-brother", "incest", "drunk", "hypnotized", "enthralled"]
-NIGHT_EFFECT_NERFS = {  # GDD §4: Night Effect -> the trait it nerfs
-    "fog": "Knight", "blood_moon": "Cleric", "holy_night": "Rogue", "iron_rain": "Order of the Flame",
-    "the_king_rides_out": "Elven", "elven_moon": "Mage", "storm": "Archer", "hunters_moon": "Royal Guard",
+NIGHT_EFFECT_TRAIT = {  # GDD v1.9 §4: every Night Effect is "+1 [trait] tonight"
+    "iron_rain": "Knight", "hunters_moon": "Archer", "storm": "Mage", "holy_night": "Cleric",
+    "the_king_rides_out": "Royal Guard", "blood_moon": "Order of the Flame", "elven_moon": "Elven", "fog": "Rogue",
 }
+ASKS = ["row", "trait", "standing", "big_fight", "clean_midnight", "signature"]
+ADVICE = ["no_front_tank", "backline_first", "level_up", "trait_one_short", "two_copies", "gold_unspent",
+          "bench_trait", "buffed_empty", "enemy_raiders", "enemy_engineers", "enemy_ambushers", "enemy_shieldwall"]
+VOICED = [f"dawn_{s}_{i}" for s in "abc" for i in (1, 2, 3)] + [
+    "dawn_breached", "dawn_ask_done", "dawn_heavy_loss", "dawn_clean", "run_won_strong", "run_won_damaged",
+    "run_won_breached", "run_lost_early", "run_lost_n3", "run_lost_n4"] + [f"heart_{i}" for i in range(1, 6)]
 STARTER_TRAITS = ["Knight", "Archer", "Mage", "Cleric", "Royal Guard", "Order of the Flame"]
 COUNTS = {"all": [8, 7, 6, 4, 3], "run1": [5, 4, 4, 3, 2]}  # GDD §4 unit counts by cost 1-5
 
@@ -147,7 +156,9 @@ def check_chats(units: dict[str, dict[str, str]]) -> None:
         if heart:
             first = units[r["unit"]]["name"].split()[0]
             n_heart = r["stage"][-1]
-            if not re.fullmatch(rf"\[ADULT SCENE: {first}, heart {n_heart}, [^\]]+\]", r["scene_adult"]):
+            if n_heart in "12" and r["scene_adult"]:
+                errors.append(f"chats.csv {k}: hearts 1-2 are SFW only (GDD v1.9 §7), no [ADULT SCENE]")
+            if n_heart in "345" and not re.fullmatch(rf"\[ADULT SCENE: {first}, heart {n_heart}, [^\]]+\]", r["scene_adult"]):
                 errors.append(f"chats.csv {k}: scene_adult must be [ADULT SCENE: {first}, heart {n_heart}, ...]")
             if not r["scene_sfw"]:
                 errors.append(f"chats.csv {k}: empty scene_sfw")
@@ -158,23 +169,26 @@ def check_chats(units: dict[str, dict[str, str]]) -> None:
 
 
 def check_quiet_word(units: dict[str, dict[str, str]]) -> None:
+    """GDD v1.9 §4: each partner has 5 worries, each tied to a different starter trait (by its Night Effect).
+    The row marked main is her first worry in data (Heart 4 uses it when no worry was heard)."""
     rows = load(W / "quiet_word.csv")
-    have = Counter((r["unit"], r["night_effect"]) for r in rows)
     for u in units.values():
         if u["kind"] != "romance":
             continue
-        mine = {u["origin"], *u["classes"].split(";")}
-        legal = [ne for ne, nerf in NIGHT_EFFECT_NERFS.items() if nerf not in mine]
-        for ne in legal:
-            if have[(u["id"], ne)] != 1:
-                errors.append(f"quiet_word.csv: {u['id']} needs exactly one worry for {ne}")
-        for (uid, ne) in have:
-            if uid == u["id"] and ne not in legal:
-                errors.append(f"quiet_word.csv: {uid} has a worry for {ne}, which nerfs one of her traits")
+        mine = [r for r in rows if r["unit"] == u["id"]]
+        traits = [r["trait"] for r in mine]
+        if len(mine) != 5 or len(set(traits)) != 5:
+            errors.append(f"quiet_word.csv: {u['id']} needs 5 worries on 5 different traits, has {traits}")
+        for r in mine:
+            if r["trait"] not in STARTER_TRAITS or NIGHT_EFFECT_TRAIT.get(r["night_effect"]) != r["trait"]:
+                errors.append(f"quiet_word.csv {r['key']}: {r['night_effect']} does not buff {r['trait']}")
+        mains = [r for r in mine if r["main"] == "yes"]
+        if len(mains) != 1 or (mine and mine[0]["main"] != "yes"):
+            errors.append(f"quiet_word.csv: {u['id']} needs exactly 1 main worry, as her first row")
     for r in rows:
         k = r["key"]
-        if not 20 <= words(r["worry"]) <= 48:
-            warnings.append(f"quiet_word.csv {k}: worry is {words(r['worry'])} words (about 30-40)")
+        if not 20 <= words(r["worry"]) <= 55:
+            warnings.append(f"quiet_word.csv {k}: worry is {words(r['worry'])} words (about 30-50)")
         for c, mx in (("reply_a", 12), ("reply_b", 12), ("answer_a", 20), ("answer_b", 20)):
             if not r[c] or words(r[c]) > mx:
                 errors.append(f"quiet_word.csv {k}.{c}: empty or over {mx} words")
@@ -182,13 +196,125 @@ def check_quiet_word(units: dict[str, dict[str, str]]) -> None:
             scan(f"quiet_word.csv {k}.{c}", r[c])
 
 
-def check_voice() -> None:
-    for r in load(LINES):
-        where = f"lines.csv {r['speaker']}/{r['key']}"
+def check_scenes(units: dict[str, dict[str, str]]) -> None:
+    """GDD v1.9 §7 heart scenes: Hearts 1-2 about 250 words, SFW only; Hearts 3-5 about 450 with the SFW setup
+    and the [ADULT SCENE] placeholder (same as chats.csv). Heart 4 holds {worry_passage}, Heart 5 holds {recall}."""
+    rows = load(W / "scenes.csv")
+    chats = {r["key"]: r for r in load(W / "chats.csv")}
+    have = {(r["unit"], r["heart"]) for r in rows}
+    for uid in romance_ids(units):
+        for h in "12345":
+            if (uid, h) not in have:
+                errors.append(f"scenes.csv: missing scene_{uid}_heart{h}")
+    for r in rows:
+        k, h, t = r["key"], r["heart"], r["text"]
+        n = words(t)
+        lo, hi = (200, 310) if h in "12" else (340, 540)
+        if not lo <= n <= hi:
+            warnings.append(f"scenes.csv {k}: {n} words (about {250 if h in '12' else 450})")
+        ad = chats.get(f"chat_{r['unit']}_heart{h}", {}).get("scene_adult", "")
+        if h in "12" and ("[ADULT SCENE" in t or r["scene_adult"]):
+            errors.append(f"scenes.csv {k}: hearts 1-2 are SFW only")
+        if h in "345" and (not r["scene_adult"] or r["scene_adult"] not in t or r["scene_adult"] != ad):
+            errors.append(f"scenes.csv {k}: needs its [ADULT SCENE] placeholder in the text, same as chats.csv")
+        if h == "4" and "{worry_passage}" not in t:
+            errors.append(f"scenes.csv {k}: Heart 4 needs {{worry_passage}}")
+        if h == "5" and "{recall}" not in t:
+            errors.append(f"scenes.csv {k}: Heart 5 needs {{recall}}")
+        scan(f"scenes.csv {k}", t)
+
+
+def romance_ids(units: dict[str, dict[str, str]]) -> list[str]:
+    return [u["id"] for u in units.values() if u["kind"] == "romance"]
+
+
+def check_partner_text(units: dict[str, dict[str, str]]) -> None:
+    """GDD v1.9 §7 Lines and Her ask: the text-only partner lines, asks, advice, Heart 4 and Heart 5 sentences,
+    Heart 4 worry passages and the run-1 welcome chat."""
+    pl = load(W / "partner_lines.csv")
+    asks = load(W / "asks.csv")
+    adv = load(W / "advice.csv")
+    h4w = load(W / "heart4_worry.csv")
+    hl = load(W / "heart_lines.csv")
+    wel = load(W / "welcome.csv")
+    qw = load(W / "quiet_word.csv")
+    for uid in romance_ids(units):
+        n = Counter((r["kind"], r["set"]) for r in pl if r["unit"] == uid)
+        want = {("fight_lost", ""): 1, **{("night_end", s): 2 for s in "abc"}, **{("hang_out", s): 6 for s in "abc"}}
+        if dict(n) != want:
+            errors.append(f"partner_lines.csv: {uid} has {dict(n)}, want 2 end-of-night and 6 Hang Out per set + 1 fight_lost")
+        mine = {r["ask"]: r for r in asks if r["unit"] == uid}
+        if sorted(mine) != sorted(ASKS):
+            errors.append(f"asks.csv: {uid} needs the 5 templates + 1 signature, has {sorted(mine)}")
+        if "signature" in mine and not mine["signature"]["check"]:
+            errors.append(f"asks.csv: {uid} signature ask has no fight-log check")
+        a = [r["check"] for r in adv if r["unit"] == uid]
+        if sorted(a) != sorted(ADVICE):
+            errors.append(f"advice.csv: {uid} needs one line per check {ADVICE}")
+        worries = {r["night_effect"] for r in qw if r["unit"] == uid}
+        passages = {r["night_effect"] for r in h4w if r["unit"] == uid}
+        if worries != passages:
+            errors.append(f"heart4_worry.csv: {uid} passages {sorted(passages)} do not match her worries {sorted(worries)}")
+        kinds = {r["kind"]: r["text"] for r in hl if r["unit"] == uid}
+        if sorted(kinds) != ["h4_ask", "h4_general", "h5_recall_a", "h5_recall_b"]:
+            errors.append(f"heart_lines.csv: {uid} needs h4_ask, h4_general, h5_recall_a, h5_recall_b")
+        elif "{ask}" not in kinds["h4_ask"]:
+            errors.append(f"heart_lines.csv: {uid} h4_ask has no {{ask}}")
+        else:
+            for r in mine.values():
+                if words(kinds["h4_ask"].replace("{ask}", r["short"])) > 25:
+                    warnings.append(f"heart_lines.csv: {uid} h4_ask with '{r['short']}' is over 25 words")
+        if sum(1 for r in wel if r["unit"] == uid) != 1:
+            errors.append(f"welcome.csv: {uid} needs exactly 1 welcome chat")
+    for r in pl:
         if words(r["text"]) > 12:
-            errors.append(f"{where}: {words(r['text'])} words (max 12)")
+            errors.append(f"partner_lines.csv {r['key']}: {words(r['text'])} words (max 12)")
+        scan(f"partner_lines.csv {r['key']}", r["text"])
+    for r in asks:
+        if words(r["done"]) > 12:
+            errors.append(f"asks.csv {r['key']}.done: {words(r['done'])} words (max 12)")
+        if words(r["text"]) > 10:
+            errors.append(f"asks.csv {r['key']}.text: over 10 words (it sits under her trait banner)")
+        for c in ("text", "short", "done"):
+            scan(f"asks.csv {r['key']}.{c}", r[c])
+    for r in adv:
+        if words(r["text"]) > 12:
+            errors.append(f"advice.csv {r['key']}: {words(r['text'])} words (max 12)")
+        for ph in re.findall(r"\{(\w+)\}", r["text"]):
+            if ph not in ("trait", "unit"):
+                errors.append(f"advice.csv {r['key']}: unknown placeholder {{{ph}}}")
+        scan(f"advice.csv {r['key']}", r["text"])
+    for r in h4w:
+        if not 45 <= words(r["text"]) <= 80:
+            warnings.append(f"heart4_worry.csv {r['key']}: {words(r['text'])} words (about 60)")
+        scan(f"heart4_worry.csv {r['key']}", r["text"])
+    for r in hl:
+        scan(f"heart_lines.csv {r['key']}", r["text"])
+    for r in wel:
+        if not 45 <= words(r["text"]) <= 75:
+            warnings.append(f"welcome.csv {r['key']}: {words(r['text'])} words (about 60)")
+        for c, mx in (("reply_a", 12), ("reply_b", 12), ("answer_a", 20), ("answer_b", 20)):
+            if not r[c] or words(r[c]) > mx:
+                errors.append(f"welcome.csv {r['key']}.{c}: empty or over {mx} words")
+        for c in ("text", "reply_a", "answer_a", "reply_b", "answer_b"):
+            scan(f"welcome.csv {r['key']}.{c}", r[c])
+
+
+def check_voice() -> None:
+    rows = load(LINES)
+    for sp in sorted({r["speaker"] for r in rows} - {"ENEMY_LEADER"}):
+        keys = [r["key"] for r in rows if r["speaker"] == sp]
+        if keys != VOICED:
+            errors.append(f"lines.csv {sp}: want exactly the 24 voiced keys of GDD v1.9 §7 in order")
+    for r in rows:
+        where = f"lines.csv {r['speaker']}/{r['key']}"
+        if not r["text"] or words(r["text"]) > 12:
+            errors.append(f"{where}: {words(r['text'])} words (1-12)")
         if re.search(r"\d", r["text"]):
             warnings.append(f"{where}: spell numbers as words for the voice")
+        neutral = r["key"].startswith(("run_", "dawn_breached", "dawn_ask", "dawn_heavy", "dawn_clean"))
+        if neutral and re.search(r"\b(love|my heart|dear|kiss)\b", r["text"].lower()):
+            errors.append(f"{where}: reacting dawn and run-end lines are neutral in tone (fit every heart)")
         scan(where, r["text"])
 
 
@@ -218,6 +344,8 @@ def main() -> int:
     units = check_roster()
     check_chats(units)
     check_quiet_word(units)
+    check_partner_text(units)
+    check_scenes(units)
     check_voice()
     check_cards()
     for e in errors:

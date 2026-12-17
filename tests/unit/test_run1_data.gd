@@ -60,7 +60,7 @@ func test_each_trait_is_buffed_by_exactly_one_night_effect() -> void:
 	var buffed: Dictionary[StringName, int] = {}
 	for e: NightEffectData in K.run1().night_effects:
 		buffed[e.buff_trait] = buffed.get(e.buff_trait, 0) + 1
-		assert_true(e.buff_text.begins_with("+1 ") and e.buff_text.ends_with(" tonight"), "%s is \"+1 [trait] tonight\"" % e.id)
+		assert_true(e.buff_text.begins_with("+1 "), "%s is \"+1 [trait]\"" % e.id)
 	for t: TraitData in K.run1().traits:
 		assert_eq(buffed.get(t.id, 0), 1, "%s buffed once" % t.id)
 
