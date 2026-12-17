@@ -58,6 +58,10 @@ var assist_retries_used: int = 0
 var dawn_save: Dictionary = {}
 ## The castle just fell and Assist put the run back to that night's start.
 var night_retried: bool = false
+## Last night's final field for formation memory ("hex:group:cost").
+var formation: PackedStringArray = PackedStringArray()
+## The castle was Strong at every dawn so far ("Held Strong" badge on a won run, GDD §6).
+var always_strong: bool = true
 ## Her asks this run (AskRules.Ask, in order) and how many were done.
 var asks_used: Array[int] = []
 var asks_done: int = 0
@@ -310,6 +314,7 @@ func night_options() -> NightOptions:
 		o.partner_2star_night = maxi(1, pu.partner_2star_night - starting_perk.value)
 	if night >= 2:
 		o.back_units = back_units.duplicate()
+		o.formation = formation.duplicate()
 	if effective_run() >= features().asks_from:
 		o.ask = AskRules.roll(run_seed, night, asks_used, content.unit_by_id(partner), unit_pool())
 	for id: StringName in relics:
@@ -588,6 +593,17 @@ const STORY: Array[int] = [40, 700, Retry.ONCE]
 const STORY_PLUS: Array[int] = [40, 550, Retry.EVERY_NIGHT]
 
 
+## One run badge for the run-end screen: Held Strong, Bare, Assisted, or "".
+func run_badge() -> String:
+	if won and always_strong:
+		return "Held Strong"
+	if won and bare:
+		return "Bare"
+	if assisted():
+		return "Assisted"
+	return ""
+
+
 func assisted() -> bool:
 	return assist_castle > 0 or assist_enemy_pm != 1000 or assist_retry != Retry.OFF
 
@@ -652,6 +668,8 @@ func finish_night(ns: NightState) -> void:
 	castle_lost_last_night = maxi(0, before - castle_health)
 	# The castle state is set at night end, before Chapel healing (GDD §3 Breach).
 	dawn_state = CastleState.state_of(castle_health, castle_max)
+	if dawn_state != CastleState.State.STRONG:
+		always_strong = false
 	used_midnight = ns.opts.used_midnight.duplicate()
 	used_night_effects = ns.opts.used_night_effects.duplicate()
 	for i: int in ns.results.size():
@@ -659,6 +677,7 @@ func finish_night(ns: NightState) -> void:
 			fights_won += 1
 	comrade_trait = ns.last_fight_top_trait()
 	back_units = ns.last_fight_units()
+	formation = ns.last_formation.duplicate()
 	if ns.boss_beaten:
 		bosses_beaten += 1
 	if ns.opts.leader_taunt != &"" and ns.boss != null and ns.results.size() >= ns.fights:
@@ -851,7 +870,7 @@ func to_dict() -> Dictionary:
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
 		"bosses_beaten": bosses_beaten,
 		"extra_relic_picks": extra_relic_picks, "comrade_trait": String(comrade_trait), "war_drums_trait": String(war_drums_trait),
-		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units), "bare": bare, "asks_used": asks_used, "asks_done": asks_done,
+		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units), "bare": bare, "asks_used": asks_used, "always_strong": always_strong, "formation": Array(formation), "asks_done": asks_done,
 		"assist_castle": assist_castle, "assist_enemy_pm": assist_enemy_pm, "assist_retry": assist_retry,
 		"assist_retries_used": assist_retries_used, "dawn_save": dawn_save, "night_retried": night_retried,
 		"won": won, "night_opts": night_opts, "dawn_state": dawn_state, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
@@ -913,6 +932,8 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	for a: Variant in d.get("asks_used", []):
 		r.asks_used.append(int(a))
 	r.asks_done = int(d.get("asks_done", 0))
+	r.always_strong = bool(d.get("always_strong", true))
+	r.formation = PackedStringArray(d.get("formation", []))
 	r.assist_castle = int(d.get("assist_castle", 0))
 	r.assist_enemy_pm = int(d.get("assist_enemy_pm", 1000))
 	r.assist_retry = int(d.get("assist_retry", 0))

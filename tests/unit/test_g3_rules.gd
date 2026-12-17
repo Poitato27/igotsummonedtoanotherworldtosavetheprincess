@@ -475,3 +475,54 @@ func test_ask_done_gives_5_bond() -> void:
 	assert_eq(r.asks_done, 1)
 	assert_eq(r.asks_used.size(), 1)
 	assert_gte(r.bond_this_run(&"knight_commander"), before + AskRules.BOND)
+
+
+# ---------------------------------------------------------------- G3 part 5
+
+func test_formation_memory_puts_units_back_on_last_nights_hexes() -> void:
+	var o: NightOptions = NightOptions.setup(0)
+	o.run_seed = 99
+	o.partner = &"knight_commander"
+	o.night_effect = NightOptions.NONE
+	o.enemy_type = &"shieldwall"
+	var ranged: UnitData = null
+	for u: UnitData in cs.units:
+		if u.is_ranged() and u.id != &"knight_commander":
+			ranged = u
+			break
+	var spot: int = Hex.index(Vector2i(6, Hex.BACK_ROW))
+	o.formation = PackedStringArray(["%d:%d:%d" % [spot, NightState.role_group(ranged), ranged.cost]])
+	var ns := NightState.new(cs, o)
+	assert_eq(ns._auto_spot(ranged), [NightState.Zone.BOARD, spot], "same role group: last night's hex")
+	ns.fight = 2
+	assert_ne(ns._auto_spot(ranged), [NightState.Zone.BOARD, spot], "first prep only")
+
+
+func test_held_strong_badge() -> void:
+	var r: RunState = _run2()
+	r.won = true
+	assert_eq(r.run_badge(), "Held Strong")
+	r.always_strong = false
+	r.bare = true
+	assert_eq(r.run_badge(), "Bare")
+	r.won = false
+	r.bare = false
+	assert_eq(r.run_badge(), "")
+
+
+func test_story_help_offer() -> void:
+	var p := Profile.new()
+	p.runs_started = 1
+	var r: RunState = RunState.start(cs, dc, p, &"knight_commander", 5)
+	r.won = false
+	var ds: GDScript = load("res://scenes/day/day_screen.gd")
+	assert_true(ds.story_offer(r, p), "lost run 1, no win yet")
+	p.runs_won = 1
+	assert_false(ds.story_offer(r, p), "not after your first win")
+
+
+func test_reading_time_rule() -> void:
+	assert_eq(ReadingTime.words("[center][b]Victory[/b][/center]\n+7 gold"), 3)
+	assert_almost_eq(ReadingTime.seconds("Victory", 2.0), 2.0, 0.001, "short text: its timer")
+	var long_text: String = "one two three four five six seven eight nine ten"
+	assert_almost_eq(ReadingTime.seconds(long_text, 2.0), 4.0, 0.001, "1 s + 0.3 s x 10 words")

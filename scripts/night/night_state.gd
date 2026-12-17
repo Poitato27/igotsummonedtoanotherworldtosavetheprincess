@@ -96,6 +96,8 @@ var _next_uid: int = 1
 var _fight_board: Array[OwnedUnit] = []
 ## Unit ids on the board at the start of each fight (bond: +1 per win, GDD §7). The partner is marked "*id".
 var fight_boards: Array[PackedStringArray] = []
+## The field at the last fight start, as "hex:group:cost" (formation memory for the next night).
+var last_formation: PackedStringArray = PackedStringArray()
 ## The partner's row at each fight start (-1 = not on the field), for her ask.
 var fight_partner_rows: PackedInt32Array = PackedInt32Array()
 ## Her ask is done tonight, and the fight that did it (-1 = not yet).
@@ -459,6 +461,9 @@ func ready_up() -> FightSetup:
 			prow = Hex.cell(h).y
 	fight_boards.append(ids)
 	fight_partner_rows.append(prow)
+	last_formation = PackedStringArray()
+	for h: int in board:
+		last_formation.append("%d:%d:%d" % [h, role_group(board[h].data), board[h].data.cost])
 	return make_setup(true)
 
 
@@ -1082,6 +1087,9 @@ func _all_owned() -> Array[OwnedUnit]:
 func _auto_spot(d: UnitData) -> Array:
 	if board.size() >= board_limit():
 		return []
+	var fm: int = _formation_spot(d)
+	if fm != Hex.INVALID:
+		return [Zone.BOARD, fm]
 	var lh: int = last_hex.get(d.id, Hex.INVALID)
 	if lh != Hex.INVALID and not board.has(lh):
 		return [Zone.BOARD, lh]
@@ -1102,6 +1110,39 @@ func _auto_spot(d: UnitData) -> Array:
 			if not board.has(h):
 				return [Zone.BOARD, h]
 	return []
+
+
+## Formation memory (GDD §4): role groups for "same kind of spot".
+static func role_group(d: UnitData) -> int:
+	if d.is_ranged():
+		return 3
+	if d.has_trait(&"knight"):
+		return 0
+	if d.has_trait(&"royal_guard"):
+		return 1
+	return 2
+
+
+## In the first prep of a night: a free hex where last night's final field had a unit of the same role
+## group, nearest cost first (ties: lowest hex). Hex.INVALID if none.
+func _formation_spot(d: UnitData) -> int:
+	if fight != 1 or opts.formation.is_empty():
+		return Hex.INVALID
+	var g: int = role_group(d)
+	var best: int = Hex.INVALID
+	var best_gap: int = 99
+	for e: String in opts.formation:
+		var p: PackedStringArray = e.split(":")
+		if p.size() < 3 or int(p[1]) != g:
+			continue
+		var h: int = int(p[0])
+		if board.has(h):
+			continue
+		var gap: int = absi(int(p[2]) - d.cost)
+		if gap < best_gap or (gap == best_gap and h < best):
+			best = h
+			best_gap = gap
+	return best
 
 
 ## The copy that finishes a combine: it never needs a slot.

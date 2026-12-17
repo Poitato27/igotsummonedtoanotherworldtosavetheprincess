@@ -69,6 +69,7 @@ static func new_run(partner: StringName, veteran: bool = false, seed: int = 0, p
 			run.castle_health += meta().l2_castle_less
 		run.set_assist(assist[0], assist[1], assist[2])
 	profile.runs_started += 1
+	profile.story_next = false
 	_save_profile()
 	return _enter_phase()
 
@@ -226,6 +227,10 @@ static func _quit_saved_run() -> void:
 	_award_points(true)
 	run = keep
 	DirAccess.remove_absolute(save_path)
+
+
+static func save_profile() -> void:
+	_save_profile()
 
 
 static func _save_profile() -> void:

@@ -93,6 +93,8 @@ var relic_rank_max: int = 0
 var relic_crest_trait: StringName = &""
 ## Field Medic: a Cleric's first heal of a fight × this (1 = off).
 var relic_heal_x: int = 1
+## Last night's final field ("hex:group:cost"): formation memory for the first prep (GDD §4).
+var formation: PackedStringArray = PackedStringArray()
 ## Her ask tonight (AskRules.Ask; 0 = none).
 var ask: int = 0
 ## Last night's final field (unit ids, no partner): 2 of them come back in the first shop (GDD §4).
@@ -169,7 +171,7 @@ func to_dict() -> Dictionary:
 		"relic_war_drums_trait": String(relic_war_drums_trait), "relic_war_drums_pm": relic_war_drums_pm,
 		"relic_discount_trait": String(relic_discount_trait), "relic_discount": relic_discount, "relic_names": Array(relic_names),
 		"relic_top_pm": relic_top_pm, "relic_rank_pm": relic_rank_pm, "relic_rank_max": relic_rank_max,
-		"relic_crest_trait": String(relic_crest_trait), "relic_heal_x": relic_heal_x, "back_units": Array(back_units), "ask": ask, "relic_front_cut_pm": relic_front_cut_pm,
+		"relic_crest_trait": String(relic_crest_trait), "relic_heal_x": relic_heal_x, "back_units": Array(back_units), "ask": ask, "formation": Array(formation), "relic_front_cut_pm": relic_front_cut_pm,
 				"perk_name": perk_name, "perk_front_stat": perk_front_stat, "perk_front_pm": perk_front_pm,
 		"perk_guard_below_pm": perk_guard_below_pm, "perk_guard_cut_pm": perk_guard_cut_pm,
 		"perk_guard_ticks": perk_guard_ticks,
@@ -238,6 +240,7 @@ static func from_dict(d: Dictionary) -> NightOptions:
 	o.relic_heal_x = int(d.get("relic_heal_x", 1))
 	o.back_units = PackedStringArray(d.get("back_units", []))
 	o.ask = int(d.get("ask", 0))
+	o.formation = PackedStringArray(d.get("formation", []))
 	o.relic_front_cut_pm = int(d.get("relic_front_cut_pm", 0))
 	o.perk_name = str(d.get("perk_name", ""))
 	o.perk_front_stat = int(d.get("perk_front_stat", 0))
