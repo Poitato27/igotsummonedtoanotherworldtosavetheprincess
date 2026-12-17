@@ -948,7 +948,7 @@ static func run_end_more_text(r: RunState, profile: Profile) -> String:
 	var rows := PackedStringArray()
 	var p: UnitData = r.content.unit_by_id(r.partner)
 	var pname: String = p.first_name() if p != null else String(r.partner)
-	var mode: String = "Easy" if r.easy else ("Normal" if r.difficulty <= 0 else "Level %d" % r.difficulty)
+	var mode: String = "Assisted" if r.easy else ("Normal" if r.difficulty <= 0 else "Level %d" % r.difficulty)
 	var best: String = "no win yet"
 	if profile != null and profile.best_difficulty.has(r.partner):
 		best = Gallery.best_text(profile.best_difficulty[r.partner]).trim_prefix("Best win: ")

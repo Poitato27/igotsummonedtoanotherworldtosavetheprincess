@@ -49,7 +49,7 @@ static func open_starting_perks(p: Profile, partner: StringName, veteran: bool) 
 ## Starts a new run and returns the scene to open (night 1 on run 1, else day 1).
 ## works_on = the run-start toggle "Castle Works: All / Off" (GDD §6).
 static func new_run(partner: StringName, veteran: bool = false, seed: int = 0, perk: StringName = &"",
-		difficulty: int = 0, easy: bool = false, works_on: bool = true) -> String:
+		difficulty: int = 0, easy: bool = false, works_on: bool = true, assist: Array[int] = []) -> String:
 	profile = Profile.load_or_new(profile_path) if saving else Profile.new()
 	_quit_saved_run()
 	var s: int = seed if seed != 0 else int(Time.get_unix_time_from_system()) & 0x7FFFFFFF
@@ -62,6 +62,12 @@ static func new_run(partner: StringName, veteran: bool = false, seed: int = 0, p
 		if p.id == perk:
 			run.set_starting_perk(p)
 	MetaRules.set_difficulty(meta(), run, mini(difficulty, MetaRules.max_open_difficulty(meta(), profile, partner)), easy)
+	# Assist [castle, enemy per mille, retry] (GDD §6): any of it puts the run on Normal.
+	if assist.size() == 3 and (assist[0] > 0 or assist[1] != 1000 or assist[2] > 0):
+		if run.difficulty >= 2:
+			run.castle_max += meta().l2_castle_less
+			run.castle_health += meta().l2_castle_less
+		run.set_assist(assist[0], assist[1], assist[2])
 	profile.runs_started += 1
 	_save_profile()
 	return _enter_phase()
@@ -76,6 +82,8 @@ static func _enter_phase() -> String:
 			save_day()
 			return DAY_SCENE
 		RunState.Phase.NIGHT:
+			if not run.night_retried:
+				run.keep_dawn_save()
 			var o: NightOptions = NightOptions.from_dict(run.night_opts) if not run.night_opts.is_empty() else run.night_options()
 			run.night_opts = o.to_dict()
 			NightScreen.pending_options = o
@@ -107,6 +115,7 @@ static func mark_chat_seen(chat_key: String) -> void:
 ## Start Night in the day screen.
 static func start_night() -> String:
 	var o: NightOptions = day.start_night()
+	run.keep_dawn_save()
 	day = null
 	if profile != null:
 		run.write_bonds(profile)
@@ -129,6 +138,11 @@ static func save_day() -> void:
 ## The night is over: take what carries over, keep the bond on the profile, save ("Run saved").
 static func night_over(ns: NightState) -> void:
 	run.finish_night(ns)
+	if run.is_over() and not run.won and ns.castle.is_fallen() and run.can_retry_night():
+		# Assist: the night plays again from its start (GDD §6).
+		run = run.retry_night()
+		_write({"version": VERSION, "run": run.to_dict()})
+		return
 	if profile == null:
 		profile = Profile.load_or_new(profile_path) if saving else Profile.new()
 	run.write_bonds(profile)

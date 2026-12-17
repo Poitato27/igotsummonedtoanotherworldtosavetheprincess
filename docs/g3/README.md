@@ -54,6 +54,19 @@ the 75-85% target (G1 was 80.2% without relics 9-11 and Bounty), so higher level
 - Run-end next buy ("Next: Walls 2, 80 points" / "Can buy: …") was already in; it now covers relics 9-11 too.
 - Not built (GDD cut order item 3): hub props for Castle Works. The hub is one painting for now.
 
+## Part 4a: Assist
+
+- **Assist** replaces Easy (GDD §6). On the start menu: an Assist preset row (Off / Story / Story+) and one row each
+  for castle health (+0/+20/+40), enemy strength (100/85/70/55%) and retry a lost night (Off / Once / Every night).
+  Story = +40, 70%, once. Story+ = +40, 55%, every night. Any Assist puts the run on Normal, points ×1.0, no Best
+  win, run end says "Assisted" (`RunState.assisted()`, `set_assist`; `easy` mirrors it for old code).
+- **Night retry**: Start Night keeps the run as it is (`RunState.dawn_save`). When the castle falls and Assist allows
+  it, the run goes back to that night's start (same gold, coffers, castle, bonds, Night Effect and waves) and the
+  night end banner offers "Play the night again". The sim bots retry too.
+- Not built yet: changing Assist at a dawn from the pause menu, and the "Next run with Story help?" offer (part 5).
+
+Sanity sim (B2, run 1, Story, 600 runs, `data/p4_story_run1.csv`): run wins 96.0% (GDD: Story ≥ 75% on run 1).
+
 ## Playable slice: painted look
 
 Jorn's playtest bar: painted field, Heraldry UI, tutorial. This part puts the mock art (branch `visual/concept-look`)

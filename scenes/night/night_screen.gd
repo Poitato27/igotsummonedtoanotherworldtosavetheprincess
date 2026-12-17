@@ -1042,7 +1042,9 @@ func _refresh_hud() -> void:
 			if RunFlow.active():
 				var last: bool = state.castle.is_fallen() or state.night >= RunState.NIGHTS
 				var relic: bool = not RunFlow.run.relic_choices.is_empty()
-				hint = "%s %s   ·   %s Quit to Menu" % [_btn("A", "Space"), "See the run" if last else ("Pick a relic" if relic else "Next Day"), _btn("B", "Backspace")]
+				var retried: bool = RunFlow.run.night_retried and state.castle.is_fallen()
+				hint = "%s %s   ·   %s Quit to Menu" % [_btn("A", "Space"), "Play the night again" if retried else ("See the run" if last else ("Pick a relic" if relic else "Next Day")), _btn("B", "Backspace")]
+				last = last and not retried
 				if not last and not relic:
 					if RunFlow.run.relic_gold_note:
 						lines2.append("\nNo new relic tonight · +%d gold" % RunFlow.run.dcfg.empty_relic_gold)
@@ -1391,6 +1393,8 @@ func _fight_side_text() -> String:
 
 func _night_end_banner() -> String:
 	if state.castle.is_fallen():
+		if RunFlow.active() and RunFlow.run != null and RunFlow.run.night_retried:
+			return "THE CASTLE FELL\n\nAssist: play this night again from its start."
 		return "THE CASTLE FELL"
 	return "NIGHT %d SURVIVED\n\nBench sold: +%dg" % [state.night, state.bench_sold]
 

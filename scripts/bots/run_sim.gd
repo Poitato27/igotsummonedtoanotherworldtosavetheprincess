@@ -300,7 +300,7 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 	var castle_after := PackedStringArray()   # D106: castle health after each night (permille of max)
 	var last_prep_gold: Array[int] = [0]   # D33: gold left unspent when the run's last fight starts
 	var guard: int = 0
-	while not run.is_over() and guard < 12:
+	while not run.is_over() and guard < 20:
 		guard += 1
 		var o: NightOptions
 		if run.phase == RunState.Phase.DAY:
@@ -314,6 +314,9 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 			coffers_list.append(str(run.coffers))
 		else:
 			o = NightOptions.from_dict(run.night_opts) if not run.night_opts.is_empty() else run.night_options()
+			run.night_opts = o.to_dict()
+		if run.assist_retry != RunState.Retry.OFF and not run.night_retried:
+			run.keep_dawn_save()
 		var ns := NightState.new(cs, o)
 		play(ns, bot, func(n: NightState) -> void:
 			last_prep_gold[0] = n.gold + run.coffers
@@ -343,6 +346,11 @@ static func play_full_run(cs: ContentSet, dc: DayContent, kind: Bot.Kind, run_se
 		retries += ns.retry
 		level_ups[0] += ns.level_ups
 		run.finish_night(ns)
+		if run.is_over() and not run.won and ns.castle.is_fallen() and run.can_retry_night():
+			run = run.retry_night()   # Assist: the night plays again from its start
+			bot.new_night()
+			continue
+		run.night_retried = false
 		castle_after.append(str(run.castle_health * 1000 / maxi(1, run.castle_max)))
 		bot.new_night()
 		if not run.is_over() and run.phase == RunState.Phase.DAY:
