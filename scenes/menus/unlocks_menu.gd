@@ -1,5 +1,5 @@
-## The Unlocks page (GDD §6; the Roll of Arms comes in G3): spend Unlock Points between runs. Castle Works
-## ranks first, then relics and perks, each with its price; A buys (no undo: points are only spent here).
+## The Roll of Arms (GDD §6, §9a): spend Unlock Points between runs. Row 1 Castle Works (a rank each), row 2
+## relics, row 3 starting perks, each with its price; A buys (no undo: points are only spent here).
 ## Bought ones show ✓. Reads and saves the profile. Your 20 units are never bought.
 ## Controller: up/down pick, A buy, B back. Mouse works too.
 class_name UnlocksMenu
@@ -36,7 +36,12 @@ func open() -> void:
 func row_label(u: UnlockData) -> String:
 	if MetaRules.has(profile, u):
 		return "✓ %s" % u.display_name
-	return "%s · %d points" % [u.display_name, meta.price(u)]
+	return "%s · %d points · %s" % [u.display_name, meta.price(u), _can(meta.price(u))]
+
+
+## "can buy" / "need 13 more".
+func _can(price: int) -> String:
+	return "can buy" if profile.unlock_points >= price else "need %d more" % (price - profile.unlock_points)
 
 
 ## The help line: what it is, and why you can't buy it yet.
@@ -61,13 +66,15 @@ func text_of(u: UnlockData) -> String:
 
 func _show(at: int) -> void:
 	_menu.rows.clear()
-	_menu.title = "Unlocks · %d points" % profile.unlock_points
+	_menu.title = "Roll of Arms · %d Unlock Points" % profile.unlock_points
 	_menu.footer = "▲ ▼ pick · A buy · B back"
 	for w: CastleWorkData in meta.castle_works:
-		_menu.add_button(work_label(w), _buy_work.bind(w), work_help(w))
-	for i: int in meta.unlocks.size():
-		var u: UnlockData = meta.unlocks[i]
-		_menu.add_button(row_label(u), _buy.bind(u), row_help(u))
+		_menu.add_button("Castle Works · " + work_label(w), _buy_work.bind(w), work_help(w))
+	# Row 2 relics, then row 3 perks.
+	for kind: int in [UnlockData.Kind.RELIC, -1]:
+		for u: UnlockData in meta.unlocks:
+			if (u.kind == UnlockData.Kind.RELIC) == (kind == UnlockData.Kind.RELIC):
+				_menu.add_button(("Relic · " if kind == UnlockData.Kind.RELIC else "Perk · ") + row_label(u), _buy.bind(u), row_help(u))
 	if MetaRules.everything_bought(meta, profile):
 		_menu.add_button("Everything is open. Title points: %d" % profile.title_points, func() -> void: pass, "Points from now on go to your Title points.")
 	_menu.row = clampi(at, 0, _menu.rows.size() - 1)
@@ -81,7 +88,8 @@ func work_label(w: CastleWorkData) -> String:
 	var rank: int = MetaRules.work_rank(profile, w)
 	if rank >= w.max_rank():
 		return "✓ %s %d / %d" % [w.display_name, rank, w.max_rank()]
-	return "%s %d / %d · %d points" % [w.display_name, rank, w.max_rank(), MetaRules.work_next_price(profile, w)]
+	var price: int = MetaRules.work_next_price(profile, w)
+	return "%s %d / %d · %d points · %s" % [w.display_name, rank, w.max_rank(), price, _can(price)]
 
 
 func work_help(w: CastleWorkData) -> String:

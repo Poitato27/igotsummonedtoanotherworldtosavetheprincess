@@ -170,20 +170,59 @@ static func night_rules(meta: MetaContent, level: int, o: NightOptions) -> void:
 		o.final_retry = false
 
 
-## The highest level you may pick: 1 above the highest level you beat with any partner (a Normal win = 0).
-static func max_open_difficulty(meta: MetaContent, profile: Profile) -> int:
-	var best: int = 0   # no win yet (Easy wins don't count)
+## The highest level you may pick with a partner (GDD §6, per-partner climb): 1 above the highest level you
+## beat with her (her first Normal win opens Level 1). With a partner you never climbed with, up to 2 below
+## your best level with anyone. No partner given: the best over all partners (old callers, menus).
+static func max_open_difficulty(meta: MetaContent, profile: Profile, partner: StringName = &"") -> int:
+	var best_any: int = -1   # highest level beaten with anyone (-1 = no win yet)
 	for id: StringName in profile.best_difficulty:
-		best = maxi(best, profile.best_difficulty[id] + 1)
-	return mini(best, meta.max_difficulty)
+		best_any = maxi(best_any, profile.best_difficulty[id])
+	if partner == &"":
+		return mini(best_any + 1, meta.max_difficulty)
+	var own: int = int(profile.best_difficulty.get(partner, -1))
+	var open: int = maxi(own + 1, best_any - 2)
+	return clampi(open, 0, meta.max_difficulty)
 
 
-## A won run: remember the highest level beaten with this partner (Easy doesn't count).
+## A won run: remember the highest level beaten with this partner (Easy and Assist don't count).
+## Castle Works off ("Bare"): also marks the level in profile.bare_wins.
 static func record_win(profile: Profile, run: RunState) -> void:
 	if not run.won or run.easy:
 		return
 	if run.difficulty > int(profile.best_difficulty.get(run.partner, -1)):
 		profile.best_difficulty[run.partner] = run.difficulty
+	if run.bare:
+		var key: String = "%s:%d" % [run.partner, run.difficulty]
+		if not profile.bare_wins.has(key):
+			profile.bare_wins.append(key)
+
+
+## One line for the partner pick: "Best: Level 2 · Next: Reroll ◉3" (GDD §6).
+static func climb_line(meta: MetaContent, profile: Profile, partner: StringName) -> String:
+	var own: int = int(profile.best_difficulty.get(partner, -1))
+	var best: String = "Best: none yet" if own < 0 else ("Best: Normal" if own == 0 else "Best: Level %d" % own)
+	var next: int = own + 1
+	if next > meta.max_difficulty:
+		return best + " · every level beaten"
+	return "%s · Next: %s" % [best, level_rule(meta, next)]
+
+
+## The new rule a level adds, in a few words.
+static func level_rule(meta: MetaContent, level: int) -> String:
+	match level:
+		0:
+			return "Normal"
+		1:
+			return "enemies +10%"
+		2:
+			return "castle −%d" % meta.l2_castle_less
+		3:
+			return "Reroll ◉%d" % meta.l3_reroll_price
+		4:
+			return "enemies +12%, Malgrave's 2nd rule"
+		5:
+			return "no final retry"
+	return "Level %d" % level
 
 
 static func everything_bought(meta: MetaContent, profile: Profile) -> bool:

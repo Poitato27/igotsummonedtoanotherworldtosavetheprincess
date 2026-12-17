@@ -42,6 +42,18 @@ bosses 61.0%, D37 4.8%. Run 5, full meta (all Castle Works + relics 5-11) with B
 91.7%, bosses 68.7%. Nothing broken. Note for the tuning pass after Jorn plays: full meta on Normal is now above
 the 75-85% target (G1 was 80.2% without relics 9-11 and Bounty), so higher levels carry the challenge.
 
+## Part 3: Roll of Arms, Castle Works toggle, per-partner climb
+
+- **Roll of Arms** (was "Unlocks"): Castle Works ranks, then relics, then starting perks, each row with its price and
+  "can buy" / "need N more". Still a list page; the shield-per-rank look comes with the look track.
+- **Castle Works: All / Off** on the start menu. A win with them off gets a "Bare" mark (`Profile.bare_wins`,
+  "partner:level"). Bare only counts when you own at least one rank.
+- **Per-partner climb** (`MetaRules.max_open_difficulty(meta, profile, partner)`): her first Normal win opens
+  Level 1 with her; beating Level N opens N+1 for her; a partner you never climbed with may start up to 2 below your
+  best level with anyone. The partner row's help line shows "Best: Level 2 · Next: Reroll ◉3".
+- Run-end next buy ("Next: Walls 2, 80 points" / "Can buy: …") was already in; it now covers relics 9-11 too.
+- Not built (GDD cut order item 3): hub props for Castle Works. The hub is one painting for now.
+
 ## Playable slice: painted look
 
 Jorn's playtest bar: painted field, Heraldry UI, tutorial. This part puts the mock art (branch `visual/concept-look`)
