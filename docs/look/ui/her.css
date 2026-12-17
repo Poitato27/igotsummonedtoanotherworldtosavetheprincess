@@ -1,0 +1,22 @@
+:root{--sable:#17141b;--linen:#efe7d4;--or:#e3b53c;--gules:#b5262f;--azure:#2c5aa8;--vert:#2d7a4c;--purp:#6d3f8a;--rose:#c9577a;--grey:#8a8f99}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:800px;overflow:hidden;position:relative;background:var(--sable);font-family:'Alegreya Sans';color:var(--sable)}
+.abs{position:absolute}
+.cloth{background-color:var(--linen);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.title{font-family:'Grenze Gotisch';font-weight:800;letter-spacing:1px}
+.sc{font-family:'Alegreya Sans SC';font-weight:700;letter-spacing:.5px}
+.num{font-weight:800}
+.hard{filter:drop-shadow(4px 5px 0 #000b)}
+.rod{height:8px;background:#3b2a1c;border-radius:4px}
+.banner{clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 40px),0 100%)}
+.pen{clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%)}
+.penL{clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+.shield{clip-path:path('M0 0 H100 V55 C100 92 68 110 50 120 C32 110 0 92 0 55 Z')}
+.seal{border-radius:50%;background:var(--gules);box-shadow:inset 0 0 0 6px #8e1b23,4px 5px 0 #000b;color:var(--linen);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 15px 'Alegreya Sans SC';text-align:center;line-height:1.05}
+.glyph{width:26px;height:26px;border-radius:50%;background:var(--sable);color:var(--linen);font:800 13px 'Alegreya Sans';display:inline-flex;align-items:center;justify-content:center;flex:none}
+.focus{outline:4px dashed var(--or);outline-offset:4px}
+.btn{height:46px;display:flex;align-items:center;gap:10px;padding:0 16px;font:800 18px 'Alegreya Sans'}
+.pattern{background-image:repeating-linear-gradient(45deg,#ffffff12 0 16px,transparent 16px 32px)}
+.heart{width:22px;height:20px;background:#ffffff33;clip-path:path('M11 20C4 14 0 10 0 6A5.5 5.5 0 0 1 11 4A5.5 5.5 0 0 1 22 6C22 10 18 14 11 20Z');display:inline-block}
+.heart.on{background:var(--rose)}
+.coin{width:28px;height:28px;border-radius:50%;background:var(--or);box-shadow:inset -3px -3px 0 #a37a18;display:inline-block}

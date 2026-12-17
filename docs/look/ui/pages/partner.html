@@ -1,0 +1,45 @@
+.bg{position:absolute;inset:0;background:url(a/bloodmoon_blur.jpg) center/cover;filter:blur(9px) brightness(.5) saturate(.7);transform:scale(1.06)}
+.ban{left:90px;top:0;width:430px;height:760px;background:var(--azure)}
+.her{left:110px;top:36px;height:740px}
+.arms{left:262px;top:630px;width:100px;height:120px;background:var(--linen);display:flex;align-items:center;justify-content:center}
+.info{left:580px;top:60px;width:640px;color:var(--linen)}
+.info .k{font:700 16px 'Alegreya Sans SC';color:var(--or);letter-spacing:1px}
+.info h1{font-size:64px;line-height:1;margin:4px 0 2px}
+.info h4{font:700 22px 'Alegreya Sans';color:#efe7d4cc}
+.pitch{color:var(--sable);margin-top:22px;padding:18px 22px;font:500 22px/1.4 'Alegreya Sans';width:600px}
+.chips{display:flex;gap:10px;margin-top:18px}
+.chip{display:flex;gap:8px;align-items:center;padding:8px 26px 8px 12px;font:800 18px 'Alegreya Sans';color:var(--linen)}
+.chip svg{width:22px;height:22px}
+.next{margin-top:20px;display:flex;gap:12px;align-items:center;font:700 19px 'Alegreya Sans';color:var(--linen)}
+.rail{left:580px;top:580px;display:flex;gap:14px;align-items:flex-end}
+.sh{width:76px;height:90px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative;clip-path:path('M0 0 H76 V42 C76 70 52 83 38 90 C24 83 0 70 0 42 Z')}
+.sh img{position:absolute;top:-4px;left:-30px;width:136px}
+.sh.on{width:96px;height:114px;clip-path:path('M0 0 H96 V52 C96 88 66 105 48 114 C30 105 0 88 0 52 Z');outline:none}
+.sh.on img{width:170px;left:-37px}
+.lock{background:#17141b;display:flex;align-items:center;justify-content:center}
+.hint{left:580px;top:712px;color:#efe7d4bb;font:700 16px 'Alegreya Sans';display:flex;gap:16px;align-items:center}
+.pick{left:1140px;top:640px;width:110px;height:110px;font-size:18px}
+.focusring{left:572px;top:572px;width:112px;height:130px;border:4px dashed var(--or);clip-path:none}
+<!--BODY-->
+<div class="bg"></div>
+<div class="abs ban banner pattern hard"></div>
+<img class="abs her" src="a/isolde.png" style="filter:drop-shadow(8px 0 0 #17141b)">
+<div class="abs arms shield hard"><svg width="56" height="56"><use href="#tower" color="#2c5aa8"/></svg></div>
+<div class="abs info">
+<div class="k">CHOOSE YOUR PARTNER · 1 OF 5</div>
+<h1 class="title">Isolde Varn</h1>
+<h4>Knight-Commander of the Watch · 31</h4>
+<div class="pitch cloth hard">Holds the line when nobody else will. Her knights get tougher the longer she stands.</div>
+<div class="chips"><div class="chip pen" style="background:var(--azure)"><svg><use href="#tower" color="#efe7d4"/></svg>Knight</div><div class="chip pen" style="background:var(--sable)"><svg><use href="#sword" color="#efe7d4"/></svg>Front line</div><div class="chip pen" style="background:var(--or);color:var(--sable)">Suggested for run 1</div></div>
+<div class="next"><span class="heart on"></span><span class="heart on"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span>Next: Heart 3</div>
+</div>
+<div class="abs rail">
+<div class="sh on cloth" style="background:var(--azure)"><img src="a/isolde.png"></div>
+<div class="sh" style="background:#9fb6cf"><img src="a/duchess.png"></div>
+<div class="sh" style="background:var(--gules)"><img src="a/pyromancer_full.png"></div>
+<div class="sh" style="background:var(--purp)"><img src="a/moonbow_full.png"></div>
+<div class="sh" style="background:var(--vert)"><img src="a/elven_ranger_full.png"></div>
+<div class="sh lock"><svg width="30" height="30"><use href="#lock" color="#efe7d466"/></svg></div>
+</div>
+<div class="abs hint"><span><span class="glyph" style="background:var(--linen);color:var(--sable)">LB</span> <span class="glyph" style="background:var(--linen);color:var(--sable)">RB</span> switch</span><span><span class="glyph" style="background:var(--linen);color:var(--sable)">Y</span> view her card</span><span>3 more partners unlock later</span></div>
+<div class="abs pick seal focus">CHOOSE<br>ISOLDE</div>
