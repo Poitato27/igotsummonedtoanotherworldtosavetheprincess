@@ -8,6 +8,8 @@ extends Resource
 @export var hire_from: int = 2
 @export var speed_x2_default_from: int = 2
 @export var events_from: int = 3
+## Her ask (GDD §7) and partner +1 bond per win (not +2) from this run.
+@export var asks_from: int = 3
 ## Lirael Thornwood and Thalia Mossvale join the company (GDD §6: run 2).
 @export var recruits_from: int = 2
 @export var bounty_from: int = 4

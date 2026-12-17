@@ -381,3 +381,97 @@ func test_last_nights_units_need_shop_odds_and_skip_night_1() -> void:
 			assert_false(b, "no odds for its cost at this level: it doesn't come back")
 	else:
 		pass_test("royal_champion has odds at this level")
+
+
+# ---------------------------------------------------------------- G3 part 4: her asks
+
+func test_asks_roll_from_run_3_never_twice_max_4() -> void:
+	var p := Profile.new()
+	p.runs_started = 1
+	var r2: RunState = RunState.start(cs, dc, p, &"knight_commander", 55)
+	assert_eq(r2.night_options().ask, 0, "no asks before run 3")
+	p.runs_started = 2
+	var r: RunState = RunState.start(cs, dc, p, &"knight_commander", 55)
+	var seen: Array[int] = []
+	for n: int in range(1, 6):
+		r.night = n
+		var a: int = r.night_options().ask
+		if n <= 4:
+			assert_ne(a, 0, "an ask every night")
+			assert_false(seen.has(a), "never the same twice")
+			seen.append(a)
+			r.asks_used.append(a)
+		else:
+			assert_eq(a, 0, "max 4 a run")
+	assert_false(AskRules.text(seen[0], cs.unit_by_id(&"knight_commander")).is_empty())
+
+
+func _ask_night(ask: int) -> NightState:
+	var o: NightOptions = NightOptions.setup(0)
+	o.run_seed = 99
+	o.partner = &"knight_commander"
+	o.night_effect = NightOptions.NONE
+	o.enemy_type = &"shieldwall"
+	o.ask = ask
+	return NightState.new(cs, o)
+
+
+func _won(partner_alive: bool) -> FightResult:
+	var r := FightResult.new()
+	r.outcome = FightResult.Outcome.WIN
+	r.partner_alive = partner_alive
+	return r
+
+
+func test_ask_checks() -> void:
+	var ns: NightState = _ask_night(AskRules.Ask.SHE_STANDS)
+	ns.results.append(_won(false))
+	assert_false(AskRules.check(AskRules.Ask.SHE_STANDS, ns, 0), "she fell")
+	ns.results.append(_won(true))
+	assert_true(AskRules.check(AskRules.Ask.SHE_STANDS, ns, 1))
+	# Row: Isolde is melee -> front row.
+	ns.fight_partner_rows = PackedInt32Array([Hex.BACK_ROW, Hex.PLAYER_FIRST_ROW])
+	assert_false(AskRules.check(AskRules.Ask.ROW, ns, 0))
+	assert_true(AskRules.check(AskRules.Ask.ROW, ns, 1))
+	# Clean half: no loss up to Midnight.
+	var m: int = ns.midnight_after()
+	var cn: NightState = _ask_night(AskRules.Ask.CLEAN_HALF)
+	for i: int in m:
+		cn.results.append(_won(true))
+	assert_true(AskRules.check(AskRules.Ask.CLEAN_HALF, cn, m - 1))
+	cn.results[0].outcome = FightResult.Outcome.LOSS_WIPED
+	assert_false(AskRules.check(AskRules.Ask.CLEAN_HALF, cn, m - 1))
+	# Big fight: only the last fight.
+	var bn: NightState = _ask_night(AskRules.Ask.BIG_FIGHT)
+	for i: int in bn.fights:
+		bn.results.append(_won(true))
+	assert_false(AskRules.check(AskRules.Ask.BIG_FIGHT, bn, 0))
+	assert_true(AskRules.check(AskRules.Ask.BIG_FIGHT, bn, bn.fights - 1))
+
+
+func test_partner_alive_is_in_the_fight_result() -> void:
+	var me := K.place(K.r1(&"knight_commander"), 2, Hex.PLAYER_FIRST_ROW, 3)
+	me.is_partner = true
+	var foe := UnitPlacement.new(cs.enemy_templates[0], 1, K.h(2, 0))
+	var s := FightSetup.new()
+	s.config = cs.config
+	s.player = [me] as Array[UnitPlacement]
+	s.enemies = [foe] as Array[UnitPlacement]
+	s.rng_seed = 5
+	var r: FightResult = CombatSim.new(s).run()
+	assert_true(r.won())
+	assert_true(r.partner_alive)
+
+
+func test_ask_done_gives_5_bond() -> void:
+	var p := Profile.new()
+	p.runs_started = 2
+	var r: RunState = RunState.start(cs, dc, p, &"knight_commander", 55)
+	var o: NightOptions = r.night_options()
+	var ns := NightState.new(cs, NightOptions.from_dict(o.to_dict()))
+	ns.ask_done_fight = 0
+	var before: int = r.bond_this_run(&"knight_commander")
+	r.finish_night(ns)
+	assert_eq(r.asks_done, 1)
+	assert_eq(r.asks_used.size(), 1)
+	assert_gte(r.bond_this_run(&"knight_commander"), before + AskRules.BOND)

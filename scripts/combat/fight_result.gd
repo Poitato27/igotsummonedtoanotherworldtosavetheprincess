@@ -10,6 +10,8 @@ var ticks: int = 0
 var threat_alive: int = 0
 var enemies_alive: int = 0
 var units_alive: int = 0
+## Your partner was still standing at the end (her ask, GDD §7). Not in the event hash.
+var partner_alive: bool = false
 var event_hash: int = 0
 ## Damage done by each team (after armor), for sim reports.
 var player_damage: int = 0

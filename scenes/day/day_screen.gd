@@ -771,6 +771,9 @@ func _refresh_card() -> void:
 	lines.append("Start level %d  ·  night pay +%dg" % [day.night_options().start_level, day.night_options().night_pay])
 	if run.night > 1:
 		lines.append("Last night: lost %d castle health · Castle: [b]%s[/b]" % [int(d["last_night"]), d["castle_state"]])
+	var ask: int = day.night_options().ask
+	if ask != 0 and day.partner() != null:
+		lines.append("[color=#ff7099]♥ %s asks: %s[/color]" % [day.partner().first_name(), AskRules.text(ask, day.partner())])
 	if bool(d["breach"]):
 		lines.append("[color=#f2c14e]Breach: first Heal ◉%d for +%d, partner Rested for free[/color]" % [day.dcfg.breach_heal_price, day.dcfg.breach_heal_amount])
 	if int(d["healed"]) > 0:

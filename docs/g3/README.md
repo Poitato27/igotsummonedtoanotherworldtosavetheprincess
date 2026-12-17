@@ -67,6 +67,18 @@ the 75-85% target (G1 was 80.2% without relics 9-11 and Bounty), so higher level
 
 Sanity sim (B2, run 1, Story, 600 runs, `data/p4_story_run1.csv`): run wins 96.0% (GDD: Story ≥ 75% on run 1).
 
+## Part 4b: her asks and the fierce cut-in
+
+- **Her ask** (`AskRules`, from run 3, `RunFeatures.asks_from`): each night your partner asks one of 5 templates
+  (her row: front for melee, back for ranged; her + 2 other units of her Heart 3 trait; she still standing; tonight's
+  big fight with her standing; no lost fight before Midnight). Max 4 a run, never the same twice, own random stream
+  (`ASKS`); template 2 only rolls if your company has 2 other units of her trait. Checked after each fight from the
+  results (`FightResult.partner_alive`, `NightState.fight_partner_rows`, `fight_boards`). Done = +5 bond (inside the
+  cap) and "♥ She saw that." on the result. Shown on the night card, the Tonight panel, and the dawn info.
+- From run 3 the partner gets +1 bond per win (not +2), `DayConfig.partner_bond_per_win_late`.
+- **Cut-in**: her first cast in a fight slides in a crop of her card art for 0.5 s (0.3 s at ×2). Fierce face only.
+- Not built: the signature ask per partner (GDD cut order item 1). D22 sims (B2-bond) wait for the tuning pass.
+
 ## Playable slice: painted look
 
 Jorn's playtest bar: painted field, Heraldry UI, tutorial. This part puts the mock art (branch `visual/concept-look`)

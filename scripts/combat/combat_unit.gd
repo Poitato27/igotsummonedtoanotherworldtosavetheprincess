@@ -12,6 +12,7 @@ var hex: int = Hex.INVALID
 ## Where the unit stood at fight start (Brannoc's charge hits your starting front row).
 var start_hex: int = Hex.INVALID
 var alive: bool = true
+var is_partner: bool = false
 
 var hp: int = 0
 var max_hp: int = 0

@@ -43,6 +43,8 @@ extends Resource
 @export_group("Bonds (GDD §7)")
 @export var bond_per_win: int = 1
 @export var partner_bond_per_win: int = 2
+## From run 3 (asks on): her hearts come mostly from her asks, so a win gives her +1 (GDD §7).
+@export var partner_bond_per_win_late: int = 1
 @export var bond_cap_per_run: int = 40
 @export var normal_bar: int = 20
 @export var normal_step: int = 10
