@@ -90,7 +90,7 @@ func show_chat(chat_key: String, content: ContentSet, px: int = 16, mem: Diction
 	# Heart reached: her voiced heart line opens the heart chat (GDD §7; subtitles always on).
 	_heart_line = ""
 	var hk: String = str(_chat.get("title", ""))
-	if u != null and hk.begins_with("Heart "):
+	if u != null and hk.begins_with("Heart ") and Settings.current().shows_line("heart"):
 		var v: Dictionary = PartnerLines.voiced(u.id, "heart_%s" % hk.trim_prefix("Heart "))
 		if not v.is_empty():
 			_heart_line = str(v["text"])

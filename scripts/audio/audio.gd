@@ -40,6 +40,8 @@ static func preview(bus_name: String) -> void:
 ## A voiced line (GDD §7): audio/vo/<speaker lowercase>/<key>.ogg, made by tools/voice/bake.py on the
 ## voice PC. False when the line isn't baked yet (the text still shows).
 static func voice(speaker: String, key: String) -> bool:
+	if not Settings.current().voice_on:
+		return false
 	var m: Node = manager()
 	return m != null and bool(m.call("play_voice", voice_path(speaker, key)))
 

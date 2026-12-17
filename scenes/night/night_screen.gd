@@ -12,8 +12,6 @@ extends Node
 
 enum Mode { NIGHT_CARD, PREP, FIGHT, RESULT, MIDNIGHT, NIGHT_END }
 
-const REPEAT_DELAY: float = 0.35
-const REPEAT_RATE: float = 0.11
 const RESULT_SECONDS: float = 2.0
 const LOSS_SECONDS: float = 3.5
 const TWICE_WINDOW: float = 0.5
@@ -230,7 +228,8 @@ func _end_fight() -> void:
 	mode = Mode.RESULT
 	_refresh_hud()
 	# A win shows 2 s, a loss 3.5 s, each at least the reading time of its text (GDD §4, §10).
-	_result_left = ReadingTime.seconds(_banner_body_text(), RESULT_SECONDS if sim.result.won() else LOSS_SECONDS)
+	var base: float = (RESULT_SECONDS if sim.result.won() else LOSS_SECONDS) * (2.0 if settings.result_longer and sim.result.won() else (6.0 / LOSS_SECONDS if settings.result_longer else 1.0))
+	_result_left = ReadingTime.seconds(_banner_body_text(), base, settings.line_time())
 
 
 func _after_result() -> void:
@@ -259,7 +258,7 @@ func _enter_night_end() -> void:
 
 ## Her end-of-night line (text, GDD §7); the first night end of a run shows the hook line instead.
 func _pick_end_line() -> String:
-	if state.partner == null or state.castle.is_fallen():
+	if state.partner == null or state.castle.is_fallen() or not settings.shows_line("night_end"):
 		return ""
 	if state.night == 1:
 		return PartnerLines.HOOK
@@ -282,7 +281,7 @@ func advice_on() -> bool:
 
 ## Her "we lost a fight" line, on the first lost fight of the night (text).
 func _fight_lost_line() -> String:
-	if state.partner == null or state.last_result == null or state.last_result.won():
+	if not settings.shows_line("fight_lost") or state.partner == null or state.last_result == null or state.last_result.won():
 		return ""
 	var lost: int = 0
 	for r: FightResult in state.results:
@@ -363,8 +362,7 @@ func _process_prep(delta: float) -> void:
 			if not _hold_fired and _hold_time >= float(settings.hold_ms) / 1000.0:
 				_hold_fired = true
 				if _hold_action == InputActions.LOCK_SELL:
-					_clock()
-					_report(prep.sell())
+					_sell()
 				elif _hold_action == InputActions.READY_SPEED:
 					_hold_action = &""
 					_start_fight()
@@ -388,12 +386,12 @@ func _process_fight(delta: float) -> void:
 		if _skip_hold >= InputActions.HOLD_SECONDS:
 			_skip_to_result()
 			return
-	_tick_acc += delta * float(content.config.ticks_per_second * speed)
+	_tick_acc += delta * float(content.config.ticks_per_second) * (0.5 if speed == 0 else float(speed))
 	while _tick_acc >= 1.0 and not sim.is_over():
 		_tick_acc -= 1.0
 		var from: int = sim.events.size()
 		sim.step()
-		board.take_events(from, speed)
+		board.take_events(from, maxi(1, speed))
 		_check_cut_in(from)
 	_update_stage()
 	_traits_ctrl.queue_redraw()
@@ -428,7 +426,7 @@ var _cut_in_done: bool = false
 
 
 func _check_cut_in(from: int) -> void:
-	if _cut_in_done or state.partner == null:
+	if _cut_in_done or state.partner == null or settings.reduced_motion:
 		return
 	var ev: PackedInt32Array = sim.events
 	var i: int = from
@@ -469,13 +467,13 @@ func _process_cursor_repeat(delta: float) -> void:
 	var dir: int = _held_dpad_dir()
 	if dir != _repeat_dir:
 		_repeat_dir = dir
-		_repeat_left = REPEAT_DELAY
+		_repeat_left = settings.repeat_times().x
 		return
 	if dir < 0:
 		return
 	_repeat_left -= delta
 	if _repeat_left <= 0.0:
-		_repeat_left = REPEAT_RATE
+		_repeat_left = settings.repeat_times().y
 		prep.move_cursor(dir)
 
 
@@ -501,12 +499,12 @@ func _process_stick(delta: float) -> void:
 	var dir: int = [Hex.Dir.E, Hex.Dir.SE, Hex.Dir.SW, Hex.Dir.W, Hex.Dir.NW, Hex.Dir.NE][k]
 	if dir != _stick_dir:
 		_stick_dir = dir
-		_stick_left = REPEAT_DELAY
+		_stick_left = settings.repeat_times().x
 		prep.move_cursor(dir)
 		return
 	_stick_left -= delta
 	if _stick_left <= 0.0:
-		_stick_left = REPEAT_RATE
+		_stick_left = settings.repeat_times().y
 		prep.move_cursor(dir)
 
 
@@ -571,7 +569,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_prep_input(event)
 		Mode.FIGHT:
 			if event.is_action_pressed(InputActions.READY_SPEED) and _r2_released_in_fight:
-				speed = 2 if speed == 1 else 1
+				# Tap R2: cycle the speed (x0.5 only when the setting starts there).
+				var cycle: Array[int] = [0, 1, 2] if settings.fight_speed == 0 else [1, 2]
+				speed = cycle[(cycle.find(speed) + 1) % cycle.size()]
 				_refresh_hud()
 		Mode.RESULT:
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
@@ -647,7 +647,7 @@ func _prep_input(event: InputEvent) -> void:
 			if event.is_action_pressed(pair[0]):
 				prep.move_cursor(pair[1])
 				_repeat_dir = pair[1]
-				_repeat_left = REPEAT_DELAY
+				_repeat_left = settings.repeat_times().x
 
 
 ## Press-twice mode (GDD §10): sell = Y twice within 0.5 s (the first press asks "Sell for Xg?");
@@ -657,16 +657,36 @@ func _press_twice(act: StringName) -> void:
 		_twice_action = &""
 		_twice_left = 0.0
 		if act == InputActions.LOCK_SELL:
-			_report(prep.sell())
+			_sell()
 		else:
 			_start_fight()
 		return
 	_twice_action = act
-	_twice_left = TWICE_WINDOW
+	_twice_left = float(settings.twice_ms) / 1000.0
 	if act == InputActions.LOCK_SELL and (prep.held != null or prep.unit_under_cursor() != null) and prep.zone != PrepBoard.Zone.SHOP:
 		_flash("Sell for %dg? Press Y again." % prep.sell_price())
 	elif act == InputActions.READY_SPEED:
 		_flash("Press R2 again to fight.")
+
+
+## Sell what the cursor holds or points at. With "Confirm selling 2★+" on, a 2★ or 3★ unit needs a second
+## sell within 3 s (GDD §10 confirm pop-ups).
+var _sell_armed: int = -1
+var _sell_armed_ms: int = 0
+
+
+func _sell() -> void:
+	var u: OwnedUnit = prep.held if prep.held != null else (prep.unit_under_cursor() if prep.zone != PrepBoard.Zone.SHOP else null)
+	if settings.confirm_sell_2star and u != null and u.star >= 2 and not u.is_partner:
+		var now: int = Time.get_ticks_msec()
+		if _sell_armed != u.uid or now - _sell_armed_ms > 3000:
+			_sell_armed = u.uid
+			_sell_armed_ms = now
+			_flash("Sell your %s★ %s for %dg? Sell again to do it." % [u.star, u.data.first_name(), prep.sell_price()])
+			return
+	_sell_armed = -1
+	_clock()
+	_report(prep.sell())
 
 
 func _is_click(event: InputEvent) -> bool:
@@ -968,7 +988,7 @@ func _stage_text() -> String:
 		return "Night %d over" % state.night
 	var t: String = ""
 	if mode == Mode.FIGHT and sim != null:
-		t = "%ds · x%d" % [floori(float(sim.tick) / float(content.config.ticks_per_second)), speed]
+		t = "%ds · x%s" % [floori(float(sim.tick) / float(content.config.ticks_per_second)), "0.5" if speed == 0 else str(speed)]
 		if sim.tick >= content.config.overtime_tick:
 			t += " · Final rush: all hits +50%"
 	elif mode == Mode.PREP and settings.prep_timer > 0:

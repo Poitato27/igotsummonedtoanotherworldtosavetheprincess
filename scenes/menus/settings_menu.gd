@@ -24,8 +24,10 @@ func _ready() -> void:
 		var b: String = bus
 		add_choice("%s volume" % ("Sound effects" if b == "SFX" else b), pct, floori(_s.volume[b] / 10.0),
 			func(i: int) -> void: _s.volume[b] = i * 10; _save(); Audio.preview(b), "0-100. Voice is for your partner's lines.")
-	add_choice("Fight speed", PackedStringArray(["x1", "x2"]), _s.fight_speed - 1,
-		func(i: int) -> void: _s.fight_speed = i + 1; _save(), "Speed at the start of each fight. R2 still switches it.")
+	add_choice("Voice", PackedStringArray(["On", "Off"]), 0 if _s.voice_on else 1,
+		func(i: int) -> void: _s.voice_on = i == 0; _save(), "Her spoken lines. The words always show on screen.")
+	add_choice("Fight speed", PackedStringArray(["x0.5", "x1", "x2"]), _s.fight_speed,
+		func(i: int) -> void: _s.fight_speed = i; _save(), "Speed at the start of each fight. R2 still switches it.")
 	add_choice("Prep timer", PackedStringArray(Settings.PREP_TIMERS), _s.prep_timer,
 		func(i: int) -> void: _s.prep_timer = i; _save(), "First fight / later fights. Soft: it never starts a fight for you.")
 	add_choice("UI scale", PackedStringArray(["100%", "125%", "150%"]), Settings.SCALES.find(_s.ui_scale),
@@ -39,17 +41,27 @@ func _ready() -> void:
 	add_choice("Hold time", holds, floori((_s.hold_ms - 300) / 100.0),
 		func(i: int) -> void: _s.hold_ms = 300 + i * 100; _save(), "How long to hold Y (sell) and R2 (Ready).")
 	add_choice("Hold or press twice", PackedStringArray(["Hold", "Press twice"]), 1 if _s.press_twice else 0,
-		func(i: int) -> void: _s.press_twice = i == 1; _save(), "Press twice: Y twice within 0.5 s sells, R2 twice is Ready.")
+		func(i: int) -> void: _s.press_twice = i == 1; _save(), "Press twice: Y twice sells, R2 twice is Ready.")
+	add_choice("Press-twice time", PackedStringArray(["0.5 s", "1.0 s", "1.5 s"]), [500, 1000, 1500].find(_s.twice_ms),
+		func(i: int) -> void: _s.twice_ms = [500, 1000, 1500][i]; _save(), "How long you have for the second press.")
 	add_choice("Auto-pause", PackedStringArray(["On", "Off"]), 0 if _s.auto_pause else 1,
 		func(i: int) -> void: _s.auto_pause = i == 0; _save(), "Pause when the window loses focus or the controller drops.")
 	add_choice("Button legend", PackedStringArray(["On", "Off"]), 0 if _s.button_legend else 1,
 		func(i: int) -> void: _s.button_legend = i == 0; _save(), "Shows the buttons that work right now.")
-	add_choice("Fight result", PackedStringArray(["Moves on after 2 s", "Wait for A"]), 0 if _s.result_auto else 1,
-		func(i: int) -> void: _s.result_auto = i == 0; _save())
+	add_choice("Fight result", PackedStringArray(["Moves on (2 s)", "Longer (4 s)", "Wait for A"]), 2 if not _s.result_auto else (1 if _s.result_longer else 0),
+		func(i: int) -> void: _s.result_auto = i != 2; _s.result_longer = i == 1; _save(), "Long text always stays up long enough to read.")
+	add_choice("Line display time", PackedStringArray(["x1", "x1.5", "x2"]), [1000, 1500, 2000].find(_s.line_time_pm),
+		func(i: int) -> void: _s.line_time_pm = [1000, 1500, 2000][i]; _save(), "How long lines and results stay up before they move on.")
+	add_choice("Partner lines", PackedStringArray(["All", "Fewer", "Off"]), _s.partner_lines,
+		func(i: int) -> void: _s.partner_lines = i; _save(), "Fewer: only her dawn and run-end lines.")
 	add_choice("Auto-place", PackedStringArray(["On", "Off"]), 0 if _s.auto_place else 1,
 		func(i: int) -> void: _s.auto_place = i == 0; _save(), "Bought units go on the board if there is room. Starts with the next night.")
 	add_choice("Her advice", PackedStringArray(["Runs 1-5", "Always", "Off"]), _s.advice,
 		func(i: int) -> void: _s.advice = i; _save(), "After a lost fight, your partner says one tip.")
+	add_choice("Confirm selling 2★+", PackedStringArray(["Off", "On"]), 1 if _s.confirm_sell_2star else 0,
+		func(i: int) -> void: _s.confirm_sell_2star = i == 1; _save(), "Selling a 2★ or 3★ unit asks once more.")
+	add_choice("Cursor repeat", PackedStringArray(["Slow", "Normal", "Fast"]), _s.cursor_repeat,
+		func(i: int) -> void: _s.cursor_repeat = i; _save(), "How fast the cursor moves when you hold a direction.")
 	add_choice("Good pick glow", PackedStringArray(["On", "Off"]), 0 if _s.good_pick_glow else 1,
 		func(i: int) -> void: _s.good_pick_glow = i == 0; _save(), "Shop units that fit your board glow.")
 	add_button("Controls", _open_controls, "Move any button, on keyboard and on controller.")
@@ -71,6 +83,12 @@ func _ready() -> void:
 		add_choice("Adult content", PackedStringArray(["Off", "On: I am 18 or older"]), 1 if _s.adult_content else 0,
 			func(i: int) -> void: _s.adult_content = i == 1; _s.adult_confirmed = _s.adult_confirmed or i == 1; _save(),
 			"Off shows the safe version of every scene and Gallery entry. Turning it on confirms you are 18 or older.")
+	add_choice("Reduced motion", PackedStringArray(["Off", "On"]), 1 if _s.reduced_motion else 0,
+		func(i: int) -> void: _s.reduced_motion = i == 1; _save(), "No cut-in, no moving paintings.")
+	add_choice("Skip scenes", PackedStringArray(["Off", "On"]), 1 if _s.skip_scenes else 0,
+		func(i: int) -> void: _s.skip_scenes = i == 1; _save(), "Chats and scenes don't play by themselves. They wait in the Gallery.")
+	add_choice("Gallery on the title menu", PackedStringArray(["Show", "Hide"]), 1 if _s.hide_gallery else 0,
+		func(i: int) -> void: _s.hide_gallery = i == 1; _save(), "Takes effect the next time the title menu opens.")
 	add_button("Show tips again", _reset_tips, "Every tip shows again the next time its thing comes up.")
 	add_button("Back", func() -> void: visible = false; closed.emit())
 	super._ready()

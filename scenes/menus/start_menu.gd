@@ -92,7 +92,8 @@ func _ready() -> void:
 	_menu.add_choice("Enemies", enemies, 0, func(i: int) -> void: _enemy = i)
 	_menu.add_button("Play a night", _start)
 	_menu.add_button("Roll of Arms", func() -> void: _menu.visible = false; _unlocks.open(), "Spend Unlock Points on Castle Works, relics and starting perks.")
-	_menu.add_button("Gallery", func() -> void: _menu.visible = false; _gallery.open(), "Every chat and scene you have opened, and what the rest need.")
+	if not Settings.current().hide_gallery:
+		_menu.add_button("Gallery", func() -> void: _menu.visible = false; _gallery.open(), "Every chat and scene you have opened, and what the rest need.")
 	_menu.add_button("Settings", func() -> void: _menu.visible = false; _settings.visible = true; _settings.redraw())
 	_menu.add_button("Quit", func() -> void: get_tree().quit())
 	add_child(_menu)

@@ -112,7 +112,8 @@ func _ready() -> void:
 ## end the same queue plays before the run-end card.
 func _start_dawn() -> void:
 	var seen: PackedStringArray = RunFlow.profile.seen_chats if RunFlow.profile != null else PackedStringArray()
-	_chat_queue = ChatBook.dawn_queue(run, seen)
+	# "Skip scenes automatically": nothing plays by itself; it all waits in the Gallery (GDD §10).
+	_chat_queue = ChatBook.dawn_queue(run, seen) if not settings.skip_scenes else PackedStringArray()
 	stage = Stage.CHATS
 	_next_chat()
 
@@ -873,7 +874,7 @@ func _refresh_modal() -> void:
 			_modal_title.text = "Dawn · Day %d" % day.day
 			var body := PackedStringArray()
 			var line: Dictionary = d["dawn_line"]
-			if not line.is_empty():
+			if not line.is_empty() and settings.shows_line("dawn"):
 				body.append("[center][color=#ff7099][b]%s:[/b][/color] “%s”[/center]" % [line["name"], line["text"]])
 				var tag: String = "%d:%s" % [day.day, line["key"]]
 				if _voiced != tag:
@@ -927,7 +928,7 @@ func _refresh_modal() -> void:
 				if story != "":
 					top.append("[center][i][color=#c9b8a8]%s[/color][/i][/center]" % story)
 				var pu: UnitData = run.content.unit_by_id(run.partner)
-				if not end_line.is_empty() and pu != null:
+				if not end_line.is_empty() and pu != null and settings.shows_line("run_end"):
 					top.append("[center][color=#ff7099][b]%s:[/b][/color] “%s”[/center]" % [pu.first_name(), end_line["text"]])
 					if _voiced != "end:" + str(end_line["key"]):
 						_voiced = "end:" + str(end_line["key"])
@@ -1076,7 +1077,7 @@ func _flash(text: String) -> void:
 
 ## Her (or a normal unit's) Hang Out line, text only (GDD §7). Joins a tip shown on the same buy.
 func _say_hang_out(u: UnitData, is_partner: bool) -> void:
-	if u == null:
+	if u == null or not settings.shows_line("hang_out"):
 		return
 	var text: String = ""
 	if is_partner and RunFlow.profile != null:
@@ -1092,10 +1093,10 @@ func _say_hang_out(u: UnitData, is_partner: bool) -> void:
 		_msg.text = line + "\n" + _msg.text
 		_msg_box.reset_size()
 		_msg_box.position = Vector2(394.0 - _msg_box.get_combined_minimum_size().x * 0.5, 690)
-		_message_left = maxf(_message_left, ReadingTime.seconds(_msg.text, 2.5))
+		_message_left = maxf(_message_left, ReadingTime.seconds(_msg.text, 2.5, settings.line_time()))
 	else:
 		_flash(line)
-		_message_left = ReadingTime.seconds(line, 2.5)
+		_message_left = ReadingTime.seconds(line, 2.5, settings.line_time())
 
 
 ## A one-line tip the first time a system shows (max 1 per screen open).
