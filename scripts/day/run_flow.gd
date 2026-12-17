@@ -57,10 +57,11 @@ static func new_run(partner: StringName, veteran: bool = false, seed: int = 0, p
 	run.closed = MetaRules.closed_for(meta(), profile)
 	var no_works: Dictionary[StringName, int] = {}
 	run.set_castle_works(meta(), profile.works if works_on else no_works)
+	run.bare = not works_on and not profile.works.is_empty()
 	for p: StartingPerkData in open_starting_perks(profile, partner, veteran):
 		if p.id == perk:
 			run.set_starting_perk(p)
-	MetaRules.set_difficulty(meta(), run, mini(difficulty, MetaRules.max_open_difficulty(meta(), profile)), easy)
+	MetaRules.set_difficulty(meta(), run, mini(difficulty, MetaRules.max_open_difficulty(meta(), profile, partner)), easy)
 	profile.runs_started += 1
 	_save_profile()
 	return _enter_phase()

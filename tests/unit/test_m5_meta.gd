@@ -217,13 +217,15 @@ func test_unlocks_page_rows() -> void:
 	page.profile = Profile.new()
 	page.profile.unlock_points = 10
 	var oc: UnlockData = meta.unlock(&"old_comrades")
-	assert_eq(page.row_label(oc), "Old Comrades · 15 points")
+	assert_eq(page.row_label(oc), "Old Comrades · 15 points · need 5 more")
 	assert_string_contains(page.row_help(oc), "Need 5 more points")
 	assert_string_contains(page.text_of(oc), "Relic")
 	page.profile.unlocked.append("old_comrades")
 	assert_eq(page.row_label(oc), "✓ Old Comrades")
 	var walls: CastleWorkData = meta.work(&"walls")
-	assert_eq(page.work_label(walls), "Walls 0 / 2 · 40 points")
+	assert_eq(page.work_label(walls), "Walls 0 / 2 · 40 points · need 30 more")
+	page.profile.unlock_points = 50
+	assert_eq(page.work_label(walls), "Walls 0 / 2 · 40 points · can buy")
 	page.profile.works[&"walls"] = 2
 	assert_eq(page.work_label(walls), "✓ Walls 2 / 2")
 	page.free()

@@ -113,6 +113,32 @@ func test_what_is_open() -> void:
 	assert_eq(MetaRules.max_open_difficulty(meta, p), 5, "max 5")
 
 
+func test_per_partner_climb() -> void:
+	var p := Profile.new()
+	assert_eq(MetaRules.max_open_difficulty(meta, p, &"knight_commander"), 0, "no win yet: Normal only")
+	p.best_difficulty[&"knight_commander"] = 0
+	assert_eq(MetaRules.max_open_difficulty(meta, p, &"knight_commander"), 1, "her first Normal win opens Level 1 with her")
+	assert_eq(MetaRules.max_open_difficulty(meta, p, &"court_mage"), 0, "not with someone else")
+	p.best_difficulty[&"knight_commander"] = 4
+	assert_eq(MetaRules.max_open_difficulty(meta, p, &"knight_commander"), 5)
+	assert_eq(MetaRules.max_open_difficulty(meta, p, &"court_mage"), 2, "a new partner: up to 2 below your best")
+	p.best_difficulty[&"court_mage"] = 2
+	assert_eq(MetaRules.max_open_difficulty(meta, p, &"court_mage"), 3, "her own climb")
+	assert_eq(MetaRules.climb_line(meta, p, &"court_mage"), "Best: Level 2 · Next: Reroll ◉%d" % meta.l3_reroll_price)
+	assert_eq(MetaRules.climb_line(meta, Profile.new(), &"court_mage"), "Best: none yet · Next: Normal")
+
+
+func test_bare_win_mark() -> void:
+	var p := Profile.new()
+	var r: RunState = _run(1)
+	r.won = true
+	r.bare = true
+	MetaRules.record_win(p, r)
+	assert_true(p.bare_wins.has("knight_commander:1"), "Castle Works off: Bare mark")
+	var p2: Profile = Profile.from_dict(JSON.parse_string(JSON.stringify(p.to_dict())))
+	assert_true(p2.bare_wins.has("knight_commander:1"), "saved")
+
+
 func test_best_win_per_partner_and_points() -> void:
 	var p := Profile.new()
 	var r: RunState = _run(2)

@@ -46,6 +46,8 @@ var extra_relic_picks: int = 0
 var relics_passed: Array[StringName] = []
 ## The last pick had no relic to show and gave gold instead (card "No new relic tonight").
 var relic_gold_note: bool = false
+## Castle Works turned off at run start ("Castle Works: Off"): a win gets the "Bare" mark.
+var bare: bool = false
 ## Last night's final field (no partner): 2 come back in the next night's first shop.
 var back_units: PackedStringArray = PackedStringArray()
 ## Crest's trait.
@@ -767,7 +769,7 @@ func to_dict() -> Dictionary:
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
 		"bosses_beaten": bosses_beaten,
 		"extra_relic_picks": extra_relic_picks, "comrade_trait": String(comrade_trait), "war_drums_trait": String(war_drums_trait),
-		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units),
+		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units), "bare": bare,
 		"won": won, "night_opts": night_opts, "dawn_state": dawn_state, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
 		"starting_perk": String(starting_perk.id) if starting_perk != null else "",
 	}
@@ -822,6 +824,7 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.relic_gold_note = bool(d.get("relic_gold_note", false))
 	r.crest_trait = StringName(str(d.get("crest_trait", "")))
 	r.back_units = PackedStringArray(d.get("back_units", []))
+	r.bare = bool(d.get("bare", false))
 	r.comrade_trait = StringName(str(d.get("comrade_trait", "")))
 	r.war_drums_trait = StringName(str(d.get("war_drums_trait", "")))
 	r.night_opts = d.get("night_opts", {})

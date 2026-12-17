@@ -37,6 +37,8 @@ var points_earned: int = 0
 var title_points: int = 0
 ## Highest difficulty level beaten per partner (GDD §6; 0 = a win on Normal). Missing = never won with her.
 var best_difficulty: Dictionary[StringName, int] = {}
+## Wins with Castle Works off ("Bare" mark, GDD §6): "partner:level".
+var bare_wins: PackedStringArray = PackedStringArray()
 
 
 ## The outfit to show for this unit (0 = first). The Step 2 outfit only once Step 2 is open.
@@ -58,7 +60,7 @@ func to_dict() -> Dictionary:
 		"unlock_points": unlock_points, "unlocked": Array(unlocked),
 		"free_units": free_units.map(func(x: StringName) -> String: return String(x)),
 		"points_earned": points_earned, "title_points": title_points, "works": _keys_to_str(works),
-		"best_difficulty": _keys_to_str(best_difficulty),
+		"best_difficulty": _keys_to_str(best_difficulty), "bare_wins": Array(bare_wins),
 		"heart5_done": heart5_done.map(func(x: StringName) -> String: return String(x)),
 		"heart5_boss_wins": _keys_to_str(heart5_boss_wins), "heart5_partner_runs": _keys_to_str(heart5_partner_runs),
 		"outfits": _keys_to_str(outfits)}
@@ -83,6 +85,7 @@ static func from_dict(d: Dictionary) -> Profile:
 	for k: Variant in wk:
 		p.works[StringName(str(k))] = int(wk[k])
 	p.title_points = int(d.get("title_points", 0))
+	p.bare_wins = PackedStringArray(d.get("bare_wins", []))
 	var bd: Dictionary = d.get("best_difficulty", {})
 	for k: Variant in bd:
 		p.best_difficulty[StringName(str(k))] = int(bd[k])

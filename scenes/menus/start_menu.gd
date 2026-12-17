@@ -20,6 +20,9 @@ var _perk: int = 0
 ## 0 Normal, 1 Easy, 2.. levels 1-5.
 var _difficulty: int = 0
 var _difficulty_row: MenuList.Row
+var _partner_row: MenuList.Row
+## Run-start toggle "Castle Works: All / Off" (GDD §6).
+var _works_on: bool = true
 var _perk_row: MenuList.Row
 var _profile: Profile
 var _meta: MetaContent = preload("res://data/meta/meta_content.tres")
@@ -48,7 +51,7 @@ func _ready() -> void:
 		partners.append("%s (%s)" % [u.display_name, u.title])
 	_profile = Profile.load_or_new(RunFlow.profile_path) if RunFlow.saving else Profile.new()
 	UnitModel.outfits = _profile.outfits.duplicate()
-	_menu.add_choice("Partner", partners, 0, func(i: int) -> void: _partner = i; _fix_perk(), "She stays on your side every night. Isolde is a good first pick.")
+	_partner_row = _menu.add_choice("Partner", partners, 0, func(i: int) -> void: _partner = i; _fix_perk(); _fix_difficulty(), "")
 	var perks := PackedStringArray()
 	for p: StartingPerkData in _meta.starting_perks:
 		perks.append(p.display_name)
@@ -57,7 +60,9 @@ func _ready() -> void:
 	for i: int in range(1, _meta.max_difficulty + 1):
 		levels.append("Level %d" % i)
 	_difficulty_row = _menu.add_choice("Difficulty", levels, 0, func(i: int) -> void: _difficulty = i; _fix_difficulty(), "",
-		func(i: int) -> bool: return i >= 2 and i - 1 > MetaRules.max_open_difficulty(_meta, _profile))
+		func(i: int) -> bool: return i >= 2 and i - 1 > MetaRules.max_open_difficulty(_meta, _profile, _partner_id()))
+	_menu.add_choice("Castle Works", PackedStringArray(["All", "Off"]), 0, func(i: int) -> void: _works_on = i == 0,
+		"Off: play without your Castle Works. A win still counts at its level and gets a Bare mark.")
 	_menu.add_button("New run", _new_run, "4 nights with a day before each night (no day 1 on your first run). Uses the partner above.")
 	_menu.add_choice("Veteran start", PackedStringArray(["Off", "On"]), 0, func(i: int) -> void: _veteran = i == 1; _fix_perk(), "On: every system is on from the start (Level Up, events, nerfs).")
 	if FileAccess.file_exists(SaveSystem.RUN_PATH):
@@ -76,7 +81,7 @@ func _ready() -> void:
 		enemies.append(e.display_name)
 	_menu.add_choice("Enemies", enemies, 0, func(i: int) -> void: _enemy = i)
 	_menu.add_button("Play a night", _start)
-	_menu.add_button("Unlocks", func() -> void: _menu.visible = false; _unlocks.open(), "Spend Unlock Points from your runs on new units, relics and more.")
+	_menu.add_button("Roll of Arms", func() -> void: _menu.visible = false; _unlocks.open(), "Spend Unlock Points on Castle Works, relics and starting perks.")
 	_menu.add_button("Gallery", func() -> void: _menu.visible = false; _gallery.open(), "Every chat and scene you have opened, and what the rest need.")
 	_menu.add_button("Settings", func() -> void: _menu.visible = false; _settings.visible = true; _settings.redraw())
 	_menu.add_button("Quit", func() -> void: get_tree().quit())
@@ -125,7 +130,11 @@ func _start() -> void:
 func _new_run() -> void:
 	var perk: StringName = _meta.starting_perks[_perk].id if _perk_open(_perk) else &""
 	var level: int = _difficulty - 1 if _difficulty >= 2 else 0
-	get_tree().change_scene_to_file(RunFlow.new_run(content.romance_options()[_partner].id, _veteran, 0, perk, level, _difficulty == 1))
+	get_tree().change_scene_to_file(RunFlow.new_run(_partner_id(), _veteran, 0, perk, level, _difficulty == 1, _works_on))
+
+
+func _partner_id() -> StringName:
+	return content.romance_options()[_partner].id
 
 
 ## What each difficulty adds (GDD §6). Each level keeps the rules of the levels below it.
@@ -149,7 +158,8 @@ static func difficulty_help(i: int, open_max: int) -> String:
 
 
 func _fix_difficulty() -> void:
-	var open_max: int = MetaRules.max_open_difficulty(_meta, _profile)
+	var open_max: int = MetaRules.max_open_difficulty(_meta, _profile, _partner_id())
+	_partner_row.help = "She stays on your side every night. %s" % MetaRules.climb_line(_meta, _profile, _partner_id())
 	if _difficulty >= 2 and _difficulty - 1 > open_max:
 		_difficulty = 0
 	_difficulty_row.index = _difficulty
@@ -171,7 +181,7 @@ func _fix_perk() -> void:
 		_perk = 0
 	_perk_row.index = _perk
 	var p: StartingPerkData = _meta.starting_perks[_perk]
-	_perk_row.help = "%s. Buy more on the Unlocks page." % p.text
+	_perk_row.help = "%s. Buy more on the Roll of Arms." % p.text
 	_menu.redraw()
 
 
