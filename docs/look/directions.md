@@ -80,3 +80,33 @@ models", plus the v1.7 header and D80 in section 12. New text follows the pick.
 - 3D-light test of the picked place in Godot: one yard or table, the camera, 7x4 hexes, night light.
 - 3-4 units as sprites or standees from the existing Illustrious art, side by side at real board size.
 - Mock screenshots (prep, fight, day) at 1280x800 with the HUD, to judge readability before any code.
+
+## Jorn's pick (17 Dec)
+
+**Fight: the field before the walls. Day: the painted castle hub** (the `day_hub_panorama` paint look, which came out
+as an isometric painted view of the castle yard). Round 2 sheets: `staging/look/sheets/r2_*.jpg`.
+
+What round 2 showed:
+- **2D sprite units at about 130 px tall read well** on the painted field at 1280x800 (`r2_mock`). 95 px is
+  too small for the heroines to read. Cards at the bottom carry the faces.
+- The field must be **painted empty**. Plates with painted soldiers compete with the real units.
+- **Camera problem:** in every picture the castle is in front of the camera, so it looks like we attack it. Fix for
+  round 3: your wall along the bottom of the screen (the bench stands at its foot), the forest at the top, where the
+  raiders come from.
+- Night Effects work as repaints of one field: clear, storm, snow, fog, holy, red moon (`r2_field_night`).
+- The hub works from morning to night and empty to built (`r2_hub`). Buildings must become separate layers so each
+  one can show level 0/1/2.
+
+## GDD v1.8 text (section 9, replaces the "fight board is 3D" and "Units are 3D models" bullets)
+
+- **The fight is on the field outside the castle, at night.** One painted 2D background per Night Effect (clear,
+  storm, snow, fog, holy, red moon) from one base. Your wall runs along the bottom of the screen and the bench stands
+  at its foot; the raiders come from the forest at the top. The hex grid (1 hex = 1 m) is drawn over it by the game.
+  Fixed camera.
+- **Units are 2D sprites** cut out from the Illustrious art, about 130 px tall at 1280x800, with frames for idle,
+  attack, cast, hit and die. Enemies use shared sprites with color tints; the 3 bosses get their own. No 3D unit
+  models.
+- **The day is the castle hub:** a painted isometric view of the castle yard. Each building is its own layer, painted
+  at level 0, 1 and 2. Lighting goes from dawn to dusk over the day.
+- Section 12: D80 becomes "No build goes to Jorn until it has the painted field, sprite units, a proper UI and a
+  tutorial."
