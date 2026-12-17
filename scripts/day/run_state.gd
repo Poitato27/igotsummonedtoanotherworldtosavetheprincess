@@ -107,6 +107,9 @@ var fights_won: int = 0
 var bosses_beaten: int = 0
 var nights_survived: int = 0
 var castle_lost_last_night: int = 0
+## Last night: fights lost and whether her ask was done (her reacting dawn line, GDD §7).
+var last_night_losses: int = 0
+var last_night_ask_done: bool = false
 var won: bool = false
 ## Unlock targets (units, relics, buildings, starting perks) NOT open this run (GDD §6). Set from the
 ## profile by RunFlow at the start; empty = everything open (tests and bots).
@@ -670,6 +673,11 @@ func finish_night(ns: NightState) -> void:
 	gold = ns.gold
 	castle_health = ns.castle.castle_health
 	castle_lost_last_night = maxi(0, before - castle_health)
+	last_night_losses = 0
+	for r: FightResult in ns.results:
+		if not r.won():
+			last_night_losses += 1
+	last_night_ask_done = ns.opts.ask != 0 and ns.ask_done_fight >= 0
 	# The castle state is set at night end, before Chapel healing (GDD §3 Breach).
 	dawn_state = CastleState.state_of(castle_health, castle_max)
 	if dawn_state != CastleState.State.STRONG:
@@ -882,7 +890,7 @@ func to_dict() -> Dictionary:
 		"heart5_boss_wins": _sd(heart5_boss_wins), "leader_taunts": _sa(leader_taunts), "heart5_partner_runs": _sd(heart5_partner_runs), "partner_perk": String(partner_perk),
 		"backup_on": backup_on, "backup_wins": backup_wins,
 		"gold_log": gold_log, "bonds_start": _sd(bonds_start), "bond_run": _sd(bond_run), "bond_steps": bond_steps,
-		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
+		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night, "last_night_losses": last_night_losses, "last_night_ask_done": last_night_ask_done,
 		"bosses_beaten": bosses_beaten,
 		"extra_relic_picks": extra_relic_picks, "comrade_trait": String(comrade_trait), "war_drums_trait": String(war_drums_trait),
 		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units), "bare": bare, "asks_used": asks_used, "always_strong": always_strong, "formation": Array(formation), "asks_done": asks_done, "ask_log": ask_log, "worry_log": Array(worry_log),
@@ -935,6 +943,8 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	r.fights_won = int(d.get("fights_won", 0))
 	r.nights_survived = int(d.get("nights_survived", 0))
 	r.castle_lost_last_night = int(d.get("castle_lost_last_night", 0))
+	r.last_night_losses = int(d.get("last_night_losses", 0))
+	r.last_night_ask_done = bool(d.get("last_night_ask_done", false))
 	r.won = bool(d.get("won", false))
 	r.bosses_beaten = int(d.get("bosses_beaten", 0))
 	r.extra_relic_picks = int(d.get("extra_relic_picks", 0))

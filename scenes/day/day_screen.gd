@@ -300,6 +300,7 @@ func _press_y(i: int) -> void:
 			_show_tip("rested")
 		else:
 			_show_tip("hang_out")
+		_say_hang_out(r["unit"], bool(r["partner"]))
 
 
 ## A normal unit's step chat plays right away when a Hang Out fills the step (GDD §7).
@@ -916,8 +917,23 @@ func _refresh_modal() -> void:
 			_modal_body.text = "\n".join(day.scout_lines())
 			_modal_hint.text = "%s Back" % a
 		Stage.RUN_END:
-			_modal_title.text = "Victory! Greywall stands." if run.won else "The castle fell"
+			var title: String = PartnerLines.story("run_won_title" if run.won else "run_lost_title")
+			_modal_title.text = title if title != "" else ("Victory! Greywall stands." if run.won else "The castle fell")
 			_modal_body.text = run_end_more_text(run, RunFlow.profile) if _run_end_more else _run_end_text()
+			if not _run_end_more:
+				var end_line: Dictionary = PartnerLines.voiced(run.partner, PartnerLines.run_end_key(run))
+				var story: String = PartnerLines.story("run_won_text" if run.won else "run_lost_text")
+				var top := PackedStringArray()
+				if story != "":
+					top.append("[center][i][color=#c9b8a8]%s[/color][/i][/center]" % story)
+				var pu: UnitData = run.content.unit_by_id(run.partner)
+				if not end_line.is_empty() and pu != null:
+					top.append("[center][color=#ff7099][b]%s:[/b][/color] “%s”[/center]" % [pu.first_name(), end_line["text"]])
+					if _voiced != "end:" + str(end_line["key"]):
+						_voiced = "end:" + str(end_line["key"])
+						Audio.voice(str(end_line["speaker"]), str(end_line["key"]))
+				if not top.is_empty():
+					_modal_body.text = "\n".join(top) + "\n\n" + _modal_body.text
 			_modal_hint.text = "%s Back to the menu  ·  %s %s" % [a, _btn("Y", "F"), "Less" if _run_end_more else "More"]
 			if story_offer(run, RunFlow.profile):
 				_modal_hint.text += "  ·  %s %s" % [_btn("X", "R"), "Story help is on for the next run ✓" if RunFlow.profile.story_next else "Next run with Story help?"]
@@ -1056,6 +1072,30 @@ func _flash(text: String) -> void:
 	_msg_box.reset_size()
 	_msg_box.position = Vector2(394.0 - _msg_box.get_combined_minimum_size().x * 0.5, 690)
 	_message_left = 2.5
+
+
+## Her (or a normal unit's) Hang Out line, text only (GDD §7). Joins a tip shown on the same buy.
+func _say_hang_out(u: UnitData, is_partner: bool) -> void:
+	if u == null:
+		return
+	var text: String = ""
+	if is_partner and RunFlow.profile != null:
+		var hearts: int = BondRules.stage(run.dcfg, u, day.bond_after_today(u))
+		text = str(PartnerLines.pick(u.id, "hang_out", hearts, RunFlow.profile.lines_played).get("text", ""))
+		RunFlow.save_profile()
+	else:
+		text = PartnerLines.pool_line(u, day.day + day.hang_outs_today().size())
+	if text == "":
+		return
+	var line: String = "%s: “%s”" % [u.first_name(), text]
+	if _msg_box.visible and _message_left > 0.0:
+		_msg.text = line + "\n" + _msg.text
+		_msg_box.reset_size()
+		_msg_box.position = Vector2(394.0 - _msg_box.get_combined_minimum_size().x * 0.5, 690)
+		_message_left = maxf(_message_left, ReadingTime.seconds(_msg.text, 2.5))
+	else:
+		_flash(line)
+		_message_left = ReadingTime.seconds(line, 2.5)
 
 
 ## A one-line tip the first time a system shows (max 1 per screen open).

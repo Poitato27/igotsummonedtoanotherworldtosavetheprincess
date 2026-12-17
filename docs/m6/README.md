@@ -70,3 +70,15 @@ are written. None are baked yet. Baking runs on the voice PC (`tools/voice/bake.
 - The run keeps `ask_log` and `worry_log`; they go to the profile when the run ends (also when a saved run is
   quit). Tests: `tests/unit/test_m6_hearts.gd`.
 - Fix: the chat's dark backdrop had 0 size on the day screen; it now covers the screen.
+
+## Part 3: her lines, signature asks, advice and the why line (17 Dec)
+
+- **Her short lines** (`scripts/day/partner_lines.gd`, GDD §7):
+  - text lines in 3 sets by heart level, with no repeat until every line of that kind in her set has played (`Profile.lines_played`): end-of-night (on the night end card; night 1 shows the hook line "Your army is gone at dawn. She stays."), Hang Out (with her) and "we lost a fight" (the first lost fight of a night);
+  - voiced: the reacting dawn lines take the place of her dawn line, in this order: Breached, ask done, 10+ castle lost, no fight lost. Her run-end line is picked by castle state on a win and by the night on a loss. Her heart line opens each heart chat.
+- **Normal units' Hang Out lines** come from the pool for their first class.
+- **Welcome chat**: run 1, day 2 dawn, first and only once.
+- **Story text** (`writing/story.csv`): the intro opens run 1 night 1 ("Greywall"); the run-end title and text use the won / lost story lines.
+- **Signature asks** (template 6): roll at most once a run, on night 3 or 4, and count toward the 4. Each one is checked from new fight counters on `FightResult` (her casts, kills, last kill, damage taken, end health, units lost, back row hit; not in the event hash). All asks now use her own words from `writing/asks.csv`, and a done ask shows her `done` line.
+- **Why line** (`scripts/night/why_line.gd`, GDD §4): on a loss, her advice (first of 9 checks) or rules 1-5. On a win: "Isolde did 42% of your damage." New setting **Her advice**: runs 1-5 / always / off.
+- Tests: `test_m6_lines.gd`, `test_m6_asks_advice.gd`.

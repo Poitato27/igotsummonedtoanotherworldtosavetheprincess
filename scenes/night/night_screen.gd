@@ -30,6 +30,12 @@ static var saving: bool = true
 
 @onready var board: Board3D = $Board3D
 
+## Her end-of-night line, picked once when the night ends.
+var _her_end_line: String = ""
+## This fight's why line (WhyLine.line), picked once at the result.
+var _why: Dictionary = {}
+## Run 1, night 1: the story intro shows before the night card.
+var _intro: bool = false
 var _leader_spoken: String = ""
 var state: NightState
 var prep: PrepBoard
@@ -144,6 +150,8 @@ func _new_night(o: NightOptions) -> void:
 	if tutorial != null:
 		tutorial.begin(state)
 	mode = Mode.NIGHT_CARD
+	# The story intro (writing/story.csv) opens the very first night of run 1.
+	_intro = RunFlow.active() and RunFlow.run != null and RunFlow.run.run_number == 1 and state.night == 1 and state.input_log.is_empty() and PartnerLines.story("intro_1") != ""
 	_refresh_hud()
 
 
@@ -218,6 +226,7 @@ func _end_fight() -> void:
 				gains[id] = int(now[id]) - int(before.get(id, 0))
 		board.add_bond_marks(gains)
 	_save()
+	_why = WhyLine.line(state, advice_on())
 	mode = Mode.RESULT
 	_refresh_hud()
 	# A win shows 2 s, a loss 3.5 s, each at least the reading time of its text (GDD §4, §10).
@@ -240,11 +249,49 @@ func _after_result() -> void:
 func _enter_night_end() -> void:
 	mode = Mode.NIGHT_END
 	_write_playtest_log()
+	_her_end_line = _pick_end_line()
 	if RunFlow.active():
 		RunFlow.night_over(state)
 	else:
 		SaveSystem.clear_run()
 	_refresh_hud()
+
+
+## Her end-of-night line (text, GDD §7); the first night end of a run shows the hook line instead.
+func _pick_end_line() -> String:
+	if state.partner == null or state.castle.is_fallen():
+		return ""
+	if state.night == 1:
+		return PartnerLines.HOOK
+	if not RunFlow.active() or RunFlow.run == null or RunFlow.profile == null:
+		return ""
+	var hearts: int = BondRules.stage(RunFlow.run.dcfg, state.partner, RunFlow.run.bond_total(state.partner.id))
+	var t: String = str(PartnerLines.pick(state.partner.id, "night_end", hearts, RunFlow.profile.lines_played).get("text", ""))
+	return "%s: “%s”" % [state.partner.first_name(), t] if t != "" else ""
+
+
+## Her advice is on for runs 1-5 (GDD §7); Settings can turn it on or off for every run.
+func advice_on() -> bool:
+	var mode_s: int = settings.advice if settings != null else 0
+	if mode_s == 1:
+		return true
+	if mode_s == 2:
+		return false
+	return state.opts.run_number <= 5
+
+
+## Her "we lost a fight" line, on the first lost fight of the night (text).
+func _fight_lost_line() -> String:
+	if state.partner == null or state.last_result == null or state.last_result.won():
+		return ""
+	var lost: int = 0
+	for r: FightResult in state.results:
+		if not r.won():
+			lost += 1
+	if lost != 1:
+		return ""
+	var t: String = str(WritingTable.find(PartnerLines.TEXT, "key", "%s_fight_lost" % state.partner.id).get("text", ""))
+	return "%s: “%s”" % [state.partner.first_name(), t] if t != "" else ""
 
 
 func _save() -> void:
@@ -515,7 +562,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	match mode:
 		Mode.NIGHT_CARD:
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
-				_enter_prep()
+				if _intro:
+					_intro = false
+					_refresh_hud()
+				else:
+					_enter_prep()
 		Mode.PREP:
 			_prep_input(event)
 		Mode.FIGHT:
@@ -1091,6 +1142,11 @@ func _refresh_hud() -> void:
 		Mode.NIGHT_CARD:
 			var lines: PackedStringArray = _night_card_text().split("\n")
 			_set_banner(lines[0].capitalize(), "\n".join(lines.slice(2)), "%s Start the night   ·   %s Menu" % [_btn("A", "Space"), _btn("Start", "Esc")])
+			if _intro:
+				var story := PackedStringArray()
+				for i: int in range(1, 6):
+					story.append(PartnerLines.story("intro_%d" % i))
+				_set_banner("Greywall", "[center]%s[/center]" % "\n\n".join(story), "%s Go on" % _btn("A", "Space"))
 			_side.text = _tonight_text()
 			_legend.text = _banner_hint.text
 		Mode.PREP:
@@ -1111,7 +1167,19 @@ func _refresh_hud() -> void:
 				title = "The castle still stands"
 				body += "\n[center]+%d gold. Fight %s again after a new prep.[/center]" % [state.cfg.gold_final_retry, state.boss.display_name]
 			if state.ask_done_fight == state.results.size() - 1 and state.ask_done_fight >= 0:
-				body += "\n[center][color=#ff7099]♥ She saw that. +%d bond[/color][/center]" % AskRules.BOND
+				var done: String = AskRules.done_line(state.opts.ask, state.partner)
+				if done != "" and state.partner != null:
+					body += "\n[center][color=#ff7099]♥ %s: “%s” +%d bond[/color][/center]" % [state.partner.first_name(), done, AskRules.BOND]
+				else:
+					body += "\n[center][color=#ff7099]♥ She saw that. +%d bond[/color][/center]" % AskRules.BOND
+			if not _why.is_empty():
+				if str(_why["who"]) != "":
+					body += "\n[center][color=#ff7099]%s:[/color] “%s”[/center]" % [_why["who"], _why["text"]]
+				else:
+					body += "\n[center]%s[/center]" % _why["text"]
+			var lost_line: String = _fight_lost_line()
+			if lost_line != "" and (_why.is_empty() or str(_why["who"]) == ""):
+				body += "\n[center][color=#ff7099]%s[/color][/center]" % lost_line
 			_set_banner(title, body, hint)
 			_banner_title.add_theme_color_override("font_color", UiTheme.GOOD if r.won() else UiTheme.BAD)
 			_legend.text = _banner_hint.text
@@ -1131,6 +1199,8 @@ func _refresh_hud() -> void:
 					if RunFlow.run.relic_gold_note:
 						lines2.append("\nNo new relic tonight · +%d gold" % RunFlow.run.dcfg.empty_relic_gold)
 					lines2.append("\nRun saved. Good place to stop.")
+			if _her_end_line != "":
+				lines2.append("\n[color=#ff7099]%s[/color]" % _her_end_line)
 			_set_banner(lines2[0].capitalize(), "[center]%s[/center]" % "\n".join(lines2.slice(1)).strip_edges(), hint)
 			_side.text = _night_end_text()
 			_legend.text = _banner_hint.text

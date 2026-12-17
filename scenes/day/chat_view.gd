@@ -17,6 +17,7 @@ var _step: int = 0
 var _pages: PackedStringArray = PackedStringArray()
 var _art: TextureRect
 var _dim: ColorRect
+var _heart_line: String = ""
 var _px: int = 16
 var _panel: PanelContainer
 var _head: Label
@@ -86,6 +87,14 @@ func show_chat(chat_key: String, content: ContentSet, px: int = 16, mem: Diction
 		tex = load("res://art/units2d/%s.png" % u.id)
 	_art.texture = tex
 	_art.visible = false
+	# Heart reached: her voiced heart line opens the heart chat (GDD §7; subtitles always on).
+	_heart_line = ""
+	var hk: String = str(_chat.get("title", ""))
+	if u != null and hk.begins_with("Heart "):
+		var v: Dictionary = PartnerLines.voiced(u.id, "heart_%s" % hk.trim_prefix("Heart "))
+		if not v.is_empty():
+			_heart_line = str(v["text"])
+			Audio.voice(str(v["speaker"]), str(v["key"]))
 	_px = px
 	_pick = 0
 	last_pick = -1
@@ -146,6 +155,8 @@ func _redraw() -> void:
 	_art.visible = false
 	_dim.color = Color(0.02, 0.01, 0.03, 0.7)
 	var lines := PackedStringArray()
+	if _heart_line != "" and _step == 0:
+		lines.append("[center][color=#ff7099]“%s”[/color][/center]" % _heart_line)
 	if str(_chat["note"]) != "":
 		lines.append("[i][color=#c9b8a8]%s[/color][/i]" % _chat["note"])
 	lines.append(str(_chat["text"]))

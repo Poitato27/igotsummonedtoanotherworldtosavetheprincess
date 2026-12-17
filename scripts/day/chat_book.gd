@@ -21,7 +21,17 @@ static func key(u: UnitData, cfg: DayConfig, stage: int) -> String:
 
 ## The chat's row ({} if it isn't written).
 static func row(chat_key: String) -> Dictionary:
+	if chat_key.begins_with("welcome_"):
+		return WritingTable.find("welcome.csv", "key", chat_key)
 	return WritingTable.find(FILE, "key", chat_key)
+
+
+## Run 1, day 2 dawn: your partner's welcome chat plays once, first and outside the dawn max (GDD §7).
+static func welcome_key(run: RunState, seen: PackedStringArray) -> String:
+	if run.run_number != 1 or run.night != 2:
+		return ""
+	var k: String = "welcome_%s" % run.partner
+	return k if not seen.has(k) and not row(k).is_empty() else ""
 
 
 ## Every open chat that hasn't played yet, for one unit, oldest first.
@@ -36,6 +46,15 @@ static func waiting_for(run: RunState, seen: PackedStringArray, u: UnitData) -> 
 
 ## What plays at this dawn, in order (GDD §7 dawn order).
 static func dawn_queue(run: RunState, seen: PackedStringArray) -> PackedStringArray:
+	var w: String = welcome_key(run, seen)
+	if w != "":
+		var q: PackedStringArray = _dawn_queue(run, seen)
+		q.insert(0, w)
+		return q
+	return _dawn_queue(run, seen)
+
+
+static func _dawn_queue(run: RunState, seen: PackedStringArray) -> PackedStringArray:
 	var partner: UnitData = run.content.unit_by_id(run.partner)
 	if partner != null and BondRules.uses_hearts(run.dcfg, partner):
 		var mine: PackedStringArray = waiting_for(run, seen, partner)
@@ -80,6 +99,8 @@ static func view(chat_key: String, content: ContentSet, mem: Dictionary = {}) ->
 		if h4 != "":
 			text = h4 + " " + text
 	var title: String = ("Heart %s" % stage.trim_prefix("heart")) if stage.begins_with("heart") else ("Step %s" % stage.trim_prefix("step"))
+	if chat_key.begins_with("welcome_"):
+		title = "Welcome"
 	return {
 		"key": chat_key, "unit": u, "name": u.display_name if u != null else "", "title": title,
 		"note": note, "text": text,
