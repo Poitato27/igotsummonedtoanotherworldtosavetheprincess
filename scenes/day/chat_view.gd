@@ -1,6 +1,8 @@
 ## Shows one bond chat (GDD §7): the unit's words (stage note in italics), 2 replies (both fine), her
-## answer, and for a heart the scene line. Controller first: up/down pick a reply, A confirms, B skips.
-## Mouse: click a reply, click to go on. Emits `finished(chat_key)` when closed (also when skipped).
+## answer, and for a heart its scene (GDD §7): the scene text in pages next to her painting (the talk puppet
+## stand-in). Controller first: up/down pick a reply, A confirms or turns the page, B skips.
+## Mouse: click a reply, click to go on. Emits `finished(chat_key)` when closed (also when skipped);
+## `last_pick` is the reply picked (-1 if skipped before a reply).
 ## Used by the day screen (dawn chats, step chats after a Hang Out) and the Gallery.
 class_name ChatView
 extends Control
@@ -9,8 +11,12 @@ signal finished(chat_key: String)
 
 var _chat: Dictionary = {}
 var _pick: int = 0
-## 0 = choose a reply, 1 = her answer (and the scene line).
+var last_pick: int = -1
+## 0 = choose a reply, 1 = her answer (and the scene line), 2.. = scene pages.
 var _step: int = 0
+var _pages: PackedStringArray = PackedStringArray()
+var _art: TextureRect
+var _dim: ColorRect
 var _px: int = 16
 var _panel: PanelContainer
 var _head: Label
@@ -22,11 +28,22 @@ var _hint: Label
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	z_index = 50   # above the day screen's panels
 	var dim := ColorRect.new()
+	_dim = dim
 	dim.color = Color(0.02, 0.01, 0.03, 0.7)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.custom_minimum_size = Vector2(1280, 800)   # the parent can be 0 x 0 (the day screen's UI root)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
+	_art = TextureRect.new()
+	_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_art.position = Vector2(20, 70)
+	_art.size = Vector2(380, 660)
+	_art.visible = false
+	add_child(_art)
 	_panel = PanelContainer.new()
 	_panel.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.12, 0.08, 0.1, 0.98), UiTheme.PINK, 3, 14, 24))
 	add_child(_panel)
@@ -53,12 +70,25 @@ func _ready() -> void:
 	visible = false
 
 
-func show_chat(chat_key: String, content: ContentSet, px: int = 16) -> bool:
-	_chat = ChatBook.view(chat_key, content)
+func show_chat(chat_key: String, content: ContentSet, px: int = 16, mem: Dictionary = {}) -> bool:
+	_chat = ChatBook.view(chat_key, content, mem)
 	if _chat.is_empty():
 		return false
+	var adult: String = ""
+	if ContentPack.adult_on(Settings.current()):
+		adult = ContentPack.scene_text("scene_" + chat_key.trim_prefix("chat_"))
+		if adult == "":
+			adult = ContentPack.scene_text(chat_key)
+	_pages = ChatBook.scene_pages(chat_key, mem, adult)
+	var u: UnitData = _chat["unit"]
+	var tex: Texture2D = null
+	if u != null and ResourceLoader.exists("res://art/units2d/%s.png" % u.id):
+		tex = load("res://art/units2d/%s.png" % u.id)
+	_art.texture = tex
+	_art.visible = false
 	_px = px
 	_pick = 0
+	last_pick = -1
 	_step = 0
 	visible = true
 	_redraw()
@@ -79,7 +109,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_redraw()
 	elif event.is_action_pressed(InputActions.CONFIRM):
 		_next()
-	elif _step == 1 and event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+	elif _step >= 1 and event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		_next()
 	else:
 		return
@@ -88,7 +118,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _next() -> void:
 	if _step == 0:
-		_step = 1
+		last_pick = _pick
+	if _step < 1 + _pages.size():
+		_step += 1
 		_redraw()
 	else:
 		_close()
@@ -96,6 +128,7 @@ func _next() -> void:
 
 func _close() -> void:
 	visible = false
+	_art.visible = false
 	finished.emit(str(_chat.get("key", "")))
 
 
@@ -105,6 +138,13 @@ func _redraw() -> void:
 		n.queue_free()
 	var u: UnitData = _chat["unit"]
 	_head.text = "%s · %s" % [u.first_name() if u != null else "", _chat["title"]]
+	if _step >= 2:
+		_draw_page(_step - 2)
+		_fit()
+		_fit.call_deferred()
+		return
+	_art.visible = false
+	_dim.color = Color(0.02, 0.01, 0.03, 0.7)
 	var lines := PackedStringArray()
 	if str(_chat["note"]) != "":
 		lines.append("[i][color=#c9b8a8]%s[/color][/i]" % _chat["note"])
@@ -127,18 +167,37 @@ func _redraw() -> void:
 		lines.append("[color=#f2c14e]You:[/color] %s" % _chat["replies"][_pick])
 		lines.append("[color=#ff7099]%s:[/color] %s" % [u.first_name() if u != null else "", _chat["answers"][_pick]])
 		var scene: String = str(_chat["scene"])
-		if ContentPack.adult_on(Settings.current()) and ContentPack.scene_text(str(_chat.get("key", ""))) != "":
-			scene = ContentPack.scene_text(str(_chat.get("key", "")))
-		if scene != "":
+		if _pages.is_empty() and scene != "":
 			lines.append("[i][color=#c9b8a8]%s[/color][/i]" % scene)
 		_body.text = "\n\n".join(lines)
-		_hint.text = "A / click: go on  ·  It stays in the Gallery"
+		_hint.text = ("A / click: to the scene  ·  B skip" if not _pages.is_empty() else "A / click: go on  ·  It stays in the Gallery")
 	_fit()
 	_fit.call_deferred()
+
+
+## One page of her heart scene: stage notes in italics, the rest as plain text, her painting on the left.
+func _draw_page(i: int) -> void:
+	for n: Node in _opts.get_children():
+		_opts.remove_child(n)
+		n.queue_free()
+	_art.visible = _art.texture != null
+	_dim.color = Color(0.03, 0.02, 0.04, 0.94)
+	var out := PackedStringArray()
+	for para: String in _pages[i].split("\n\n", false):
+		if para.begins_with("[") and para.ends_with("]"):
+			out.append("[i][color=#c9b8a8]%s[/color][/i]" % para.substr(1, para.length() - 2))
+		else:
+			out.append(para.replace("[", "[lb]"))
+	_body.text = "\n\n".join(out)
+	var last: bool = i == _pages.size() - 1
+	_hint.text = "Page %d of %d  ·  A / click: %s  ·  B skip" % [i + 1, _pages.size(), "close" if last else "next page"]
 
 
 func _fit() -> void:
 	_panel.size = Vector2.ZERO
 	_panel.reset_size()
 	var sz: Vector2 = _panel.get_combined_minimum_size()
-	_panel.position = Vector2(640.0 - sz.x * 0.5, 400.0 - sz.y * 0.5)
+	var cx: float = 640.0
+	if _step >= 2 and _art.visible:
+		cx = 410.0 + (1280.0 - 410.0) * 0.5 - 10.0
+	_panel.position = Vector2(cx - sz.x * 0.5, 400.0 - sz.y * 0.5)

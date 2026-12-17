@@ -121,7 +121,7 @@ func _next_chat() -> void:
 	while not _chat_queue.is_empty():
 		var k: String = _chat_queue[0]
 		_chat_queue.remove_at(0)
-		if _chat.show_chat(k, run.content, settings.ui_px(17)):
+		if _chat.show_chat(k, run.content, settings.ui_px(17), ChatBook.memory(ChatBook.unit_of(k), RunFlow.profile, run)):
 			_refresh()
 			return
 	if run.is_over():
@@ -137,7 +137,7 @@ func _next_chat() -> void:
 
 
 func _on_chat_done(chat_key: String) -> void:
-	RunFlow.mark_chat_seen(chat_key)
+	RunFlow.mark_chat_seen(chat_key, _chat.last_pick)
 	if stage == Stage.CHATS:
 		_next_chat()
 	else:

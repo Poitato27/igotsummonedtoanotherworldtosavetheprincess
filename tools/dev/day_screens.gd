@@ -85,6 +85,9 @@ func _run() -> void:
 	day._chat._next()
 	await _shot("03d_heart_chat_answer", 10)
 	day._chat._next()
+	await _shot("03e_heart_scene_page1", 10)
+	while day._chat.is_open():
+		day._chat._next()
 	await _shot("03_dawn", 10)
 	day.stage = DayScreen.Stage.EVENT if day.day.event_pending() else DayScreen.Stage.SHOP
 	day._refresh()

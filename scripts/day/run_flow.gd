@@ -105,9 +105,12 @@ static func pick_perk(id: StringName) -> void:
 
 
 ## A chat played (or skipped): it won't wait for a dawn again; the Gallery keeps it.
-static func mark_chat_seen(chat_key: String) -> void:
+static func mark_chat_seen(chat_key: String, pick: int = -1) -> void:
 	if profile == null:
 		profile = Profile.load_or_new(profile_path) if saving else Profile.new()
+	if pick >= 0 and chat_key.ends_with("_heart2"):
+		profile.remember_heart2(StringName(chat_key.trim_prefix("chat_").trim_suffix("_heart2")), pick)
+		_save_profile()
 	if chat_key != "" and not profile.seen_chats.has(chat_key):
 		profile.seen_chats.append(chat_key)
 		_save_profile()
@@ -153,6 +156,7 @@ static func night_over(ns: NightState) -> void:
 	if run.is_over():
 		_award_points(false)
 		run.arm_backups(profile)
+		run.fold_memory(profile)
 	_save_profile()
 	if run.is_over():
 		_save_run_end()
@@ -225,6 +229,7 @@ static func _quit_saved_run() -> void:
 	var keep: RunState = run
 	run = old
 	_award_points(true)
+	run.fold_memory(profile)
 	run = keep
 	DirAccess.remove_absolute(save_path)
 

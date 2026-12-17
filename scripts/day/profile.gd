@@ -41,6 +41,9 @@ var best_difficulty: Dictionary[StringName, int] = {}
 var story_next: bool = false
 ## Wins with Castle Works off ("Bare" mark, GDD §6): "partner:level".
 var bare_wins: PackedStringArray = PackedStringArray()
+## What each romance option remembers (GDD §7): {unit: {"asks": {template: n}, "worries": {night_effect: n},
+## "h2": reply picked in her Heart 2 chat (0 or 1)}}. Plain strings so it saves as JSON.
+var heart_memory: Dictionary = {}
 
 
 ## The outfit to show for this unit (0 = first). The Step 2 outfit only once Step 2 is open.
@@ -50,6 +53,25 @@ func outfit(id: StringName) -> int:
 
 func bond(id: StringName) -> int:
 	return bonds.get(id, 0)
+
+
+## Counts one ask done ("asks") or one worry heard ("worries") with this unit.
+func remember(unit: StringName, kind: String, what: String) -> void:
+	if unit == &"" or what == "":
+		return
+	var m: Dictionary = heart_memory.get(String(unit), {})
+	var c: Dictionary = m.get(kind, {})
+	c[what] = int(c.get(what, 0)) + 1
+	m[kind] = c
+	heart_memory[String(unit)] = m
+
+
+## Keeps your reply in her Heart 2 chat (only the first time it plays).
+func remember_heart2(unit: StringName, pick: int) -> void:
+	var m: Dictionary = heart_memory.get(String(unit), {})
+	if not m.has("h2"):
+		m["h2"] = pick
+		heart_memory[String(unit)] = m
 
 
 func to_dict() -> Dictionary:
@@ -65,7 +87,7 @@ func to_dict() -> Dictionary:
 		"best_difficulty": _keys_to_str(best_difficulty), "bare_wins": Array(bare_wins), "story_next": story_next,
 		"heart5_done": heart5_done.map(func(x: StringName) -> String: return String(x)),
 		"heart5_boss_wins": _keys_to_str(heart5_boss_wins), "heart5_partner_runs": _keys_to_str(heart5_partner_runs),
-		"outfits": _keys_to_str(outfits)}
+		"outfits": _keys_to_str(outfits), "heart_memory": heart_memory}
 
 
 static func from_dict(d: Dictionary) -> Profile:
@@ -103,6 +125,7 @@ static func from_dict(d: Dictionary) -> Profile:
 	var of: Dictionary = d.get("outfits", {})
 	for k: Variant in of:
 		p.outfits[StringName(str(k))] = int(of[k])
+	p.heart_memory = (d.get("heart_memory", {}) as Dictionary).duplicate(true)
 	var b: Dictionary = d.get("bonds", {})
 	for k: Variant in b:
 		p.bonds[StringName(str(k))] = int(b[k])

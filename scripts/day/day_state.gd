@@ -460,6 +460,8 @@ func start_night() -> NightOptions:
 			run.add_bond(u, dcfg.hang_out_bond, where)
 	if event != null:
 		run.used_events.append(event.id)
+		if event.kind == DayEventData.Kind.QUIET_WORD and _event_bond > 0 and night_effect != null:
+			run.worry_log.append(String(night_effect.id))
 	run.phase = RunState.Phase.NIGHT
 	run.night_opts = o.to_dict()
 	return o

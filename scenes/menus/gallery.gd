@@ -28,6 +28,8 @@ func _ready() -> void:
 	_chat.finished.connect(func(k: String) -> void:
 		if profile != null and k != "" and not profile.seen_chats.has(k):
 			profile.seen_chats.append(k)
+			if _chat.last_pick >= 0 and k.ends_with("_heart2"):
+				profile.remember_heart2(ChatBook.unit_of(k), _chat.last_pick)
 			if RunFlow.saving:
 				profile.save(RunFlow.profile_path)
 		_menu.visible = true
@@ -149,7 +151,7 @@ static func set_outfit(p: Profile, cfg: DayConfig, u: UnitData, which: int) -> b
 
 func _play(k: String) -> void:
 	_menu.visible = false
-	_chat.show_chat(k, content, Settings.current().ui_px(17))
+	_chat.show_chat(k, content, Settings.current().ui_px(17), ChatBook.memory(ChatBook.unit_of(k), profile))
 
 
 func _on_back() -> void:
