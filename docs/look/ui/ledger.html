@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Spectral:wght@500;700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--ink:#1d1a16;--paper:#e9dcc0;--paper2:#d9c7a1;--verm:#c23b22;--sepia:#7a5a36;--blue:#2b4a78}
+body{font-family:Spectral;color:var(--ink)}
+.bg{filter:sepia(.35) saturate(.75) brightness(.9)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#0d0a07d0 100%)}
+.paper{background:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+.torn{clip-path:polygon(0 3%,4% 0,9% 2%,15% 0,22% 3%,30% 1%,38% 3%,45% 0,53% 2%,61% 0,70% 3%,78% 1%,86% 3%,93% 0,100% 2%,99% 50%,100% 97%,94% 100%,87% 98%,79% 100%,70% 97%,62% 100%,54% 98%,46% 100%,37% 97%,29% 100%,20% 98%,12% 100%,5% 97%,0 100%,1% 50%)}
+.note{left:16px;top:16px;width:210px;padding:14px 16px 16px;transform:rotate(-1.5deg);box-shadow:0 6px 14px #0008}
+.note h3{font:24px 'IM Fell English SC';border-bottom:1.5px solid var(--ink);margin-bottom:6px}
+.row{display:flex;align-items:center;gap:8px;font:700 17px Spectral;margin:5px 0}
+.row svg{width:24px;height:24px}
+.row .t{flex:1}.row .k{font:italic 17px 'IM Fell English'}
+.row.off{opacity:.45}
+.tally{letter-spacing:2px;font:700 16px Spectral}
+.title{left:440px;top:12px;width:400px;text-align:center;color:var(--paper)}
+.title h1{font:44px 'IM Fell English SC';text-shadow:0 2px 6px #000}
+.title p{font:italic 18px 'IM Fell English';margin-top:-6px;color:#e9dcc0cc}
+.castle{right:20px;top:16px;width:150px;padding:12px;text-align:center;transform:rotate(1.5deg);box-shadow:0 6px 14px #0008}
+.castle b{font:800 44px Spectral;color:var(--verm);line-height:1}
+.castle span{display:block;font:15px 'IM Fell English SC'}
+.strip{left:0;right:0;top:668px;height:132px;box-shadow:0 -6px 18px #000a}
+.slip{position:absolute;top:640px;width:146px;height:152px;padding:8px;box-shadow:0 5px 10px #0009}
+.slip .im{height:100px;background:var(--img) center 10%/cover no-repeat;filter:sepia(.25) contrast(1.05);border:1.5px solid var(--ink)}
+.slip b{display:block;font:700 16px Spectral;margin-top:4px}
+.slip i{font:italic 14px 'IM Fell English';color:var(--sepia)}
+.wax{position:absolute;right:-8px;top:-10px;width:38px;height:38px;border-radius:50% 46% 52% 48%;background:var(--verm);color:var(--paper);font:800 18px Spectral;display:flex;align-items:center;justify-content:center;box-shadow:inset -3px -3px 0 #0003,0 2px 3px #0007}
+.slip.focus{transform:translateY(-14px) rotate(-1deg);outline:3px solid var(--ink);outline-offset:3px}
+.slip.focus::after{content:"☞";position:absolute;left:-30px;top:60px;font-size:30px;color:var(--paper);text-shadow:0 2px 4px #000}
+.gold{left:22px;top:686px}
+.gold b{font:800 50px Spectral;line-height:1}
+.gold span{font:italic 18px 'IM Fell English';display:block}
+.acts{left:1010px;top:684px;font:19px 'IM Fell English';line-height:1.55}
+.acts u{text-decoration:none;display:inline-block;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;text-align:center;font:700 13px/22px Spectral;margin-right:8px}
+.go{left:1010px;top:756px;font:24px 'IM Fell English SC';color:var(--verm)}
+</style></head><body><div class="bg"></div><div class="vig"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="tower" viewBox="0 0 32 32"><path d="M7 29V12H5V5h4v4h4V5h6v4h4V5h4v7h-2v17zM13 29v-6a3 3 0 0 1 6 0v6" fill="none" stroke="#1d1a16" stroke-width="2"/></symbol>
+<symbol id="flame" viewBox="0 0 32 32"><path d="M16 3c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 2 4 4 5 0-5-1-8 1-11z" fill="none" stroke="#1d1a16" stroke-width="2"/></symbol>
+<symbol id="arrow" viewBox="0 0 32 32"><path d="M5 27 25 7M20 6h6v6M5 22l5 5M9 19l4 4" fill="none" stroke="#1d1a16" stroke-width="2"/></symbol>
+<symbol id="moon" viewBox="0 0 32 32"><path d="M20 4a12 12 0 1 0 8 21A10 10 0 0 1 20 4z" fill="none" stroke="#1d1a16" stroke-width="2"/></symbol>
+</defs></svg>
+<div class="abs note paper torn"><h3>Our Banners</h3>
+<div class="row"><svg><use href="#tower"/></svg><span class="t">Knight</span><span class="tally">𝍸𝍷</span><span class="k">3/4</span></div>
+<div class="row"><svg><use href="#flame"/></svg><span class="t">Flame</span><span class="k">2/2</span></div>
+<div class="row off"><svg><use href="#arrow"/></svg><span class="t">Archer</span><span class="k">2/4</span></div>
+<div class="row off"><svg><use href="#moon"/></svg><span class="t">Shadow</span><span class="k">1/2</span></div></div>
+<div class="abs title"><h1>The Second Night</h1><p>fight iii of vii · if lost, the walls take 6</p></div>
+<div class="abs castle paper torn"><b>34</b><span>walls standing</span></div>
+<div class="abs strip paper"></div>
+<div class="abs gold"><b>12</b><span>gold in the chest</span><span>Level 5 — 6 of 10</span></div>
+<div class="slip paper" style="left:196px;transform:rotate(-1deg)"><div class="im" style="--img:url(a/royal_champion.png)"></div><b>Royal Champion</b><i>knight</i><span class="wax">1</span></div>
+<div class="slip paper focus" style="left:356px"><div class="im" style="--img:url(a/pyromancer.png)"></div><b>Pyromancer</b><i>flame</i><span class="wax">2</span></div>
+<div class="slip paper" style="left:516px;transform:rotate(1deg)"><div class="im" style="--img:url(a/elven_ranger.png)"></div><b>Elf Ranger</b><i>archer</i><span class="wax">3</span></div>
+<div class="slip paper" style="left:676px;transform:rotate(-.5deg)"><div class="im" style="--img:url(a/moonbow.png)"></div><b>Moonbow</b><i>shadow · archer</i><span class="wax">4</span></div>
+<div class="slip paper" style="left:836px;transform:rotate(1.2deg)"><div class="im" style="--img:url(a/spymaster.png)"></div><b>Spymaster</b><i>shadow</i><span class="wax">5</span></div>
+<div class="abs acts"><div><u>X</u>Reroll for 2</div><div><u>Y</u>Level up for 4</div></div>
+<div class="abs go">☞ Sound the horn</div>
+</body></html>

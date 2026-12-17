@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow+Semi+Condensed:wght@600;700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--k:#0e0e12;--bone:#f2ede4;--red:#e8312a;--dim:#f2ede455}
+body{font-family:'Barlow Semi Condensed';color:var(--bone)}
+.bg{filter:saturate(.55) brightness(.8)}
+.sk{transform:skewX(-12deg)}.un{transform:skewX(12deg)}
+.top{left:-20px;top:0;width:1320px;height:58px;background:linear-gradient(90deg,var(--k) 0 60%,transparent)}
+.night{left:24px;top:-6px;font:900 64px/1 'Big Shoulders Display';letter-spacing:-1px}
+.night em{font-style:normal;color:var(--red)}
+.fights{left:250px;top:18px;display:flex;gap:4px}.fights i{width:22px;height:18px;background:var(--dim);transform:skewX(-12deg)}.fights i.d{background:var(--bone)}.fights i.b{background:var(--red)}
+.lose{left:460px;top:16px;font:800 19px 'Barlow Semi Condensed';letter-spacing:1px}
+.lose b{background:var(--red);padding:2px 8px;margin-left:6px}
+.hp{right:24px;top:6px;text-align:right}
+.hp b{font:900 76px/0.85 'Big Shoulders Display';}
+.hp span{display:block;font:700 14px 'Barlow Semi Condensed';letter-spacing:3px;color:var(--red)}
+.traits{left:0;top:86px;display:flex;flex-direction:column;gap:6px}
+.tr{width:200px;height:40px;background:var(--k);display:flex;align-items:center;gap:10px;padding-left:22px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.tr b{font:900 30px 'Big Shoulders Display';width:22px}
+.tr span{font:800 17px 'Barlow Semi Condensed';letter-spacing:2px;flex:1}
+.tr small{font:700 14px 'Barlow Semi Condensed';color:var(--dim);margin-right:34px}
+.tr.on{background:var(--bone);color:var(--k)}.tr.on small{color:var(--red)}
+.tr.off{opacity:.6}
+.band{left:-40px;top:650px;width:1360px;height:170px;background:var(--k);transform:rotate(-2.2deg);transform-origin:left top}
+.gold{left:26px;top:672px}
+.gold b{font:900 80px/0.8 'Big Shoulders Display';color:var(--bone)}
+.gold span{display:block;font:800 15px 'Barlow Semi Condensed';letter-spacing:3px;color:var(--red);margin-top:6px}
+.gold small{display:block;font:700 14px 'Barlow Semi Condensed';letter-spacing:2px;color:var(--dim)}
+.shop{left:190px;top:626px;display:flex;gap:10px}
+.c{width:148px;height:162px;position:relative;transform:skewX(-8deg);overflow:hidden;background:#22222a}
+.c .im{position:absolute;inset:-4px -20px 30px -20px;background:var(--img) center 8%/cover no-repeat;transform:skewX(8deg)}
+.c .nm{position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--k);display:flex;align-items:center;padding:0 10px;font:800 16px 'Barlow Semi Condensed';letter-spacing:1px;text-transform:uppercase}
+.c .cost{position:absolute;right:0;top:0;width:34px;height:36px;background:var(--k);font:900 26px/36px 'Big Shoulders Display';text-align:center}
+.c .bar{position:absolute;left:0;top:0;bottom:34px;width:6px}
+.c.f{outline:4px solid var(--red);transform:skewX(-8deg) translateY(-12px)}
+.c.f .nm{background:var(--red)}
+.act{left:1000px;top:690px;display:flex;flex-direction:column;gap:6px}
+.a{font:800 20px 'Barlow Semi Condensed';letter-spacing:1px;display:flex;gap:10px;align-items:center}
+.a i{font-style:normal;width:26px;height:26px;background:var(--bone);color:var(--k);display:flex;align-items:center;justify-content:center;font:800 14px 'Barlow Semi Condensed'}
+.go{left:1040px;top:600px;background:var(--red);padding:6px 26px;font:900 34px 'Big Shoulders Display';letter-spacing:1px}
+</style></head><body><div class="bg"></div>
+<div class="abs top sk"></div>
+<div class="abs night">NIGHT <em>02</em></div>
+<div class="abs fights"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i class="b"></i></div>
+<div class="abs lose">LOSE<b>−6</b></div>
+<div class="abs hp"><b>34</b><span>CASTLE</span></div>
+<div class="abs traits">
+<div class="tr on"><b>3</b><span>KNIGHT</span><small>3/4</small></div>
+<div class="tr on"><b>2</b><span>FLAME</span><small>2/2</small></div>
+<div class="tr off"><b>2</b><span>ARCHER</span><small>2/4</small></div>
+<div class="tr off"><b>1</b><span>SHADOW</span><small>1/2</small></div></div>
+<div class="abs band"></div>
+<div class="abs gold"><b>12</b><span>GOLD</span><small>LV 5 · 6/10 XP</small></div>
+<div class="abs shop">
+<div class="c"><div class="im" style="--img:url(a/royal_champion.png)"></div><div class="bar" style="background:#9aa0aa"></div><div class="cost">1</div><div class="nm">Royal Champion</div></div>
+<div class="c f"><div class="im" style="--img:url(a/pyromancer.png)"></div><div class="bar" style="background:#3fb36b"></div><div class="cost">2</div><div class="nm">Pyromancer</div></div>
+<div class="c"><div class="im" style="--img:url(a/elven_ranger.png)"></div><div class="bar" style="background:#3f7fe0"></div><div class="cost">3</div><div class="nm">Elf Ranger</div></div>
+<div class="c"><div class="im" style="--img:url(a/moonbow.png)"></div><div class="bar" style="background:#a35fe0"></div><div class="cost">4</div><div class="nm">Moonbow</div></div>
+<div class="c"><div class="im" style="--img:url(a/spymaster.png)"></div><div class="bar" style="background:#f0c040"></div><div class="cost">5</div><div class="nm">Spymaster</div></div>
+</div>
+<div class="abs go sk">FIGHT ▸</div>
+<div class="abs act"><div class="a"><i>X</i>REROLL — 2</div><div class="a"><i>Y</i>LEVEL UP — 4</div></div>
+</body></html>
