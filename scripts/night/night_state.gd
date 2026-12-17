@@ -194,7 +194,7 @@ func stake() -> int:
 	for p: UnitPlacement in wave():
 		threat += p.data.threat
 	var extra: int = cfg.bounty_loss_damage if bounty and is_big_fight() else 0
-	return maxi(1, CastleState.loss_damage(night, threat, is_big_fight()) - castle.damage_less) + extra
+	return maxi(1, CastleState.loss_damage(night, threat, is_big_fight(), cfg) - castle.damage_less) + extra
 
 
 ## Is tonight's big fight a boss fight?

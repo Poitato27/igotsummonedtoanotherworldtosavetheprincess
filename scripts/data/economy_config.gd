@@ -49,6 +49,8 @@ extends Resource
 
 @export_group("Castle health (GDD §3)")
 @export var castle_health: int = 40
+## Castle damage for a lost fight = night base + threat alive (big fight: 2 x base); by night 1..4 (D106 sweep).
+@export var night_base: PackedInt32Array = PackedInt32Array([1, 2, 3, 4])
 
 @export_group("Nights and waves (GDD §3)")
 @export var fights_per_night: PackedInt32Array = PackedInt32Array([6, 7, 7, 8])

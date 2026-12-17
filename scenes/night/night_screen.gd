@@ -1308,7 +1308,7 @@ func _fight_side_text() -> String:
 				mine += 1
 			else:
 				threat += u.threat
-	return "Your units: %d\nEnemies left: %d\nLose = −%d castle health if this ends now" % [mine, sim.units.filter(func(u: CombatUnit) -> bool: return u.alive and u.side == CombatUnit.Team.ENEMY).size(), maxi(1, CastleState.loss_damage(state.night, threat, state.is_big_fight()) - state.castle.damage_less)]
+	return "Your units: %d\nEnemies left: %d\nLose = −%d castle health if this ends now" % [mine, sim.units.filter(func(u: CombatUnit) -> bool: return u.alive and u.side == CombatUnit.Team.ENEMY).size(), maxi(1, CastleState.loss_damage(state.night, threat, state.is_big_fight(), state.cfg) - state.castle.damage_less)]
 
 
 func _night_end_banner() -> String:
