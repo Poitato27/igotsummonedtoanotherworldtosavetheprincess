@@ -79,6 +79,22 @@ Sanity sim (B2, run 1, Story, 600 runs, `data/p4_story_run1.csv`): run wins 96.0
 - **Cut-in**: her first cast in a fight slides in a crop of her card art for 0.5 s (0.3 s at ×2). Fierce face only.
 - Not built: the signature ask per partner (GDD cut order item 1). D22 sims (B2-bond) wait for the tuning pass.
 
+## Part 5: flow and controls
+
+- **Skip to result** (run 2+): hold R2 in a fight; the sim finishes at once (same seed, same result) and the result
+  shows with bond and ask progress. Off on boss fights unless Assist is on (stand-in for "a boss you meet for the
+  first time").
+- **Formation memory**: in the first prep of nights 2-4, auto-place first tries a free hex where last night's final
+  field had a unit of the same role group (Knight / melee Royal Guard / other melee / ranged), nearest cost first.
+- **Final rush display**: the Night ribbon reads "Final rush: all hits +50%" from tick 500.
+- **Held Strong badge** (`RunState.run_badge()`): a won run with the castle Strong at every dawn; else Bare, Assisted.
+- **Story help offer**: a lost run on runs 1-3 before your first win shows "X Next run with Story help?" on the run
+  end; taking it starts the next run's menu on Story (`Profile.story_next`).
+- **Reading-time rule** (`ReadingTime`): the fight result stays max(2 s win / 3.5 s loss, 1 s + 0.3 s × words).
+- **Prep autosave**: the night saves after every prep action that changed something.
+- Already in from M3: hold time setting (300-1000 ms), press-twice mode, key remap (Controls page).
+- Not built: the Line display time setting, the "first-time boss" memory for skip, changing Assist at a dawn.
+
 ## Playable slice: painted look
 
 Jorn's playtest bar: painted field, Heraldry UI, tutorial. This part puts the mock art (branch `visual/concept-look`)

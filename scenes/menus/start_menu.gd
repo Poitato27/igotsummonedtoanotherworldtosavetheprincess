@@ -61,7 +61,7 @@ func _ready() -> void:
 	for p: StartingPerkData in _meta.starting_perks:
 		perks.append(p.display_name)
 	_perk_row = _menu.add_choice("Starting perk", perks, 0, func(i: int) -> void: _perk = i; _fix_perk(), "", func(i: int) -> bool: return not _perk_open(i))
-	_menu.add_choice("Assist", PackedStringArray(["Off", "Story", "Story+"]), 0, _assist_preset,
+	var assist_row: MenuList.Row = _menu.add_choice("Assist", PackedStringArray(["Off", "Story", "Story+"]), 0, _assist_preset,
 		"Story: castle +40, enemies 70%, retry a lost night once. Story+: enemies 55%, retry every night.")
 	_assist_rows.append(_menu.add_choice("· Castle health", PackedStringArray(["+0", "+20", "+40"]), 0, func(i: int) -> void: _assist[0] = i; _fix_difficulty(), "Extra castle health (on top of Walls)."))
 	_assist_rows.append(_menu.add_choice("· Enemy strength", PackedStringArray(["100%", "85%", "70%", "55%"]), 0, func(i: int) -> void: _assist[1] = i; _fix_difficulty(), "How strong the enemies are."))
@@ -114,6 +114,10 @@ func _ready() -> void:
 	_on_setup(0)
 	_fix_perk()
 	_fix_difficulty()
+	if _profile.story_next:
+		# The "Next run with Story help?" offer was taken (GDD §6).
+		assist_row.index = 1
+		_assist_preset(1)
 
 
 func _on_setup(i: int) -> void:

@@ -15,6 +15,7 @@ enum Mode { NIGHT_CARD, PREP, FIGHT, RESULT, MIDNIGHT, NIGHT_END }
 const REPEAT_DELAY: float = 0.35
 const REPEAT_RATE: float = 0.11
 const RESULT_SECONDS: float = 2.0
+const LOSS_SECONDS: float = 3.5
 const TWICE_WINDOW: float = 0.5
 
 ## Set by the start menu before the scene changes.
@@ -152,6 +153,10 @@ func _use_state(s: NightState) -> void:
 	prep = PrepBoard.new(state)
 	prep.changed.connect(func() -> void:
 		_tutor_check()
+		# Prep autosave (GDD §3): the run saves after every prep action that changed something.
+		if mode == Mode.PREP and state.input_log.size() != _saved_actions:
+			_saved_actions = state.input_log.size()
+			_save()
 		_refresh_hud())
 	if board.in_fight:
 		board.end_fight()
@@ -161,6 +166,9 @@ func _use_state(s: NightState) -> void:
 	_shop.state = state
 	_shop.prep = prep
 	sim = null
+
+
+var _saved_actions: int = -1
 
 
 func _clock() -> void:
@@ -211,8 +219,9 @@ func _end_fight() -> void:
 		board.add_bond_marks(gains)
 	_save()
 	mode = Mode.RESULT
-	_result_left = RESULT_SECONDS
 	_refresh_hud()
+	# A win shows 2 s, a loss 3.5 s, each at least the reading time of its text (GDD §4, §10).
+	_result_left = ReadingTime.seconds(_banner_body_text(), RESULT_SECONDS if sim.result.won() else LOSS_SECONDS)
 
 
 func _after_result() -> void:
@@ -326,6 +335,12 @@ func _process_prep(delta: float) -> void:
 func _process_fight(delta: float) -> void:
 	if not Input.is_action_pressed(InputActions.READY_SPEED):
 		_r2_released_in_fight = true
+		_skip_hold = 0.0
+	elif _r2_released_in_fight and can_skip():
+		_skip_hold += delta
+		if _skip_hold >= InputActions.HOLD_SECONDS:
+			_skip_to_result()
+			return
 	_tick_acc += delta * float(content.config.ticks_per_second * speed)
 	while _tick_acc >= 1.0 and not sim.is_over():
 		_tick_acc -= 1.0
@@ -338,6 +353,25 @@ func _process_fight(delta: float) -> void:
 	_side.text = _fight_side_text()
 	if sim.is_over():
 		_end_fight()
+
+
+## Skip to result (GDD §4, from run 2): hold R2 in a fight and the sim finishes at once (same seed, same
+## result). Off on boss fights unless Assist is on (a stand-in for "a boss you meet for the first time").
+var _skip_hold: float = 0.0
+
+
+func can_skip() -> bool:
+	if not RunFlow.active() or RunFlow.run == null or state.opts.run_number < 2:
+		return false
+	return not state.is_boss_fight() or RunFlow.run.assisted()
+
+
+func _skip_to_result() -> void:
+	_skip_hold = 0.0
+	while not sim.is_over():
+		sim.step()
+	board.start_fight(sim)
+	_end_fight()
 
 
 ## Her cut-in (GDD §7, presentation only): her first cast each fight shows her face for 0.5 s (0.3 s at ×2).
@@ -885,7 +919,7 @@ func _stage_text() -> String:
 	if mode == Mode.FIGHT and sim != null:
 		t = "%ds · x%d" % [floori(float(sim.tick) / float(content.config.ticks_per_second)), speed]
 		if sim.tick >= content.config.overtime_tick:
-			t += " · +50% dmg"
+			t += " · Final rush: all hits +50%"
 	elif mode == Mode.PREP and settings.prep_timer > 0:
 		t = "Prep %ds" % ceili(_prep_left) if _prep_left > 0.0 else "Ready when you are"
 	elif mode == Mode.PREP:
@@ -1118,6 +1152,10 @@ func _fit_info() -> void:
 		_side.scroll_active = true
 		_side.custom_minimum_size = Vector2(258, room - 24.0)
 		_info_box.size = Vector2.ZERO
+
+
+func _banner_body_text() -> String:
+	return "%s %s" % [_banner_title.text, _banner_body.text]
 
 
 func _set_banner(title: String, body: String, hint: String) -> void:

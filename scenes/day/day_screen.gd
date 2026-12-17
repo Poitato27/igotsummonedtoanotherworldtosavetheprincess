@@ -198,7 +198,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		Stage.SHOP:
 			_shop_input(event)
 		Stage.RUN_END:
-			if event.is_action_pressed(InputActions.LOCK_SELL):
+			if event.is_action_pressed(InputActions.REROLL) and story_offer(run, RunFlow.profile):
+				RunFlow.profile.story_next = not RunFlow.profile.story_next
+				RunFlow.save_profile()
+				Audio.play("ui_toggle")
+				_refresh()
+			elif event.is_action_pressed(InputActions.LOCK_SELL):
 				_run_end_more = not _run_end_more
 				Audio.play("ui_toggle")
 				_refresh()
@@ -914,15 +919,23 @@ func _refresh_modal() -> void:
 			_modal_title.text = "Victory! Greywall stands." if run.won else "The castle fell"
 			_modal_body.text = run_end_more_text(run, RunFlow.profile) if _run_end_more else _run_end_text()
 			_modal_hint.text = "%s Back to the menu  ·  %s %s" % [a, _btn("Y", "F"), "Less" if _run_end_more else "More"]
+			if story_offer(run, RunFlow.profile):
+				_modal_hint.text += "  ·  %s %s" % [_btn("X", "R"), "Story help is on for the next run ✓" if RunFlow.profile.story_next else "Next run with Story help?"]
 	_modal.reset_size()
 	var sz: Vector2 = _modal.get_combined_minimum_size()
 	_modal.position = Vector2(640.0 - sz.x * 0.5, 380.0 - sz.y * 0.5)
 
 
+## "Next run with Story help?" (GDD §6): a lost run on runs 1-3 before your first win.
+static func story_offer(r: RunState, profile: Profile) -> bool:
+	return profile != null and not r.won and r.run_number <= 3 and profile.runs_won == 0 and not r.assisted()
+
+
 ## Run-end screen (GDD §6: max 5 rows).
 func _run_end_text() -> String:
 	var rows := PackedStringArray()
-	rows.append("[center][b]Nights survived %d/%d  ·  Fights won %d[/b][/center]" % [run.nights_survived, RunState.NIGHTS, run.fights_won])
+	var badge: String = run.run_badge()
+	rows.append("[center][b]Nights survived %d/%d  ·  Fights won %d%s[/b][/center]" % [run.nights_survived, RunState.NIGHTS, run.fights_won, "  ·  ◆ " + badge if badge != "" else ""])
 	rows.append("[center][color=#ffd76a]%s[/color][/center]" % points_row(run, RunFlow.last_points, RunFlow.last_free_units, RunFlow.profile))
 	var io: Vector2i = run.gold_in_out()
 	rows.append("[center]Gold in %d  ·  out %d[/center]" % [io.x, io.y])
