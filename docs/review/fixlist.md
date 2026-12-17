@@ -10,7 +10,7 @@ method), not yet a full build panel. Round 2 should be the first full build pane
 
 | ID | Area | Shot or screen | Problem | Done when | Status | Fixed in |
 |---|---|---|---|---|---|---|
-| R1-CODE-1 | CODE | settings_screens (all) | Shot scripts save to the real user folder: settings_screens swaps Reroll to F and keeps it, so later shots (and Jorn's own game, if run on his PC) show F for Reroll and a changed FPS cap. Night shots also write night logs into the real playtest folder. | must: shot runs never change the player's settings, saves or logs | fixed | shots.sh gives every script its own user folder (this PR) |
+| R1-CODE-1 | CODE | settings_screens (all) | Shot scripts save to the real user folder: settings_screens swaps Reroll to F and keeps it, so later shots (and Jorn's own game, if run on his PC) show F for Reroll and a changed FPS cap. Night shots also write night logs into the real playtest folder. | must: shot runs never change the player's settings, saves or logs | fixed | #41: shots.sh gives every script its own user folder |
 | R1-DAY-1 | DAY | day_screens/07_units_tab | The tip box at the bottom covers the last unit row (Ottilie Brand: her Hire button is hidden) at every size. | must: no row or button hidden behind a tip at deck, 1080 and 4k | open | |
 | R1-WORDS-1 | WORDS | day_screens/07_units_tab, day_screens/12_gallery | "Story coming soon" shows to the player for Wren, Kestrel and Astrid. | must: no placeholder text in a build Jorn plays (real text, or hide the line) | open | |
 | R1-WORDS-2 | WORDS | screens/07_fight_start, screens/08_fight_mid, screens/06_prep_board | Prep and fight say "Lose = −4 castle health". GDD §4 (Board) says prep shows "If you lose: up to −X". | must: the text matches the GDD | open | |
