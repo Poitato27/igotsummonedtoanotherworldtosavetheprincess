@@ -34,6 +34,8 @@ var _her_end_line: String = ""
 var _why: Dictionary = {}
 ## Run 1, night 1: the story intro shows before the night card.
 var _intro: bool = false
+## Runs 2-4, night 1: the "New this run" rows (writing/new_this_run.csv), shown before the night card.
+var _new_rows: PackedStringArray = PackedStringArray()
 var _leader_spoken: String = ""
 var state: NightState
 var prep: PrepBoard
@@ -149,7 +151,14 @@ func _new_night(o: NightOptions) -> void:
 		tutorial.begin(state)
 	mode = Mode.NIGHT_CARD
 	# The story intro (writing/story.csv) opens the very first night of run 1.
-	_intro = RunFlow.active() and RunFlow.run != null and RunFlow.run.run_number == 1 and state.night == 1 and state.input_log.is_empty() and PartnerLines.story("intro_1") != ""
+	_intro = false
+	_new_rows.clear()
+	if RunFlow.active() and RunFlow.run != null and state.night == 1 and state.input_log.is_empty():
+		_intro = RunFlow.run.run_number == 1 and PartnerLines.story("intro_1") != ""
+		# "New this run" card (GDD §6, D45): runs 2-4, max 2 new things.
+		for row: Dictionary in WritingTable.rows("new_this_run.csv"):
+			if int(row.get("run", 0)) == RunFlow.run.run_number and not RunFlow.run.veteran_start:
+				_new_rows.append("[b]%s[/b]: %s" % [row.get("thing", ""), row.get("text", "")])
 	_refresh_hud()
 
 
@@ -204,6 +213,7 @@ func _start_fight() -> void:
 	_tutor_check(true)
 	sim = CombatSim.new(s)
 	board.start_fight(sim)
+	_meet_boss()
 	_cut_in_done = false
 	mode = Mode.FIGHT
 	_tick_acc = 0.0
@@ -408,7 +418,22 @@ var _skip_hold: float = 0.0
 func can_skip() -> bool:
 	if not RunFlow.active() or RunFlow.run == null or state.opts.run_number < 2:
 		return false
-	return not state.is_boss_fight() or RunFlow.run.assisted()
+	return not (state.is_boss_fight() and _boss_first) or RunFlow.run.assisted()
+
+
+## A boss you meet for the first time: "Watch this one", no skip (GDD §4). Kept on the profile.
+var _boss_first: bool = false
+
+
+func _meet_boss() -> void:
+	_boss_first = false
+	if not state.is_boss_fight() or state.boss == null or RunFlow.profile == null:
+		return
+	var id: String = String(state.boss.id)
+	_boss_first = not RunFlow.profile.bosses_met.has(id)
+	if _boss_first:
+		RunFlow.profile.bosses_met.append(id)
+		RunFlow.save_profile()
 
 
 func _skip_to_result() -> void:
@@ -560,8 +585,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	match mode:
 		Mode.NIGHT_CARD:
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
-				if _intro:
-					_intro = false
+				if _intro or not _new_rows.is_empty():
+					if _intro:
+						_intro = false
+					else:
+						_new_rows.clear()
 					_refresh_hud()
 				else:
 					_enter_prep()
@@ -569,9 +597,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_prep_input(event)
 		Mode.FIGHT:
 			if event.is_action_pressed(InputActions.READY_SPEED) and _r2_released_in_fight:
-				# Tap R2: cycle the speed (x0.5 only when the setting starts there).
-				var cycle: Array[int] = [0, 1, 2] if settings.fight_speed == 0 else [1, 2]
-				speed = cycle[(cycle.find(speed) + 1) % cycle.size()]
+				# Tap R2: cycle the speed x1 -> x2 -> x0.5 (GDD §3).
+				speed = {1: 2, 2: 0, 0: 1}[speed]
 				_refresh_hud()
 		Mode.RESULT:
 			if event.is_action_pressed(InputActions.CONFIRM) or _is_click(event):
@@ -1167,6 +1194,8 @@ func _refresh_hud() -> void:
 				for i: int in range(1, 6):
 					story.append(PartnerLines.story("intro_%d" % i))
 				_set_banner("Greywall", "[center]%s[/center]" % "\n\n".join(story), "%s Go on" % _btn("A", "Space"))
+			elif not _new_rows.is_empty():
+				_set_banner("New this run", "[center]%s[/center]" % "\n\n".join(_new_rows), "%s Go on" % _btn("A", "Space"))
 			_side.text = _tonight_text()
 			_legend.text = _banner_hint.text
 		Mode.PREP:
@@ -1174,7 +1203,11 @@ func _refresh_hud() -> void:
 			_legend.text = _legend_text()
 		Mode.FIGHT:
 			_side.text = _fight_side_text()
-			_legend.text = "%s x2 speed   ·   %s Unit card   ·   %s Pause" % [_btn("R2", "C"), _btn("L3", "1"), _btn("Start", "Esc")]
+			_legend.text = "%s speed   ·   %s Unit card   ·   %s Pause" % [_btn("R2", "C"), _btn("L3", "1"), _btn("Start", "Esc")]
+			if can_skip():
+				_legend.text += "   ·   hold %s skip" % _btn("R2", "C")
+			elif state.is_boss_fight() and _boss_first:
+				_legend.text += "   ·   Watch this one"
 		Mode.RESULT:
 			var r: FightResult = state.last_result
 			var title: String = "Victory" if r.won() else ("Time ran out" if r.outcome == FightResult.Outcome.LOSS_TIME else "Defeat")

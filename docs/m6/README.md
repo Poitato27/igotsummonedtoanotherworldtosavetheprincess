@@ -103,3 +103,12 @@ Not built yet (they need art or effects that don't exist yet): high contrast, co
 shake and flash sliders, vibration, button icon sets, subtitle background.
 
 Also: An Old Friend is off (`enabled = false`; cut in v1.9), so 5 events are in play.
+
+## Part 5: New this run card, first-time bosses, speed cycle (17 Dec)
+
+- **New this run** (GDD §6, D45): on night 1 of runs 2-4, a card lists that run's new things from
+  `writing/new_this_run.csv` (max 2 per run) before the night card. Veteran starts skip it. The rows were
+  rewritten for v1.9: run 2 Level Up + Hire, run 3 events + her asks, run 4 Bounty + starting perks.
+- **First-time boss:** skip to result is off the first time you meet a boss, and the help line says
+  "Watch this one". `Profile.bosses_met` remembers each boss. Any Assist still allows the skip.
+- **Fight speed:** tapping R2 in a fight cycles x1 → x2 → x0.5.

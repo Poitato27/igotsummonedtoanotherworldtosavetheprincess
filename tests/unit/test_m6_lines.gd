@@ -166,3 +166,13 @@ func test_five_events_in_play() -> void:
 			on.append(e.id)
 	assert_eq(on.size(), 5, "5 events for 1.0 (An Old Friend is cut)")
 	assert_false(on.has(&"an_old_friend"))
+
+
+func test_new_this_run_card_rows() -> void:
+	var per_run: Dictionary = {}
+	for r: Dictionary in WritingTable.rows("new_this_run.csv"):
+		var n: int = int(r["run"])
+		per_run[n] = int(per_run.get(n, 0)) + 1
+	for n: int in [2, 3, 4]:
+		assert_true(per_run.has(n), "run %d has a New this run card" % n)
+		assert_lte(int(per_run.get(n, 0)), 2, "max 2 new things a run")
