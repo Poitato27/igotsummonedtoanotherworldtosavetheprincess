@@ -45,13 +45,12 @@ func _run() -> void:
 	menu.call("_fix_perk")
 	menu.call("_fix_difficulty")
 	await _shot("1_start_menu", 20)
+	# The Roll of Arms opens from the start menu, over its painted backdrop (as in the game).
+	(menu.get("_menu") as Control).visible = false
+	(menu.get("_unlocks") as UnlocksMenu).open()
+	await _shot("2_unlocks_page", 12)
 	menu.queue_free()
 	await process_frame
-	var u := UnlocksMenu.new()
-	root.add_child(u)
-	u.open()
-	await _shot("2_unlocks_page", 12)
-	u.queue_free()
 	# A lost run on night 3, then the run-end screen and its More.
 	var p: Profile = _profile()
 	p.tips_seen.append_array(PackedStringArray(["relics", "partner_perk"]))

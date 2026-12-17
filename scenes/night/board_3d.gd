@@ -17,6 +17,7 @@ var state: NightState
 var prep: PrepBoard
 var sim: CombatSim
 var in_fight: bool = false
+var _bench_slots: Node3D = null
 var camera: Camera3D
 ## Floating numbers and names, read by the overlay: {pos: Vector3, text, t, color, big}
 var floaters: Array[Dictionary] = []
@@ -292,8 +293,13 @@ func _build_painted_board() -> void:
 		_mesh(ring, mine if Hex.is_player_side(i) else theirs, hex_pos(i) + Vector3(0, 0.01, 0), null, false)
 	var sq := PackedVector2Array([Vector2(0.62, 0.62), Vector2(-0.62, 0.62), Vector2(-0.62, -0.62), Vector2(0.62, -0.62)])
 	var slot: ArrayMesh = _ring_mesh(sq, 0.05)
+	# Bench slots sit on the stone wall: fainter than the hexes, and hidden while a fight plays (fix list R1-FIGHT-1).
+	var faint: StandardMaterial3D = mine.duplicate()
+	faint.albedo_color = Color(0.94, 0.9, 0.83, 0.18)
+	_bench_slots = Node3D.new()
+	add_child(_bench_slots)
 	for s: int in NightState.EXTRA_SLOT:
-		_mesh(slot, mine, bench_pos(s) + Vector3(0, 0.01, 0), null, false)
+		_mesh(slot, faint, bench_pos(s) + Vector3(0, 0.01, 0), _bench_slots, false)
 
 
 func _build_board() -> void:
@@ -486,6 +492,8 @@ func start_fight(s: CombatSim) -> void:
 	clear_units()
 	sim = s
 	in_fight = true
+	if _bench_slots != null:
+		_bench_slots.visible = false
 	_victory_done = false
 	_update_cursor()
 	for u: CombatUnit in sim.units:
@@ -526,6 +534,8 @@ func add_bond_marks(gains: Dictionary) -> void:
 
 func end_fight() -> void:
 	in_fight = false
+	if _bench_slots != null:
+		_bench_slots.visible = true
 	sim = null
 	clear_units()
 

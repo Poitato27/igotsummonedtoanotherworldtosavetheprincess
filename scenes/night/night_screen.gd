@@ -691,7 +691,7 @@ func _press_twice(act: StringName) -> void:
 	_twice_action = act
 	_twice_left = float(settings.twice_ms) / 1000.0
 	if act == InputActions.LOCK_SELL and (prep.held != null or prep.unit_under_cursor() != null) and prep.zone != PrepBoard.Zone.SHOP:
-		_flash("Sell for %dg? Press Y again." % prep.sell_price())
+		_flash("Sell for ◉%d? Press Y again." % prep.sell_price())
 	elif act == InputActions.READY_SPEED:
 		_flash("Press R2 again to fight.")
 
@@ -709,7 +709,7 @@ func _sell() -> void:
 		if _sell_armed != u.uid or now - _sell_armed_ms > 3000:
 			_sell_armed = u.uid
 			_sell_armed_ms = now
-			_flash("Sell your %s★ %s for %dg? Sell again to do it." % [u.star, u.data.first_name(), prep.sell_price()])
+			_flash("Sell your %s★ %s for ◉%d? Sell again to do it." % [u.star, u.data.first_name(), prep.sell_price()])
 			return
 	_sell_armed = -1
 	_clock()
@@ -1034,7 +1034,7 @@ func _update_stage() -> void:
 	_castle_shield.queue_redraw()
 	var bounty_on: bool = mode == Mode.PREP and state.can_toggle_bounty()
 	_bounty.visible = bounty_on
-	_bounty.tooltip_text = "Harder big fight · win +%d gold and a relic" % state.cfg.gold_bounty_win
+	_bounty.tooltip_text = "Harder big fight · win +◉%d and a relic" % state.cfg.gold_bounty_win
 	_bounty.queue_redraw()
 	if not bounty_on and prep != null and prep.zone == PrepBoard.Zone.BOUNTY:
 		prep.zone = PrepBoard.Zone.BOARD
@@ -1214,11 +1214,11 @@ func _refresh_hud() -> void:
 			var body: String = ""
 			if not r.won():
 				body += "[center][color=#ff7a66]Castle −%d[/color][/center]\n" % state.last_castle_damage
-			body += "[center][color=#f2c14e]+%d gold[/color][/center]" % state.last_gold_gain
+			body += "[center][color=#f2c14e]+◉%d[/color][/center]" % state.last_gold_gain
 			var hint: String = "%s Continue" % _btn("A", "Space")
 			if state.retry > 0 and state.fight == state.fights and not state.is_over() and not r.won():
 				title = "The castle still stands"
-				body += "\n[center]+%d gold. Fight %s again after a new prep.[/center]" % [state.cfg.gold_final_retry, state.boss.display_name]
+				body += "\n[center]+◉%d. Fight %s again after a new prep.[/center]" % [state.cfg.gold_final_retry, state.boss.display_name]
 			if state.ask_done_fight == state.results.size() - 1 and state.ask_done_fight >= 0:
 				var done: String = AskRules.done_line(state.opts.ask, state.partner)
 				if done != "" and state.partner != null:
@@ -1250,7 +1250,7 @@ func _refresh_hud() -> void:
 				last = last and not retried
 				if not last and not relic:
 					if RunFlow.run.relic_gold_note:
-						lines2.append("\nNo new relic tonight · +%d gold" % RunFlow.run.dcfg.empty_relic_gold)
+						lines2.append("\nNo new relic tonight · +◉%d" % RunFlow.run.dcfg.empty_relic_gold)
 					lines2.append("\nRun saved. Good place to stop.")
 			if _her_end_line != "":
 				lines2.append("\n[color=#ff7099]%s[/color]" % _her_end_line)
@@ -1413,7 +1413,7 @@ func _night_card_text() -> String:
 		lines.append("Your partner: %s ♥%s" % [state.partner.display_name, "" if state.opts.perk_name == "" else " · " + state.opts.perk_name])
 		if state.opts.ask != 0:
 			lines.append(ask_line())
-	lines.append("Level %d · %d gold · %d fights" % [state.level(), state.gold, state.fights])
+	lines.append("Level %d · ◉%d · %d fights" % [state.level(), state.gold, state.fights])
 	return "\n".join(lines)
 
 
@@ -1425,7 +1425,7 @@ func _tonight_text() -> String:
 			if u.cost == c:
 				names.append(u.first_name())
 		if not names.is_empty():
-			lines.append("%dg: %s" % [c, ", ".join(names)])
+			lines.append("◉%d: %s" % [c, ", ".join(names)])
 	if state.night_effect != null:
 		lines.append("")
 		lines.append("[color=#9fe09f]▲ %s[/color]" % state.night_effect.buff_text)
@@ -1438,7 +1438,7 @@ func _tonight_text() -> String:
 
 
 func _prep_side_text() -> String:
-	var head: String = "Units %d/%d   ·   [color=#ff9a7a]Lose = −%d castle health[/color]" % [state.board.size(), state.board_limit(), state.stake()]
+	var head: String = "Units %d/%d   ·   [color=#ff9a7a]If you lose: up to −%d[/color]" % [state.board.size(), state.board_limit(), state.stake()]
 	var body: String = ""
 	match _panel:
 		1:
@@ -1450,16 +1450,16 @@ func _prep_side_text() -> String:
 			if u == null:
 				body = "[b]Next wave[/b]: %d enemies (%s)\n%s" % [state.wave().size(), state.enemy_type.display_name, state.enemy_type.rule_text]
 				if state.is_boss_fight():
-					body += "\n[color=#ffcc66]Boss fight: %s! Lose = 2 x night + enemies left (the boss counts 4).[/color]" % state.boss.display_name
+					body += "\n[color=#ffcc66]Boss fight: %s! If you lose: up to −%d.[/color]" % [state.boss.display_name, state.stake()]
 					for r: int in state.boss_rules():
 						body += "\n[color=#ffcc66]%s[/color]" % NightState.boss_rule_text(r)
 					for line: String in leader_lines(state):
 						body += "\n[color=#d9a0ff][b]Lord Malgrave:[/b] “%s”[/color]" % line
 					_speak_leader()
 				elif state.is_big_fight():
-					body += "\n[color=#ffcc66]Big fight: an elite (!) leads it. Lose = 2 x night + enemies left.[/color]"
+					body += "\n[color=#ffcc66]Big fight: an elite (!) leads it. If you lose: up to −%d.[/color]" % state.stake()
 				if state.bounty and state.is_big_fight():
-					body += "\n[color=#ffcc66]Bounty is on: +%d%% enemies, win +%d gold and an extra relic.[/color]" % [(state.cfg.bounty_budget_pm - 1000) / 10, state.cfg.gold_bounty_win]
+					body += "\n[color=#ffcc66]Bounty is on: +%d%% enemies, win +◉%d and an extra relic.[/color]" % [(state.cfg.bounty_budget_pm - 1000) / 10, state.cfg.gold_bounty_win]
 			else:
 				body = _unit_text(u)
 	return head + "\n\n" + body
@@ -1509,7 +1509,9 @@ func _unit_text(u: OwnedUnit) -> String:
 	if d.ability != null:
 		txt += "\n\n[b]%s[/b]: %s" % [d.ability.display_name, d.ability.text]
 	if prep.zone != PrepBoard.Zone.SHOP and not u.is_partner and u.paid > 0:
-		txt += "\n\nSells for %dg" % u.paid
+		txt += "\n\nSells for ◉%d" % u.paid
+	if prep.zone == PrepBoard.Zone.SHOP and prep.shop_cursor < state.shop_back.size() and state.shop_back[prep.shop_cursor]:
+		txt += "\n\n[color=#e8dcc0]Back: this unit fought on your field last night.[/color]"
 	if u.is_partner:
 		txt += "\n\nShe stays every night. Always 3-cost stats."
 	if RunFlow.active():
@@ -1588,13 +1590,13 @@ func _legend_text() -> String:
 	match prep.zone:
 		PrepBoard.Zone.SHOP:
 			if prep.held != null:
-				return "%s %s Sell (%dg)   ·   %s Put back   ·   %s" % [hold, _btn("Y", "F"), prep.sell_price(), _btn("B", "Backspace"), ready]
+				return "%s %s Sell (◉%d)   ·   %s Put back   ·   %s" % [hold, _btn("Y", "F"), prep.sell_price(), _btn("B", "Backspace"), ready]
 			return "%s Buy   ·   %s Reroll   ·   %s Lock   ·   %s" % [a, _btn("X", "R"), _btn("Y", "F"), ready]
 		PrepBoard.Zone.BOUNTY:
-			return "%s Bounty %s   ·   Harder big fight · win +%d gold and a relic · lose +%d castle damage   ·   %s" % [a, "off" if state.bounty else "on", state.cfg.gold_bounty_win, state.cfg.bounty_loss_damage, ready]
+			return "%s Bounty %s   ·   Harder big fight · win +◉%d and a relic · lose +%d castle damage   ·   %s" % [a, "off" if state.bounty else "on", state.cfg.gold_bounty_win, state.cfg.bounty_loss_damage, ready]
 		_:
 			if prep.held != null:
-				return "%s Place   ·   %s Put back   ·   %s %s Sell (%dg)   ·   %s" % [a, _btn("B", "Backspace"), hold, _btn("Y", "F"), prep.sell_price(), ready]
+				return "%s Place   ·   %s Put back   ·   %s %s Sell (◉%d)   ·   %s" % [a, _btn("B", "Backspace"), hold, _btn("Y", "F"), prep.sell_price(), ready]
 			return "%s Pick up   ·   %s %s Sell   ·   %s Reroll   ·   %s" % [a, hold, _btn("Y", "F"), _btn("X", "R"), ready]
 
 
@@ -1607,7 +1609,7 @@ func _fight_side_text() -> String:
 				mine += 1
 			else:
 				threat += u.threat
-	return "Your units: %d\nEnemies left: %d\nLose = −%d castle health if this ends now" % [mine, sim.units.filter(func(u: CombatUnit) -> bool: return u.alive and u.side == CombatUnit.Team.ENEMY).size(), maxi(1, CastleState.loss_damage(state.night, threat, state.is_big_fight(), state.cfg) - state.castle.damage_less)]
+	return "Your units: %d\nEnemies left: %d\nIf it ends now: −%d castle health" % [mine, sim.units.filter(func(u: CombatUnit) -> bool: return u.alive and u.side == CombatUnit.Team.ENEMY).size(), maxi(1, CastleState.loss_damage(state.night, threat, state.is_big_fight(), state.cfg) - state.castle.damage_less)]
 
 
 func _night_end_banner() -> String:
@@ -1615,7 +1617,7 @@ func _night_end_banner() -> String:
 		if RunFlow.active() and RunFlow.run != null and RunFlow.run.night_retried:
 			return "THE CASTLE FELL\n\nAssist: play this night again from its start."
 		return "THE CASTLE FELL"
-	return "NIGHT %d SURVIVED\n\nBench sold: +%dg" % [state.night, state.bench_sold]
+	return "NIGHT %d SURVIVED\n\nBench sold: +◉%d" % [state.night, state.bench_sold]
 
 
 func _night_end_text() -> String:

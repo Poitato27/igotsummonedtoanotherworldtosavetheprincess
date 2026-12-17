@@ -568,7 +568,7 @@ func _build_hud() -> void:
 	_ui.add_child(_msg_box)
 	_msg = Label.new()
 	_msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_msg.custom_minimum_size = Vector2(520, 0)
+	_msg.custom_minimum_size = Vector2(430, 0)
 	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_msg_box.add_child(_msg)
 
@@ -706,7 +706,7 @@ func _make_row(i: int, r: Dictionary) -> PanelContainer:
 		nrow.add_child(UiTheme.label(name, settings.ui_px(18), UiTheme.PINK if r["partner"] else UiTheme.PARCH, "bold"))
 		for t: TraitData in u.traits():
 			nrow.add_child(UiTheme.icon_rect("trait_" + String(t.id), 20))
-		nrow.add_child(UiTheme.label("%dg unit" % u.cost, settings.ui_px(14), UiTheme.cost_color(u.cost)))
+		nrow.add_child(UiTheme.label("◉%d unit" % u.cost, settings.ui_px(14), UiTheme.cost_color(u.cost)))
 		txt.add_child(nrow)
 		# Bond bar.
 		var brow := HBoxContainer.new()
@@ -730,12 +730,12 @@ func _make_row(i: int, r: Dictionary) -> PanelContainer:
 		txt.add_child(brow)
 		txt.add_child(UiTheme.label(str(r["tonight"]), settings.ui_px(14), UiTheme.GOOD if r["hang_ok"] or r["hire_ok"] else UiTheme.MUTED))
 		# Hire and Hang Out buttons.
-		var hire_txt: String = "Hire —" if int(r["hire_price"]) < 0 else ("Hired ✓" if int(r["hire_bought"]) > 0 else "Hire %dg" % int(r["hire_price"]))
+		var hire_txt: String = "Hire —" if int(r["hire_price"]) < 0 else ("Hired ✓" if int(r["hire_bought"]) > 0 else "Hire ◉%d" % int(r["hire_price"]))
 		var hb: Button = _small_button(hire_txt, func() -> void: cursor = i; _press_a(i))
 		hb.disabled = not r["hire_ok"]
 		hb.tooltip_text = str(r["hire_why"])
 		h.add_child(hb)
-		var gb: Button = _small_button("Hang Out ✓" if int(r["hang_bought"]) > 0 else "Hang Out %dg" % int(r["hang_price"]), func() -> void: cursor = i; _press_y(i))
+		var gb: Button = _small_button("Hang Out ✓" if int(r["hang_bought"]) > 0 else "Hang Out ◉%d" % int(r["hang_price"]), func() -> void: cursor = i; _press_y(i))
 		gb.disabled = not r["hang_ok"]
 		gb.tooltip_text = str(r["hang_why"])
 		h.add_child(gb)
@@ -787,7 +787,7 @@ func _refresh_card() -> void:
 	if str(d.get("effect_buff", "")) != "":
 		lines.append("[color=#7fdc7a]▲ %s[/color]" % d["effect_buff"])
 	lines.append("Enemies: [b]%s[/b]" % d["enemies"])
-	lines.append("Start level %d  ·  night pay +%dg" % [day.night_options().start_level, day.night_options().night_pay])
+	lines.append("Start level %d  ·  night pay +◉%d" % [day.night_options().start_level, day.night_options().night_pay])
 	if run.night > 1:
 		lines.append("Last night: lost %d castle health · Castle: [b]%s[/b]" % [int(d["last_night"]), d["castle_state"]])
 	var ask: int = day.night_options().ask
@@ -826,7 +826,7 @@ func _refresh_start() -> void:
 	var o: NightOptions = day.night_options()
 	_start_btn.text = "Start Night  (hold %s)" % _btn("R2", "C")
 	_start_btn.disabled = day.event_pending()
-	_start_info.text = "Carry %dg → tonight +%d pay" % [day.gold_now(), o.night_pay]
+	_start_info.text = "Carry ◉%d → tonight +◉%d pay" % [day.gold_now(), o.night_pay]
 
 
 func _event_options() -> int:
@@ -878,7 +878,7 @@ func _refresh_modal() -> void:
 			var names := PackedStringArray()
 			for id: StringName in run.relics:
 				names.append(run.day_content.relic(id).display_name)
-			var gold_note: String = "No new relic tonight · +%d gold\n\n" % run.dcfg.empty_relic_gold if run.relic_gold_note else ""
+			var gold_note: String = "No new relic tonight · +◉%d\n\n" % run.dcfg.empty_relic_gold if run.relic_gold_note else ""
 			_modal_body.text = "[center]%sGood place to stop.\n\nRelics: %s[/center]" % [gold_note, ", ".join(names)]
 			_modal_hint.text = "%s Next Day  ·  %s Quit to Menu" % [a, _btn("B", "Backspace")]
 		Stage.DAWN:
@@ -1077,13 +1077,19 @@ static func points_row(_r: RunState, pts: int, _free_units: Array[StringName], p
 
 # ================================================================ messages and tips
 
+## Messages and tips sit over the hub painting, above the Start Night panel, so they never cover a shop row.
+func _place_msg() -> void:
+	var sz: Vector2 = _msg_box.get_combined_minimum_size()
+	_msg_box.position = Vector2(1030.0 - sz.x * 0.5, 660.0 - sz.y)
+
+
 func _flash(text: String) -> void:
 	if text == "":
 		return
 	_msg.text = text
 	_msg_box.visible = true
 	_msg_box.reset_size()
-	_msg_box.position = Vector2(394.0 - _msg_box.get_combined_minimum_size().x * 0.5, 690)
+	_place_msg()
 	_message_left = 2.5
 
 
@@ -1110,7 +1116,7 @@ func _say_hang_out(u: UnitData, is_partner: bool) -> void:
 	if _msg_box.visible and _message_left > 0.0:
 		_msg.text = line + "\n" + _msg.text
 		_msg_box.reset_size()
-		_msg_box.position = Vector2(394.0 - _msg_box.get_combined_minimum_size().x * 0.5, 690)
+		_place_msg()
 		_message_left = maxf(_message_left, ReadingTime.seconds(_msg.text, 2.5, settings.line_time()))
 	else:
 		_flash(line)

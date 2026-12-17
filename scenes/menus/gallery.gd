@@ -108,8 +108,6 @@ func _show_unit(u: UnitData) -> void:
 				"Shown on the board and in chats. The new outfit art comes later; until then it shows other colors.")
 		else:
 			_menu.add_button("Outfit · Step 2 outfit locked", func() -> void: pass, "Reach Step 2 with %s to unlock a second outfit." % u.first_name())
-	if u.is_romance() and u.romance_no >= dcfg.late_romance_from:
-		_menu.add_button("Hearts · Story coming soon", func() -> void: pass, "Bond keeps saving up to 100.")
 	_menu.row = 0
 	_menu._build_rows()
 	_menu.visible = true
