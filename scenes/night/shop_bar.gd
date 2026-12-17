@@ -135,10 +135,10 @@ func refresh() -> void:
 	_units_lbl.text = "Units %d/%d" % [state.board.size(), state.board_limit()]
 	_units_lbl.add_theme_color_override("font_color", UiTheme.GOOD if state.board.size() < state.board_limit() else UiTheme.MUTED)
 	var can_level: bool = state.can_level_up()
-	_level_btn.text = "Level Up · %dg %s" % [state.level_up_price(), hints["level"]] if state.level() < state.cfg.max_level else "Max level"
+	_level_btn.text = "Level Up · ◉%d %s" % [state.level_up_price(), hints["level"]] if state.level() < state.cfg.max_level else "Max level"
 	_level_btn.disabled = not can_level
 	var free: bool = state.free_rerolls > 0
-	_reroll_btn.text = "Reroll · %s" % ["free" if free else "%dg" % state.reroll_price()]
+	_reroll_btn.text = "Reroll · %s" % ["free" if free else "◉%d" % state.reroll_price()]
 	_reroll_btn.disabled = not free and state.gold < state.cfg.reroll_price
 	_lock_btn.text = "Locked" if state.shop_locked else "Lock"
 	_lock_btn.icon = UiTheme.icon_sized("lock" if state.shop_locked else "unlock", 24)

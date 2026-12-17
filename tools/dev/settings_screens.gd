@@ -49,6 +49,11 @@ func _run() -> void:
 	await _shot("15_run1_first_tip", 12)
 	night.queue_free()
 	await process_frame
+	# Settings, Controls and Tips open over the start menu's painted backdrop (as in the game).
+	var start: Control = (load("res://scenes/menus/start_menu.tscn") as PackedScene).instantiate()
+	root.add_child(start)
+	await process_frame
+	(start.get("_menu") as Control).visible = false
 	var s := SettingsMenu.new()
 	root.add_child(s)
 	s.row = s.rows.size() - 6
@@ -73,6 +78,7 @@ func _run() -> void:
 	t.redraw()
 	await _shot("20_tips_page", 12)
 	t.queue_free()
+	start.queue_free()
 	# Day 3 dawn with Isolde at Heart 4: the partner perk pick.
 	var p := Profile.new()
 	p.runs_started = 3

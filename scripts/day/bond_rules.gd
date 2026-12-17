@@ -1,6 +1,6 @@
 ## Bond bars (GDD §7). Normal units: 20 points, steps at 10 and 20. Romance options: 100 points,
 ## hearts every 20. Romance options #6-#8 are normal units until M6b: steps at 10 and 20, then they keep
-## saving up to 100 ("Story coming soon"). Max 40 bond per unit per run, from all sources.
+## saving up to 100 (no hearts shown yet). Max 40 bond per unit per run, from all sources.
 class_name BondRules
 extends RefCounted
 
@@ -26,14 +26,12 @@ static func bar_full(cfg: DayConfig, u: UnitData, points: int) -> bool:
 	return points >= bar_size(cfg, u)
 
 
-## Short bar text: "12/20", "45/100 ♥2", "34/100 · Story coming soon".
+## Short bar text: "12/20", "45/100 ♥2", "34/100" (#6-#8 before their hearts: no placeholder text).
 static func bar_text(cfg: DayConfig, u: UnitData, points: int) -> String:
 	var size: int = bar_size(cfg, u)
 	var t: String = "%d/%d" % [mini(points, size), size]
 	if uses_hearts(cfg, u):
 		t += " ♥%d" % stage(cfg, u, points)
-	elif u.is_romance():
-		t += " · Story coming soon"
 	return t
 
 

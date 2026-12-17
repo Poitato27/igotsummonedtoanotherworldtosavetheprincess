@@ -665,7 +665,7 @@ func _event_words(e: DayEventData) -> Dictionary:
 	if e.price > 0:
 		var a: String = str(w.get("option_a", ""))
 		var colon: int = a.find(":")
-		w["option_a"] = "Pay %d gold%s" % [e.price, a.substr(colon) if colon >= 0 else ""]
+		w["option_a"] = "Pay ◉%d%s" % [e.price, a.substr(colon) if colon >= 0 else ""]
 	for k: Variant in w:
 		var t: String = str(w[k])
 		for f2: String in fill:
