@@ -10,6 +10,9 @@ extends RefCounted
 
 const FILE: String = "chats.csv"
 const MAX_STEP_CHATS_AT_DAWN: int = 2
+const SCENES: String = "scenes.csv"
+## About this many words on one page of a heart scene.
+const PAGE_WORDS: int = 90
 
 
 static func key(u: UnitData, cfg: DayConfig, stage: int) -> String:
@@ -59,7 +62,7 @@ static func dawn_queue(run: RunState, seen: PackedStringArray) -> PackedStringAr
 
 ## The chat as the screen shows it: name, stage note, text, the 2 replies and answers, and the scene line.
 ## The adult placeholder is never shown in the base game (it is for the content pack, M8).
-static func view(chat_key: String, content: ContentSet) -> Dictionary:
+static func view(chat_key: String, content: ContentSet, mem: Dictionary = {}) -> Dictionary:
 	var r: Dictionary = row(chat_key)
 	if r.is_empty():
 		return {}
@@ -72,6 +75,10 @@ static func view(chat_key: String, content: ContentSet) -> Dictionary:
 			note = text.substr(1, close - 1)
 			text = text.substr(close + 1).strip_edges()
 	var stage: String = str(r.get("stage", ""))
+	if stage == "heart4" and u != null:
+		var h4: String = heart4_sentence(u.id, mem)
+		if h4 != "":
+			text = h4 + " " + text
 	var title: String = ("Heart %s" % stage.trim_prefix("heart")) if stage.begins_with("heart") else ("Step %s" % stage.trim_prefix("step"))
 	return {
 		"key": chat_key, "unit": u, "name": u.display_name if u != null else "", "title": title,
@@ -79,7 +86,129 @@ static func view(chat_key: String, content: ContentSet) -> Dictionary:
 		"replies": [str(r.get("reply_a", "")), str(r.get("reply_b", ""))],
 		"answers": [str(r.get("answer_a", "")), str(r.get("answer_b", ""))],
 		"scene": str(r.get("scene_sfw", "")),
+		"pages": scene_pages(chat_key, mem),
 	}
+
+
+## The unit a chat belongs to.
+static func unit_of(chat_key: String) -> StringName:
+	return StringName(str(row(chat_key).get("unit", "")))
+
+
+## What she remembers about you: the profile's heart memory plus this run's (when she is your partner).
+## {"asks": {template: n}, "worries": {night_effect: n}, "h2": 0/1 or -1}.
+static func memory(unit: StringName, profile: Profile, run: RunState = null) -> Dictionary:
+	var asks: Dictionary = {}
+	var worries: Dictionary = {}
+	var h2: int = -1
+	if profile != null:
+		var m: Dictionary = profile.heart_memory.get(String(unit), {})
+		asks = (m.get("asks", {}) as Dictionary).duplicate()
+		worries = (m.get("worries", {}) as Dictionary).duplicate()
+		h2 = int(m.get("h2", -1))
+	if run != null and run.partner == unit:
+		for a: int in run.ask_log:
+			asks[str(a)] = int(asks.get(str(a), 0)) + 1
+		for w: String in run.worry_log:
+			worries[w] = int(worries.get(w, 0)) + 1
+	return {"asks": asks, "worries": worries, "h2": h2}
+
+
+## Her Heart 4 sentence: names the ask you did most with her (ties: lower template), else her general line.
+static func heart4_sentence(unit: StringName, mem: Dictionary) -> String:
+	var asks: Dictionary = mem.get("asks", {})
+	var best: int = 0
+	var n: int = 0
+	for t: int in range(1, 7):
+		var c: int = int(asks.get(str(t), 0))
+		if c > n:
+			n = c
+			best = t
+	if best > 0:
+		var a: Dictionary = {}
+		for r: Dictionary in WritingTable.rows("asks.csv"):
+			if str(r.get("unit", "")) == String(unit) and int(r.get("template", 0)) == best:
+				a = r
+				break
+		var line: String = str(WritingTable.find("heart_lines.csv", "key", "%s_h4_ask" % unit).get("text", ""))
+		if not a.is_empty() and line != "":
+			return line.replace("{ask}", str(a.get("short", "")))
+	return str(WritingTable.find("heart_lines.csv", "key", "%s_h4_general" % unit).get("text", ""))
+
+
+## The worry her Heart 4 scene resolves: the one you heard most with her; none or a tie: her main worry.
+static func heart4_worry(unit: StringName, mem: Dictionary) -> String:
+	var worries: Dictionary = mem.get("worries", {})
+	var main: String = ""
+	var order := PackedStringArray()
+	for r: Dictionary in WritingTable.rows("quiet_word.csv"):
+		if str(r.get("unit", "")) != String(unit):
+			continue
+		order.append(str(r.get("night_effect", "")))
+		if str(r.get("main", "")) == "yes":
+			main = str(r.get("night_effect", ""))
+	var best: String = ""
+	var n: int = 0
+	var tie: bool = false
+	for k: String in order:
+		var c: int = int(worries.get(k, 0))
+		if c > n:
+			n = c
+			best = k
+			tie = false
+		elif c > 0 and c == n:
+			tie = true
+	if best == "" or tie:
+		best = main if main != "" else (order[0] if not order.is_empty() else "")
+	return best
+
+
+## The heart scene's text with the placeholders filled in ("" if this chat has no scene).
+static func scene_text(chat_key: String, mem: Dictionary = {}) -> String:
+	if not chat_key.begins_with("chat_"):
+		return ""
+	var r: Dictionary = WritingTable.find(SCENES, "key", "scene_" + chat_key.trim_prefix("chat_"))
+	if r.is_empty():
+		return ""
+	var unit: String = str(r.get("unit", ""))
+	var text: String = str(r.get("text", ""))
+	if text.contains("{worry_passage}"):
+		var w: String = heart4_worry(StringName(unit), mem)
+		text = text.replace("{worry_passage}", str(WritingTable.find("heart4_worry.csv", "key", "h4w_%s_%s" % [unit, w]).get("text", "")))
+	if text.contains("{recall}"):
+		var which: String = "b" if int(mem.get("h2", -1)) == 1 else "a"
+		text = text.replace("{recall}", str(WritingTable.find("heart_lines.csv", "key", "%s_h5_recall_%s" % [unit, which]).get("text", "")))
+	return text
+
+
+## The scene as pages for the talk scene (stage notes start a new page; about PAGE_WORDS words a page).
+## The `[ADULT SCENE: ...]` mark is never shown: the content pack's text takes its place when it is on.
+static func scene_pages(chat_key: String, mem: Dictionary = {}, adult: String = "") -> PackedStringArray:
+	var pages := PackedStringArray()
+	var text: String = scene_text(chat_key, mem)
+	if text == "":
+		return pages
+	var cur := PackedStringArray()
+	var words: int = 0
+	for para: String in text.split("\n\n", false):
+		var p: String = para.strip_edges()
+		if p == "":
+			continue
+		if p.begins_with("[ADULT SCENE"):
+			if adult == "":
+				continue
+			p = adult
+		var note: bool = p.begins_with("[") and p.ends_with("]") and not p.begins_with("[Fade")
+		var w: int = p.split(" ", false).size()
+		if not cur.is_empty() and (note or words + w > PAGE_WORDS):
+			pages.append("\n\n".join(cur))
+			cur = PackedStringArray()
+			words = 0
+		cur.append(p)
+		words += w
+	if not cur.is_empty():
+		pages.append("\n\n".join(cur))
+	return pages
 
 
 ## What it takes to open a stage, for locked Gallery entries.

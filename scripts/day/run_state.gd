@@ -65,6 +65,10 @@ var always_strong: bool = true
 ## Her asks this run (AskRules.Ask, in order) and how many were done.
 var asks_used: Array[int] = []
 var asks_done: int = 0
+## Ask templates done this run (with your partner) and the Night Effects of the worries she told you
+## (A Quiet Word). Added to the profile's heart memory when the run ends (her Heart 4 lines and scene).
+var ask_log: Array[int] = []
+var worry_log: PackedStringArray = PackedStringArray()
 ## Castle Works turned off at run start ("Castle Works: Off"): a win gets the "Bare" mark.
 var bare: bool = false
 ## Last night's final field (no partner): 2 come back in the next night's first shop.
@@ -696,6 +700,7 @@ func finish_night(ns: NightState) -> void:
 		asks_used.append(ns.opts.ask)
 		if ns.ask_done_fight >= 0:
 			asks_done += 1
+			ask_log.append(ns.opts.ask)
 			add_bond(content.unit_by_id(partner), AskRules.BOND, where)
 	night_opts = {}
 	if ns.castle.is_fallen():
@@ -819,6 +824,16 @@ func arm_backups(profile: Profile) -> void:
 
 
 ## The profile after this run so far: bond totals (a lost run keeps them too).
+## The run is over: her asks done and the worries she told go to the profile's heart memory.
+func fold_memory(profile: Profile) -> void:
+	for a: int in ask_log:
+		profile.remember(partner, "asks", str(a))
+	for w: String in worry_log:
+		profile.remember(partner, "worries", w)
+	ask_log.clear()
+	worry_log.clear()
+
+
 func write_bonds(profile: Profile) -> void:
 	for id: StringName in bond_run:
 		profile.bonds[id] = bond_total(id)
@@ -870,7 +885,7 @@ func to_dict() -> Dictionary:
 		"fights_won": fights_won, "nights_survived": nights_survived, "castle_lost_last_night": castle_lost_last_night,
 		"bosses_beaten": bosses_beaten,
 		"extra_relic_picks": extra_relic_picks, "comrade_trait": String(comrade_trait), "war_drums_trait": String(war_drums_trait),
-		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units), "bare": bare, "asks_used": asks_used, "always_strong": always_strong, "formation": Array(formation), "asks_done": asks_done,
+		"relics_passed": _sa(relics_passed), "relic_gold_note": relic_gold_note, "crest_trait": String(crest_trait), "back_units": Array(back_units), "bare": bare, "asks_used": asks_used, "always_strong": always_strong, "formation": Array(formation), "asks_done": asks_done, "ask_log": ask_log, "worry_log": Array(worry_log),
 		"assist_castle": assist_castle, "assist_enemy_pm": assist_enemy_pm, "assist_retry": assist_retry,
 		"assist_retries_used": assist_retries_used, "dawn_save": dawn_save, "night_retried": night_retried,
 		"won": won, "night_opts": night_opts, "dawn_state": dawn_state, "closed": Array(closed), "difficulty": difficulty, "easy": easy,
@@ -932,6 +947,10 @@ static func from_dict(p_content: ContentSet, p_day: DayContent, d: Dictionary) -
 	for a: Variant in d.get("asks_used", []):
 		r.asks_used.append(int(a))
 	r.asks_done = int(d.get("asks_done", 0))
+	r.ask_log.clear()
+	for a: Variant in d.get("ask_log", []):
+		r.ask_log.append(int(a))
+	r.worry_log = PackedStringArray(d.get("worry_log", []))
 	r.always_strong = bool(d.get("always_strong", true))
 	r.formation = PackedStringArray(d.get("formation", []))
 	r.assist_castle = int(d.get("assist_castle", 0))

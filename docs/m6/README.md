@@ -50,3 +50,23 @@ are written. None are baked yet. Baking runs on the voice PC (`tools/voice/bake.
 - **Sims and unlocks:** before the "6 traits a night" fix (#19), all 10 unlockable units open made B2 with
   Maren win only 7.5% of 200 runs (40.5% with the run-3 set). The perk and partner checks here use a run-3
   profile (`unlocks=0`).
+
+## Part 2: heart scenes and what she remembers (17 Dec)
+
+![A heart scene page](img/heart_scene_page.jpg)
+
+- **Heart scenes play in the game.** After a heart chat (reply, her answer), her full scene from
+  `writing/scenes.csv` plays in pages next to her painting (the stand-in for her talk puppet). A or a click
+  turns the page, B skips. A stage note like `[The gate, past midnight.]` starts a new page and shows in
+  italics. All 40 scenes (8 heroines × 5 hearts) are in; the Gallery plays them again.
+- **The `[ADULT SCENE: ...]` mark never shows.** With the content pack on, the pack's text takes its place
+  (key `scene_<unit>_heart<N>`, or the old chat key).
+- **She remembers** (`Profile.heart_memory`, plus this run while she is your partner):
+  - your reply in her Heart 2 chat → her Heart 5 scene recalls it (`{recall}`, reply A or B);
+  - the asks you did with her → her Heart 4 chat starts with the sentence that names the ask you did most
+    (ties: lower template), else her general sentence;
+  - the worries she told you (A Quiet Word) → her Heart 4 scene's `{worry_passage}` is the worry you heard
+    most (none or a tie: her main worry).
+- The run keeps `ask_log` and `worry_log`; they go to the profile when the run ends (also when a saved run is
+  quit). Tests: `tests/unit/test_m6_hearts.gd`.
+- Fix: the chat's dark backdrop had 0 size on the day screen; it now covers the screen.
