@@ -185,3 +185,27 @@ def mouth_track(x: Any, sr: int) -> str:
     db, w = frames_db(x, sr, 1 / MOUTH_FPS)
     top = np.percentile(db, 95)
     return "".join("1" if d > top - 18 else "0" for d in db)
+
+
+# ---------------------------------------------------------------- liveliness (Jorn 2026-12-17: voices must not sound flat)
+
+def pitch_stats(x: Any, sr: int) -> dict[str, float]:
+    """Melody of a take: pitch range (10th-90th percentile, semitones), pitch SD (semitones) and median pitch (Hz).
+    A flat, robotic take has a small range; a take far above or below the voice's own pitch sounds like someone else.
+    Needs librosa (pyin)."""
+    import numpy as np
+    import librosa
+    y = tidy(np.asarray(x, dtype=np.float64), sr).astype(np.float32)
+    f0, voiced, _ = librosa.pyin(y, fmin=70, fmax=500, sr=sr, frame_length=1024)
+    f0 = f0[voiced & ~np.isnan(f0)]
+    if len(f0) < 5:
+        return {"range_st": 0.0, "sd_st": 0.0, "f0": 0.0}
+    st = 12 * np.log2(f0 / np.median(f0))
+    return {"range_st": round(float(np.percentile(st, 90) - np.percentile(st, 10)), 2),
+            "sd_st": round(float(np.std(st)), 2), "f0": round(float(np.median(f0)), 1)}
+
+
+def shift_st(f0: float, ref_f0: float) -> float:
+    """Semitones between two median pitches."""
+    import math
+    return 0.0 if f0 <= 0 or ref_f0 <= 0 else 12 * math.log2(f0 / ref_f0)
