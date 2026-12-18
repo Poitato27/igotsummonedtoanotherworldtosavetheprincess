@@ -42,7 +42,7 @@ func set_traits(list: Array[Dictionary]) -> void:
 		return
 	var shown: int = 0
 	for e: Dictionary in list:
-		if shown >= 7:
+		if shown >= 6:
 			break
 		shown += 1
 		_rows.add_child(_row(e["trait"], int(e["count"]), int(e["tier"])))

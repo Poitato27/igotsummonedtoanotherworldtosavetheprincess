@@ -11,7 +11,7 @@ func _ready() -> void:
 	root.theme = Period.theme()
 	add_child(root)
 	var dim := ColorRect.new()
-	dim.color = Color(0.04, 0.03, 0.02, 0.62)
+	dim.color = Color(0.04, 0.03, 0.02, 0.74)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(dim)
 	var h := HBoxContainer.new()

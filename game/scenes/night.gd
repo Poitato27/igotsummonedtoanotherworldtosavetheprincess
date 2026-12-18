@@ -41,7 +41,7 @@ func _ready() -> void:
 	_build_top()
 	_traits = TraitsScroll.new()
 	_traits.position = Vector2(26, 140)
-	_traits.size = Vector2(300, 560)
+	_traits.size = Vector2(300, 440)
 	add_child(_traits)
 	_sheet = UnitSheet.new()
 	_sheet.config = Game.content.config
