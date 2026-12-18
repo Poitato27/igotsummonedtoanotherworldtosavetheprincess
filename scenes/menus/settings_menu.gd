@@ -16,7 +16,7 @@ var _controls: ControlsMenu
 func _ready() -> void:
 	_s = Settings.current()
 	title = "SETTINGS"
-	footer = "◀ ▶ change · B back · saved at once"
+	footer = "◀ ▶ change · {B} back · saved at once"
 	var pct: PackedStringArray = PackedStringArray()
 	for v: int in range(0, 101, 10):
 		pct.append("%d" % v)

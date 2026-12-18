@@ -328,6 +328,7 @@ func _write_playtest_log() -> void:
 # ================================================================ frame
 
 func _process(delta: float) -> void:
+	UiTheme.center_ui(_ui)
 	_layout_left()
 	if _message_left > 0.0:
 		_message_left -= delta
@@ -561,6 +562,7 @@ func _auto_pause() -> void:
 # ================================================================ input
 
 func _unhandled_input(event: InputEvent) -> void:
+	KeyBindings.note_device(event)
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		_last_was_pad = true
 	elif event is InputEventKey or event is InputEventMouseButton:
@@ -815,15 +817,18 @@ func _build_pause() -> void:
 func _build_hud() -> void:
 	_hud = CanvasLayer.new()
 	add_child(_hud)
+	# The overlay draws over board points in screen space, so it spans the whole screen.
+	_overlay = BoardOverlay.new()
+	_overlay.board = board
+	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hud.add_child(_overlay)
 	_ui = Control.new()
-	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ui.size = Vector2(1280, 800)
 	_hud.add_child(_ui)
 	_portraits = PortraitCache.new()
 	add_child(_portraits)
-	_overlay = BoardOverlay.new()
-	_overlay.board = board
-	_ui.add_child(_overlay)
 
 	# Castle health (top left): the life bar.
 	var castle := PanelContainer.new()
@@ -1090,7 +1095,7 @@ func _draw_castle_shield() -> void:
 	var nf: Font = UiTheme.font("number")
 	_castle_shield.draw_string(nf, o + Vector2(0, 68), str(hp), HORIZONTAL_ALIGNMENT_CENTER, w, 40, UiTheme.PARCH)
 	var st: String = CastleState.STATE_NAMES[CastleState.state_of(hp, mx)].to_upper()
-	_castle_shield.draw_string(UiTheme.font("tag"), o + Vector2(0, 86), "CASTLE" if st == "STRONG" else st, HORIZONTAL_ALIGNMENT_CENTER, w, 13, UiTheme.PARCH)
+	_castle_shield.draw_string(UiTheme.font("tag"), o + Vector2(0, 86), "CASTLE" if st == "STRONG" else st, HORIZONTAL_ALIGNMENT_CENTER, w, 16, UiTheme.PARCH)
 
 
 func _draw_pips() -> void:
@@ -1149,24 +1154,22 @@ func _draw_traits() -> void:
 		var n: int = counts.get(t.id, 0)
 		var on: bool = t.tier_for(n) >= 0
 		var box := Rect2(Vector2(0, y), Vector2(42, row_h - 6))
-		_traits_ctrl.draw_style_box(UiTheme.panel_box(Color(0.32, 0.24, 0.1) if on else Color(0.16, 0.14, 0.13), UiTheme.GOLD if on else Color(0.35, 0.32, 0.3), 2, 6, 0), box)
+		_traits_ctrl.draw_style_box(UiTheme.panel_box(UiTheme.PARCH if on else Color(0.16, 0.14, 0.13), UiTheme.INK if on else Color(0.35, 0.32, 0.3), 2, 6, 0), box)
 		var ic: Texture2D = UiTheme.trait_icon(t.id)
 		if ic != null:
-			_traits_ctrl.draw_texture_rect(ic, Rect2(box.position + Vector2(5, (box.size.y - 32) * 0.5), Vector2(32, 32)), false, Color(1, 1, 1, 1.0 if on else 0.55))
+			_traits_ctrl.draw_texture_rect(ic, Rect2(box.position + Vector2(5, (box.size.y - 32) * 0.5), Vector2(32, 32)), false, UiTheme.INK if on else Color(1, 1, 1, 0.55))
 		_traits_ctrl.draw_string(f, Vector2(52, y + px), t.display_name, HORIZONTAL_ALIGNMENT_LEFT, 176, px, UiTheme.PARCH if on else UiTheme.MUTED)
 		var x: float = 52.0
 		var ty: float = y + float(px) * 2.0 + 2.0
-		var cnt: String = str(n)
-		_traits_ctrl.draw_string(f, Vector2(x, ty), cnt, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiTheme.GOLD if on else UiTheme.PARCH)
-		x += f.get_string_size(cnt, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 8.0
-		for k: int in t.tiers.size():
-			var step_s: String = str(t.tiers[k])
-			var reached: bool = n >= t.tiers[k]
-			_traits_ctrl.draw_string(body, Vector2(x, ty), step_s, HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2, UiTheme.GOLD if reached else UiTheme.MUTED)
-			x += body.get_string_size(step_s, HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2).x + 4.0
-			if k < t.tiers.size() - 1:
-				_traits_ctrl.draw_string(body, Vector2(x, ty), "›", HORIZONTAL_ALIGNMENT_LEFT, -1, px - 2, UiTheme.MUTED)
-				x += 10.0
+		# "2 / 4": units now / next step (GDD §4). After the last step: "6 / 6".
+		var next_step: int = t.tiers[t.tiers.size() - 1] if not t.tiers.is_empty() else n
+		for st: int in t.tiers:
+			if st > n:
+				next_step = st
+				break
+		var cnt: String = "%d / %d" % [n, next_step]
+		_traits_ctrl.draw_string(f, Vector2(x, ty), cnt, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiTheme.PARCH if on else UiTheme.MUTED)
+		x += f.get_string_size(cnt, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 4.0
 		var mark: String = ""
 		if state.night_effect != null and state.night_effect.buff_trait == t.id:
 			mark = "▲"
@@ -1187,7 +1190,7 @@ func _refresh_hud() -> void:
 	_traits_ctrl.queue_redraw()
 	var in_prep: bool = mode == Mode.PREP
 	_shop.visible = in_prep or mode == Mode.NIGHT_CARD or mode == Mode.MIDNIGHT
-	_shop.hints = {"level": "(%s)" % _btn("L2", "Z"), "reroll": "(%s)" % _btn("X", "R"), "lock": "(%s)" % _btn("Y", "F")}
+	_shop.hints = {"level": "(%s)" % _btn("L2", "F"), "reroll": "(%s)" % _btn("X", "R"), "lock": "(%s)" % _btn("Y", "E")}
 	_shop.refresh()
 	var banner: bool = mode in [Mode.NIGHT_CARD, Mode.RESULT, Mode.MIDNIGHT, Mode.NIGHT_END]
 	_banner_box.visible = banner and not _tutor_covers_banner()
@@ -1210,7 +1213,7 @@ func _refresh_hud() -> void:
 			_legend.text = _legend_text()
 		Mode.FIGHT:
 			_side.text = _fight_side_text()
-			_legend.text = "%s speed   ·   %s Unit card   ·   %s Pause" % [_btn("R2", "C"), _btn("L3", "1"), _btn("Start", "Esc")]
+			_legend.text = "%s speed   ·   %s Look at a unit   ·   %s Pause" % [_btn("R2", "C"), _btn("L3", "1"), _btn("Start", "Esc")]
 			if can_skip():
 				_legend.text += "   ·   hold %s skip" % _btn("R2", "C")
 			elif state.is_boss_fight() and _boss_first:
@@ -1248,7 +1251,7 @@ func _refresh_hud() -> void:
 			_legend.text = _banner_hint.text
 		Mode.NIGHT_END:
 			var lines2: PackedStringArray = _night_end_banner().split("\n")
-			var hint: String = "%s Play this night again (new seed)   ·   %s Menu" % [_btn("A", "Space"), _btn("B", "Backspace")]
+			var hint: String = "%s Play this night again   ·   %s Menu" % [_btn("A", "Space"), _btn("B", "Backspace")]
 			if RunFlow.active():
 				var last: bool = state.castle.is_fallen() or state.night >= RunState.NIGHTS
 				var relic: bool = not RunFlow.run.relic_choices.is_empty()
@@ -1419,7 +1422,7 @@ func _tutorial_blocks(action: String) -> bool:
 	if not blocked and action == "confirm" and step.point.begins_with("card") and prep.zone == PrepBoard.Zone.SHOP and prep.held == null:
 		blocked = prep.shop_cursor != int(step.point.substr(4))
 	if blocked:
-		_flash("Follow the guide at the top first." if step.wait != "next" else "Press %s to go on with the guide." % _btn("A", "Space"))
+		_flash("Follow the guide on the left first." if step.wait != "next" else "Press %s to go on with the guide." % _btn("A", "Space"))
 	return blocked
 
 
@@ -1619,14 +1622,14 @@ func _legend_text() -> String:
 	match prep.zone:
 		PrepBoard.Zone.SHOP:
 			if prep.held != null:
-				return "%s %s Sell (◉%d)   ·   %s Put back   ·   %s" % [hold, _btn("Y", "F"), prep.sell_price(), _btn("B", "Backspace"), ready]
+				return "%s %s Sell (◉%d)   ·   %s Put back   ·   %s" % [hold, _btn("Ysell", "S"), prep.sell_price(), _btn("B", "Backspace"), ready]
 			return "%s Buy   ·   %s Reroll   ·   %s Lock   ·   %s" % [a, _btn("X", "R"), _btn("Y", "F"), ready]
 		PrepBoard.Zone.BOUNTY:
 			return "%s Bounty %s   ·   Harder big fight · win +◉%d and a relic · lose +%d castle damage   ·   %s" % [a, "off" if state.bounty else "on", state.cfg.gold_bounty_win, state.cfg.bounty_loss_damage, ready]
 		_:
 			if prep.held != null:
-				return "%s Place   ·   %s Put back   ·   %s %s Sell (◉%d)   ·   %s" % [a, _btn("B", "Backspace"), hold, _btn("Y", "F"), prep.sell_price(), ready]
-			return "%s Pick up   ·   %s %s Sell   ·   %s Reroll   ·   %s" % [a, hold, _btn("Y", "F"), _btn("X", "R"), ready]
+				return "%s Place   ·   %s Put back   ·   %s %s Sell (◉%d)   ·   %s" % [a, _btn("B", "Backspace"), hold, _btn("Ysell", "S"), prep.sell_price(), ready]
+			return "%s Pick up   ·   %s %s Sell   ·   %s Reroll   ·   %s" % [a, hold, _btn("Ysell", "S"), _btn("X", "R"), ready]
 
 
 func _fight_side_text() -> String:

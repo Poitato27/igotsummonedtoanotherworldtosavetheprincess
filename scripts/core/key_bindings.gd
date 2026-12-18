@@ -50,9 +50,11 @@ const DEFAULT_PAD_LABEL: Dictionary[String, StringName] = {
 }
 
 ## The default keyboard names, used only if an action somehow has no key.
+## GDD §4 keyboard map: Enter = A, Backspace = B, R = Reroll, E = Lock (hold S = Sell), Q / W = L1 / R1,
+## F = Level Up, Space = R2, Tab = traits, C = Shop chance, Esc = pause.
 const DEFAULT_KEY_LABEL: Dictionary[String, String] = {
-	"A": "Space", "B": "Backspace", "X": "R", "Y": "F", "L1": "Q", "R1": "E", "L2": "Z", "R2": "C",
-	"View": "V", "Start": "Escape", "L3": "1", "R3": "2",
+	"A": "Enter", "B": "Backspace", "X": "R", "Y": "E", "L1": "Q", "R1": "W", "L2": "F", "R2": "Space",
+	"View": "Tab", "Start": "Escape", "L3": "1", "R3": "C",
 }
 
 ## Xbox names by JoyButton index (the button icons setting comes later).
@@ -62,7 +64,17 @@ const PAD_BUTTONS: PackedStringArray = ["A", "B", "X", "Y", "View", "Guide", "St
 ## Left stick axes belong to the cursor stick and can't be bound to a button action.
 const STICK_AXES: Array[int] = [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]
 
-static var _defaults: Dictionary = {}   # action -> Array[InputEvent] from project.godot
+static var _defaults: Dictionary = {}
+## True when the last input came from a controller (screens set it); prompts show that device's names.
+static var pad_in_use: bool = false
+
+
+## Notes which device the player is using from any input event.
+static func note_device(event: InputEvent) -> void:
+	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		pad_in_use = true
+	elif event is InputEventKey or event is InputEventMouseButton:
+		pad_in_use = false   # action -> Array[InputEvent] from project.godot
 
 
 ## Remembers the project.godot map once, before any change.
@@ -121,6 +133,16 @@ static func label(e: InputEvent) -> String:
 ## The text for a button in HUD legends: the default controller name ("A") or key ("Space") turned
 ## into whatever the player bound that action to.
 static func shown(pad: String, key: String, use_pad: bool) -> String:
+	# "Ysell": the sell button. On keyboard Lock and Sell have their own keys (E, hold S): the last key
+	# bound to the action is the sell key.
+	if pad == "Ysell":
+		if use_pad:
+			return shown("Y", key, true)
+		var last: InputEvent = null
+		for e: InputEvent in InputMap.action_get_events(InputActions.LOCK_SELL):
+			if e is InputEventKey:
+				last = e
+		return label(last) if last != null else key
 	var action: StringName = DEFAULT_PAD_LABEL.get(pad, &"")
 	if action == &"":
 		return pad if use_pad else key

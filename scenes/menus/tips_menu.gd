@@ -6,7 +6,7 @@ extends MenuList
 
 func _ready() -> void:
 	title = "TIPS"
-	footer = "▲ ▼ pick · B back"
+	footer = "▲ ▼ pick · {B} back"
 	for r: Dictionary in WritingTable.rows("tips.csv"):
 		var id: String = String(r.get("id", ""))
 		if id == "":

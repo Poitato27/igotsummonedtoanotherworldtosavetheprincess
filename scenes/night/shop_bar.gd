@@ -61,7 +61,7 @@ func _ready() -> void:
 	_level_lbl = UiTheme.label("", 16, UiTheme.PARCH, "tag")
 	_level_lbl.position = Vector2(124, 10)
 	add_child(_level_lbl)
-	_units_lbl = UiTheme.label("", 15, UiTheme.MUTED)
+	_units_lbl = UiTheme.label("", 16, UiTheme.MUTED)
 	_units_lbl.position = Vector2(124, 30)
 	add_child(_units_lbl)
 	# Income under the purse (GDD §4): what the next fight pays.
@@ -93,7 +93,7 @@ func _ready() -> void:
 	_lock_btn.position = Vector2(1066, 62)
 	_lock_btn.custom_minimum_size = Vector2(112, 40)
 	_lock_btn.size = Vector2(112, 40)
-	_free_lbl = UiTheme.label("", 14, UiTheme.GOOD)
+	_free_lbl = UiTheme.label("", 16, UiTheme.GOOD)
 	_free_lbl.position = Vector2(1068, 106)
 	add_child(_free_lbl)
 	_seal = Control.new()
@@ -208,7 +208,7 @@ func _draw_seal() -> void:
 	var tag := Rect2(c + Vector2(-tw * 0.5, 30), Vector2(tw, 18))
 	_seal.draw_rect(tag, UiTheme.PARCH)
 	_seal.draw_rect(tag, UiTheme.INK, false, 1.5)
-	_seal.draw_string(tf, tag.position + Vector2(5, 14), seal_hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, UiTheme.INK)
+	_seal.draw_string(tf, tag.position + Vector2(5, 14), seal_hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UiTheme.INK)
 
 
 func card_rect(slot: int) -> Rect2:
@@ -302,7 +302,7 @@ func _draw_card(c: Control, s: int) -> void:
 		var own: int = state.owned_count(u.id, 1)
 		if own > 0:
 			c.draw_style_box(UiTheme.panel_box(UiTheme.GREEN, UiTheme.INK, 2, 0, 0), Rect2(Vector2(CARD.x - 44, CARD.y - 64), Vector2(38, 22)))
-			c.draw_string(small, Vector2(CARD.x - 40, CARD.y - 47), "%d / 3" % own, HORIZONTAL_ALIGNMENT_LEFT, 34, 14, UiTheme.PARCH)
+			c.draw_string(small, Vector2(CARD.x - 40, CARD.y - 47), "%d / 3" % own, HORIZONTAL_ALIGNMENT_LEFT, 40, 16, UiTheme.PARCH)
 		if good_pick_glow and state.is_good_pick(s):
 			var a: float = 0.6 + 0.4 * sin(_pulse * 4.0)
 			c.draw_style_box(_outline(Color(1.0, 0.92, 0.5, a), 3), r.grow(-1))

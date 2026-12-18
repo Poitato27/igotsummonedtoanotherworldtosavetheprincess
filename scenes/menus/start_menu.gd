@@ -47,7 +47,7 @@ func _ready() -> void:
 	_menu.close_on_back = false
 	_menu.dim_alpha = 0.55
 	_menu.title = "I Got Summoned to Another World to Save the Princess"
-	_menu.footer = "▲ ▼ pick · ◀ ▶ change · A confirm · mouse works too"
+	_menu.footer = "▲ ▼ pick · ◀ ▶ change · {A} confirm · mouse works too"
 	_menu.add_button("Tutorial (start here)", _tutorial, "A guided first night: buying, traits, fighting, combining, Level Up and more.")
 	if RunFlow.has_save():
 		_menu.add_button("Continue the run", _continue_run, "Back to where you stopped: the day shop or the next prep.")
