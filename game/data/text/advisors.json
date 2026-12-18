@@ -1,0 +1,13 @@
+{
+ "intro": "Your advisor stands with you on the wall every morning. She gives you a tip about the night ahead, and you can spend the evening with her in one click. She doesn't change the fights, so pick whoever you'd like to get to know.",
+ "heroines": {
+  "isolde": "Isolde gives straight orders and expects you to follow them. Pick her for clear, honest advice from someone who never leaves her post.",
+  "maren": "Maren has read every book in the castle and has an opinion on all of them. Pick her for sharp advice and an even sharper tongue.",
+  "greta": "Greta counts every coin twice. Pick her for plain talk about gold from a tough captain who's softer than she lets on.",
+  "elodie": "Elodie worries about everyone's health, and yours most of all. Pick her for calm advice and someone who'll make sure you eat.",
+  "sera": "Sera hates losing and loves an audience. Pick her if you want big plans, bigger talk and someone cheering you on.",
+  "wren": "Wren doesn't say much, but she knows every stone of the gate. Pick her for quiet, careful advice from someone who'd never leave your side.",
+  "kes": "Kes knows the woods better than anyone and hates being stuck behind walls. Pick her for scouting news, a lot of teasing and fresh air.",
+  "astrid": "Astrid is a duchess and acts like one, at first. Pick her for cool, proud advice, and see how long it takes her to warm up to you."
+ }
+}
