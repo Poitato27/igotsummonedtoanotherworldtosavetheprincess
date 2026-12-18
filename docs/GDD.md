@@ -409,8 +409,9 @@ look is in section 9.
 
 ### Buildings
 
-Every building is **permanent**. Its level 1 is free when it opens, and higher levels cost Renown between
-runs. During a run, gold is spent only on units, on Keep upgrades and on buys inside your buildings. There's
+Every building is **permanent**. You build it once with Renown between runs and keep it forever. Only the
+Keep and the three tutorial buildings (Barracks, Bank, Training Field) are free. Every other building costs
+Renown to build, and higher levels cost Renown too. During a run, gold is spent only on units, on Keep upgrades and on buys inside your buildings. There's
 no limit on how many buys you make in a day; gold is the limit.
 
 There are two kinds of buy:
@@ -429,7 +430,7 @@ which to pick.
 
 ### The 11 buildings
 
-| Building | Opens | Always does | Buy | Kind | Price (gold) | Rest or limit |
+| Building | How you get it | Always does | Buy | Kind | Price (gold) | Rest or limit |
 |---|---|---|---|---|---|---|
 | **Keep** | start | Upgrade Keep (section 4). Castle level 3: Hire shows 4 units. | **Hire:** pick 1 of 3 units from the costs you've opened (one is always a copy of a unit you own); it joins your bench now | run | unit cost + 4, then +2 each hire | 1 a night |
 | **Barracks** | build tutorial | A free guard joins your bench at the start of each night: L1 a random 1-cost, L2 a copy of a unit you own (1-2 cost), L3 pick 1 of 3. From night 5 on, or with a full bench, the L1 guard gives 2 gold instead. | **Muster:** units of one trait show up 50% more often in the shop | run | 8 / 12 / 16 | 3 a run |
@@ -438,18 +439,18 @@ which to pick.
 | | | | **Loan** (L3): +15 gold now, pay back 20 at the next dawn | night | free | rests 2; not on night 10 |
 | **Training Field** | build tutorial | | **Drill** (Camp order): +6 / 8 / 10% attack tonight | night | 8 | Camp order |
 | | | | **Train recruit** (L2): one 1-star unit becomes 2-star | run | 4 × unit cost + 6, then +3 each time | 1 a night |
-| **Walls** | after run 1 | +5 castle health per level | **Repair:** +5 castle health | now | 6, then +2 each time | none |
+| **Walls** | castle level 1, 20 Renown | +5 castle health per level | **Repair:** +5 castle health | now | 6, then +2 each time | none |
 | | | | **Boiling oil** (L2): enemies have 8% less health tonight | night | 10 | rests 3 |
-| **Great Hall** | after run 1 | L2: one free Hang Out a day. L3: a Hall dinner scene once a run. | **Hang Out:** spend the evening with a unit (+bond) | day | 3, then 5 | once per unit a day |
+| **Great Hall** | castle level 1, 20 Renown | L2: one free Hang Out a day. L3: a Hall dinner scene once a run. | **Hang Out:** spend the evening with a unit (+bond) | day | 3, then 5 | once per unit a day |
 | | | | **Champion** (L2): one heroine gets +15% stats for the run and +1 bond each night she fights | run | 15 | once a run |
-| **Kitchens** | castle level 2 | | **Feast** (Camp order): +6 / 8 / 10% health tonight | night | 8 | Camp order |
-| **Armory** | castle level 2 | | **Shield wall** (Camp order): front row +6 / 9 / 12 armor tonight | night | 8 | Camp order |
+| **Kitchens** | castle level 2, 30 Renown | | **Feast** (Camp order): +6 / 8 / 10% health tonight | night | 8 | Camp order |
+| **Armory** | castle level 2, 30 Renown | | **Shield wall** (Camp order): front row +6 / 9 / 12 armor tonight | night | 8 | Camp order |
 | | | | **Banner** (L2): one unit gains a trait you pick, for the run | run | 20 / 30 | 2 a run |
-| **Watchtower** | castle level 2 | Shows enemy types and night modifiers 2 nights ahead (L2: 4 nights, L3: the whole run) | **Spy:** see tonight's first wave before you place units | night | 4 | rests 1 |
-| **Chapel** | castle level 2 | | **Blessing:** a boon for the run (L1 random, L2 pick 1 of 2, L3 pick 1 of 3) | run | 10 / 20 / 30 | rising |
+| **Watchtower** | castle level 2, 30 Renown | Shows enemy types and night modifiers 2 nights ahead (L2: 4 nights, L3: the whole run) | **Spy:** see tonight's first wave before you place units | night | 4 | rests 1 |
+| **Chapel** | castle level 2, 30 Renown | | **Blessing:** a boon for the run (L1 random, L2 pick 1 of 2, L3 pick 1 of 3) | run | 10 / 20 / 30 | rising |
 | | | | **Holy water** (L2): every unit starts with a shield of 8% of its max health tonight | night | 8 | rests 3 |
-| **War Room** | castle level 3 | | **Battle plan:** +1 team size tonight | night | 15 | rests 3 |
-| **Gatehouse** | castle level 3 | | **Open the gate:** better 4- and 5-cost odds in tonight's shops (+4 / +2 points, taken from 1-cost) | night | 10 | rests 2 |
+| **War Room** | castle level 3, 50 Renown | | **Battle plan:** +1 team size tonight | night | 15 | rests 3 |
+| **Gatehouse** | castle level 3, 40 Renown | | **Open the gate:** better 4- and 5-cost odds in tonight's shops (+4 / +2 points, taken from 1-cost) | night | 10 | rests 2 |
 | | | | **Trader:** 3 free rerolls tonight | night | 4 | rests 1 |
 
 Without scouting, the run map still shows which nights are hard and which have a boss. The Watchtower turns
@@ -466,13 +467,14 @@ health once". A boon never repeats in the same run.
 
 | Castle level | Renown | Also needs | Opens |
 |---|---|---|---|
-| 1 | free | build tutorial | Keep, Barracks, Bank, Training Field (Walls and Great Hall after run 1) |
-| 2 | 60 | reach night 4 once, or play 4 runs | Kitchens, Armory, Watchtower, Chapel; +1 bench slot |
-| 3 | 150 | reach night 7 once, or play 8 runs | War Room, Gatehouse; Hire shows 4 units |
+| 1 | free | build tutorial | Keep, Barracks, Bank and Training Field for free; Walls and Great Hall can be built |
+| 2 | 60 | reach night 4 once, or play 4 runs | Kitchens, Armory, Watchtower and Chapel can be built; +1 bench slot |
+| 3 | 150 | reach night 7 once, or play 8 runs | War Room and Gatehouse can be built; Hire shows 4 units |
 | 4 | 250 | win a run on Normal | difficulty levels 2-5 |
 
-Building levels 2 and 3 cost 40-60 and 90-130 Renown (Great Hall 30 / 70, Gatehouse 70 / 150, War Room
-90 / 180). The full castle costs about 2,340 Renown and fills up around run 20. If that feels slow in
+Building a new building costs 20-50 Renown (the table above). Levels 2 and 3 cost 40-60 and 90-130 Renown
+(Great Hall 30 / 70, Gatehouse 70 / 150, War Room 90 / 180). The full castle costs about 2,540 Renown and fills
+up around run 21. If that feels slow in
 playtests, we lower level 3 prices by 20% first.
 
 ### Difficulty
@@ -505,10 +507,10 @@ bond, and it's for players who mainly want the heroines' stories.
 3. **The castle grounds.** You see a bare keep and empty ground.
 4. **Build tutorial.** You build the Barracks, the Bank and the Training Field for free. The Barracks gives
    the free guard, the Bank teaches run buys (Savings), and the Training Field teaches night buys and rest
-   (Drill). The tutorial pays 40 Renown, enough for one level 2.
+   (Drill). The tutorial pays 40 Renown, enough to build the Walls and the Great Hall, or one level 2.
 5. **Run 1, the real game.** About four buys are open, and each shows one short tip the first time it matters.
-6. **After that,** each visit to the castle opens one new thing: the Walls and the Great Hall after run 1, then
-   the castle level 2 buildings.
+6. **After that,** each visit to the castle adds one new thing you can build or upgrade: the Walls and the
+   Great Hall first, then the castle level 2 buildings.
 
 **Tips** show one at a time on the real screen. The thing they're about is lit, the rest dims, and one
 friendly sentence explains it: "Drag a unit onto the board to put it in the fight." Every tip goes to a Tips
