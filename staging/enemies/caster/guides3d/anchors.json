@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_l",
+ "look": "a grown man dark mage with a pale thin face, a short black beard and a deep black hood, wearing long black and dark red robes with silver trim and a red sash",
+ "back_look": "the back of a deep black hood, long black and dark red robes with silver trim",
+ "pronoun": "he",
+ "has_prop": false,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    366,
+    305
+   ],
+   "hand_r": [
+    205,
+    381
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_charge": {
+   "head": [
+    236,
+    193
+   ],
+   "hand_l": [
+    273,
+    106
+   ],
+   "hand_r": [
+    210,
+    379
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_mid": {
+   "head": [
+    258,
+    212
+   ],
+   "hand_l": [
+    375,
+    154
+   ],
+   "hand_r": [
+    217,
+    386
+   ],
+   "foot_l": [
+    286,
+    423
+   ],
+   "foot_r": [
+    224,
+    412
+   ]
+  },
+  "front_release": {
+   "head": [
+    288,
+    232
+   ],
+   "hand_l": [
+    408,
+    291
+   ],
+   "hand_r": [
+    219,
+    388
+   ],
+   "foot_l": [
+    300,
+    435
+   ],
+   "foot_r": [
+    212,
+    396
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    374,
+    214
+   ],
+   "hand_r": [
+    199,
+    312
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    199,
+    236
+   ],
+   "hand_r": [
+    354,
+    320
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_charge": {
+   "head": [
+    241,
+    237
+   ],
+   "hand_l": [
+    169,
+    196
+   ],
+   "hand_r": [
+    359,
+    306
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_mid": {
+   "head": [
+    257,
+    208
+   ],
+   "hand_l": [
+    94,
+    209
+   ],
+   "hand_r": [
+    353,
+    312
+   ],
+   "foot_l": [
+    246,
+    398
+   ],
+   "foot_r": [
+    264,
+    443
+   ]
+  },
+  "back_release": {
+   "head": [
+    261,
+    185
+   ],
+   "hand_l": [
+    210,
+    154
+   ],
+   "hand_r": [
+    348,
+    318
+   ],
+   "foot_l": [
+    256,
+    377
+   ],
+   "foot_r": [
+    256,
+    454
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    176,
+    164
+   ],
+   "hand_r": [
+    375,
+    232
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  }
+ }
+}

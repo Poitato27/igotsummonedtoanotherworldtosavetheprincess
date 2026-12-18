@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "a lean grown man hunter with a dark green hood and a black scarf over his face, wearing a dark green and grey cloak, leather armour, belts with a quiver, dark trousers and soft boots, holding a black longbow",
+ "back_look": "the back of a dark green hood, a dark green and grey cloak, a quiver of arrows on his back",
+ "pronoun": "he",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    346,
+    307
+   ],
+   "hand_r": [
+    192,
+    378
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_raise": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    356,
+    354
+   ],
+   "hand_r": [
+    162,
+    375
+   ],
+   "foot_l": [
+    278,
+    415
+   ],
+   "foot_r": [
+    230,
+    419
+   ]
+  },
+  "front_draw": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    308,
+    341
+   ],
+   "hand_r": [
+    115,
+    331
+   ],
+   "foot_l": [
+    284,
+    422
+   ],
+   "foot_r": [
+    223,
+    411
+   ]
+  },
+  "front_release": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    308,
+    339
+   ],
+   "hand_r": [
+    92,
+    289
+   ],
+   "foot_l": [
+    284,
+    422
+   ],
+   "foot_r": [
+    223,
+    411
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    380,
+    214
+   ],
+   "hand_r": [
+    199,
+    315
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    187,
+    279
+   ],
+   "hand_r": [
+    349,
+    341
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_raise": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    271,
+    207
+   ],
+   "hand_r": [
+    373,
+    346
+   ],
+   "foot_l": [
+    240,
+    408
+   ],
+   "foot_r": [
+    269,
+    437
+   ]
+  },
+  "back_draw": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    342,
+    165
+   ],
+   "hand_r": [
+    398,
+    331
+   ],
+   "foot_l": [
+    245,
+    400
+   ],
+   "foot_r": [
+    264,
+    443
+   ]
+  },
+  "back_release": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    343,
+    161
+   ],
+   "hand_r": [
+    345,
+    385
+   ],
+   "foot_l": [
+    245,
+    400
+   ],
+   "foot_r": [
+    264,
+    443
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    175,
+    159
+   ],
+   "hand_r": [
+    380,
+    229
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  }
+ }
+}
