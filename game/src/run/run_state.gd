@@ -64,6 +64,10 @@ var last_guard_gold: int = 0
 ## day she last had a Hang Out (once per unit a day).
 var bond_run: Dictionary = {}
 var hangout_day: Dictionary = {}
+## Boons you have (ids, BoonSet), for the rest of the run.
+var boons: Array[StringName] = []
+## True after beating the night 5 boss until you pick a boon.
+var boon_pending: bool = false
 
 var _types: Array[EnemyTypeData] = []
 var _mods: Array[Array] = []
@@ -442,3 +446,152 @@ func all_units() -> Array[OwnedUnit]:
 		if o != null:
 			out.append(o)
 	return out
+
+
+# ---------------------------------------------------------------- boons
+
+const BOON_PICKS: int = 3
+
+
+func boon_list() -> Array[BoonData]:
+	var out: Array[BoonData] = []
+	var all: BoonSet = BoonSet.default()
+	for id: StringName in boons:
+		var b: BoonData = all.by_id(id)
+		if b != null:
+			out.append(b)
+	return out
+
+
+## The boons offered after the night 5 boss: 3 you don't have yet, same seed = same 3.
+func boon_choices(count: int = BOON_PICKS, retry: int = 0) -> Array[BoonData]:
+	var left: Array[BoonData] = []
+	for b: BoonData in BoonSet.default().boons:
+		if not boons.has(b.id):
+			left.append(b)
+	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.BOONS, 5, 5, retry + boons.size() * 10)
+	var out: Array[BoonData] = []
+	while out.size() < count and not left.is_empty():
+		out.append(left.pop_at(rng.bounded(left.size())))
+	return out
+
+
+## Takes a boon for the rest of the run. Gold and castle boons pay out right away.
+func add_boon(id: StringName) -> bool:
+	var b: BoonData = BoonSet.default().by_id(id)
+	if b == null or boons.has(id):
+		return false
+	boons.append(id)
+	boon_pending = false
+	gold += b.gold_now
+	castle_max += b.castle_max
+	castle_health = mini(castle_max, castle_health + b.castle_max)
+	changed.emit()
+	return true
+
+
+# ---------------------------------------------------------------- save / load (GDD section 10)
+
+## Everything a loaded run needs to carry on exactly where it was. The night map (enemy types,
+## modifiers, the night 5 boss) is rolled again from the seed, so it isn't saved.
+func to_dict() -> Dictionary:
+	var b: Dictionary = {}
+	for h: int in board:
+		b[str(h)] = _unit_out(board[h])
+	var bn: Array = []
+	for o: OwnedUnit in bench:
+		bn.append(_unit_out(o))
+	var left: Dictionary = {}
+	for id: StringName in pool.left:
+		left[String(id)] = pool.left[id]
+	var bo: Array = []
+	for id: StringName in boons:
+		bo.append(String(id))
+	return {
+		"seed": str(run_seed), "advisor": String(advisor), "story_mode": story_mode,
+		"night": night, "gold": gold, "castle_health": castle_health, "castle_max": castle_max,
+		"keep_tier": keep_tier, "ledger": ledger.duplicate(), "board": b, "bench": bn, "pool": left,
+		"fights_won": fights_won, "fights_played": fights_played, "won": _won, "lost": _lost,
+		"has_interest": has_interest, "drill_tonight": drill_tonight, "camp_ready_night": camp_ready_night,
+		"repairs_bought": repairs_bought, "last_guard": _unit_out(last_guard), "last_guard_gold": last_guard_gold,
+		"boons": bo, "boon_pending": boon_pending,
+		"bond_run": _ids_out(bond_run), "hangout_day": _ids_out(hangout_day),
+		"night_state": night_state.to_dict() if night_state != null else null,
+	}
+
+
+static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
+	var r := RunState.new(p_content, int(String(d.get("seed", "0"))), StringName(String(d.get("advisor", "isolde"))), bool(d.get("story_mode", false)))
+	r.night = int(d.get("night", 1))
+	r.gold = int(d.get("gold", 0))
+	r.castle_health = int(d.get("castle_health", r.castle_health))
+	r.castle_max = int(d.get("castle_max", r.castle_max))
+	r.keep_tier = int(d.get("keep_tier", 1))
+	r.ledger = {}
+	var lg: Dictionary = d.get("ledger", {})
+	for k: Variant in lg:
+		r.ledger[String(k)] = int(lg[k])
+	r.board = {}
+	var b: Dictionary = d.get("board", {})
+	for k: Variant in b:
+		var o: OwnedUnit = r._unit_in(b[k])
+		if o != null:
+			r.board[int(str(k))] = o
+	var bn: Array = d.get("bench", [])
+	for i: int in mini(bn.size(), r.bench.size()):
+		r.bench[i] = r._unit_in(bn[i])
+	var left: Dictionary = d.get("pool", {})
+	for k: Variant in left:
+		r.pool.left[StringName(str(k))] = int(left[k])
+	r.fights_won = int(d.get("fights_won", 0))
+	r.fights_played = int(d.get("fights_played", 0))
+	r._won = bool(d.get("won", false))
+	r._lost = bool(d.get("lost", false))
+	r.has_interest = bool(d.get("has_interest", false))
+	r.drill_tonight = bool(d.get("drill_tonight", false))
+	r.camp_ready_night = int(d.get("camp_ready_night", 1))
+	r.repairs_bought = int(d.get("repairs_bought", 0))
+	r.last_guard = r._unit_in(d.get("last_guard", null))
+	r.last_guard_gold = int(d.get("last_guard_gold", 0))
+	r.boons = []
+	for id: Variant in d.get("boons", []):
+		r.boons.append(StringName(str(id)))
+	r.boon_pending = bool(d.get("boon_pending", false))
+	r.bond_run = _ids_in(d.get("bond_run", {}))
+	r.hangout_day = _ids_in(d.get("hangout_day", {}))
+	var ns: Variant = d.get("night_state", null)
+	r.night_state = null
+	if ns is Dictionary and not bool(ns.get("over", false)):
+		r.night_state = NightState.from_dict(r, ns)
+	return r
+
+
+## Unit id -> int, for JSON and back.
+static func _ids_out(src: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	for k: Variant in src:
+		out[String(k)] = int(src[k])
+	return out
+
+
+static func _ids_in(src: Variant) -> Dictionary:
+	var out: Dictionary = {}
+	if src is Dictionary:
+		for k: Variant in src:
+			out[StringName(str(k))] = int(src[k])
+	return out
+
+
+static func _unit_out(o: OwnedUnit) -> Variant:
+	if o == null:
+		return null
+	return {"id": String(o.data.id), "star": o.star, "paid": o.paid}
+
+
+func _unit_in(v: Variant) -> OwnedUnit:
+	if not (v is Dictionary):
+		return null
+	var u: UnitData = content.unit_by_id(StringName(str(v.get("id", ""))))
+	if u == null:
+		return null
+	return OwnedUnit.new(u, int(v.get("star", 1)), int(v.get("paid", 0)))

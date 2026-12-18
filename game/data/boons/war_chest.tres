@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"war_chest"
+display_name = "War Chest"
+text = "Get 15 gold right now."
+glyph = "G"
+color = Color(0.7216, 0.5255, 0.1686, 1)
+gold_now = 15

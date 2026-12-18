@@ -216,3 +216,11 @@ func test_bond_line_on_the_result_banner() -> void:
 	assert_not_null(c)
 	assert_eq(c.get_child_count(), 2, "the bond line and one heart line")
 	c.free()
+
+
+func test_run_save_keeps_bond_count_and_hang_outs() -> void:
+	Bond.hang_out(p, run, &"kes")
+	var back: RunState = RunState.from_dict(Game.content, JSON.parse_string(JSON.stringify(run.to_dict())))
+	assert_eq(int(back.bond_run.get(&"kes", 0)), 6)
+	assert_true(Bond.done_today(back, &"kes"))
+	assert_eq(Bond.price(p, back), Bond.PRICE_MORE)

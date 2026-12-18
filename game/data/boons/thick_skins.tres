@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"thick_skins"
+display_name = "Thick Skins"
+text = "Your 1-cost units get 15% more health."
+glyph = "T"
+color = Color(0.3529, 0.4196, 0.1804, 1)
+who = 1
+stat = 1
+stat_pm = 150

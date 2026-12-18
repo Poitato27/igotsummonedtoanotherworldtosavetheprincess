@@ -11,7 +11,8 @@ The design is [`docs/GDD.md`](../docs/GDD.md); the build order is its section 14
 | `src/run/` | A run: `RunState` (gold, castle, Keep, board and bench, day buys), the shop pool, `RunBot`. |
 | `src/night/` | A night: `NightState` (prep, shop, fights, gold, why line), `WaveBuilder`, night modifiers. |
 | `src/hangout/` | Bond and hearts (`Bond`), the Hang Out screen (`Hangout.open(id)`, `scenes/hangout.tscn`), the evening player and short evenings. |
-| `data/` | The content as `.tres` files: 20 units, 7 traits, `config/fight.tres`, and `content.tres` (the list of everything), `enemies/` (enemy bodies, types, bosses) and `run/run_content.tres` (enemies and the 8 night modifiers). |
+| `src/meta/` | What lasts between runs: `Profile` (`user://profile.json`) and `RunSave` (the run in progress, `user://run.json`, saved after every action). |
+| `data/` | The content as `.tres` files: 20 units, 7 traits, `config/fight.tres`, and `content.tres` (the list of everything), `enemies/` (enemy bodies, types, bosses) and `run/run_content.tres` (enemies and the 8 night modifiers), `boons/` (`BoonData`, listed in `boons.tres`). |
 | `tests/` | GUT tests. `tests/golden/old_sim_fights.json` holds 100 fights from the old game's sim. |
 
 ## Run the tests

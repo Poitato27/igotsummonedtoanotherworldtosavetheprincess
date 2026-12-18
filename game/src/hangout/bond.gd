@@ -117,6 +117,8 @@ static func fight_won(p: Profile, run: RunState, ids: Array[StringName]) -> Dict
 			out[id] = r
 	if not out.is_empty():
 		p.save()
+		if run != null:
+			run.changed.emit()   # the run save keeps the run's bond count
 	return out
 
 
@@ -179,6 +181,7 @@ static func hang_out(p: Profile, run: RunState, id: StringName) -> Dictionary:
 		p.hearts_seen[id] = heart
 	var r: Dictionary = add(p, run, id, HANG_OUT)
 	p.save()
+	run.changed.emit()
 	return {"ok": true, "why": "", "price": cost, "heart": heart, "gained": int(r["gained"]), "hearts": int(r["hearts"])}
 
 

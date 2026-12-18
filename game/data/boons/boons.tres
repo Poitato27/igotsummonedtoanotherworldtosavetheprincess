@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BoonSet" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="0_data"]
+[ext_resource type="Resource" path="res://data/boons/sharp_steel.tres" id="2_b"]
+[ext_resource type="Resource" path="res://data/boons/thick_skins.tres" id="3_b"]
+[ext_resource type="Resource" path="res://data/boons/front_line.tres" id="4_b"]
+[ext_resource type="Resource" path="res://data/boons/quick_hands.tres" id="5_b"]
+[ext_resource type="Resource" path="res://data/boons/knights_oath.tres" id="6_b"]
+[ext_resource type="Resource" path="res://data/boons/candle_wax.tres" id="7_b"]
+[ext_resource type="Resource" path="res://data/boons/holy_light.tres" id="8_b"]
+[ext_resource type="Resource" path="res://data/boons/war_chest.tres" id="9_b"]
+[ext_resource type="Resource" path="res://data/boons/lucky_coin.tres" id="10_b"]
+[ext_resource type="Resource" path="res://data/boons/hard_lessons.tres" id="11_b"]
+[ext_resource type="Resource" path="res://data/boons/stone_walls.tres" id="12_b"]
+
+[resource]
+script = ExtResource("1_set")
+boons = Array[ExtResource("0_data")]([ExtResource("2_b"), ExtResource("3_b"), ExtResource("4_b"), ExtResource("5_b"), ExtResource("6_b"), ExtResource("7_b"), ExtResource("8_b"), ExtResource("9_b"), ExtResource("10_b"), ExtResource("11_b"), ExtResource("12_b")])

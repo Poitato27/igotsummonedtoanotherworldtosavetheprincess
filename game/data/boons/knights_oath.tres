@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"knights_oath"
+display_name = "Knight's Oath"
+text = "Your Knights start each fight with 20 mana."
+glyph = "K"
+color = Color(0.2667, 0.3137, 0.4196, 1)
+who = 5
+trait_id = &"knight"
+start_mana = 20
