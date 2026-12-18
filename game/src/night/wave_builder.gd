@@ -7,6 +7,9 @@ extends RefCounted
 const COLUMN_ORDER: Array[int] = [3, 2, 4, 1, 5, 0, 6]
 const MELEE_ROWS: Array[int] = [3, 2]
 const RANGED_ROWS: Array[int] = [1, 0]
+## From this fight number on, enemies get GROW_PM per mille more health and attack per fight.
+const GROW_FROM: int = 12
+const GROW_PM: int = 7
 
 
 ## Fight number through the whole run, 1..50.
@@ -45,12 +48,13 @@ static func build(rc: RunContent, run_seed: int, night: int, fight: int, kind: S
 	var out: Array[UnitPlacement] = []
 	var boss_p: UnitPlacement = null
 	if boss != null:
-		boss_p = UnitPlacement.new(boss, 3 if kind == &"final" else 2)
+		boss_p = UnitPlacement.new(boss, 3)
 		left -= left * 40 / 100
 		max_n -= 1
 	var max_cost: int = max_cost_for(night, fight)
 	var min_cost: int = maxi(1, max_cost - 2)
-	var n: int = clampi(team_size - 1 + rng.bounded(3) + extra_enemies, 1, max_n)
+	var more: int = mini(2, fight_number(night, fight) / 10 + rng.bounded(2))
+	var n: int = clampi(team_size + more + extra_enemies, 1, max_n)
 	n = clampi(n, 1, maxi(1, left / min_cost))
 	var costs: Array[int] = []
 	for i: int in n:
@@ -101,6 +105,12 @@ static func build(rc: RunContent, run_seed: int, night: int, fight: int, kind: S
 		if elite:
 			p.rule_x = 2
 		(ranged if is_ranged[i] else melee).append(p)
+	# Late nights: enemies grow tougher on top of the budget (tuned with the bot, see RunBot).
+	var grow: int = maxi(0, fight_number(night, fight) - GROW_FROM) * GROW_PM
+	if grow > 0:
+		for p: UnitPlacement in melee + ranged:
+			p.add_bonus(Stat.Kind.HEALTH, grow)
+			p.add_bonus(Stat.Kind.ATTACK, grow)
 	_place(melee, MELEE_ROWS)
 	_place(ranged, RANGED_ROWS)
 	out.append_array(melee)
