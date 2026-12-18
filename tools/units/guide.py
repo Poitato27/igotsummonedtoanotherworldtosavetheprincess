@@ -284,6 +284,10 @@ def build_props(arm, unit: dict) -> list[bpy.types.Object]:
                     b0 = t + d * k + V(0.05 * sgn, 0, 0)
                     add(f"fl{i}{sgn}", cone(0.035, 0.003, b0, b0 + d * 0.12 + V(0.09 * sgn, 0, 0.02), 8), bone, "flame", "prop")
             add("pommel", ball(0.03, t - d * 0.16), bone, "trim", "prop")
+        elif prop == "rock":
+            # a big throwing rock held in the fist
+            d = (t - h).normalized()
+            add("rock", ball(0.16, t + d * 0.12, (1.1, 0.9, 0.85)), bone, "blade", "prop")
         elif prop == "hammer":
             # one-handed war hammer: short haft, small square head
             d = (t - h).normalized()
