@@ -1,0 +1,30 @@
+| Unit | Cost | Role | Traits | Health 1/2/3★ | Attack 1/2/3★ | Armor | Atk/s | Range | Mana | Ability | Pool |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Nell Cooper (castle_archer) | 1 | Archer | royal_guard, archer | 412/741/1334 | 67/100/150 | 25 | 0.65 | 4 | 0/60 | **Lucky Shot**: Shoots the target for 200 damage. | in the 20 |
+| Lirael Thornwood (elven_ranger) | 1 | Archer | elven, archer | 412/741/1334 | 67/100/150 | 25 | 0.65 | 4 | 0/60 | **Thornshot**: Shoots the target for 190 damage. | in the 20 (from run 2) |
+| Ottilie Brand (flame_acolyte) | 1 | Cleric | order_of_the_flame, cleric | 495/891/1603 | 67/100/150 | 25 | 0.65 | 2 | 0/60 | **Small Flame**: Heals the most hurt ally for 200. | in the 20 |
+| Tobin Reyes (flame_squire) | 1 | Knight | order_of_the_flame, knight | 687/1236/2225 | 53/79/119 | 45 | 0.65 | 1 | 0/60 | **Burning Strike**: Hits the target for 140 damage and burns it for 40 a second for 3 s. | in the 20 |
+| Hilde Brask (gate_spearman) | 1 | Knight | royal_guard, knight | 687/1236/2225 | 53/79/119 | 45 | 0.65 | 1 | 0/60 | **Shield Up**: Gets a 150 shield for 3 s and taunts enemies next to her for 2 s. | in the 20 |
+| Wren Halloway (gate_warden) | 1 | Archer | royal_guard, mage, archer | 412/741/1334 | 67/100/150 | 25 | 0.65 | 4 | 0/60 | **Ward Bolt**: Shoots the target for 180 damage and stuns it for 1 s. | in the 20 |
+| Thalia Mossvale (elven_druid) | 2 | Cleric | elven, cleric | 585/1053/1895 | 82/123/184 | 30 | 0.7 | 2 | 0/70 | **Moss Bloom**: Heals the most hurt ally and allies next to it for 180. | in the 20 (from run 2) |
+| Dario Venn (ember_archer) | 2 | Archer | order_of_the_flame, archer | 487/876/1577 | 82/123/184 | 30 | 0.7 | 4 | 0/70 | **Ember Volley**: Hits the target and enemies next to it for 150 damage. | in the 20 |
+| Elodie Marsh (royal_physician) | 2 | Cleric | royal_guard, mage, cleric | 585/1053/1895 | 82/123/184 | 30 | 0.7 | 2 | 0/70 | **Blue Light**: Heals the most hurt ally for 240 and shields it for 120 for 3 s. | in the 20 |
+| Magda Stone (shieldbearer) | 2 | Knight | royal_guard, knight | 812/1461/2630 | 65/97/146 | 50 | 0.7 | 1 | 0/70 | **Tower Shield**: Gets a 300 shield for 4 s. | in the 20 |
+| Kestrel Dunmore (wildfire_scout) | 2 | Archer | order_of_the_flame, archer, mage | 487/876/1577 | 82/123/184 | 30 | 0.7 | 4 | 0/70 | **Fire Arrow**: Shoots the target for 180 damage and burns it for 50 a second for 4 s. | in the 20 |
+| Agnes Thorne (battle_priest) | 3 | Cleric | royal_guard, cleric | 720/1296/2332 | 97/145/218 | 35 | 0.75 | 2 | 20/80 | **Prayer and Hammer**: Heals the most hurt ally for 280 and gives it +30% armor for 4 s. | in the 20 |
+| Maren Ashby (court_mage) | 3 | Mage | order_of_the_flame, mage, cleric | 600/1080/1944 | 97/145/218 | 35 | 0.75 | 4 | 20/80 | **Fireball**: Hits the target and enemies next to it for 260 damage. | in the 20 |
+| Isolde Varn (knight_commander) | 3 | Knight | royal_guard, knight, cleric | 1000/1800/3240 | 77/115/173 | 55 | 0.75 | 1 | 20/80 | **Hold the Gate**: Shields the most hurt ally and allies next to it for 200 for 4 s. | in the 20 |
+| Greta Rook (merc_captain) | 3 | Archer | royal_guard, archer, knight | 600/1080/1944 | 97/145/218 | 35 | 0.75 | 4 | 20/80 | **Heavy Bolt**: Shoots the farthest enemy in range for 380 damage. | in the 20 |
+| Seraphine Vale (flame_spellblade) | 4 | Knight | order_of_the_flame, knight, mage | 1187/2136/3845 | 96/144/216 | 60 | 0.8 | 1 | 30/100 | **Flame Duel**: Hits the target for 420 damage and burns it for 60 a second for 3 s. | in the 20 |
+| Zara Quill (pyromancer) | 4 | Mage | order_of_the_flame, mage | 712/1281/2306 | 120/180/270 | 40 | 0.8 | 4 | 30/100 | **Big Boom**: Hits the target and enemies within 2 hexes for 300 damage. | in the 20 |
+| Sir Roland Ashford (royal_champion) | 4 | Knight | royal_guard, knight | 1187/2136/3845 | 96/144/216 | 60 | 0.8 | 1 | 30/100 | **Champion's Stand**: Gets a 400 shield for 4 s and stuns enemies next to him for 1.5 s. | in the 20 |
+| Celeste Morrow (flame_high_priestess) | 5 | Cleric | order_of_the_flame, cleric | 990/1782/3207 | 142/213/319 | 45 | 0.85 | 2 | 40/120 | **Sunrise**: Heals the most hurt ally and allies next to it for 350. | in the 20 |
+| Astrid of Eastmarch (winter_duchess) | 5 | Knight | royal_guard, knight, mage | 1375/2475/4455 | 113/169/254 | 65 | 0.85 | 1 | 40/120 | **Frozen Road**: Hits enemies within 2 hexes for 300 damage and stuns them for 1.5 s. | in the 20 |
+| Sable Finch (castle_spy) | 1 | Rogue | royal_guard, rogue | 495/891/1603 | 77/115/173 | 25 | 0.65 | 1 | 0/60 | **Quiet Knife**: Stabs the target for 170 damage and stuns it for 0.5 s. | cut (8) |
+| Ithil Dawnreed (elven_knife_dancer) | 1 | Rogue | elven, rogue | 495/891/1603 | 77/115/173 | 25 | 0.65 | 1 | 0/60 | **Blade Dance**: Hits the target for 210 damage. | cut (8) |
+| Sylvie Larkspur (elven_spellsinger) | 2 | Mage | elven, mage | 487/876/1577 | 82/123/184 | 30 | 0.7 | 4 | 0/70 | **Star Song**: Hits the target and enemies next to it for 180 damage. | cut (8) |
+| Vesna Kade (smoke_runner) | 2 | Rogue | order_of_the_flame, rogue | 585/1053/1895 | 94/141/211 | 30 | 0.7 | 1 | 0/70 | **Ember Knife**: Hits the target for 170 damage and burns it for 45 a second for 3 s. | cut (8) |
+| Odette Lark (crossbow_captain) | 3 | Archer | royal_guard, archer | 600/1080/1944 | 97/145/218 | 35 | 0.75 | 4 | 20/80 | **Heavy Bolt**: Shoots the farthest enemy in range for 320 damage and stuns it for 1 s. | cut (8) |
+| Kaelen Ashgrove (elven_blademaster) | 3 | Rogue | elven, rogue | 720/1296/2332 | 111/166/249 | 35 | 0.75 | 1 | 20/80 | **Whirling Steel**: Hits enemies next to him for 280 damage. | cut (8) |
+| Nyssa Silverbough (moonbow) | 4 | Archer | elven, archer | 712/1281/2306 | 120/180/270 | 40 | 0.8 | 4 | 30/100 | **Moonfall**: Shoots the target and enemies within 2 hexes for 260 damage. | cut (8) |
+| Vivienne Crane (spymaster) | 5 | Rogue | royal_guard, rogue | 990/1782/3207 | 163/244/366 | 45 | 0.85 | 1 | 40/120 | **Final Word**: Stabs the target for 650 damage and stuns it for 1.5 s. | cut (8) |

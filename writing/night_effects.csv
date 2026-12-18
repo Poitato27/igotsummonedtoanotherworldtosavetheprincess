@@ -1,9 +1,0 @@
-id,name,flavor,buff,nerf
-fog,Fog,Thick fog on the river. You can barely see the walls.,+1 Rogue,
-blood_moon,Blood Moon,A red moon rises. Every fire burns hotter tonight.,+1 Order of the Flame,
-holy_night,Holy Night,The chapel bells ring all night. Candles in every window.,+1 Cleric,
-iron_rain,Iron Rain,"Cold, heavy rain. Armor feels strong tonight.",+1 Knight,
-the_king_rides_out,The King Rides Out,Royal banners fly on the road. The Guard stands tall.,+1 Royal Guard,
-elven_moon,Elven Moon,A silver moon over the Elven woods. Soft songs in the trees.,+1 Elven,
-storm,Storm,Thunder over Greywall. The air crackles with magic.,+1 Mage,
-hunters_moon,Hunter's Moon,"A bright, clear moon. Every arrow finds its mark.",+1 Archer,

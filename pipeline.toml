@@ -1,37 +1,12 @@
-# Where the asset pipelines find the tools on the dev PC.
+# Where the voice tools find things on the dev PC.
 #
 # These defaults match Jorn's machine. On another machine, copy this file to pipeline.local.toml
 # (ignored by git) and change only the lines that differ: every key there overrides the one here.
-# Every script in tools/ reads both files through tools/common/config.py. Check the result with:
-#   <comfy python> tools/comfy/doctor.py
-
-[comfy]
-# The ComfyUI install the art tools talk to. Nothing from it is copied into this repo: the repo holds
-# the workflows (tools/comfy/workflows/*.json) and sends them to this server over its HTTP API.
-root = 'E:\AI\ComfyUI'
-url = "http://127.0.0.1:8188"
-# Python that runs the art tools (has Pillow). The art tools use only the standard library otherwise.
-python = 'E:\AI\ComfyUI\.venv\Scripts\python.exe'
-start = 'E:\AI\ComfyUI\start-comfy.bat'
-
-[comfy.models]
-# File names as ComfyUI lists them. doctor.py checks that each one is installed.
-checkpoint = "WAI-Nsfw-Illustrious-17.safetensors"     # WAI-Illustrious (SDXL, VAE baked in)
-background_removal = "birefnet.safetensors"            # models/background_removal
-upscaler = "RealESRGAN_x4plus_anime_6B.pth"            # models/upscale_models
-klein_unet = "flux-2-klein-4b.safetensors"             # FLUX.2 klein 4B, reference-based edits
-klein_text = "qwen_3_4b.safetensors"
-klein_vae = "flux2-vae.safetensors"
-zimage_unet = "z_image_turbo_bf16.safetensors"         # Z-Image Turbo: neutral studio references for 3D
-zimage_vae = "ae.safetensors"
-trellis = "trellis_2_int8_convrot.safetensors"         # TRELLIS.2: image to 3D shape template
+# The tools read both files through tools/common/config.py.
 
 [paths]
-# Candidates are written here, outside the repo. Only picked images are promoted into art/.
+# Scratch output, outside the repo.
 out = 'E:\AI\out\princess'
-# Blender (4.2 LTS or newer) for tools/blender. The game itself needs none of these.
-blender = "blender"
-godot = 'E:\Godot\godot.exe'
 
 [voice]
 # Python 3.12 venv with qwen-tts (tools/voice/requirements.txt). Flagship's venv already has it.
