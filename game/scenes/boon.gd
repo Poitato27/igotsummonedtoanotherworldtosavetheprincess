@@ -123,6 +123,8 @@ class BoonCard extends PeriodButton:
 		draw_arc(c, MEDAL - 2.0, 0, TAU, 64, Color(0.1, 0.06, 0.03, 0.8), 2.0, true)
 		Period.text_centered(self, Period.TITLE_FONT, 56, boon.glyph, c, Period.CREAM, Color(0, 0, 0, 0.5))
 		if has_focus():
-			draw_arc(c, MEDAL + 10.0, 0, TAU, 64, Period.RED_TEXT, 3.0, true)
+			# a hammered gold rim around the medal (the kit's focus look, no red ring)
+			draw_arc(c, MEDAL + 9.0, 0, TAU, 64, Period.GOLD_DARK, 4.0, true)
+			draw_arc(c, MEDAL + 8.0, 0, TAU, 64, Period.GOLD, 2.0, true)
 		if _name != null:
 			_name.get_parent().position.y = MEDAL + 92 + up
