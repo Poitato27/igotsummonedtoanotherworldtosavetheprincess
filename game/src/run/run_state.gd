@@ -364,6 +364,7 @@ func start_night() -> NightState:
 		return night_state
 	if night_state != null and not night_state.is_over():
 		return night_state
+	fit_board()
 	var ns := NightState.new(self)
 	night_state = ns
 	ledger = {"castle_income": 0, "interest": 0, "combat": 0, "spent": 0}
@@ -432,13 +433,35 @@ func _barracks_guard() -> void:
 
 ## Called by NightState when the night's last fight is done.
 func _end_night() -> void:
+	if night_state != null:
+		night_state.return_shop()
 	drill_tonight = false
 	tonight.clear()
 	if is_over():
 		return
 	night += 1
 	_dawn()
+	fit_board()
 	night_state = null
+
+
+## More units on the board than the team size (the night after a Battle plan): the extra ones go to the
+## bench, the one on the highest hex first (the one a fight would leave out). With a full bench, a unit
+## is sold for what it cost, as if you sold it.
+func fit_board() -> void:
+	var hexes: Array = board.keys()
+	hexes.sort()
+	while board.size() > team_size() and not hexes.is_empty():
+		var h: int = hexes.pop_back()
+		var o: OwnedUnit = board[h]
+		board.erase(h)
+		var slot: int = bench.find(null)
+		if slot >= 0:
+			bench[slot] = o
+		else:
+			gold += o.paid
+			ledger["spent"] = int(ledger.get("spent", 0)) - o.paid
+			pool.give(o.data, o.copies())
 
 
 func _finish(won_run: bool) -> void:

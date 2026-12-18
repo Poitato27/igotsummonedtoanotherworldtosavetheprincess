@@ -46,6 +46,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = Period.theme()   # a CanvasLayer cuts the theme off from the screen under it
+	add_to_group(&"focus_overlay")   # closing the pause menu gives focus back here (Game.close_pause)
 	run = Game.run if Game.run != null and not Game.run.is_over() else null
 	profile = Bond.profile()
 	_rng.randomize()
@@ -282,6 +283,7 @@ func _after_evening(id: StringName, r: Dictionary) -> void:
 func close() -> void:
 	if is_queued_for_deletion():
 		return
+	remove_from_group(&"focus_overlay")
 	var layer: Node = get_parent()
 	if layer is CanvasLayer:
 		layer.queue_free()

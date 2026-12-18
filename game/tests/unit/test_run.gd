@@ -400,3 +400,41 @@ func test_renown() -> void:
 		ns.finish_fight(_result(i < 3))
 	assert_eq(run.nights_survived(), 1)
 	assert_eq(run.renown_earned(), 8 + 3)
+
+
+## Every copy is in the pool, owned, or showing in the shop.
+func _copies_total(run: RunState) -> int:
+	var t: int = 0
+	for id: StringName in run.pool.left:
+		t += run.pool.left[id]
+	for o: OwnedUnit in run.all_units():
+		t += o.copies()
+	if run.night_state != null:
+		for d: UnitData in run.night_state.shop:
+			if d != null:
+				t += 1
+	return t
+
+
+func test_shop_cards_go_back_to_the_pool_when_a_night_ends() -> void:
+	var run := RunState.new(FightKit.content(), 13, &"isolde")
+	var start: int = _copies_total(run)
+	var ns := run.start_night()   # night 0
+	assert_eq(_copies_total(run), start)
+	run.gold = 50
+	ns.buy(0)
+	for i: int in 3:
+		ns.finish_fight(_result(true))
+	assert_eq(run.night, 1, "night 0 is over")
+	assert_eq(_copies_total(run), start, "night 0's shop went back to the pool")
+	ns = run.start_night()
+	ns.toggle_lock()
+	for i: int in 5:
+		ns.finish_fight(_result(true))
+	assert_eq(run.night, 2)
+	assert_eq(_copies_total(run), start, "a locked shop goes back too")
+	ns = run.start_night()
+	run.castle_health = 1
+	ns.finish_fight(_result(false, 5))
+	assert_true(run.is_over())
+	assert_eq(_copies_total(run), start, "and at the end of the run")

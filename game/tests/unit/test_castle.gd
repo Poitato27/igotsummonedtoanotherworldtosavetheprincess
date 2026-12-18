@@ -412,3 +412,94 @@ func test_castle_screen_in_the_day() -> void:
 	assert_eq(Game.run.gold, 42)
 	assert_true(Game.run.drill_tonight)
 	Game.run = null
+
+
+func test_battle_plan_unit_goes_back_to_the_bench_next_night() -> void:
+	var run := _run(3)
+	run.night = 3   # nights 3 and 4 both have team size 5
+	for i: int in run.team_size_for(3) + 1:
+		run.board[Hex.index(Vector2i(i, 4))] = OwnedUnit.new(_unit(1, i), 1, 1)
+	assert_true(run.buy_day(&"battle_plan"))
+	var ns := run.start_night()
+	assert_eq(ns.on_board_count(), 6, "Battle plan: 6 on the board tonight")
+	for i: int in 5:
+		ns.finish_fight(_result_win())
+	assert_eq(run.night, 4)
+	assert_eq(run.team_size(), 5)
+	assert_eq(run.board.size(), run.team_size(), "the extra unit left the board at dawn")
+	assert_false(run.board.has(Hex.index(Vector2i(5, 4))), "the one on the highest hex")
+	var on_bench: bool = false
+	for o: OwnedUnit in run.bench:
+		if o != null and o.data == _unit(1, 5):
+			on_bench = true
+	assert_true(on_bench, "and it's on the bench")
+
+
+func test_full_bench_sells_the_extra_unit_at_dawn() -> void:
+	var run := _run(3)
+	run.night = 3
+	run.tonight[&"battle_plan"] = true
+	for i: int in 6:
+		run.board[Hex.index(Vector2i(i, 4))] = OwnedUnit.new(_unit(1, i), 1, 1)
+		run.pool.take(_unit(1, i))
+	for i: int in run.bench.size():
+		run.bench[i] = OwnedUnit.new(_unit(2, i % 4), 1, 2)
+	var ns := run.start_night()
+	var gold: int = run.gold
+	var win: int = ns.gold_if_win()
+	var left: int = run.pool.count(_unit(1, 5)) + ns.shop.count(_unit(1, 5))
+	ns.finish_fight(_result_win())
+	run._end_night()
+	assert_eq(run.board.size(), run.team_size())
+	assert_eq(run.gold, gold + win + int(run.ledger["castle_income"]) + 1, "sold for what it cost")
+	assert_eq(run.pool.count(_unit(1, 5)), left + 1, "sold back into the pool")
+
+
+func _result_win() -> FightResult:
+	var r := FightResult.new()
+	r.outcome = FightResult.Outcome.WIN
+	return r
+
+
+func test_castle_level_2_by_reaching_night_4() -> void:
+	var p := _profile()
+	p.renown = 500
+	assert_eq(Castle.best_night(p), 0)
+	var run := RunState.new(FightKit.content(), 5, &"isolde")
+	run.night = 3
+	run._finish(false)
+	p.add_run(run)
+	assert_eq(p.best_night, 3)
+	assert_false(Castle.raise_castle(p), "night 3 is not enough, and 1 run is not 4")
+	var run2 := RunState.new(FightKit.content(), 6, &"isolde")
+	run2.night = 4
+	run2._finish(false)
+	p.add_run(run2)
+	assert_eq(Castle.best_night(p), 4)
+	assert_true(Castle.raise_castle(p), "reached night 4 once")
+	assert_eq(p.castle_level, 2)
+	var q := Profile.new()
+	q.from_dict(p.to_dict())
+	assert_eq(q.best_night, 4, "saved in the profile")
+	var won := RunState.new(FightKit.content(), 7, &"isolde")
+	won.night = 10
+	won._finish(true)
+	q.add_run(won)
+	assert_eq(q.best_night, 10, "a won run counts as night 10")
+	if FileAccess.file_exists(p.path):
+		DirAccess.remove_absolute(p.path)
+
+
+func test_castle_level_2_by_playing_4_runs() -> void:
+	var p := _profile()
+	p.renown = 500
+	for i: int in 4:
+		var run := RunState.new(FightKit.content(), 20 + i, &"isolde")
+		run.night = 1
+		run._finish(false)
+		p.add_run(run)
+	assert_eq(p.best_night, 1)
+	assert_eq(p.runs_played, 4)
+	assert_true(Castle.raise_castle(p), "4 runs played")
+	if FileAccess.file_exists(p.path):
+		DirAccess.remove_absolute(p.path)

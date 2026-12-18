@@ -104,3 +104,114 @@ func test_night_shop_buy_updates_gold() -> void:
 	assert_lt(Game.run.gold, before)
 	var gold_coin: Coin = scene.get("_gold")
 	assert_eq(gold_coin.value, str(Game.run.gold))
+
+
+func test_run_end_focus_comes_back_after_pause() -> void:
+	Game.run = RunState.new(Game.content, 3, &"isolde")
+	Game.run.skip_first_night()
+	var scene: Node = await _check(SCREENS[4])
+	get_viewport().gui_release_focus()
+	scene.call("restore_focus")
+	var f: Control = _focus_in(scene)
+	assert_true(f is WaxSeal, "New run has focus again")
+
+
+func test_closing_pause_gives_focus_back_to_the_hang_out() -> void:
+	Game.run = RunState.new(Game.content, 3, &"isolde")
+	Game.run.skip_first_night()
+	var host := Control.new()
+	add_child_autofree(host)
+	var h: Hangout = Hangout.open(&"maren", host)
+	await wait_process_frames(3)
+	Game.open_pause()
+	await wait_process_frames(2)
+	get_viewport().gui_release_focus()
+	Game.close_pause()
+	await wait_process_frames(2)
+	var f: Control = get_viewport().gui_get_focus_owner()
+	assert_not_null(f)
+	assert_true(f != null and h.is_ancestor_of(f), "focus is inside the Hang Out, not the screen under it")
+	h.close()
+	await wait_process_frames(2)
+	assert_null(Game.top_overlay(), "a closed Hang Out is no longer the top overlay")
+
+
+func test_new_run_asks_before_giving_up_a_saved_run() -> void:
+	var keep: Profile = Game.profile
+	var p := Profile.new()
+	p.path = "user://test_ui_profile.json"
+	Game.profile = p
+	Game.run = RunState.new(Game.content, 3, &"isolde")
+	Game.run.skip_first_night()
+	Game.run.night = 3
+	Game.run.fights_won = 7
+	var renown: int = Game.run.renown_earned()
+	var host := Control.new()
+	add_child_autofree(host)
+	var box: ConfirmBox = Game.ask_new_run(host)
+	assert_not_null(box, "a run is going, so New run asks first")
+	await wait_process_frames(2)
+	assert_string_contains(box.question, "night 3")
+	assert_eq(get_viewport().gui_get_focus_owner(), box.no_button, "No has focus")
+	box.answer(false)
+	await wait_process_frames(2)
+	assert_true(Game.has_run(), "No keeps the run")
+	assert_eq(p.renown, 0)
+	# Yes: the same as give_up_run(), then the Start a run screen.
+	Game.give_up_run()
+	assert_false(Game.has_run())
+	assert_eq(p.renown, renown, "the given-up run still pays its Renown")
+	assert_eq(p.runs_played, 1)
+	assert_eq(p.best_night, 3)
+	Game.profile = keep
+	if FileAccess.file_exists(p.path):
+		DirAccess.remove_absolute(p.path)
+
+
+func test_top_bar_shows_the_fight_just_played_until_next() -> void:
+	var run := RunState.new(Game.content, 9, &"isolde")
+	run.skip_first_night()
+	run.night = 5
+	run.castle_health = 60
+	run.board[Hex.index(Vector2i(3, 4))] = OwnedUnit.new(Game.content.units_of_cost(1)[0], 1, 1)
+	Game.run = run
+	Game.night = run.start_night()
+	Game.night.fight = 5
+	var scene: Node = await _check(SCREENS[3])
+	var banner: NightBanner = scene.get("_banner")
+	assert_eq(banner.number, 5)
+	var line: String = banner.line
+	assert_string_contains(line, "boss")
+	scene.call("_start_fight")
+	var loss := FightResult.new()
+	loss.outcome = FightResult.Outcome.LOSS_WIPED
+	loss.threat_alive = 1
+	scene.call("_on_fight_finished", loss)
+	assert_eq(run.night, 6, "the night is over under the result box")
+	assert_eq(banner.number, 5, "the banner still shows night 5")
+	assert_eq(banner.line, line, "and the boss fight")
+
+
+func test_top_bar_moves_on_after_next_fight() -> void:
+	var run := RunState.new(Game.content, 9, &"isolde")
+	run.skip_first_night()
+	run.board[Hex.index(Vector2i(3, 4))] = OwnedUnit.new(Game.content.units_of_cost(1)[0], 1, 1)
+	Game.run = run
+	Game.night = run.start_night()
+	var scene: Node = await _check(SCREENS[3])
+	var banner: NightBanner = scene.get("_banner")
+	scene.call("_start_fight")
+	var win := FightResult.new()
+	win.outcome = FightResult.Outcome.WIN
+	scene.call("_on_fight_finished", win)
+	assert_string_contains(banner.line, "Fight 1 of 5", "fight 1 while its result is up")
+	scene.call("_next")
+	assert_string_contains(banner.line, "Fight 2 of 5", "fight 2 after Next fight")
+
+
+func test_night_0_banner_says_night_0() -> void:
+	Game.run = RunState.new(Game.content, 4, &"isolde")
+	Game.night = Game.run.start_night()
+	var scene: Node = await _check(SCREENS[3])
+	var banner: NightBanner = scene.get("_banner")
+	assert_eq(banner.line, "Night 0, fight 1 of 3")

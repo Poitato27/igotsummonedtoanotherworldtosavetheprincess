@@ -104,9 +104,9 @@ static func castle_needs(p: Profile) -> String:
 	return ""
 
 
+## The highest night any run reached (Profile.best_night).
 static func best_night(p: Profile) -> int:
-	var v: Variant = p.get(&"best_night")
-	return int(v) if v != null else 0
+	return p.best_night
 
 
 static func castle_why_not(p: Profile) -> String:

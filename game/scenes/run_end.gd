@@ -1,6 +1,8 @@
 ## Run end: "The castle fell" or "The castle held", how far you got, back to the title or a new run.
 extends Control
 
+var _again: WaxSeal
+
 
 func _ready() -> void:
 	var run: RunState = Game.run
@@ -76,6 +78,7 @@ func _ready() -> void:
 	back.pressed.connect(func() -> void: Game.goto(Game.CASTLE))
 	buttons.add_child(back)
 	var again := WaxSeal.new()
+	_again = again
 	again.text = "New\nrun"
 	again.radius = 54.0
 	again.pressed.connect(func() -> void: Game.goto(Game.NEW_RUN))
@@ -99,5 +102,7 @@ func _row(grid: GridContainer, name: String, math: String, value: String) -> voi
 	grid.add_child(r)
 
 
+## After the pause menu closes: back on New run.
 func restore_focus() -> void:
-	pass
+	if _again != null:
+		_again.grab_focus()
