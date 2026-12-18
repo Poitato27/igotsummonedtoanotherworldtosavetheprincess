@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/elven.tres" id="t_elven"]
+[ext_resource type="Resource" path="res://data/traits/cleric.tres" id="t_cleric"]
+
+[sub_resource type="Resource" id="Resource_e0"]
+script = ExtResource("1_effect")
+kind = 10
+radius = 1
+
+[sub_resource type="Resource" id="Resource_e1"]
+script = ExtResource("1_effect")
+kind = 1
+value = 180
+
+[sub_resource type="Resource" id="Resource_ab"]
+script = ExtResource("2_ability")
+display_name = "Moss Bloom"
+text = "Heals the most hurt ally and allies next to it for 180."
+target = 2
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_e0"), SubResource("Resource_e1")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"thalia"
+short_name = "Thalia"
+full_name = "Thalia Mossvale"
+cost = 2
+role = 5
+traits = Array[ExtResource("3_trait")]([ExtResource("t_elven"), ExtResource("t_cleric")])
+ability = SubResource("Resource_ab")
+is_heroine = false
+age = 38
+color = Color(0.4, 0.6, 0.3, 1)

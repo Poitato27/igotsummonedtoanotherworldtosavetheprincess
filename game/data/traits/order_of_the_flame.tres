@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TraitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"order_of_the_flame"
+display_name = "Order of the Flame"
+text = "Flame units' attacks burn for 20% / 40% of their attack each second, for 3 s."
+tiers = PackedInt32Array(3, 5)
+special = 2
+special_values = PackedInt32Array(200, 400)
+effect_ticks = 60
+color = Color(0.8156863, 0.3764706, 0.22745098, 1)

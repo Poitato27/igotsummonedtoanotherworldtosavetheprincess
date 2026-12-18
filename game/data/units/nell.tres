@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/archer.tres" id="t_archer"]
+[ext_resource type="Resource" path="res://data/traits/royal_guard.tres" id="t_royal_guard"]
+
+[sub_resource type="Resource" id="Resource_burnq"]
+script = ExtResource("1_effect")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_6cs5y"]
+script = ExtResource("1_effect")
+value = 200
+
+[sub_resource type="Resource" id="Resource_c6yvi"]
+script = ExtResource("2_ability")
+display_name = "Lucky Shot"
+text = "Shoots the target for 200 damage."
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_burnq"), SubResource("Resource_6cs5y")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"nell"
+short_name = "Nell"
+full_name = "Nell Cooper"
+role = 2
+traits = Array[ExtResource("3_trait")]([ExtResource("t_royal_guard"), ExtResource("t_archer")])
+ability = SubResource("Resource_c6yvi")
+is_heroine = false
+age = 28
+color = Color(0.84964705, 0.7521961, 0.4681961, 1)

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/cleric.tres" id="t_cleric"]
+[ext_resource type="Resource" path="res://data/traits/order_of_the_flame.tres" id="t_order_of_the_flame"]
+
+[sub_resource type="Resource" id="Resource_7fxvs"]
+script = ExtResource("1_effect")
+kind = 1
+value = 200
+
+[sub_resource type="Resource" id="Resource_m4jyv"]
+script = ExtResource("2_ability")
+display_name = "Small Flame"
+text = "Heals the most hurt ally for 200."
+target = 2
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_7fxvs")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"tilly"
+short_name = "Tilly"
+full_name = "Ottilie Brand"
+role = 5
+traits = Array[ExtResource("3_trait")]([ExtResource("t_order_of_the_flame"), ExtResource("t_cleric")])
+ability = SubResource("Resource_m4jyv")
+is_heroine = false
+age = 25
+color = Color(0.8691373, 0.55729413, 0.4514902, 1)

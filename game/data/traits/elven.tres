@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TraitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"elven"
+display_name = "Elven"
+text = "Elven units dodge 15% of attacks."
+tiers = PackedInt32Array(2)
+special = 4
+special_values = PackedInt32Array(150)
+color = Color(0.41568628, 0.6901961, 0.5411765, 1)

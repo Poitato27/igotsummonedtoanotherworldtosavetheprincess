@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/knight.tres" id="t_knight"]
+[ext_resource type="Resource" path="res://data/traits/royal_guard.tres" id="t_royal_guard"]
+
+[sub_resource type="Resource" id="Resource_f0onm"]
+script = ExtResource("1_effect")
+kind = 2
+value = 300
+duration_ticks = 80
+
+[sub_resource type="Resource" id="Resource_kgg6u"]
+script = ExtResource("2_ability")
+display_name = "Tower Shield"
+text = "Gets a 300 shield for 4 s."
+target = 1
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_f0onm")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"magda"
+short_name = "Magda"
+full_name = "Magda Stone"
+cost = 2
+role = 1
+traits = Array[ExtResource("3_trait")]([ExtResource("t_royal_guard"), ExtResource("t_knight")])
+ability = SubResource("Resource_kgg6u")
+is_heroine = false
+age = 35
+color = Color(0.8369412, 0.73125494, 0.4232549, 1)

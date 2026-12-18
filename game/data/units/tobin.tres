@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/knight.tres" id="t_knight"]
+[ext_resource type="Resource" path="res://data/traits/order_of_the_flame.tres" id="t_order_of_the_flame"]
+
+[sub_resource type="Resource" id="Resource_wvx7j"]
+script = ExtResource("1_effect")
+value = 140
+
+[sub_resource type="Resource" id="Resource_b2db1"]
+script = ExtResource("1_effect")
+kind = 9
+value = 40
+duration_ticks = 60
+
+[sub_resource type="Resource" id="Resource_o2605"]
+script = ExtResource("2_ability")
+display_name = "Burning Strike"
+text = "Hits the target for 140 damage and burns it for 40 a second for 3 s."
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_wvx7j"), SubResource("Resource_b2db1")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"tobin"
+short_name = "Tobin"
+full_name = "Tobin Reyes"
+role = 1
+traits = Array[ExtResource("3_trait")]([ExtResource("t_order_of_the_flame"), ExtResource("t_knight")])
+ability = SubResource("Resource_o2605")
+is_heroine = false
+age = 23
+color = Color(0.8691373, 0.55729413, 0.4514902, 1)

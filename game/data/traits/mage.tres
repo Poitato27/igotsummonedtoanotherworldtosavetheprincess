@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TraitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"mage"
+display_name = "Mage"
+text = "Mage abilities hit and heal 20% / 50% harder."
+tiers = PackedInt32Array(2, 4)
+bonus_stat = 5
+bonus_values = PackedInt32Array(200, 500)
+color = Color(0.56078434, 0.43529412, 0.78431374, 1)

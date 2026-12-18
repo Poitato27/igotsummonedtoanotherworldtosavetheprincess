@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/archer.tres" id="t_archer"]
+[ext_resource type="Resource" path="res://data/traits/order_of_the_flame.tres" id="t_order_of_the_flame"]
+
+[sub_resource type="Resource" id="Resource_cnb3q"]
+script = ExtResource("1_effect")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_4p22g"]
+script = ExtResource("1_effect")
+kind = 10
+radius = 1
+
+[sub_resource type="Resource" id="Resource_8am4c"]
+script = ExtResource("1_effect")
+value = 150
+
+[sub_resource type="Resource" id="Resource_jmdfd"]
+script = ExtResource("2_ability")
+display_name = "Ember Volley"
+text = "Hits the target and enemies next to it for 150 damage."
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_cnb3q"), SubResource("Resource_4p22g"), SubResource("Resource_8am4c")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"dario"
+short_name = "Dario"
+full_name = "Dario Venn"
+cost = 2
+role = 2
+traits = Array[ExtResource("3_trait")]([ExtResource("t_order_of_the_flame"), ExtResource("t_archer")])
+ability = SubResource("Resource_jmdfd")
+is_heroine = false
+age = 30
+color = Color(0.8580784, 0.5198824, 0.40513724, 1)

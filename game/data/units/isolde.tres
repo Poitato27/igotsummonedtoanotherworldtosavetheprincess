@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/knight.tres" id="t_knight"]
+[ext_resource type="Resource" path="res://data/traits/cleric.tres" id="t_cleric"]
+[ext_resource type="Resource" path="res://data/traits/royal_guard.tres" id="t_royal_guard"]
+
+[sub_resource type="Resource" id="Resource_c3ku1"]
+script = ExtResource("1_effect")
+kind = 10
+radius = 1
+
+[sub_resource type="Resource" id="Resource_8ldpx"]
+script = ExtResource("1_effect")
+kind = 2
+value = 200
+duration_ticks = 80
+
+[sub_resource type="Resource" id="Resource_kickb"]
+script = ExtResource("2_ability")
+display_name = "Hold the Gate"
+text = "Shields the most hurt ally and allies next to it for 200 for 4 s."
+target = 2
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_c3ku1"), SubResource("Resource_8ldpx")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"isolde"
+short_name = "Isolde"
+full_name = "Isolde Varn"
+cost = 3
+role = 1
+traits = Array[ExtResource("3_trait")]([ExtResource("t_royal_guard"), ExtResource("t_knight"), ExtResource("t_cleric")])
+ability = SubResource("Resource_kickb")
+is_heroine = true
+age = 26
+color = Color(0.8242353, 0.71031374, 0.37831375, 1)

@@ -1,0 +1,35 @@
+# Game tests on Linux and Windows. The stored old-sim fights and the locked fight hash run on both,
+# so a fight that plays out differently on Windows and Linux fails CI (GDD section 11).
+name: Game tests
+
+on:
+  push:
+    paths: ["game/**", ".github/workflows/game-tests.yml"]
+  pull_request:
+    paths: ["game/**", ".github/workflows/game-tests.yml"]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            zip: Godot_v4.8-stable_linux.x86_64.zip
+            bin: Godot_v4.8-stable_linux.x86_64
+          - os: windows-latest
+            zip: Godot_v4.8-stable_win64.exe.zip
+            bin: Godot_v4.8-stable_win64_console.exe
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Godot 4.8
+        run: |
+          curl -sSL --fail --retry 5 --retry-delay 5 --retry-all-errors -o godot.zip "https://github.com/godotengine/godot/releases/download/4.8-stable/${{ matrix.zip }}"
+          if command -v unzip > /dev/null; then unzip -q godot.zip -d godot; else 7z x -y -ogodot godot.zip > /dev/null; fi
+          echo "GODOT=$PWD/godot/${{ matrix.bin }}" >> "$GITHUB_ENV"
+      - name: GUT tests
+        run: game/tests/run_tests.sh

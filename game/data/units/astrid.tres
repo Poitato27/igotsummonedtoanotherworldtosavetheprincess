@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/knight.tres" id="t_knight"]
+[ext_resource type="Resource" path="res://data/traits/mage.tres" id="t_mage"]
+[ext_resource type="Resource" path="res://data/traits/royal_guard.tres" id="t_royal_guard"]
+
+[sub_resource type="Resource" id="Resource_6phgf"]
+script = ExtResource("1_effect")
+kind = 10
+radius = 2
+
+[sub_resource type="Resource" id="Resource_5lsex"]
+script = ExtResource("1_effect")
+value = 300
+
+[sub_resource type="Resource" id="Resource_5yyyk"]
+script = ExtResource("1_effect")
+kind = 3
+duration_ticks = 30
+
+[sub_resource type="Resource" id="Resource_70nl7"]
+script = ExtResource("2_ability")
+display_name = "Frozen Road"
+text = "Hits enemies within 2 hexes for 300 damage and stuns them for 1.5 s."
+target = 1
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_6phgf"), SubResource("Resource_5lsex"), SubResource("Resource_5yyyk")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"astrid"
+short_name = "Astrid"
+full_name = "Astrid of Eastmarch"
+cost = 5
+role = 1
+traits = Array[ExtResource("3_trait")]([ExtResource("t_royal_guard"), ExtResource("t_knight"), ExtResource("t_mage")])
+ability = SubResource("Resource_70nl7")
+is_heroine = true
+age = 29
+color = Color(0.79882354, 0.6684314, 0.28843138, 1)

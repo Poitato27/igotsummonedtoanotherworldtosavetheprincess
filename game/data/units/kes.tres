@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/archer.tres" id="t_archer"]
+[ext_resource type="Resource" path="res://data/traits/mage.tres" id="t_mage"]
+[ext_resource type="Resource" path="res://data/traits/order_of_the_flame.tres" id="t_order_of_the_flame"]
+
+[sub_resource type="Resource" id="Resource_v06hs"]
+script = ExtResource("1_effect")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_2rbks"]
+script = ExtResource("1_effect")
+value = 180
+
+[sub_resource type="Resource" id="Resource_yg7i7"]
+script = ExtResource("1_effect")
+kind = 9
+value = 50
+duration_ticks = 80
+
+[sub_resource type="Resource" id="Resource_oymb7"]
+script = ExtResource("2_ability")
+display_name = "Fire Arrow"
+text = "Shoots the target for 180 damage and burns it for 50 a second for 4 s."
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_v06hs"), SubResource("Resource_2rbks"), SubResource("Resource_yg7i7")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"kes"
+short_name = "Kes"
+full_name = "Kestrel Dunmore"
+cost = 2
+role = 2
+traits = Array[ExtResource("3_trait")]([ExtResource("t_order_of_the_flame"), ExtResource("t_archer"), ExtResource("t_mage")])
+ability = SubResource("Resource_oymb7")
+is_heroine = true
+age = 19
+color = Color(0.8580784, 0.5198824, 0.40513724, 1)
