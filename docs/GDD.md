@@ -56,7 +56,7 @@ buildings, Renown or difficulty.
 5. **Your castle is your life.** Lost fights cost castle health. At 0 the run is over.
 6. **Every run gives progress.** Losing still gives Renown and bond.
 7. **Story is a reward for playing, never for winning.** Bond alone opens a heroine's scenes.
-8. **Same 20 units every run.** Renown never adds units. It upgrades buildings.
+8. **Same units every run** (20 in the MVP, 33 in 1.0). Renown never adds units. It upgrades buildings.
 9. **No dead buys.** Every buy has a night where it's the right call, and no buy is right every time.
 10. **Solo-dev size.** Units, traits, buildings, buys, enemies, night modifiers and scenes are all data.
     Waves are made by the game, not by hand.
@@ -838,7 +838,7 @@ An ordered list. Each step is done when its check passes. There are no dates.
 | 6 | **Tutorial.** The tutorial run and the build tutorial, with tips. | A new player gets from the title to run 1 without help (checked with outside testers). |
 | 7 | **First playtest build.** Windows `.exe` with the look slice and the tutorial. | Jorn plays it. (No build goes to him before step 5 and step 6 are done: real board art, themed UI and a tutorial.) |
 | 8 | **Heroines.** Bond, hearts, Gallery, talk scenes, Hang Out, Champion. Stories for all 8, written stories first; voices baked. | Every heroine has 5 hearts written and checked, and the heroine test passes. |
-| 9 | **All art and sound.** 20 units, 4 enemy types with melee and ranged bodies, 3 bosses, every building, spell library, music and ambience. | No stand-in art or sound is left in a full run. |
+| 9 | **All art and sound.** Every unit (33 with the 1.0 traits), 4 enemy types with melee and ranged bodies, 3 bosses, every building, spell library, music and ambience. | No stand-in art or sound is left in a full run. |
 | 10 | **1.0.** Settings, the adult content pack loader, polish, last balance pass, Windows build. | Every test in section 13 passes and Jorn plays a full run start to end. |
 
 Builds for Jorn: at most one a day unless he asks.
@@ -851,6 +851,126 @@ Sections 1 to 14 describe the MVP: the smallest full game that proves the fun, a
 (build order steps 1 to 7). This section describes what 1.0 adds on top of it, built during steps 8 to 10.
 Each part here replaces the matching MVP part when it's built, and keeps every rule above that it doesn't
 name.
+
+### Traits in 1.0
+
+The MVP's seven traits (section 5) teach the idea with 20 units. In 1.0 the army grows to **33 units** and
+**10 traits**: four big groups that go up to 6, and six roles that glue teams together. The same 33 units
+come every run, all open from the start.
+
+**Big groups** have a banner in their own color. They're who a unit fights for, and each one plays
+differently: Royal Guard lasts, Flame burns, Wildwood dodges and Free Company gets stronger as the fight
+goes on.
+
+| Group | Turns on at | What it gives | Look |
+|---|---|---|---|
+| **Royal Guard** | 2 / 4 / 6 | Royal Guard get +15% / +30% / +45% health. **At 6:** your other units get +15% health too. | Royal blue and silver, a tower under a crown |
+| **Order of the Flame** | 2 / 4 / 6 | Flame units' attacks burn for 15% / 30% / 45% of their attack each second, for 3 s. **At 6:** your other units' attacks burn for 15% too. | Ember orange and gold, a flame in a sun ring |
+| **Wildwood** | 2 / 4 / 6 | Wildwood units dodge 15% / 25% / 35% of attacks. **At 6:** your other units dodge 10% too. | Forest green and silver, a leaf under a moon |
+| **Free Company** | 2 / 4 / 6 | Each time an enemy falls, Free Company units deal +4% / +7% / +10% more damage this fight (up to 5 times). **At 6:** your other units get +4% each time too. | Black and gold, a coin with a sword through it |
+
+Every 6 works the same way: the group gets its biggest number, and a smaller copy goes to the whole team.
+Players learn that once. 6 is the top step; there's no step you can only reach with a Banner.
+
+Wildwood is the MVP's Elven trait, renamed everywhere at once when 1.0 lands, so it never has two names. It
+keeps its trait id in the data, so saves don't break. Free Company are sellswords who came for the pay and
+stayed for the fight. Flame moves from the MVP's 3 / 5 to 2 / 4 / 6 like the other groups, so no step is
+only one unit away from the next.
+
+**Roles** have a plain iron shield, so "banner = who they fight for, shield = what they do" reads at a glance.
+
+| Role | Turns on at | What it gives |
+|---|---|---|
+| Knight | 2 / 4 | Knights get +20 / +45 armor. |
+| Archer | 2 / 4 | Each attack gives Archers +5% / +10% attack speed (up to 5 times). |
+| Mage | 2 / 4 | Mage abilities hit and heal 20% / 50% harder. |
+| Cleric | 2 / 3 | All your units start with a 100 / 220 shield for 6 s. Clerics heal 20% / 40% more. |
+| **Rogue** (new) | 2 / 4 | Rogues land critical hits 20% / 40% more often. |
+| **Duelist** (new) | 2 / 4 | Duelists heal for 15% / 30% of the damage they deal. |
+
+Knight, Archer, Mage and Cleric keep their MVP numbers. Duelist healing counts as a heal, so Holy night
+boosts it. Flame's spread burn is still a burn, so Rain halves it. A dodged attack doesn't hit, so it puts
+no burn or other on-hit effect on the dodger.
+
+**The 33 units.** The 20 MVP units keep their numbers. Seven of the eight cut units come back with their
+table numbers (Vivienne stays cut), and six are new. Two heroines change groups: **Greta** joins Free Company
+(she's its captain and keeps Archer and Knight), and **Kes** joins Wildwood (the scout who hates walls runs
+with the forest folk). Every big group has at least one heroine.
+
+| Cost | Royal Guard | Order of the Flame | Wildwood | Free Company |
+|---|---|---|---|---|
+| 1 | **Wren** (Mage, Archer), Nell (Archer), Hilde (Knight) | Tilly (Cleric), Tobin (Knight) | Lira (Archer), Ithil (Duelist) | Sable (Rogue), Bram (Duelist) |
+| 2 | **Elodie** (Mage, Cleric), Magda (Knight) | Dario (Archer), Vesna (Rogue) | **Kes** (Archer, Mage), Thalia (Cleric), Sylvie (Mage) | Jory (Knight) |
+| 3 | **Isolde** (Knight, Cleric), Agnes (Cleric) | **Maren** (Mage, Cleric) | Kaelen (Rogue, Duelist) | **Greta** (Archer, Knight), Hedda (Cleric), Odette (Archer) |
+| 4 | Roland (Knight) | **Sera** (Knight, Mage), Zara (Mage) | Nyssa (Archer) | Corin (Rogue, Duelist) |
+| 5 | **Astrid** (Knight, Mage) | Celeste (Cleric) | Elowen (Mage) | Ulla (Duelist) |
+| **Units** | 9 | 8 | 8 | 8 |
+
+By cost that's 9 / 8 / 7 / 5 / 4. The new units are Bram (a farmhand turned sellsword), Jory (an old pikeman
+for hire), Hedda (a field surgeon who charges double for arrows), Corin (a knife fighter who left Malgrave's
+side), Elowen (warden of the Wildwood, an elf older than the castle) and Ulla (the grey-haired owner of the
+Free Company, who still collects the pay herself). All are adults with stated ages. Their numbers come from
+the stat rules in `reference/balance/` and are listed in
+[`reference/balance/units_1_0.md`](../reference/balance/units_1_0.md).
+
+Roles count 9 Knights, 8 Archers, 9 Mages, 8 Clerics, 4 Rogues and 5 Duelists. Wildwood has no Knights, so a
+Wildwood team brings its tanks from another group.
+
+**Trait rules in 1.0** (all data, checked by CI):
+
+- Each different unit counts once. A unit has at most 3 traits.
+- Every trait has at least two units costing 1 or 2, so it can start at Keep tier 1.
+- No two traits share more than 5 units. (Greta's move is what makes Royal Guard and Knight pass.)
+- A big group has at least 7 units, at least one at every cost, and its own 4- or 5-cost unit that's its
+  best damage or its best tank, so a group never needs an outsider as its star.
+- At most one added trait counts toward any one trait. A Banner can go on any trait, big groups included, so
+  6 always needs at least 5 real members. A Banner can't add a trait the unit already has.
+- Trait text names tags (burn, heal, shield, ranged, melee, ability) the same way night modifiers do, and no
+  trait names a night modifier. Modifiers stay the counter, never undone by a trait.
+
+**Showing a 6.** When a group reaches 6 in prep, its row in the trait list opens into a full banner and a wax
+seal stamps onto it. At the start of that fight a soft light in the group's color pulses under its units.
+The first time each run, one heroine from that group says a short line (a caption if none is on the board),
+and the why line can credit it: "The Flame burned through their front line." The trait list shows only traits
+that are on or one unit away, with "1 more unit" on the next step, so it stays short with 8 units on the
+board.
+
+**Shop odds in 1.0.** More units means each one shows up less often, so 5-costs get a little help at the top
+Keep tiers:
+
+| Keep tier | 1-cost | 2-cost | 3-cost | 4-cost | 5-cost |
+|---|---|---|---|---|---|
+| 3 | 27 | 33 | 27 | 13 | 0 |
+| 4 | 18 | 25 | 28 | 20 | 9 |
+
+Tiers 1 and 2 and the copies per unit stay as in the MVP. A one-player shop never runs out of copies, so
+finding six units of a group isn't the hard part: getting all six to 2 stars in 7-8 team slots is.
+
+**Built in three parts**, each one tested before the next:
+
+1. **Royal Guard and Flame go to 6** on the MVP's 20 units, plus the "showing a 6" moment. Data only, no new
+   art.
+2. **Wildwood:** Ithil, Sylvie, Kaelen and Nyssa come back, Elowen is new, and Kes moves.
+3. **Free Company, Rogue and Duelist:** Sable, Vesna and Odette come back, Bram, Jory, Hedda, Corin and Ulla
+   are new, and Greta moves.
+
+New code is four effect hooks: the "enemy falls" stack, crit chance, heal from damage, and the spread copy of
+a 6. Everything else is data.
+
+**Balance tests for 1.0 traits** (same style as section 13):
+
+| Test | Setup | Pass band |
+|---|---|---|
+| Groups fair | good bot forced into each big group | run wins within ±5 points of each other |
+| No forced 6 | good bot | a 6 is on the final board in 40-70% of runs; the best board with no 6 wins within 8 points of the best 6 board |
+| 6 vs best mix | capstone board vs best mixed board at team size 8, same stars | the capstone wins 52-60% |
+| No early 6 | good bot, with Banner and Battle plan | no group's 6 turns on before night 4 in more than 10% of runs |
+| Stars | good bot, 33 units vs the MVP's 20 | 2-stars by night 3 no more than 20% fewer; if it fails, lower wave budgets before adding copies |
+| Star inside the group | each 6 board | the top damage dealer (or top tank for Royal Guard) is a member in 70%+ of fights |
+| No dead unit | good bot, 2,000 runs | every unit is on the final board in 10-80% of runs |
+| Full stack with traits | a 6 plus every power buy plus the best Help modifier | no more than ×1.6 team power |
+| Dodge and crit caps | Wildwood 6 with Elowen's spell | no unit sits at the 80% cap for more than 2 s on average |
+| Heroines in 1.0 | each heroine forced into the army, Greta and Kes in their new groups | run wins within ±5 points of the middle heroine |
 
 ### Night modifiers in 1.0
 
@@ -1002,5 +1122,6 @@ one badge per modifier, one sky or field layer per Twist, and one tree-line prop
 ## 16. After 1.0
 
 Ideas that stay out of 1.0 so the core can prove itself first: Barricade (put two blocks on the board for a
-night), risk buys (Wager at the Bank, Dare at the Watchtower), a +1 team size run buy, a third Elven unit,
-more enemy types and bosses, and a weekly seeded run.
+night), risk buys (Wager at the Bank, Dare at the Watchtower), a +1 team size run buy, more enemy types and bosses, a weekly seeded run, and for traits: a step at 8
+for the big groups, a fifth group (Greywall Militia, the town under the wall), and two more roles (Hunter:
+more damage to elites and bosses; Herald: start with more mana).
