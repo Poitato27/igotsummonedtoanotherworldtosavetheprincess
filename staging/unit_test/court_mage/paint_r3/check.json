@@ -1,0 +1,485 @@
+{
+ "min_iou": 0.7,
+ "passed": 44,
+ "total": 48,
+ "picks": {
+  "back_charge": "back_charge_shadei2i88_s2.png",
+  "back_charge@flatc85r50": "back_charge_flatc85r50_s1.png",
+  "back_charge@flatc85r65": "back_charge_flatc85r65_s1.png",
+  "back_charge@flati2i88": "back_charge_flati2i88_s1.png",
+  "back_charge@flati2i92": "back_charge_flati2i92_s1.png",
+  "back_charge@shadec85r50": "back_charge_shadec85r50_s2.png",
+  "back_charge@shadec85r65": "back_charge_shadec85r65_s2.png",
+  "back_charge@shadei2i88": "back_charge_shadei2i88_s2.png",
+  "back_charge@shadei2i92": "back_charge_shadei2i92_s2.png",
+  "back_idle": "back_idle_shadei2i88_s1.png",
+  "back_idle@flatc85r50": "back_idle_flatc85r50_s1.png",
+  "back_idle@flatc85r65": "back_idle_flatc85r65_s1.png",
+  "back_idle@flati2i88": "back_idle_flati2i88_s1.png",
+  "back_idle@flati2i92": "back_idle_flati2i92_s1.png",
+  "back_idle@shadec85r50": "back_idle_shadec85r50_s1.png",
+  "back_idle@shadec85r65": "back_idle_shadec85r65_s1.png",
+  "back_idle@shadei2i88": "back_idle_shadei2i88_s1.png",
+  "back_idle@shadei2i92": "back_idle_shadei2i92_s1.png",
+  "front_release": "front_release_shadei2i88_s1.png",
+  "front_release@flatc85r50": "front_release_flatc85r50_s2.png",
+  "front_release@flatc85r65": "front_release_flatc85r65_s2.png",
+  "front_release@flati2i88": "front_release_flati2i88_s2.png",
+  "front_release@flati2i92": "front_release_flati2i92_s2.png",
+  "front_release@shadec85r50": "front_release_shadec85r50_s1.png",
+  "front_release@shadec85r65": "front_release_shadec85r65_s1.png",
+  "front_release@shadei2i88": "front_release_shadei2i88_s1.png",
+  "front_release@shadei2i92": "front_release_shadei2i92_s1.png"
+ },
+ "review": [],
+ "scores": {
+  "back_charge": [
+   {
+    "shape": 0.916,
+    "prop": 0.988,
+    "spill": 0.023,
+    "score": 1.386,
+    "file": "back_charge_flatc85r50_s1.png",
+    "guide": "flatc85r50",
+    "seed": 1
+   },
+   {
+    "shape": 0.894,
+    "prop": 0.997,
+    "spill": 0.057,
+    "score": 1.336,
+    "file": "back_charge_flatc85r50_s2.png",
+    "guide": "flatc85r50",
+    "seed": 2
+   },
+   {
+    "shape": 0.915,
+    "prop": 0.987,
+    "spill": 0.024,
+    "score": 1.385,
+    "file": "back_charge_flatc85r65_s1.png",
+    "guide": "flatc85r65",
+    "seed": 1
+   },
+   {
+    "shape": 0.894,
+    "prop": 0.997,
+    "spill": 0.057,
+    "score": 1.336,
+    "file": "back_charge_flatc85r65_s2.png",
+    "guide": "flatc85r65",
+    "seed": 2
+   },
+   {
+    "shape": 0.917,
+    "prop": 0.988,
+    "spill": 0.023,
+    "score": 1.388,
+    "file": "back_charge_flati2i88_s1.png",
+    "guide": "flati2i88",
+    "seed": 1
+   },
+   {
+    "shape": 0.895,
+    "prop": 0.997,
+    "spill": 0.056,
+    "score": 1.337,
+    "file": "back_charge_flati2i88_s2.png",
+    "guide": "flati2i88",
+    "seed": 2
+   },
+   {
+    "shape": 0.917,
+    "prop": 0.988,
+    "spill": 0.023,
+    "score": 1.388,
+    "file": "back_charge_flati2i92_s1.png",
+    "guide": "flati2i92",
+    "seed": 1
+   },
+   {
+    "shape": 0.895,
+    "prop": 0.997,
+    "spill": 0.056,
+    "score": 1.337,
+    "file": "back_charge_flati2i92_s2.png",
+    "guide": "flati2i92",
+    "seed": 2
+   },
+   {
+    "shape": 0.958,
+    "prop": 0.989,
+    "spill": 0.011,
+    "score": 1.442,
+    "file": "back_charge_shadec85r50_s1.png",
+    "guide": "shadec85r50",
+    "seed": 1
+   },
+   {
+    "shape": 0.986,
+    "prop": 0.998,
+    "spill": 0.0,
+    "score": 1.484,
+    "file": "back_charge_shadec85r50_s2.png",
+    "guide": "shadec85r50",
+    "seed": 2
+   },
+   {
+    "shape": 0.958,
+    "prop": 0.989,
+    "spill": 0.011,
+    "score": 1.442,
+    "file": "back_charge_shadec85r65_s1.png",
+    "guide": "shadec85r65",
+    "seed": 1
+   },
+   {
+    "shape": 0.985,
+    "prop": 0.997,
+    "spill": 0.0,
+    "score": 1.484,
+    "file": "back_charge_shadec85r65_s2.png",
+    "guide": "shadec85r65",
+    "seed": 2
+   },
+   {
+    "shape": 0.96,
+    "prop": 0.991,
+    "spill": 0.011,
+    "score": 1.445,
+    "file": "back_charge_shadei2i88_s1.png",
+    "guide": "shadei2i88",
+    "seed": 1
+   },
+   {
+    "shape": 0.987,
+    "prop": 0.998,
+    "spill": 0.0,
+    "score": 1.486,
+    "file": "back_charge_shadei2i88_s2.png",
+    "guide": "shadei2i88",
+    "seed": 2
+   },
+   {
+    "shape": 0.96,
+    "prop": 0.991,
+    "spill": 0.011,
+    "score": 1.445,
+    "file": "back_charge_shadei2i92_s1.png",
+    "guide": "shadei2i92",
+    "seed": 1
+   },
+   {
+    "shape": 0.987,
+    "prop": 0.998,
+    "spill": 0.0,
+    "score": 1.486,
+    "file": "back_charge_shadei2i92_s2.png",
+    "guide": "shadei2i92",
+    "seed": 2
+   }
+  ],
+  "back_idle": [
+   {
+    "shape": 0.894,
+    "prop": 0.988,
+    "spill": 0.035,
+    "score": 1.353,
+    "file": "back_idle_flatc85r50_s1.png",
+    "guide": "flatc85r50",
+    "seed": 1
+   },
+   {
+    "shape": 0.861,
+    "prop": 0.985,
+    "spill": 0.065,
+    "score": 1.289,
+    "file": "back_idle_flatc85r50_s2.png",
+    "guide": "flatc85r50",
+    "seed": 2
+   },
+   {
+    "shape": 0.893,
+    "prop": 0.988,
+    "spill": 0.035,
+    "score": 1.352,
+    "file": "back_idle_flatc85r65_s1.png",
+    "guide": "flatc85r65",
+    "seed": 1
+   },
+   {
+    "shape": 0.861,
+    "prop": 0.985,
+    "spill": 0.065,
+    "score": 1.289,
+    "file": "back_idle_flatc85r65_s2.png",
+    "guide": "flatc85r65",
+    "seed": 2
+   },
+   {
+    "shape": 0.895,
+    "prop": 0.99,
+    "spill": 0.035,
+    "score": 1.355,
+    "file": "back_idle_flati2i88_s1.png",
+    "guide": "flati2i88",
+    "seed": 1
+   },
+   {
+    "shape": 0.862,
+    "prop": 0.985,
+    "spill": 0.064,
+    "score": 1.291,
+    "file": "back_idle_flati2i88_s2.png",
+    "guide": "flati2i88",
+    "seed": 2
+   },
+   {
+    "shape": 0.895,
+    "prop": 0.99,
+    "spill": 0.035,
+    "score": 1.355,
+    "file": "back_idle_flati2i92_s1.png",
+    "guide": "flati2i92",
+    "seed": 1
+   },
+   {
+    "shape": 0.862,
+    "prop": 0.985,
+    "spill": 0.064,
+    "score": 1.291,
+    "file": "back_idle_flati2i92_s2.png",
+    "guide": "flati2i92",
+    "seed": 2
+   },
+   {
+    "shape": 0.978,
+    "prop": 0.992,
+    "spill": 0.0,
+    "score": 1.474,
+    "file": "back_idle_shadec85r50_s1.png",
+    "guide": "shadec85r50",
+    "seed": 1
+   },
+   {
+    "shape": 0.976,
+    "prop": 0.992,
+    "spill": 0.0,
+    "score": 1.472,
+    "file": "back_idle_shadec85r50_s2.png",
+    "guide": "shadec85r50",
+    "seed": 2
+   },
+   {
+    "shape": 0.977,
+    "prop": 0.992,
+    "spill": 0.0,
+    "score": 1.473,
+    "file": "back_idle_shadec85r65_s1.png",
+    "guide": "shadec85r65",
+    "seed": 1
+   },
+   {
+    "shape": 0.976,
+    "prop": 0.991,
+    "spill": 0.001,
+    "score": 1.471,
+    "file": "back_idle_shadec85r65_s2.png",
+    "guide": "shadec85r65",
+    "seed": 2
+   },
+   {
+    "shape": 0.98,
+    "prop": 0.994,
+    "spill": 0.0,
+    "score": 1.477,
+    "file": "back_idle_shadei2i88_s1.png",
+    "guide": "shadei2i88",
+    "seed": 1
+   },
+   {
+    "shape": 0.978,
+    "prop": 0.993,
+    "spill": 0.0,
+    "score": 1.474,
+    "file": "back_idle_shadei2i88_s2.png",
+    "guide": "shadei2i88",
+    "seed": 2
+   },
+   {
+    "shape": 0.98,
+    "prop": 0.994,
+    "spill": 0.0,
+    "score": 1.477,
+    "file": "back_idle_shadei2i92_s1.png",
+    "guide": "shadei2i92",
+    "seed": 1
+   },
+   {
+    "shape": 0.978,
+    "prop": 0.993,
+    "spill": 0.0,
+    "score": 1.474,
+    "file": "back_idle_shadei2i92_s2.png",
+    "guide": "shadei2i92",
+    "seed": 2
+   }
+  ],
+  "front_release": [
+   {
+    "shape": 0.691,
+    "prop": 1.0,
+    "spill": 0.217,
+    "score": 0.974,
+    "file": "front_release_flatc85r50_s1.png",
+    "guide": "flatc85r50",
+    "seed": 1
+   },
+   {
+    "shape": 0.845,
+    "prop": 1.0,
+    "spill": 0.072,
+    "score": 1.273,
+    "file": "front_release_flatc85r50_s2.png",
+    "guide": "flatc85r50",
+    "seed": 2
+   },
+   {
+    "shape": 0.691,
+    "prop": 1.0,
+    "spill": 0.217,
+    "score": 0.974,
+    "file": "front_release_flatc85r65_s1.png",
+    "guide": "flatc85r65",
+    "seed": 1
+   },
+   {
+    "shape": 0.845,
+    "prop": 1.0,
+    "spill": 0.072,
+    "score": 1.273,
+    "file": "front_release_flatc85r65_s2.png",
+    "guide": "flatc85r65",
+    "seed": 2
+   },
+   {
+    "shape": 0.692,
+    "prop": 1.0,
+    "spill": 0.217,
+    "score": 0.974,
+    "file": "front_release_flati2i88_s1.png",
+    "guide": "flati2i88",
+    "seed": 1
+   },
+   {
+    "shape": 0.846,
+    "prop": 1.0,
+    "spill": 0.072,
+    "score": 1.274,
+    "file": "front_release_flati2i88_s2.png",
+    "guide": "flati2i88",
+    "seed": 2
+   },
+   {
+    "shape": 0.692,
+    "prop": 1.0,
+    "spill": 0.217,
+    "score": 0.974,
+    "file": "front_release_flati2i92_s1.png",
+    "guide": "flati2i92",
+    "seed": 1
+   },
+   {
+    "shape": 0.846,
+    "prop": 1.0,
+    "spill": 0.072,
+    "score": 1.274,
+    "file": "front_release_flati2i92_s2.png",
+    "guide": "flati2i92",
+    "seed": 2
+   },
+   {
+    "shape": 0.985,
+    "prop": 1.0,
+    "spill": 0.0,
+    "score": 1.485,
+    "file": "front_release_shadec85r50_s1.png",
+    "guide": "shadec85r50",
+    "seed": 1
+   },
+   {
+    "shape": 0.904,
+    "prop": 1.0,
+    "spill": 0.037,
+    "score": 1.367,
+    "file": "front_release_shadec85r50_s2.png",
+    "guide": "shadec85r50",
+    "seed": 2
+   },
+   {
+    "shape": 0.985,
+    "prop": 1.0,
+    "spill": 0.0,
+    "score": 1.485,
+    "file": "front_release_shadec85r65_s1.png",
+    "guide": "shadec85r65",
+    "seed": 1
+   },
+   {
+    "shape": 0.903,
+    "prop": 1.0,
+    "spill": 0.037,
+    "score": 1.366,
+    "file": "front_release_shadec85r65_s2.png",
+    "guide": "shadec85r65",
+    "seed": 2
+   },
+   {
+    "shape": 0.986,
+    "prop": 1.0,
+    "spill": 0.0,
+    "score": 1.486,
+    "file": "front_release_shadei2i88_s1.png",
+    "guide": "shadei2i88",
+    "seed": 1
+   },
+   {
+    "shape": 0.905,
+    "prop": 1.0,
+    "spill": 0.037,
+    "score": 1.368,
+    "file": "front_release_shadei2i88_s2.png",
+    "guide": "shadei2i88",
+    "seed": 2
+   },
+   {
+    "shape": 0.986,
+    "prop": 1.0,
+    "spill": 0.0,
+    "score": 1.486,
+    "file": "front_release_shadei2i92_s1.png",
+    "guide": "shadei2i92",
+    "seed": 1
+   },
+   {
+    "shape": 0.905,
+    "prop": 1.0,
+    "spill": 0.037,
+    "score": 1.368,
+    "file": "front_release_shadei2i92_s2.png",
+    "guide": "shadei2i92",
+    "seed": 2
+   }
+  ]
+ },
+ "mean_shape_by_method": {
+  "flatc85r50": 0.85,
+  "flatc85r65": 0.85,
+  "flati2i88": 0.851,
+  "flati2i92": 0.851,
+  "shadec85r50": 0.965,
+  "shadec85r65": 0.964,
+  "shadei2i88": 0.966,
+  "shadei2i92": 0.966
+ }
+}
