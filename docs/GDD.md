@@ -182,7 +182,8 @@ Castle health starts at **60** (+5 for each Walls level). When you lose a fight,
 Threat: a normal enemy is 1, an elite is 2 and a boss is 4. Running out of time counts as a loss. Prep always
 shows what's at stake: "If you lose: up to 6".
 
-Castle health never heals by itself. The Walls sell Repair in the day (section 6).
+Without the Walls, castle health never heals by itself. With the Walls, your builders fix part of the damage
+every dawn for free, and the Walls also sell Repair for when you need more (section 6).
 
 | Castle state | Castle health | What you see |
 |---|---|---|
@@ -448,7 +449,7 @@ type of enemy, so it pays to scout first and pick the right one.
 | **Barracks** | Free. You build it in the tutorial. | A free guard joins your bench every night. Level 1: a random 1-cost unit. Level 2: a copy of a 1- or 2-cost unit you own. Level 3: you pick 1 of 3. With a full bench, or from night 5 on at level 1, you get 2 gold instead. |
 | **Bank** | Free. You build it in the tutorial. | Nothing. You go there to turn gold now into more gold later. |
 | **Training Field** | Free. You build it in the tutorial. | Nothing. You go there to train your army. |
-| **Walls** | 20 Renown. | Each level gives your castle 5 more health. |
+| **Walls** | 20 Renown. | Your builders fix the castle every dawn for free: 1 health at level 1, 2 at level 2, 3 at level 3 (never above your max). Each level also gives your castle 5 more max health. |
 | **Great Hall** | 20 Renown. | Level 2: your first Hang Out each day is free. Level 3: once a run, a dinner in the Hall with everyone at the table. |
 | **Kitchens** | 30 Renown, from castle level 2. | Nothing. You go there for a Feast. |
 | **Armory** | 30 Renown, from castle level 2. | Nothing. You go there for armor and Banners. |
