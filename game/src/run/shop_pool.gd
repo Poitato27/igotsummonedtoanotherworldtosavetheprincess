@@ -14,6 +14,8 @@ const ODDS: Array[Array] = [
 
 var content: ContentSet
 var left: Dictionary[StringName, int] = {}
+## The Barracks' Muster: trait id -> times bought. Each makes that trait's units 50% more likely.
+var muster: Dictionary = {}
 
 
 func _init(p_content: ContentSet) -> void:
@@ -39,8 +41,9 @@ static func odds(keep_tier: int) -> Array:
 
 
 ## Rolls one shop slot and takes it out of the pool. Null if the pool is empty for every open cost.
-func roll(rng: Pcg32, keep_tier: int) -> UnitData:
-	var row: Array = odds(keep_tier)
+## `row_override`: other odds for tonight (the Gatehouse's Open the gate), or [] for the normal ones.
+func roll(rng: Pcg32, keep_tier: int, row_override: Array = []) -> UnitData:
+	var row: Array = odds(keep_tier) if row_override.is_empty() else row_override
 	var r: int = rng.bounded(100)
 	var cost: int = 1
 	var acc: int = 0
@@ -68,12 +71,22 @@ func _pick_of_cost(rng: Pcg32, cost: int) -> UnitData:
 	var total: int = 0
 	var units: Array[UnitData] = content.units_of_cost(cost)
 	for u: UnitData in units:
-		total += count(u)
+		total += _weight(u)
 	if total <= 0:
 		return null
 	var r: int = rng.bounded(total)
 	for u: UnitData in units:
-		r -= count(u)
+		r -= _weight(u)
 		if r < 0:
 			return u
 	return null
+
+
+## Copies left, or with a Muster: copies x (2 + musters of its traits), so each Muster is +50%.
+func _weight(u: UnitData) -> int:
+	if muster.is_empty():
+		return count(u)
+	var m: int = 0
+	for t: TraitData in u.traits:
+		m += int(muster.get(t.id, 0))
+	return count(u) * (2 + m)

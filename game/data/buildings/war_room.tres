@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://src/castle/buy_data.gd" id="1_i3tcr"]
+[ext_resource type="Script" path="res://src/castle/building_data.gd" id="2_nch5s"]
+
+[sub_resource type="Resource" id="Resource_xtxie"]
+script = ExtResource("1_i3tcr")
+id = &"battle_plan"
+display_name = "Battle plan"
+effect_text = "One extra unit can fight on your board tonight."
+prices = PackedInt32Array(15)
+wait = 3
+values = PackedInt32Array()
+shown = PackedInt32Array()
+
+[resource]
+script = ExtResource("2_nch5s")
+id = &"war_room"
+display_name = "War Room"
+glyph = "R"
+about = "Nothing by itself. You go there for a Battle plan."
+level_texts = PackedStringArray("Battle plan.", "Nothing new yet.", "Nothing new yet.")
+costs = PackedInt32Array(50, 90, 180)
+castle_level_needed = 3
+buys = Array[ExtResource("1_i3tcr")]([SubResource("Resource_xtxie")])
+spot = Vector2(948, 290)
+plot = PackedVector2Array()

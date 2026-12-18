@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://src/castle/buy_data.gd" id="1_dg5ik"]
+[ext_resource type="Script" path="res://src/castle/building_data.gd" id="2_vxc5h"]
+
+[sub_resource type="Resource" id="Resource_o1o27"]
+script = ExtResource("1_dg5ik")
+id = &"savings"
+display_name = "Savings"
+effect_text = "You get 2 extra gold at the start of every night."
+kind = &"run"
+prices = PackedInt32Array(10, 15, 20)
+max_by_level = true
+values = PackedInt32Array()
+shown = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_d6c77"]
+script = ExtResource("1_dg5ik")
+id = &"interest"
+display_name = "Interest"
+effect_text = "When a night starts, +1 gold for every 10 gold you have (up to 3)."
+kind = &"run"
+prices = PackedInt32Array(10)
+max_buys = 1
+values = PackedInt32Array()
+shown = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_ocls3"]
+script = ExtResource("1_dg5ik")
+id = &"loan"
+display_name = "Loan"
+effect_text = "You get 15 gold now and pay back 20 at the next dawn."
+prices = PackedInt32Array(0)
+wait = 2
+power = false
+level_needed = 3
+not_last_night = true
+values = PackedInt32Array()
+shown = PackedInt32Array()
+
+[resource]
+script = ExtResource("2_vxc5h")
+id = &"bank"
+display_name = "Bank"
+glyph = "$"
+about = "Nothing by itself. You go there to turn gold now into more gold later."
+level_texts = PackedStringArray("Savings once a run.", "Savings twice a run.", "Savings 3 times a run, and Loan.")
+costs = PackedInt32Array(0, 40, 110)
+free = true
+buys = Array[ExtResource("1_dg5ik")]([SubResource("Resource_o1o27"), SubResource("Resource_d6c77"), SubResource("Resource_ocls3")])
+spot = Vector2(1372, 410)
+plot = PackedVector2Array()

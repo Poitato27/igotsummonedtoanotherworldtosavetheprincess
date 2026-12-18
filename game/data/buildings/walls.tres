@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://src/castle/buy_data.gd" id="1_xombo"]
+[ext_resource type="Script" path="res://src/castle/building_data.gd" id="2_j726c"]
+
+[sub_resource type="Resource" id="Resource_in1tw"]
+script = ExtResource("1_xombo")
+id = &"repair"
+display_name = "Repair"
+effect_text = "Your castle gets 5 health back."
+kind = &"now"
+prices = PackedInt32Array(6)
+price_step = 2
+values = PackedInt32Array(5)
+shown = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_iwqtf"]
+script = ExtResource("1_xombo")
+id = &"boiling_oil"
+display_name = "Boiling oil"
+effect_text = "Every enemy has 8% less health tonight."
+prices = PackedInt32Array(10)
+wait = 3
+level_needed = 2
+values = PackedInt32Array(80)
+shown = PackedInt32Array()
+
+[resource]
+script = ExtResource("2_j726c")
+id = &"walls"
+display_name = "Walls"
+glyph = "W"
+about = "Your builders fix the castle every dawn for free. Each level also gives your castle 5 more max health."
+level_texts = PackedStringArray("+5 max health. Fixes 1 health every dawn.", "+10 max health. Fixes 2 every dawn. Boiling oil.", "+15 max health. Fixes 3 every dawn.")
+costs = PackedInt32Array(20, 40, 90)
+buys = Array[ExtResource("1_xombo")]([SubResource("Resource_in1tw"), SubResource("Resource_iwqtf")])
+spot = Vector2(1108, 160)
+plot = PackedVector2Array()

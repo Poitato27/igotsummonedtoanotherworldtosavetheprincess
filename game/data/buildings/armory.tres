@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://src/castle/buy_data.gd" id="1_4yfky"]
+[ext_resource type="Script" path="res://src/castle/building_data.gd" id="2_2xlpg"]
+
+[sub_resource type="Resource" id="Resource_q0h5h"]
+script = ExtResource("1_4yfky")
+id = &"shield_wall"
+display_name = "Shield wall"
+effect_text = "Your front row has +{v} armor tonight. Best against Raiders."
+prices = PackedInt32Array(8)
+wait = 1
+camp = true
+values = PackedInt32Array(6, 9, 12)
+shown = PackedInt32Array(6, 9, 12)
+
+[sub_resource type="Resource" id="Resource_6u48b"]
+script = ExtResource("1_4yfky")
+id = &"banner"
+display_name = "Banner"
+effect_text = "Pick a trait: it counts one more unit, so you reach a bigger trait bonus."
+kind = &"run"
+prices = PackedInt32Array(20, 30)
+max_buys = 2
+level_needed = 2
+pick = &"trait"
+values = PackedInt32Array()
+shown = PackedInt32Array()
+
+[resource]
+script = ExtResource("2_2xlpg")
+id = &"armory"
+display_name = "Armory"
+glyph = "A"
+about = "Nothing by itself. You go there for armor and Banners."
+level_texts = PackedStringArray("Shield wall: +6 armor.", "Shield wall: +9 armor, and Banner.", "Shield wall: +12 armor.")
+costs = PackedInt32Array(30, 50, 120)
+castle_level_needed = 2
+buys = Array[ExtResource("1_4yfky")]([SubResource("Resource_q0h5h"), SubResource("Resource_6u48b")])
+spot = Vector2(1070, 790)
+plot = PackedVector2Array()
