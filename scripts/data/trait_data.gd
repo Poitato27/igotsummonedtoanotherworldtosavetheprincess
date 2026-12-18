@@ -41,3 +41,33 @@ func tier_for(count: int) -> int:
 		if count >= tiers[i]:
 			t = i
 	return t
+
+
+## What each step does, in plain words (the trait panel, fix list R3-TRAIT-2): "2 · +20 armor".
+## `tps` = fight ticks per second. Armor is flat; every other bonus is per mille (shown as %).
+func step_lines(tps: int = 20) -> PackedStringArray:
+	var out := PackedStringArray()
+	var who: String = "%ss" % display_name if type == Type.CLASS else "%s units" % display_name
+	for i: int in tiers.size():
+		var parts := PackedStringArray()
+		if bonus_stat != Stat.Kind.NONE and i < bonus_values.size():
+			var v: int = bonus_values[i]
+			var amount: String = "+%d" % v if bonus_stat == Stat.Kind.ARMOR else "+%d%%" % (v / 10)
+			parts.append("%s %s for %s" % [amount, Stat.name_of(bonus_stat), who])
+		var sv: int = special_values[i] if i < special_values.size() else 0
+		var secs: int = effect_ticks / maxi(tps, 1)
+		match special:
+			Special.ATTACK_SPEED_STACKS:
+				parts.append("each hit +%d%% attack speed (max %d hits)" % [sv / 10, max_stacks])
+			Special.BURN_ON_HIT:
+				parts.append("hits burn for %d%% of attack each second, %d s" % [sv / 10, secs])
+			Special.TEAM_SHIELD_AT_START:
+				parts.append("fight start: every unit gets a %d shield for %d s" % [sv, secs])
+			Special.DODGE_CHANCE:
+				parts.append("%d%% chance to dodge a hit" % (sv / 10))
+			Special.CRIT_CHANCE:
+				parts.append("%d%% chance to crit (+50%% damage)" % (sv / 10))
+			Special.NEXT_TO_ALLY_DAMAGE_CUT:
+				parts.append("%d%% less damage next to another %s" % [sv / 10, display_name])
+		out.append("%d · %s" % [tiers[i], ", ".join(parts)])
+	return out

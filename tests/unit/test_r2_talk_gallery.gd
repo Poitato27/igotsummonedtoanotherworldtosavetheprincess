@@ -30,3 +30,20 @@ func test_gallery_locked_hearts_say_exact_needs() -> void:
 
 func test_run_end_hook_line() -> void:
 	assert_eq(DayScreen.END_HOOK, "Your army is gone at dawn. She stays.")
+
+
+func test_trait_panel_says_what_each_step_does() -> void:
+	var cs: ContentSet = preload("res://data/run1_content.tres")
+	var knight: TraitData = null
+	for t: TraitData in cs.traits:
+		if t.id == &"knight":
+			knight = t
+	assert_not_null(knight)
+	var lines: PackedStringArray = knight.step_lines(20)
+	assert_eq(lines.size(), knight.tiers.size())
+	assert_string_contains(lines[0], "armor")
+	var tip: String = NightScreen.trait_tip_text(knight, 3, 20)
+	assert_string_contains(tip, "▶ 2 ·")
+	for t: TraitData in cs.traits:
+		for l: String in t.step_lines(20):
+			assert_false(l.ends_with("· "), "%s step text is empty" % t.id)

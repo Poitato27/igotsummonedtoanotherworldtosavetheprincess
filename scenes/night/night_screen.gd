@@ -82,6 +82,10 @@ var _stage_pips: Control
 var _stage_info: Label
 var _traits_box: PanelContainer
 var _traits_ctrl: Control
+## Trait panel (fix list R3-TRAIT-2): point at a trait row to see what each step does.
+var _trait_tip: PanelContainer
+var _trait_tip_text: RichTextLabel
+var _trait_rows: Array[Array] = []   # [TraitData, top y, height] as drawn
 var _info_box: PanelContainer
 var _side: RichTextLabel
 var _legend: Label
@@ -904,7 +908,22 @@ func _build_hud() -> void:
 	_traits_ctrl = Control.new()
 	_traits_ctrl.custom_minimum_size = Vector2(230, 60)
 	_traits_ctrl.draw.connect(_draw_traits)
+	_traits_ctrl.mouse_filter = Control.MOUSE_FILTER_PASS
+	_traits_ctrl.gui_input.connect(_on_traits_input)
+	_traits_ctrl.mouse_exited.connect(func() -> void: _trait_tip.visible = false)
 	_traits_box.add_child(_traits_ctrl)
+	_trait_tip = PanelContainer.new()
+	_trait_tip.add_theme_stylebox_override("panel", HeraldryStyle.sheet(Color(0.07, 0.06, 0.09, 0.96), false, 14.0))
+	_trait_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_trait_tip.visible = false
+	_trait_tip.z_index = 20
+	_ui.add_child(_trait_tip)
+	_trait_tip_text = RichTextLabel.new()
+	_trait_tip_text.bbcode_enabled = true
+	_trait_tip_text.fit_content = true
+	_trait_tip_text.custom_minimum_size = Vector2(340, 0)
+	_trait_tip_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_trait_tip.add_child(_trait_tip_text)
 
 	# Info (right): unit card, next wave, shop chance, tonight's units.
 	_info_box = PanelContainer.new()
@@ -1129,6 +1148,36 @@ func _draw_pips() -> void:
 
 
 ## Trait rows like TFT: icon, count, steps, name. Active traits first.
+func _on_traits_input(e: InputEvent) -> void:
+	if e is InputEventMouseMotion:
+		show_trait_tip((e as InputEventMouseMotion).position.y)
+
+
+## Shows the trait panel for the row at this height in the trait column (hidden when none).
+func show_trait_tip(local_y: float) -> void:
+	var counts: Dictionary[StringName, int] = sim.trait_counts if mode == Mode.FIGHT and sim != null else state.trait_counts()
+	for r: Array in _trait_rows:
+		if local_y >= float(r[1]) and local_y < float(r[1]) + float(r[2]):
+			var t: TraitData = r[0]
+			_trait_tip_text.text = trait_tip_text(t, counts.get(t.id, 0), content.config.ticks_per_second)
+			_trait_tip.reset_size()
+			var at: Vector2 = _traits_ctrl.global_position - _ui.global_position
+			_trait_tip.position = Vector2(at.x + 250.0, at.y + float(r[1]) - 6.0)
+			_trait_tip.visible = true
+			return
+	_trait_tip.visible = false
+
+
+## "Knight · 3 units": one line on what it is, then each step, the step you have in bold.
+static func trait_tip_text(t: TraitData, n: int, tps: int) -> String:
+	var lines := PackedStringArray(["[b]%s[/b] · %d %s" % [t.display_name, n, "unit" if n == 1 else "units"]])
+	var have: int = t.tier_for(n)
+	var steps: PackedStringArray = t.step_lines(tps)
+	for i: int in steps.size():
+		lines.append(("[b]▶ %s[/b]" if i == have else "[color=#b9b0a0]   %s[/color]") % steps[i])
+	return "\n".join(lines)
+
+
 func _draw_traits() -> void:
 	var counts: Dictionary[StringName, int] = sim.trait_counts if mode == Mode.FIGHT and sim != null else state.trait_counts()
 	var shown: Array[TraitData] = []
@@ -1150,9 +1199,11 @@ func _draw_traits() -> void:
 		_traits_ctrl.draw_string(body, Vector2(4, px + 4), "No traits yet", HORIZONTAL_ALIGNMENT_LEFT, -1, px, UiTheme.MUTED)
 		_traits_ctrl.draw_string(body, Vector2(4, px * 2 + 10), "Place units to start them.", HORIZONTAL_ALIGNMENT_LEFT, 226, px - 2, UiTheme.MUTED)
 		y = float(px) * 2.0 + 16.0
+	_trait_rows.clear()
 	for t: TraitData in shown.slice(0, 8):
 		var n: int = counts.get(t.id, 0)
 		var on: bool = t.tier_for(n) >= 0
+		_trait_rows.append([t, y, row_h])
 		# Trait badge: the trait's shield with 1-3 charges by step reached (GDD §9a); not active = dimmed.
 		var bh: float = minf(row_h - 6.0, 40.0)
 		var badge: Texture2D = UiTheme.trait_badge(t.id, t.tier_for(n) + 1 if on else 1)

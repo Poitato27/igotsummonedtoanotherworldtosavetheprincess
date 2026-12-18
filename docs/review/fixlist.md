@@ -91,3 +91,14 @@ into one row; the row says which other ids found the same thing.
 | R2-WORDS-62 | WORDS | day_screens/03e_heart_scene_page1 vs 03_dawn, 11_run_end | Scenes use straight quotes ("My first night...") while dawn and run end use curly quotes (“...”). | nice: one quote style in all shown text | open |  |
 | R2-TALK-63 | TALK | day_screens/12_gallery | The help line for the focused heroine says "Win fights with them on the board". She is one woman, so "them" reads wrong. Wren, Kestrel and Astrid have a ♥ in the list but no heart count, while the other five show "♥0". | nice: the help line says "her", and all 8 heroine rows use the same bond format | fixed | #46 |
 | R2-CODE-64 | CODE | day_screens/11_run_end | The run end says "+0 Unlock Points (you have 0)" on run 3 with 3 fights won. GDD §6 gives a floor of 15 in the first 3 runs, and meta_rules.gd has it. The shot script likely sets the run to over by hand and skips the real meta step, so Jorn sees a wrong number in the review shot. | nice: the shot reaches the run end through the real path and shows the floor (+15) | open |  |
+
+## Round 3: Jorn's playtest notes (18 Dec, build_2026-12-17b)
+
+Jorn played the build (msg in project chat, 18 Dec 07:50 UTC). The bigger layout work (where info goes, how much text) is in the UI study thread; this list keeps the small fixes.
+
+| ID | Area | Shot or screen | Problem | Done when | Status | Fixed in |
+|---|---|---|---|---|---|---|
+| R3-HUD-1 | HUD | Jorn's screenshot (fight screen, 16:9, right edge) | The right side of the screen is never really used: at 16:9 the HUD page sits in the middle, so the right strip is only grass. | must: the right side carries useful info at 16:9 (layout from the UI study thread) | open |  |
+| R3-TRAIT-2 | TRAIT | fight and prep, trait column | You can see "Knight 3 / 4" but there is no way to see what the trait does. | must: pointing at a trait shows what each step does, with the step you have marked | fixed | #46 |
+| R3-WORDS-3 | WORDS | all screens | There is a lot of text everywhere. | must: each screen's text cut down to what the player needs now (layout and rules from the UI study thread) | open |  |
+

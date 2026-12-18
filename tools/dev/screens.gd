@@ -52,6 +52,9 @@ func _run() -> void:
 	ns._tutor_next()
 	ns.prep.point_at_hex(Hex.index(Vector2i(3, 5)))
 	await _shot("06_prep_board", 20)
+	ns.show_trait_tip(10.0)
+	await _shot("06b_trait_panel", 6)
+	ns._trait_tip.visible = false
 	ns._start_fight()
 	await _shot("07_fight_start", 30)
 	await _shot("08_fight_mid", 70)
