@@ -84,6 +84,9 @@ func _new_shop() -> void:
 	for d: UnitData in shop:
 		if d != null:
 			run.pool.give(d)
+	if run is TutorialRun and (run as TutorialRun).fill_shop(shop, fight, _rolls):   # r3tut: the tutorial's set shops
+		_rolls += 1   # r3tut
+		return   # r3tut
 	var rng: Pcg32 = RngStreams.make(run.run_seed, RngStreams.Stream.SHOP, run.night, fight, _rolls)
 	_rolls += 1
 	for i: int in SHOP_SLOTS:
@@ -242,6 +245,8 @@ func ghost_wave() -> Array[UnitPlacement]:
 ## Any fight's wave tonight (1..fights()), as the game will build it: the whole night is known ahead,
 ## so the banner can show each fight. Doesn't change the night (no Archers' shot here).
 func wave_for(f: int) -> Array[UnitPlacement]:
+	if run is TutorialRun:   # r3tut
+		return (run as TutorialRun).wave(f)   # r3tut
 	if run.night == 0:
 		return WaveBuilder.build_night0(run.rc, f)
 	var extra: int = run.modifier_effect(run.night, NightModifierData.Effect.EXTRA_ENEMIES)

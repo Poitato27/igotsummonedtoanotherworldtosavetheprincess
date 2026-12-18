@@ -116,12 +116,18 @@ func new_run(advisor: StringName, difficulty: int = RunState.NORMAL) -> void:
 ## yes: "Give up your run on night N?" Yes pays its Renown, then the Start a run screen opens.
 func ask_new_run(from: Node = null) -> ConfirmBox:
 	if not has_run():
+		if Tutorial.needed(profile):   # r3tut: a new player's first run is the tutorial run (or skip it)
+			TutorialFlow.offer(from)   # r3tut
+			return null   # r3tut
+		if Tutorial.building(profile):   # r3tut: the build tutorial comes before run 1
+			goto(CASTLE)   # r3tut
+			return null   # r3tut
 		goto(NEW_RUN)
 		return null
 	var q: String = "Give up your run on night %d? You still get its Renown." % run.night
 	return ConfirmBox.ask(from, q, func() -> void:
 		give_up_run()
-		goto(NEW_RUN))
+		ask_new_run(from))   # r3tut: the tutorial checks above
 
 
 ## Ends the run that is going now: its Renown goes into the profile (Profile.add_run) and the save is gone.
@@ -143,6 +149,9 @@ func start_night() -> void:
 ## the run end screen.
 func end_night() -> void:
 	night = null
+	if run is TutorialRun and run.is_over():   # r3tut: Isolde's Heart 1, then the run end
+		TutorialFlow.end_night(get_tree().current_scene)   # r3tut
+		return   # r3tut
 	if run.is_over():
 		goto(RUN_END)
 	elif run.boon_pending:
@@ -204,7 +213,7 @@ func continue_line() -> String:
 	if run.boon_pending:
 		return "Night 5: pick your boon"
 	if run.night == 0:
-		return "Night 0, fight %d of %d" % [mini(night.fight, night.fights()) if night != null else 1, RunState.FIRST_NIGHT_FIGHTS]
+		return "Night 0, fight %d of %d" % [mini(night.fight, night.fights()) if night != null else 1, run.fights_in_night(0)]   # r3tut
 	if night != null and night.fight_started:
 		return "Night %d, back into fight %d" % [run.night, mini(night.fight, 5)]
 	if night != null:
@@ -281,7 +290,10 @@ func _pay_run_end() -> void:
 	if run == null or run == _paid_run:
 		return
 	_paid_run = run
-	profile.add_run(run)
+	if run is TutorialRun:   # r3tut: no Renown and not a run played
+		Tutorial.pay(profile)   # r3tut
+	else:
+		profile.add_run(run)
 	RunSave.delete()
 
 

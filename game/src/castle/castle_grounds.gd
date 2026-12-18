@@ -72,11 +72,19 @@ func _ready() -> void:
 	_layout()
 	var first: StringName = open_at if open_at != &"" else &"keep"
 	open_at = &""
+	if not day and Tutorial.building(profile) and Tutorial.next_build(profile) != &"":   # r3tut: the build tutorial
+		first = Tutorial.next_build(profile)   # r3tut
 	_select(first)
 	if first != &"keep":
 		_focus_panel()
 	else:
 		_spot(first).grab_focus()
+	CastleTips.check(self)   # r3tut
+
+
+## r3tut: a tip closed; the next one may be due.
+func tips_next() -> void:
+	CastleTips.check(self)
 
 
 # ---------------------------------------------------------------- the picture
@@ -167,6 +175,8 @@ func _build_header() -> void:
 
 ## One tip for new players: in the day, what the gold dots mean; after the first run, what to build first.
 func hint_text() -> String:
+	if not day and Tutorial.building(profile):   # r3tut: the build tutorial's tips say it
+		return ""
 	if day:
 		return "Buildings with a gold dot have something to buy today." if run.night <= 2 else ""
 	if profile.runs_played > 1:
@@ -409,6 +419,8 @@ func restore_focus() -> void:
 
 func _refresh_spots() -> void:
 	_castle_btn.text = "Castle level %d" % profile.castle_level
+	if _start != null:   # r3tut: run 1 waits for the build tutorial
+		_start.disabled = Tutorial.building(profile)   # r3tut
 	if day:
 		_money.value = ""
 		_money_label.text = "%d gold" % run.gold
@@ -424,7 +436,7 @@ func _refresh_spots() -> void:
 		if day:
 			s.dot = false
 			for d: DayBuy in CastleBuys.for_building(run, id):
-				if d.can_buy:
+				if d.can_buy and Pacing.is_open(profile, d.id):   # r3tut
 					s.dot = true
 		else:
 			s.dot = Castle.why_not(profile, id) == ""
@@ -454,6 +466,7 @@ func _refresh_panel() -> void:
 	else:
 		_meta_panel(Castle.by_id(_sel))
 	_panel.reset_size()
+	CastleTips.check(self)   # r3tut
 
 
 func _sub(text: String) -> Label:
@@ -502,7 +515,12 @@ func _day_panel(b: BuildingData) -> void:
 			for d: DayBuy in lines:
 				if d.id == bd.id:
 					line = d
-			if line == null:
+			if not Pacing.is_open(profile, bd.id):   # r3tut: opens on a later day (GDD rule 11)
+				row.locked = true
+				row.effect = bd.text_at(lvl)
+				row.why = Tips.line("later_why")
+				row.focus_mode = Control.FOCUS_NONE
+			elif line == null:
 				row.locked = true
 				row.effect = bd.text_at(lvl)
 				row.why = "All bought for this run." if bd.id != &"upgrade_keep" else "Your Keep is at its top tier."
@@ -513,6 +531,7 @@ func _day_panel(b: BuildingData) -> void:
 				row.short = not line.can_buy
 				row.why = _why_text(bd, line)
 				row.pressed.connect(_buy.bind(line))
+				row.set_meta(&"buy_id", String(bd.id))   # r3tut: its first-time tip
 		_body.add_child(row)
 	if b.id == &"great_hall":
 		var hang := BuyLine.new()
@@ -711,6 +730,8 @@ func _meta_panel(b: BuildingData) -> void:
 	seal.radius = 50.0
 	seal.font_size = 22
 	seal.text = "%s\n%d" % ["Build" if lvl <= 0 else "Upgrade", cost]
+	if cost == 0:   # r3tut: the build tutorial's free buildings
+		seal.text = Tips.line("build_free")   # r3tut
 	seal.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	seal.disabled = why != ""
 	seal.focus_mode = Control.FOCUS_ALL
@@ -719,6 +740,17 @@ func _meta_panel(b: BuildingData) -> void:
 
 
 func _raise(id: StringName) -> void:
+	if Tutorial.building(profile):   # r3tut: the build tutorial builds them in order, free
+		if not Tutorial.build(profile, id):   # r3tut
+			Toast.show_text(self, Castle.why_not(profile, id) + ".")   # r3tut
+			return   # r3tut
+		var nb: StringName = Tutorial.next_build(profile)   # r3tut
+		Toast.show_text(self, "%s built." % Castle.by_id(id).display_name)   # r3tut
+		if nb != &"":   # r3tut
+			_select(nb)   # r3tut
+		_refresh()   # r3tut
+		_focus_panel()   # r3tut
+		return   # r3tut
 	var was: int = Castle.level(profile, id)
 	if not Castle.raise(profile, id):
 		Toast.show_text(self, Castle.why_not(profile, id) + ".")

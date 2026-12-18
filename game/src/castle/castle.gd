@@ -42,7 +42,7 @@ static func by_id(id: StringName) -> BuildingData:
 static func level(p: Profile, id: StringName) -> int:
 	var b: BuildingData = by_id(id)
 	var l: int = p.building_level(id) if p != null else 0
-	if b != null and b.free:
+	if b != null and b.free and (p == null or p.castle_built):   # r3tut: before the build tutorial only what you built stands
 		l = maxi(l, 1)
 	return l
 
@@ -70,6 +70,8 @@ static func why_not(p: Profile, id: StringName) -> String:
 	var cost: int = next_cost(p, id)
 	if b == null or cost < 0:
 		return "Top level"
+	if not p.castle_built and Tutorial.build_why_not(p, id) != "":   # r3tut: the build tutorial goes in order
+		return Tutorial.build_why_not(p, id)   # r3tut
 	if p.castle_level < b.castle_level_needed:
 		return "Needs castle level %d" % b.castle_level_needed
 	if p.renown < cost:

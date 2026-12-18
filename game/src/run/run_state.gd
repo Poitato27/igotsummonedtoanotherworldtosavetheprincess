@@ -866,7 +866,9 @@ func to_dict() -> Dictionary:
 
 
 static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
-	var r := RunState.new(p_content, int(String(d.get("seed", "0"))), StringName(String(d.get("advisor", "isolde"))), _difficulty_in(d))
+	var r: RunState = RunState.new(p_content, int(String(d.get("seed", "0"))), StringName(String(d.get("advisor", "isolde"))), _difficulty_in(d)) if not bool(d.get("tutorial", false)) else TutorialRun.new(p_content, int(String(d.get("seed", "0"))))   # r3tut
+	if r is TutorialRun:   # r3tut
+		(r as TutorialRun).tutorial_over = bool(d.get("tutorial_over", false))   # r3tut
 	r.night = int(d.get("night", 1))
 	r.gold = int(d.get("gold", 0))
 	r.castle_health = int(d.get("castle_health", r.castle_health))

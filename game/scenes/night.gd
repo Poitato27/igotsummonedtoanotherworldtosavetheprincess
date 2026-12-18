@@ -232,6 +232,12 @@ func refresh() -> void:
 		_start.text = "Start\nfight"
 	_place_bench_hint()
 	_maybe_boss_card()
+	NightTips.check(self)   # r3tut: first-time tips and the tutorial's lessons
+
+
+## r3tut: a tip closed; the next one may be due.
+func tips_next() -> void:
+	NightTips.check(self)
 
 
 ## Banner, pips, castle plate and chips.
@@ -272,6 +278,8 @@ static func banner_line(n: NightState) -> String:
 	var run: RunState = n.run
 	var total: int = n.fights()
 	var f: int = mini(n.fight, total)
+	if run is TutorialRun:   # r3tut
+		return Tips.line("banner", {"fight": f, "fights": total})   # r3tut
 	if run.night == 0:
 		return "Night 0, fight %d of %d" % [f, total]
 	if n.final_stand:
@@ -617,7 +625,7 @@ func _show_result(fight_no: int, n_fights: int, res: Dictionary, boss: UnitData 
 	else:
 		b.title = "Victory" if won else "Defeat"
 		b.sub = ("You won fight %d of %d." if won else "You lost fight %d of %d.") % [fight_no, n_fights]
-	var ends_run: bool = night.run.is_over() or night.run.castle_health <= 0
+	var ends_run: bool = (night.run.is_over() or night.run.castle_health <= 0) and not (night.run is TutorialRun and night.run.castle_health > 0)   # r3tut
 	if ends_run:
 		b.next_text = "See how\nit ended"
 	elif night.is_over():

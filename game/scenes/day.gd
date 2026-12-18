@@ -25,6 +25,7 @@ var _dawn_bubble: PeriodPanel
 var _dawn_text: RichTextLabel
 var _advisor_heart: HeartIcon
 var _hearts_note: Label
+var _opened: String = ""   # r3tut: the buy Pacing opened today
 
 ## Today's tip, picked once at dawn and kept for the whole day (buys and trips to the castle
 ## grounds don't change it). Keyed by run and night.
@@ -56,8 +57,15 @@ func _ready() -> void:
 	_build_greywall()
 	_build_tonight()
 	_build_dawn_line()
+	_opened = Pacing.visit_day(Game.profile, run)   # r3tut: today's new buy (one a day, two a run)
 	refresh()
 	restore_focus()
+	DayTips.check(self)   # r3tut
+
+
+## r3tut: a tip closed; the next one may be due.
+func tips_next() -> void:
+	DayTips.check(self)
 
 
 func _build_greywall() -> void:
@@ -269,6 +277,8 @@ func _refresh_buys() -> void:
 		# Only what you can use today; waits and full uses are on the castle grounds.
 		if not b.can_buy and b.need_gold <= 0:
 			continue
+		if not Pacing.is_open(Game.profile, b.id):   # r3tut: opens on a later day
+			continue
 		if shown >= limit:
 			more += 1
 			continue
@@ -280,6 +290,7 @@ func _refresh_buys() -> void:
 		elif best_tonight(b, et):
 			note = "Best tonight"
 		_buy_row(b.display_name, b.effect_text, b.price, _buy.bind(b.id) if b.pick == &"" else _open_castle_at.bind(b.building), note, late)
+		_buys.get_child(_buys.get_child_count() - 1).set_meta(&"buy_id", String(b.id))   # r3tut: for its tip
 	if _buys.get_child_count() == 0:
 		_buys.add_child(Period.label("Nothing to buy today.", Period.SMALL, Period.INK2, Period.ITALIC_FONT))
 	if first_day() and shown > 0:
