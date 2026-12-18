@@ -26,18 +26,20 @@ import paint as P  # noqa: E402
 BG = (118, 128, 96)  # plain muted green behind a sprite while it is painted (close to the grass)
 
 WHAT = {
-    "wall": "a straight section of weathered warm sandstone castle wall with battlements on top, moss and a little ivy",
-    "tower": "a round weathered sandstone castle tower with a flat stone top ringed by battlements (no roof), moss and ivy",
+    "wall": "a straight section of weathered warm sandstone castle wall, all stone, with stone battlements on top, "
+            "moss and a little ivy",
+    "tower": "a round weathered sandstone castle tower, all stone, open at the top with a grey stone floor ringed by "
+             "stone battlements, moss and ivy",
     "gate": "a stone castle gatehouse with an arched gateway, wooden doors and a blue banner",
     "keep": "a big square stone castle keep with four round corner towers with pointed blue slate roofs and a flag",
-    "house": "a small house with cream plaster walls, dark timber beams and a red tiled roof",
-    "bank": "a small treasury with cream walls, white columns and a smooth shining gold metal pyramid roof (not tiles)",
+    "house": "a small house with cream plaster walls, dark timber beams and a terracotta tiled roof",
+    "bank": "a small treasury with cream walls, white columns and a smooth shining polished gold metal pyramid roof",
     "hall": "a long stone hall with a blue-grey slate roof and small windows",
     "chapel": "a small chapel with cream walls, a square bell tower with a pointed slate spire and a golden cross",
     "smithy": "a blacksmith's workshop: a stone house with a slate roof, a big chimney and an open wooden shed with a forge",
     "plot": "an empty square building plot: a low stone border around bare earth with a few loose stones and a small wooden sign",
     "well": "a round stone well with a small red roof on two wooden posts",
-    "tree": "one single small leafy green tree with a brown trunk (a plant, not a building)",
+    "tree": "one single small leafy green tree with a brown trunk and soft round clumps of green leaves",
 }
 GROUND = ("Repaint this picture as a warm storybook watercolour and gouache illustration, soft golden morning "
           "sunlight, cosy fantasy strategy game art. It shows the ground of a castle from above: green grass outside, a "
@@ -47,10 +49,14 @@ GROUND = ("Repaint this picture as a warm storybook watercolour and gouache illu
 
 
 # The look Jorn picked (18 Dec): the first klein painting of the whole castle, a warm storybook watercolour.
-STORYBOOK = ("a warm storybook watercolour and gouache illustration, soft golden morning sunlight, weathered warm "
-             "sandstone with moss and creeping ivy, terracotta and blue-grey roofs, fine hand-painted detail, cosy "
-             "fantasy strategy game art")
-VARIANTS = {"wall", "tower"}  # kinds that repeat a lot: paint a few versions so long walls don't show a pattern
+# No roof words here: klein then painted roof tiles on every top (trees, tower tops, battlements, the gold roof).
+# Roofs are named in WHAT only for the pieces that have them.
+STORYBOOK = ("a warm storybook watercolour and gouache illustration, soft golden morning sunlight, fine hand-painted "
+             "detail, cosy fantasy strategy game art")
+VARIANTS = {"wall", "tower"}
+# klein barely changes with the seed alone, so each version also gets its own small detail
+VARIANT_DETAIL = ["", " Thick ivy climbs over the left half.", " A few cracked and darker stones, a patch of moss low "
+                  "on the right.", " Clean warm stone with small yellow flowers along the foot."]  # kinds that repeat a lot: paint a few versions so long walls don't show a pattern
 
 
 def piece_text(what, style_ref=False):
@@ -59,8 +65,9 @@ def piece_text(what, style_ref=False):
                 "exact shape, size, outline, angle and colours of image 1. Keep the plain background plain. "
                 "Do not add other objects.")
     return (f"Repaint this 3D render of {what} as {STORYBOOK}. Keep its exact shape, size, outline, angle and colours. "
-            "Add hand-painted texture: stones, roof tiles, wood grain, moss and small wear. Keep the plain "
-            "background plain. Do not add other objects.")
+            "Every surface keeps its material: stone stays stone, leaves stay leaves, metal stays metal, and only "
+            "sloped roofs get roof tiles. Add hand-painted texture and small wear. Keep the plain background plain. "
+            "Do not add other objects.")
 
 
 def paint_one(src, text, mode, seed, denoise, dst, tmp, style=None):
@@ -115,8 +122,9 @@ def main():
             t = time.time()
             name = k if v == 1 else f"{k}.v{v}"
             dst = os.path.join(out, "sprites", name + ".png")
-            paint_one(src, piece_text(WHAT[s["piece"]], bool(style)), o.mode, o.seed + v - 1, o.denoise, dst, tmp,
-                      style)
+            text = piece_text(WHAT[s["piece"]], bool(style)) + (VARIANT_DETAIL[(v - 1) % len(VARIANT_DETAIL)]
+                                                                 if n > 1 else "")
+            paint_one(src, text, o.mode, o.seed + v - 1, o.denoise, dst, tmp, style)
             painted = Image.open(dst).convert("RGB").resize(raw.size, Image.LANCZOS)
             painted.putalpha(alpha)
             painted.save(dst)
