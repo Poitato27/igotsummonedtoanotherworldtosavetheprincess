@@ -6,5 +6,8 @@
 script = ExtResource("1_hngmk")
 id = &"clear_sky"
 display_name = "Clear sky"
-rule_text = "Your Archers and Shooters have 1 more range."
+rule = "Your Archers and Shooters have {v} more range."
 kind = 2
+effect = 2
+value = 1
+shown = 1

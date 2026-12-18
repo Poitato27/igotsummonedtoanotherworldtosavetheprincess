@@ -2,7 +2,12 @@
 ## battle tally on the right, the shop shelf along the bottom. Five fights, then back to the day.
 extends Control
 
-const SPEEDS: Array[float] = [1.0, 2.0, 0.5]
+const SPEEDS: Array[float] = [1.0, 2.0, 4.0, 0.5]
+## Seconds Space or R2 must be held in a fight to skip to its result (from run 2 on, GDD section 10).
+const SKIP_HOLD: float = 0.5
+## How long a result stays up before it goes on by itself (GDD section 5, "Fight result").
+const RESULT_WIN_SECONDS: float = 2.0
+const RESULT_LOSS_SECONDS: float = 3.5
 
 var night: NightState
 var board: BoardView
@@ -13,14 +18,26 @@ var _traits: TraitsScroll
 var _sheet: UnitSheet
 var _gold: Coin
 var _reroll: IronButton
-var _lock: IronButton
+var _lock: LockButton
+var _odds: OddsRow   # r2shop: shop odds on the shelf (R1-PREP-T13)
 var _cards: Array[ShopCard] = []
 var _team: Label
 var _start: WaxSeal
 var _speed: IronButton
-var _result: Control
+var _skip: IronButton
+var _result: FightResultBand
 var _result_next: WaxSeal
 var _result_layer: CanvasLayer
+var _boss_card: BossCard
+## Which boss prep the card was shown for ("night:fight:final stand"), so it shows once.
+var _boss_card_for: String = ""
+var _boss_bar: BossBar
+var _boss_unit: CombatUnit
+var _bench_hint: Label
+## Skip: held time, and whether the button was let go since the fight started (a held Space from the
+## Start press doesn't count).
+var _skip_t: float = 0.0
+var _skip_armed: bool = false
 var _sim: CombatSim
 var _fighting: bool = false
 ## While a result box is up, the top bar (banner, pips, chips, castle plate) keeps showing the fight that
@@ -54,6 +71,9 @@ func _ready() -> void:
 	_sheet.size = Vector2(320, 650)
 	add_child(_sheet)
 	_build_shelf()
+	_boss_bar = BossBar.new()
+	_boss_bar.visible = false
+	add_child(_boss_bar)
 	night.changed.connect(refresh)
 	refresh()
 	restore_focus()
@@ -117,16 +137,16 @@ func _build_shelf() -> void:
 	_reroll.size = Vector2(140, 46)
 	_reroll.pressed.connect(_do_reroll)
 	add_child(_reroll)
-	_lock = IronButton.new()
-	_lock.round_only = true
-	_lock.toggle_mode = true
-	_lock.text = "L"
-	_lock.font_size = 20
-	_lock.tooltip_text = "Lock the shop: keep these cards for the next fight"
+	ButtonPrompt.attach(_reroll, &"reroll")   # r2shop: pad / key prompts (R1-INPUT-U8)
+	_odds = OddsRow.new()   # r2shop
+	_odds.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)   # r2shop
+	_odds.position = Vector2(130, -98)   # r2shop
+	add_child(_odds)   # r2shop
+	_lock = LockButton.new()   # r2shop: padlock button (R1-HUD-N9, R1-WORDS-T15)
 	_lock.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_lock.position = Vector2(284, -62)
-	_lock.size = Vector2(46, 46)
-	_lock.pressed.connect(func() -> void: night.toggle_lock())
+	_lock.size = Vector2(LockButton.W, 46)   # r2shop
+	_lock.pressed.connect(_do_lock)
 	add_child(_lock)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
@@ -154,6 +174,11 @@ func _build_shelf() -> void:
 	_start.position = Vector2(-196, -150)
 	_start.pressed.connect(_start_fight)
 	add_child(_start)
+	ButtonPrompt.attach(_start, &"start_fight").position = Vector2(6, 4)   # r2shop
+	var sell := ButtonPrompt.make(&"sell_unit", "Sell", true)   # r2shop
+	sell.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)   # r2shop
+	sell.position = Vector2(-306, -34)   # r2shop
+	add_child(sell)   # r2shop
 	_speed = IronButton.new()
 	_speed.text = "Speed x1"
 	_speed.font_size = 16
@@ -162,6 +187,21 @@ func _build_shelf() -> void:
 	_speed.position = Vector2(-330, -150)
 	_speed.pressed.connect(_cycle_speed)
 	add_child(_speed)
+	_skip = IronButton.new()
+	_skip.text = "Skip"
+	_skip.font_size = 16
+	_skip.visible = false
+	_skip.tooltip_text = "Skip to the result. You can also hold Space or R2."
+	_skip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_skip.position = Vector2(-330, -96)   # under Speed, where the team count is in prep
+	_skip.pressed.connect(_do_skip)
+	add_child(_skip)
+	_bench_hint = Period.shadowed(Period.label("Your bench is full. Drag a unit onto the shop to sell it.", Period.CAPTION, Period.CREAM, Period.BOLD_FONT))
+	_bench_hint.name = "BenchHint"
+	_bench_hint.visible = false
+	_bench_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_bench_hint)
+	ButtonPrompt.attach(_speed, &"fight_speed", false, true)   # r2shop
 
 
 func refresh() -> void:
@@ -169,23 +209,35 @@ func refresh() -> void:
 	if not _hold_top:
 		_refresh_top()
 	_gold.value = str(run.gold)
+	var busy: bool = _fighting or _result != null
 	_reroll.price = night.reroll_price()
-	_reroll.disabled = _fighting
+	_reroll.disabled = busy
+	_lock.disabled = busy
 	_lock.set_pressed_no_signal(night.locked)
-	_lock.text = "L" if not night.locked else "U"
-	_lock.tooltip_text = "Unlock the shop" if night.locked else "Lock the shop: keep these cards for the next fight"
 	_lock.queue_redraw()
+	_odds.set_odds(ShopPool.odds(run.keep_tier) if CastleBuys.shop_odds(run).is_empty() else CastleBuys.shop_odds(run), run.keep_tier)   # r2shop
 	for i: int in 5:
 		var u: UnitData = night.shop[i] if i < night.shop.size() else null
 		_cards[i].unit = u
 		_cards[i].short = u != null and u.cost > run.gold
-		_cards[i].disabled = u == null or _fighting
+		_cards[i].owned = ShopCard.copies_owned(run, u)   # r2shop: "2/3" and the combine glow (R1-PREP-T4, N4)
+		_cards[i].disabled = u == null or busy
 	_team.text = "%d/%d\non the board" % [night.on_board_count(), run.team_size()]
+	_team.visible = not (_fighting and _skip.visible)
 	_traits.set_traits(night.active_traits())
-	if not _fighting:
+	if not _fighting and _result == null:
 		board.show_prep(run.board, run.bench, night.ghost_wave())
+		_mark_boss(run.boss_for(run.night) if night.is_boss_fight() else null)
 		_start.disabled = night.on_board_count() == 0
 		_start.text = "Start\nfight"
+	_place_bench_hint()
+	_maybe_boss_card()
+	NightTips.check(self)   # r3tut: first-time tips and the tutorial's lessons
+
+
+## r3tut: a tip closed; the next one may be due.
+func tips_next() -> void:
+	NightTips.check(self)
 
 
 ## Banner, pips, castle plate and chips.
@@ -202,27 +254,83 @@ func _refresh_top() -> void:
 		else:
 			pips.append(NightBanner.Pip.ELITE if f == n_fights else NightBanner.Pip.FUTURE)
 	_banner.pips = pips
-	if run.night == 0:
-		_banner.line = "Night 0, fight %d of %d" % [mini(night.fight, n_fights), n_fights]
-	else:
-		var kind: StringName = run.night_kind(run.night)
-		_banner.line = ("Fight %d of 5 on the final night" % mini(night.fight, 5)) if kind == &"final" \
-				else "Fight %d of 5 on a %s night" % [mini(night.fight, 5), String(kind)]
+	_banner.pip_tips = _pip_tips(n_fights)
+	_banner.line = banner_line(night)
 	_plate.health = run.castle_health
 	_plate.health_max = run.castle_max
 	_plate.gold = run.gold
-	_plate.gold_line = "Win +%d, lose +%d" % [night.gold_if_win(), night.gold_if_lose()]
+	_plate.gold_line = "Win +%d gold, lose +%d gold" % [night.gold_if_win(), night.gold_if_lose()]
+	_plate.stake_line = stake_line(night)
 	if _chips.get_child_count() == 0:
 		var et: EnemyTypeData = run.enemy_type_for(run.night)
 		if et != null:
-			_chips.add_child(_chip(et.display_name, et.color if et.color != Color.WHITE else Period.RED, et.rule_text))
+			var c: RoundChip = _chip(et.display_name, et.color if et.color != Color.WHITE else Period.RED, et.rule_text, et.id)
+			c.tooltip_text = "Tonight's enemies are %s. %s" % [et.display_name, et.rule_text]
+			_chips.add_child(c)
 		for m: NightModifierData in run.modifiers_for(run.night):
-			_chips.add_child(_chip(m.display_name, Period.BLUE, m.rule_text))
+			_chips.add_child(_chip(m.display_name, Period.BLUE, m.rule_text, m.id))
+		# r3board: chips shrink when they would reach under the unit sheet's seal.
+		RoundChip.keep_left_of(_chips, func() -> float: return _sheet.global_position.x + _sheet.size.x * 0.5 - 78.0)
 
 
-func _chip(name: String, col: Color, rule: String) -> RoundChip:
+## The banner line: "Fight 2 of 5", "Fight 3 of 5 on a hard night", "The Final stand".
+static func banner_line(n: NightState) -> String:
+	var run: RunState = n.run
+	var total: int = n.fights()
+	var f: int = mini(n.fight, total)
+	if run is TutorialRun:   # r3tut
+		return Tips.line("banner", {"fight": f, "fights": total})   # r3tut
+	if run.night == 0:
+		return "Night 0, fight %d of %d" % [f, total]
+	if n.final_stand:
+		return "The Final stand"
+	var kind: String = run.night_kind_text(run.night)
+	if kind == "":
+		return "Fight %d of %d" % [f, total]
+	return "Fight %d of %d on %s" % [f, total, kind]
+
+
+## Prep always shows what a loss costs the castle (GDD section 4, "Castle health").
+static func stake_line(n: NightState) -> String:
+	return "Lose: up to %d castle damage" % n.at_stake()
+
+
+## One short line for a wave: "Fight 3: 6 enemies, 1 elite." / "Fight 5: Brannoc the Ram and 7 more."
+static func wave_text(n: NightState, f: int) -> String:
+	var wave: Array[UnitPlacement] = n.wave_for(f)
+	var boss: UnitData = null
+	var elites: int = 0
+	var best_star: int = 1
+	for p: UnitPlacement in wave:
+		if p.data.threat >= 4:
+			boss = p.data
+		elif p.data.threat == 2:
+			elites += 1
+		best_star = maxi(best_star, p.star)
+	var head: String = "Fight %d" % f
+	if f < n.fight:
+		head += " (done)"
+	if boss != null:
+		return "%s: %s and %d more." % [head, boss.full_name, wave.size() - 1]
+	var t: String = "%s: %d enemies" % [head, wave.size()]
+	if elites > 0:
+		t += ", %d elite" % elites if elites == 1 else ", %d elites" % elites
+	if best_star >= 2:
+		t += ", up to %d stars" % best_star
+	return t + "."
+
+
+func _pip_tips(n_fights: int) -> PackedStringArray:
+	var out := PackedStringArray()
+	for f: int in range(1, n_fights + 1):
+		out.append(wave_text(night, f))
+	return out
+
+
+func _chip(name: String, col: Color, rule: String, id: StringName = &"") -> RoundChip:
 	var c := RoundChip.new()
 	c.glyph = name.substr(0, 1)
+	c.charge = Heraldry.for_id(id)   # r2shop: a picture, not a letter (R1-HUD-U19)
 	c.caption = name
 	c.chip_color = col
 	c.radius = 26.0
@@ -231,8 +339,13 @@ func _chip(name: String, col: Color, rule: String) -> RoundChip:
 
 
 func restore_focus() -> void:
-	if _result != null and _result_next != null:
+	_apply_speed()
+	if _boss_card != null and is_instance_valid(_boss_card) and not _boss_card.is_queued_for_deletion():
+		_boss_card.restore_focus()
+	elif _result != null and _result_next != null:
 		_result_next.grab_focus()
+	elif _fighting:
+		_speed.grab_focus()
 	elif not _start.disabled:
 		_start.grab_focus()
 	else:
@@ -246,6 +359,8 @@ func restore_focus() -> void:
 # ---------------------------------------------------------------- prep
 
 func _on_hover(u: Variant) -> void:
+	if _result != null:
+		return   # the tally stays up beside the result
 	if _fighting:
 		if u != null:
 			_sheet.show_unit(u)
@@ -258,7 +373,7 @@ func _on_hover(u: Variant) -> void:
 func _on_card_focus(i: int) -> void:
 	if _fighting or i >= night.shop.size() or night.shop[i] == null:
 		return
-	_sheet.show_unit(night.shop[i], night.active_traits())
+	_sheet.show_shop_unit(night.shop[i], night)   # r2shop: traits now -> after the buy (R1-PREP-T11)
 
 
 func _buy(i: int) -> void:
@@ -269,7 +384,7 @@ func _buy(i: int) -> void:
 		Toast.show_text(self, "You need %d more gold." % (u.cost - night.run.gold))
 		return
 	if not night.buy(i):
-		Toast.show_text(self, "Your bench is full. Sell a unit first.")
+		Toast.show_text(self, "Your bench is full. Drag a unit onto the shop to sell it.")
 		return
 	if _cards[i].disabled:
 		restore_focus()
@@ -282,18 +397,35 @@ func _on_sell(zone: int, index: int) -> void:
 
 
 func _do_reroll() -> void:
-	if _fighting:
+	if _fighting or _result != null:
 		return
 	if not night.reroll():
-		Toast.show_text(self, "You need %d more gold." % (night.reroll_price() - night.run.gold))
+		var short: int = night.reroll_price() - night.run.gold
+		if short > 0:
+			Toast.show_text(self, "You need %d more gold." % short)
+
+
+func _do_lock() -> void:
+	if _fighting or _result != null:
+		_lock.set_pressed_no_signal(night.locked)
+		return
+	night.toggle_lock()
 
 
 ## Controller: up from the shelf hands the stick to the board's hex cursor; B (not Esc, that's
 ## pause) hands it back to the shelf.
 func _input(e: InputEvent) -> void:
 	_peek_input(e)
+	# In a fight you can skip, Space is held for that: it doesn't also press the focused Speed button.
+	if _fighting and can_skip() and e is InputEventKey and (e as InputEventKey).physical_keycode == KEY_SPACE:
+		get_viewport().set_input_as_handled()
+		return
 	if _fighting or _result != null or Game.get("_pause") != null:
 		return
+	if ButtonPrompt.pressed(e, &"start_fight"):   # r2shop: Space / RT starts the fight (R1-INPUT-T10)
+		get_viewport().set_input_as_handled()   # r2shop
+		_start_fight()   # r2shop
+		return   # r2shop
 	var f: Control = get_viewport().gui_get_focus_owner()
 	if f != null and e.is_action_pressed("ui_up") and (f is ShopCard or f == _reroll or f == _lock or f == _start):
 		get_viewport().gui_release_focus()
@@ -306,38 +438,109 @@ func _unhandled_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		restore_focus()
 		return
-	if e.is_action_pressed("reroll"):
+	var busy: bool = _fighting or _result != null
+	if e.is_action_pressed("reroll") and not busy:
 		_do_reroll()
-	elif e.is_action_pressed("lock_shop") and not _fighting:
+	elif e.is_action_pressed("lock_shop") and not busy:
 		night.toggle_lock()
 	elif e.is_action_pressed("fight_speed") and _fighting:
 		_cycle_speed()
+	elif not _fighting and _result == null and _buy_key(e) >= 0:   # r2shop: 1-5 buy a shop card (R1-INPUT-T10)
+		_buy(_buy_key(e))   # r2shop
 	else:
 		return
 	get_viewport().set_input_as_handled()
 
 
+## r2shop: the shop slot a number key buys (buy_1..buy_5), or -1.
+func _buy_key(e: InputEvent) -> int:
+	for k: int in 5:
+		if e.is_action_pressed("buy_%d" % (k + 1)):
+			return k
+	return -1
+
+
 # ---------------------------------------------------------------- fight
 
 func _start_fight() -> void:
-	if _fighting or night.on_board_count() == 0:
+	if _fighting or night.on_board_count() == 0 or _result != null:
 		return
+	_close_boss_card()
+	var boss: UnitData = night.run.boss_for(night.run.night) if night.is_boss_fight() else null
 	_fighting = true
 	_start.disabled = true
 	_start.text = "Fight\non"
 	_speed.visible = true
 	_speed.text = "Speed x%s" % _speed_text(Game.fight_speed)
+	_skip.visible = can_skip()
+	_skip_t = 0.0
+	_skip_armed = false
 	refresh()
 	var setup: FightSetup = night.start_fight()
 	_bond_ids = Bond.ids_on_board(setup)
 	_sim = CombatSim.new(setup)
 	board.set_speed(Game.fight_speed)
 	board.play_fight(_sim)
+	_mark_boss(boss)
+	_boss_unit = null
+	if boss != null:
+		for u: CombatUnit in _sim.units:
+			if u.side == CombatUnit.Team.ENEMY and u.data != null and u.data.id == boss.id:
+				_boss_unit = u
+				break
+	_boss_bar.boss_name = boss.full_name if boss != null else ""
+	_boss_bar.visible = _boss_unit != null
+	# On the bench row, which is empty in a fight: in view, and off the field and the top bar.
+	var c: Vector2 = board.bench_to_screen(BoardGeometry.PAINTED_BENCH_SLOTS / 2)
+	_boss_bar.position = c - Vector2(BossBar.W * 0.5, BossBar.H * 0.8)
+	_update_boss_bar()
 	_sheet.show_tally(_sim)
 	_speed.grab_focus()
 
 
-func _speed_text(x: float) -> String:
+## Skip to the result: from run 2 on (GDD sections 5 and 10).
+static func can_skip() -> bool:
+	return Game.profile != null and Game.profile.runs_played >= 1
+
+
+func _do_skip() -> void:
+	if not _fighting or not can_skip():
+		return
+	board.skip_fight()
+
+
+## Results go on by themselves unless the "auto-continue results" setting is off (GDD section 5).
+static func auto_continue_on() -> bool:
+	var s: Variant = Game.get("settings")
+	if s is Settings:
+		return (s as Settings).auto_continue()
+	if s is Dictionary:
+		return bool((s as Dictionary).get("auto_continue", true))
+	if s is Object:
+		var v: Variant = (s as Object).get("auto_continue")
+		if v != null:
+			return bool(v)
+	var g: Variant = Game.get("auto_continue")
+	return bool(g) if g != null else true
+
+
+func _update_boss_bar() -> void:
+	if _boss_unit == null or not _boss_bar.visible:
+		return
+	var sh: int = _boss_unit.shield if _sim != null and _boss_unit.shield_until > _sim.tick else 0
+	_boss_bar.set_health(_boss_unit.hp if _boss_unit.alive else 0, _boss_unit.max_hp, sh)
+
+
+## Speed changed in the pause menu: the running fight and the Speed button follow.
+func _apply_speed() -> void:
+	if _speed == null:
+		return
+	_speed.text = "Speed x%s" % _speed_text(Game.fight_speed)
+	if _fighting and not is_equal_approx(board.speed, Game.fight_speed):
+		board.set_speed(Game.fight_speed)
+
+
+static func _speed_text(x: float) -> String:
 	return "0.5" if x < 1.0 else str(int(x))
 
 
@@ -348,113 +551,106 @@ func _cycle_speed() -> void:
 	_speed.text = "Speed x%s" % _speed_text(Game.fight_speed)
 
 
-func _process(_d: float) -> void:
-	if _fighting and _sim != null:
-		_sheet.show_tally(_sim)
+func _process(delta: float) -> void:
+	if not _fighting or _sim == null:
+		return
+	_sheet.show_tally(_sim)
+	_update_boss_bar()
+	_apply_speed()
+	if not can_skip():
+		return
+	if not _skip_held():
+		_skip_armed = true
+		_skip_t = 0.0
+		return
+	if _skip_armed:
+		_skip_t += delta
+		if _skip_t >= SKIP_HOLD:
+			_do_skip()
+
+
+func _skip_held() -> bool:
+	if Input.is_physical_key_pressed(KEY_SPACE):
+		return true
+	for d: int in Input.get_connected_joypads():
+		if Input.get_joy_axis(d, JOY_AXIS_TRIGGER_RIGHT) > 0.6:
+			return true
+	return false
 
 
 func _on_fight_finished(r: FightResult) -> void:
 	if not _fighting:
 		return
 	_sheet.show_tally(_sim)
+	_update_boss_bar()
 	var fight_no: int = night.fight
 	var n_fights: int = night.fights()   # read before the night ends (night 0 has 3)
+	var boss: UnitData = night.run.boss_for(night.run.night) if night.is_boss_fight() else null
 	_hold_top = true
 	_last = night.finish_fight(r)
 	_fighting = false
 	_speed.visible = false
+	_skip.visible = false
 	if bool(_last.get("won", false)):
 		_last["bond"] = Bond.fight_won(Bond.profile(), night.run, _bond_ids)
-	_show_result(fight_no, n_fights, _last)
+	elif boss != null:
+		_last["why"] = BossLines.loss(boss)   # a lost boss fight names the boss's rule
+	_show_result(fight_no, n_fights, _last, boss)
 	refresh()
 	_start.disabled = true
 
 
-func _show_result(fight_no: int, n_fights: int, res: Dictionary) -> void:
+func _show_result(fight_no: int, n_fights: int, res: Dictionary, boss: UnitData = null) -> void:
 	var won: bool = bool(res.get("won", false))
-	_result = Control.new()
-	_result.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var final_stand: bool = bool(res.get("final_stand", false))
 	_result_layer = CanvasLayer.new()
 	_result_layer.layer = 10
 	add_child(_result_layer)
-	var shade := ColorRect.new()
-	shade.color = Color(0, 0, 0, 0.45)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_result.add_child(shade)
-	var p := PeriodPanel.new()
-	p.shape = PeriodPanel.Shape.ARCH
-	p.arch_height = 80.0
-	p.title = "Victory" if won else "Defeat"
-	p.ribbon_blue = false
-	p.pad = Vector4(40, 0, 40, 28)
-	p.custom_minimum_size = Vector2(560, 0)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	p.add_child(v)
-	var sub := Period.label("Fight %d of %d %s" % [fight_no, n_fights, "won" if won else "lost"], Period.SMALL, Period.INK2)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(sub)
-	var discs := HBoxContainer.new()
-	discs.alignment = BoxContainer.ALIGNMENT_CENTER
-	discs.add_theme_constant_override("separation", 40)
-	var g := VBoxContainer.new()
-	var coin := Coin.new()
-	coin.radius = 34.0
-	coin.value = "+%d" % int(res.get("gold", 0))
-	g.add_child(coin)
-	var gl := Period.label("gold", 17, Period.INK, Period.XBOLD_FONT)
-	gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	g.add_child(gl)
-	discs.add_child(g)
-	var dmg: int = int(res.get("castle_damage", 0))
-	if dmg > 0:
-		var cd := RoundChip.new()
-		cd.glyph = "−%d" % dmg
-		cd.caption = "castle"
-		cd.dark_caption = true
-		cd.radius = 34.0
-		cd.chip_color = Period.RED
-		discs.add_child(cd)
-	v.add_child(discs)
-	var why := Period.label(String(res.get("why", "")), 18, Period.INK, Period.ITALIC_FONT)
-	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	why.custom_minimum_size = Vector2(460, 0)
-	v.add_child(why)
-	var bond_line: Control = BondLine.make(res.get("bond", {}))
-	if bond_line != null:
-		v.add_child(bond_line)
-	var buttons := HBoxContainer.new()
-	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
-	buttons.add_theme_constant_override("separation", 24)
-	var tally := IronButton.new()
-	tally.text = "See the tally"
-	tally.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	tally.pressed.connect(_peek_tally)
-	buttons.add_child(tally)
-	_result_next = WaxSeal.new()
-	_result_next.radius = 52.0
-	_result_next.font_size = 24
-	if night.run.is_over() or night.run.castle_health <= 0:
-		_result_next.text = "See how\nit ended"
-	elif night.is_over():
-		_result_next.text = "End\nthe night"
+	var holder := Control.new()
+	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.theme = Period.theme()   # a CanvasLayer cuts the theme off from the screen under it
+	_result_layer.add_child(holder)
+	var b := FightResultBand.new()
+	b.won = won
+	b.gold = int(res.get("gold", 0))
+	b.castle_damage = int(res.get("castle_damage", 0))
+	b.bond = res.get("bond", {})
+	b.why = String(res.get("why", ""))
+	if final_stand:
+		b.title = "Final stand"
+		b.sub = "You lost to %s." % (boss.full_name if boss != null else "Lord Malgrave")
+		b.why = "The castle still stands, so you get one last fight against him, and %d more gold to get ready." % RunState.econ().gold_final_stand
+		b.gold += RunState.econ().gold_final_stand
 	else:
-		_result_next.text = "Next\nfight"
-	_result_next.pressed.connect(_next)
-	buttons.add_child(_result_next)
-	v.add_child(buttons)
-	var c := CenterContainer.new()
-	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	c.offset_bottom = -80
-	c.add_child(p)
-	_result.add_child(c)
-	_result_layer.add_child(_result)
+		b.title = "Victory" if won else "Defeat"
+		b.sub = ("You won fight %d of %d." if won else "You lost fight %d of %d.") % [fight_no, n_fights]
+	var ends_run: bool = (night.run.is_over() or night.run.castle_health <= 0) and not (night.run is TutorialRun and night.run.castle_health > 0)   # r3tut
+	if ends_run:
+		b.next_text = "See how\nit ended"
+	elif night.is_over():
+		b.next_text = "End\nthe night"
+	elif final_stand:
+		b.next_text = "Final\nstand"
+	else:
+		b.next_text = "Next\nfight"
+	# Only a plain "next fight" goes on by itself; the end of a night, of the run and the Final stand wait.
+	if auto_continue_on() and not ends_run and not night.is_over() and not final_stand:
+		b.auto_seconds = RESULT_WIN_SECONDS if won else RESULT_LOSS_SECONDS
+		if BondLine.has_chat(b.bond):
+			b.auto_seconds = maxf(b.auto_seconds, BondLine.CHAT_SECONDS)   # time to read a unit's chat
+	b.next_pressed.connect(_next)
+	b.tally_pressed.connect(_peek_tally)
+	holder.add_child(b)
+	b.tally_button.text = "See the board"
+	_result = b
+	_result_next = b.next_button
 	_result_next.grab_focus()
 
 
+## Hides the result band (the whole board, bench and tally in view) until any button or click.
 func _peek_tally() -> void:
-	# hide the banner until any button or click
+	_result.hold()
 	_result.visible = false
 	var hint := Period.shadowed(Period.label("Press any button to go back", 18, Period.CREAM, Period.BOLD_FONT))
 	hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
@@ -481,6 +677,8 @@ func _next() -> void:
 		_result_layer.queue_free()
 		_result = null
 		_result_next = null
+	_boss_bar.visible = false
+	_boss_unit = null
 	_hold_top = false
 	if night.is_over() or night.run.is_over():
 		Game.end_night()
@@ -488,6 +686,95 @@ func _next() -> void:
 	_sheet.show_empty()
 	refresh()
 	restore_focus()
+
+
+# ---------------------------------------------------------------- the boss
+
+## The boss card before a boss fight (and again before the Final stand), once per prep.
+func _maybe_boss_card() -> void:
+	if _fighting or _result != null or not night.is_boss_fight() or night.is_over():
+		return
+	var key: String = "%d:%d:%s" % [night.run.night, night.fight, night.final_stand]
+	if _boss_card_for == key:
+		return
+	_boss_card_for = key
+	var boss: UnitData = night.run.boss_for(night.run.night)
+	if boss == null:
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 12
+	layer.name = "BossCardLayer"
+	add_child(layer)
+	_boss_card = BossCard.new()
+	_boss_card.boss_name = boss.full_name
+	_boss_card.kicker = "The Final stand" if night.final_stand else "Boss fight"
+	_boss_card.rule = BossLines.rule(boss)
+	_boss_card.answer = BossLines.answer(boss)
+	_boss_card.quote = BossLines.malgrave(boss, night.final_stand, night.run.run_seed)
+	_boss_card.speaker = BossLines.speaker(boss, night.final_stand)
+	_boss_card.closed.connect(func() -> void:
+		_boss_card = null
+		layer.queue_free()
+		restore_focus())
+	layer.add_child(_boss_card)
+
+
+func _close_boss_card() -> void:
+	if _boss_card != null and is_instance_valid(_boss_card):
+		_boss_card.close()
+	_boss_card = null
+
+
+## Makes the boss stand out on the field with a name plate over the bars (BoardUnit draws bosses bigger).
+func _mark_boss(boss: UnitData) -> void:
+	if boss == null:
+		return
+	for n: Node in board.units_layer.get_children():
+		var bu := n as BoardUnit
+		if bu == null or not bu.enemy or bu.data == null or bu.data.id != boss.id:
+			continue
+		if bu.get_node_or_null("BossPlate") == null:
+			var plate := _BossPlate.new()
+			plate.name = "BossPlate"
+			plate.unit = bu
+			plate.text = boss.short_name
+			bu.add_child(plate)
+
+
+## The bench-full hint on the wall under the bench, before a buy fails.
+func _place_bench_hint() -> void:
+	var full: bool = night.run.bench.find(null) < 0
+	_bench_hint.visible = full and not _fighting and _result == null and not night.is_over()
+	if not _bench_hint.visible:
+		return
+	_bench_hint.reset_size()
+	var c: Vector2 = board.bench_to_screen(BoardGeometry.PAINTED_BENCH_SLOTS / 2)
+	_bench_hint.position = Vector2(c.x - _bench_hint.size.x * 0.5, c.y + 34.0 * board.stage.scale.x)
+
+
+## The boss's name over its bars on the field.
+class _BossPlate extends Node2D:
+	var unit: BoardUnit
+	var text: String = ""
+
+	func _ready() -> void:
+		z_index = 60
+
+	func _process(_d: float) -> void:
+		visible = unit != null and not unit.dead
+		queue_redraw()
+
+	func _draw() -> void:
+		var d: float = unit.depth
+		var font: Font = Period.XBOLD_FONT
+		var fs: int = int(20.0 * d)
+		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var y: float = unit.head_y() - 34.0 * d
+		var r := Rect2(-tw * 0.5 - 10.0 * d, y - fs, tw + 20.0 * d, fs + 8.0 * d)
+		var pts := Period.round_rect(r, 8.0 * d)
+		Period.fill(self, pts, Period.Mat.CLOTH_RED)
+		Period.outline(self, pts, Color("120a05"), 2.0)
+		draw_string(font, Vector2(-tw * 0.5, y + 1.0 * d), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Period.CREAM)
 
 
 ## The oak shelf along the bottom.

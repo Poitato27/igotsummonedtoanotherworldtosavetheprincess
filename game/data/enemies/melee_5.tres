@@ -29,4 +29,5 @@ cost = 5
 ability = SubResource("Resource_11ofo")
 age = 30
 is_enemy = true
+pronoun = &"they"
 color = Color(0.55, 0.3, 0.3, 1)

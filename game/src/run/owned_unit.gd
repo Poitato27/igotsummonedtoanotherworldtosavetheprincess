@@ -6,6 +6,9 @@ var data: UnitData
 var star: int = 1
 ## Gold paid in total (selling gives this back). A free unit sells for 0.
 var paid: int = 0
+## Shop copies this unit stands for that never came out of the pool (Train recruit with too few copies
+## left). Selling gives back only the copies really taken.
+var short: int = 0
 
 
 func _init(p_data: UnitData = null, p_star: int = 1, p_paid: int = 0) -> void:
@@ -14,6 +17,6 @@ func _init(p_data: UnitData = null, p_star: int = 1, p_paid: int = 0) -> void:
 	paid = p_paid
 
 
-## How many shop copies this unit stands for (1 / 3 / 9).
+## How many shop copies this unit stands for (1 / 3 / 9, less any it is short).
 func copies() -> int:
-	return [1, 3, 9][clampi(star, 1, 3) - 1]
+	return maxi(0, [1, 3, 9][clampi(star, 1, 3) - 1] - short)

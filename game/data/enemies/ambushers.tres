@@ -9,5 +9,5 @@ display_name = "Ambushers"
 rule_text = "At the start of a fight they jump next to your back-row units and hit them first."
 target_rule = 1
 color = Color(0.2, 0.4, 0.3, 1)
-melee_names = PackedStringArray("Cutpurse", "Stalker", "Assassin", "Shadow", "Nightblade")
-ranged_names = PackedStringArray("Skulker", "Sniper", "Bushwhacker", "Ambusher", "Phantom")
+melee_names = PackedStringArray("Thief", "Stalker", "Assassin", "Shadow", "Nightblade")
+ranged_names = PackedStringArray("Spy", "Sniper", "Hidden Archer", "Ambusher", "Phantom")

@@ -24,6 +24,9 @@ var archer_range_delta: int = 0
 var mana_cost_delta: int = 0
 ## Burn damage per mille (Rain: 500).
 var burn_pm: int = 1000
+## The "Second Wind" boon: your first unit to fall in this fight comes back with this much of its max health
+## (per mille). 0 = off, and the fight plays exactly as before.
+var revive_first_pm: int = 0
 ## Boss rule (GDD section 5, "Bosses"): &"brannoc", &"vex", &"malgrave", or empty for no boss rule.
 var boss_rule: StringName = &""
 ## Malgrave's elite guards (called at half health).

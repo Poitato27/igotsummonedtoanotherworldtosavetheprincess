@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"elven"
 display_name = "Elven"
-text = "Elven units dodge 15% of attacks."
+text = "Elven units dodge some attacks. At 2: they dodge 15% of attacks."
 tiers = PackedInt32Array(2)
 special = 4
 special_values = PackedInt32Array(150)

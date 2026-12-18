@@ -22,7 +22,12 @@ func _draw() -> void:
 	var h: float = 7.0 * d
 	var x: float = -w * 0.5
 	var bg := Color(0.07, 0.05, 0.04, 0.85)
-	if not unit.ghost:
+	# Bench units on the wall show only their stars, close over the head, so nothing reaches
+	# up over the front hex row.
+	var benched: bool = unit.on_bench and not unit.held
+	if benched:
+		y += h + 2.0 * d
+	if not unit.ghost and not benched:
 		draw_rect(Rect2(x - 1.5, y - 1.5, w + 3, h + 3 + (4.0 * d if unit.show_mana else 0.0)), bg)
 		if unit.hp_shown > unit.hp_ratio:
 			draw_rect(Rect2(x, y, w * unit.hp_shown, h), Color(1, 0.95, 0.85))
@@ -44,7 +49,9 @@ func _draw() -> void:
 	var sy: float = y - r - 3.0 * d
 	for i: int in unit.star:
 		var cx: float = (i - (unit.star - 1) * 0.5) * r * 2.2
-		_star(Vector2(cx, sy), r, STAR)
+		var k: float = star_pop_scale(unit.star_pop_t, i)
+		if k > 0.0:
+			_star(Vector2(cx, sy), r * k, STAR)
 	if unit.stun_left > 0.0:
 		var t: float = Time.get_ticks_msec() / 1000.0
 		for i: int in 3:
@@ -58,6 +65,17 @@ func _draw() -> void:
 		var pos := Vector2(-tw * 0.5, sy - r - 8.0 * d)
 		draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0.08, 0.05, 0.03))
 		draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 0.96, 0.88))
+
+
+## Size of star i during a star-up pop (t seconds in; t < 0 = no pop): 0 until its turn, then a
+## big pop that settles to 1.
+static func star_pop_scale(t: float, i: int) -> float:
+	if t < 0.0:
+		return 1.0
+	var start: float = 0.25 + 0.2 * i
+	if t < start:
+		return 0.0
+	return 1.0 + 1.1 * maxf(0.0, 1.0 - (t - start) * 4.0)
 
 
 func _star(c: Vector2, r: float, col: Color) -> void:

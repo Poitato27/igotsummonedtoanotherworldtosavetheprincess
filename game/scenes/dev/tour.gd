@@ -86,6 +86,9 @@ func _fight_shots(tag: String) -> void:
 
 func _run() -> void:
 	var g: Node = _game()
+	g.profile.guided = false   # r3tut: the tour shows the screens without the new player's tips (tutorial_tour.gd has those)
+	g.profile.castle_built = true   # r3tut
+	g.profile.tutorial_done = true   # r3tut
 	g.profile.renown = 120
 	await _goto(g.TITLE)
 	await _shot("title")

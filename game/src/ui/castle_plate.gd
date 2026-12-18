@@ -20,6 +20,11 @@ extends Control
 	set(v):
 		gold_line = v
 		_resize()
+## Under the gold line: what a loss costs ("If you lose: up to 6 castle damage"). Empty: one line only.
+@export var stake_line: String = "":
+	set(v):
+		stake_line = v
+		_resize()
 
 
 func _ready() -> void:
@@ -31,7 +36,10 @@ func _ready() -> void:
 func _resize() -> void:
 	var w: float = 250.0
 	if gold >= 0:
-		w += 90.0 + Period.BOLD_FONT.get_string_size(gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL).x + 20.0
+		var tw: float = Period.BOLD_FONT.get_string_size(gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, _line_size()).x
+		if stake_line != "":
+			tw = maxf(tw, Period.BOLD_FONT.get_string_size(stake_line, HORIZONTAL_ALIGNMENT_LEFT, -1, _line_size()).x)
+		w += 90.0 + tw + 20.0
 	custom_minimum_size = Vector2(w, 64)
 	queue_redraw()
 
@@ -65,7 +73,17 @@ func _draw() -> void:
 	Coin.paint(self, Vector2(gx + 26, kc.y), 11.0, "", false)
 	draw_string(Period.XBOLD_FONT, Vector2(gx + 42, kc.y + 9), str(gold), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Period.GOLD)
 	var gw: float = Period.XBOLD_FONT.get_string_size(str(gold), HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
-	draw_string(Period.BOLD_FONT, Vector2(gx + 50 + gw, kc.y + 6), gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.CREAM2)
+	if stake_line == "":
+		draw_string(Period.BOLD_FONT, Vector2(gx + 50 + gw, kc.y + 6), gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.CREAM2)
+		return
+	var fs: int = _line_size()
+	draw_string(Period.BOLD_FONT, Vector2(gx + 50 + gw, kc.y - 4), gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Period.CREAM2)
+	draw_string(Period.BOLD_FONT, Vector2(gx + 50 + gw, kc.y + 17), stake_line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("f0a58c"))
+
+
+## Two lines need the smaller size to fit the plate.
+func _line_size() -> int:
+	return Period.CAPTION if stake_line != "" else Period.SMALL
 
 
 func _tower(c: Vector2) -> void:

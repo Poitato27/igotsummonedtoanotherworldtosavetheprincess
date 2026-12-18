@@ -30,6 +30,10 @@ enum Who { ALL, COST_1, COST_2_OR_LESS, MELEE, RANGED, TRAIT }
 ## Max castle health up, and the same amount healed right away.
 @export var castle_max: int = 0
 
+@export_group("Fight")
+## Your first unit to fall each fight comes back with this much of its max health (per mille).
+@export var revive_first_pm: int = 0
+
 
 func helps(u: UnitData) -> bool:
 	match who:

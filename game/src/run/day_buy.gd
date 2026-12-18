@@ -9,11 +9,13 @@ var effect_text: String = ""
 var price: int = 0
 ## Building id (game/data/buildings/).
 var building: StringName = &""
-## &"night" (lasts tonight), &"run" (rest of the run) or &"now" (happens right away).
+## &"night" (lasts tonight), &"run" (rest of the run) or &"now" (a one-off buy: happens right away).
 var kind: StringName = &"run"
 ## False when you can't buy it right now (not enough gold, or waiting). `why_not` says why.
 var can_buy: bool = true
 var why_not: String = ""
+## Gold you still need for it (0 when you have enough or something else stops it).
+var need_gold: int = 0
 ## What you pick when you buy it (&"" = nothing; see CastleBuys.options()).
 var pick: StringName = &""
 ## A power buy (costs extra as the 3rd, 4th, 5th buy of the day).

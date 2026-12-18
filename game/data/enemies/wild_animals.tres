@@ -6,7 +6,7 @@
 script = ExtResource("1_et")
 id = &"wild_animals"
 display_name = "Wild animals"
-rule_text = "Beasts from the forest: all melee, and they move 25% faster."
+rule_text = "Beasts from the forest. They all fight up close, and they move 25% faster."
 move_ticks = 8
 color = Color(0.4, 0.36, 0.28, 1)
 melee_names = PackedStringArray("Wolf", "Boar", "Bear")

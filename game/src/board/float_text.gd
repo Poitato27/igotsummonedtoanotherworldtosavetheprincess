@@ -105,6 +105,20 @@ func start_rect() -> Rect2:
 	return Rect2(_start.x - w * 0.5, _start.y - h, w, h)
 
 
+## The same box where the text is now (it rises), in the parent's space.
+func rect_now() -> Rect2:
+	var r: Rect2 = start_rect()
+	r.position += position - _start
+	return r
+
+
+## The box a number of this text would fill at its biggest, with its feet at p.
+func rect_at(p: Vector2) -> Rect2:
+	var w: float = font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x * MAX_SCALE
+	var h: float = max_height()
+	return Rect2(p.x - w * 0.5, p.y - h, w, h)
+
+
 func _draw() -> void:
 	var f: Font = font()
 	var tw: float = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x

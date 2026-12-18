@@ -1,9 +1,9 @@
 name: Game text
 on:
   push:
-    paths: ["game/data/text/**", "tools/writing/**", ".github/workflows/writing.yml"]
+    paths: ["game/data/**", "game/src/**", "game/scenes/**", "tools/writing/**", ".github/workflows/writing.yml"]
   pull_request:
-    paths: ["game/data/text/**", "tools/writing/**", ".github/workflows/writing.yml"]
+    paths: ["game/data/**", "game/src/**", "game/scenes/**", "tools/writing/**", ".github/workflows/writing.yml"]
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -12,5 +12,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check advisor tips and short evenings against the writing style
+      - name: Check every word on screen (text files, data text fields, script strings) against the writing style
         run: python tools/writing/check_text.py

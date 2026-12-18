@@ -9,13 +9,14 @@ const IDS: Array[StringName] = [&"keep", &"barracks", &"bank", &"training_field"
 const MAX_LEVEL: int = 4
 ## Renown to reach castle level 2, 3, 4.
 const LEVEL_PRICES: Array[int] = [60, 150, 250]
-## Reach this night once, or play this many runs, to buy castle level 2 / 3. Level 4 needs a won run.
+## Reach this night once, or play this many runs, to buy castle level 2 / 3. Level 4 needs a run won on
+## Normal or harder (a Story win doesn't count).
 const LEVEL_NIGHT: Array[int] = [4, 7]
 const LEVEL_RUNS: Array[int] = [4, 8]
 ## What each castle level opens (index 0 = level 1).
 const LEVEL_TEXTS: Array[String] = [
 	"Keep, Barracks, Bank and Training Field. Walls and Great Hall can be built.",
-	"Kitchens, Armory, Watchtower and Chapel can be built.",
+	"Kitchens, Armory, Watchtower and Chapel can be built, and your bench gets a 10th slot.",
 	"War Room and Gatehouse can be built. Hire shows 4 units.",
 	"Harder difficulty levels open.",
 ]
@@ -41,7 +42,7 @@ static func by_id(id: StringName) -> BuildingData:
 static func level(p: Profile, id: StringName) -> int:
 	var b: BuildingData = by_id(id)
 	var l: int = p.building_level(id) if p != null else 0
-	if b != null and b.free:
+	if b != null and b.free and (p == null or p.castle_built):   # r3tut: before the build tutorial only what you built stands
 		l = maxi(l, 1)
 	return l
 
@@ -69,6 +70,8 @@ static func why_not(p: Profile, id: StringName) -> String:
 	var cost: int = next_cost(p, id)
 	if b == null or cost < 0:
 		return "Top level"
+	if not p.castle_built and Tutorial.build_why_not(p, id) != "":   # r3tut: the build tutorial goes in order
+		return Tutorial.build_why_not(p, id)   # r3tut
 	if p.castle_level < b.castle_level_needed:
 		return "Needs castle level %d" % b.castle_level_needed
 	if p.renown < cost:
@@ -100,7 +103,7 @@ static func castle_needs(p: Profile) -> String:
 			var i: int = p.castle_level - 1
 			return "Reach night %d once, or play %d runs." % [LEVEL_NIGHT[i], LEVEL_RUNS[i]]
 		3:
-			return "Win a run."
+			return "Win a run on Normal or harder."
 	return ""
 
 
@@ -119,7 +122,7 @@ static func castle_why_not(p: Profile) -> String:
 			var i: int = p.castle_level - 1
 			met = best_night(p) >= LEVEL_NIGHT[i] or p.runs_played >= LEVEL_RUNS[i]
 		3:
-			met = p.runs_won >= 1
+			met = p.normal_wins >= 1
 	if not met:
 		return castle_needs(p)
 	if p.renown < price:

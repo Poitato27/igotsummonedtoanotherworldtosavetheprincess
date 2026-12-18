@@ -28,4 +28,5 @@ cost = 3
 ability = SubResource("Resource_bear_ab")
 is_enemy = true
 move_ticks = 8
+pronoun = &"it"
 color = Color(0.32, 0.22, 0.15, 1)

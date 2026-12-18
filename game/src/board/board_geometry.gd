@@ -9,14 +9,40 @@ const IMAGE_SIZE := Vector2(1920, 1088)
 const TOP := Vector3(150, 600, 1350)
 const BOTTOM := Vector3(735, 478, 1462)
 const ROW_Y: Array[float] = [183.0, 240.0, 298.0, 357.0, 437.0, 520.0, 604.0, 690.0]
+## Bench slots on the painted wall. A 10-slot bench (castle level 2, GDD section 6) squeezes 10 slots
+## between the same first and last spots (set_bench_slots).
 const BENCH_SLOTS: int = 9
+const PAINTED_BENCH_SLOTS: int = 9
 const BENCH_X0: float = 486.0
 const BENCH_STEP: float = 117.5
+## Center of the last slot of a 9-slot bench: a longer bench (castle level 2) squeezes its slots
+## between BENCH_X0 and this, so the wall layout never grows past the painted wall.
+const BENCH_X1: float = BENCH_X0 + BENCH_STEP * 8.0
 const BENCH_Y: float = 795.0
 ## Part of the painting that must always show (field, wall and bench). Fit into the board rect.
-const FOCUS := Rect2(440, 30, 1050, 815)
+const FOCUS := Rect2(440, 30, 1050, 825)
 ## Hex width at the player's front row; unit sizes are relative to it.
 const REF_HEX_W: float = 115.0
+
+## Slots on the bench now (BoardView sets it from run.bench.size(); at least BENCH_SLOTS).
+static var bench_slots: int = BENCH_SLOTS
+
+
+## Sets how many bench slots the wall shows (the run's bench size; never fewer than BENCH_SLOTS).
+static func set_bench_slots(n: int) -> void:
+	bench_slots = maxi(BENCH_SLOTS, n)
+
+
+## Distance between two bench slots: BENCH_STEP, or less when more slots share the wall.
+static func bench_step() -> float:
+	if bench_slots <= 1:
+		return BENCH_STEP
+	return minf(BENCH_STEP, (BENCH_X1 - BENCH_X0) / float(bench_slots - 1))
+
+
+## How much smaller bench units stand when slots are closer than BENCH_STEP (1 on a 9-slot bench).
+static func bench_squeeze() -> float:
+	return bench_step() / BENCH_STEP
 
 
 static func _edges(y: float) -> Vector2:
@@ -40,7 +66,7 @@ static func hex_center(i: int) -> Vector2:
 
 
 static func bench_center(slot: int) -> Vector2:
-	return Vector2(BENCH_X0 + slot * BENCH_STEP, BENCH_Y)
+	return Vector2(BENCH_X0 + slot * bench_step(), BENCH_Y)
 
 
 ## Unit size factor at a painting point (perspective: farther rows are smaller).
@@ -68,8 +94,9 @@ static func hex_at(p: Vector2) -> int:
 
 ## Bench slot under a painting point, or -1.
 static func bench_at(p: Vector2) -> int:
-	for s: int in BENCH_SLOTS:
+	var step: float = bench_step()
+	for s: int in bench_slots:
 		var c: Vector2 = bench_center(s)
-		if absf(p.x - c.x) < BENCH_STEP * 0.5 and p.y > c.y - 95.0 and p.y < c.y + 50.0:
+		if absf(p.x - c.x) < step * 0.5 and p.y > c.y - 95.0 and p.y < c.y + 50.0:
 			return s
 	return -1

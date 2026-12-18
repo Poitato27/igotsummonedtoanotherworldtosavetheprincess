@@ -37,4 +37,5 @@ traits = Array[ExtResource("3_trait")]([ExtResource("t_order_of_the_flame"), Ext
 ability = SubResource("Resource_jmdfd")
 is_heroine = false
 age = 30
+pronoun = &"he"
 color = Color(0.8580784, 0.5198824, 0.40513724, 1)

@@ -26,6 +26,12 @@ enum Role { MELEE, KNIGHT, ARCHER, MAGE, ROGUE, CLERIC }
 @export var move_ticks: int = 0
 ## Health per mille on top of the cost tables (the Boar: 1250 = +25%). 1000 = no change.
 @export var health_pm: int = 1000
+## How the game's text points at this unit: &"she", &"he", &"it" (animals) or &"they" (plain enemy
+## bodies). Most units are women, so &"she" is the default; Roland, Tobin, Dario and the male bosses say &"he".
+@export var pronoun: StringName = &"she"
+## Enemy bodies: which painted set in art/units/ they use (set by RunContent.body() from the enemy
+## type and melee/ranged). Empty: the unit's own id.
+@export var art_id: StringName = &""
 ## Stand-in color until the art is in.
 @export var color: Color = Color.WHITE
 
@@ -35,6 +41,18 @@ func has_trait(trait_id: StringName) -> bool:
 		if t.id == trait_id:
 			return true
 	return false
+
+
+## "her", "him", "it" or "them".
+func object_pronoun() -> String:
+	match pronoun:
+		&"he":
+			return "him"
+		&"it":
+			return "it"
+		&"they":
+			return "them"
+	return "her"
 
 
 func is_ranged() -> bool:

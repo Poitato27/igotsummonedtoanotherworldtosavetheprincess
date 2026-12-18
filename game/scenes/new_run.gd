@@ -18,7 +18,7 @@ const TITLES := {
 ## Used until the writer's file is on main.
 const FALLBACK_INTRO := "Your advisor gives you a tip before every night, and you can Hang Out with her from the wall. She doesn't need to be in your army, so pick whoever you like."
 const FALLBACK_LINES := {
-	&"isolde": "Stern and dutiful. She holds the front line and expects you to hold it too.",
+	&"isolde": "Stern and dutiful. She holds the front row and expects you to hold it too.",
 	&"maren": "A sharp-tongued bookworm with fire spells and a pile of old books.",
 	&"greta": "A gruff veteran who counts every coin and hides a soft heart.",
 	&"elodie": "A calm carer who gets bossy about your health.",
@@ -29,12 +29,12 @@ const FALLBACK_LINES := {
 }
 ## One line per difficulty: what changes.
 const RULES := {
-	STORY: "Enemies are 20% weaker and your castle has 20 more health. You get the same Renown and bond.",
+	STORY: "Enemies have 20% less health and your castle has 20 more health. You get the same Renown and bond.",
 	NORMAL: "The normal game, with no extra rules.",
-	1: "Enemies are 5% stronger.",
+	1: "Enemies have 5% more health.",
 	2: "Night buys rest 1 night longer.",
 	3: "Rerolls cost 3 gold.",
-	4: "Enemies are 5% stronger again, and hard nights get a third modifier.",
+	4: "Enemies have 5% more health again, and hard nights get a third modifier.",
 	5: "No Final stand against Malgrave, and your castle starts with 10 less health.",
 }
 
@@ -51,6 +51,7 @@ var _picks: Array[AdvisorPick] = []
 var _chips: Array[DifficultyChip] = []
 var _start: WaxSeal
 var _back_button: IronButton
+var _arrival: EveningPlayer
 var _intro: Label
 var _picture: HeroPicture
 var _name: Label
@@ -411,7 +412,25 @@ func choose(level: int) -> bool:
 
 
 func start_run() -> void:
+	if _arrival != null:
+		return
+	if plays_arrival():
+		# Your first run: the arrival scene (data/text/arrival.json) plays before night 0.
+		var scene: Array[Dictionary] = StoryText.arrival()
+		_arrival = EveningPlayer.play_over(self, EveningPlayer.first_speaker(scene), scene, "Greywall")
+		_arrival.finished.connect(func() -> void:
+			StoryText.mark_seen("arrival")
+			starter.call(_advisor, _difficulty))
+		return
 	starter.call(_advisor, _difficulty)
+
+
+## True on your first run when the writer's arrival scene exists and you haven't seen it.
+static func plays_arrival() -> bool:
+	var prof: Variant = Game.get("profile")
+	if prof is Profile and (prof as Profile).runs_played > 0:
+		return false
+	return not StoryText.arrival().is_empty() and not StoryText.seen("arrival")
 
 
 static func _start_run(advisor: StringName, difficulty: int) -> void:
@@ -429,6 +448,8 @@ func _back() -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
+	if _arrival != null:
+		return
 	if e.is_action_pressed("ui_cancel") or e.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
 		_back()

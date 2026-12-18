@@ -41,5 +41,5 @@ func heart() -> void:
 	set_meta("mode", "heart")
 	await (Engine.get_main_loop() as SceneTree).process_frame
 	var d: UnitData = Game.content.unit_by_id(&"isolde")
-	var lines: Array[String] = ["[Heart 2 for Isolde is being written]"]
-	add_child(EveningPlayer.make(d, lines, "Heart 2 · Isolde"))
+	var lines: Array[String] = [StoryText.NOT_WRITTEN]
+	add_child(EveningPlayer.make(d, lines, "Heart 2 with Isolde"))

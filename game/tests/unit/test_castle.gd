@@ -98,12 +98,13 @@ func test_night_buys_wait() -> void:
 		assert_true(run.buy_day(id), "%s night 1" % id)
 		assert_false(run.buy_day(id), "%s: once tonight" % id)
 		assert_eq(_line(run, id).why_not, "Bought for tonight")
-		for w: int in bd.wait:
+		var wait: int = CastleBuys.wait_for(run, bd)
+		for w: int in wait:
 			_next_day(run)
 			assert_false(_line(run, id).can_buy, "%s rests night %d" % [id, run.night])
 			assert_string_starts_with(_line(run, id).why_not, "Ready in")
 		_next_day(run)
-		assert_true(run.buy_day(id), "%s ready again after %d nights" % [id, bd.wait])
+		assert_true(run.buy_day(id), "%s ready again after %d nights" % [id, wait])
 
 
 func test_one_camp_order_a_night() -> void:
@@ -123,20 +124,27 @@ func test_power_buy_surcharge() -> void:
 	var run := _run()
 	run.castle_health = 10
 	var paid: Array[int] = []
-	for id: StringName in [&"drill", &"interest", &"repair", &"boiling_oil", &"holy_water"]:
+	for id: StringName in [&"drill", &"boiling_oil", &"holy_water", &"interest", &"repair", &"battle_plan"]:
 		var price: int = _line(run, id).price
 		var before: int = run.gold
 		assert_true(run.buy_day(id), String(id))
 		assert_eq(before - run.gold, price, "%s costs what its tag says" % id)
 		paid.append(price)
-	assert_eq(paid, [8, 10, 6 + 5, 10 + 10, 8 + 15], "3rd +5, 4th +10, 5th +15")
-	# Not power buys: no surcharge, and they don't count.
+	assert_eq(paid, [8, 10, 8 + 5, 10, 6, 15 + 10], "3rd +5, 4th +10; Interest and Repair are not power buys")
+	# Not power buys (GDD section 6): no surcharge, and they don't count.
+	for id: StringName in [&"repair", &"savings", &"interest", &"muster", &"hire", &"open_gate", &"trader", &"archers_shot", &"loan", &"upgrade_keep", &"dinner"]:
+		assert_false(CastleBuys._data(id).power, "%s is not a power buy" % id)
+	for id: StringName in [&"drill", &"feast", &"shield_wall", &"boiling_oil", &"holy_water", &"battle_plan", &"champion", &"banner", &"blessing", &"train_recruit"]:
+		assert_true(CastleBuys._data(id).power, "%s is a power buy" % id)
+	# One-off buys have no icon kind of their own.
+	for id: StringName in [&"hire", &"train_recruit", &"repair", &"dinner"]:
+		assert_eq(CastleBuys._data(id).kind, &"now", "%s is a one-off buy" % id)
 	assert_eq(_line(run, &"trader").price, 4)
 	assert_eq(_line(run, &"archers_shot").price, 4)
 	assert_eq(_line(run, &"loan").price, 0)
 	assert_eq(run.keep_price(), _line(run, &"upgrade_keep").price)
 	assert_true(run.buy_day(&"trader"))
-	assert_eq(run.power_today, 5)
+	assert_eq(run.power_today, 4)
 	_next_day(run)
 	assert_eq(run.power_today, 0, "a new day starts the count again")
 	assert_eq(_line(run, &"savings").price, 10)
@@ -232,8 +240,9 @@ func test_buys_change_the_fight() -> void:
 	assert_eq(s2.player[0].armor_flat, 12, "front row: Shield wall at Armory level 3")
 	assert_eq(s2.player[1].armor_flat, 0, "back row: no Shield wall")
 	assert_eq(ns2.reroll_price(), 0, "Trader: free rerolls")
+	assert_eq(ns2.free_rerolls, 5, "Trader at Gatehouse level 3: 5 free rerolls")
 	var g: int = run2.gold
-	for i: int in 3:
+	for i: int in 5:
 		assert_true(ns2.reroll())
 	assert_eq(run2.gold, g)
 	assert_eq(ns2.reroll_price(), NightState.REROLL_PRICE)
@@ -317,6 +326,8 @@ func test_castle_levels() -> void:
 	assert_eq(Castle.castle_price(p), 250)
 	assert_false(Castle.raise_castle(p), "needs a won run")
 	p.runs_won = 1
+	assert_false(Castle.raise_castle(p), "a Story win doesn't count")
+	p.normal_wins = 1
 	assert_true(Castle.raise_castle(p))
 	assert_eq(p.castle_level, 4)
 	assert_eq(p.renown, 500 - 60 - 150 - 250)
@@ -343,11 +354,11 @@ func test_castle_buys_survive_save_and_load() -> void:
 	assert_true(run.buy_day(&"loan"))
 	var back: RunState = RunState.from_dict(FightKit.content(), JSON.parse_string(JSON.stringify(run.to_dict())))
 	assert_eq(back.building_level(&"gatehouse"), 3)
-	assert_eq(back.power_today, 2)
+	assert_eq(back.power_today, 1, "Muster isn't a power buy")
 	assert_eq(back.loan_due, 20)
 	assert_eq(back.pool.muster.get(t, 0), 1)
 	assert_eq(_line(back, &"feast").why_not, "One Camp order a night")
-	assert_eq(_line(back, &"muster").price, 12 + 5, "2nd Muster, 3rd power buy today")
+	assert_eq(_line(back, &"muster").price, 12, "2nd Muster, never a surcharge")
 
 
 func test_watchtower_scouts() -> void:

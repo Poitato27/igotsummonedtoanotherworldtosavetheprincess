@@ -1,4 +1,5 @@
-## A small parchment disc with a number and a caption under it (Health / Attack / Range).
+## A small parchment disc with a number and a caption under it (Health / Attack / Range). Pointing at it
+## says in plain words what the number means ("Range 1: hits enemies right next to this unit.").
 class_name StatDisc
 extends Control
 
@@ -11,12 +12,28 @@ func _init(v: String = "", cap: String = "") -> void:
 	caption = cap
 	custom_minimum_size = Vector2(84, 92)
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	tooltip_text = explain(cap, v)
 
 
 func set_value(v: String) -> void:
 	value = v
+	tooltip_text = explain(caption, v)
 	queue_redraw()
+
+
+## Plain words for a stat disc.
+static func explain(cap: String, v: String) -> String:
+	match cap.to_lower():
+		"health":
+			return "Health %s: how much damage this unit can take before it falls." % v
+		"attack":
+			return "Attack %s: the damage of each normal hit, before the target's armor." % v
+		"range":
+			if v == "1":
+				return "Range 1: hits enemies right next to this unit."
+			return "Range %s: hits enemies up to %s hexes away." % [v, v]
+	return ""
 
 
 func _draw() -> void:

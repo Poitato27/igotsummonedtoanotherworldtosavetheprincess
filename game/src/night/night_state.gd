@@ -8,13 +8,8 @@ signal changed
 enum Zone { BENCH, BOARD }
 
 const SHOP_SLOTS: int = 5
-const REROLL_PRICE: int = 2
-const GOLD_PER_FIGHT: int = 5
-const GOLD_WIN: int = 1
-const GOLD_ELITE_WIN: int = 3
-const GOLD_BOSS_WIN: int = 8
-const GOLD_PAYDAY: int = 2
-const GOLD_FINAL_STAND: int = 10
+## The gold numbers live in data/config/economy.tres (EconomyConfig); this name is kept for tests and screens.
+static var REROLL_PRICE: int = EconomyConfig.main().reroll_price
 
 var run: RunState
 ## 1..5 (night 0: 1..3), the next fight.
@@ -34,6 +29,10 @@ var free_rerolls: int = 0
 var wins: int = 0
 ## The last finish_fight() answer.
 var last_result: Dictionary = {}
+## True from start_fight() until finish_fight(): a fight is being played. It is saved, so quitting in a
+## fight and pressing Continue plays the same fight (same board, same seed, same result) instead of
+## giving a free retry (GDD section 10). Game.continue_run() resolves it with resolve_started_fight().
+var fight_started: bool = false
 
 var _over: bool = false
 var _rolls: int = 0
@@ -78,13 +77,16 @@ func is_over() -> bool:
 func reroll_price() -> int:
 	if free_rerolls > 0:
 		return 0
-	return RunState.LEVEL_REROLL_PRICE if run.difficulty >= 3 else REROLL_PRICE
+	return RunState.econ().level_reroll_price if run.difficulty >= 3 else RunState.econ().reroll_price
 
 
 func _new_shop() -> void:
 	for d: UnitData in shop:
 		if d != null:
 			run.pool.give(d)
+	if run is TutorialRun and (run as TutorialRun).fill_shop(shop, fight, _rolls):   # r3tut: the tutorial's set shops
+		_rolls += 1   # r3tut
+		return   # r3tut
 	var rng: Pcg32 = RngStreams.make(run.run_seed, RngStreams.Stream.SHOP, run.night, fight, _rolls)
 	_rolls += 1
 	for i: int in SHOP_SLOTS:
@@ -212,6 +214,10 @@ func active_traits() -> Array[Dictionary]:
 		seen[o.data.id] = true
 		for t: TraitData in o.data.traits:
 			counts[t] = int(counts.get(t, 0)) + 1
+	# The Armory's Banners count one more unit for a trait, as in the fight (CombatSim trait_bonus). A
+	# Banner only adds to a trait you have on the board.
+	for t: TraitData in counts.keys():
+		counts[t] = int(counts[t]) + int(run.banners.get(t.id, 0))
 	var out: Array[Dictionary] = []
 	for t: TraitData in counts:
 		out.append({"trait": t, "count": counts[t], "tier": t.tier_for(counts[t])})
@@ -228,18 +234,25 @@ func active_traits() -> Array[Dictionary]:
 
 ## Tonight's next wave, enemy side (the ghosts in prep, and the real fight).
 func ghost_wave() -> Array[UnitPlacement]:
-	if _wave_fight != fight and run.night == 0:
-		_wave = WaveBuilder.build_night0(run.rc, fight)
-		_wave_fight = fight
 	if _wave_fight != fight:
-		var extra: int = 1 if run.has_modifier(run.night, &"siege_ladders") else 0
-		var boss: UnitData = run.boss_for(run.night) if fight == 5 else null
-		_wave = WaveBuilder.build(run.rc, run.run_seed, run.night, fight, kind(), run.team_size_for(run.night),
-				run.enemy_type_for(run.night), extra, boss)
-		if fight == 1 and run.tonight.has(&"archers_shot") and not final_stand:
-			CastleBuys.archers_shot(run, _wave)
+		_wave = wave_for(fight)
+		if run.night > 0 and run.tonight.has(&"archers_shot") and not final_stand and fight <= CastleBuys.archers_shot_waves(run):
+			CastleBuys.archers_shot(run, _wave, fight)
 		_wave_fight = fight
 	return _wave
+
+
+## Any fight's wave tonight (1..fights()), as the game will build it: the whole night is known ahead,
+## so the banner can show each fight. Doesn't change the night (no Archers' shot here).
+func wave_for(f: int) -> Array[UnitPlacement]:
+	if run is TutorialRun:   # r3tut
+		return (run as TutorialRun).wave(f)   # r3tut
+	if run.night == 0:
+		return WaveBuilder.build_night0(run.rc, f)
+	var extra: int = run.modifier_effect(run.night, NightModifierData.Effect.EXTRA_ENEMIES)
+	var boss: UnitData = run.boss_for(run.night) if f == 5 else null
+	return WaveBuilder.build(run.rc, run.run_seed, run.night, f, kind(), run.team_size_for(run.night),
+			run.enemy_type_for(run.night), extra, boss)
 
 
 ## "If you lose: up to N"
@@ -255,26 +268,27 @@ func castle_damage_for(threat_alive: int) -> int:
 
 
 func gold_if_win() -> int:
-	var g: int = GOLD_PER_FIGHT + GOLD_WIN
+	var e: EconomyConfig = RunState.econ()
+	var g: int = e.gold_per_fight + e.gold_win
 	if is_elite_fight():
-		g += GOLD_ELITE_WIN
+		g += e.gold_elite_win
 	if is_boss_fight():
-		g += GOLD_BOSS_WIN
-	if run.has_modifier(run.night, &"payday"):
-		g += GOLD_PAYDAY
+		g += e.gold_boss_win
+	g += run.modifier_effect(run.night, NightModifierData.Effect.GOLD_PER_WIN)
 	for b: BoonData in run.boon_list():
 		g += b.gold_per_win
 	return g
 
 
 func gold_if_lose() -> int:
-	var g: int = GOLD_PER_FIGHT
+	var g: int = RunState.econ().gold_per_fight
 	for b: BoonData in run.boon_list():
 		g += b.gold_per_loss
 	return g
 
 
 func start_fight() -> FightSetup:
+	fight_started = true
 	var s := FightSetup.new()
 	s.config = run.content.config
 	s.is_boss = is_boss_fight()
@@ -283,6 +297,8 @@ func start_fight() -> FightSetup:
 	s.record_events = true
 	s.enemy_health_pm = run.enemy_health_pm()
 	var boons: Array[BoonData] = run.boon_list()
+	var healing_pm: int = run.modifier_effect(run.night, NightModifierData.Effect.CLERIC_HEALING_PM)
+	var enemy_speed_pm: int = run.modifier_effect(run.night, NightModifierData.Effect.ENEMY_ATTACK_SPEED_PM)
 	var hexes: Array = run.board.keys()
 	hexes.sort()
 	var count: int = 0
@@ -291,18 +307,20 @@ func start_fight() -> FightSetup:
 			break
 		var o: OwnedUnit = run.board[h]
 		var p := UnitPlacement.new(o.data, o.star, h)
-		if run.has_modifier(run.night, &"holy_night") and (o.data.role == UnitData.Role.CLERIC or o.data.has_trait(&"cleric")):
-			p.add_bonus(Stat.Kind.HEALING, 250)
+		if healing_pm != 0 and (o.data.role == UnitData.Role.CLERIC or o.data.has_trait(&"cleric")):
+			p.add_bonus(Stat.Kind.HEALING, healing_pm)
 		for b: BoonData in boons:
 			b.apply(p)
 		s.player.append(p)
 		count += 1
+	for b: BoonData in boons:
+		s.revive_first_pm = maxi(s.revive_first_pm, b.revive_first_pm)
 	for g: UnitPlacement in ghost_wave():
 		var e := UnitPlacement.new(g.data, g.star, g.hex)
 		e.rule_x = g.rule_x
 		e.bonus_pm = g.bonus_pm.duplicate()
-		if run.has_modifier(run.night, &"full_moon"):
-			e.add_bonus(Stat.Kind.ATTACK_SPEED, 100)
+		if enemy_speed_pm != 0:
+			e.add_bonus(Stat.Kind.ATTACK_SPEED, enemy_speed_pm)
 		s.enemies.append(e)
 	if is_boss_fight():
 		var boss: UnitData = run.boss_for(run.night)
@@ -310,15 +328,31 @@ func start_fight() -> FightSetup:
 		if boss == run.rc.malgrave:
 			s.boss_guard = run.rc.body(run.enemy_type_for(run.night), false, 4, true)
 	CastleBuys.apply_to_fight(run, s)
-	if run.has_modifier(run.night, &"fog"):
-		s.ranged_range_delta = -1
-	if run.has_modifier(run.night, &"clear_sky"):
-		s.archer_range_delta = 1
-	if run.has_modifier(run.night, &"frost"):
-		s.mana_cost_delta = 10
-	if run.has_modifier(run.night, &"rain"):
-		s.burn_pm = 500
+	# Night modifiers, by their shared effect (data/run/modifiers/).
+	s.ranged_range_delta = -run.modifier_effect(run.night, NightModifierData.Effect.RANGED_RANGE_LESS)
+	s.archer_range_delta = run.modifier_effect(run.night, NightModifierData.Effect.ARCHER_RANGE_MORE)
+	s.mana_cost_delta = run.modifier_effect(run.night, NightModifierData.Effect.MANA_COST_MORE)
+	if run.has_modifier_effect(run.night, NightModifierData.Effect.BURN_PM):
+		s.burn_pm = run.modifier_effect(run.night, NightModifierData.Effect.BURN_PM)
+	if run.champion != &"":
+		for p: UnitPlacement in s.player:
+			if p.data.id == run.champion:
+				run.champion_fought_night = run.night
+	# Saved before the fight plays (Game saves at the end of this frame).
+	run.changed.emit()
 	return s
+
+
+## Plays the fight that was started and not finished (you quit in it) to its end: the same setup and seed
+## give the same result. Returns {"setup": FightSetup, "result": finish_fight()'s answer}, or {} when no
+## fight was started.
+func resolve_started_fight() -> Dictionary:
+	if not fight_started or is_over():
+		return {}
+	var setup: FightSetup = start_fight()
+	setup.record_events = false
+	var r: FightResult = CombatSim.new(setup).run()
+	return {"setup": setup, "result": finish_fight(r)}
 
 
 ## Gold, castle damage and the why line. Then the next prep (free new shop unless locked), or the end
@@ -326,6 +360,7 @@ func start_fight() -> FightSetup:
 func finish_fight(r: FightResult) -> Dictionary:
 	if is_over():
 		return last_result
+	fight_started = false
 	var won: bool = r.won()
 	var g: int = gold_if_win() if won else gold_if_lose()
 	var dmg: int = 0 if won else castle_damage_for(r.threat_alive)
@@ -344,6 +379,7 @@ func finish_fight(r: FightResult) -> Dictionary:
 			run.boon_pending = true
 	else:
 		run.castle_health = maxi(0, run.castle_health - dmg)
+	run._log_fight(won)
 	var res: Dictionary = {"won": won, "gold": g, "castle_damage": dmg, "why": WhyLine.make(self, r),
 			"final_stand": false, "night_over": false, "run_over": false}
 	var last_fight: bool = fight >= fights()
@@ -355,7 +391,7 @@ func finish_fight(r: FightResult) -> Dictionary:
 		elif not final_stand_used and not final_stand and run.has_final_stand():
 			final_stand = true
 			final_stand_used = true
-			run.gold += GOLD_FINAL_STAND
+			run.gold += RunState.econ().gold_final_stand
 			res["final_stand"] = true
 		else:
 			run._finish(false)
@@ -397,7 +433,7 @@ func _next_prep() -> void:
 
 # ---------------------------------------------------------------- save / load (GDD section 10)
 
-## Prep state only: a fight in progress isn't saved, it starts again from this prep with the same seed.
+## Prep state, and whether a fight was started (it is played to its end on load: fight_started).
 func to_dict() -> Dictionary:
 	var s: Array = []
 	for d: UnitData in shop:
@@ -406,6 +442,7 @@ func to_dict() -> Dictionary:
 		"fight": fight, "shop": s, "locked": locked, "final_stand": final_stand,
 		"final_stand_used": final_stand_used, "combat_gold": combat_gold, "interest_gold": interest_gold,
 		"spent_gold": spent_gold, "wins": wins, "over": _over, "rolls": _rolls, "free_rerolls": free_rerolls,
+		"fight_started": fight_started,
 	}
 
 
@@ -425,4 +462,5 @@ static func from_dict(p_run: RunState, d: Dictionary) -> NightState:
 	n.wins = int(d.get("wins", 0))
 	n._over = bool(d.get("over", false))
 	n._rolls = int(d.get("rolls", 0))
+	n.fight_started = bool(d.get("fight_started", false))
 	return n

@@ -1,13 +1,69 @@
 ## The why line under a fight result (GDD section 5, "Fight result"): one plain sentence.
-## On a loss it names something you can change; on a win it names the star.
+## On a loss it names something you can change; on a win it names the star. When a heroine is on the
+## board, the first one (in board order) says it, with a short tail in her voice (data/text/why_voices.json).
 class_name WhyLine
 extends RefCounted
 
+const VOICES := "why_voices.json"
+const VOICES_PATH := "res://data/text/why_voices.json"
+
+## The parsed why_voices.json (null when it's missing). Read here, not through StoryText, so the night rules
+## never depend on the Game autoload (headless tools load them before it exists).
+static var _voices: Variant = null
+static var _loaded: bool = false
+
+
+static func voices() -> Variant:
+	if not _loaded:
+		_loaded = true
+		_voices = null
+		if FileAccess.file_exists(VOICES_PATH):
+			_voices = JSON.parse_string(FileAccess.get_file_as_string(VOICES_PATH))
+	return _voices
+
+
+## Tests: use this instead of the file (null = no file). reset_voices() reads the file again.
+static func set_voices(d: Variant) -> void:
+	_voices = d
+	_loaded = true
+
+
+static func reset_voices() -> void:
+	_loaded = false
+
 
 static func make(ns: NightState, r: FightResult) -> String:
-	if r.won():
-		return _win_line(ns, r)
-	return _loss_line(ns, r)
+	var line: String = _win_line(ns, r) if r.won() else _loss_line(ns, r)
+	return voiced(ns.run, line, r.won())
+
+
+## `line` as the first heroine on the board says it: 'Isolde: "Maren did 38% of your damage. Good work."'.
+## The plain line when no heroine is on the board or her voice isn't written.
+static func voiced(run: RunState, line: String, won: bool) -> String:
+	var id: StringName = first_heroine(run)
+	if id == &"":
+		return line
+	var d: Variant = voices()
+	if not (d is Dictionary) or not ((d as Dictionary).get("voices") is Dictionary):
+		return line
+	var v: Variant = ((d as Dictionary)["voices"] as Dictionary).get(String(id), null)
+	if not (v is Dictionary):
+		return line
+	var tail: String = String((v as Dictionary).get("win" if won else "loss", ""))
+	var u: UnitData = run.content.unit_by_id(id)
+	var who: String = u.short_name if u != null else String(id).capitalize()
+	return "%s: \"%s%s\"" % [who, line, (" " + tail) if tail != "" else ""]
+
+
+## The first heroine on the board in board order (front row first, left to right), or &"".
+static func first_heroine(run: RunState) -> StringName:
+	var hexes: Array = run.board.keys()
+	hexes.sort()
+	for h: Variant in hexes:
+		var o: OwnedUnit = run.board[h]
+		if o != null and o.data.is_heroine:
+			return o.data.id
+	return &""
 
 
 static func _win_line(ns: NightState, r: FightResult) -> String:
@@ -24,7 +80,7 @@ static func _loss_line(ns: NightState, r: FightResult) -> String:
 		return "You had room for %d more unit%s on the board." % [room, "" if room == 1 else "s"]
 	var et: EnemyTypeData = run.enemy_type_for(run.night)
 	if et != null and et.target_rule == EnemyTypeData.TargetRule.BACKLINE_FIRST and r.first_fall_back:
-		return "Their %s jumped your back line." % et.display_name
+		return "Their %s jumped your back row." % et.display_name
 	if r.outcome == FightResult.Outcome.LOSS_TIME:
 		return "Time ran out with %d enem%s still up. You needed more damage." % [r.enemies_alive, "y" if r.enemies_alive == 1 else "ies"]
 	for t: Dictionary in ns.active_traits():
@@ -34,7 +90,7 @@ static func _loss_line(ns: NightState, r: FightResult) -> String:
 		if next_tier < td.tiers.size() and td.tiers[next_tier] - count == 1 and int(t["tier"]) < 0:
 			return "The %s trait needed 1 more unit." % td.display_name
 	if r.first_fall_tick >= 0 and not r.first_fall_back and r.first_fall_tick <= 5 * run.content.config.ticks_per_second:
-		return "Your front line was too thin."
+		return "Your front row was too thin."
 	if et != null:
 		match et.id:
 			&"casters":

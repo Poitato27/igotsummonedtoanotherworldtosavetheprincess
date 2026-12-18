@@ -6,5 +6,8 @@
 script = ExtResource("1_h23yl")
 id = &"rain"
 display_name = "Rain"
-rule_text = "Burns deal half damage."
+rule = "Burns deal half damage."
 kind = 1
+effect = 4
+value = 500
+shown = 0
