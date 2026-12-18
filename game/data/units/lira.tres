@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/elven.tres" id="t_elven"]
+[ext_resource type="Resource" path="res://data/traits/archer.tres" id="t_archer"]
+
+[sub_resource type="Resource" id="Resource_e0"]
+script = ExtResource("1_effect")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_e1"]
+script = ExtResource("1_effect")
+value = 190
+
+[sub_resource type="Resource" id="Resource_ab"]
+script = ExtResource("2_ability")
+display_name = "Thornshot"
+text = "Shoots the target for 190 damage."
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_e0"), SubResource("Resource_e1")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"lira"
+short_name = "Lira"
+full_name = "Lirael Thornwood"
+cost = 1
+role = 2
+traits = Array[ExtResource("3_trait")]([ExtResource("t_elven"), ExtResource("t_archer")])
+ability = SubResource("Resource_ab")
+is_heroine = false
+age = 34
+color = Color(0.42, 0.69, 0.45, 1)

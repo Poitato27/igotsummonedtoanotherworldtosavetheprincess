@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/archer.tres" id="t_archer"]
+[ext_resource type="Resource" path="res://data/traits/knight.tres" id="t_knight"]
+[ext_resource type="Resource" path="res://data/traits/royal_guard.tres" id="t_royal_guard"]
+
+[sub_resource type="Resource" id="Resource_rlkkk"]
+script = ExtResource("1_effect")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_3ep24"]
+script = ExtResource("1_effect")
+value = 380
+
+[sub_resource type="Resource" id="Resource_orjqf"]
+script = ExtResource("2_ability")
+display_name = "Heavy Bolt"
+text = "Shoots the farthest enemy in range for 380 damage."
+target = 3
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_rlkkk"), SubResource("Resource_3ep24")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"greta"
+short_name = "Greta"
+full_name = "Greta Rook"
+cost = 3
+role = 2
+traits = Array[ExtResource("3_trait")]([ExtResource("t_royal_guard"), ExtResource("t_archer"), ExtResource("t_knight")])
+ability = SubResource("Resource_orjqf")
+is_heroine = true
+age = 28
+color = Color(0.8242353, 0.71031374, 0.37831375, 1)

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TraitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"cleric"
+display_name = "Cleric"
+text = "All your units start with a 100 / 220 shield for 6 s. Clerics heal 20% / 40% more."
+tiers = PackedInt32Array(2, 3)
+bonus_stat = 6
+bonus_values = PackedInt32Array(200, 400)
+special = 3
+special_values = PackedInt32Array(100, 220)
+effect_ticks = 120
+color = Color(0.8784314, 0.8784314, 0.627451, 1)

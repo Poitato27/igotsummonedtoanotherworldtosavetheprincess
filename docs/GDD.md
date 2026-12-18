@@ -306,7 +306,8 @@ Only two Elven units are in the 20 (Lirael and Thalia), so Elven has one step at
 buy (section 6) can add a trait to a unit, so bigger trait plans are possible.
 
 Trait checks the data must pass: every trait has at least two units costing 1 or 2 (so Keep tier 1 can turn
-it on), and no two traits share more than five units.
+it on), and no two traits share more than six units. Knight and Royal Guard share six (Hilde, Magda, Isolde,
+Greta, Roland and Astrid), because the castle's own soldiers are mostly knights.
 
 ### How a fight works
 

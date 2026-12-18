@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/cleric.tres" id="t_cleric"]
+[ext_resource type="Resource" path="res://data/traits/order_of_the_flame.tres" id="t_order_of_the_flame"]
+
+[sub_resource type="Resource" id="Resource_rpjyg"]
+script = ExtResource("1_effect")
+kind = 10
+radius = 1
+
+[sub_resource type="Resource" id="Resource_d5yw6"]
+script = ExtResource("1_effect")
+kind = 1
+value = 350
+
+[sub_resource type="Resource" id="Resource_kh4yb"]
+script = ExtResource("2_ability")
+display_name = "Sunrise"
+text = "Heals the most hurt ally and allies next to it for 350."
+target = 2
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_rpjyg"), SubResource("Resource_d5yw6")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"celeste"
+short_name = "Celeste"
+full_name = "Celeste Morrow"
+cost = 5
+role = 5
+traits = Array[ExtResource("3_trait")]([ExtResource("t_order_of_the_flame"), ExtResource("t_cleric")])
+ability = SubResource("Resource_kh4yb")
+is_heroine = false
+age = 41
+color = Color(0.824902, 0.40764707, 0.26607844, 1)

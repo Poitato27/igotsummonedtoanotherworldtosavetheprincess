@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
+[ext_resource type="Resource" path="res://data/traits/mage.tres" id="t_mage"]
+[ext_resource type="Resource" path="res://data/traits/cleric.tres" id="t_cleric"]
+[ext_resource type="Resource" path="res://data/traits/royal_guard.tres" id="t_royal_guard"]
+
+[sub_resource type="Resource" id="Resource_jh3nh"]
+script = ExtResource("1_effect")
+kind = 1
+value = 240
+
+[sub_resource type="Resource" id="Resource_7v7re"]
+script = ExtResource("1_effect")
+kind = 2
+value = 120
+duration_ticks = 60
+
+[sub_resource type="Resource" id="Resource_udba3"]
+script = ExtResource("2_ability")
+display_name = "Blue Light"
+text = "Heals the most hurt ally for 240 and shields it for 120 for 3 s."
+target = 2
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_jh3nh"), SubResource("Resource_7v7re")])
+
+[resource]
+script = ExtResource("4_unit")
+id = &"elodie"
+short_name = "Elodie"
+full_name = "Elodie Marsh"
+cost = 2
+role = 5
+traits = Array[ExtResource("3_trait")]([ExtResource("t_royal_guard"), ExtResource("t_mage"), ExtResource("t_cleric")])
+ability = SubResource("Resource_udba3")
+is_heroine = true
+age = 26
+color = Color(0.8369412, 0.73125494, 0.4232549, 1)

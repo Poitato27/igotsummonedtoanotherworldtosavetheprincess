@@ -1,0 +1,8550 @@
+[
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_squire",
+    1,
+    25,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    1,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 298,
+  "enemy_type": {},
+  "event_hash": "-7818918265316124181",
+  "outcome": 1,
+  "player": [
+   [
+    "royal_champion",
+    2,
+    39
+   ],
+   [
+    "wildfire_scout",
+    1,
+    44
+   ],
+   [
+    "elven_ranger",
+    1,
+    40
+   ],
+   [
+    "flame_acolyte",
+    1,
+    28
+   ],
+   [
+    "merc_captain",
+    2,
+    53
+   ]
+  ],
+  "player_damage": 1363,
+  "seed": 6273281339,
+  "threat_alive": 0,
+  "ticks": 121,
+  "units_alive": 5
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_spellblade",
+    2,
+    15,
+    2
+   ],
+   [
+    "flame_squire",
+    2,
+    23,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    13,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1635,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "6956026879920642599",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_squire",
+    2,
+    46
+   ],
+   [
+    "wildfire_scout",
+    3,
+    51
+   ],
+   [
+    "knight_commander",
+    2,
+    31
+   ],
+   [
+    "shieldbearer",
+    1,
+    41
+   ],
+   [
+    "flame_spellblade",
+    2,
+    39
+   ],
+   [
+    "winter_duchess",
+    2,
+    30
+   ],
+   [
+    "castle_archer",
+    2,
+    33
+   ],
+   [
+    "wildfire_scout",
+    2,
+    53
+   ]
+  ],
+  "player_damage": 4647,
+  "seed": 553641048,
+  "threat_alive": 0,
+  "ticks": 178,
+  "units_alive": 8
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_ranger",
+    1,
+    15,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    5,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 96,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "4157270323685684300",
+  "outcome": 1,
+  "player": [
+   [
+    "court_mage",
+    1,
+    32
+   ],
+   [
+    "flame_squire",
+    1,
+    35
+   ],
+   [
+    "gate_warden",
+    1,
+    44
+   ],
+   [
+    "court_mage",
+    1,
+    45
+   ],
+   [
+    "elven_druid",
+    2,
+    40
+   ],
+   [
+    "gate_warden",
+    1,
+    48
+   ]
+  ],
+  "player_damage": 954,
+  "seed": 1027371467,
+  "threat_alive": 0,
+  "ticks": 81,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "merc_captain",
+    2,
+    1,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    14,
+    1
+   ],
+   [
+    "shieldbearer",
+    2,
+    0,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    23,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    26,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 2552,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-4657914014645546465",
+  "outcome": 1,
+  "player": [
+   [
+    "ember_archer",
+    1,
+    28
+   ],
+   [
+    "ember_archer",
+    1,
+    41
+   ],
+   [
+    "flame_spellblade",
+    2,
+    42
+   ],
+   [
+    "court_mage",
+    2,
+    31
+   ],
+   [
+    "winter_duchess",
+    1,
+    40
+   ],
+   [
+    "gate_spearman",
+    2,
+    33
+   ]
+  ],
+  "player_damage": 3802,
+  "seed": 5460617724,
+  "threat_alive": 0,
+  "ticks": 220,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "ember_archer",
+    2,
+    8,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    11,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    13,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    26,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    6,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    5,
+    1
+   ],
+   [
+    "flame_acolyte",
+    2,
+    10,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    9,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    12,
+    1
+   ]
+  ],
+  "enemies_alive": 3,
+  "enemy_damage": 5604,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-160702495917547402",
+  "outcome": 2,
+  "player": [
+   [
+    "court_mage",
+    1,
+    44
+   ],
+   [
+    "wildfire_scout",
+    1,
+    31
+   ],
+   [
+    "flame_spellblade",
+    2,
+    40
+   ],
+   [
+    "merc_captain",
+    2,
+    38
+   ],
+   [
+    "flame_squire",
+    2,
+    34
+   ]
+  ],
+  "player_damage": 4654,
+  "seed": 4551318550,
+  "threat_alive": 3,
+  "ticks": 375,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_warden",
+    2,
+    4,
+    2
+   ],
+   [
+    "ember_archer",
+    1,
+    14,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    3,
+    1
+   ],
+   [
+    "winter_duchess",
+    1,
+    5,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    1,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    23,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    12,
+    1
+   ],
+   [
+    "knight_commander",
+    2,
+    7,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    21,
+    1
+   ]
+  ],
+  "enemies_alive": 9,
+  "enemy_damage": 4761,
+  "enemy_type": {},
+  "event_hash": "7854514458758954167",
+  "outcome": 2,
+  "player": [
+   [
+    "flame_acolyte",
+    1,
+    31
+   ],
+   [
+    "elven_druid",
+    1,
+    35
+   ],
+   [
+    "flame_spellblade",
+    2,
+    33
+   ],
+   [
+    "winter_duchess",
+    1,
+    48
+   ]
+  ],
+  "player_damage": 2985,
+  "seed": 33608241,
+  "threat_alive": 9,
+  "ticks": 315,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "battle_priest",
+    1,
+    13,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    17,
+    1
+   ],
+   [
+    "gate_warden",
+    2,
+    2,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    21,
+    1
+   ],
+   [
+    "royal_physician",
+    2,
+    23,
+    1
+   ],
+   [
+    "court_mage",
+    2,
+    16,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 6486,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-6083914724892621747",
+  "outcome": 1,
+  "player": [
+   [
+    "battle_priest",
+    2,
+    51
+   ],
+   [
+    "flame_spellblade",
+    1,
+    31
+   ],
+   [
+    "castle_archer",
+    1,
+    30
+   ],
+   [
+    "battle_priest",
+    2,
+    29
+   ],
+   [
+    "royal_physician",
+    2,
+    28
+   ],
+   [
+    "merc_captain",
+    1,
+    33
+   ],
+   [
+    "ember_archer",
+    1,
+    37
+   ]
+  ],
+  "player_damage": 7865,
+  "seed": 2915617426,
+  "threat_alive": 0,
+  "ticks": 345,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_champion",
+    2,
+    6,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    10,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    0,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    22,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    11,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    7,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    16,
+    1
+   ],
+   [
+    "winter_duchess",
+    2,
+    2,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    5,
+    1
+   ]
+  ],
+  "enemies_alive": 8,
+  "enemy_damage": 5872,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "1588966568071341490",
+  "outcome": 2,
+  "player": [
+   [
+    "flame_spellblade",
+    2,
+    44
+   ],
+   [
+    "elven_druid",
+    1,
+    52
+   ],
+   [
+    "pyromancer",
+    1,
+    55
+   ],
+   [
+    "ember_archer",
+    2,
+    53
+   ],
+   [
+    "flame_spellblade",
+    1,
+    54
+   ]
+  ],
+  "player_damage": 2434,
+  "seed": 7865435891,
+  "threat_alive": 8,
+  "ticks": 250,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_spearman",
+    1,
+    23,
+    1
+   ],
+   [
+    "knight_commander",
+    2,
+    13,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    8,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    2,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    20,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 3293,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "8803514261893125400",
+  "outcome": 1,
+  "player": [
+   [
+    "court_mage",
+    1,
+    55
+   ],
+   [
+    "winter_duchess",
+    1,
+    33
+   ],
+   [
+    "royal_champion",
+    1,
+    40
+   ],
+   [
+    "knight_commander",
+    2,
+    30
+   ]
+  ],
+  "player_damage": 6763,
+  "seed": 2259092733,
+  "threat_alive": 0,
+  "ticks": 582,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": true,
+  "enemies": [
+   [
+    "flame_high_priestess",
+    2,
+    16,
+    2
+   ],
+   [
+    "gate_warden",
+    1,
+    13,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    5,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    26,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    27,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    14,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 2596,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-873440344206591583",
+  "outcome": 1,
+  "player": [
+   [
+    "winter_duchess",
+    3,
+    34
+   ],
+   [
+    "pyromancer",
+    1,
+    49
+   ],
+   [
+    "elven_druid",
+    1,
+    32
+   ],
+   [
+    "court_mage",
+    1,
+    35
+   ],
+   [
+    "elven_ranger",
+    1,
+    30
+   ],
+   [
+    "pyromancer",
+    1,
+    46
+   ]
+  ],
+  "player_damage": 6824,
+  "seed": 5708545782,
+  "threat_alive": 0,
+  "ticks": 284,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "castle_archer",
+    1,
+    2,
+    1
+   ],
+   [
+    "wildfire_scout",
+    2,
+    20,
+    1
+   ],
+   [
+    "ember_archer",
+    2,
+    15,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    17,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    9,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    22,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    5,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 3815,
+  "enemy_type": {},
+  "event_hash": "-4978940405734538936",
+  "outcome": 1,
+  "player": [
+   [
+    "castle_archer",
+    1,
+    51
+   ],
+   [
+    "elven_ranger",
+    2,
+    47
+   ],
+   [
+    "elven_druid",
+    1,
+    31
+   ],
+   [
+    "pyromancer",
+    2,
+    44
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    54
+   ],
+   [
+    "elven_ranger",
+    2,
+    50
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    53
+   ]
+  ],
+  "player_damage": 7175,
+  "seed": 781296469,
+  "threat_alive": 0,
+  "ticks": 292,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_squire",
+    1,
+    18,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    1,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 398,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-4598800748201674236",
+  "outcome": 1,
+  "player": [
+   [
+    "shieldbearer",
+    2,
+    37
+   ],
+   [
+    "castle_archer",
+    1,
+    50
+   ],
+   [
+    "elven_ranger",
+    2,
+    42
+   ],
+   [
+    "ember_archer",
+    1,
+    48
+   ],
+   [
+    "royal_physician",
+    1,
+    35
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    39
+   ],
+   [
+    "winter_duchess",
+    2,
+    49
+   ],
+   [
+    "gate_spearman",
+    1,
+    32
+   ]
+  ],
+  "player_damage": 1430,
+  "seed": 7179230788,
+  "threat_alive": 0,
+  "ticks": 103,
+  "units_alive": 8
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_squire",
+    2,
+    10,
+    1
+   ],
+   [
+    "winter_duchess",
+    1,
+    18,
+    1
+   ],
+   [
+    "court_mage",
+    1,
+    21,
+    1
+   ],
+   [
+    "merc_captain",
+    2,
+    15,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    26,
+    1
+   ],
+   [
+    "royal_physician",
+    2,
+    9,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 4619,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "5487575824661811795",
+  "outcome": 1,
+  "player": [
+   [
+    "elven_ranger",
+    1,
+    33
+   ],
+   [
+    "winter_duchess",
+    2,
+    29
+   ],
+   [
+    "knight_commander",
+    1,
+    36
+   ],
+   [
+    "royal_champion",
+    1,
+    32
+   ],
+   [
+    "merc_captain",
+    1,
+    38
+   ],
+   [
+    "court_mage",
+    2,
+    28
+   ]
+  ],
+  "player_damage": 7075,
+  "seed": 6213104870,
+  "threat_alive": 0,
+  "ticks": 465,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_druid",
+    2,
+    24,
+    2
+   ],
+   [
+    "elven_druid",
+    1,
+    13,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    15,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 672,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-4979037379002023354",
+  "outcome": 1,
+  "player": [
+   [
+    "royal_physician",
+    3,
+    37
+   ],
+   [
+    "elven_druid",
+    1,
+    44
+   ],
+   [
+    "royal_champion",
+    1,
+    34
+   ],
+   [
+    "royal_physician",
+    1,
+    49
+   ]
+  ],
+  "player_damage": 2780,
+  "seed": 6111741671,
+  "threat_alive": 0,
+  "ticks": 290,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_squire",
+    1,
+    10,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    19,
+    1
+   ],
+   [
+    "ember_archer",
+    2,
+    26,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    27,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    21,
+    1
+   ],
+   [
+    "knight_commander",
+    2,
+    11,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    16,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    4,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    17,
+    1
+   ]
+  ],
+  "enemies_alive": 9,
+  "enemy_damage": 3119,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-476654246472173486",
+  "outcome": 2,
+  "player": [
+   [
+    "gate_warden",
+    2,
+    51
+   ],
+   [
+    "gate_warden",
+    2,
+    49
+   ],
+   [
+    "merc_captain",
+    2,
+    54
+   ]
+  ],
+  "player_damage": 1734,
+  "seed": 2089966656,
+  "threat_alive": 9,
+  "ticks": 147,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "knight_commander",
+    1,
+    4,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    13,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    7,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 489,
+  "enemy_type": {},
+  "event_hash": "5122241222982139569",
+  "outcome": 1,
+  "player": [
+   [
+    "winter_duchess",
+    1,
+    44
+   ],
+   [
+    "winter_duchess",
+    1,
+    39
+   ],
+   [
+    "castle_archer",
+    2,
+    45
+   ],
+   [
+    "flame_spellblade",
+    3,
+    43
+   ]
+  ],
+  "player_damage": 2237,
+  "seed": 2319308816,
+  "threat_alive": 0,
+  "ticks": 168,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "court_mage",
+    1,
+    8,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    4,
+    1
+   ],
+   [
+    "elven_druid",
+    2,
+    9,
+    1
+   ],
+   [
+    "winter_duchess",
+    1,
+    20,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 2375,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-3532811472754150003",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_high_priestess",
+    1,
+    34
+   ],
+   [
+    "ember_archer",
+    2,
+    39
+   ],
+   [
+    "gate_warden",
+    1,
+    49
+   ],
+   [
+    "ember_archer",
+    2,
+    33
+   ],
+   [
+    "flame_spellblade",
+    2,
+    52
+   ],
+   [
+    "flame_spellblade",
+    1,
+    28
+   ],
+   [
+    "elven_druid",
+    1,
+    45
+   ]
+  ],
+  "player_damage": 3917,
+  "seed": 3055704546,
+  "threat_alive": 0,
+  "ticks": 198,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "wildfire_scout",
+    2,
+    20,
+    2
+   ],
+   [
+    "battle_priest",
+    2,
+    6,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    15,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    10,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    25,
+    1
+   ],
+   [
+    "flame_acolyte",
+    2,
+    5,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 2878,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "4546133587925632037",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_spellblade",
+    2,
+    48
+   ],
+   [
+    "pyromancer",
+    3,
+    50
+   ],
+   [
+    "wildfire_scout",
+    1,
+    29
+   ],
+   [
+    "court_mage",
+    1,
+    39
+   ],
+   [
+    "court_mage",
+    1,
+    53
+   ]
+  ],
+  "player_damage": 8198,
+  "seed": 4943483281,
+  "threat_alive": 0,
+  "ticks": 216,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "court_mage",
+    1,
+    7,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    10,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    15,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    21,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    6,
+    1
+   ],
+   [
+    "royal_champion",
+    2,
+    3,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    1,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 3419,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "7030022404099985850",
+  "outcome": 1,
+  "player": [
+   [
+    "royal_physician",
+    1,
+    49
+   ],
+   [
+    "knight_commander",
+    1,
+    44
+   ],
+   [
+    "elven_ranger",
+    1,
+    31
+   ],
+   [
+    "winter_duchess",
+    1,
+    43
+   ],
+   [
+    "elven_ranger",
+    2,
+    28
+   ],
+   [
+    "winter_duchess",
+    1,
+    29
+   ]
+  ],
+  "player_damage": 7524,
+  "seed": 145464129,
+  "threat_alive": 0,
+  "ticks": 534,
+  "units_alive": 5
+ },
+ {
+  "boss_clock": true,
+  "enemies": [
+   [
+    "castle_archer",
+    1,
+    2,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    7,
+    1
+   ],
+   [
+    "wildfire_scout",
+    2,
+    16,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    5,
+    1
+   ],
+   [
+    "gate_warden",
+    2,
+    15,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    0,
+    1
+   ],
+   [
+    "pyromancer",
+    2,
+    17,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 4250,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "8818065601349835301",
+  "outcome": 1,
+  "player": [
+   [
+    "winter_duchess",
+    2,
+    38
+   ],
+   [
+    "elven_ranger",
+    1,
+    45
+   ],
+   [
+    "battle_priest",
+    1,
+    53
+   ],
+   [
+    "gate_spearman",
+    2,
+    37
+   ],
+   [
+    "pyromancer",
+    1,
+    40
+   ],
+   [
+    "royal_physician",
+    2,
+    54
+   ]
+  ],
+  "player_damage": 6021,
+  "seed": 6475841459,
+  "threat_alive": 0,
+  "ticks": 279,
+  "units_alive": 5
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_spearman",
+    1,
+    26,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    12,
+    1
+   ],
+   [
+    "royal_champion",
+    2,
+    11,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    6,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    22,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 3984,
+  "enemy_type": {},
+  "event_hash": "-1370917383211111986",
+  "outcome": 1,
+  "player": [
+   [
+    "pyromancer",
+    1,
+    40
+   ],
+   [
+    "flame_squire",
+    2,
+    41
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    33
+   ],
+   [
+    "ember_archer",
+    1,
+    53
+   ],
+   [
+    "elven_druid",
+    1,
+    28
+   ],
+   [
+    "gate_spearman",
+    1,
+    52
+   ],
+   [
+    "elven_ranger",
+    1,
+    43
+   ]
+  ],
+  "player_damage": 5197,
+  "seed": 2079236417,
+  "threat_alive": 0,
+  "ticks": 340,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_high_priestess",
+    2,
+    19,
+    2
+   ],
+   [
+    "knight_commander",
+    2,
+    9,
+    1
+   ],
+   [
+    "royal_physician",
+    2,
+    26,
+    1
+   ],
+   [
+    "pyromancer",
+    2,
+    13,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    15,
+    1
+   ]
+  ],
+  "enemies_alive": 5,
+  "enemy_damage": 2926,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-692461071730413917",
+  "outcome": 2,
+  "player": [
+   [
+    "merc_captain",
+    1,
+    54
+   ],
+   [
+    "royal_champion",
+    1,
+    42
+   ],
+   [
+    "gate_spearman",
+    1,
+    45
+   ]
+  ],
+  "player_damage": 814,
+  "seed": 3745591993,
+  "threat_alive": 5,
+  "ticks": 139,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_spellblade",
+    1,
+    20,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    2,
+    1
+   ],
+   [
+    "shieldbearer",
+    2,
+    3,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1276,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "-6486759127246435432",
+  "outcome": 1,
+  "player": [
+   [
+    "merc_captain",
+    2,
+    33
+   ],
+   [
+    "ember_archer",
+    2,
+    38
+   ],
+   [
+    "castle_archer",
+    1,
+    53
+   ],
+   [
+    "court_mage",
+    3,
+    48
+   ],
+   [
+    "flame_squire",
+    1,
+    42
+   ]
+  ],
+  "player_damage": 3594,
+  "seed": 7347881742,
+  "threat_alive": 0,
+  "ticks": 201,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_druid",
+    1,
+    4,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    0,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 384,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-2620301993024070145",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_acolyte",
+    1,
+    38
+   ],
+   [
+    "gate_spearman",
+    1,
+    50
+   ],
+   [
+    "knight_commander",
+    1,
+    37
+   ],
+   [
+    "knight_commander",
+    1,
+    39
+   ]
+  ],
+  "player_damage": 1602,
+  "seed": 217091489,
+  "threat_alive": 0,
+  "ticks": 373,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_ranger",
+    1,
+    3,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    20,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 0,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "5593510393465138892",
+  "outcome": 1,
+  "player": [
+   [
+    "gate_spearman",
+    1,
+    36
+   ],
+   [
+    "royal_physician",
+    3,
+    45
+   ],
+   [
+    "court_mage",
+    2,
+    44
+   ],
+   [
+    "castle_archer",
+    1,
+    38
+   ],
+   [
+    "ember_archer",
+    2,
+    41
+   ],
+   [
+    "flame_acolyte",
+    1,
+    54
+   ],
+   [
+    "merc_captain",
+    1,
+    32
+   ],
+   [
+    "royal_physician",
+    1,
+    30
+   ]
+  ],
+  "player_damage": 979,
+  "seed": 5752939711,
+  "threat_alive": 0,
+  "ticks": 63,
+  "units_alive": 8
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_warden",
+    1,
+    15,
+    2
+   ],
+   [
+    "shieldbearer",
+    1,
+    20,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    9,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 0,
+  "enemy_type": {},
+  "event_hash": "-7214574476687798191",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_squire",
+    1,
+    44
+   ],
+   [
+    "wildfire_scout",
+    1,
+    50
+   ],
+   [
+    "shieldbearer",
+    2,
+    54
+   ],
+   [
+    "royal_physician",
+    2,
+    48
+   ],
+   [
+    "knight_commander",
+    3,
+    43
+   ],
+   [
+    "gate_spearman",
+    3,
+    38
+   ],
+   [
+    "ember_archer",
+    1,
+    52
+   ],
+   [
+    "flame_acolyte",
+    2,
+    37
+   ]
+  ],
+  "player_damage": 1668,
+  "seed": 7870218985,
+  "threat_alive": 0,
+  "ticks": 108,
+  "units_alive": 8
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "battle_priest",
+    2,
+    11,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    8,
+    1
+   ],
+   [
+    "elven_ranger",
+    2,
+    1,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    27,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    23,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    18,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 5142,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "6274064458897707358",
+  "outcome": 1,
+  "player": [
+   [
+    "wildfire_scout",
+    2,
+    34
+   ],
+   [
+    "gate_warden",
+    1,
+    40
+   ],
+   [
+    "battle_priest",
+    2,
+    39
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    46
+   ],
+   [
+    "shieldbearer",
+    2,
+    32
+   ]
+  ],
+  "player_damage": 6626,
+  "seed": 2977251023,
+  "threat_alive": 0,
+  "ticks": 408,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "ember_archer",
+    1,
+    4,
+    1
+   ],
+   [
+    "castle_archer",
+    2,
+    12,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    27,
+    1
+   ],
+   [
+    "ember_archer",
+    2,
+    25,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    15,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    13,
+    1
+   ],
+   [
+    "court_mage",
+    1,
+    3,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    9,
+    1
+   ],
+   [
+    "winter_duchess",
+    2,
+    18,
+    1
+   ]
+  ],
+  "enemies_alive": 9,
+  "enemy_damage": 6696,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "-3534409213671554596",
+  "outcome": 2,
+  "player": [
+   [
+    "royal_champion",
+    1,
+    43
+   ],
+   [
+    "winter_duchess",
+    1,
+    52
+   ],
+   [
+    "battle_priest",
+    2,
+    34
+   ],
+   [
+    "winter_duchess",
+    1,
+    46
+   ]
+  ],
+  "player_damage": 3630,
+  "seed": 3868843315,
+  "threat_alive": 9,
+  "ticks": 324,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_physician",
+    1,
+    14,
+    1
+   ],
+   [
+    "ember_archer",
+    2,
+    6,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    5,
+    1
+   ],
+   [
+    "shieldbearer",
+    2,
+    25,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    26,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    0,
+    1
+   ]
+  ],
+  "enemies_alive": 4,
+  "enemy_damage": 4455,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-1560541072885407773",
+  "outcome": 2,
+  "player": [
+   [
+    "wildfire_scout",
+    1,
+    42
+   ],
+   [
+    "pyromancer",
+    2,
+    43
+   ],
+   [
+    "gate_warden",
+    1,
+    44
+   ],
+   [
+    "wildfire_scout",
+    1,
+    41
+   ],
+   [
+    "elven_druid",
+    2,
+    29
+   ]
+  ],
+  "player_damage": 2950,
+  "seed": 5084219760,
+  "threat_alive": 4,
+  "ticks": 300,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": true,
+  "enemies": [
+   [
+    "flame_high_priestess",
+    1,
+    3,
+    2
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    20,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    25,
+    1
+   ],
+   [
+    "pyromancer",
+    2,
+    15,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    18,
+    1
+   ],
+   [
+    "knight_commander",
+    2,
+    13,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    0,
+    1
+   ]
+  ],
+  "enemies_alive": 6,
+  "enemy_damage": 7802,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-6022317142986511029",
+  "outcome": 2,
+  "player": [
+   [
+    "elven_druid",
+    2,
+    37
+   ],
+   [
+    "elven_druid",
+    1,
+    35
+   ],
+   [
+    "flame_squire",
+    2,
+    45
+   ],
+   [
+    "court_mage",
+    1,
+    36
+   ],
+   [
+    "royal_champion",
+    3,
+    32
+   ]
+  ],
+  "player_damage": 3701,
+  "seed": 3782938005,
+  "threat_alive": 6,
+  "ticks": 504,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_champion",
+    2,
+    14,
+    1
+   ],
+   [
+    "flame_acolyte",
+    2,
+    16,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    22,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    5,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    4,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    10,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 5415,
+  "enemy_type": {},
+  "event_hash": "5455447137047651145",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_spellblade",
+    1,
+    38
+   ],
+   [
+    "wildfire_scout",
+    1,
+    28
+   ],
+   [
+    "flame_squire",
+    1,
+    49
+   ],
+   [
+    "flame_spellblade",
+    2,
+    52
+   ],
+   [
+    "flame_acolyte",
+    1,
+    45
+   ],
+   [
+    "wildfire_scout",
+    1,
+    50
+   ]
+  ],
+  "player_damage": 6238,
+  "seed": 4920351895,
+  "threat_alive": 0,
+  "ticks": 620,
+  "units_alive": 3
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_ranger",
+    2,
+    13,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    20,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    15,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    7,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    6,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    21,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    22,
+    1
+   ]
+  ],
+  "enemies_alive": 4,
+  "enemy_damage": 6162,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "7581484808517735184",
+  "outcome": 2,
+  "player": [
+   [
+    "elven_ranger",
+    2,
+    50
+   ],
+   [
+    "flame_squire",
+    1,
+    44
+   ],
+   [
+    "merc_captain",
+    1,
+    32
+   ],
+   [
+    "court_mage",
+    2,
+    52
+   ],
+   [
+    "elven_druid",
+    2,
+    49
+   ],
+   [
+    "shieldbearer",
+    1,
+    47
+   ],
+   [
+    "elven_ranger",
+    1,
+    51
+   ]
+  ],
+  "player_damage": 5155,
+  "seed": 5292441949,
+  "threat_alive": 4,
+  "ticks": 338,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_acolyte",
+    1,
+    25,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    10,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    1,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    0,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    3,
+    1
+   ],
+   [
+    "royal_physician",
+    2,
+    17,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1875,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "1060101154065169412",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_spellblade",
+    2,
+    54
+   ],
+   [
+    "flame_spellblade",
+    1,
+    29
+   ],
+   [
+    "wildfire_scout",
+    1,
+    49
+   ],
+   [
+    "castle_archer",
+    2,
+    47
+   ],
+   [
+    "winter_duchess",
+    1,
+    30
+   ],
+   [
+    "pyromancer",
+    1,
+    36
+   ],
+   [
+    "royal_champion",
+    2,
+    33
+   ]
+  ],
+  "player_damage": 4806,
+  "seed": 5520136957,
+  "threat_alive": 0,
+  "ticks": 176,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_spearman",
+    1,
+    16,
+    2
+   ],
+   [
+    "flame_acolyte",
+    1,
+    1,
+    1
+   ],
+   [
+    "knight_commander",
+    2,
+    12,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    3,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    5,
+    1
+   ]
+  ],
+  "enemies_alive": 4,
+  "enemy_damage": 2304,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-5461782409908689083",
+  "outcome": 2,
+  "player": [
+   [
+    "court_mage",
+    1,
+    52
+   ],
+   [
+    "flame_spellblade",
+    1,
+    45
+   ],
+   [
+    "elven_ranger",
+    1,
+    43
+   ]
+  ],
+  "player_damage": 1657,
+  "seed": 6063031922,
+  "threat_alive": 4,
+  "ticks": 351,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_squire",
+    2,
+    18,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    13,
+    1
+   ],
+   [
+    "court_mage",
+    1,
+    17,
+    1
+   ],
+   [
+    "castle_archer",
+    2,
+    4,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    15,
+    1
+   ],
+   [
+    "elven_druid",
+    2,
+    23,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    14,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    7,
+    1
+   ]
+  ],
+  "enemies_alive": 8,
+  "enemy_damage": 3689,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "8774224036225537284",
+  "outcome": 2,
+  "player": [
+   [
+    "winter_duchess",
+    1,
+    55
+   ],
+   [
+    "flame_squire",
+    1,
+    49
+   ],
+   [
+    "royal_physician",
+    1,
+    36
+   ],
+   [
+    "gate_warden",
+    1,
+    31
+   ]
+  ],
+  "player_damage": 1518,
+  "seed": 1087199544,
+  "threat_alive": 8,
+  "ticks": 187,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "castle_archer",
+    1,
+    11,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    20,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    14,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    24,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    26,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    2,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 975,
+  "enemy_type": {},
+  "event_hash": "-4512668722576917945",
+  "outcome": 1,
+  "player": [
+   [
+    "ember_archer",
+    2,
+    42
+   ],
+   [
+    "winter_duchess",
+    1,
+    49
+   ],
+   [
+    "court_mage",
+    1,
+    35
+   ],
+   [
+    "flame_spellblade",
+    3,
+    50
+   ]
+  ],
+  "player_damage": 3845,
+  "seed": 3531874035,
+  "threat_alive": 0,
+  "ticks": 164,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_acolyte",
+    1,
+    12,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    9,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    5,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    1,
+    1
+   ],
+   [
+    "merc_captain",
+    2,
+    26,
+    1
+   ],
+   [
+    "pyromancer",
+    2,
+    21,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    18,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    3,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 5077,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-3476734455076357275",
+  "outcome": 1,
+  "player": [
+   [
+    "shieldbearer",
+    1,
+    50
+   ],
+   [
+    "pyromancer",
+    1,
+    39
+   ],
+   [
+    "flame_spellblade",
+    2,
+    28
+   ],
+   [
+    "gate_spearman",
+    1,
+    48
+   ],
+   [
+    "flame_acolyte",
+    2,
+    51
+   ],
+   [
+    "merc_captain",
+    2,
+    54
+   ]
+  ],
+  "player_damage": 6200,
+  "seed": 4858955894,
+  "threat_alive": 0,
+  "ticks": 300,
+  "units_alive": 3
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_spearman",
+    1,
+    5,
+    2
+   ],
+   [
+    "ember_archer",
+    1,
+    16,
+    1
+   ],
+   [
+    "flame_squire",
+    2,
+    26,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    18,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1352,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "-7765087318581608589",
+  "outcome": 1,
+  "player": [
+   [
+    "royal_champion",
+    1,
+    30
+   ],
+   [
+    "court_mage",
+    2,
+    34
+   ],
+   [
+    "ember_archer",
+    1,
+    36
+   ],
+   [
+    "pyromancer",
+    2,
+    31
+   ],
+   [
+    "ember_archer",
+    1,
+    29
+   ],
+   [
+    "gate_spearman",
+    1,
+    49
+   ],
+   [
+    "pyromancer",
+    1,
+    41
+   ],
+   [
+    "court_mage",
+    1,
+    53
+   ]
+  ],
+  "player_damage": 5724,
+  "seed": 2656579048,
+  "threat_alive": 0,
+  "ticks": 176,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_physician",
+    1,
+    1,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    4,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    21,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 312,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "3080545243775262421",
+  "outcome": 1,
+  "player": [
+   [
+    "ember_archer",
+    1,
+    38
+   ],
+   [
+    "ember_archer",
+    1,
+    50
+   ],
+   [
+    "gate_spearman",
+    1,
+    35
+   ],
+   [
+    "royal_champion",
+    1,
+    44
+   ],
+   [
+    "royal_champion",
+    2,
+    42
+   ],
+   [
+    "elven_ranger",
+    1,
+    54
+   ],
+   [
+    "knight_commander",
+    1,
+    34
+   ],
+   [
+    "ember_archer",
+    2,
+    45
+   ]
+  ],
+  "player_damage": 1803,
+  "seed": 4907253877,
+  "threat_alive": 0,
+  "ticks": 117,
+  "units_alive": 8
+ },
+ {
+  "boss_clock": true,
+  "enemies": [
+   [
+    "flame_acolyte",
+    2,
+    17,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    10,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    16,
+    1
+   ],
+   [
+    "winter_duchess",
+    2,
+    15,
+    1
+   ],
+   [
+    "flame_acolyte",
+    2,
+    6,
+    1
+   ]
+  ],
+  "enemies_alive": 5,
+  "enemy_damage": 5737,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "80741155119784003",
+  "outcome": 2,
+  "player": [
+   [
+    "flame_squire",
+    2,
+    52
+   ],
+   [
+    "royal_physician",
+    1,
+    44
+   ],
+   [
+    "shieldbearer",
+    1,
+    36
+   ],
+   [
+    "royal_champion",
+    1,
+    29
+   ],
+   [
+    "flame_acolyte",
+    1,
+    37
+   ]
+  ],
+  "player_damage": 2602,
+  "seed": 5588256202,
+  "threat_alive": 5,
+  "ticks": 442,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_high_priestess",
+    1,
+    8,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    12,
+    1
+   ],
+   [
+    "court_mage",
+    1,
+    23,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    16,
+    1
+   ],
+   [
+    "winter_duchess",
+    2,
+    14,
+    1
+   ],
+   [
+    "knight_commander",
+    2,
+    18,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    2,
+    1
+   ]
+  ],
+  "enemies_alive": 7,
+  "enemy_damage": 3114,
+  "enemy_type": {},
+  "event_hash": "-8996745392854240749",
+  "outcome": 2,
+  "player": [
+   [
+    "knight_commander",
+    2,
+    46
+   ],
+   [
+    "ember_archer",
+    1,
+    41
+   ],
+   [
+    "flame_squire",
+    1,
+    52
+   ]
+  ],
+  "player_damage": 808,
+  "seed": 5538611992,
+  "threat_alive": 7,
+  "ticks": 174,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_champion",
+    2,
+    12,
+    2
+   ],
+   [
+    "court_mage",
+    2,
+    27,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    26,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    7,
+    1
+   ],
+   [
+    "gate_warden",
+    2,
+    19,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    1,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    4,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    9,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    3,
+    1
+   ]
+  ],
+  "enemies_alive": 9,
+  "enemy_damage": 4185,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "5831344393620371765",
+  "outcome": 2,
+  "player": [
+   [
+    "royal_physician",
+    2,
+    37
+   ],
+   [
+    "ember_archer",
+    1,
+    34
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    30
+   ],
+   [
+    "court_mage",
+    1,
+    43
+   ],
+   [
+    "merc_captain",
+    1,
+    52
+   ]
+  ],
+  "player_damage": 1254,
+  "seed": 7791615007,
+  "threat_alive": 9,
+  "ticks": 140,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "knight_commander",
+    1,
+    6,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    11,
+    1
+   ],
+   [
+    "royal_champion",
+    2,
+    18,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    19,
+    1
+   ],
+   [
+    "royal_champion",
+    2,
+    4,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    22,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    23,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    21,
+    1
+   ],
+   [
+    "flame_acolyte",
+    2,
+    24,
+    1
+   ]
+  ],
+  "enemies_alive": 9,
+  "enemy_damage": 3923,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "-616041132939380718",
+  "outcome": 2,
+  "player": [
+   [
+    "gate_warden",
+    1,
+    32
+   ],
+   [
+    "castle_archer",
+    2,
+    46
+   ],
+   [
+    "pyromancer",
+    2,
+    41
+   ],
+   [
+    "gate_warden",
+    1,
+    35
+   ],
+   [
+    "flame_squire",
+    1,
+    42
+   ]
+  ],
+  "player_damage": 2276,
+  "seed": 165887254,
+  "threat_alive": 9,
+  "ticks": 155,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "winter_duchess",
+    1,
+    5,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    24,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    18,
+    1
+   ]
+  ],
+  "enemies_alive": 3,
+  "enemy_damage": 3178,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "5790783716492418515",
+  "outcome": 2,
+  "player": [
+   [
+    "shieldbearer",
+    1,
+    49
+   ],
+   [
+    "battle_priest",
+    1,
+    43
+   ],
+   [
+    "elven_ranger",
+    1,
+    50
+   ]
+  ],
+  "player_damage": 1896,
+  "seed": 38098352,
+  "threat_alive": 3,
+  "ticks": 549,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_champion",
+    1,
+    15,
+    1
+   ],
+   [
+    "ember_archer",
+    2,
+    4,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    6,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    16,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 2831,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "4992694484183938403",
+  "outcome": 1,
+  "player": [
+   [
+    "knight_commander",
+    1,
+    37
+   ],
+   [
+    "flame_spellblade",
+    2,
+    52
+   ],
+   [
+    "pyromancer",
+    1,
+    49
+   ]
+  ],
+  "player_damage": 3794,
+  "seed": 5104389469,
+  "threat_alive": 0,
+  "ticks": 475,
+  "units_alive": 2
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "ember_archer",
+    1,
+    7,
+    2
+   ],
+   [
+    "pyromancer",
+    1,
+    12,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 459,
+  "enemy_type": {},
+  "event_hash": "-817252027817875757",
+  "outcome": 1,
+  "player": [
+   [
+    "pyromancer",
+    1,
+    36
+   ],
+   [
+    "knight_commander",
+    2,
+    44
+   ],
+   [
+    "wildfire_scout",
+    1,
+    49
+   ]
+  ],
+  "player_damage": 1311,
+  "seed": 5921083859,
+  "threat_alive": 0,
+  "ticks": 174,
+  "units_alive": 3
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_champion",
+    1,
+    2,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    16,
+    1
+   ],
+   [
+    "elven_ranger",
+    2,
+    25,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    5,
+    1
+   ],
+   [
+    "winter_duchess",
+    1,
+    7,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 4782,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "1214605576947802396",
+  "outcome": 1,
+  "player": [
+   [
+    "knight_commander",
+    2,
+    43
+   ],
+   [
+    "winter_duchess",
+    2,
+    34
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    32
+   ],
+   [
+    "battle_priest",
+    1,
+    53
+   ],
+   [
+    "flame_acolyte",
+    2,
+    35
+   ],
+   [
+    "battle_priest",
+    1,
+    31
+   ]
+  ],
+  "player_damage": 5481,
+  "seed": 1058374396,
+  "threat_alive": 0,
+  "ticks": 394,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "merc_captain",
+    1,
+    15,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    16,
+    1
+   ],
+   [
+    "merc_captain",
+    2,
+    8,
+    1
+   ],
+   [
+    "merc_captain",
+    2,
+    24,
+    1
+   ],
+   [
+    "flame_spellblade",
+    2,
+    13,
+    1
+   ],
+   [
+    "merc_captain",
+    2,
+    25,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    22,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    26,
+    1
+   ]
+  ],
+  "enemies_alive": 8,
+  "enemy_damage": 2176,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "5441192276876730749",
+  "outcome": 2,
+  "player": [
+   [
+    "flame_squire",
+    1,
+    45
+   ],
+   [
+    "flame_acolyte",
+    1,
+    46
+   ],
+   [
+    "castle_archer",
+    1,
+    44
+   ]
+  ],
+  "player_damage": 107,
+  "seed": 2323371295,
+  "threat_alive": 8,
+  "ticks": 81,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "castle_archer",
+    2,
+    12,
+    1
+   ],
+   [
+    "court_mage",
+    2,
+    19,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    22,
+    1
+   ],
+   [
+    "shieldbearer",
+    2,
+    25,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    16,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    21,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    26,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    10,
+    1
+   ],
+   [
+    "ember_archer",
+    2,
+    1,
+    1
+   ]
+  ],
+  "enemies_alive": 7,
+  "enemy_damage": 5189,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "830478361696457677",
+  "outcome": 2,
+  "player": [
+   [
+    "ember_archer",
+    1,
+    51
+   ],
+   [
+    "ember_archer",
+    2,
+    48
+   ],
+   [
+    "gate_warden",
+    2,
+    37
+   ],
+   [
+    "flame_acolyte",
+    1,
+    49
+   ],
+   [
+    "wildfire_scout",
+    1,
+    42
+   ],
+   [
+    "wildfire_scout",
+    3,
+    47
+   ]
+  ],
+  "player_damage": 2501,
+  "seed": 3516661649,
+  "threat_alive": 7,
+  "ticks": 224,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": true,
+  "enemies": [
+   [
+    "flame_acolyte",
+    1,
+    26,
+    2
+   ],
+   [
+    "wildfire_scout",
+    1,
+    8,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 18,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "3169019653444834541",
+  "outcome": 1,
+  "player": [
+   [
+    "merc_captain",
+    2,
+    53
+   ],
+   [
+    "pyromancer",
+    1,
+    44
+   ],
+   [
+    "flame_acolyte",
+    1,
+    32
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    49
+   ]
+  ],
+  "player_damage": 1061,
+  "seed": 143951631,
+  "threat_alive": 0,
+  "ticks": 87,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_warden",
+    1,
+    9,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    4,
+    1
+   ],
+   [
+    "battle_priest",
+    2,
+    15,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 187,
+  "enemy_type": {},
+  "event_hash": "-1264172620837569783",
+  "outcome": 1,
+  "player": [
+   [
+    "elven_druid",
+    1,
+    29
+   ],
+   [
+    "knight_commander",
+    2,
+    44
+   ],
+   [
+    "royal_physician",
+    2,
+    52
+   ],
+   [
+    "court_mage",
+    1,
+    28
+   ],
+   [
+    "gate_warden",
+    2,
+    40
+   ],
+   [
+    "elven_ranger",
+    2,
+    36
+   ],
+   [
+    "royal_physician",
+    1,
+    33
+   ]
+  ],
+  "player_damage": 2730,
+  "seed": 7689261941,
+  "threat_alive": 0,
+  "ticks": 162,
+  "units_alive": 7
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "battle_priest",
+    1,
+    1,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    16,
+    1
+   ],
+   [
+    "gate_warden",
+    2,
+    23,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    24,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    9,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    19,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    10,
+    1
+   ]
+  ],
+  "enemies_alive": 5,
+  "enemy_damage": 4184,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-7999476043691832592",
+  "outcome": 2,
+  "player": [
+   [
+    "ember_archer",
+    1,
+    32
+   ],
+   [
+    "royal_physician",
+    1,
+    40
+   ],
+   [
+    "flame_acolyte",
+    1,
+    31
+   ],
+   [
+    "flame_spellblade",
+    2,
+    37
+   ]
+  ],
+  "player_damage": 2614,
+  "seed": 6329134097,
+  "threat_alive": 5,
+  "ticks": 260,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_ranger",
+    1,
+    9,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    6,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    0,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 277,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "4295700669617592083",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_acolyte",
+    1,
+    44
+   ],
+   [
+    "ember_archer",
+    2,
+    32
+   ],
+   [
+    "winter_duchess",
+    2,
+    37
+   ],
+   [
+    "court_mage",
+    2,
+    35
+   ],
+   [
+    "gate_warden",
+    1,
+    45
+   ]
+  ],
+  "player_damage": 1779,
+  "seed": 6450286879,
+  "threat_alive": 0,
+  "ticks": 124,
+  "units_alive": 5
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "knight_commander",
+    2,
+    22,
+    2
+   ],
+   [
+    "court_mage",
+    1,
+    5,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    6,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1054,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "7051575470726564624",
+  "outcome": 1,
+  "player": [
+   [
+    "merc_captain",
+    1,
+    52
+   ],
+   [
+    "flame_squire",
+    1,
+    43
+   ],
+   [
+    "knight_commander",
+    2,
+    45
+   ],
+   [
+    "merc_captain",
+    2,
+    51
+   ],
+   [
+    "knight_commander",
+    2,
+    36
+   ]
+  ],
+  "player_damage": 3436,
+  "seed": 1506573965,
+  "threat_alive": 0,
+  "ticks": 302,
+  "units_alive": 5
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_ranger",
+    1,
+    8,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    10,
+    1
+   ],
+   [
+    "flame_spellblade",
+    2,
+    9,
+    1
+   ],
+   [
+    "gate_warden",
+    2,
+    23,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    2,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    0,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    19,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    5,
+    1
+   ]
+  ],
+  "enemies_alive": 6,
+  "enemy_damage": 4720,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "8089669887242172938",
+  "outcome": 2,
+  "player": [
+   [
+    "flame_spellblade",
+    2,
+    33
+   ],
+   [
+    "court_mage",
+    2,
+    50
+   ],
+   [
+    "winter_duchess",
+    1,
+    36
+   ],
+   [
+    "elven_ranger",
+    1,
+    35
+   ]
+  ],
+  "player_damage": 4960,
+  "seed": 1291802767,
+  "threat_alive": 6,
+  "ticks": 330,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_druid",
+    2,
+    6,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    5,
+    1
+   ],
+   [
+    "merc_captain",
+    2,
+    7,
+    1
+   ],
+   [
+    "winter_duchess",
+    1,
+    9,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    10,
+    1
+   ]
+  ],
+  "enemies_alive": 4,
+  "enemy_damage": 4677,
+  "enemy_type": {},
+  "event_hash": "-3706636785544564826",
+  "outcome": 2,
+  "player": [
+   [
+    "elven_druid",
+    2,
+    36
+   ],
+   [
+    "castle_archer",
+    1,
+    50
+   ],
+   [
+    "pyromancer",
+    2,
+    35
+   ],
+   [
+    "elven_ranger",
+    1,
+    54
+   ],
+   [
+    "gate_spearman",
+    1,
+    52
+   ]
+  ],
+  "player_damage": 3948,
+  "seed": 5639365444,
+  "threat_alive": 4,
+  "ticks": 324,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "castle_archer",
+    1,
+    23,
+    1
+   ],
+   [
+    "battle_priest",
+    2,
+    11,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    5,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    22,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    20,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    8,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    27,
+    1
+   ]
+  ],
+  "enemies_alive": 6,
+  "enemy_damage": 5951,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "6401137803908112207",
+  "outcome": 2,
+  "player": [
+   [
+    "ember_archer",
+    2,
+    46
+   ],
+   [
+    "wildfire_scout",
+    1,
+    48
+   ],
+   [
+    "ember_archer",
+    3,
+    52
+   ],
+   [
+    "elven_ranger",
+    1,
+    31
+   ],
+   [
+    "flame_acolyte",
+    3,
+    33
+   ],
+   [
+    "gate_warden",
+    1,
+    37
+   ]
+  ],
+  "player_damage": 2690,
+  "seed": 5479631296,
+  "threat_alive": 6,
+  "ticks": 230,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_warden",
+    2,
+    9,
+    2
+   ],
+   [
+    "merc_captain",
+    1,
+    25,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    21,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    16,
+    1
+   ],
+   [
+    "flame_squire",
+    2,
+    6,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    4,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    8,
+    1
+   ],
+   [
+    "flame_acolyte",
+    2,
+    11,
+    1
+   ]
+  ],
+  "enemies_alive": 7,
+  "enemy_damage": 4546,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "-2446412211012768705",
+  "outcome": 2,
+  "player": [
+   [
+    "wildfire_scout",
+    1,
+    41
+   ],
+   [
+    "merc_captain",
+    1,
+    46
+   ],
+   [
+    "ember_archer",
+    1,
+    35
+   ],
+   [
+    "castle_archer",
+    1,
+    40
+   ],
+   [
+    "wildfire_scout",
+    1,
+    44
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    49
+   ],
+   [
+    "ember_archer",
+    1,
+    53
+   ]
+  ],
+  "player_damage": 2641,
+  "seed": 806257204,
+  "threat_alive": 7,
+  "ticks": 186,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_spellblade",
+    2,
+    1,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    3,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    22,
+    1
+   ],
+   [
+    "court_mage",
+    1,
+    16,
+    1
+   ],
+   [
+    "court_mage",
+    2,
+    12,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    11,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    6,
+    1
+   ]
+  ],
+  "enemies_alive": 6,
+  "enemy_damage": 9240,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-2276375171614004676",
+  "outcome": 2,
+  "player": [
+   [
+    "elven_druid",
+    2,
+    55
+   ],
+   [
+    "royal_physician",
+    2,
+    53
+   ],
+   [
+    "royal_physician",
+    1,
+    52
+   ],
+   [
+    "knight_commander",
+    2,
+    41
+   ]
+  ],
+  "player_damage": 3705,
+  "seed": 2787195055,
+  "threat_alive": 6,
+  "ticks": 541,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": true,
+  "enemies": [
+   [
+    "gate_warden",
+    1,
+    18,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    23,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    4,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    6,
+    1
+   ],
+   [
+    "knight_commander",
+    2,
+    9,
+    1
+   ],
+   [
+    "elven_druid",
+    2,
+    0,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    16,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    2,
+    1
+   ]
+  ],
+  "enemies_alive": 5,
+  "enemy_damage": 6289,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "3074435045262551325",
+  "outcome": 2,
+  "player": [
+   [
+    "castle_archer",
+    2,
+    41
+   ],
+   [
+    "castle_archer",
+    2,
+    37
+   ],
+   [
+    "castle_archer",
+    1,
+    29
+   ],
+   [
+    "merc_captain",
+    2,
+    36
+   ],
+   [
+    "flame_squire",
+    2,
+    31
+   ],
+   [
+    "flame_squire",
+    1,
+    35
+   ],
+   [
+    "merc_captain",
+    1,
+    47
+   ]
+  ],
+  "player_damage": 4986,
+  "seed": 7058576952,
+  "threat_alive": 5,
+  "ticks": 383,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_physician",
+    1,
+    0,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    7,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    13,
+    1
+   ],
+   [
+    "ember_archer",
+    2,
+    5,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    2,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 2131,
+  "enemy_type": {},
+  "event_hash": "1830666394805994481",
+  "outcome": 1,
+  "player": [
+   [
+    "royal_champion",
+    2,
+    39
+   ],
+   [
+    "pyromancer",
+    1,
+    42
+   ],
+   [
+    "royal_physician",
+    1,
+    50
+   ]
+  ],
+  "player_damage": 3821,
+  "seed": 7246740312,
+  "threat_alive": 0,
+  "ticks": 381,
+  "units_alive": 3
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "merc_captain",
+    1,
+    25,
+    2
+   ],
+   [
+    "flame_squire",
+    2,
+    17,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    18,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    27,
+    1
+   ],
+   [
+    "flame_spellblade",
+    2,
+    16,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    3,
+    1
+   ],
+   [
+    "elven_druid",
+    2,
+    7,
+    1
+   ]
+  ],
+  "enemies_alive": 7,
+  "enemy_damage": 6265,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "6446242989243174745",
+  "outcome": 2,
+  "player": [
+   [
+    "royal_champion",
+    1,
+    30
+   ],
+   [
+    "elven_druid",
+    1,
+    52
+   ],
+   [
+    "flame_squire",
+    2,
+    43
+   ],
+   [
+    "knight_commander",
+    1,
+    55
+   ],
+   [
+    "knight_commander",
+    1,
+    33
+   ],
+   [
+    "castle_archer",
+    1,
+    50
+   ]
+  ],
+  "player_damage": 2973,
+  "seed": 5484366863,
+  "threat_alive": 7,
+  "ticks": 360,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_high_priestess",
+    1,
+    19,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    25,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    6,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    2,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1284,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "-1353017051059028489",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_acolyte",
+    1,
+    53
+   ],
+   [
+    "court_mage",
+    1,
+    42
+   ],
+   [
+    "shieldbearer",
+    1,
+    31
+   ],
+   [
+    "flame_acolyte",
+    1,
+    33
+   ],
+   [
+    "wildfire_scout",
+    2,
+    46
+   ],
+   [
+    "elven_ranger",
+    2,
+    37
+   ],
+   [
+    "elven_ranger",
+    2,
+    54
+   ]
+  ],
+  "player_damage": 3750,
+  "seed": 6994884438,
+  "threat_alive": 0,
+  "ticks": 224,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "merc_captain",
+    1,
+    15,
+    1
+   ],
+   [
+    "winter_duchess",
+    1,
+    5,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    10,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    23,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    1,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    20,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    19,
+    1
+   ],
+   [
+    "wildfire_scout",
+    2,
+    12,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    2,
+    1
+   ]
+  ],
+  "enemies_alive": 9,
+  "enemy_damage": 2339,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "6681237101894895161",
+  "outcome": 2,
+  "player": [
+   [
+    "gate_warden",
+    1,
+    35
+   ],
+   [
+    "wildfire_scout",
+    2,
+    51
+   ],
+   [
+    "wildfire_scout",
+    2,
+    38
+   ]
+  ],
+  "player_damage": 448,
+  "seed": 2502277359,
+  "threat_alive": 9,
+  "ticks": 108,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "battle_priest",
+    2,
+    21,
+    1
+   ],
+   [
+    "court_mage",
+    1,
+    6,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 897,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-2389851595416589608",
+  "outcome": 1,
+  "player": [
+   [
+    "shieldbearer",
+    1,
+    36
+   ],
+   [
+    "gate_warden",
+    2,
+    43
+   ],
+   [
+    "castle_archer",
+    2,
+    51
+   ],
+   [
+    "wildfire_scout",
+    2,
+    52
+   ]
+  ],
+  "player_damage": 2437,
+  "seed": 5956275914,
+  "threat_alive": 0,
+  "ticks": 200,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_physician",
+    2,
+    4,
+    2
+   ],
+   [
+    "castle_archer",
+    2,
+    27,
+    1
+   ],
+   [
+    "flame_acolyte",
+    2,
+    16,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    7,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    13,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    12,
+    1
+   ]
+  ],
+  "enemies_alive": 4,
+  "enemy_damage": 4942,
+  "enemy_type": {},
+  "event_hash": "-8544678291489798621",
+  "outcome": 2,
+  "player": [
+   [
+    "flame_high_priestess",
+    1,
+    35
+   ],
+   [
+    "winter_duchess",
+    1,
+    29
+   ],
+   [
+    "knight_commander",
+    1,
+    34
+   ],
+   [
+    "ember_archer",
+    1,
+    28
+   ]
+  ],
+  "player_damage": 5034,
+  "seed": 3965597695,
+  "threat_alive": 4,
+  "ticks": 569,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_druid",
+    1,
+    25,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    2,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    9,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    23,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    0,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    16,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    5,
+    1
+   ],
+   [
+    "elven_druid",
+    2,
+    27,
+    1
+   ]
+  ],
+  "enemies_alive": 7,
+  "enemy_damage": 4059,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-6543662391264697357",
+  "outcome": 2,
+  "player": [
+   [
+    "elven_druid",
+    2,
+    54
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    55
+   ],
+   [
+    "ember_archer",
+    2,
+    40
+   ],
+   [
+    "wildfire_scout",
+    2,
+    49
+   ]
+  ],
+  "player_damage": 1605,
+  "seed": 5892361667,
+  "threat_alive": 7,
+  "ticks": 139,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_ranger",
+    2,
+    3,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    7,
+    1
+   ],
+   [
+    "knight_commander",
+    2,
+    26,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    12,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    18,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 3317,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "3193430450502417682",
+  "outcome": 1,
+  "player": [
+   [
+    "battle_priest",
+    1,
+    29
+   ],
+   [
+    "battle_priest",
+    2,
+    44
+   ],
+   [
+    "royal_physician",
+    2,
+    46
+   ],
+   [
+    "gate_spearman",
+    2,
+    48
+   ],
+   [
+    "gate_spearman",
+    1,
+    41
+   ],
+   [
+    "merc_captain",
+    1,
+    30
+   ],
+   [
+    "gate_spearman",
+    2,
+    47
+   ]
+  ],
+  "player_damage": 5860,
+  "seed": 868698529,
+  "threat_alive": 0,
+  "ticks": 544,
+  "units_alive": 5
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "wildfire_scout",
+    2,
+    23,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    21,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1450,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "7509989541062999402",
+  "outcome": 1,
+  "player": [
+   [
+    "castle_archer",
+    1,
+    45
+   ],
+   [
+    "shieldbearer",
+    1,
+    37
+   ],
+   [
+    "knight_commander",
+    1,
+    32
+   ]
+  ],
+  "player_damage": 1583,
+  "seed": 3454434167,
+  "threat_alive": 0,
+  "ticks": 319,
+  "units_alive": 2
+ },
+ {
+  "boss_clock": true,
+  "enemies": [
+   [
+    "castle_archer",
+    1,
+    8,
+    2
+   ],
+   [
+    "flame_squire",
+    1,
+    22,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 0,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-8209670179950727692",
+  "outcome": 1,
+  "player": [
+   [
+    "elven_druid",
+    1,
+    35
+   ],
+   [
+    "royal_physician",
+    1,
+    38
+   ],
+   [
+    "court_mage",
+    1,
+    31
+   ],
+   [
+    "royal_champion",
+    1,
+    51
+   ],
+   [
+    "elven_ranger",
+    2,
+    32
+   ]
+  ],
+  "player_damage": 1130,
+  "seed": 2508723431,
+  "threat_alive": 0,
+  "ticks": 108,
+  "units_alive": 5
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_warden",
+    1,
+    19,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    21,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    27,
+    1
+   ],
+   [
+    "royal_champion",
+    2,
+    14,
+    1
+   ],
+   [
+    "royal_physician",
+    2,
+    23,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 2582,
+  "enemy_type": {},
+  "event_hash": "-6336250626910798846",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_acolyte",
+    2,
+    51
+   ],
+   [
+    "gate_spearman",
+    2,
+    50
+   ],
+   [
+    "wildfire_scout",
+    1,
+    46
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    47
+   ],
+   [
+    "flame_acolyte",
+    1,
+    37
+   ],
+   [
+    "elven_ranger",
+    3,
+    34
+   ],
+   [
+    "ember_archer",
+    1,
+    43
+   ],
+   [
+    "ember_archer",
+    1,
+    44
+   ]
+  ],
+  "player_damage": 5634,
+  "seed": 986794579,
+  "threat_alive": 0,
+  "ticks": 340,
+  "units_alive": 7
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_acolyte",
+    2,
+    9,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    24,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    5,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    21,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    27,
+    1
+   ],
+   [
+    "royal_physician",
+    2,
+    20,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    3,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 4626,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "6698362719750817292",
+  "outcome": 1,
+  "player": [
+   [
+    "ember_archer",
+    1,
+    40
+   ],
+   [
+    "wildfire_scout",
+    1,
+    43
+   ],
+   [
+    "court_mage",
+    2,
+    52
+   ],
+   [
+    "castle_archer",
+    1,
+    53
+   ],
+   [
+    "flame_acolyte",
+    1,
+    29
+   ],
+   [
+    "elven_druid",
+    2,
+    41
+   ],
+   [
+    "flame_squire",
+    1,
+    47
+   ]
+  ],
+  "player_damage": 5437,
+  "seed": 2604693794,
+  "threat_alive": 0,
+  "ticks": 380,
+  "units_alive": 2
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_druid",
+    1,
+    21,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    25,
+    1
+   ],
+   [
+    "battle_priest",
+    2,
+    27,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    13,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    2,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    3,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 3025,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "-4289871030380761186",
+  "outcome": 1,
+  "player": [
+   [
+    "court_mage",
+    2,
+    30
+   ],
+   [
+    "merc_captain",
+    1,
+    40
+   ],
+   [
+    "shieldbearer",
+    2,
+    55
+   ],
+   [
+    "ember_archer",
+    1,
+    38
+   ],
+   [
+    "royal_champion",
+    2,
+    54
+   ],
+   [
+    "gate_warden",
+    2,
+    31
+   ],
+   [
+    "gate_spearman",
+    2,
+    34
+   ]
+  ],
+  "player_damage": 6504,
+  "seed": 5995071103,
+  "threat_alive": 0,
+  "ticks": 341,
+  "units_alive": 4
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_spearman",
+    1,
+    2,
+    2
+   ],
+   [
+    "gate_spearman",
+    1,
+    26,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    1,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    25,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 270,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-864074713149388440",
+  "outcome": 1,
+  "player": [
+   [
+    "gate_spearman",
+    2,
+    28
+   ],
+   [
+    "flame_squire",
+    1,
+    47
+   ],
+   [
+    "winter_duchess",
+    1,
+    32
+   ],
+   [
+    "flame_squire",
+    1,
+    36
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    54
+   ],
+   [
+    "knight_commander",
+    1,
+    49
+   ],
+   [
+    "shieldbearer",
+    1,
+    52
+   ]
+  ],
+  "player_damage": 2869,
+  "seed": 6820983209,
+  "threat_alive": 0,
+  "ticks": 316,
+  "units_alive": 7
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_ranger",
+    1,
+    4,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    9,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    5,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 866,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-4911373686588609571",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_squire",
+    1,
+    48
+   ],
+   [
+    "ember_archer",
+    2,
+    36
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    52
+   ],
+   [
+    "royal_champion",
+    2,
+    39
+   ],
+   [
+    "merc_captain",
+    1,
+    28
+   ],
+   [
+    "gate_warden",
+    2,
+    32
+   ]
+  ],
+  "player_damage": 2575,
+  "seed": 1102578282,
+  "threat_alive": 0,
+  "ticks": 142,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_spellblade",
+    1,
+    3,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    13,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    8,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    10,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 855,
+  "enemy_type": {},
+  "event_hash": "-8856821671656390503",
+  "outcome": 1,
+  "player": [
+   [
+    "elven_druid",
+    1,
+    33
+   ],
+   [
+    "flame_spellblade",
+    2,
+    49
+   ],
+   [
+    "royal_champion",
+    3,
+    53
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    44
+   ],
+   [
+    "flame_spellblade",
+    1,
+    32
+   ],
+   [
+    "flame_acolyte",
+    2,
+    52
+   ],
+   [
+    "gate_spearman",
+    1,
+    47
+   ],
+   [
+    "winter_duchess",
+    1,
+    34
+   ]
+  ],
+  "player_damage": 4207,
+  "seed": 4489471231,
+  "threat_alive": 0,
+  "ticks": 180,
+  "units_alive": 8
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_champion",
+    1,
+    25,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    2,
+    1
+   ],
+   [
+    "royal_physician",
+    2,
+    5,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    26,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    12,
+    1
+   ]
+  ],
+  "enemies_alive": 4,
+  "enemy_damage": 6340,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "7294640735983774216",
+  "outcome": 2,
+  "player": [
+   [
+    "ember_archer",
+    1,
+    54
+   ],
+   [
+    "elven_druid",
+    1,
+    53
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    45
+   ],
+   [
+    "flame_acolyte",
+    2,
+    44
+   ],
+   [
+    "flame_acolyte",
+    2,
+    30
+   ],
+   [
+    "royal_physician",
+    1,
+    32
+   ]
+  ],
+  "player_damage": 2244,
+  "seed": 1969890921,
+  "threat_alive": 4,
+  "ticks": 360,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_warden",
+    1,
+    23,
+    2
+   ],
+   [
+    "battle_priest",
+    2,
+    19,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    7,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    18,
+    1
+   ],
+   [
+    "flame_spellblade",
+    2,
+    6,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    13,
+    1
+   ],
+   [
+    "court_mage",
+    2,
+    22,
+    1
+   ]
+  ],
+  "enemies_alive": 7,
+  "enemy_damage": 4806,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "4470560641933114472",
+  "outcome": 2,
+  "player": [
+   [
+    "elven_druid",
+    2,
+    55
+   ],
+   [
+    "elven_ranger",
+    1,
+    50
+   ],
+   [
+    "court_mage",
+    1,
+    40
+   ],
+   [
+    "ember_archer",
+    1,
+    39
+   ],
+   [
+    "flame_squire",
+    1,
+    49
+   ],
+   [
+    "pyromancer",
+    1,
+    34
+   ]
+  ],
+  "player_damage": 1868,
+  "seed": 3934547308,
+  "threat_alive": 7,
+  "ticks": 238,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_spellblade",
+    2,
+    20,
+    1
+   ],
+   [
+    "elven_ranger",
+    2,
+    18,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    27,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1011,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-8044966919003330526",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_high_priestess",
+    1,
+    43
+   ],
+   [
+    "merc_captain",
+    1,
+    36
+   ],
+   [
+    "elven_druid",
+    1,
+    45
+   ],
+   [
+    "battle_priest",
+    1,
+    40
+   ],
+   [
+    "castle_archer",
+    1,
+    39
+   ],
+   [
+    "pyromancer",
+    2,
+    47
+   ],
+   [
+    "flame_acolyte",
+    2,
+    54
+   ]
+  ],
+  "player_damage": 3293,
+  "seed": 23107720,
+  "threat_alive": 0,
+  "ticks": 186,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": true,
+  "enemies": [
+   [
+    "elven_ranger",
+    1,
+    27,
+    1
+   ],
+   [
+    "castle_archer",
+    2,
+    12,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    11,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    1,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    0,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    9,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1167,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "2318321444961461795",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_high_priestess",
+    1,
+    52
+   ],
+   [
+    "battle_priest",
+    2,
+    37
+   ],
+   [
+    "royal_physician",
+    2,
+    50
+   ],
+   [
+    "ember_archer",
+    2,
+    35
+   ],
+   [
+    "pyromancer",
+    1,
+    49
+   ]
+  ],
+  "player_damage": 3610,
+  "seed": 7860708320,
+  "threat_alive": 0,
+  "ticks": 189,
+  "units_alive": 5
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "battle_priest",
+    1,
+    18,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    4,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    20,
+    1
+   ],
+   [
+    "wildfire_scout",
+    2,
+    8,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    17,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    12,
+    1
+   ],
+   [
+    "shieldbearer",
+    2,
+    6,
+    1
+   ],
+   [
+    "shieldbearer",
+    2,
+    11,
+    1
+   ]
+  ],
+  "enemies_alive": 8,
+  "enemy_damage": 5954,
+  "enemy_type": {},
+  "event_hash": "-167808467590371568",
+  "outcome": 2,
+  "player": [
+   [
+    "ember_archer",
+    2,
+    41
+   ],
+   [
+    "flame_squire",
+    2,
+    35
+   ],
+   [
+    "gate_warden",
+    1,
+    33
+   ],
+   [
+    "battle_priest",
+    2,
+    50
+   ],
+   [
+    "flame_squire",
+    1,
+    39
+   ],
+   [
+    "elven_druid",
+    1,
+    31
+   ]
+  ],
+  "player_damage": 3347,
+  "seed": 3541883696,
+  "threat_alive": 8,
+  "ticks": 303,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "knight_commander",
+    2,
+    5,
+    2
+   ],
+   [
+    "battle_priest",
+    1,
+    9,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    8,
+    1
+   ],
+   [
+    "flame_acolyte",
+    2,
+    16,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    15,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    11,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    26,
+    1
+   ]
+  ],
+  "enemies_alive": 7,
+  "enemy_damage": 4394,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "4018796221380114813",
+  "outcome": 2,
+  "player": [
+   [
+    "ember_archer",
+    2,
+    55
+   ],
+   [
+    "flame_acolyte",
+    1,
+    47
+   ],
+   [
+    "flame_acolyte",
+    1,
+    46
+   ],
+   [
+    "flame_acolyte",
+    3,
+    53
+   ]
+  ],
+  "player_damage": 1123,
+  "seed": 1381390441,
+  "threat_alive": 7,
+  "ticks": 240,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "battle_priest",
+    1,
+    9,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    12,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    2,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    10,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    7,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    5,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    6,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 2458,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "-4148193709475356611",
+  "outcome": 1,
+  "player": [
+   [
+    "royal_physician",
+    2,
+    43
+   ],
+   [
+    "royal_champion",
+    1,
+    49
+   ],
+   [
+    "pyromancer",
+    2,
+    39
+   ],
+   [
+    "elven_druid",
+    2,
+    35
+   ]
+  ],
+  "player_damage": 5676,
+  "seed": 7438000022,
+  "threat_alive": 0,
+  "ticks": 451,
+  "units_alive": 3
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "royal_champion",
+    2,
+    27,
+    1
+   ],
+   [
+    "court_mage",
+    2,
+    21,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    5,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    13,
+    1
+   ],
+   [
+    "wildfire_scout",
+    2,
+    20,
+    1
+   ],
+   [
+    "wildfire_scout",
+    2,
+    10,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    12,
+    1
+   ],
+   [
+    "knight_commander",
+    2,
+    6,
+    1
+   ]
+  ],
+  "enemies_alive": 8,
+  "enemy_damage": 9267,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "7357102604885210502",
+  "outcome": 2,
+  "player": [
+   [
+    "elven_druid",
+    1,
+    46
+   ],
+   [
+    "gate_spearman",
+    3,
+    44
+   ],
+   [
+    "flame_acolyte",
+    2,
+    36
+   ],
+   [
+    "pyromancer",
+    1,
+    40
+   ],
+   [
+    "flame_squire",
+    1,
+    34
+   ],
+   [
+    "flame_acolyte",
+    2,
+    53
+   ],
+   [
+    "elven_ranger",
+    2,
+    52
+   ],
+   [
+    "flame_acolyte",
+    2,
+    49
+   ]
+  ],
+  "player_damage": 3891,
+  "seed": 7141773990,
+  "threat_alive": 8,
+  "ticks": 421,
+  "units_alive": 0
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "wildfire_scout",
+    1,
+    15,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    9,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    24,
+    1
+   ],
+   [
+    "ember_archer",
+    2,
+    11,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 80,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "8142243972454079170",
+  "outcome": 1,
+  "player": [
+   [
+    "elven_druid",
+    1,
+    36
+   ],
+   [
+    "merc_captain",
+    1,
+    40
+   ],
+   [
+    "flame_acolyte",
+    1,
+    48
+   ],
+   [
+    "battle_priest",
+    1,
+    44
+   ],
+   [
+    "shieldbearer",
+    1,
+    37
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    54
+   ],
+   [
+    "ember_archer",
+    2,
+    53
+   ],
+   [
+    "elven_ranger",
+    2,
+    51
+   ]
+  ],
+  "player_damage": 2659,
+  "seed": 451945333,
+  "threat_alive": 0,
+  "ticks": 145,
+  "units_alive": 8
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_ranger",
+    1,
+    9,
+    2
+   ],
+   [
+    "pyromancer",
+    2,
+    18,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 849,
+  "enemy_type": {},
+  "event_hash": "-1525586974405178627",
+  "outcome": 1,
+  "player": [
+   [
+    "battle_priest",
+    3,
+    32
+   ],
+   [
+    "merc_captain",
+    1,
+    41
+   ],
+   [
+    "ember_archer",
+    2,
+    54
+   ]
+  ],
+  "player_damage": 1966,
+  "seed": 5963094194,
+  "threat_alive": 0,
+  "ticks": 148,
+  "units_alive": 3
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "knight_commander",
+    1,
+    19,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    22,
+    1
+   ],
+   [
+    "wildfire_scout",
+    2,
+    11,
+    1
+   ],
+   [
+    "shieldbearer",
+    2,
+    1,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 2591,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "5020049410391125982",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_acolyte",
+    2,
+    42
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    32
+   ],
+   [
+    "wildfire_scout",
+    2,
+    54
+   ],
+   [
+    "gate_warden",
+    1,
+    33
+   ],
+   [
+    "shieldbearer",
+    1,
+    52
+   ],
+   [
+    "winter_duchess",
+    2,
+    45
+   ],
+   [
+    "castle_archer",
+    1,
+    36
+   ]
+  ],
+  "player_damage": 5571,
+  "seed": 6027261852,
+  "threat_alive": 0,
+  "ticks": 252,
+  "units_alive": 7
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "shieldbearer",
+    2,
+    1,
+    1
+   ],
+   [
+    "royal_champion",
+    2,
+    22,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    20,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    7,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    6,
+    1
+   ],
+   [
+    "flame_high_priestess",
+    2,
+    3,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    13,
+    1
+   ]
+  ],
+  "enemies_alive": 6,
+  "enemy_damage": 10612,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "-528024994082660516",
+  "outcome": 3,
+  "player": [
+   [
+    "gate_spearman",
+    1,
+    52
+   ],
+   [
+    "court_mage",
+    1,
+    51
+   ],
+   [
+    "battle_priest",
+    1,
+    34
+   ],
+   [
+    "gate_warden",
+    1,
+    41
+   ],
+   [
+    "gate_spearman",
+    2,
+    30
+   ],
+   [
+    "elven_druid",
+    2,
+    50
+   ],
+   [
+    "ember_archer",
+    2,
+    35
+   ],
+   [
+    "royal_champion",
+    2,
+    33
+   ]
+  ],
+  "player_damage": 7221,
+  "seed": 2209155598,
+  "threat_alive": 6,
+  "ticks": 700,
+  "units_alive": 2
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "wildfire_scout",
+    1,
+    21,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    20,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    12,
+    1
+   ],
+   [
+    "battle_priest",
+    1,
+    5,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    9,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 840,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-8584861954617435103",
+  "outcome": 1,
+  "player": [
+   [
+    "wildfire_scout",
+    1,
+    50
+   ],
+   [
+    "gate_warden",
+    2,
+    35
+   ],
+   [
+    "elven_druid",
+    2,
+    36
+   ],
+   [
+    "battle_priest",
+    1,
+    30
+   ],
+   [
+    "wildfire_scout",
+    1,
+    32
+   ],
+   [
+    "elven_druid",
+    2,
+    38
+   ],
+   [
+    "knight_commander",
+    1,
+    41
+   ],
+   [
+    "gate_warden",
+    1,
+    29
+   ]
+  ],
+  "player_damage": 3977,
+  "seed": 4683265012,
+  "threat_alive": 0,
+  "ticks": 216,
+  "units_alive": 8
+ },
+ {
+  "boss_clock": true,
+  "enemies": [
+   [
+    "gate_warden",
+    1,
+    18,
+    2
+   ],
+   [
+    "royal_champion",
+    1,
+    16,
+    1
+   ],
+   [
+    "battle_priest",
+    2,
+    2,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    11,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    0,
+    1
+   ],
+   [
+    "merc_captain",
+    2,
+    21,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 2250,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "5620429679579306476",
+  "outcome": 1,
+  "player": [
+   [
+    "court_mage",
+    1,
+    44
+   ],
+   [
+    "elven_ranger",
+    2,
+    53
+   ],
+   [
+    "merc_captain",
+    1,
+    33
+   ],
+   [
+    "elven_ranger",
+    3,
+    51
+   ],
+   [
+    "knight_commander",
+    1,
+    48
+   ],
+   [
+    "merc_captain",
+    1,
+    36
+   ],
+   [
+    "merc_captain",
+    1,
+    34
+   ],
+   [
+    "elven_druid",
+    1,
+    47
+   ]
+  ],
+  "player_damage": 5796,
+  "seed": 3687062732,
+  "threat_alive": 0,
+  "ticks": 244,
+  "units_alive": 7
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "ember_archer",
+    1,
+    24,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    26,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 722,
+  "enemy_type": {},
+  "event_hash": "2167675629480584232",
+  "outcome": 1,
+  "player": [
+   [
+    "royal_champion",
+    1,
+    30
+   ],
+   [
+    "shieldbearer",
+    2,
+    52
+   ],
+   [
+    "knight_commander",
+    1,
+    41
+   ]
+  ],
+  "player_damage": 1726,
+  "seed": 2001646125,
+  "threat_alive": 0,
+  "ticks": 435,
+  "units_alive": 3
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "elven_druid",
+    2,
+    14,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    18,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    19,
+    1
+   ],
+   [
+    "elven_ranger",
+    2,
+    24,
+    1
+   ],
+   [
+    "flame_acolyte",
+    1,
+    12,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1697,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-5908966185753932991",
+  "outcome": 1,
+  "player": [
+   [
+    "royal_physician",
+    1,
+    51
+   ],
+   [
+    "wildfire_scout",
+    2,
+    48
+   ],
+   [
+    "flame_spellblade",
+    1,
+    34
+   ],
+   [
+    "gate_spearman",
+    2,
+    50
+   ],
+   [
+    "gate_spearman",
+    1,
+    36
+   ],
+   [
+    "gate_spearman",
+    1,
+    55
+   ],
+   [
+    "flame_acolyte",
+    1,
+    28
+   ],
+   [
+    "castle_archer",
+    2,
+    31
+   ]
+  ],
+  "player_damage": 4745,
+  "seed": 5453672849,
+  "threat_alive": 0,
+  "ticks": 268,
+  "units_alive": 8
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "ember_archer",
+    2,
+    20,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    16,
+    1
+   ],
+   [
+    "winter_duchess",
+    2,
+    12,
+    1
+   ],
+   [
+    "shieldbearer",
+    2,
+    10,
+    1
+   ],
+   [
+    "royal_champion",
+    1,
+    9,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    6,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    25,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    26,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 6411,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "-227297034325792423",
+  "outcome": 1,
+  "player": [
+   [
+    "ember_archer",
+    1,
+    55
+   ],
+   [
+    "elven_druid",
+    1,
+    30
+   ],
+   [
+    "gate_warden",
+    2,
+    49
+   ],
+   [
+    "merc_captain",
+    2,
+    50
+   ],
+   [
+    "winter_duchess",
+    2,
+    31
+   ],
+   [
+    "pyromancer",
+    2,
+    29
+   ],
+   [
+    "merc_captain",
+    2,
+    39
+   ]
+  ],
+  "player_damage": 9240,
+  "seed": 7009233696,
+  "threat_alive": 0,
+  "ticks": 441,
+  "units_alive": 3
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_acolyte",
+    2,
+    16,
+    2
+   ],
+   [
+    "winter_duchess",
+    2,
+    25,
+    1
+   ],
+   [
+    "gate_spearman",
+    2,
+    26,
+    1
+   ],
+   [
+    "pyromancer",
+    1,
+    13,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 3393,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "1165075808116208254",
+  "outcome": 1,
+  "player": [
+   [
+    "winter_duchess",
+    2,
+    41
+   ],
+   [
+    "castle_archer",
+    2,
+    34
+   ],
+   [
+    "shieldbearer",
+    2,
+    38
+   ],
+   [
+    "wildfire_scout",
+    1,
+    29
+   ],
+   [
+    "castle_archer",
+    1,
+    42
+   ],
+   [
+    "winter_duchess",
+    1,
+    53
+   ]
+  ],
+  "player_damage": 5746,
+  "seed": 5842464075,
+  "threat_alive": 0,
+  "ticks": 395,
+  "units_alive": 5
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "shieldbearer",
+    2,
+    5,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    20,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    24,
+    1
+   ],
+   [
+    "merc_captain",
+    2,
+    1,
+    1
+   ],
+   [
+    "flame_spellblade",
+    2,
+    2,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    16,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 4979,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-8068785592520291096",
+  "outcome": 1,
+  "player": [
+   [
+    "elven_druid",
+    2,
+    38
+   ],
+   [
+    "gate_spearman",
+    3,
+    30
+   ],
+   [
+    "flame_acolyte",
+    1,
+    39
+   ],
+   [
+    "pyromancer",
+    2,
+    31
+   ],
+   [
+    "flame_squire",
+    1,
+    41
+   ],
+   [
+    "ember_archer",
+    1,
+    51
+   ]
+  ],
+  "player_damage": 6049,
+  "seed": 6150402310,
+  "threat_alive": 0,
+  "ticks": 420,
+  "units_alive": 3
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "gate_warden",
+    1,
+    20,
+    1
+   ],
+   [
+    "shieldbearer",
+    1,
+    17,
+    1
+   ],
+   [
+    "elven_druid",
+    1,
+    21,
+    1
+   ],
+   [
+    "royal_physician",
+    1,
+    14,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    3,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    2,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1832,
+  "enemy_type": {},
+  "event_hash": "6037247478327248331",
+  "outcome": 1,
+  "player": [
+   [
+    "shieldbearer",
+    2,
+    39
+   ],
+   [
+    "shieldbearer",
+    1,
+    45
+   ],
+   [
+    "gate_warden",
+    2,
+    50
+   ],
+   [
+    "flame_acolyte",
+    1,
+    30
+   ],
+   [
+    "gate_spearman",
+    1,
+    54
+   ],
+   [
+    "gate_spearman",
+    1,
+    46
+   ],
+   [
+    "gate_spearman",
+    1,
+    33
+   ]
+  ],
+  "player_damage": 3779,
+  "seed": 2174953445,
+  "threat_alive": 0,
+  "ticks": 370,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "merc_captain",
+    1,
+    21,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    14,
+    1
+   ],
+   [
+    "court_mage",
+    2,
+    19,
+    1
+   ],
+   [
+    "flame_acolyte",
+    2,
+    24,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    9,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1563,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1200,
+   "early_attack_pm": 1200,
+   "early_ticks": 100,
+   "health_pm": 1000,
+   "id": "raiders",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-4285815008900696967",
+  "outcome": 1,
+  "player": [
+   [
+    "elven_druid",
+    1,
+    42
+   ],
+   [
+    "royal_champion",
+    1,
+    30
+   ],
+   [
+    "wildfire_scout",
+    1,
+    37
+   ],
+   [
+    "flame_squire",
+    2,
+    45
+   ],
+   [
+    "royal_champion",
+    1,
+    48
+   ],
+   [
+    "court_mage",
+    2,
+    33
+   ],
+   [
+    "flame_squire",
+    1,
+    47
+   ],
+   [
+    "royal_champion",
+    1,
+    38
+   ]
+  ],
+  "player_damage": 3854,
+  "seed": 6862241222,
+  "threat_alive": 0,
+  "ticks": 195,
+  "units_alive": 8
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_spellblade",
+    1,
+    16,
+    2
+   ],
+   [
+    "battle_priest",
+    2,
+    6,
+    1
+   ],
+   [
+    "court_mage",
+    1,
+    4,
+    1
+   ],
+   [
+    "flame_squire",
+    1,
+    5,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    2,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 1089,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "ambushers",
+   "move_ticks": 0,
+   "target_rule": 1
+  },
+  "event_hash": "8718650621583479782",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_acolyte",
+    2,
+    49
+   ],
+   [
+    "gate_warden",
+    3,
+    35
+   ],
+   [
+    "flame_spellblade",
+    2,
+    37
+   ],
+   [
+    "gate_spearman",
+    2,
+    31
+   ],
+   [
+    "battle_priest",
+    2,
+    43
+   ],
+   [
+    "gate_warden",
+    1,
+    32
+   ],
+   [
+    "court_mage",
+    2,
+    50
+   ]
+  ],
+  "player_damage": 4654,
+  "seed": 2505207423,
+  "threat_alive": 0,
+  "ticks": 216,
+  "units_alive": 6
+ },
+ {
+  "boss_clock": false,
+  "enemies": [
+   [
+    "flame_squire",
+    2,
+    5,
+    1
+   ],
+   [
+    "elven_ranger",
+    1,
+    3,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 155,
+  "enemy_type": {
+   "ability_taken_pm": 1000,
+   "armor_bonus": 20,
+   "attack_speed_pm": 900,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "engineers",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "-130211359495307345",
+  "outcome": 1,
+  "player": [
+   [
+    "knight_commander",
+    1,
+    38
+   ],
+   [
+    "court_mage",
+    2,
+    49
+   ],
+   [
+    "gate_spearman",
+    1,
+    41
+   ],
+   [
+    "flame_spellblade",
+    1,
+    43
+   ],
+   [
+    "ember_archer",
+    1,
+    35
+   ]
+  ],
+  "player_damage": 1463,
+  "seed": 501621234,
+  "threat_alive": 0,
+  "ticks": 157,
+  "units_alive": 5
+ },
+ {
+  "boss_clock": true,
+  "enemies": [
+   [
+    "elven_ranger",
+    1,
+    25,
+    1
+   ],
+   [
+    "castle_archer",
+    1,
+    21,
+    1
+   ],
+   [
+    "flame_spellblade",
+    1,
+    5,
+    1
+   ],
+   [
+    "ember_archer",
+    1,
+    10,
+    1
+   ],
+   [
+    "knight_commander",
+    1,
+    23,
+    1
+   ],
+   [
+    "merc_captain",
+    1,
+    7,
+    1
+   ],
+   [
+    "wildfire_scout",
+    1,
+    20,
+    1
+   ],
+   [
+    "gate_warden",
+    1,
+    6,
+    1
+   ],
+   [
+    "gate_spearman",
+    1,
+    0,
+    1
+   ]
+  ],
+  "enemies_alive": 0,
+  "enemy_damage": 3498,
+  "enemy_type": {
+   "ability_taken_pm": 800,
+   "armor_bonus": 0,
+   "attack_speed_pm": 1000,
+   "early_attack_pm": 1000,
+   "early_ticks": 0,
+   "health_pm": 1000,
+   "id": "shieldwall",
+   "move_ticks": 0,
+   "target_rule": 0
+  },
+  "event_hash": "1798102988240116239",
+  "outcome": 1,
+  "player": [
+   [
+    "flame_spellblade",
+    2,
+    30
+   ],
+   [
+    "flame_high_priestess",
+    1,
+    34
+   ],
+   [
+    "merc_captain",
+    1,
+    35
+   ],
+   [
+    "knight_commander",
+    2,
+    50
+   ],
+   [
+    "castle_archer",
+    2,
+    47
+   ]
+  ],
+  "player_damage": 5864,
+  "seed": 6780921014,
+  "threat_alive": 0,
+  "ticks": 342,
+  "units_alive": 4
+ }
+]
