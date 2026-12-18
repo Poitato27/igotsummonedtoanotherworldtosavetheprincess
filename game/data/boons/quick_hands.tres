@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"quick_hands"
+display_name = "Quick Hands"
+text = "Your ranged units attack 8% faster."
+glyph = "Q"
+color = Color(0.1804, 0.3529, 0.4196, 1)
+who = 4
+stat = 3
+stat_pm = 80

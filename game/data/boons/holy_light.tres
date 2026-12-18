@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"holy_light"
+display_name = "Holy Light"
+text = "Your Clerics heal 20% more."
+glyph = "L"
+color = Color(0.6902, 0.5412, 0.1804, 1)
+who = 5
+trait_id = &"cleric"
+stat = 6
+stat_pm = 200

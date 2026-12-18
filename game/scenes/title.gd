@@ -36,10 +36,7 @@ func _ready() -> void:
 	_panel.add_child(_menu)
 	_continue = _item("Continue", _on_continue)
 	_continue.disabled = not Game.has_run()
-	if Game.has_run():
-		_continue.sub = "Night %d · day" % Game.run.night
-	else:
-		_continue.sub = "No run going"
+	_continue.sub = Game.continue_line()
 	_item("New run", func() -> void: Game.goto(Game.NEW_RUN))
 	_item("Settings", _open_settings)
 	var quit := _item("Quit", func() -> void: get_tree().quit())
@@ -74,7 +71,7 @@ func restore_focus() -> void:
 
 
 func _on_continue() -> void:
-	Game.goto(Game.NIGHT if Game.night != null else Game.DAY)
+	Game.continue_run()
 
 
 func _open_settings() -> void:

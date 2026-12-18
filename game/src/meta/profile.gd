@@ -51,6 +51,15 @@ func building_level(id: StringName) -> int:
 	return int(buildings.get(id, 0))
 
 
+## A run ended: its Renown, and one more run played (and won). Saves.
+func add_run(r: RunState) -> void:
+	renown += r.renown_earned()
+	runs_played += 1
+	if r.won():
+		runs_won += 1
+	save()
+
+
 func to_dict() -> Dictionary:
 	return {
 		"version": VERSION,
