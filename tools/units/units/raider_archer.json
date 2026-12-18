@@ -1,0 +1,387 @@
+{
+ "_about": "Raider (ranged). Light skirmisher with a short bow.",
+ "look": "a grown man raider skirmisher with a short dark beard and a dark red hood, wearing a dark leather jerkin over a dark red tunic, brown belts with a quiver, dark leggings and brown boots, holding a short bow",
+ "back_look": "the back of a dark red hood, a dark leather jerkin, a quiver of arrows on his back",
+ "colors": {
+  "skin": [
+   0.85,
+   0.68,
+   0.55
+  ],
+  "trim": [
+   0.6,
+   0.5,
+   0.35
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.75,
+   0.76,
+   0.8
+  ],
+  "book": [
+   0.38,
+   0.12,
+   0.1
+  ],
+  "bow": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "flame": [
+   1.0,
+   0.55,
+   0.12
+  ],
+  "armor": [
+   0.3,
+   0.3,
+   0.33
+  ],
+  "tabard": [
+   0.45,
+   0.08,
+   0.08
+  ],
+  "robe": [
+   0.2,
+   0.18,
+   0.2
+  ],
+  "under": [
+   0.12,
+   0.1,
+   0.1
+  ],
+  "boots": [
+   0.25,
+   0.16,
+   0.1
+  ],
+  "hair": [
+   0.15,
+   0.1,
+   0.08
+  ]
+ },
+ "outfit": "robe",
+ "hair": "short",
+ "helmet": false,
+ "props": {
+  "LeftHand": "bow"
+ },
+ "spell_hand": "hand_r",
+ "poses": {
+  "idle": {
+   "LeftUpperArm": [
+    [
+     "Y",
+     -10
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "raise": {
+   "LeftLowerArm": [
+    [
+     "X",
+     -10.0
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -5.0
+    ],
+    [
+     "X",
+     -46.5
+    ],
+    [
+     "Z",
+     -6.0
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     4.0
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     6.0
+    ],
+    [
+     "X",
+     -37.5
+    ],
+    [
+     "Z",
+     -27.5
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -4.0
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -12.5
+    ],
+    [
+     "Z",
+     -60.0
+    ]
+   ],
+   "Head": [
+    [
+     "Z",
+     12.5
+    ]
+   ],
+   "Chest": [
+    [
+     "Z",
+     -5.0
+    ]
+   ],
+   "Spine": [
+    [
+     "Z",
+     -10.0
+    ]
+   ]
+  },
+  "draw": {
+   "Spine": [
+    [
+     "Z",
+     -20
+    ]
+   ],
+   "Chest": [
+    [
+     "Z",
+     -10
+    ]
+   ],
+   "Head": [
+    [
+     "Z",
+     25
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -88
+    ],
+    [
+     "Z",
+     -12
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -80
+    ],
+    [
+     "Z",
+     -55
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "Z",
+     -120
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     8
+    ]
+   ]
+  },
+  "release": {
+   "Spine": [
+    [
+     "Z",
+     -22
+    ]
+   ],
+   "Chest": [
+    [
+     "Z",
+     -10
+    ]
+   ],
+   "Head": [
+    [
+     "Z",
+     25
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -90
+    ],
+    [
+     "Z",
+     -10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -70
+    ],
+    [
+     "Z",
+     -80
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "Z",
+     -40
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     8
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -40
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "raise",
+   "draw",
+   "release"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.0,
+ "pronoun": "he",
+ "enemy": true
+}

@@ -1,0 +1,367 @@
+{
+ "_about": "Caster (ranged). Dark mage who throws red-black fire from the left hand.",
+ "look": "a grown man dark mage with a pale thin face, a short black beard and a deep black hood, wearing long black and dark red robes with silver trim and a red sash",
+ "back_look": "the back of a deep black hood, long black and dark red robes with silver trim",
+ "colors": {
+  "skin": [
+   0.85,
+   0.68,
+   0.55
+  ],
+  "trim": [
+   0.7,
+   0.7,
+   0.75
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.75,
+   0.76,
+   0.8
+  ],
+  "book": [
+   0.38,
+   0.12,
+   0.1
+  ],
+  "bow": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "flame": [
+   1.0,
+   0.55,
+   0.12
+  ],
+  "armor": [
+   0.3,
+   0.3,
+   0.33
+  ],
+  "tabard": [
+   0.45,
+   0.08,
+   0.08
+  ],
+  "robe": [
+   0.2,
+   0.18,
+   0.2
+  ],
+  "under": [
+   0.12,
+   0.1,
+   0.1
+  ],
+  "boots": [
+   0.25,
+   0.16,
+   0.1
+  ],
+  "hair": [
+   0.15,
+   0.1,
+   0.08
+  ]
+ },
+ "outfit": "robe",
+ "hair": "short",
+ "helmet": false,
+ "props": {},
+ "spell_hand": "hand_l",
+ "poses": {
+  "idle": {
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -14
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -40
+    ]
+   ]
+  },
+  "charge": {
+   "Spine": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -6
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -12
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -150
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "Y",
+     -15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "mid": {
+   "LeftLowerArm": [
+    [
+     "Y",
+     -7.5
+    ],
+    [
+     "X",
+     -2.5
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -79.0
+    ],
+    [
+     "X",
+     -52.5
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     7.5
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -9.0
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -6.0
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     1.0
+    ]
+   ],
+   "Spine": [
+    [
+     "X",
+     2.0
+    ],
+    [
+     "Z",
+     9.0
+    ]
+   ]
+  },
+  "release": {
+   "Spine": [
+    [
+     "X",
+     12
+    ],
+    [
+     "Z",
+     18
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     8
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -95
+    ],
+    [
+     "Y",
+     -8
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     15
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -18
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -40
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "charge",
+   "mid",
+   "release"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.0,
+ "pronoun": "he",
+ "enemy": true
+}

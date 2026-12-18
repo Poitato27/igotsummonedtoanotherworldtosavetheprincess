@@ -248,6 +248,21 @@ def build_props(arm, unit: dict) -> list[bpy.types.Object]:
             add("guard", beam(t + d * 0.08 + V(0.13, 0, 0), t + d * 0.08 - V(0.13, 0, 0), 0.04, 0.04, V(0, 0, 1)), bone, "trim", "prop")
             add("blade", beam(t + d * 0.1, t + d * 0.92, 0.065, 0.016), bone, "blade", "prop")
             add("pommel", ball(0.03, t - d * 0.14), bone, "trim", "prop")
+        elif prop == "axe":
+            # one-handed war axe: haft along the hand's direction, a broad head at the far end
+            d = (t - h).normalized()
+            add("haft", beam(t - d * 0.1, t + d * 0.62, 0.035, 0.035), bone, "bow", "prop")
+            add("axe_head", beam(t + d * 0.42 + V(0.1, 0, 0), t + d * 0.62 + V(0.1, 0, 0), 0.22, 0.02), bone, "blade", "prop")
+        elif prop == "maul":
+            # big two-handed hammer: long haft, heavy block head
+            d = (t - h).normalized()
+            add("haft", beam(t - d * 0.35, t + d * 0.8, 0.045, 0.045), bone, "bow", "prop")
+            add("maul_head", beam(t + d * 0.7, t + d * 0.98, 0.32, 0.2, V(1, 0, 0)), bone, "blade", "prop")
+        elif prop == "dagger":
+            d = (t - h).normalized()
+            add("dgrip", beam(t - d * 0.06, t + d * 0.05, 0.03, 0.03), bone, "leather", "prop")
+            add("dguard", beam(t + d * 0.05 + V(0.06, 0, 0), t + d * 0.05 - V(0.06, 0, 0), 0.025, 0.025, V(0, 0, 1)), bone, "trim", "prop")
+            add("dblade", beam(t + d * 0.06, t + d * 0.38, 0.045, 0.012), bone, "blade", "prop")
         elif prop == "greatsword":
             # longsword 1.3x: long, wide blade (Sera's flame sword: give "blade" a fire colour in the unit file)
             d = (t - h).normalized()
@@ -419,7 +434,8 @@ def render_all(unit: dict, arm, parts: list, out: Path) -> None:
 
     bpy.context.view_layer.update()   # camera matrix must be current before projecting the foot spot
     anchors = {"camera": {"pitch": PITCH, "ortho_m": ortho, "res": RES, "foot_px": px(V(0, 0, 0))},
-               "spell_hand": unit.get("spell_hand", "hand_r"), "look": unit.get("look", ""), "back_look": unit.get("back_look", ""), "frames": {}}
+               "spell_hand": unit.get("spell_hand", "hand_r"), "look": unit.get("look", ""), "back_look": unit.get("back_look", ""),
+               "pronoun": unit.get("pronoun", "she"), "frames": {}}
     for facing, yaw in FACINGS.items():
         arm.rotation_euler = (0, 0, math.radians(yaw))
         for pose, spec in unit["poses"].items():

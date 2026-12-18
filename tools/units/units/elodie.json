@@ -152,10 +152,30 @@
    ]
   },
   "mid": {
-   "Head": [
+   "RightLowerArm": [
+    [
+     "Y",
+     7.5
+    ],
     [
      "X",
-     -6.0
+     -2.5
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     79.0
+    ],
+    [
+     "X",
+     -52.5
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     7.5
     ]
    ],
    "LeftUpperArm": [
@@ -168,32 +188,28 @@
      -5
     ]
    ],
-   "LeftLowerArm": [
-    [
-     "X",
-     -25
-    ]
-   ],
    "RightUpperLeg": [
     [
      "X",
      -9.0
     ]
    ],
-   "RightLowerArm": [
-    [
-     "Y",
-     7.5
-    ],
+   "LeftLowerArm": [
     [
      "X",
-     -2.5
+     -25
     ]
    ],
-   "LeftUpperLeg": [
+   "Head": [
     [
      "X",
-     7.5
+     -6.0
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     1.0
     ]
    ],
    "Spine": [
@@ -204,22 +220,6 @@
     [
      "Z",
      -9.0
-    ]
-   ],
-   "Chest": [
-    [
-     "X",
-     1.0
-    ]
-   ],
-   "RightUpperArm": [
-    [
-     "Y",
-     79.0
-    ],
-    [
-     "X",
-     -52.5
     ]
    ]
   },
