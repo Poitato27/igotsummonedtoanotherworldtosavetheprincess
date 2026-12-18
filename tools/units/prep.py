@@ -39,7 +39,7 @@ def main() -> None:
                 picks[key] = ok[0]["file"]
     for item in filter(None, o.force.split(",")):
         key, seed = item.split("=")
-        picks[key] = next(t["file"] for t in check["scores"][key] if t["seed"] == int(seed))
+        picks[key] = next(t["file"] for t in check["scores"][key] if t["seed"] == int(seed) and (not o.guide or t["guide"] == o.guide))
     res = tuple(anchors["camera"]["res"])
     hand_key = anchors.get("spell_hand", "hand_r")
     foot = anchors["camera"]["foot_px"]

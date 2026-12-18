@@ -214,7 +214,21 @@ def build_body(arm, unit: dict) -> list[bpy.types.Object]:
         add("tabard_front", box((0.24, 0.02, 0.62), V(0, -0.2, 0.62), tilt), "Hips", "tabard")
         add("tabard_back", box((0.26, 0.02, 0.62), V(0, 0.2, 0.62), tilt.transposed()), "Hips", "tabard")
         add("tabard_trim", box((0.25, 0.022, 0.04), V(0, -0.215, 0.33), tilt), "Hips", "trim")
-    # props
+    parts += build_props(arm, unit)
+    return parts
+
+
+def build_props(arm, unit: dict) -> list[bpy.types.Object]:
+    """The hand-held props from the unit file (also used on top of a full 3D model, see fit.py)."""
+    parts = []
+
+    def add(name, builder, bone, color, mask="prop"):
+        o = mesh_obj(name, builder)
+        attach(o, arm, bone, color, mask)
+        parts.append(o)
+
+    # bone spots from the real armature (a fitted model's arms may differ from the mannequin's)
+    B = {b.name: (b.head_local.copy(), b.tail_local.copy()) for b in arm.data.bones}
     for bone, prop in unit.get("props", {}).items():
         h, t = B[bone]
         c = (h + t) / 2
@@ -305,13 +319,19 @@ def clay_mat() -> bpy.types.Material:
 def main() -> None:
     unit_file, out = cli()
     unit = json.loads(unit_file.read_text())
-    out.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    sc = bpy.context.scene
     arm = make_armature()
-    parts = build_body(arm, unit)
+    render_all(unit, arm, build_body(arm, unit), out)
+
+
+def render_all(unit: dict, arm, parts: list, out: Path) -> None:
+    """Render every facing x pose x look. A part may carry its own materials in o["mats"] (dict look -> material
+    name, used by fit.py for a textured model); otherwise its colour/mask names pick flat colours."""
+    out.mkdir(parents=True, exist_ok=True)
+    sc = bpy.context.scene
     for o in parts:
-        o.data.materials.append(None)
+        if not o.data.materials:
+            o.data.materials.append(None)
 
     colors = {k: flat_mat("flat_" + k, v) for k, v in unit["colors"].items()}
     masks = {k: flat_mat("mask_" + k, v) for k, v in MASK.items()}
@@ -382,6 +402,11 @@ def main() -> None:
             for look in ("flat", "shade", "clay", "mask", "normal"):
                 lit = look in ("clay", "shade")
                 for o in parts:
+                    own = o.get("mats")
+                    if own and look in own:
+                        for slot in o.material_slots:
+                            slot.material = bpy.data.materials[own[look]]
+                        continue
                     o.material_slots[0].material = (colors[o["color"]] if look == "flat" else masks[o["mask"]] if look == "mask"
                                                     else clay if look == "clay" else shaded[o["color"]] if look == "shade" else nrm)
                 sc.cycles.samples = 24 if lit else 1
