@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-PAT = re.compile(r"^(?P<key>(front|back)_[a-z]+)_(?P<guide>[a-z]+)_s(?P<seed>\d+)\.png$")
+PAT = re.compile(r"^(?P<key>(front|back)_[a-z]+)_(?P<guide>[a-z0-9]+)_s(?P<seed>\d+)\.png$")
 
 
 def load_mask(path: Path, size) -> tuple[np.ndarray, np.ndarray]:
@@ -73,6 +73,11 @@ def main() -> None:
     out = {"min_iou": o.min_iou, "passed": len(passed), "total": total, "picks": picks, "review": review, "scores": rows}
     (pd / "check.json").write_text(json.dumps(out, indent=1))
     print(f"{len(passed)}/{total} tries pass; frames for a person to look at: {review or 'none'}")
+    tags = sorted({t["guide"] for ts in rows.values() for t in ts})
+    by_tag = {g: round(float(np.mean([t["shape"] for ts in rows.values() for t in ts if t["guide"] == g])), 3) for g in tags}
+    out["mean_shape_by_method"] = by_tag
+    (pd / "check.json").write_text(json.dumps(out, indent=1))
+    print("mean shape by method:", by_tag)
     # contact sheet: one row per frame, guide mask first, then every try with its numbers
     keys = sorted(rows)
     n = max(len(rows[k]) for k in keys)

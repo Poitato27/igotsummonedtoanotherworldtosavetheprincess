@@ -27,6 +27,13 @@ TEXT = {
              "no text."),
 }
 TEXT["clay"] = TEXT["flat"].replace("the simple figure", "the grey clay figure")
+LOOK_TEXT = ("Repaint this simple 3D figure as a finished soft painted anime game character: {look}. Keep the exact "
+             "pose, arm and leg positions, which way the body and head face, camera angle from above, size and place "
+             "in the frame. Keep the item in her hand. Full body from head to feet. Plain white background, no "
+             "shadow, no effects, no text.")
+FIX_TEXT = ("Make the woman in image 1 look exactly like the character in image 2: same face, hair, glasses, clothes, "
+            "colours and soft painted anime style. Keep the pose, which way she faces, camera angle and size of "
+            "image 1 exactly. Plain white background, no text.")
 
 
 def call(path, data=None, timeout=60):
@@ -69,7 +76,8 @@ def run(g):
     return got
 
 
-def graph(guide, ref, text, seed, mp=1.0, steps=4):
+def graph(guide, ref, text, seed, mp=1.0, steps=4, start=None, denoise=1.0):
+    """klein edit. ref=None: guide only. start: picture to start from (image-to-image) with `denoise` (0..1)."""
     def ref_latent(cond_in, enc):
         return {"class_type": "ReferenceLatent", "inputs": {"conditioning": cond_in, "latent": [enc, 0]}}
     g = {
@@ -101,7 +109,44 @@ def graph(guide, ref, text, seed, mp=1.0, steps=4):
         "join": {"class_type": "JoinImageWithAlpha", "inputs": {"image": ["dec", 0], "alpha": ["inv", 0]}},
         "save_cut": {"class_type": "SaveImage", "inputs": {"images": ["join", 0], "filename_prefix": "units/cut"}},
     }
+    if ref is None:
+        for k in ("r_load", "r_scale", "r_enc", "pos2", "neg2"):
+            g.pop(k)
+        g["guide"]["inputs"]["positive"] = ["pos1", 0]
+        g["guide"]["inputs"]["negative"] = ["neg1", 0]
+    if start is not None:
+        g["s_load"] = {"class_type": "LoadImage", "inputs": {"image": start}}
+        g["s_scale"] = {"class_type": "ImageScale", "inputs": {"image": ["s_load", 0], "upscale_method": "lanczos",
+                        "width": ["size", 0], "height": ["size", 1], "crop": "disabled"}}
+        g["s_enc"] = {"class_type": "VAEEncode", "inputs": {"pixels": ["s_scale", 0], "vae": ["vae", 0]}}
+        g["sched"]["inputs"]["steps"] = 8
+        g["split"] = {"class_type": "SplitSigmasDenoise", "inputs": {"sigmas": ["sched", 0], "denoise": denoise}}
+        g["go"]["inputs"]["sigmas"] = ["split", 1]
+        g["go"]["inputs"]["latent_image"] = ["s_enc", 0]
     return g
+
+
+def paint_one(method, gimg, ref, look, seed, out, name):
+    """Methods:
+      ref      klein with two pictures (guide + character). Tends to copy the character picture's pose.
+      text     klein with the guide only + a text description of the character.
+      i2iNN    two pictures, but start from the guide itself with denoise 0.NN (keeps more of the pose).
+      twoNN    'text' first, then i2iNN from that result with the character picture (fixes face/clothes).
+    """
+    if method == "ref":
+        return run(graph(gimg, ref, TEXT["flat"], seed))
+    if method == "text":
+        return run(graph(gimg, None, LOOK_TEXT.format(look=look), seed))
+    if method.startswith("i2i"):
+        return run(graph(gimg, ref, TEXT["flat"], seed, start=gimg, denoise=int(method[3:]) / 100))
+    if method.startswith("two"):
+        step1 = os.path.join(out, name.replace(method, "text") + "_full.png")
+        if not os.path.exists(step1):
+            got = run(graph(gimg, None, LOOK_TEXT.format(look=look), seed))
+            open(step1, "wb").write(got["save_full"])
+        s1 = upload(step1)
+        return run(graph(s1, ref, FIX_TEXT, seed, start=s1, denoise=int(method[3:]) / 100))
+    raise SystemExit(f"unknown method {method}")
 
 
 def on_white(src, tmp_dir):
@@ -123,6 +168,7 @@ def main():
     a.add_argument("--guides", default="flat,clay")
     a.add_argument("--seeds", default="1,2,3")
     a.add_argument("--only", default="")
+    a.add_argument("--methods", default="ref", help="comma list: ref, text, i2iNN, twoNN (see paint_one)")
     o = a.parse_args()
     os.makedirs(o.out, exist_ok=True)
     while busy():
@@ -131,16 +177,19 @@ def main():
     anchors = json.load(open(os.path.join(o.guides_dir, "anchors.json")))
     keys = [k for k in anchors["frames"] if not o.only or k in o.only.split(",")]
     ref = upload(o.ref)
+    look = anchors.get("look", "a fantasy character")
     t_all = time.time()
     for key in keys:
         for gname in o.guides.split(","):
             gimg = upload(on_white(os.path.join(o.guides_dir, f"{key}_{gname}.png"), o.out))
-            for seed in (int(s) for s in o.seeds.split(",")):
-                name = f"{key}_{gname}_s{seed}"
+            for method, seed in ((m, int(s)) for m in o.methods.split(",") for s in o.seeds.split(",")):
+                tag = gname if method == "ref" else f"{gname}{method}"
+                name = f"{key}_{tag}_s{seed}"
                 if os.path.exists(os.path.join(o.out, name + ".png")):
                     continue
                 t = time.time()
-                got = run(graph(gimg, ref, TEXT[gname], seed))
+                got = paint_one(method, gimg, ref, look, seed, o.out, name) if method != "ref" else \
+                    run(graph(gimg, ref, TEXT[gname], seed))
                 open(os.path.join(o.out, name + "_full.png"), "wb").write(got["save_full"])
                 open(os.path.join(o.out, name + ".png"), "wb").write(got["save_cut"])
                 print(name, f"{time.time() - t:.1f}s", flush=True)

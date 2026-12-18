@@ -1,6 +1,7 @@
 {
  "_about": "Maren, the court mage. Mannequin parts and colours for tools/units/guide.py. Book in the right hand, spells from the left hand.",
  "ref": "court_mage_ref.png",
+ "look": "Maren, a grown woman in her late twenties with long wavy auburn-red hair, round glasses and a warm smile, wearing a long red hooded mage robe with gold trim and a gold cross on the chest, a dark brown under-dress, a brown belt and brown boots, holding a dark red spellbook",
  "spell_hand": "hand_l",
  "colors": {"skin": [0.93, 0.76, 0.64], "hair": [0.72, 0.25, 0.1], "robe": [0.62, 0.1, 0.07], "under": [0.16, 0.1, 0.08],
             "trim": [0.85, 0.65, 0.25], "boots": [0.35, 0.2, 0.12], "book": [0.38, 0.12, 0.1]},
