@@ -1,0 +1,195 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Isolde, a grown woman of twenty-six with silver hair and grey eyes, wearing a steel knight helmet with an open face, polished steel plate armour with big round shoulder plates, a long blue tabard with gold trim and a gold sword sign on the chest, brown leather belts and steel boots, holding a long steel sword",
+ "back_look": "the back of her steel helmet, a short silver ponytail, a steel back plate with round shoulder plates, steel arm and leg armour, and the long blue tabard with gold trim hanging down her back",
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    205
+   ],
+   "hand_l": [
+    344,
+    307
+   ],
+   "hand_r": [
+    203,
+    362
+   ],
+   "foot_l": [
+    288,
+    397
+   ],
+   "foot_r": [
+    222,
+    432
+   ]
+  },
+  "front_windup": {
+   "head": [
+    237,
+    194
+   ],
+   "hand_l": [
+    280,
+    104
+   ],
+   "hand_r": [
+    179,
+    154
+   ],
+   "foot_l": [
+    311,
+    418
+   ],
+   "foot_r": [
+    199,
+    404
+   ]
+  },
+  "front_strike": {
+   "head": [
+    283,
+    221
+   ],
+   "hand_l": [
+    381,
+    301
+   ],
+   "hand_r": [
+    384,
+    282
+   ],
+   "foot_l": [
+    316,
+    418
+   ],
+   "foot_r": [
+    186,
+    386
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    181
+   ],
+   "hand_l": [
+    370,
+    219
+   ],
+   "hand_r": [
+    198,
+    355
+   ],
+   "foot_l": [
+    308,
+    416
+   ],
+   "foot_r": [
+    205,
+    412
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    205
+   ],
+   "hand_l": [
+    208,
+    255
+   ],
+   "hand_r": [
+    337,
+    326
+   ],
+   "foot_l": [
+    218,
+    404
+   ],
+   "foot_r": [
+    292,
+    430
+   ]
+  },
+  "back_windup": {
+   "head": [
+    250,
+    225
+   ],
+   "hand_l": [
+    157,
+    201
+   ],
+   "hand_r": [
+    274,
+    229
+   ],
+   "foot_l": [
+    235,
+    375
+   ],
+   "foot_r": [
+    275,
+    453
+   ]
+  },
+  "back_strike": {
+   "head": [
+    258,
+    184
+   ],
+   "hand_l": [
+    230,
+    175
+   ],
+   "hand_r": [
+    220,
+    164
+   ],
+   "foot_l": [
+    239,
+    361
+   ],
+   "foot_r": [
+    266,
+    463
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    255
+   ],
+   "hand_l": [
+    190,
+    158
+   ],
+   "hand_r": [
+    378,
+    272
+   ],
+   "foot_l": [
+    233,
+    379
+   ],
+   "foot_r": [
+    280,
+    447
+   ]
+  }
+ }
+}
