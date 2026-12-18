@@ -2,6 +2,8 @@
 ## sim on 100 stored fights. tests/golden/old_sim_fights.json was made with the old game's sim
 ## (branch archive/main-2026-12-18), using the same 20 units on both sides and the old enemy types.
 ## If a fight rule changes on purpose, this test stops matching: say so in the PR and remake the file.
+## Unit traits that changed on purpose after the old sim (so each trait fits who the unit is) are set
+## back to the old lists here, so this test keeps checking the fight rules and not the roster.
 extends GutTest
 
 const OLD_IDS: Dictionary = {
@@ -10,6 +12,14 @@ const OLD_IDS: Dictionary = {
 	"royal_physician": &"elodie", "shieldbearer": &"magda", "wildfire_scout": &"kes", "battle_priest": &"agnes",
 	"court_mage": &"maren", "knight_commander": &"isolde", "merc_captain": &"greta", "flame_spellblade": &"sera",
 	"pyromancer": &"zara", "royal_champion": &"roland", "flame_high_priestess": &"celeste", "winter_duchess": &"astrid",
+}
+
+## Traits as they were in the old sim, for units whose traits changed since.
+const OLD_TRAITS: Dictionary = {
+	&"wren": [&"royal_guard", &"mage", &"archer"],
+	&"elodie": [&"royal_guard", &"mage", &"cleric"],
+	&"thalia": [&"elven", &"cleric"],
+	&"maren": [&"order_of_the_flame", &"mage", &"cleric"],
 }
 
 
@@ -34,6 +44,19 @@ func _enemy_type(d: Dictionary) -> EnemyTypeData:
 	return et
 
 
+func _unit(cs: ContentSet, old_id: String) -> UnitData:
+	var id: StringName = OLD_IDS[old_id]
+	var u: UnitData = cs.unit_by_id(id)
+	if not OLD_TRAITS.has(id):
+		return u
+	u = u.duplicate()
+	var t: Array[TraitData] = []
+	for tid: StringName in OLD_TRAITS[id]:
+		t.append(cs.trait_by_id(tid))
+	u.traits = t
+	return u
+
+
 func _setup(f: Dictionary) -> FightSetup:
 	var cs: ContentSet = FightKit.content()
 	var s := FightSetup.new()
@@ -43,9 +66,9 @@ func _setup(f: Dictionary) -> FightSetup:
 	s.enemy_type = _enemy_type(f.enemy_type)
 	s.record_events = true
 	for p: Array in f.player:
-		s.player.append(UnitPlacement.new(cs.unit_by_id(OLD_IDS[p[0]]), int(p[1]), int(p[2])))
+		s.player.append(UnitPlacement.new(_unit(cs, p[0]), int(p[1]), int(p[2])))
 	for p: Array in f.enemies:
-		var e := UnitPlacement.new(cs.unit_by_id(OLD_IDS[p[0]]), int(p[1]), int(p[2]))
+		var e := UnitPlacement.new(_unit(cs, p[0]), int(p[1]), int(p[2]))
 		e.rule_x = int(p[3])
 		s.enemies.append(e)
 	return s

@@ -3,7 +3,7 @@
 extends GutTest
 
 ## One fixed fight. If this number changes, a fight rule changed: check it on purpose, then update it.
-const LOCKED_HASH: int = 8692133004668429507
+const LOCKED_HASH: int = -8216884217940566165
 
 
 func _locked_fight() -> FightResult:

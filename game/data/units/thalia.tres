@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="UnitData" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="UnitData" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
 [ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
 [ext_resource type="Resource" path="res://data/traits/elven.tres" id="t_elven"]
 [ext_resource type="Resource" path="res://data/traits/cleric.tres" id="t_cleric"]
+[ext_resource type="Resource" path="res://data/traits/mage.tres" id="t_mage"]
 
 [sub_resource type="Resource" id="Resource_e0"]
 script = ExtResource("1_effect")
@@ -31,7 +32,7 @@ short_name = "Thalia"
 full_name = "Thalia Mossvale"
 cost = 2
 role = 5
-traits = Array[ExtResource("3_trait")]([ExtResource("t_elven"), ExtResource("t_cleric")])
+traits = Array[ExtResource("3_trait")]([ExtResource("t_elven"), ExtResource("t_cleric"), ExtResource("t_mage")])
 ability = SubResource("Resource_ab")
 is_heroine = false
 age = 38
