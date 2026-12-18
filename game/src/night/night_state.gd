@@ -29,6 +29,8 @@ var final_stand_used: bool = false
 var combat_gold: int = 0
 var interest_gold: int = 0
 var spent_gold: int = 0
+## Free rerolls left tonight (the Gatehouse's Trader).
+var free_rerolls: int = 0
 var wins: int = 0
 ## The last finish_fight() answer.
 var last_result: Dictionary = {}
@@ -68,7 +70,7 @@ func is_over() -> bool:
 # ---------------------------------------------------------------- shop
 
 func reroll_price() -> int:
-	return REROLL_PRICE
+	return 0 if free_rerolls > 0 else REROLL_PRICE
 
 
 func _new_shop() -> void:
@@ -78,13 +80,16 @@ func _new_shop() -> void:
 	var rng: Pcg32 = RngStreams.make(run.run_seed, RngStreams.Stream.SHOP, run.night, fight, _rolls)
 	_rolls += 1
 	for i: int in SHOP_SLOTS:
-		shop[i] = run.pool.roll(rng, run.keep_tier)
+		shop[i] = run.pool.roll(rng, run.keep_tier, CastleBuys.shop_odds(run))
 
 
 func reroll() -> bool:
 	if is_over() or run.gold < reroll_price():
 		return false
-	run.spend(reroll_price())
+	if free_rerolls > 0:
+		free_rerolls -= 1
+	else:
+		run.spend(reroll_price())
 	_new_shop()
 	changed.emit()
 	return true
@@ -218,8 +223,10 @@ func ghost_wave() -> Array[UnitPlacement]:
 	if _wave_fight != fight:
 		var extra: int = 1 if run.has_modifier(run.night, &"siege_ladders") else 0
 		var boss: UnitData = run.boss_for(run.night) if fight == 5 else null
-		_wave = WaveBuilder.build(run.rc, run.run_seed, run.night, fight, kind(), run.team_size(),
+		_wave = WaveBuilder.build(run.rc, run.run_seed, run.night, fight, kind(), run.team_size_for(run.night),
 				run.enemy_type_for(run.night), extra, boss)
+		if fight == 1 and run.tonight.has(&"archers_shot") and not final_stand:
+			CastleBuys.archers_shot(run, _wave)
 		_wave_fight = fight
 	return _wave
 
@@ -274,8 +281,6 @@ func start_fight() -> FightSetup:
 			break
 		var o: OwnedUnit = run.board[h]
 		var p := UnitPlacement.new(o.data, o.star, h)
-		if run.drill_tonight:
-			p.add_bonus(Stat.Kind.ATTACK, RunState.DRILL_ATTACK_PM)
 		if run.has_modifier(run.night, &"holy_night") and (o.data.role == UnitData.Role.CLERIC or o.data.has_trait(&"cleric")):
 			p.add_bonus(Stat.Kind.HEALING, 250)
 		for b: BoonData in boons:
@@ -294,6 +299,7 @@ func start_fight() -> FightSetup:
 		s.boss_rule = boss.id
 		if boss == run.rc.malgrave:
 			s.boss_guard = run.rc.body(run.enemy_type_for(run.night), false, 4, true)
+	CastleBuys.apply_to_fight(run, s)
 	if run.has_modifier(run.night, &"fog"):
 		s.ranged_range_delta = -1
 	if run.has_modifier(run.night, &"clear_sky"):
@@ -376,7 +382,7 @@ func to_dict() -> Dictionary:
 	return {
 		"fight": fight, "shop": s, "locked": locked, "final_stand": final_stand,
 		"final_stand_used": final_stand_used, "combat_gold": combat_gold, "interest_gold": interest_gold,
-		"spent_gold": spent_gold, "wins": wins, "over": _over, "rolls": _rolls,
+		"spent_gold": spent_gold, "wins": wins, "over": _over, "rolls": _rolls, "free_rerolls": free_rerolls,
 	}
 
 
@@ -391,6 +397,7 @@ static func from_dict(p_run: RunState, d: Dictionary) -> NightState:
 	n.final_stand_used = bool(d.get("final_stand_used", false))
 	n.combat_gold = int(d.get("combat_gold", 0))
 	n.interest_gold = int(d.get("interest_gold", 0))
+	n.free_rerolls = int(d.get("free_rerolls", 0))
 	n.spent_gold = int(d.get("spent_gold", 0))
 	n.wins = int(d.get("wins", 0))
 	n._over = bool(d.get("over", false))

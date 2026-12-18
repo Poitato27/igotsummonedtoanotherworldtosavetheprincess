@@ -287,6 +287,9 @@ func test_day_buys() -> void:
 	assert_true(run.buy_day(&"drill"))
 	assert_false(run.buy_day(&"drill"))
 	run.castle_health = 50
+	assert_false(run.buy_day(&"repair"), "no Walls yet")
+	run.use_castle({&"keep": 1, &"barracks": 1, &"bank": 1, &"training_field": 1, &"walls": 1}, 1)
+	run.castle_health = 50
 	assert_true(run.buy_day(&"repair"))
 	assert_eq(run.castle_health, 55)
 	assert_eq(run.repair_price(), 8)

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://src/castle/buy_data.gd" id="1_3vr2e"]
+[ext_resource type="Script" path="res://src/castle/building_data.gd" id="2_8fkjw"]
+
+[sub_resource type="Resource" id="Resource_5ags7"]
+script = ExtResource("1_3vr2e")
+id = &"upgrade_keep"
+display_name = "Upgrade Keep"
+effect_text = "Your shop sells higher-cost units for the rest of the run."
+kind = &"run"
+prices = PackedInt32Array(0)
+power = false
+values = PackedInt32Array()
+shown = PackedInt32Array()
+
+[sub_resource type="Resource" id="Resource_syi08"]
+script = ExtResource("1_3vr2e")
+id = &"hire"
+display_name = "Hire"
+effect_text = "Pick 1 of 3 units. It joins your bench right away. One is always a copy of a unit you own."
+kind = &"run"
+prices = PackedInt32Array(4)
+price_step = 2
+once_a_night = true
+pick = &"hire"
+values = PackedInt32Array()
+shown = PackedInt32Array()
+
+[resource]
+script = ExtResource("2_8fkjw")
+id = &"keep"
+display_name = "Keep"
+glyph = "K"
+about = "Where you buy Upgrade Keep and Hire. From castle level 3, Hire shows you 4 units instead of 3."
+level_texts = PackedStringArray("Upgrade Keep and Hire.")
+costs = PackedInt32Array()
+free = true
+buys = Array[ExtResource("1_3vr2e")]([SubResource("Resource_5ags7"), SubResource("Resource_syi08")])
+spot = Vector2(515, 301)
+plot = PackedVector2Array()

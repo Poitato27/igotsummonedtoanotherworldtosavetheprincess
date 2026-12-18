@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://src/castle/buy_data.gd" id="1_64mjl"]
+[ext_resource type="Script" path="res://src/castle/building_data.gd" id="2_ma7kq"]
+
+[sub_resource type="Resource" id="Resource_m8w06"]
+script = ExtResource("1_64mjl")
+id = &"champion"
+display_name = "Champion"
+effect_text = "One heroine gets 15% more health and attack for the rest of the run."
+kind = &"run"
+prices = PackedInt32Array(15)
+max_buys = 1
+level_needed = 2
+pick = &"heroine"
+values = PackedInt32Array(150)
+shown = PackedInt32Array()
+
+[resource]
+script = ExtResource("2_ma7kq")
+id = &"great_hall"
+display_name = "Great Hall"
+glyph = "H"
+about = "Hang Out with any heroine or unit you own."
+level_texts = PackedStringArray("Hang Out.", "Your first Hang Out each day is free, and Champion.", "Once a run, a dinner in the Hall with everyone at the table.")
+costs = PackedInt32Array(20, 30, 70)
+buys = Array[ExtResource("1_64mjl")]([SubResource("Resource_m8w06")])
+spot = Vector2(452, 831)
+plot = PackedVector2Array(84, 840, 600, 564, 710, 728, 706, 928, 80, 928)

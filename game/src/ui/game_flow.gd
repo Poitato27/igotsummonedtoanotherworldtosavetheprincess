@@ -7,6 +7,7 @@ const NEW_RUN := "res://scenes/new_run.tscn"
 const DAY := "res://scenes/day.tscn"
 const NIGHT := "res://scenes/night.tscn"
 const RUN_END := "res://scenes/run_end.tscn"
+const CASTLE := "res://scenes/castle.tscn"
 const BOON := "res://scenes/boon.tscn"
 const PAUSE := "res://scenes/pause_menu.tscn"
 const HEROINES: Array[StringName] = [&"isolde", &"maren", &"greta", &"elodie", &"sera", &"wren", &"kes", &"astrid"]
@@ -39,6 +40,7 @@ func has_run() -> bool:
 
 func new_run(advisor: StringName, story_mode: bool) -> void:
 	run = RunState.new(content, int(Time.get_unix_time_from_system()), advisor, story_mode)
+	run.use_castle(Castle.levels(profile), profile.castle_level)
 	night = null
 	fights_won = 0
 	watch_run()

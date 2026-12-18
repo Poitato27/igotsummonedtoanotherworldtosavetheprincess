@@ -38,6 +38,8 @@ func _ready() -> void:
 	_continue.disabled = not Game.has_run()
 	_continue.sub = Game.continue_line()
 	_item("New run", func() -> void: Game.goto(Game.NEW_RUN))
+	var castle := _item("Castle grounds", func() -> void: Game.goto(Game.CASTLE))
+	castle.sub = "%d Renown to spend" % Game.profile.renown
 	_item("Settings", _open_settings)
 	var quit := _item("Quit", func() -> void: get_tree().quit())
 	quit.rule = false
@@ -83,4 +85,4 @@ func _open_settings() -> void:
 func _close_settings() -> void:
 	_settings.visible = false
 	_panel.visible = true
-	(_menu.get_child(2) as Control).grab_focus()
+	(_menu.get_child(3) as Control).grab_focus()

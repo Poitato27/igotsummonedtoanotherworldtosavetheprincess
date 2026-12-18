@@ -33,6 +33,8 @@ var move_cd: int = 0
 var stun_ticks: int = 0
 var shield: int = 0
 var shield_until: int = 0
+## Holy water: shield at fight start, per mille of max health.
+var start_shield_pm: int = 0
 var taunt_by: int = -1
 var taunt_until: int = 0
 var burn_per_second: int = 0

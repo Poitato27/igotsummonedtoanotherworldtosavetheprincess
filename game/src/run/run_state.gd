@@ -19,6 +19,7 @@ const DRILL_PRICE: int = 8
 const DRILL_ATTACK_PM: int = 60
 const REPAIR_PRICE: int = 6
 const REPAIR_HEALTH: int = 5
+const WALLS_HEALTH: int = 5
 ## Story mode: enemies 20% weaker and +20 castle health.
 const STORY_ENEMY_HEALTH_PM: int = -200
 const STORY_CASTLE_BONUS: int = 20
@@ -69,6 +70,29 @@ var boons: Array[StringName] = []
 ## True after beating the night 5 boss until you pick a boon.
 var boon_pending: bool = false
 
+# The castle this run uses (CastleBuys holds the rules). Set by use_castle() before night 1.
+## Building id -> level (0 = not built).
+var buildings: Dictionary = {&"keep": 1, &"barracks": 1, &"bank": 1, &"training_field": 1}
+var castle_level: int = 1
+## Buy id -> times bought this run.
+var bought: Dictionary = {}
+## Night buy id -> the first night it can be bought again.
+var ready_night: Dictionary = {}
+## Night buys on for tonight: id -> true.
+var tonight: Dictionary = {}
+## Buys bought once today (Hire, Train recruit): id -> true.
+var bought_today: Dictionary = {}
+## Power buys bought today (for the surcharge).
+var power_today: int = 0
+var savings: int = 0
+var loan_due: int = 0
+## Banner: trait id -> extra count.
+var banners: Dictionary = {}
+## Champion: a heroine's unit id.
+var champion: StringName = &""
+var hire_offer: Array[UnitData] = []
+var hire_offer_night: int = 0
+
 var _types: Array[EnemyTypeData] = []
 var _mods: Array[Array] = []
 var _boss5: UnitData
@@ -96,8 +120,9 @@ func night_kind(n: int) -> StringName:
 	return KINDS[clampi(n, 1, NIGHTS) - 1]
 
 
+## Units that can fight on your board tonight (+1 with the War Room's Battle plan).
 func team_size() -> int:
-	return team_size_for(night)
+	return team_size_for(night) + (1 if tonight.has(&"battle_plan") else 0)
 
 
 func team_size_for(n: int) -> int:
@@ -183,7 +208,39 @@ func _dawn() -> void:
 	var income: int = 3 + night
 	gold += income
 	ledger["castle_income"] = income
+	power_today = 0
+	bought_today.clear()
+	if loan_due > 0:
+		var back: int = mini(gold, loan_due)
+		gold -= back
+		ledger["spent"] = int(ledger.get("spent", 0)) + back
+		loan_due = 0
+	# Walls: the builders fix 1 / 2 / 3 health every dawn.
+	castle_health = mini(castle_max, castle_health + building_level(&"walls"))
 	changed.emit()
+
+
+## The castle for this run: building levels and castle level from the Profile (Castle.levels()).
+## Call it before night 1. The Walls add 5 max health per level.
+func use_castle(levels: Dictionary, p_castle_level: int) -> void:
+	var full: bool = castle_health >= castle_max
+	castle_max -= WALLS_HEALTH * building_level(&"walls")
+	buildings = levels.duplicate()
+	castle_level = p_castle_level
+	castle_max += WALLS_HEALTH * building_level(&"walls")
+	if full:
+		castle_health = castle_max
+	castle_health = mini(castle_health, castle_max)
+	changed.emit()
+
+
+func building_level(id: StringName) -> int:
+	return int(buildings.get(id, 0))
+
+
+## A Camp order (Feast, Drill, Shield wall) is on for tonight.
+func camp_ordered_tonight() -> bool:
+	return drill_tonight or tonight.has(&"feast") or tonight.has(&"shield_wall")
 
 
 func spend(amount: int) -> void:
@@ -211,57 +268,15 @@ func repair_price() -> int:
 	return REPAIR_PRICE + 2 * repairs_bought
 
 
-## Building buys you can use today (GDD section 6). Lines you can't afford still show, with can_buy false.
+## Building buys you can use today (GDD section 6), from the buildings this run's castle has.
+## Lines you can't buy right now still show, with can_buy false. Rules: CastleBuys.
 func ready_to_buy() -> Array[DayBuy]:
-	var out: Array[DayBuy] = []
-	if keep_tier < 4:
-		var k := DayBuy.new(&"upgrade_keep", "Upgrade Keep", "Your shop sells %d-cost units from now on." % (keep_tier + 2), keep_price(), &"keep", &"run")
-		out.append(k)
-	if not has_interest:
-		out.append(DayBuy.new(&"interest", "Interest", "When a night starts, +1 gold for every 10 gold you have (up to 3).", INTEREST_PRICE, &"bank", &"run"))
-	var d := DayBuy.new(&"drill", "Drill", "Your whole team hits 6% harder tonight. Best against Brutes.", DRILL_PRICE, &"training_field", &"night")
-	if drill_tonight:
-		d.can_buy = false
-		d.why_not = "Bought for tonight"
-	elif night < camp_ready_night:
-		d.can_buy = false
-		d.why_not = "Ready in %d night%s" % [camp_ready_night - night, "" if camp_ready_night - night == 1 else "s"]
-	out.append(d)
-	var r := DayBuy.new(&"repair", "Repair", "Your castle gets %d health back." % REPAIR_HEALTH, repair_price(), &"walls", &"now")
-	if castle_health >= castle_max:
-		r.can_buy = false
-		r.why_not = "The walls are fine"
-	out.append(r)
-	for b: DayBuy in out:
-		if b.can_buy and gold < b.price:
-			b.can_buy = false
-			b.why_not = "Not enough gold"
-	return out
+	return CastleBuys.list(self)
 
 
-func buy_day(id: StringName) -> bool:
-	if night_state != null or is_over():
-		return false
-	if id == &"upgrade_keep":
-		return upgrade_keep()
-	for b: DayBuy in ready_to_buy():
-		if b.id != id:
-			continue
-		if not b.can_buy:
-			return false
-		spend(b.price)
-		match id:
-			&"interest":
-				has_interest = true
-			&"drill":
-				drill_tonight = true
-				camp_ready_night = night + 2
-			&"repair":
-				repairs_bought += 1
-				castle_health = mini(castle_max, castle_health + REPAIR_HEALTH)
-		changed.emit()
-		return true
-	return false
+## Buys one. `pick` is for buys where you pick something (CastleBuys.options()).
+func buy_day(id: StringName, pick: Variant = null) -> bool:
+	return CastleBuys.buy(self, id, pick)
 
 
 ## Day -> night. Interest, then the Barracks guard, then the first shop.
@@ -278,6 +293,12 @@ func start_night() -> NightState:
 		gold += i
 		ns.interest_gold = i
 		ledger["interest"] = i
+	if savings > 0:
+		gold += CastleBuys.SAVINGS_GOLD * savings
+		ns.interest_gold += CastleBuys.SAVINGS_GOLD * savings
+		ledger["interest"] = int(ledger.get("interest", 0)) + CastleBuys.SAVINGS_GOLD * savings
+	if tonight.has(&"trader"):
+		ns.free_rerolls = 3
 	_barracks_guard()
 	ns.begin()
 	changed.emit()
@@ -285,21 +306,31 @@ func start_night() -> NightState:
 
 
 ## Barracks level 1: a random 1-cost unit joins your bench. Full bench, or from night 5 on: 2 gold.
+## Level 2 and up: a copy of a 1- or 2-cost unit you own, every night.
 func _barracks_guard() -> void:
 	last_guard = null
 	last_guard_gold = 0
+	var lvl: int = building_level(&"barracks")
+	if lvl <= 0:
+		return
 	var slot: int = bench.find(null)
-	if night >= 5 or slot < 0:
+	if (night >= 5 and lvl == 1) or slot < 0:
 		last_guard_gold = 2
 		gold += 2
 		return
 	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.SHOP, night, 0, 999)
 	var ones: Array[UnitData] = []
 	var total: int = 0
-	for u: UnitData in content.units_of_cost(1):
-		if pool.count(u) > 0:
-			ones.append(u)
-			total += pool.count(u)
+	if lvl >= 2:
+		for o: OwnedUnit in all_units():
+			if o.data.cost <= 2 and pool.count(o.data) > 0 and not ones.has(o.data):
+				ones.append(o.data)
+				total += pool.count(o.data)
+	if ones.is_empty():
+		for u: UnitData in content.units_of_cost(1):
+			if pool.count(u) > 0:
+				ones.append(u)
+				total += pool.count(u)
 	if total <= 0:
 		last_guard_gold = 2
 		gold += 2
@@ -318,6 +349,7 @@ func _barracks_guard() -> void:
 ## Called by NightState when the night's last fight is done.
 func _end_night() -> void:
 	drill_tonight = false
+	tonight.clear()
 	if is_over():
 		return
 	night += 1
@@ -515,6 +547,7 @@ func to_dict() -> Dictionary:
 		"has_interest": has_interest, "drill_tonight": drill_tonight, "camp_ready_night": camp_ready_night,
 		"repairs_bought": repairs_bought, "last_guard": _unit_out(last_guard), "last_guard_gold": last_guard_gold,
 		"boons": bo, "boon_pending": boon_pending,
+		"castle": _castle_out(),
 		"bond_run": _ids_out(bond_run), "hangout_day": _ids_out(hangout_day),
 		"night_state": night_state.to_dict() if night_state != null else null,
 	}
@@ -557,6 +590,7 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 	for id: Variant in d.get("boons", []):
 		r.boons.append(StringName(str(id)))
 	r.boon_pending = bool(d.get("boon_pending", false))
+	r._castle_in(d.get("castle", null))
 	r.bond_run = _ids_in(d.get("bond_run", {}))
 	r.hangout_day = _ids_in(d.get("hangout_day", {}))
 	var ns: Variant = d.get("night_state", null)
@@ -566,7 +600,45 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 	return r
 
 
-## Unit id -> int, for JSON and back.
+## The castle part of the save: buildings, buys and their waits (CastleBuys).
+func _castle_out() -> Dictionary:
+	var offer: Array = []
+	for u: UnitData in hire_offer:
+		offer.append(String(u.id))
+	return {
+		"buildings": _ids_out(buildings), "castle_level": castle_level, "bought": _ids_out(bought),
+		"ready_night": _ids_out(ready_night), "tonight": _ids_out(tonight), "bought_today": _ids_out(bought_today),
+		"power_today": power_today, "savings": savings, "loan_due": loan_due, "banners": _ids_out(banners),
+		"champion": String(champion), "muster": _ids_out(pool.muster), "hire_offer": offer,
+		"hire_offer_night": hire_offer_night,
+	}
+
+
+func _castle_in(v: Variant) -> void:
+	if not (v is Dictionary):
+		return
+	var d: Dictionary = v
+	buildings = _ids_in(d.get("buildings", {}))
+	castle_level = int(d.get("castle_level", 1))
+	bought = _ids_in(d.get("bought", {}))
+	ready_night = _ids_in(d.get("ready_night", {}))
+	tonight = _ids_in(d.get("tonight", {}))
+	bought_today = _ids_in(d.get("bought_today", {}))
+	power_today = int(d.get("power_today", 0))
+	savings = int(d.get("savings", 0))
+	loan_due = int(d.get("loan_due", 0))
+	banners = _ids_in(d.get("banners", {}))
+	champion = StringName(str(d.get("champion", "")))
+	pool.muster = _ids_in(d.get("muster", {}))
+	hire_offer.clear()
+	for id: Variant in d.get("hire_offer", []):
+		var u: UnitData = content.unit_by_id(StringName(str(id)))
+		if u != null:
+			hire_offer.append(u)
+	hire_offer_night = int(d.get("hire_offer_night", 0))
+
+
+## Id -> int (units, buildings, buys), for JSON and back.
 static func _ids_out(src: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
 	for k: Variant in src:

@@ -12,6 +12,10 @@ var start_mana: int = 0
 var bonus_pm: PackedInt32Array = PackedInt32Array()
 ## Enemies: how many times tonight's enemy type rule counts (elites x2).
 var rule_x: int = 1
+## Flat armor from buys (the Armory's Shield wall).
+var armor_flat: int = 0
+## Shield at fight start, per mille of max health, lasts the whole fight (the Chapel's Holy water).
+var shield_pm: int = 0
 
 
 func _init(p_data: UnitData = null, p_star: int = 1, p_hex: int = Hex.INVALID) -> void:

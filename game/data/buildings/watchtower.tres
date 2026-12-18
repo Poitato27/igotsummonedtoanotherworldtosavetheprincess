@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://src/castle/buy_data.gd" id="1_m5aj6"]
+[ext_resource type="Script" path="res://src/castle/building_data.gd" id="2_rjf8g"]
+
+[sub_resource type="Resource" id="Resource_8oj5f"]
+script = ExtResource("1_m5aj6")
+id = &"archers_shot"
+display_name = "Archer's shot"
+effect_text = "An archer on the tower takes out one random enemy from tonight's first wave."
+prices = PackedInt32Array(4)
+wait = 1
+power = false
+values = PackedInt32Array()
+shown = PackedInt32Array()
+
+[resource]
+script = ExtResource("2_rjf8g")
+id = &"watchtower"
+display_name = "Watchtower"
+glyph = "S"
+about = "Shows the enemy type and night modifiers of the nights ahead."
+level_texts = PackedStringArray("See 2 nights ahead.", "See 4 nights ahead.", "See the whole run.")
+costs = PackedInt32Array(30, 50, 100)
+castle_level_needed = 2
+buys = Array[ExtResource("1_m5aj6")]([SubResource("Resource_8oj5f")])
+spot = Vector2(1508, 627)
+plot = PackedVector2Array()

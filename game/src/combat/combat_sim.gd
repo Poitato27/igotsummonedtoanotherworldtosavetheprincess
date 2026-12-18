@@ -60,6 +60,7 @@ func _init(p_setup: FightSetup) -> void:
 	_claimed.fill(NO_UNIT)
 	_build_units()
 	_team_shields()
+	_buy_shields()
 	_ambush_jumps()
 	_rogue_jumps()
 	if p_setup.boss_rule == &"brannoc":
@@ -197,7 +198,8 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 	u.max_hp = FixedMath.apply_pm(health, 1000 + health_bonus)
 	u.hp = u.max_hp
 	u.attack = FixedMath.apply_pm(atk, 1000 + atk_bonus)
-	u.armor = maxi(0, FixedMath.apply_pm(arm, 1000 + armor_pm))
+	u.armor = maxi(0, FixedMath.apply_pm(arm + p.armor_flat, 1000 + armor_pm))
+	u.start_shield_pm = p.shield_pm
 	u.attack_speed = FixedMath.apply_pm(cfg.base_attack_speed[c], maxi(100, 1000 + as_bonus))
 	u.mana += cfg.base_mana_start[c] + p.start_mana
 	u.max_mana = cfg.base_mana_max[c] if d.ability != null and not d.ability.effects.is_empty() else 0
@@ -242,6 +244,17 @@ func _team_shields() -> void:
 		if u.side == CombatUnit.Team.PLAYER:
 			u.shield = best
 			u.shield_until = ticks
+
+
+## Holy water: a shield worth part of max health, for the whole fight (kept if a trait shield is bigger).
+func _buy_shields() -> void:
+	for u: CombatUnit in units:
+		if u.start_shield_pm <= 0:
+			continue
+		var s: int = FixedMath.apply_pm(u.max_hp, u.start_shield_pm)
+		if s > u.shield:
+			u.shield = s
+		u.shield_until = _max_ticks
 
 
 ## Ambushers: at fight start, in id order, each jumps next to your lowest-id ranged unit (range 3+)
