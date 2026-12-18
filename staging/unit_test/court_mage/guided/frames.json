@@ -65,8 +65,8 @@
     "img": "back_idle.png",
     "normal": "back_idle_n.png",
     "hand": [
-     216,
-     205
+     194,
+     211
     ],
     "foot": [
      256,
@@ -79,8 +79,8 @@
     "img": "back_charge.png",
     "normal": "back_charge_n.png",
     "hand": [
-     138,
-     138
+     142,
+     153
     ],
     "foot": [
      256,
@@ -93,8 +93,8 @@
     "img": "back_release.png",
     "normal": "back_release_n.png",
     "hand": [
-     241,
-     98
+     207,
+     102
     ],
     "foot": [
      256,
@@ -107,8 +107,8 @@
     "img": "back_hurt.png",
     "normal": "back_hurt_n.png",
     "hand": [
-     186,
-     110
+     164,
+     120
     ],
     "foot": [
      256,

@@ -30,9 +30,11 @@ def main() -> None:
     anchors = json.loads((gd / "anchors.json").read_text())
     check = json.loads((pd / "check.json").read_text())
     picks = check["picks"]
+    if o.guide:   # best try of that guide/method kind
+        picks = {k: picks[f"{k}@{o.guide}"] for k in check["scores"] if f"{k}@{o.guide}" in picks}
     if o.prefer_seed:
         for key, tries in check["scores"].items():
-            ok = [t for t in tries if t["seed"] == o.prefer_seed and t["shape"] >= check["min_iou"] and t["prop"] >= 0.6]
+            ok = [t for t in tries if t["seed"] == o.prefer_seed and (not o.guide or t["guide"] == o.guide) and t["shape"] >= check["min_iou"] and t["prop"] >= 0.6]
             if ok:
                 picks[key] = ok[0]["file"]
     for item in filter(None, o.force.split(",")):
@@ -45,7 +47,7 @@ def main() -> None:
     fig_h = 0
     for key, fr in anchors["frames"].items():
         facing, pose = key.split("_", 1)
-        pick = picks.get(f"{key}@{o.guide}" if o.guide else key)
+        pick = picks.get(key)
         if not pick:
             continue
         im = Image.open(pd / pick).convert("RGBA").resize(res, Image.LANCZOS)
