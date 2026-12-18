@@ -1,0 +1,1225 @@
+{
+ "about": "Advisor tips for the day screen (GDD section 6). How the game picks one: game/data/text/README.md. Checked by tools/writing/check_text.py.",
+ "keys": [
+  {
+   "key": "boss_malgrave",
+   "group": "must",
+   "when": "Tonight is night 10 (Lord Malgrave)."
+  },
+  {
+   "key": "boss_brannoc",
+   "group": "must",
+   "when": "Tonight is night 5 and the boss is Brannoc."
+  },
+  {
+   "key": "boss_vex",
+   "group": "must",
+   "when": "Tonight is night 5 and the boss is Vex."
+  },
+  {
+   "key": "castle_breached",
+   "group": "must",
+   "when": "Castle health is 37% of max or less."
+  },
+  {
+   "key": "first_day",
+   "group": "must",
+   "when": "Tonight is night 1."
+  },
+  {
+   "key": "hard_night",
+   "group": "pool",
+   "when": "Tonight is a hard night (3 or 8)."
+  },
+  {
+   "key": "hard_tomorrow",
+   "group": "pool",
+   "when": "The next night is hard or a boss (tonight is 2, 4, 7 or 9)."
+  },
+  {
+   "key": "enemy_raiders",
+   "group": "pool",
+   "when": "Tonight's enemy type is Raiders."
+  },
+  {
+   "key": "enemy_brutes",
+   "group": "pool",
+   "when": "Tonight's enemy type is Brutes."
+  },
+  {
+   "key": "enemy_casters",
+   "group": "pool",
+   "when": "Tonight's enemy type is Casters."
+  },
+  {
+   "key": "enemy_ambushers",
+   "group": "pool",
+   "when": "Tonight's enemy type is Ambushers."
+  },
+  {
+   "key": "mod_fog",
+   "group": "pool",
+   "when": "Tonight has Fog."
+  },
+  {
+   "key": "mod_rain",
+   "group": "pool",
+   "when": "Tonight has Rain."
+  },
+  {
+   "key": "mod_full_moon",
+   "group": "pool",
+   "when": "Tonight has Full moon."
+  },
+  {
+   "key": "mod_frost",
+   "group": "pool",
+   "when": "Tonight has Frost."
+  },
+  {
+   "key": "mod_siege_ladders",
+   "group": "pool",
+   "when": "Tonight has Siege ladders."
+  },
+  {
+   "key": "mod_clear_sky",
+   "group": "pool",
+   "when": "Tonight has Clear sky."
+  },
+  {
+   "key": "mod_holy_night",
+   "group": "pool",
+   "when": "Tonight has Holy night."
+  },
+  {
+   "key": "mod_payday",
+   "group": "pool",
+   "when": "Tonight has Payday."
+  },
+  {
+   "key": "keep_behind",
+   "group": "pool",
+   "when": "Keep tier is behind the usual pace (tier 1 from night 2, tier 2 from night 4, tier 3 from night 7) and you have the gold for the next Upgrade Keep."
+  },
+  {
+   "key": "gold_low",
+   "group": "pool",
+   "when": "You have less than 10 gold at dawn, after castle income."
+  },
+  {
+   "key": "castle_damaged",
+   "group": "pool",
+   "when": "Castle health is under 75% of max (and above 37%)."
+  },
+  {
+   "key": "clean_night",
+   "group": "pool",
+   "when": "You lost no fight last night (night 2 on)."
+  }
+ ],
+ "needs": {
+  "shield_wall": "Shield wall (Armory) is in Ready to buy today.",
+  "drill": "Drill (Training Field) is in Ready to buy today.",
+  "feast": "Feast (Kitchens) is in Ready to buy today.",
+  "holy_water": "Holy water (Chapel level 2) is in Ready to buy today.",
+  "repair": "Repair (Walls) is in Ready to buy today."
+ },
+ "tips": {
+  "isolde": {
+   "boss_malgrave": [
+    {
+     "text": "This is the last night. At half health Malgrave calls two elite guards and hides behind a shield, so spend what you've saved. There's nothing left to save it for."
+    }
+   ],
+   "boss_brannoc": [
+    {
+     "text": "Brannoc opens with a charge that knocks the front row back and stuns it for a second. Put units there who can take that, and keep the soft ones further back."
+    }
+   ],
+   "boss_vex": [
+    {
+     "text": "Vex keeps vanishing and coming back behind whoever's weakest in your back row. Don't leave anyone back there who can't last a few hits."
+    }
+   ],
+   "castle_breached": [
+    {
+     "text": "There's a hole in the wall you could drive a cart through. We can't afford many more lost fights, so play it safe tonight and spend on whatever keeps us standing."
+    }
+   ],
+   "first_day": [
+    {
+     "text": "It's a quiet night to start, so use it. Buy cheap units that share a trait, and get a feel for the board before the real fighting comes."
+    }
+   ],
+   "hard_night": [
+    {
+     "text": "Tonight's one of the hard ones, with two night modifiers against us. This is what you were saving for, so don't hold back."
+    }
+   ],
+   "hard_tomorrow": [
+    {
+     "text": "The run map says tomorrow is worse than tonight. If you skip the Camp order today, it'll be ready when we really need it."
+    }
+   ],
+   "enemy_raiders": [
+    {
+     "text": "Raiders hit hardest in the first few seconds and then run out of steam. Put your toughest units in the front row and let them take it."
+    },
+    {
+     "text": "Raiders tonight. A Shield wall from the Armory gives the front row more armor, and that's exactly where they'll hit first.",
+     "needs": "shield_wall"
+    }
+   ],
+   "enemy_brutes": [
+    {
+     "text": "Brutes are big and slow, and they take a long time to bring down. Make sure your damage is somewhere it can reach them."
+    },
+    {
+     "text": "Brutes tonight, with a lot of health to get through. Give the Drill order and your whole team hits harder.",
+     "needs": "drill"
+    }
+   ],
+   "enemy_casters": [
+    {
+     "text": "Casters hit hard with their spells, and their first ones come early. Put the units with the most health where those spells will land."
+    },
+    {
+     "text": "Casters tonight. A Feast puts more health on everyone, and that's the best answer I know to a night full of spells.",
+     "needs": "feast"
+    }
+   ],
+   "enemy_ambushers": [
+    {
+     "text": "Ambushers jump straight to your back row when the fight starts. Put someone tough next to your archers and mages so they aren't alone when it happens."
+    },
+    {
+     "text": "Ambushers go for the back row first. Holy water gives everyone a shield at the start, which is right when they jump.",
+     "needs": "holy_water"
+    }
+   ],
+   "mod_fog": [
+    {
+     "text": "Fog tonight. Everyone with a bow or a spell loses one range, so it's a better night for swords."
+    }
+   ],
+   "mod_rain": [
+    {
+     "text": "Rain puts out fires, so burns only do half damage tonight. If your plan leans on the Order of the Flame, think about a backup."
+    }
+   ],
+   "mod_full_moon": [
+    {
+     "text": "Full moon. They'll attack faster tonight, so the front row needs to last longer than usual."
+    }
+   ],
+   "mod_frost": [
+    {
+     "text": "Frost makes every ability cost more mana, theirs and ours. It's a night for units that just hit things."
+    }
+   ],
+   "mod_siege_ladders": [
+    {
+     "text": "They've brought ladders, so there's one more enemy in every fight tonight. Don't go into it with a thin team."
+    }
+   ],
+   "mod_clear_sky": [
+    {
+     "text": "Clear sky tonight. Archers can see further and get one more range, so give them a good spot."
+    }
+   ],
+   "mod_holy_night": [
+    {
+     "text": "Holy night. Clerics heal a quarter more tonight, so it's a good night to have them on the board."
+    }
+   ],
+   "mod_payday": [
+    {
+     "text": "Payday: every fight we win tonight pays 2 more gold. Win the early ones and they'll pay for the rest of the night."
+    }
+   ],
+   "keep_behind": [
+    {
+     "text": "You've got the gold to upgrade the Keep. Stronger units won't show up in the shop until you do."
+    }
+   ],
+   "gold_low": [
+    {
+     "text": "The purse is light. Don't reroll unless you have to, and let a few wins fill it back up."
+    }
+   ],
+   "castle_damaged": [
+    {
+     "text": "The wall's cracked in a few places. It'll hold, but every lost fight from here makes it worse."
+    },
+    {
+     "text": "The wall's cracked in a few places. The builders can patch it for a few gold, and I'd rather pay now than later.",
+     "needs": "repair"
+    }
+   ],
+   "clean_night": [
+    {
+     "text": "We didn't lose a single fight last night. Good work, now do it again."
+    }
+   ]
+  },
+  "maren": {
+   "boss_malgrave": [
+    {
+     "text": "I've read every book in this castle, and none of them end with us losing tonight. Malgrave calls two guards at half health, so be ready with everything you've got."
+    }
+   ],
+   "boss_brannoc": [
+    {
+     "text": "Brannoc doesn't think, Brannoc charges. The front row gets knocked back and stunned for a second, so put something there that Brannoc will regret hitting."
+    }
+   ],
+   "boss_vex": [
+    {
+     "text": "Vex vanishes every six seconds and turns up behind whoever's weakest in your back row. Annoying, but easy to plan for, so don't leave anyone easy back there."
+    }
+   ],
+   "castle_breached": [
+    {
+     "text": "There's a hole in the wall and the castle's barely standing. I'm not saying panic, but I am saying don't try anything clever tonight."
+    }
+   ],
+   "first_day": [
+    {
+     "text": "First night, and the easy one, so it's the perfect time to make mistakes. Put a few units with the same trait together and see what happens."
+    }
+   ],
+   "hard_night": [
+    {
+     "text": "Two night modifiers tonight, and neither of them is on our side. If you've been saving gold for something, this is the something."
+    }
+   ],
+   "hard_tomorrow": [
+    {
+     "text": "I checked the run map, and tomorrow's worse than tonight. Keep a little gold back, and maybe don't use the Camp order yet."
+    }
+   ],
+   "enemy_raiders": [
+    {
+     "text": "Raiders are all rush and no plan. They hit hardest for the first few seconds, so if the front row survives that, the rest is easy."
+    },
+    {
+     "text": "Raiders tonight. A Shield wall gives the front row more armor, and honestly, it's almost unfair how well that works on them.",
+     "needs": "shield_wall"
+    }
+   ],
+   "enemy_brutes": [
+    {
+     "text": "Brutes have a lot of health and not much else. Pile on the damage and don't let them drag the fight out."
+    },
+    {
+     "text": "Brutes tonight: big, slow and very hard to kill. Give the Drill order so everyone hits a bit harder.",
+     "needs": "drill"
+    }
+   ],
+   "enemy_casters": [
+    {
+     "text": "Casters. Their spells hit a quarter harder and come out early, so don't leave anyone fragile where the spells will land. I say that as a professional."
+    },
+    {
+     "text": "Casters tonight, and trust me, their spells will hurt. A Feast gives everyone more health, which is the one thing that really helps.",
+     "needs": "feast"
+    }
+   ],
+   "enemy_ambushers": [
+    {
+     "text": "Ambushers skip the front line and jump on your back row. Give your mages a bodyguard, please. I'm speaking for all of us."
+    },
+    {
+     "text": "Ambushers go straight for the back row. Holy water shields everyone at the start, which is exactly when they land.",
+     "needs": "holy_water"
+    }
+   ],
+   "mod_fog": [
+    {
+     "text": "Fog. Archers and mages lose one range tonight, and I can't read a single thing out there anyway."
+    }
+   ],
+   "mod_rain": [
+    {
+     "text": "Rain, which means every burn does half damage. I'm taking it personally, but you should just plan around it."
+    }
+   ],
+   "mod_full_moon": [
+    {
+     "text": "Full moon. The books say it does nothing, but their soldiers attack faster under it anyway, so plan for that."
+    }
+   ],
+   "mod_frost": [
+    {
+     "text": "Frost makes every ability cost 10 more mana. My spells come slower and so do theirs, so it's a night for plain hitting."
+    }
+   ],
+   "mod_siege_ladders": [
+    {
+     "text": "Siege ladders. That's one more enemy in every fight tonight, which is more than I'd like to count."
+    }
+   ],
+   "mod_clear_sky": [
+    {
+     "text": "A clear sky. Archers get one more range, and I get to see the stars for once."
+    }
+   ],
+   "mod_holy_night": [
+    {
+     "text": "Holy night: Clerics heal 25% more tonight. I count as one of those, which still surprises people."
+    }
+   ],
+   "mod_payday": [
+    {
+     "text": "Payday: 2 extra gold for every fight we win tonight. Greta won't stop smiling about it, so let's make it worth it."
+    }
+   ],
+   "keep_behind": [
+    {
+     "text": "You have enough gold to upgrade the Keep. Better units won't show up in the shop until you do. I've checked."
+    }
+   ],
+   "gold_low": [
+    {
+     "text": "We're short on gold. Fewer rerolls tonight, and let the wins pay for the next shop."
+    }
+   ],
+   "castle_damaged": [
+    {
+     "text": "The wall's looking rough. It's not a problem yet, but every lost fight takes a bit more off."
+    },
+    {
+     "text": "The wall's looking rough. A Repair is cheap, and it's a lot cheaper than losing the castle.",
+     "needs": "repair"
+    }
+   ],
+   "clean_night": [
+    {
+     "text": "Not a single fight lost last night. Don't let it go to your head, but do keep doing that."
+    }
+   ]
+  },
+  "greta": {
+   "boss_malgrave": [
+    {
+     "text": "Last night of the job. Malgrave calls two guards at half health, so spend every coin you've got. Gold's worth nothing to us if he walks through the gate."
+    }
+   ],
+   "boss_brannoc": [
+    {
+     "text": "Brannoc hits like a falling wall. The front row gets knocked back and stunned, so put your thickest armor there and let it bounce off."
+    }
+   ],
+   "boss_vex": [
+    {
+     "text": "Vex keeps going for the weakest one in your back row. I've seen that trick in a dozen fights, and the answer's always the same: nobody weak back there."
+    }
+   ],
+   "castle_breached": [
+    {
+     "text": "The wall's half gone, and I've walked out on jobs for less. I'm staying, but you need to spend whatever keeps us alive tonight."
+    }
+   ],
+   "first_day": [
+    {
+     "text": "Easy night to start. Spend your gold on cheap soldiers and don't waste it on rerolls yet, because gold you keep now pays for the Keep later."
+    }
+   ],
+   "hard_night": [
+    {
+     "text": "Hard night. Two night modifiers, and neither of them pays us. This is what the savings were for."
+    }
+   ],
+   "hard_tomorrow": [
+    {
+     "text": "Tomorrow's the hard one. Don't spend it all today, and keep the Camp order ready for when it counts."
+    }
+   ],
+   "enemy_raiders": [
+    {
+     "text": "Raiders. Quick and greedy, like most people I've worked with. Hold them for the first few seconds and they'll fall apart."
+    },
+    {
+     "text": "Raiders want a fast fight. A Shield wall makes the front row too hard to bite, and 8 gold is cheap for that.",
+     "needs": "shield_wall"
+    }
+   ],
+   "enemy_brutes": [
+    {
+     "text": "Brutes are slow and thick. Keep the damage coming and they'll go down eventually, just don't let them reach the archers."
+    },
+    {
+     "text": "Brutes. Pay for the Drill and everybody hits harder. It's the best 8 gold you'll spend tonight.",
+     "needs": "drill"
+    }
+   ],
+   "enemy_casters": [
+    {
+     "text": "Casters. Their spells hurt and start early, so keep the units with real health where the spells will land."
+    },
+    {
+     "text": "Casters. Feed the troops and they'll take more of a beating. A Feast is 8 gold and worth every bit of it.",
+     "needs": "feast"
+    }
+   ],
+   "enemy_ambushers": [
+    {
+     "text": "Ambushers come for the archers first, and I take that personally. Park someone tough next to the back row."
+    },
+    {
+     "text": "Ambushers hit the back row the moment the fight starts. Holy water puts a shield on everyone right when they jump in.",
+     "needs": "holy_water"
+    }
+   ],
+   "mod_fog": [
+    {
+     "text": "Fog. Bows lose one range tonight, so lean on the blades and don't count on the archers carrying it."
+    }
+   ],
+   "mod_rain": [
+    {
+     "text": "Rain. Fire does half as much tonight, so if you paid for Flame units, I'm sorry about your gold."
+    }
+   ],
+   "mod_full_moon": [
+    {
+     "text": "Full moon, and their lot swing faster under it. Your front row needs to last longer than usual tonight."
+    }
+   ],
+   "mod_frost": [
+    {
+     "text": "Frost makes spells cost more. Good night for anyone who just hits things for a living, like me."
+    }
+   ],
+   "mod_siege_ladders": [
+    {
+     "text": "Ladders. One extra enemy in every fight tonight, and nobody's paying us extra for it."
+    }
+   ],
+   "mod_clear_sky": [
+    {
+     "text": "Clear sky. Archers get one more range tonight, which is the best news I've had all week."
+    }
+   ],
+   "mod_holy_night": [
+    {
+     "text": "Holy night: Clerics heal 25% more. I don't pray much, but I'll take the help."
+    }
+   ],
+   "mod_payday": [
+    {
+     "text": "Payday! Every fight we win tonight pays 2 more gold. Now that's a night I can get behind."
+    }
+   ],
+   "keep_behind": [
+    {
+     "text": "You're sitting on enough gold to upgrade the Keep. Gold in the purse doesn't fight, so go and buy better units with it."
+    }
+   ],
+   "gold_low": [
+    {
+     "text": "Purse is thin. Skip the rerolls, win a few fights, and let the money come to you."
+    }
+   ],
+   "castle_damaged": [
+    {
+     "text": "The wall's cracked. Lost fights cost us more than gold, so don't throw any away."
+    },
+    {
+     "text": "Wall's cracked. A Repair costs a few gold, which is a lot less than a new castle.",
+     "needs": "repair"
+    }
+   ],
+   "clean_night": [
+    {
+     "text": "Not one fight lost last night. If you were on my crew, you'd have earned a drink."
+    }
+   ]
+  },
+  "elodie": {
+   "boss_malgrave": [
+    {
+     "text": "Last night. When Malgrave drops to half health, two guards come in and a shield goes up, so save some strength for the second half of that fight."
+    }
+   ],
+   "boss_brannoc": [
+    {
+     "text": "Brannoc charges in, knocks the front row back and stuns it for a second. Whoever stands there needs plenty of health to come out of that in one piece."
+    }
+   ],
+   "boss_vex": [
+    {
+     "text": "Vex turns up behind the weakest unit in your back row every few seconds. Keep the back row healthy, and nobody back there is an easy target."
+    }
+   ],
+   "castle_breached": [
+    {
+     "text": "The castle's in bad shape, and so is everyone inside it. Every lost fight hurts tonight, so play safe and spend on whatever keeps us alive."
+    }
+   ],
+   "first_day": [
+    {
+     "text": "It's a calm night, so nobody needs me yet. Use it to learn the board, and please don't try to win everything at once."
+    }
+   ],
+   "hard_night": [
+    {
+     "text": "Two night modifiers tonight, and both of them hurt. If you were saving something for a bad night, I'd say this one counts."
+    }
+   ],
+   "hard_tomorrow": [
+    {
+     "text": "Tomorrow looks worse than tonight. Let the Camp order rest today, and it'll be ready when you really need it."
+    }
+   ],
+   "enemy_raiders": [
+    {
+     "text": "Raiders hurt the most in the first few seconds. If the front row lives through that, the rest of the fight is much calmer."
+    },
+    {
+     "text": "Raiders tonight. A Shield wall means fewer cuts on the front row, and fewer cuts means less work for me.",
+     "needs": "shield_wall"
+    }
+   ],
+   "enemy_brutes": [
+    {
+     "text": "Brutes are big and slow and take forever to bring down. Put your damage where it can reach them, and keep everyone else out of their way."
+    },
+    {
+     "text": "Brutes tonight. Give the Drill order and the fights end sooner, which is always better for everyone's health.",
+     "needs": "drill"
+    }
+   ],
+   "enemy_casters": [
+    {
+     "text": "Casters tonight. Their spells hit hard and come early, so put your toughest units where the spells will land first."
+    },
+    {
+     "text": "Casters tonight. Please order a Feast. More health is the best medicine against spells, and everyone should eat anyway.",
+     "needs": "feast"
+    }
+   ],
+   "enemy_ambushers": [
+    {
+     "text": "Ambushers go for the back row as soon as the fight starts. Don't leave your healers alone back there, they're the ones keeping everyone else alive."
+    },
+    {
+     "text": "Ambushers jump the back row first thing. Holy water puts a shield on everyone at that exact moment.",
+     "needs": "holy_water"
+    }
+   ],
+   "mod_fog": [
+    {
+     "text": "Fog tonight. Archers and mages lose one range, so they'll have to stand closer than I'd like."
+    }
+   ],
+   "mod_rain": [
+    {
+     "text": "Rain halves every burn tonight. That's fewer burns for me to treat, but fewer for us too if you're counting on fire."
+    }
+   ],
+   "mod_full_moon": [
+    {
+     "text": "Full moon. Enemies attack faster tonight, so the front row will get hurt quicker. Give them some extra health if you can."
+    }
+   ],
+   "mod_frost": [
+    {
+     "text": "Frost tonight. Every ability costs more mana, so healing comes slower, and that worries me more than I like to say."
+    }
+   ],
+   "mod_siege_ladders": [
+    {
+     "text": "Siege ladders. One more enemy in every fight, which is one more pair of hands hitting our people."
+    }
+   ],
+   "mod_clear_sky": [
+    {
+     "text": "Clear sky tonight. Archers get one more range, so they can fight from further back and stay safer."
+    }
+   ],
+   "mod_holy_night": [
+    {
+     "text": "Holy night. Clerics heal 25% more tonight, so this is the night to have them on the board."
+    }
+   ],
+   "mod_payday": [
+    {
+     "text": "Payday: 2 extra gold for every fight won tonight. Spend some of it on keeping people alive, please."
+    }
+   ],
+   "keep_behind": [
+    {
+     "text": "You've got enough gold to upgrade the Keep. Stronger units mean fewer people for me to patch up."
+    }
+   ],
+   "gold_low": [
+    {
+     "text": "We're low on gold. Go easy on rerolls tonight, and let a few wins build it back up."
+    }
+   ],
+   "castle_damaged": [
+    {
+     "text": "The castle's hurt, and it won't heal fast on its own. Be careful tonight, and don't lose the fights you should win."
+    },
+    {
+     "text": "The castle's hurt. A Repair puts some health back, and I'd do it now, before it gets worse.",
+     "needs": "repair"
+    }
+   ],
+   "clean_night": [
+    {
+     "text": "Nobody lost a fight last night, and I barely had anything to do. Let's have more nights like that."
+    }
+   ]
+  },
+  "sera": {
+   "boss_malgrave": [
+    {
+     "text": "Malgrave, finally. At half health he calls two guards and hides behind a shield, so spend everything and let's end this properly."
+    }
+   ],
+   "boss_brannoc": [
+    {
+     "text": "Brannoc's whole plan is one big charge. It knocks the front row back and stuns it, so put someone there who can take a hit and then hit back harder."
+    }
+   ],
+   "boss_vex": [
+    {
+     "text": "Vex likes to hide and then stab whoever's weakest in your back row. It's a coward's trick, but it works, so don't leave anyone weak back there."
+    }
+   ],
+   "castle_breached": [
+    {
+     "text": "Fine, the wall's got a hole in it. We're not losing this castle while I'm on it, so put out your best team and stop saving gold."
+    }
+   ],
+   "first_day": [
+    {
+     "text": "First night's an easy one. Shame, really, but use it to build something that'll look good later."
+    }
+   ],
+   "hard_night": [
+    {
+     "text": "Hard night, two night modifiers, everything stacked against us. Good. Spend big, and let's make it look easy."
+    }
+   ],
+   "hard_tomorrow": [
+    {
+     "text": "Tomorrow's the big one. I hate waiting too, but hold the Camp order and some gold back for it."
+    }
+   ],
+   "enemy_raiders": [
+    {
+     "text": "Raiders think being fast makes them good. Get through their first few seconds and they're nothing special."
+    },
+    {
+     "text": "Raiders tonight. Put a Shield wall on the front row and watch them bounce off it. I love that part.",
+     "needs": "shield_wall"
+    }
+   ],
+   "enemy_brutes": [
+    {
+     "text": "Brutes are slow. Hit them hard, hit them often, and don't let the fight drag on."
+    },
+    {
+     "text": "Brutes. Give the Drill order. More attack means they fall faster, and I like things that fall fast.",
+     "needs": "drill"
+    }
+   ],
+   "enemy_casters": [
+    {
+     "text": "Casters tonight. Their spells hurt more than mine, which I'm choosing not to think about, so put your toughest units where they'll land."
+    },
+    {
+     "text": "Casters. Order a Feast so everyone has more health, and let them waste their spells on us.",
+     "needs": "feast"
+    }
+   ],
+   "enemy_ambushers": [
+    {
+     "text": "Ambushers sneak straight to your back row. Put a fighter next to the archers and make the ambush their last mistake."
+    },
+    {
+     "text": "Ambushers jump the back row at the start. Holy water's shield is up right when they land, and then it's our turn.",
+     "needs": "holy_water"
+    }
+   ],
+   "mod_fog": [
+    {
+     "text": "Fog. Archers and mages lose one range tonight, which makes it a night for blades. My kind of night."
+    }
+   ],
+   "mod_rain": [
+    {
+     "text": "Rain. Burns do half damage tonight, and I'm in a terrible mood about it, so don't lean on fire."
+    }
+   ],
+   "mod_full_moon": [
+    {
+     "text": "Full moon. They attack faster tonight, so give the front row more to last with and we'll just hit faster than them."
+    }
+   ],
+   "mod_frost": [
+    {
+     "text": "Frost. Every ability costs 10 more mana, so plain hits matter more tonight. Lucky for you, I'm good at both."
+    }
+   ],
+   "mod_siege_ladders": [
+    {
+     "text": "Ladders. One more enemy in every fight, which means more to beat and more to brag about."
+    }
+   ],
+   "mod_clear_sky": [
+    {
+     "text": "Clear sky. Archers get one more range tonight. They'll be unbearable about it, but it helps."
+    }
+   ],
+   "mod_holy_night": [
+    {
+     "text": "Holy night. Clerics heal a quarter more, so I can take a few more risks, and I'm only half joking."
+    }
+   ],
+   "mod_payday": [
+    {
+     "text": "Payday. Every win pays 2 more gold tonight, so let's not lose any of them."
+    }
+   ],
+   "keep_behind": [
+    {
+     "text": "You've got enough gold to upgrade the Keep. Better units come after that, and yes, I'm one of them."
+    }
+   ],
+   "gold_low": [
+    {
+     "text": "We're nearly out of gold. Skip the rerolls, win a few fights, and it'll come back."
+    }
+   ],
+   "castle_damaged": [
+    {
+     "text": "The wall's taken a beating. It's not a good look, so let's stop losing fights we should win."
+    },
+    {
+     "text": "The wall's cracked. Pay for a Repair, it's cheap, and I'd rather be seen defending a whole castle.",
+     "needs": "repair"
+    }
+   ],
+   "clean_night": [
+    {
+     "text": "Not a single fight lost last night. I told you we were good."
+    }
+   ]
+  },
+  "wren": {
+   "boss_malgrave": [
+    {
+     "text": "This is the last night. Malgrave calls two guards when he's at half health, so please spend everything you have. I'm glad it's you up here."
+    }
+   ],
+   "boss_brannoc": [
+    {
+     "text": "I can hear Brannoc from the gate. The charge knocks your front row back and stuns it, so put whoever can take it best right at the front."
+    }
+   ],
+   "boss_vex": [
+    {
+     "text": "I've watched Vex from the wall. Vex vanishes and comes back behind the weakest one in your back row, so please keep them strong."
+    }
+   ],
+   "castle_breached": [
+    {
+     "text": "I can see right through the wall now. Please be careful tonight, because every fight we lose takes more of what's left."
+    }
+   ],
+   "first_day": [
+    {
+     "text": "It's quiet out there tonight, which is a good thing. Maybe try a few units that share a trait, just to see how it feels?"
+    }
+   ],
+   "hard_night": [
+    {
+     "text": "There are two night modifiers tonight, and neither one helps us. If you were saving anything, I think now's the time."
+    }
+   ],
+   "hard_tomorrow": [
+    {
+     "text": "I looked at the map, and tomorrow's harder. Maybe keep the Camp order and some gold for then?"
+    }
+   ],
+   "enemy_raiders": [
+    {
+     "text": "Raiders hit hardest right at the start. If the front row can hold them for those first few seconds, it gets much easier."
+    },
+    {
+     "text": "Raiders tonight. I think a Shield wall would help, since they always hit the front row first.",
+     "needs": "shield_wall"
+    }
+   ],
+   "enemy_brutes": [
+    {
+     "text": "Brutes are slow, but they take a long time to bring down. Keep hitting the same one, and try not to let them reach the back."
+    },
+    {
+     "text": "Brutes tonight. A Drill would help everyone hit harder, and they're very hard to bring down.",
+     "needs": "drill"
+    }
+   ],
+   "enemy_casters": [
+    {
+     "text": "Casters tonight. Their spells come early and hit hard, so maybe keep your units with the most health where the spells will land."
+    },
+    {
+     "text": "Casters tonight. A Feast would give everyone more health, and I think we'll need it.",
+     "needs": "feast"
+    }
+   ],
+   "enemy_ambushers": [
+    {
+     "text": "Ambushers come over the side and go straight for the back row. Could you put someone strong next to the archers? I'd feel better."
+    },
+    {
+     "text": "Ambushers jump the back row first. Holy water gives everyone a shield at the start, so they land on that instead.",
+     "needs": "holy_water"
+    }
+   ],
+   "mod_fog": [
+    {
+     "text": "It's foggy tonight. I can barely see the gate from here, and archers and mages lose one range."
+    }
+   ],
+   "mod_rain": [
+    {
+     "text": "It's raining, so burns only do half damage tonight. If your team leans on fire, it might be worth a change."
+    }
+   ],
+   "mod_full_moon": [
+    {
+     "text": "There's a full moon. The enemy attacks faster tonight, so the front row has to hold on a little longer."
+    }
+   ],
+   "mod_frost": [
+    {
+     "text": "There's frost on the wall this morning. Abilities cost more mana tonight, so spells will come a bit later, theirs too."
+    }
+   ],
+   "mod_siege_ladders": [
+    {
+     "text": "I saw ladders in the tree line, so there'll be one more enemy in every fight tonight."
+    }
+   ],
+   "mod_clear_sky": [
+    {
+     "text": "The sky's clear tonight. Archers get one more range, so it's a good night to have a few of us out there."
+    }
+   ],
+   "mod_holy_night": [
+    {
+     "text": "It's a holy night. Clerics heal 25% more, so it might be a good night to bring them along."
+    }
+   ],
+   "mod_payday": [
+    {
+     "text": "It's payday. Every fight we win tonight gives 2 more gold, so each one counts a little more."
+    }
+   ],
+   "keep_behind": [
+    {
+     "text": "You have enough gold to upgrade the Keep now. Stronger people will start coming to the gate once you do."
+    }
+   ],
+   "gold_low": [
+    {
+     "text": "We're a bit low on gold. Maybe hold off on rerolls tonight and let the wins bring some back?"
+    }
+   ],
+   "castle_damaged": [
+    {
+     "text": "There are new cracks in the wall. I walked past them this morning, so please try not to lose the easy fights."
+    },
+    {
+     "text": "There are new cracks in the wall. A Repair would fix some of them, and it isn't much gold.",
+     "needs": "repair"
+    }
+   ],
+   "clean_night": [
+    {
+     "text": "We didn't lose a single fight last night. I just wanted to say it was good to watch."
+    }
+   ]
+  },
+  "kes": {
+   "boss_malgrave": [
+    {
+     "text": "Last night! Malgrave calls in two guards at half health, so hit hard and spend everything. Then I'm going for a very long walk in the woods."
+    }
+   ],
+   "boss_brannoc": [
+    {
+     "text": "Brannoc's out there stamping around like an angry goat. Big charge at the start, it knocks your front row back and stuns it, so put your toughest up there."
+    }
+   ],
+   "boss_vex": [
+    {
+     "text": "Vex hides better than I do, and I hate that. Every few seconds Vex pops up behind the weakest one in your back row, so don't put anyone weak back there."
+    }
+   ],
+   "castle_breached": [
+    {
+     "text": "There's a hole in the wall big enough for me to walk out of. I won't, but we really can't lose many more fights."
+    }
+   ],
+   "first_day": [
+    {
+     "text": "First night's easy, I checked the trees myself. Have some fun with it and try things, nobody's watching yet."
+    }
+   ],
+   "hard_night": [
+    {
+     "text": "Hard night. I counted two nasty surprises out there, so spend what you saved."
+    }
+   ],
+   "hard_tomorrow": [
+    {
+     "text": "Tomorrow looks ugly from the tree line. Keep the Camp order and some gold back for it, trust me."
+    }
+   ],
+   "enemy_raiders": [
+    {
+     "text": "Raiders rush in all at once and get tired fast. Make the front row last the first few seconds and they're done."
+    },
+    {
+     "text": "Raiders tonight, fast and loud. Put a Shield wall on the front row and they'll break their teeth on it.",
+     "needs": "shield_wall"
+    }
+   ],
+   "enemy_brutes": [
+    {
+     "text": "Brutes are huge and slow. You can't miss them, so put all your damage on them and don't let them walk into your archers."
+    },
+    {
+     "text": "Brutes. Big, slow, and really hard to knock over, so give the Drill order and everyone hits harder.",
+     "needs": "drill"
+    }
+   ],
+   "enemy_casters": [
+    {
+     "text": "Casters tonight, I saw their lights in the trees. Their spells hit hard and come early, so keep your tough ones where they'll land."
+    },
+    {
+     "text": "Casters. Order a Feast, everyone gets more health and I get a full plate. Everybody wins.",
+     "needs": "feast"
+    }
+   ],
+   "enemy_ambushers": [
+    {
+     "text": "Ambushers sneak around the side, like I would, and jump your back row. Put someone tough next to your archers."
+    },
+    {
+     "text": "Ambushers jump the back row at the start. Holy water shields everyone right then, so they're in for a nasty surprise.",
+     "needs": "holy_water"
+    }
+   ],
+   "mod_fog": [
+    {
+     "text": "Fog's in. Archers and mages lose one range tonight. I love fog, you can just disappear in it."
+    }
+   ],
+   "mod_rain": [
+    {
+     "text": "Rain! Burns do half damage tonight, which is bad news for anything that runs on fire. Including me, a bit."
+    }
+   ],
+   "mod_full_moon": [
+    {
+     "text": "Full moon. They get excited and attack faster, so the front row needs to hang on longer."
+    }
+   ],
+   "mod_frost": [
+    {
+     "text": "Frost. Every ability costs 10 more mana tonight, and my fingers are cold just looking at it."
+    }
+   ],
+   "mod_siege_ladders": [
+    {
+     "text": "They're carrying ladders through the woods, I counted. One more enemy in every fight tonight."
+    }
+   ],
+   "mod_clear_sky": [
+    {
+     "text": "Clear sky! Archers get one more range tonight, so give anyone with a bow a good view."
+    }
+   ],
+   "mod_holy_night": [
+    {
+     "text": "Holy night. Clerics heal 25% more, so bring a few along if you've got them."
+    }
+   ],
+   "mod_payday": [
+    {
+     "text": "Payday! Two extra gold for every win tonight. Greta's already doing the math, I can hear it from here."
+    }
+   ],
+   "keep_behind": [
+    {
+     "text": "You've got the gold to upgrade the Keep. Bigger names are waiting outside the gate, just saying."
+    }
+   ],
+   "gold_low": [
+    {
+     "text": "The purse is looking pretty sad. Skip the rerolls tonight and win a few, it'll fill back up."
+    }
+   ],
+   "castle_damaged": [
+    {
+     "text": "The wall's got new cracks. I don't love walls, but I'd like to keep this one, so don't lose the easy fights."
+    },
+    {
+     "text": "The wall's cracked. A Repair is cheap, and I'd rather you fix it than have to climb through it.",
+     "needs": "repair"
+    }
+   ],
+   "clean_night": [
+    {
+     "text": "Not one fight lost last night. Showing off now, are we?"
+    }
+   ]
+  },
+  "astrid": {
+   "boss_malgrave": [
+    {
+     "text": "Tonight it ends, one way or another. Malgrave calls two guards at half health, so hold nothing back, my lord. There won't be a tomorrow to save it for."
+    }
+   ],
+   "boss_brannoc": [
+    {
+     "text": "Brannoc opens every fight with a charge that throws your front row back and stuns it. Put your heaviest armor there, and the rest can follow."
+    }
+   ],
+   "boss_vex": [
+    {
+     "text": "Vex vanishes every six seconds and comes back behind the weakest unit in your back row. Give that hunter nothing weak to find."
+    }
+   ],
+   "castle_breached": [
+    {
+     "text": "The wall is broken, and the whole valley can see it. Spend on what keeps the castle standing tonight. Pride can wait."
+    }
+   ],
+   "first_day": [
+    {
+     "text": "A calm first night. Use it well: build toward a trait now, and you won't be rushing for one later."
+    }
+   ],
+   "hard_night": [
+    {
+     "text": "Two night modifiers, both against us. This is what careful saving was for, so use it."
+    }
+   ],
+   "hard_tomorrow": [
+    {
+     "text": "Tomorrow is harder than tonight. A wise lord keeps the Camp order and some gold in reserve for it."
+    }
+   ],
+   "enemy_raiders": [
+    {
+     "text": "Raiders are all speed and no patience. Let them break against a strong front row, and they won't last long after."
+    },
+    {
+     "text": "Raiders tonight. A Shield wall gives the front row more armor, and they'll break on it like waves on ice.",
+     "needs": "shield_wall"
+    }
+   ],
+   "enemy_brutes": [
+    {
+     "text": "Brutes have health to spare and little else. Put your strongest damage on them early, before they reach the back."
+    },
+    {
+     "text": "Brutes tonight. The Drill order makes your whole team hit harder, which is exactly what thick skin needs.",
+     "needs": "drill"
+    }
+   ],
+   "enemy_casters": [
+    {
+     "text": "Casters tonight. Their spells are stronger and come sooner, so put your toughest units where those spells will fall."
+    },
+    {
+     "text": "Casters. A Feast gives everyone more health, and a fed army takes spells far better than a hungry one.",
+     "needs": "feast"
+    }
+   ],
+   "enemy_ambushers": [
+    {
+     "text": "Ambushers aim for your back row the moment the fight begins. Guard it the way you'd guard a gate, with someone strong beside it."
+    },
+    {
+     "text": "Ambushers strike the back row first. Holy water's shield is there at that exact moment, which is the whole point.",
+     "needs": "holy_water"
+    }
+   ],
+   "mod_fog": [
+    {
+     "text": "Fog tonight. Archers and mages lose one range, so they'll have to stand closer than they'd like."
+    }
+   ],
+   "mod_rain": [
+    {
+     "text": "Rain. Burns do half damage tonight. In Eastmarch it would be snow, but the problem for fire is the same."
+    }
+   ],
+   "mod_full_moon": [
+    {
+     "text": "A full moon. Their soldiers attack faster under it, so make your front row last longer."
+    }
+   ],
+   "mod_frost": [
+    {
+     "text": "Frost, at last. Every ability costs more mana tonight, for them as well as for us, so plain attacks matter more. I find it rather pleasant."
+    }
+   ],
+   "mod_siege_ladders": [
+    {
+     "text": "They've brought ladders, so expect one more enemy in every fight tonight. Make the team deep enough to handle it."
+    }
+   ],
+   "mod_clear_sky": [
+    {
+     "text": "A clear sky. Your archers get one more range tonight, so place them where they can use it."
+    }
+   ],
+   "mod_holy_night": [
+    {
+     "text": "Holy night. Clerics heal 25% more tonight, so this is the night to give them a place on the board."
+    }
+   ],
+   "mod_payday": [
+    {
+     "text": "Payday. Every fight won tonight brings 2 more gold, so an early lead pays for itself."
+    }
+   ],
+   "keep_behind": [
+    {
+     "text": "You have the gold to upgrade the Keep. Until you do, the shop won't offer you anyone better."
+    }
+   ],
+   "gold_low": [
+    {
+     "text": "Gold is short. Go easy on rerolls tonight, and let your wins fill the purse again."
+    }
+   ],
+   "castle_damaged": [
+    {
+     "text": "The wall is damaged. It isn't a danger yet, but every lost fight will make it one."
+    },
+    {
+     "text": "The wall is damaged. A Repair is cheap, and a lord who lets the walls fall apart doesn't keep them long.",
+     "needs": "repair"
+    }
+   ],
+   "clean_night": [
+    {
+     "text": "Not one fight lost last night. I'll admit it, that was well done."
+    }
+   ]
+  }
+ }
+}

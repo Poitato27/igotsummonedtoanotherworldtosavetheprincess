@@ -1,0 +1,16 @@
+name: Game text
+on:
+  push:
+    paths: ["game/data/text/**", "tools/writing/**", ".github/workflows/writing.yml"]
+  pull_request:
+    paths: ["game/data/text/**", "tools/writing/**", ".github/workflows/writing.yml"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check advisor tips and short evenings against the writing style
+        run: python tools/writing/check_text.py
