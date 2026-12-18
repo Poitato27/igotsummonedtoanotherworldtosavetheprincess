@@ -307,8 +307,11 @@ def build_props(arm, unit: dict) -> list[bpy.types.Object]:
             g = t + fwd * 0.0
             add("staff", cone(0.024, 0.02, g - fwd * 0.6, g + fwd * 0.8), bone, "bow", "prop")
             add("torch_head", cone(0.05, 0.055, g + fwd * 0.78, g + fwd * 0.9), bone, "leather", "prop")
-            add("flame", ball(0.085, g + fwd * 1.02, (1, 1.9, 1)), bone, "flame", "prop")
-            add("flame_core", ball(0.05, g + fwd * 0.97, (1, 1.6, 1)), bone, "flame_core", "prop")
+            # flame = a few pointed tongues (a round ball paints as a dull orange knob)
+            base = g + fwd * 0.92
+            for i, (dx, dz, ln, r) in enumerate(((0, 0, 0.3, 0.075), (0.06, 0.03, 0.2, 0.05), (-0.06, -0.02, 0.22, 0.05), (0.02, -0.06, 0.18, 0.045))):
+                add(f"flame{i}", cone(r, 0.004, base + V(dx, 0, dz), base + V(dx * 1.6, 0, dz * 1.6) + fwd * ln, 12), bone, "flame", "prop")
+            add("flame_core", cone(0.045, 0.004, base, base + fwd * 0.16, 12), bone, "flame_core", "prop")
         elif prop == "shield":
             add("shield", cone(0.3, 0.3, c + V(0.06, 0, 0), c + V(0.1, 0, 0), 32), bone, "book", "prop")
     return parts
