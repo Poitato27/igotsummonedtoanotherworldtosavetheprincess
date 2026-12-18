@@ -177,7 +177,7 @@ func _use_state(s: NightState) -> void:
 		board.end_fight()
 	board.prep = prep
 	board.state = state
-	board.set_night(state.night)
+	board.set_night(state.night, state.night_effect.id if state.night_effect != null else &"")
 	_shop.state = state
 	_shop.prep = prep
 	sim = null
@@ -328,6 +328,7 @@ func _write_playtest_log() -> void:
 # ================================================================ frame
 
 func _process(delta: float) -> void:
+	_layout_left()
 	if _message_left > 0.0:
 		_message_left -= delta
 		if _message_left <= 0.0:
@@ -790,7 +791,7 @@ func _build_pause() -> void:
 	_pause.add_button("Resume", func() -> void: _pause.visible = false)
 	_pause.add_button("Settings", func() -> void: _pause.visible = false; _settings_menu.visible = true; _settings_menu.redraw())
 	_pause.add_button("Tips", func() -> void: _pause.visible = false; _tips_menu.row = 0; _tips_menu.visible = true; _tips_menu.redraw())
-	_pause.add_button("Restart this night (same seed)", func() -> void:
+	_pause.add_button("Restart this night", func() -> void:
 		_pause.visible = false
 		var o: NightOptions = NightOptions.from_dict(state.start_options)
 		_new_night(o))
@@ -902,15 +903,15 @@ func _build_hud() -> void:
 
 	# Info (right): unit card, next wave, shop chance, tonight's units.
 	_info_box = PanelContainer.new()
-	_info_box.position = Vector2(950, 130)
-	_info_box.custom_minimum_size = Vector2(278, 0)
-	_info_box.size = Vector2(278, 300)
+	_info_box.position = Vector2(1012, 124)
+	_info_box.custom_minimum_size = Vector2(262, 0)
+	_info_box.size = Vector2(262, 300)
 	_ui.add_child(_info_box)
 	_side = RichTextLabel.new()
 	_side.bbcode_enabled = true
 	_side.fit_content = true
 	_side.scroll_active = false
-	_side.custom_minimum_size = Vector2(258, 0)
+	_side.custom_minimum_size = Vector2(242, 0)
 	_info_box.add_child(_side)
 
 	# Shop (bottom)
@@ -954,8 +955,8 @@ func _build_hud() -> void:
 	# Toast
 	_msg_box = PanelContainer.new()
 	_msg_box.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.2, 0.08, 0.06, 0.95), UiTheme.BAD, 2, 8, 10))
-	_msg_box.position = Vector2(340, 596)
-	_msg_box.custom_minimum_size = Vector2(600, 0)
+	_msg_box.position = Vector2(14, 300)
+	_msg_box.custom_minimum_size = Vector2(250, 0)
 	_ui.add_child(_msg_box)
 	_msg = Label.new()
 	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1013,16 +1014,22 @@ func _btn(pad: String, key: String) -> String:
 func _stage_text() -> String:
 	if state.is_over():
 		return "Night %d over" % state.night
-	var t: String = ""
+	# Always say which fight this is in plain digits (GDD §4 top band), then the moment's extra.
+	var t: String = "Fight %d of %d" % [state.fight, state.fights]
+	if state.is_big_fight():
+		t = ("Boss: %s" % state.boss.display_name) if state.is_boss_fight() else "Big fight · %d of %d" % [state.fight, state.fights]
 	if mode == Mode.FIGHT and sim != null:
-		t = "%ds · x%s" % [floori(float(sim.tick) / float(content.config.ticks_per_second)), "0.5" if speed == 0 else str(speed)]
+		t += " · %ds · ×%s" % [floori(float(sim.tick) / float(content.config.ticks_per_second)), "0.5" if speed == 0 else str(speed)]
 		if sim.tick >= content.config.overtime_tick:
 			t += " · Final rush: all hits +50%"
-	elif mode == Mode.PREP and settings.prep_timer > 0:
-		t = "Prep %ds" % ceili(_prep_left) if _prep_left > 0.0 else "Ready when you are"
-	elif mode == Mode.PREP:
-		t = ("Boss: %s!" % state.boss.display_name if state.is_boss_fight() else "Big fight!") if state.is_big_fight() else "Fight %d of %d" % [state.fight, state.fights]
+	elif mode == Mode.PREP and settings.prep_timer > 0 and not _first_run():
+		t += " · " + ("Prep %ds" % ceili(_prep_left) if _prep_left > 0.0 else "Ready when you are")
 	return t
+
+
+## Run 1 (and the tutorial) hides the prep timer and Level Up (GDD §4, D45).
+func _first_run() -> bool:
+	return tutorial != null or state.opts.tutorial or state.opts.run_number <= 1
 
 
 func _update_stage() -> void:
@@ -1038,7 +1045,7 @@ func _update_stage() -> void:
 	_bounty.queue_redraw()
 	if not bounty_on and prep != null and prep.zone == PrepBoard.Zone.BOUNTY:
 		prep.zone = PrepBoard.Zone.BOARD
-	_info_box.position.y = 160.0 if bounty_on else 130.0
+	_info_box.position.y = 160.0 if bounty_on else 124.0
 	(_castle_bar.get_node("Value") as Label).text = "%d / %d" % [state.castle.castle_health, int(_castle_bar.max_value)]
 
 
@@ -1222,17 +1229,17 @@ func _refresh_hud() -> void:
 			if state.ask_done_fight == state.results.size() - 1 and state.ask_done_fight >= 0:
 				var done: String = AskRules.done_line(state.opts.ask, state.partner)
 				if done != "" and state.partner != null:
-					body += "\n[center][color=#ff7099]♥ %s: “%s” +%d bond[/color][/center]" % [state.partner.first_name(), done, AskRules.BOND]
+					body += "\n[center][color=#ff7099]♥[/color] %s: “%s” +%d bond[/center]" % [state.partner.first_name(), done, AskRules.BOND]
 				else:
-					body += "\n[center][color=#ff7099]♥ She saw that. +%d bond[/color][/center]" % AskRules.BOND
+					body += "\n[center][color=#ff7099]♥[/color] She saw that. +%d bond[/center]" % AskRules.BOND
 			if not _why.is_empty():
 				if str(_why["who"]) != "":
-					body += "\n[center][color=#ff7099]%s:[/color] “%s”[/center]" % [_why["who"], _why["text"]]
+					body += "\n[center]%s: “%s”[/center]" % [_why["who"], _why["text"]]
 				else:
 					body += "\n[center]%s[/center]" % _why["text"]
 			var lost_line: String = _fight_lost_line()
 			if lost_line != "" and (_why.is_empty() or str(_why["who"]) == ""):
-				body += "\n[center][color=#ff7099]%s[/color][/center]" % lost_line
+				body += "\n[center]%s[/center]" % lost_line
 			_set_banner(title, body, hint)
 			_banner_title.add_theme_color_override("font_color", UiTheme.GOOD if r.won() else UiTheme.BAD)
 			_legend.text = _banner_hint.text
@@ -1253,7 +1260,7 @@ func _refresh_hud() -> void:
 						lines2.append("\nNo new relic tonight · +◉%d" % RunFlow.run.dcfg.empty_relic_gold)
 					lines2.append("\nRun saved. Good place to stop.")
 			if _her_end_line != "":
-				lines2.append("\n[color=#ff7099]%s[/color]" % _her_end_line)
+				lines2.append("\n%s" % _her_end_line)
 			_set_banner(lines2[0].capitalize(), "[center]%s[/center]" % "\n".join(lines2.slice(1)).strip_edges(), hint)
 			_side.text = _night_end_text()
 			_legend.text = _banner_hint.text
@@ -1267,13 +1274,13 @@ func _refresh_hud() -> void:
 func _fit_info() -> void:
 	_side.fit_content = true
 	_side.scroll_active = false
-	_side.custom_minimum_size = Vector2(258, 0)
+	_side.custom_minimum_size = Vector2(242, 0)
 	_info_box.size = Vector2.ZERO
 	var room: float = 652.0 - 8.0 - _info_box.position.y
 	if _info_box.get_combined_minimum_size().y > room:
 		_side.fit_content = false
 		_side.scroll_active = true
-		_side.custom_minimum_size = Vector2(258, room - 24.0)
+		_side.custom_minimum_size = Vector2(242, room - 24.0)
 		_info_box.size = Vector2.ZERO
 
 
@@ -1296,8 +1303,8 @@ func _set_banner(title: String, body: String, hint: String) -> void:
 func _build_tutor_box() -> void:
 	_tutor_box = PanelContainer.new()
 	_tutor_box.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.13, 0.1, 0.16, 0.96), Color(0.75, 0.6, 1.0), 3, 10, 14))
-	_tutor_box.position = Vector2(330, 66)
-	_tutor_box.custom_minimum_size = Vector2(620, 0)
+	_tutor_box.position = Vector2(14, 230)
+	_tutor_box.custom_minimum_size = Vector2(250, 0)
 	_tutor_box.mouse_filter = Control.MOUSE_FILTER_STOP
 	_tutor_box.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
@@ -1315,7 +1322,7 @@ func _build_tutor_box() -> void:
 	_tutor_text.bbcode_enabled = true
 	_tutor_text.fit_content = true
 	_tutor_text.scroll_active = false
-	_tutor_text.custom_minimum_size = Vector2(590, 0)
+	_tutor_text.custom_minimum_size = Vector2(220, 0)
 	_tutor_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(_tutor_text)
 	_tutor_hint = Label.new()
@@ -1333,6 +1340,30 @@ func _tutor_covers_banner() -> bool:
 	return tutorial != null and tutorial.shows_in(_mode_name()) and mode == Mode.MIDNIGHT and false
 
 
+## The guide and the toast sit in the left column under the traits, off the field, the bench and the shop
+## (fix list R2-HUD-10, R2-PREP-36). The Midnight Bonus guide stays centred over its own card.
+func _layout_left() -> void:
+	if _tutor_box == null or _traits_box == null:
+		return
+	var y: float = _traits_box.position.y + (_traits_box.size.y if _traits_box.visible else 0.0) + 8.0
+	var wide: bool = mode == Mode.MIDNIGHT
+	var w: float = 620.0 if wide else 250.0
+	if _tutor_text.custom_minimum_size.x != w - 30.0:
+		_tutor_text.custom_minimum_size = Vector2(w - 30.0, 0)
+		_tutor_box.custom_minimum_size = Vector2(w, 0)
+		_tutor_box.reset_size()
+	if wide:
+		_tutor_box.position = Vector2(330, 66)
+	elif _tutor_box.visible:
+		_tutor_box.position = Vector2(14, y)
+		y += _tutor_box.size.y + 8.0
+	if _msg_box.visible and _msg.text.begins_with("Tip:") and mode not in [Mode.PREP, Mode.MIDNIGHT]:
+		_msg_box.visible = false
+	if _msg_box.visible:
+		_msg_box.custom_minimum_size = Vector2(250, 0)
+		_msg_box.position = Vector2(14, y)
+
+
 ## Shows the current guide step, its pointer and highlight.
 func _refresh_tutor() -> void:
 	if _tutor_box == null:
@@ -1347,9 +1378,7 @@ func _refresh_tutor() -> void:
 	_tutor_head.text = "GUIDE  %d / %d" % [tutorial.index + 1, tutorial.steps.size()]
 	_tutor_text.text = tutorial.text(_last_was_pad)
 	_tutor_hint.text = ("%s  Next" % _btn("A", "Space / click here")) if step.wait == "next" else ""
-	_tutor_box.reset_size()
-	if mode == Mode.MIDNIGHT:
-		_tutor_box.position = Vector2(330, 66)
+	_layout_left()
 	var p: String = step.point
 	if p.begins_with("card") or p == "level" or p == "reroll":
 		_shop.highlight = p
@@ -1433,7 +1462,7 @@ func _tonight_text() -> String:
 	lines.append(state.enemy_type.style)
 	if state.opts.ask != 0 and state.partner != null:
 		lines.append("")
-		lines.append("[color=#ff7099]%s[/color]" % ask_line())
+		lines.append("%s" % ask_line())
 	return "\n".join(lines)
 
 
@@ -1517,7 +1546,7 @@ func _unit_text(u: OwnedUnit) -> String:
 	if RunFlow.active():
 		var r: RunState = RunFlow.run
 		var pend: int = int(r.night_bond(state, state.results.size()).get(d.id, 0))
-		txt += "\n\n[color=#ff7099]Bond %s[/color]" % BondRules.bar_text(r.dcfg, d, r.bond_total(d.id) + pend)
+		txt += "\n\nBond %s" % BondRules.bar_text(r.dcfg, d, r.bond_total(d.id) + pend)
 		if r.bond_this_run(d.id) + pend >= r.dcfg.bond_cap_per_run:
 			txt += " · Full for this run"
 		elif d.is_romance() and d.heart3_trait != null and BondRules.stage(r.dcfg, d, r.bond_total(d.id)) >= 2 and not r.heart3_done.has(d.id):
@@ -1634,6 +1663,4 @@ func _night_end_text() -> String:
 		for p: int in preps:
 			s.append(str(p))
 		lines.append("Prep times (s): %s" % ", ".join(s))
-	lines.append("")
-	lines.append("[color=#bbbbbb]Saved to the playtest log.[/color]")
 	return "\n".join(lines)

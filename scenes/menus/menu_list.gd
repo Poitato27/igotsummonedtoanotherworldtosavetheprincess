@@ -221,8 +221,7 @@ func redraw() -> void:
 		_build_rows()
 	_title.text = title
 	_title.visible = title != ""
-	var sel := UiTheme.panel_box(Color(0.3, 0.22, 0.12, 0.98), UiTheme.FOCUS, 2, 6, 8)
-	sel.shadow_size = 0
+	var sel: StyleBoxFlat = UiTheme.focus_box(Color(0.15, 0.12, 0.1, 0.9), 6)
 	var plain := UiTheme.panel_box(Color(0.15, 0.12, 0.1, 0.9), Color(0.3, 0.25, 0.2), 1, 6, 8)
 	plain.shadow_size = 0
 	for i: int in rows.size():
@@ -230,12 +229,12 @@ func redraw() -> void:
 		var n: Dictionary = _row_nodes[i]
 		var box: PanelContainer = n["box"]
 		box.add_theme_stylebox_override("panel", sel if i == row else plain)
-		(n["name"] as Label).add_theme_color_override("font_color", UiTheme.FOCUS if i == row else UiTheme.PARCH)
+		(n["name"] as Label).add_theme_color_override("font_color", UiTheme.PARCH)
 		if not r.values.is_empty():
 			var v: Label = n["value"]
 			v.text = r.values[r.index]
 			var grey: bool = r.is_greyed.is_valid() and r.is_greyed.call(r.index)
-			v.add_theme_color_override("font_color", Color(0.45, 0.43, 0.4) if grey else UiTheme.GOLD)
+			v.add_theme_color_override("font_color", Color(0.45, 0.43, 0.4) if grey else UiTheme.PARCH)
 	var help: String = rows[row].help if not rows.is_empty() else ""
 	_help.text = help
 	_help.visible = help != ""

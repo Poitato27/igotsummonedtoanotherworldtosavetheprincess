@@ -98,8 +98,6 @@ func test_tutorial_walkthrough() -> void:
 	assert_eq(t.current().wait, "board:castle_archer")
 	assert_true(_bench_to_board(ns, &"castle_archer"))
 	assert_true(t.update(ns, false), "Nell on the board")
-	assert_true(ns.level_up())
-	assert_true(t.update(ns, false), "Level Up")
 	assert_true(ns.reroll())
 	assert_true(t.update(ns, false), "reroll")
 	assert_true(t.update(ns, true), "second fight")
@@ -165,8 +163,10 @@ func test_painted_units_use_their_painting_or_a_shield_token() -> void:
 		assert_false(m.real_model)
 		var sp: Sprite3D = m.find_child("Paint", true, false) as Sprite3D
 		assert_not_null(sp, "%s has a sprite" % u.id)
-		if ResourceLoader.exists(UnitModel.PAINT_DIR % String(u.id)):
+		if ResourceLoader.exists(UnitModel.PAINT_DIR % String(u.id)) and not UnitModel.NOT_FULL_BODY.has(u.id):
 			assert_eq(sp.texture.resource_path, UnitModel.PAINT_DIR % String(u.id))
+		elif UnitModel.NOT_FULL_BODY.has(u.id):
+			assert_eq(sp.texture.resource_path, "", "%s: cut-off painting uses the shield token on the field" % u.id)
 		assert_gt(m.top_height, 1.0)
 		m.play("attack", 0.5)
 		m.play("die")
@@ -307,3 +307,24 @@ func test_every_real_model_follows_the_contract() -> void:
 		add_child_autofree(inst)
 		var problems: PackedStringArray = UnitModelCheck.check(inst, "romance" if u.is_romance() else "unit")
 		assert_eq(problems.size(), 0, "%s: %s" % [u.id, "; ".join(problems)])
+
+
+func test_purse_income_and_run1_hides_level_up() -> void:
+	var o := NightOptions.new()
+	o.run_number = 1
+	var ns := NightState.new(cs, o)
+	var inc: Vector2i = ns.next_fight_income()
+	assert_eq(inc.x, cs.config.gold_per_fight, "lose pays the fight gold")
+	assert_eq(inc.y, cs.config.gold_per_fight + cs.config.gold_per_win, "win adds the win gold")
+	assert_eq(ns.level_ups_allowed(), 0, "run 1 has no Level Up (the pennant hides)")
+
+
+func test_bond_text_is_one_format() -> void:
+	var dc: DayConfig = load("res://data/day_content.tres").config
+	var her: UnitData = null
+	for u: UnitData in cs.units:
+		if u.is_romance() and u.romance_no == 1:
+			her = u
+	assert_not_null(her)
+	assert_eq(BondRules.bar_text(dc, her, 36), "Heart 1 · 36 / 100")
+	assert_eq(BondRules.run_text(dc, 14), "+14 this run (max 40)")
