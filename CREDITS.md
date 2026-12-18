@@ -9,3 +9,6 @@ listed here with author, source and licence.
 | [Whisper](https://github.com/openai/whisper) small | OpenAI | MIT | checking voice lines |
 | [FFmpeg](https://ffmpeg.org) | FFmpeg developers | LGPL/GPL (tool only) | encoding sound files, loudness check |
 | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) 1.14 | Daniel Wolf | MIT | mouth shapes from voice lines |
+| [Blender](https://www.blender.org) 4.x / 5.x | Blender Foundation | GPL (tool only; what it makes is ours) | castle kit build and renders (`tools/castle/`) |
+| [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) | Black Forest Labs | Apache 2.0 | painting over castle renders |
+| [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) | Tongyi-MAI (Alibaba) | Apache 2.0 | painting over castle renders |
