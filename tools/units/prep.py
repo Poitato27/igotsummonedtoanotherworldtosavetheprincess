@@ -21,7 +21,12 @@ def main() -> None:
     a.add_argument("paint")
     a.add_argument("out")
     a.add_argument("--guide", default="")
-    a.add_argument("--force", default="", help="frame=seed list that overrides the pick, e.g. front_release=2")
+    a.add_argument("--force", default="", help="frame=seed[@method] list that overrides the pick, e.g. front_release=2,back_strike=2@flati2i65")
+    a.add_argument("--trim", type=int, default=0,
+                   help="cut the painting back to the guide outline grown by this many pixels, so a frame the painter "
+                        "made bigger (a flared skirt, a fatter body) keeps the model's size; 0 = off")
+    a.add_argument("--prop-fill", action="store_true",
+                   help="where the cut-out lost the weapon (a white blade on a white backdrop), paste the guide's flat prop")
     a.add_argument("--prefer-seed", type=int, default=0,
                    help="use this seed wherever it passes the check (pick by eye), else the best score")
     o = a.parse_args()
@@ -38,8 +43,10 @@ def main() -> None:
             if ok:
                 picks[key] = ok[0]["file"]
     for item in filter(None, o.force.split(",")):
-        key, seed = item.split("=")
-        picks[key] = next(t["file"] for t in check["scores"][key] if t["seed"] == int(seed) and (not o.guide or t["guide"] == o.guide))
+        key, seed = item.split("=")              # seed, or seed@method to take this frame from another method
+        seed, _, kind = seed.partition("@")
+        kind = kind or o.guide
+        picks[key] = next(t["file"] for t in check["scores"][key] if t["seed"] == int(seed) and (not kind or t["guide"] == kind))
     res = tuple(anchors["camera"]["res"])
     hand_key = anchors.get("spell_hand", "hand_r")
     foot = anchors["camera"]["foot_px"]
@@ -51,6 +58,19 @@ def main() -> None:
         if not pick:
             continue
         im = Image.open(pd / pick).convert("RGBA").resize(res, Image.LANCZOS)
+        if o.trim:
+            from PIL import ImageFilter
+            keep = Image.open(gd / f"{key}_mask.png").getchannel("A").point(lambda v: 255 if v > 128 else 0)
+            keep = keep.filter(ImageFilter.MaxFilter(2 * o.trim + 1)).filter(ImageFilter.GaussianBlur(1))
+            im.putalpha(Image.fromarray(np.minimum(np.asarray(im.getchannel("A")), np.asarray(keep))))
+        if o.prop_fill:
+            m = np.asarray(Image.open(gd / f"{key}_mask.png").convert("RGBA"))
+            prop = (m[..., 2] > 128) & (m[..., 0] < 100) & (m[..., 3] > 128)
+            arr = np.asarray(im).copy()
+            hole = prop & (arr[..., 3] < 128)
+            flat = np.asarray(Image.open(gd / f"{key}_flat.png").convert("RGBA"))
+            arr[hole] = flat[hole]
+            im = Image.fromarray(arr)
         im.save(od / f"{key}.png")
         nrm = np.asarray(Image.open(gd / f"{key}_normal.png").convert("RGBA")).copy()
         flat = nrm[..., 3] < 128
