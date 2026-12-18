@@ -35,8 +35,13 @@
   ],
   "flame": [
    1.0,
-   0.55,
-   0.12
+   0.42,
+   0.08
+  ],
+  "flame_core": [
+   1.0,
+   0.88,
+   0.45
   ],
   "armor": [
    0.3,
@@ -73,11 +78,27 @@
  "hair": "short",
  "helmet": false,
  "props": {
-  "LeftHand": "staff"
+  "LeftHand": "staff_up"
  },
  "spell_hand": "hand_l",
  "poses": {
   "idle": {
+   "LeftUpperArm": [
+    [
+     "Y",
+     -10
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -75
+    ]
+   ],
    "RightUpperArm": [
     [
      "Y",
@@ -92,22 +113,6 @@
     [
      "X",
      -25
-    ]
-   ],
-   "LeftUpperArm": [
-    [
-     "Y",
-     -12
-    ],
-    [
-     "X",
-     -10
-    ]
-   ],
-   "LeftLowerArm": [
-    [
-     "X",
-     -55
     ]
    ]
   },
@@ -132,34 +137,34 @@
    ],
    "LeftUpperArm": [
     [
-     "Y",
-     -150
+     "X",
+     -75
     ],
     [
-     "X",
+     "Y",
      -10
     ]
    ],
    "LeftLowerArm": [
     [
-     "Y",
-     -15
+     "X",
+     -50
     ]
    ],
    "RightUpperArm": [
     [
      "Y",
-     12
+     15
     ],
     [
      "X",
-     -5
+     -30
     ]
    ],
    "RightLowerArm": [
     [
      "X",
-     -25
+     -60
     ]
    ]
   },
@@ -178,22 +183,18 @@
    ],
    "LeftLowerArm": [
     [
-     "Y",
-     -7.5
-    ],
-    [
      "X",
-     -2.5
+     -27.5
     ]
    ],
    "LeftUpperArm": [
     [
-     "Y",
-     -79.0
+     "X",
+     -62.5
     ],
     [
-     "X",
-     -52.5
+     "Y",
+     -7.5
     ]
    ],
    "LeftUpperLeg": [
@@ -205,17 +206,17 @@
    "RightLowerArm": [
     [
      "X",
-     -25
+     -50.0
     ]
    ],
    "RightUpperArm": [
     [
      "Y",
-     12
+     20.0
     ],
     [
      "X",
-     -5
+     -7.5
     ]
    ],
    "RightUpperLeg": [
@@ -255,11 +256,11 @@
    "LeftUpperArm": [
     [
      "X",
-     -95
+     -50
     ],
     [
      "Y",
-     -8
+     -5
     ]
    ],
    "LeftLowerArm": [
@@ -271,17 +272,17 @@
    "RightUpperArm": [
     [
      "Y",
-     12
+     25
     ],
     [
      "X",
-     -5
+     15
     ]
    ],
    "RightLowerArm": [
     [
      "X",
-     -25
+     -40
     ]
    ],
    "RightUpperLeg": [
@@ -320,6 +321,22 @@
      15
     ]
    ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -20
+    ],
+    [
+     "X",
+     -20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ],
    "RightUpperArm": [
     [
      "Y",
@@ -331,22 +348,6 @@
     ]
    ],
    "RightLowerArm": [
-    [
-     "X",
-     -70
-    ]
-   ],
-   "LeftUpperArm": [
-    [
-     "Y",
-     -40
-    ],
-    [
-     "X",
-     -30
-    ]
-   ],
-   "LeftLowerArm": [
     [
      "X",
      -70

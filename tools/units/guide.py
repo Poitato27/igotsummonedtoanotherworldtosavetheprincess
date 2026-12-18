@@ -294,11 +294,21 @@ def build_props(arm, unit: dict) -> list[bpy.types.Object]:
             nut = t + d * 0.14
             add("xstring_l", beam(pts[0], nut, 0.008, 0.008), bone, "leather", "prop")
             add("xstring_r", beam(pts[-1], nut, 0.008, 0.008), bone, "leather", "prop")
+        elif prop == "staff_up":
+            # plain long staff with an iron head, held across the hand like the torch staff (upright when the
+            # forearm points forward)
+            fwd = V(0, -1, 0)
+            add("staff", cone(0.024, 0.02, t - fwd * 0.6, t + fwd * 0.85), bone, "book", "prop")
+            add("staff_head", ball(0.06, t + fwd * 0.9, (1, 1.4, 1)), bone, "blade", "prop")
         elif prop == "torch_staff":
-            # long wooden staff held near its middle, a burning head on top
-            add("staff", cone(0.024, 0.02, c + V(0, 0, -0.7), c + V(0, 0, 0.75)), bone, "bow", "prop")
-            add("torch_head", cone(0.045, 0.05, c + V(0, 0, 0.72), c + V(0, 0, 0.84)), bone, "leather", "prop")
-            add("flame", ball(0.07, c + V(0, 0, 0.92), (1, 1, 1.6)), bone, "flame", "prop")
+            # long wooden staff with a burning head. Built across the hand (along -Y at rest), so it stands upright
+            # whenever the forearm points forward and the flame stays on top; pose the forearm, not the upper arm.
+            fwd = V(0, -1, 0)
+            g = t + fwd * 0.0
+            add("staff", cone(0.024, 0.02, g - fwd * 0.6, g + fwd * 0.8), bone, "bow", "prop")
+            add("torch_head", cone(0.05, 0.055, g + fwd * 0.78, g + fwd * 0.9), bone, "leather", "prop")
+            add("flame", ball(0.085, g + fwd * 1.02, (1, 1.9, 1)), bone, "flame", "prop")
+            add("flame_core", ball(0.05, g + fwd * 0.97, (1, 1.6, 1)), bone, "flame_core", "prop")
         elif prop == "shield":
             add("shield", cone(0.3, 0.3, c + V(0.06, 0, 0), c + V(0.1, 0, 0), 32), bone, "book", "prop")
     return parts
@@ -439,7 +449,7 @@ def render_all(unit: dict, arm, parts: list, out: Path) -> None:
     bpy.context.view_layer.update()   # camera matrix must be current before projecting the foot spot
     anchors = {"camera": {"pitch": PITCH, "ortho_m": ortho, "res": RES, "foot_px": px(V(0, 0, 0))},
                "spell_hand": unit.get("spell_hand", "hand_r"), "look": unit.get("look", ""), "back_look": unit.get("back_look", ""),
-               "pronoun": unit.get("pronoun", "she"), "frames": {}}
+               "pronoun": unit.get("pronoun", "she"), "has_prop": bool(unit.get("props")), "frames": {}}
     for facing, yaw in FACINGS.items():
         arm.rotation_euler = (0, 0, math.radians(yaw))
         for pose, spec in unit["poses"].items():

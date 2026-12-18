@@ -217,8 +217,12 @@ def main():
     look = anchors.get("look", "a fantasy character")
     global BACK_LOOK
     BACK_LOOK = anchors.get("back_look", "")
-    global PRONOUN
+    global PRONOUN, TEXT, BACK_TEXT
     PRONOUN = anchors.get("pronoun", "she")
+    if not anchors.get("has_prop", True):
+        # nothing in the hands: naming items ("book, sword...") makes the painter invent a book
+        BACK_TEXT = BACK_TEXT.replace(", and keep the item in her hand (book, sword, bow...) exactly where it is", ", with EMPTY hands, holding nothing")
+        TEXT = {k: v.replace(", and keep the item in her hand where it is", ", with EMPTY hands, holding nothing") for k, v in TEXT.items()}
     t_all = time.time()
     for key in keys:
         for gname in o.guides.split(","):

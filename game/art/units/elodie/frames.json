@@ -1,0 +1,160 @@
+{
+ "about": "3D-guided klein poses (tools/units), facing screen right",
+ "fig_h": 253,
+ "facings": {
+  "front": {
+   "idle": {
+    "img": "front_idle.png",
+    "normal": "front_idle_n.png",
+    "hand": [
+     217,
+     368
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_idle_flati2i85_s2.png"
+   },
+   "charge": {
+    "img": "front_charge.png",
+    "normal": "front_charge_n.png",
+    "hand": [
+     172,
+     175
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_charge_flati2i85_s1.png"
+   },
+   "mid": {
+    "img": "front_mid.png",
+    "normal": "front_mid_n.png",
+    "hand": [
+     120,
+     291
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_mid_flati2i85_s2.png"
+   },
+   "release": {
+    "img": "front_release.png",
+    "normal": "front_release_n.png",
+    "hand": [
+     235,
+     366
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_release_flati2i85_s2.png"
+   },
+   "hurt": {
+    "img": "front_hurt.png",
+    "normal": "front_hurt_n.png",
+    "hand": [
+     200,
+     304
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_hurt_flati2i85_s2.png"
+   }
+  },
+  "back": {
+   "idle": {
+    "img": "back_idle.png",
+    "normal": "back_idle_n.png",
+    "hand": [
+     356,
+     289
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_idle_flati2i85_s1.png"
+   },
+   "charge": {
+    "img": "back_charge.png",
+    "normal": "back_charge_n.png",
+    "hand": [
+     288,
+     242
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_charge_flati2i85_s2.png"
+   },
+   "mid": {
+    "img": "back_mid.png",
+    "normal": "back_mid_n.png",
+    "hand": [
+     381,
+     306
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_mid_flati2i85_s1.png"
+   },
+   "release": {
+    "img": "back_release.png",
+    "normal": "back_release_n.png",
+    "hand": [
+     387,
+     225
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_release_flati2i85_s2.png"
+   },
+   "hurt": {
+    "img": "back_hurt.png",
+    "normal": "back_hurt_n.png",
+    "hand": [
+     363,
+     238
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_hurt_flati2i85_s1.png"
+   }
+  }
+ },
+ "unit": "elodie",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "charge",
+   "mid",
+   "release"
+  ],
+  "hurt": "hurt"
+ }
+}
