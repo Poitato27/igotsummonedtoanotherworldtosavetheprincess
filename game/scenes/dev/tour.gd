@@ -98,7 +98,6 @@ func _run() -> void:
 			seed = s
 			break
 	g.run = RunState.new(g.content, seed, &"isolde")
-	g.fights_won = 0
 	g.night = g.run.start_night()
 	await _goto(g.NIGHT)
 	await _shot("night0_start")
