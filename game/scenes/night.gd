@@ -24,6 +24,7 @@ var _result_layer: CanvasLayer
 var _sim: CombatSim
 var _fighting: bool = false
 var _last: Dictionary = {}
+var _bond_ids: Array[StringName] = []
 
 
 func _ready() -> void:
@@ -314,6 +315,7 @@ func _start_fight() -> void:
 	_speed.text = "Speed x%s" % _speed_text(Game.fight_speed)
 	refresh()
 	var setup: FightSetup = night.start_fight()
+	_bond_ids = Bond.ids_on_board(setup)
 	_sim = CombatSim.new(setup)
 	board.set_speed(Game.fight_speed)
 	board.play_fight(_sim)
@@ -347,6 +349,7 @@ func _on_fight_finished(r: FightResult) -> void:
 	_speed.visible = false
 	if bool(_last.get("won", false)):
 		Game.fights_won += 1
+		_last["bond"] = Bond.fight_won(Bond.profile(), night.run, _bond_ids)
 	_show_result(fight_no, _last)
 	refresh()
 	_start.disabled = true
@@ -403,6 +406,9 @@ func _show_result(fight_no: int, res: Dictionary) -> void:
 	why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	why.custom_minimum_size = Vector2(460, 0)
 	v.add_child(why)
+	var bond_line: Control = BondLine.make(res.get("bond", {}))
+	if bond_line != null:
+		v.add_child(bond_line)
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.add_theme_constant_override("separation", 24)

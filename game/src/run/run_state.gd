@@ -60,6 +60,10 @@ var repairs_bought: int = 0
 ## What the Barracks gave at the start of the last night: a unit, or 2 gold.
 var last_guard: OwnedUnit
 var last_guard_gold: int = 0
+## Bond (src/hangout/bond.gd): unit id -> bond gained this run (capped), and unit id -> the night whose
+## day she last had a Hang Out (once per unit a day).
+var bond_run: Dictionary = {}
+var hangout_day: Dictionary = {}
 ## Boons you have (ids, BoonSet), for the rest of the run.
 var boons: Array[StringName] = []
 ## True after beating the night 5 boss until you pick a boon.
@@ -511,6 +515,7 @@ func to_dict() -> Dictionary:
 		"has_interest": has_interest, "drill_tonight": drill_tonight, "camp_ready_night": camp_ready_night,
 		"repairs_bought": repairs_bought, "last_guard": _unit_out(last_guard), "last_guard_gold": last_guard_gold,
 		"boons": bo, "boon_pending": boon_pending,
+		"bond_run": _ids_out(bond_run), "hangout_day": _ids_out(hangout_day),
 		"night_state": night_state.to_dict() if night_state != null else null,
 	}
 
@@ -552,11 +557,29 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 	for id: Variant in d.get("boons", []):
 		r.boons.append(StringName(str(id)))
 	r.boon_pending = bool(d.get("boon_pending", false))
+	r.bond_run = _ids_in(d.get("bond_run", {}))
+	r.hangout_day = _ids_in(d.get("hangout_day", {}))
 	var ns: Variant = d.get("night_state", null)
 	r.night_state = null
 	if ns is Dictionary and not bool(ns.get("over", false)):
 		r.night_state = NightState.from_dict(r, ns)
 	return r
+
+
+## Unit id -> int, for JSON and back.
+static func _ids_out(src: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	for k: Variant in src:
+		out[String(k)] = int(src[k])
+	return out
+
+
+static func _ids_in(src: Variant) -> Dictionary:
+	var out: Dictionary = {}
+	if src is Dictionary:
+		for k: Variant in src:
+			out[StringName(str(k))] = int(src[k])
+	return out
 
 
 static func _unit_out(o: OwnedUnit) -> Variant:
