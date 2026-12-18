@@ -5,9 +5,20 @@ extends Node2D
 var text: String = ""
 var color: Color = Color.WHITE
 var size: int = 30
+## Seconds it stays up (fades over the last 40%). bump() keeps it up longer.
 var life: float = 0.9
 var rise: float = 46.0
+## What it shows, for merging fast hits on one unit: &"damage", &"heal", &"blocked".
+var kind: StringName = &""
+var value: int = 0
+## Hits merged into it so far (each one pops it a little bigger).
+var hits: int = 1
+## Time.get_ticks_msec() / 1000 of the last hit merged in.
+var last_hit_at: float = 0.0
 var _t: float = 0.0
+var _pop_t: float = 0.0
+var _rise_time: float = 0.9
+var _fade: float = 0.36
 var _start: Vector2
 
 static var _font: FontVariation
@@ -36,28 +47,70 @@ static func name_font() -> Font:
 	return _name_font
 
 
+## Biggest scale it reaches (the pop of a number with many merged hits).
+const MAX_SCALE: float = 1.4
+
+
 func _ready() -> void:
 	_start = position
+	_rise_time = life
+	_fade = life * 0.4
+	_apply()
+
+
+## Merges another hit in: new text, a little bigger, and up a bit longer.
+func bump(new_text: String, now: float) -> void:
+	text = new_text
+	hits += 1
+	last_hit_at = now
+	_pop_t = 0.0
+	life = maxf(life, _t + _rise_time * 0.75)
+	queue_redraw()
+
+
+## Moves the start point (the spot it rises from), keeping how far it has risen.
+func set_start(p: Vector2) -> void:
+	_start = p
+	_apply()
 
 
 func _process(delta: float) -> void:
 	_t += delta
+	_pop_t += delta
 	if _t >= life:
 		queue_free()
 		return
-	var k: float = _t / life
-	position = _start + Vector2(0, -rise * (1.0 - pow(1.0 - k, 2.0)))
-	modulate.a = 1.0 if k < 0.6 else 1.0 - (k - 0.6) / 0.4
-	var pop: float = 1.0 + 0.35 * maxf(0.0, 1.0 - _t * 8.0)
-	scale = Vector2(pop, pop)
+	_apply()
 	queue_redraw()
+
+
+func _apply() -> void:
+	var k: float = minf(_t / maxf(_rise_time, 0.01), 1.0)
+	position = _start + Vector2(0, -rise * (1.0 - pow(1.0 - k, 2.0)))
+	modulate.a = clampf((life - _t) / maxf(_fade, 0.01), 0.0, 1.0)
+	var base: float = minf(1.0 + 0.07 * (hits - 1), MAX_SCALE - 0.2)
+	var pop: float = base + 0.2 * maxf(0.0, 1.0 - _pop_t * 8.0)
+	scale = Vector2(pop, pop)
+
+
+## Height of the text at its biggest, in this node's parent space.
+func max_height() -> float:
+	return float(size) * 0.78 * MAX_SCALE
+
+
+## The box the text fills at its biggest (pop included), in the parent's space, at its start point.
+func start_rect() -> Rect2:
+	var w: float = font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x * MAX_SCALE
+	var h: float = max_height()
+	return Rect2(_start.x - w * 0.5, _start.y - h, w, h)
 
 
 func _draw() -> void:
 	var f: Font = font()
 	var tw: float = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	var p := Vector2(-tw * 0.5, 0)
-	draw_string_outline(f, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 8, Color(0.09, 0.05, 0.03))
+	var outline: int = maxi(8, int(size * 0.34))
+	draw_string_outline(f, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline, Color(0.05, 0.03, 0.02))
 	draw_string(f, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
 

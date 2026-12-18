@@ -131,8 +131,11 @@ static func _load_stand_in(id: StringName) -> UnitFrames:
 	return f
 
 
-## Ring color: the unit's first trait on your side, red for enemies.
-static func ring_color(data: UnitData, enemy: bool) -> Color:
-	if enemy or data == null or data.traits.is_empty():
-		return Color(0.86, 0.16, 0.13)
-	return data.traits[0].color
+## The one team color for all your units (GDD section 9: blue for yours, red for enemies).
+const TEAM_RING := Color(0.27, 0.58, 1.0)
+const ENEMY_RING := Color(0.86, 0.16, 0.13)
+
+
+## Ring color: one team blue for every unit on your side (never red, whatever her traits), red for enemies.
+static func ring_color(_data: UnitData, enemy: bool) -> Color:
+	return ENEMY_RING if enemy else TEAM_RING

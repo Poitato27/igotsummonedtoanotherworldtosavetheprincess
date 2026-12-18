@@ -6,6 +6,7 @@ const STAR := Color(1.0, 0.82, 0.25)
 const HP_MINE := Color(0.36, 0.78, 0.3)
 const HP_FOE := Color(0.86, 0.2, 0.16)
 const MANA := Color(0.35, 0.62, 1.0)
+const SELL := Color(1.0, 0.8, 0.3)
 
 var unit: BoardUnit
 
@@ -14,6 +15,8 @@ func _draw() -> void:
 	if unit == null or unit.dead:
 		return
 	var d: float = unit.depth
+	if unit.sell_fill > 0.0:
+		_sell_ring(d)
 	var y: float = unit.head_y() - 8.0 * d
 	var w: float = 62.0 * d
 	var h: float = 7.0 * d
@@ -68,3 +71,13 @@ func _star(c: Vector2, r: float, col: Color) -> void:
 	for p: Vector2 in pts:
 		inner.append(c + (p - c) * 0.78)
 	draw_colored_polygon(inner, col)
+
+
+## Hold-to-sell progress: a gold ring that fills clockwise around the unit's feet.
+func _sell_ring(d: float) -> void:
+	var r: float = 52.0 * d
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.42))
+	draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, Color(0.05, 0.03, 0.02, 0.75), 9.0, true)
+	var end: float = -PI / 2.0 + TAU * clampf(unit.sell_fill, 0.0, 1.0)
+	draw_arc(Vector2.ZERO, r, -PI / 2.0, end, 48, SELL, 6.0, true)
+	draw_set_transform(Vector2.ZERO)
