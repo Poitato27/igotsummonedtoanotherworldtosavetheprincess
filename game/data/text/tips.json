@@ -23,6 +23,7 @@
     "build_done": {"name": "Renown", "text": "Building your castle earned you 40 Renown, and you can spend it on new buildings like the Walls."},
     "buy_upgrade_keep": {"name": "Upgrade Keep", "text": "Upgrade Keep makes your shop sell stronger units that cost more, for the rest of the run."},
     "buy_hire": {"name": "Hire", "text": "Hire lets you pick one of three units, and it joins your bench right away."},
+    "buy_guard": {"name": "Pick a guard", "text": "Pick one of three guards to join your bench for free, or one joins on its own when the night starts."},
     "buy_muster": {"name": "Muster", "text": "Muster makes units of one trait show up more often in your shop, so you can build that trait faster."},
     "buy_savings": {"name": "Savings", "text": "Savings costs gold now, but it pays you a little gold at the start of every night after that."},
     "buy_interest": {"name": "Interest", "text": "Interest pays you more gold each night when you keep some gold instead of spending it all."},
