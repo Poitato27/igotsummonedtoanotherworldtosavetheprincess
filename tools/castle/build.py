@@ -162,11 +162,31 @@ def screen_map(cam, lay, res):
     return out
 
 
+def gpu():
+    """Use the graphics card for Cycles when there is one (OptiX, CUDA, HIP or Metal); else the CPU."""
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+    except KeyError:
+        return False
+    for kind in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
+        try:
+            prefs.compute_device_type = kind
+        except TypeError:
+            continue
+        prefs.get_devices()
+        devs = [d for d in prefs.devices if d.type == kind]
+        if devs:
+            for d in prefs.devices:
+                d.use = d.type == kind
+            return True
+    return False
+
+
 def render(cam, path, res, samples):
     sc = bpy.context.scene
     sc.camera = cam
     sc.render.engine = "CYCLES"
-    sc.cycles.device = "CPU"
+    sc.cycles.device = "GPU" if gpu() else "CPU"
     sc.cycles.samples = samples
     sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y = res
@@ -192,7 +212,7 @@ def main():
     try:
         plan(lay, problems, os.path.join(out, "plan.png"))
     except ImportError:
-        print("Pillow not found: no plan.png")
+        print("Pillow not found in this Python: no plan.png (run check.py --plan with normal Python)")
     print(f"{lay['name']}: {len(lay['pieces'])} pieces, {len(problems)} problem(s)")
     for _, t in problems:
         print("  -", t)

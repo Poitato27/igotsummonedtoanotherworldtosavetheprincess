@@ -104,3 +104,21 @@ Both are orthographic (a cell is the same size everywhere on screen, which makes
 - `front`: straight on, looking down at 55 degrees, gate at the bottom, keep at the top.
 
 A layout can change them: `[camera.iso]` with `yaw`, `pitch` and `zoom` (1.0 fits the whole castle).
+
+## Test results (18 Dec 2026)
+
+- Build on Jorn's PC (Blender 4.5.3): works, about 40 s for both cameras. The cloud build (bpy 5.3) gives the
+  same castle. Cycles now uses the graphics card when there is one.
+- Paint, about 8 to 20 s per picture on the RTX 4080:
+  - **klein** (no style picture): the nicest look, warm storybook watercolour. It keeps the layout, but it
+    changes small things on its own: roof colours (the bank's gold roof turned red), extra pots and crates,
+    and a paper border.
+  - **zimg at 0.6**: keeps the walls, keep and gate in place, painted but duller. Small things can still
+    drift (the well moved). At 0.45 it still looks like a grey render.
+  - **klein with a style picture**: drifts too much (new walls and towers, buildings swapped). Not usable here.
+- What this means: painting the **whole picture** at once never gives exactly the same castle twice, so moving
+  one building would repaint everything a bit differently. The next step to test is painting **each piece on
+  its own** (one picture per building from the same camera, then placed on the painted ground). Then a moved
+  or new building only repaints itself, and its spot comes from the screen map.
+
+Pictures: project folder `castle_kit/test/` (renders, plan) and `castle_kit/test/paint/` (paint sheets).
