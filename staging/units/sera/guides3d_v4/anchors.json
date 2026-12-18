@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Sera, a grown woman of twenty-two with long wild bright red hair tied high, amber eyes and a cocky grin, wearing red and gold plate armour with a gold breastplate, red sleeves and leggings, black gloves, a red cloth skirt and gold greaves, holding a sword wrapped in bright orange and yellow flames",
+ "back_look": "the back of her head with long wild bright red hair tied high, red and gold armour on her back and shoulders, a red cloth skirt and gold greaves",
+ "pronoun": "she",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    344,
+    300
+   ],
+   "hand_r": [
+    192,
+    364
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_windup": {
+   "head": [
+    238,
+    199
+   ],
+   "hand_l": [
+    294,
+    122
+   ],
+   "hand_r": [
+    181,
+    179
+   ],
+   "foot_l": [
+    294,
+    430
+   ],
+   "foot_r": [
+    213,
+    398
+   ]
+  },
+  "front_swing": {
+   "head": [
+    258,
+    212
+   ],
+   "hand_l": [
+    361,
+    200
+   ],
+   "hand_r": [
+    305,
+    242
+   ],
+   "foot_l": [
+    298,
+    432
+   ],
+   "foot_r": [
+    207,
+    389
+   ]
+  },
+  "front_strike": {
+   "head": [
+    282,
+    225
+   ],
+   "hand_l": [
+    373,
+    297
+   ],
+   "hand_r": [
+    367,
+    302
+   ],
+   "foot_l": [
+    302,
+    432
+   ],
+   "foot_r": [
+    201,
+    380
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    372,
+    227
+   ],
+   "hand_r": [
+    189,
+    361
+   ],
+   "foot_l": [
+    291,
+    427
+   ],
+   "foot_r": [
+    220,
+    407
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    196,
+    263
+   ],
+   "hand_r": [
+    341,
+    337
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_windup": {
+   "head": [
+    250,
+    230
+   ],
+   "hand_l": [
+    153,
+    206
+   ],
+   "hand_r": [
+    288,
+    234
+   ],
+   "foot_l": [
+    252,
+    387
+   ],
+   "foot_r": [
+    257,
+    452
+   ]
+  },
+  "back_swing": {
+   "head": [
+    257,
+    208
+   ],
+   "hand_l": [
+    199,
+    138
+   ],
+   "hand_r": [
+    291,
+    134
+   ],
+   "foot_l": [
+    255,
+    379
+   ],
+   "foot_r": [
+    252,
+    457
+   ]
+  },
+  "back_strike": {
+   "head": [
+    258,
+    190
+   ],
+   "hand_l": [
+    217,
+    197
+   ],
+   "hand_r": [
+    238,
+    182
+   ],
+   "foot_l": [
+    257,
+    372
+   ],
+   "foot_r": [
+    248,
+    462
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    181,
+    174
+   ],
+   "hand_r": [
+    380,
+    288
+   ],
+   "foot_l": [
+    249,
+    391
+   ],
+   "foot_r": [
+    262,
+    446
+   ]
+  }
+ }
+}
