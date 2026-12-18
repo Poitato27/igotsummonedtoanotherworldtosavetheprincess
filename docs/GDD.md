@@ -79,6 +79,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **short name** | The one-word name a unit shows during a run, like Isolde or Kes. |
 | **heroine** | One of the 8 units with a full story and hearts. |
 | **board** | The hex field where fights happen. Your half is 7 wide and 4 deep. |
+| **reroll** | Paying 2 gold for 5 new units in the shop. |
 | **bench** | 9 slots on the castle wall for units that aren't fighting. |
 | **team size** | How many units can stand on your board. |
 | **star** | A unit's rank. Three copies make a 2-star, three 2-stars make a 3-star. |
@@ -88,11 +89,14 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **Upgrade Keep** | A gold buy during a run that opens the next unit cost in the shop (3, then 4, then 5). |
 | **Keep tier** | How far you've upgraded the Keep this run (1 to 4). Resets every run. |
 | **building** | A permanent part of your castle. Each sells buys. |
+| **power buy** | A building buy that makes your army stronger for a night. Your 3rd, 4th and 5th on the same night cost extra. |
+| **Camp order** | Feast, Drill or Shield wall: one a night, each best against one enemy type. |
 | **night buy** | A buy that lasts tonight only, then rests for some nights. |
 | **run buy** | A buy that lasts the rest of the run. It costs more each time you buy it. |
 | **Renown** | What you earn by playing runs. It upgrades buildings forever. |
 | **castle level** | How big your castle is (1 to 4). Bought with Renown. Opens new buildings. |
 | **boon** | A run-long bonus from the Chapel or from beating a boss. |
+| **elite** | A tougher enemy with a "!" mark. The 5th fight of a night has one. |
 | **night modifier** | A rule for one night, like Fog or Full moon. |
 | **enemy type** | The kind of army that attacks tonight: Raiders, Brutes, Casters or Ambushers. |
 | **bond** | How close you are to a unit. |
@@ -409,131 +413,80 @@ look is in section 9.
 
 ### Buildings
 
-Every building is **permanent**. You build it once with Renown between runs and keep it forever. Only the
-Keep and the three tutorial buildings (Barracks, Bank, Training Field) are free. Every other building costs
-Renown to build, and higher levels cost Renown too. During a run, gold is spent only on units, on Keep
-upgrades and on buys inside your buildings. There's no limit on how many buys you make in a day; gold is the limit.
+Every building is **permanent**. You build it once with Renown between runs, and it stays yours forever. The
+Keep and the three buildings from the tutorial (Barracks, Bank and Training Field) are free, and every other
+building costs Renown to build. Higher levels cost Renown too.
+
+During a run you spend gold on three things: units, Keep upgrades, and buys inside your buildings. You can buy
+as much as you like in a day, as long as you have the gold.
 
 There are two kinds of buy:
 
-- **Night buys** (a moon icon) last tonight only. Then they rest: 1 night for small buys, 3 nights for big
-  ones. The button says "Ready in 2 nights".
-- **Run buys** (a banner icon) last the rest of the run. Each one costs more the next time you buy it, and
-  the next price is on the tag.
+- **Night buys** (moon icon) only last for tonight. After you use one, you have to wait before you can buy it
+  again: 1 night for small buys and 3 nights for big ones. The button tells you, for example "Ready in 2 nights".
+- **Run buys** (banner icon) last for the rest of the run. They get more expensive each time you buy them, and
+  the tag always shows the next price.
 
-**Stacking:** on the same night, your 3rd, 4th and 5th power buy cost +5, +10 and +15 gold more. Upgrade
-Keep, Spy, Trader and Loan don't count as power buys. You can still go all in on a boss, but it costs you.
+**Buying a lot in one night costs extra.** Most buys make your army stronger for the night, and we call those
+power buys. On the same night, your 3rd power buy costs 5 gold more, your 4th costs 10 more and your 5th costs
+15 more. Upgrade Keep, Spy, Trader and Loan aren't power buys, so they never cost extra. You can still go all in
+on a boss night, but you'll pay for it.
 
-**Camp orders:** Feast, Drill and Shield wall are three versions of one order. You can give one Camp order a
-night, and they share one rest of 1 night. Each one is best against one enemy type, so scouting tells you
-which to pick.
+**Camp orders:** Feast, Drill and Shield wall are three versions of the same order, so you can only give one of
+them a night, and then you wait 1 night before you can give any of them again. Each one works best against one
+type of enemy, so it pays to scout first and pick the right one.
 
 ### The 11 buildings
 
-Each building below says how you get it, what it does for you on its own, and what you can buy there during a
-run. "Level 2" and "level 3" are upgrades you pay for with Renown between runs.
+"Level 2" and "level 3" are upgrades you buy with Renown between runs.
 
-**Keep** (free, you start with it)
+**What each building is and what it does by itself**
 
-The Keep is the heart of your castle. This is where you buy **Upgrade Keep** (section 4) to bring stronger
-units to your castle.
+| Building | How you get it | What it does by itself |
+|---|---|---|
+| **Keep** | Free. You start with it. | It's where you buy Upgrade Keep (section 4). From castle level 3, Hire shows you 4 units instead of 3. |
+| **Barracks** | Free. You build it in the tutorial. | A free guard joins your bench every night. Level 1: a random 1-cost unit. Level 2: a copy of a 1- or 2-cost unit you own. Level 3: you pick 1 of 3. With a full bench, or from night 5 on at level 1, you get 2 gold instead. |
+| **Bank** | Free. You build it in the tutorial. | Nothing. You go there to turn gold now into more gold later. |
+| **Training Field** | Free. You build it in the tutorial. | Nothing. You go there to train your army. |
+| **Walls** | 20 Renown. | Each level gives your castle 5 more health. |
+| **Great Hall** | 20 Renown. | Level 2: your first Hang Out each day is free. Level 3: once a run, a dinner in the Hall with everyone at the table. |
+| **Kitchens** | 30 Renown, from castle level 2. | Nothing. You go there for a Feast. |
+| **Armory** | 30 Renown, from castle level 2. | Nothing. You go there for armor and Banners. |
+| **Watchtower** | 30 Renown, from castle level 2. | Shows the enemy type and night modifiers ahead: 2 nights at level 1, 4 nights at level 2, the whole run at level 3. |
+| **Chapel** | 30 Renown, from castle level 2. | Nothing. You go there for boons and Holy water. |
+| **War Room** | 50 Renown, from castle level 3. | Nothing. You go there for a Battle plan. |
+| **Gatehouse** | 40 Renown, from castle level 3. | Nothing. You go there for better shops. |
 
-You can also **Hire** a unit here when the shop isn't giving you what you need. You see three units and pick
-one, and it joins your bench straight away. One of the three is always a copy of a unit you already have, so
-Hire is a good way to finish a 2-star. You only see units of the costs you've opened with Upgrade Keep. A hire
-costs the unit's price plus 4 gold, and each hire after that costs 2 gold more. You can hire once a night.
-From castle level 3 you see four units instead of three.
+**What you can buy in each building**
 
-**Barracks** (free, built in the tutorial)
+🌙 = night buy (lasts tonight only). 🚩 = run buy (lasts the rest of the run). "Wait" means how many nights
+you have to wait before you can buy it again.
 
-Every night a free guard joins your bench. At level 1 it's a random 1-cost unit, at level 2 it's a copy of a
-1- or 2-cost unit you already own, and at level 3 you pick one of three. If your bench is full, you get 2 gold
-instead. From night 5 on, the level 1 guard is always 2 gold, because a random 1-cost unit doesn't help much
-by then.
+| Building | Buy | What it does | Gold | How often |
+|---|---|---|---|---|
+| Keep | **Hire** 🚩 | You see 3 units and pick 1. It joins your bench right away. One of the 3 is always a copy of a unit you own, so it's a good way to finish a 2-star. | Unit's price + 4. Each hire after that costs 2 more. | Once a night |
+| Barracks | **Muster** 🚩 | Units of one trait you pick show up 50% more often in your shop. | 8, then 12, then 16 | Up to 3 times a run |
+| Bank | **Savings** 🚩 | You get 2 extra gold at the start of every night. | 10, then 15, then 20 | 1 at level 1, 2 at level 2, 3 at level 3 |
+| Bank | **Interest** 🚩 | When a night starts, you get 1 extra gold for every 10 gold you still have (up to 3). | 10 | Once a run |
+| Bank | **Loan** 🌙 (level 3) | You get 15 gold now and pay back 20 at the next dawn. | Free | Wait 2 nights. Not on night 10. |
+| Training Field | **Drill** 🌙 | Your whole team hits harder tonight: +6% attack (+8% at level 2, +10% at level 3). Best against Brutes. | 8 | One Camp order a night, then wait 1 night |
+| Training Field | **Train recruit** 🚩 (level 2) | One of your 1-star units becomes a 2-star right away. | 4 × the unit's cost + 6 (10 for a 1-cost). Each one after that costs 3 more. | Once a night |
+| Walls | **Repair** | Your castle gets 5 health back. | 6. Each repair after that costs 2 more. | Any time |
+| Walls | **Boiling oil** 🌙 (level 2) | Every enemy has 8% less health tonight. | 10 | Wait 3 nights |
+| Great Hall | **Hang Out** | Spend the evening with one unit for +6 bond (section 8). | 3, and 5 for a second one that day | Once per unit a day |
+| Great Hall | **Champion** 🚩 (level 2) | One heroine gets 15% more health and attack, and +1 bond for every night she fights. | 15 | Once a run |
+| Kitchens | **Feast** 🌙 | Your whole team has more health tonight: +6% (+8% at level 2, +10% at level 3). Best against Casters. | 8 | One Camp order a night, then wait 1 night |
+| Armory | **Shield wall** 🌙 | Your front row has more armor tonight: +6 (+9 at level 2, +12 at level 3). Best against Raiders. | 8 | One Camp order a night, then wait 1 night |
+| Armory | **Banner** 🚩 (level 2) | One of your units gets an extra trait you pick, so you can reach a bigger trait bonus. | 20, then 30 | Twice a run |
+| Watchtower | **Spy** 🌙 | You see tonight's first wave before you place your units. | 4 | Wait 1 night |
+| Chapel | **Blessing** 🚩 | You get a boon (see below). Level 1: random. Level 2: pick 1 of 2. Level 3: pick 1 of 3. | 10, then 20, then 30 | Any time |
+| Chapel | **Holy water** 🌙 (level 2) | Every unit starts each fight tonight with a shield worth 8% of its max health. | 8 | Wait 3 nights |
+| War Room | **Battle plan** 🌙 | One extra unit can fight on your board tonight. | 15 | Wait 3 nights |
+| Gatehouse | **Open the gate** 🌙 | 4- and 5-cost units show up more often in tonight's shops (4-cost +4%, 5-cost +2%, fewer 1-cost). | 10 | Wait 2 nights |
+| Gatehouse | **Trader** 🌙 | You get 3 free rerolls tonight. | 4 | Wait 1 night |
 
-**Muster** makes the units of one trait you pick show up 50% more often in your shop for the rest of the run.
-It costs 8 gold, then 12, then 16, and you can buy it three times a run.
-
-**Bank** (free, built in the tutorial)
-
-The Bank is where you trade gold now for more gold later.
-
-- **Savings** gives you 2 extra gold at the start of every night for the rest of the run. It costs 10 gold,
-  then 15, then 20. You can have one at level 1, two at level 2 and three at level 3.
-- **Interest** gives you 1 extra gold for every 10 gold you still have at the start of a night, up to 3 extra.
-  It costs 10 gold, once a run. It rewards players who like to save.
-- **Loan** (level 3) gives you 15 gold right now, and you pay back 20 at the next dawn. It's free to take, but
-  you can only take one every three nights, and never on night 10.
-
-**Training Field** (free, built in the tutorial)
-
-**Drill** makes your whole team hit harder tonight: +6% attack at level 1, +8% at level 2 and +10% at
-level 3. It costs 8 gold. It's one of the three Camp orders, so it's best against Brutes.
-
-**Train recruit** (level 2) turns one of your 1-star units into a 2-star unit right away. The price is 4 times
-the unit's cost plus 6 gold (10 gold for a 1-cost unit), and each one after that costs 3 gold more. Once a
-night.
-
-**Walls** (20 Renown to build)
-
-Every level of the Walls gives your castle 5 more health.
-
-**Repair** gives back 5 castle health. It costs 6 gold, and 2 gold more each time you repair in the same run.
-
-**Boiling oil** (level 2) gives every enemy 8% less health tonight. It costs 10 gold and then rests for
-3 nights.
-
-**Great Hall** (20 Renown to build)
-
-This is where you spend time with your units.
-
-**Hang Out** lets you spend the evening with one unit, which gives +6 bond (section 8). It costs 3 gold, and a
-second Hang Out on the same day costs 5. You can hang out with each unit once a day. At level 2 your first
-Hang Out each day is free. At level 3 a dinner in the Hall plays once a run, with everyone at the table.
-
-**Champion** (level 2) makes one heroine your champion for the rest of the run. She gets 15% more health and
-attack, and +1 bond for every night she fights. It costs 15 gold, once a run.
-
-**Kitchens** (30 Renown to build, from castle level 2)
-
-**Feast** gives your whole team more health tonight: +6% at level 1, +8% at level 2 and +10% at level 3. It
-costs 8 gold. It's a Camp order, best against Casters.
-
-**Armory** (30 Renown to build, from castle level 2)
-
-**Shield wall** gives the units in your front row more armor tonight: +6 at level 1, +9 at level 2 and +12 at
-level 3. It costs 8 gold. It's a Camp order, best against Raiders.
-
-**Banner** (level 2) gives one of your units a trait you pick, for the rest of the run. That's how you reach a
-bigger trait bonus without the right unit. It costs 20 gold, then 30, and you can buy it twice a run.
-
-**Watchtower** (30 Renown to build, from castle level 2)
-
-The Watchtower shows you the enemy type and night modifiers of the next 2 nights. At level 2 you see 4 nights
-ahead, and at level 3 the whole run.
-
-**Spy** shows you tonight's first wave before you place your units. It costs 4 gold and rests for 1 night.
-
-**Chapel** (30 Renown to build, from castle level 2)
-
-**Blessing** gives you a boon for the rest of the run (see below). At level 1 the boon is random, at level 2
-you pick one of two, and at level 3 one of three. It costs 10 gold, then 20, then 30.
-
-**Holy water** (level 2) gives every unit a shield worth 8% of its max health at the start of each fight
-tonight. It costs 8 gold and rests for 3 nights.
-
-**War Room** (50 Renown to build, from castle level 3)
-
-**Battle plan** lets one more unit fight on your board tonight. It costs 15 gold and rests for 3 nights.
-
-**Gatehouse** (40 Renown to build, from castle level 3)
-
-- **Open the gate** makes 4- and 5-cost units show up more often in tonight's shops (4-cost +4%, 5-cost +2%,
-  with fewer 1-cost units). It costs 10 gold and rests for 2 nights.
-- **Trader** gives you 3 free rerolls tonight. It costs 4 gold and rests for 1 night.
-
-Without scouting, the run map still shows which nights are hard and which have a boss. The Watchtower turns
-"night 8 is hard" into "night 8 is Casters with Frost", which tells you to save Feast for it.
+Even without scouting, the run map shows which nights are hard and which have a boss. The Watchtower tells you
+more: instead of "night 8 is hard", you see "night 8 is Casters with Frost", so you know to save Feast for it.
 
 ### Boons
 
