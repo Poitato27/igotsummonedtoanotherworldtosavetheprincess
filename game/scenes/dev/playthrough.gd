@@ -32,7 +32,7 @@ func _play(nights: int) -> void:
 	game.call("goto", "res://scenes/new_run.tscn")
 	await _wait(10)
 	await _shot("p02_newrun")
-	game.call("new_run", &"isolde", false)
+	game.call("new_run", &"isolde", RunState.NORMAL)
 	await _wait(10)
 	for n: int in nights:
 		await _shot("p03_day_%d" % n)

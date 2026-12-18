@@ -38,8 +38,9 @@ func has_run() -> bool:
 	return run != null and not run.is_over()
 
 
-func new_run(advisor: StringName, story_mode: bool) -> void:
-	run = RunState.new(content, int(Time.get_unix_time_from_system()), advisor, story_mode)
+## difficulty: -1 = Story, 0 = Normal, 1..5 = difficulty levels (RunState.difficulty).
+func new_run(advisor: StringName, difficulty: int = RunState.NORMAL) -> void:
+	run = RunState.new(content, int(Time.get_unix_time_from_system()), advisor, difficulty)
 	run.use_castle(Castle.levels(profile), profile.castle_level)
 	night = null
 	fights_won = 0

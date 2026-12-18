@@ -62,7 +62,7 @@ func _ready() -> void:
 	_start.text = "Start\nnight 1"
 	_start.radius = 52.0
 	_start.font_size = 24
-	_start.pressed.connect(func() -> void: Game.new_run(_advisor, _story.button_pressed))
+	_start.pressed.connect(func() -> void: Game.new_run(_advisor, RunState.STORY if _story.button_pressed else RunState.NORMAL))
 	buttons.add_child(_start)
 	v.add_child(buttons)
 	_pick(_advisor)

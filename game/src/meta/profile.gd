@@ -21,6 +21,9 @@ var hearts_ready: Dictionary = {}
 var runs_won: int = 0
 var runs_played: int = 0
 var tutorial_done: bool = false
+## Highest difficulty level opened by wins (GDD section 6): 0 = none yet. A win on Normal opens 1, a win on
+## level N opens N + 1. Levels 2 and up also need castle level 4 (difficulty_is_open()).
+var difficulty_open: int = 0
 ## Where save() writes. Tests point this somewhere else.
 var path: String = PATH
 
@@ -57,7 +60,33 @@ func add_run(r: RunState) -> void:
 	runs_played += 1
 	if r.won():
 		runs_won += 1
+		if r.difficulty >= RunState.NORMAL:
+			difficulty_open = clampi(maxi(difficulty_open, r.difficulty + 1), 0, RunState.MAX_DIFFICULTY)
 	save()
+
+
+## Castle level that levels 2-5 need.
+const DIFFICULTY_CASTLE_LEVEL: int = 4
+
+
+## Story and Normal are always open; level N once it's opened by a win (and castle level 4 for 2+).
+func difficulty_is_open(level: int) -> bool:
+	if level <= RunState.NORMAL:
+		return level >= RunState.STORY
+	if level > RunState.MAX_DIFFICULTY or level > difficulty_open:
+		return false
+	return level < 2 or castle_level >= DIFFICULTY_CASTLE_LEVEL
+
+
+## How to open a locked level, for the Start a run screen ("" when it's open).
+func difficulty_lock_text(level: int) -> String:
+	if difficulty_is_open(level):
+		return ""
+	if level > difficulty_open:
+		if level == 1:
+			return "Win a run on Normal to open"
+		return "Win on level %d to open" % (level - 1)
+	return "Needs castle level %d" % DIFFICULTY_CASTLE_LEVEL
 
 
 func to_dict() -> Dictionary:
@@ -72,6 +101,7 @@ func to_dict() -> Dictionary:
 		"runs_won": runs_won,
 		"runs_played": runs_played,
 		"tutorial_done": tutorial_done,
+		"difficulty_open": difficulty_open,
 	}
 
 
@@ -87,6 +117,7 @@ func from_dict(d: Dictionary) -> void:
 	runs_won = int(d.get("runs_won", 0))
 	runs_played = int(d.get("runs_played", 0))
 	tutorial_done = bool(d.get("tutorial_done", false))
+	difficulty_open = clampi(int(d.get("difficulty_open", 0)), 0, RunState.MAX_DIFFICULTY)
 
 
 ## StringName -> int for JSON (keys become String).
