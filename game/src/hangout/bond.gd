@@ -164,9 +164,11 @@ static func blocked_reason(p: Profile, run: RunState, id: StringName) -> String:
 	return ""
 
 
-## Spends the evening with her: pays, marks today, plays her ready heart (counted as seen) or a short
-## evening, then gives +6 bond. Returns {"ok": bool, "why": String, "price": int, "heart": int (0 = short
-## evening), "gained": int, "hearts": int (new hearts ready from the bond)}. Saves the profile.
+## Spends the evening with her: pays, marks today and gives +6 bond. Returns {"ok": bool, "why": String,
+## "price": int, "heart": int (the ready heart this evening plays, 0 = a short evening), "gained": int,
+## "hearts": int (new hearts ready from the bond)}. Saves the profile.
+## The heart only counts as seen once its scene has played to the end: call heart_seen() then. Quitting
+## during the scene keeps it ready. A heart the writer hasn't written yet stays ready too.
 static func hang_out(p: Profile, run: RunState, id: StringName) -> Dictionary:
 	var why: String = blocked_reason(p, run, id)
 	if why != "":
@@ -176,23 +178,48 @@ static func hang_out(p: Profile, run: RunState, id: StringName) -> Dictionary:
 		run.spend(cost)
 	run.hangout_day[id] = run.night
 	var heart: int = next_heart(p, id)
-	if heart > 0:
-		p.hearts_ready[id] = hearts_ready(p, id) - 1
-		p.hearts_seen[id] = heart
+	if heart <= 0 and not is_heroine(id):
+		heart = next_chat(p, id)
 	var r: Dictionary = add(p, run, id, HANG_OUT)
 	p.save()
 	run.changed.emit()
 	return {"ok": true, "why": "", "price": cost, "heart": heart, "gained": int(r["gained"]), "hearts": int(r["hearts"])}
 
 
-## The line under her name on the Hang Out screen.
+## Heart n (or chat step n, for a unit who isn't a heroine) played to the end: it counts as seen. Saves.
+static func heart_seen(p: Profile, id: StringName, n: int) -> void:
+	if n <= hearts_seen(p, id):
+		return
+	if is_heroine(id):
+		p.hearts_ready[id] = maxi(0, hearts_ready(p, id) - 1)
+	p.hearts_seen[id] = n
+	p.save()
+
+
+## For a unit who isn't a heroine: the bond step whose chat plays at her next Hang Out, or 0. Only when
+## the writer's unit_chats.json has that chat.
+static func next_chat(p: Profile, id: StringName) -> int:
+	if is_heroine(id):
+		return 0
+	var n: int = hearts_seen(p, id) + 1
+	if hearts_reached(id, bond_of(p, id)) < n or StoryText.unit_chat(id, n).is_empty():
+		return 0
+	return n
+
+
+## The line under her name on the Hang Out screen: only when it says something ("" for a plain short
+## evening, so the list isn't the same words 8 times).
 static func status_text(p: Profile, run: RunState, id: StringName) -> String:
 	var h: int = next_heart(p, id)
 	if done_today(run, id):
 		return "Done today"
 	if h > 0:
-		return "Heart %d ready" % h
-	return "Short evening"
+		return "Heart %d ready" % h if StoryText.has_heart(id, h) else "Heart %d coming soon" % h
+	if next_chat(p, id) > 0:
+		return "Chat ready"
+	if full_this_run(run, id):
+		return "Full for this run"
+	return ""
 
 
 ## Heroines with a heart ready, in roster order.

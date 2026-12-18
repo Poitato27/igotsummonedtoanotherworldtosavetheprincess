@@ -30,9 +30,6 @@ func _ready() -> void:
 	var names: Array = vol.map(func(x: float) -> String: return "%d%%" % roundi(x * 100.0))
 	var master: float = db_to_linear(AudioServer.get_bus_volume_db(0))
 	_add(&"sound", "Sound", names, vol, snappedf(master, 0.1))
-	var hint := Period.label("Music and voices come in a later build.", 14, Period.INK2, Period.ITALIC_FONT)
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(hint)
 	var back := IronButton.new()
 	back.text = "Back"
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

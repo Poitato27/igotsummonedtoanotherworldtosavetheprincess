@@ -40,3 +40,22 @@ a short evening (GDD section 8): text on a dark screen, no art, no voice, then t
 
 - `intro` is the line at the top of the advisor pick: what an advisor is and why you'd pick one.
 - `heroines.<id>` is the "why pick her" line shown next to her picture when she's selected.
+
+## Story files the writer adds (all optional)
+
+The game reads these when they're there and works without them (`src/hangout/story_text.gd`). A scene is a
+list of lines, one per click: `{"who": "isolde", "line": "..."}`. `who` is a unit id (her short name shows over
+the line), `"you"` for the player, or `""` for the narrator. A plain string is a narrator line.
+
+- `hearts.json`: `{"hearts": {"<heroine id>": {"1": [scene], "2": [scene], ...}}}`. A heart that's missing
+  here shows "Heart N coming soon" on her Hang Out card, plays "This story isn't written yet." and stays
+  ready. A heart counts as seen once its scene ends.
+- `arrival.json`: `{"lines": [scene]}`. Plays before night 0 on the player's first run, once. The Gallery can
+  play it again.
+- `run_end_lines.json`: `{"<heroine id>": {"won": "...", "lost": "..."}}`. The advisor's line on the run end
+  screen. Without it she says a plain line.
+- `unit_chats.json`: `{"chats": {"<unit id>": {"1": [scene], "2": [scene]}}}` for the 12 units who aren't
+  heroines (one chat per bond step). With this file, the units you own in a run show on the Hang Out list.
+- `dawn_lines.json`: `{"<heroine id>": {"breached": [...], "clean": [...], "any": [...]}}` (or just a list
+  of lines). At dawn a heroine on your board says one line in a small bubble on the day screen: a
+  "breached" line when the castle is Breached, a "clean" one at full health, else an "any" line.

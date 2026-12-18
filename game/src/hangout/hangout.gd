@@ -1,5 +1,6 @@
-## The Hang Out screen (Great Hall, GDD sections 6 and 8): the 8 heroines with their bond bars and what a
-## Hang Out with each plays ("Heart 2 ready" / "Short evening"), the price, then the evening plays.
+## The Hang Out screen (Great Hall, GDD sections 6 and 8): the 8 heroines with their bond bars and hearts,
+## a line when a Hang Out plays something special ("Heart 2 ready"), the price, then the evening plays.
+## The other units you own this run show too, once the writer's unit chats exist (data/text/unit_chats.json).
 ## Open it from anywhere with Hangout.open(&"isolde"): it lays itself over the current screen and frees
 ## itself on Back (B / Esc), then calls the screen's refresh() and restore_focus() if it has them.
 class_name Hangout
@@ -100,7 +101,7 @@ func _build() -> void:
 	grid.add_theme_constant_override("h_separation", 24)
 	grid.add_theme_constant_override("v_separation", 8)
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	for id: StringName in Bond.HEROINES:
+	for id: StringName in _roster():
 		var d: UnitData = Game.content.unit_by_id(id)
 		if d == null:
 			continue
@@ -116,7 +117,7 @@ func _build() -> void:
 	info_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	info_row.add_theme_constant_override("separation", 6)
 	_info_heart = HeartIcon.new()
-	_info_heart.heart_size = 16.0
+	_info_heart.heart_size = 20.0
 	_info_heart.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	info_row.add_child(_info_heart)
 	_info = RichTextLabel.new()
@@ -126,7 +127,8 @@ func _build() -> void:
 	_info.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_info.add_theme_color_override("default_color", Period.INK)
-	_info.add_theme_font_size_override("normal_font_size", 18)
+	_info.add_theme_font_size_override("normal_font_size", Period.SMALL)
+	_info.add_theme_font_size_override("bold_font_size", Period.SMALL)
 	info_row.add_child(_info)
 	v.add_child(info_row)
 	var buttons := HBoxContainer.new()
@@ -149,6 +151,20 @@ func _build() -> void:
 	c.add_child(p)
 	add_child(c)
 	_wire_focus()
+
+
+## The 8 heroines, then (when unit chats are written) up to 4 other units you own this run.
+func _roster() -> Array[StringName]:
+	var out: Array[StringName] = Bond.HEROINES.duplicate()
+	if run == null or not StoryText.has_unit_chats():
+		return out
+	var extra: int = 0
+	for o: OwnedUnit in run.all_units():
+		if o == null or out.has(o.data.id) or Bond.is_heroine(o.data.id) or extra >= COLS:
+			continue
+		out.append(o.data.id)
+		extra += 1
+	return out
 
 
 ## Explicit focus links, so a controller never leaves the overlay for the screen under it.
@@ -195,7 +211,7 @@ func refresh() -> void:
 		var card: HeroineCard = _cards[id]
 		card.bond = Bond.bond_of(profile, id)
 		card.seen = Bond.hearts_seen(profile, id)
-		card.ready_hearts = Bond.hearts_ready(profile, id)
+		card.ready_hearts = Bond.hearts_ready(profile, id) if Bond.is_heroine(id) else (1 if Bond.next_chat(profile, id) > 0 else 0)
 		card.status = Bond.status_text(profile, run, id)
 		card.done = Bond.done_today(run, id)
 		card.picked = id == selected
@@ -207,20 +223,26 @@ func refresh() -> void:
 	var heart: int = Bond.next_heart(profile, selected)
 	_info_heart.visible = heart > 0
 	if run == null:
-		_info.text = "[i]Hang Out costs gold, so you can do it in the day during a run.[/i]"
+		_info.text = "[i]You can Hang Out in the day during a run. It costs gold.[/i]"
 	elif Bond.done_today(run, selected):
 		_info.text = "You already spent today's evening with [b]%s[/b]. Pick someone else." % name
+	elif heart > 0 and not StoryText.has_heart(selected, heart):
+		_info.text = "[b]%s[/b] has heart %d ready, but its story isn't written yet. It stays ready for later." % [name, heart]
 	elif heart > 0:
 		_info.text = "[b]%s[/b] has heart %d ready. Hanging out with her plays it." % [name, heart]
+	elif Bond.next_chat(profile, selected) > 0:
+		_info.text = "[b]%s[/b] has a chat ready. A Hang Out plays it." % name
 	elif Bond.full_this_run(run, selected):
 		_info.text = "[b]%s[/b]: bond is full for this run. A Hang Out still plays a short evening." % name
 	else:
 		var b: int = Bond.bond_of(profile, selected)
-		if b >= Bond.HEROINE_MAX:
-			_info.text = "[b]%s[/b]: all 5 hearts. A Hang Out plays a short evening." % name
+		var top: int = Bond.max_bond(selected)
+		if b >= top:
+			_info.text = "[b]%s[/b]: the bond bar is full. A Hang Out plays a short evening." % name
 		else:
-			var next_at: int = (b / Bond.HEART_STEP + 1) * Bond.HEART_STEP
-			_info.text = "[b]%s[/b]: bond %d of %d. Her next heart comes at %d." % [name, b, Bond.HEROINE_MAX, next_at]
+			var stp: int = Bond.step(selected)
+			var next_at: int = (b / stp + 1) * stp
+			_info.text = "[b]%s[/b]: bond %d of %d. The next %s comes at %d." % [name, b, top, "heart" if Bond.is_heroine(selected) else "chat", next_at]
 	if why != "" and run != null and not Bond.done_today(run, selected):
 		_info.text += " [color=#9a2a20]%s[/color]" % why
 	var p_text: String = "free" if price == 0 else str(price)
@@ -251,14 +273,18 @@ func _hang_out() -> void:
 		Toast.show_text(self, String(r.get("why", "")))
 		return
 	var heart: int = int(r["heart"])
-	var lines: Array[String] = []
-	var heading: String = d.short_name
 	if heart > 0:
-		heading = "Heart %d · %s" % [heart, d.short_name]
-		lines.append("[Heart %d for %s is being written]" % [heart, d.short_name])
+		var scene: Array[Dictionary] = StoryText.heart(id, heart) if Bond.is_heroine(id) else StoryText.unit_chat(id, heart)
+		var written: bool = not scene.is_empty()
+		if not written:
+			scene = [{"who": "", "line": StoryText.NOT_WRITTEN}]
+		var heading: String = ("Heart %d with %s" % [heart, d.short_name]) if Bond.is_heroine(id) else ("A chat with %s" % d.short_name)
+		_player = EveningPlayer.make_scene(d, scene, heading)
+		if written:
+			# counts as seen only once it has played (or been skipped) to the end
+			_player.finished.connect(func() -> void: Bond.heart_seen(profile, id, heart))
 	else:
-		lines = ShortEvenings.lines_for(ShortEvenings.pick_for(id, _rng), d.short_name)
-	_player = EveningPlayer.make(d, lines, heading)
+		_player = EveningPlayer.make(d, ShortEvenings.lines_for(ShortEvenings.pick_for(id, _rng), d.short_name), d.short_name)
 	_player.finished.connect(_after_evening.bind(id, r))
 	add_child(_player)
 	if host != null and host.has_method("refresh"):
@@ -310,8 +336,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		close()
 
 
-## One heroine: her medal, name, what a Hang Out plays, and her bond bar with 5 hearts.
+## One heroine (or other unit): her portrait, name, a line when a Hang Out plays something special, and
+## her bond bar with its number and her hearts (2 steps for a unit who isn't a heroine).
 class HeroineCard extends PeriodButton:
+	const HEART_W: float = 20.0
 	var unit: UnitData
 	var bond: int = 0
 	var seen: int = 0
@@ -324,7 +352,7 @@ class HeroineCard extends PeriodButton:
 
 	func _init() -> void:
 		super._init()
-		custom_minimum_size = Vector2(220, 196)
+		custom_minimum_size = Vector2(220, 208)
 
 	func _ready() -> void:
 		_medal = Portrait.new()
@@ -356,26 +384,30 @@ class HeroineCard extends PeriodButton:
 				draw_circle(Vector2(cx, 59), 60.0 + 10.0 * float(6 - i) / 6.0 + 2.0 * pulse, Color(1.0, 0.45, 0.6, 0.05 + 0.03 * pulse))
 		var ink: Color = Period.INK if not done else Period.INK3
 		Period.text_centered(self, Period.TITLE_FONT, 26, unit.short_name, Vector2(cx, 130), Period.RED_TEXT if lit() else ink)
-		var st_col: Color = Period.INK2
-		if ready_hearts > 0 and not done:
-			st_col = Color("b0304e")
-		Period.text_centered(self, Period.BOLD_FONT, 15, status, Vector2(cx, 152), st_col)
-		# bond bar
-		var bar := Rect2(cx - 80.0, 166.0, 160.0, 8.0)
+		if status != "":
+			var st_col: Color = Period.INK2
+			if ready_hearts > 0 and not done:
+				st_col = Color("b0304e")
+			Period.text_centered(self, Period.BOLD_FONT, Period.CAPTION, status, Vector2(cx, 153), st_col)
+		# bond bar with its number on the right
+		var top: int = Bond.max_bond(unit.id)
+		var steps: int = maxi(1, top / Bond.step(unit.id))
+		var bar := Rect2(cx - 92.0, 168.0, 150.0, 9.0)
 		draw_colored_polygon(Period.round_rect(bar.grow(1.5), 5.0), Color(Period.OAK, 0.8))
 		draw_colored_polygon(Period.round_rect(bar, 4.0), Color(0.2, 0.13, 0.08, 0.5))
-		var f: float = clampf(float(bond) / Bond.HEROINE_MAX, 0.0, 1.0)
+		var f: float = clampf(float(bond) / top, 0.0, 1.0)
 		if f > 0.0:
 			draw_colored_polygon(Period.round_rect(Rect2(bar.position, Vector2(maxf(8.0, bar.size.x * f), bar.size.y)), 4.0), unit.color.lightened(0.1))
-		for k: int in range(1, Bond.HEARTS):
-			var x: float = bar.position.x + bar.size.x * k / Bond.HEARTS
+		for k: int in range(1, steps):
+			var x: float = bar.position.x + bar.size.x * k / steps
 			draw_line(Vector2(x, bar.position.y), Vector2(x, bar.end.y), Color(0, 0, 0, 0.35), 1.0)
+		draw_string(Period.XBOLD_FONT, Vector2(bar.end.x + 8.0, bar.end.y + 3.0), str(bond), HORIZONTAL_ALIGNMENT_LEFT, -1, Period.CAPTION, ink)
 		var pulse2: float = 0.5 + 0.5 * sin(_t * 3.2)
-		for k: int in Bond.HEARTS:
+		for k: int in steps:
 			var st: HeartIcon.State = HeartIcon.State.EMPTY
 			if k < seen:
 				st = HeartIcon.State.FULL
 			elif k < seen + ready_hearts:
 				st = HeartIcon.State.READY
-			var x: float = bar.position.x + bar.size.x * (k + 0.5) / Bond.HEARTS
-			HeartIcon.paint(self, Vector2(x, 186), 11.0, st, pulse2)
+			var x: float = bar.position.x + bar.size.x * (k + 0.5) / steps
+			HeartIcon.paint(self, Vector2(x, 194), HEART_W, st, pulse2)

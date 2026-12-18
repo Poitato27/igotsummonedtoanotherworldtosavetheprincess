@@ -12,9 +12,12 @@ func before_each() -> void:
 	run.skip_first_night()
 	run.gold = 50
 	ShortEvenings.reset("")
+	StoryText.reset("")
 
 
 func after_all() -> void:
+	StoryText.reset(StoryText.SEEN_PATH)
+	StoryText._seen_loaded = false
 	Game.run = null
 	if FileAccess.file_exists("user://test_hangout_profile.json"):
 		DirAccess.remove_absolute("user://test_hangout_profile.json")
@@ -136,6 +139,9 @@ func test_hang_out_plays_the_ready_heart_and_counts_it_seen() -> void:
 	p.hearts_ready[&"isolde"] = 1
 	var r: Dictionary = Bond.hang_out(p, run, &"isolde")
 	assert_eq(int(r["heart"]), 2)
+	assert_eq(Bond.hearts_seen(p, &"isolde"), 1, "not seen until the scene has played")
+	assert_eq(Bond.hearts_ready(p, &"isolde"), 1)
+	Bond.heart_seen(p, &"isolde", 2)
 	assert_eq(Bond.hearts_seen(p, &"isolde"), 2)
 	assert_eq(Bond.hearts_ready(p, &"isolde"), 0)
 	assert_eq(int(r["gained"]), 6)
@@ -146,7 +152,7 @@ func test_hang_out_plays_the_ready_heart_and_counts_it_seen() -> void:
 func test_short_evening_when_no_heart() -> void:
 	var r: Dictionary = Bond.hang_out(p, run, &"maren")
 	assert_eq(int(r["heart"]), 0)
-	assert_eq(Bond.status_text(p, run, &"greta"), "Short evening")
+	assert_eq(Bond.status_text(p, run, &"greta"), "", "a plain short evening says nothing, so the list isn't 8 times the same words")
 
 
 func test_hang_out_bond_can_make_a_heart_ready() -> void:
@@ -231,3 +237,111 @@ func test_run_save_keeps_bond_count_and_hang_outs() -> void:
 	assert_eq(int(back.bond_run.get(&"kes", 0)), 6)
 	assert_true(Bond.done_today(back, &"kes"))
 	assert_eq(Bond.price(p, back), Bond.PRICE_MORE)
+
+
+# ---------------------------------------------------------------- written scenes (data/text/hearts.json ...)
+
+func _open_with_heart_ready(id: StringName) -> Hangout:
+	Game.run = run
+	p.bond[id] = 20
+	p.hearts_ready[id] = 1
+	var saved: Profile = Game.profile
+	Game.profile = p
+	var h: Hangout = Hangout.open(id, self)
+	await wait_process_frames(2)
+	Game.profile = saved
+	h.profile = p
+	return h
+
+
+func test_heart_counts_seen_only_when_its_scene_ends() -> void:
+	StoryText.set_data(StoryText.HEARTS, {"hearts": {"isolde": {"1": [{"who": "isolde", "line": "Bread again?"}, {"who": "you", "line": "Always."}]}}})
+	assert_eq(Bond.status_text(p, run, &"isolde"), "")
+	p.hearts_ready[&"isolde"] = 1
+	assert_eq(Bond.status_text(p, run, &"isolde"), "Heart 1 ready")
+	var h: Hangout = await _open_with_heart_ready(&"isolde")
+	h.selected = &"isolde"
+	h.call("_hang_out")
+	var pl: EveningPlayer = h.get("_player")
+	assert_not_null(pl)
+	assert_eq(pl.lines, ["Bread again?", "Always."] as Array[String])
+	assert_eq(pl.speakers[1], "You")
+	assert_eq(Bond.hearts_seen(p, &"isolde"), 0, "quitting during the scene would keep it ready")
+	pl.skip()
+	assert_eq(Bond.hearts_seen(p, &"isolde"), 1)
+	assert_eq(Bond.hearts_ready(p, &"isolde"), 0)
+	h.close()
+	await wait_process_frames(2)
+	Game.run = null
+
+
+func test_unwritten_heart_says_so_and_stays_ready() -> void:
+	StoryText.set_data(StoryText.HEARTS, null)
+	var h: Hangout = await _open_with_heart_ready(&"maren")
+	assert_eq(Bond.status_text(p, run, &"maren"), "Heart 1 coming soon", "you see it before you pay")
+	h.selected = &"maren"
+	h.call("_hang_out")
+	var pl: EveningPlayer = h.get("_player")
+	assert_eq(pl.lines, [StoryText.NOT_WRITTEN] as Array[String])
+	assert_false(pl.lines[0].begins_with("["), "no bracket note in a build")
+	pl.skip()
+	assert_eq(Bond.hearts_seen(p, &"maren"), 0)
+	assert_eq(Bond.next_heart(p, &"maren"), 1, "the heart waits for its story")
+	h.close()
+	await wait_process_frames(2)
+	Game.run = null
+
+
+func test_other_units_get_their_chats_only_when_written() -> void:
+	p.bond[&"tobin"] = 10
+	assert_eq(Bond.next_chat(p, &"tobin"), 0, "no unit_chats.json: nothing to play")
+	StoryText.set_data(StoryText.UNIT_CHATS, {"tobin": {"1": [{"who": "tobin", "line": "Good fight."}], "2": []}})
+	assert_true(StoryText.has_unit_chats())
+	assert_eq(Bond.next_chat(p, &"tobin"), 1)
+	assert_eq(Bond.status_text(p, run, &"tobin"), "Chat ready")
+	var r: Dictionary = Bond.hang_out(p, run, &"tobin")
+	assert_eq(int(r["heart"]), 1)
+	Bond.heart_seen(p, &"tobin", 1)
+	p.bond[&"tobin"] = 20
+	assert_eq(Bond.next_chat(p, &"tobin"), 0, "step 2 isn't written")
+
+
+func test_hang_out_list_shows_owned_units_when_chats_exist() -> void:
+	Game.run = run
+	run.bench[0] = OwnedUnit.new(Game.content.unit_by_id(&"tobin"), 1, 0)
+	var h: Hangout = Hangout.open(&"", self)
+	await wait_process_frames(2)
+	assert_false((h.get("_cards") as Dictionary).has(&"tobin"), "hidden with no chats written")
+	h.close()
+	await wait_process_frames(2)
+	StoryText.set_data(StoryText.UNIT_CHATS, {"tobin": {"1": [{"who": "tobin", "line": "Hi."}]}})
+	h = Hangout.open(&"", self)
+	await wait_process_frames(2)
+	assert_true((h.get("_cards") as Dictionary).has(&"tobin"))
+	h.close()
+	await wait_process_frames(2)
+	Game.run = null
+
+
+func test_story_text_lines_and_speakers() -> void:
+	var l: Array[Dictionary] = StoryText.lines_from([{"who": "kes", "line": "Hi."}, "Night falls.", {"who": "you"}])
+	assert_eq(l.size(), 2, "an entry with no line is dropped")
+	assert_eq(StoryText.speaker_name("kes"), "Kes")
+	assert_eq(StoryText.speaker_name(""), "")
+	assert_eq(StoryText.speaker_name("you"), "You")
+	StoryText.set_data(StoryText.RUN_END, {"kes": {"won": "Woods now.", "lost": "Next time."}})
+	assert_eq(StoryText.run_end_line(&"kes", true), "Woods now.")
+	assert_eq(StoryText.run_end_line(&"kes", false), "Next time.")
+	assert_eq(StoryText.run_end_line(&"maren", true), "")
+	var rng := RandomNumberGenerator.new()
+	assert_true(StoryText.dawn_line([&"kes"] as Array[StringName], "", rng).is_empty(), "no file: no dawn line")
+	StoryText.set_data(StoryText.DAWN, {"kes": {"breached": ["The wall has a hole."], "any": ["Morning."]}})
+	assert_eq(StoryText.dawn_line([&"kes"] as Array[StringName], "breached", rng)["line"], "The wall has a hole.")
+	assert_eq(StoryText.dawn_line([&"kes"] as Array[StringName], "clean", rng)["line"], "Morning.")
+	assert_true(StoryText.dawn_line([&"maren"] as Array[StringName], "", rng).is_empty())
+
+
+func test_seen_marks_persist_in_memory() -> void:
+	assert_false(StoryText.seen("arrival"))
+	StoryText.mark_seen("arrival")
+	assert_true(StoryText.seen("arrival"))
