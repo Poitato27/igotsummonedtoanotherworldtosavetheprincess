@@ -38,6 +38,8 @@ var pip_kinds: Array[StringName] = []:
 const DISC_C := Vector2(76, 70)
 const DISC_R: float = 60.0
 const PIP_W: float = 34.0
+## x of the first pip shield (the day screen tests and hover use it).
+const PIP_X0: float = 76.0 + 60.0 + 22.0
 const BAND_Y0: float = 36.0
 
 

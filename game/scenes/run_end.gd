@@ -93,7 +93,7 @@ static func renown_rows(run: RunState) -> Array:
 		out.append(["Winning the run", "", 30])
 		sub += 30
 	if total != sub:
-		out.append(["Level %d" % run.difficulty, "+%d%%" % (RunState.LEVEL_RENOWN_PCT * run.difficulty), total - sub])
+		out.append(["Level %d" % run.difficulty, "+%d%%" % (RunState.econ().renown_level_pct * run.difficulty), total - sub])
 	return out
 
 

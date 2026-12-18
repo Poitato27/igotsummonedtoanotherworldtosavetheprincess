@@ -34,7 +34,7 @@ const DEFAULTS: Dictionary = {
 	"colorblind_rings": false,
 	"reduced_motion": false,
 	## After a fight: false = the result waits for a press (GDD default), true = it goes on by itself.
-	"auto_continue": false,
+	"auto_continue": true,
 	"adult_content": false,
 }
 

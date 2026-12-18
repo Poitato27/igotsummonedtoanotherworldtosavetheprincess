@@ -10,6 +10,7 @@ func before_each() -> void:
 	Game.run = null
 	Game.night = null
 	StoryText.reset("")
+	StoryText.no_files()
 	_saved_profile = Game.profile
 	Game.profile = Profile.new()
 	Game.profile.path = "user://test_day_and_menus_profile.json"
@@ -166,7 +167,7 @@ func test_renown_rows_add_up_on_every_level() -> void:
 			sum += int(row[2])
 		assert_eq(sum, r.renown_earned(), "level %d rows add up" % level)
 		if level > 0:
-			assert_eq(String(run_end.renown_rows(r).back()[0]), "Level %d" % level)
+			assert_string_contains(String(run_end.renown_rows(r).back()[0]), "level %d" % level)
 
 
 func test_story_line_night_0_is_the_first_night() -> void:

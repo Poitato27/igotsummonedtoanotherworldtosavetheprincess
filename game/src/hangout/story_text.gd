@@ -102,7 +102,7 @@ static func has_heart(id: StringName, n: int) -> bool:
 static func arrival() -> Array[Dictionary]:
 	var d: Variant = data(ARRIVAL)
 	if d is Dictionary:
-		d = (d as Dictionary).get("lines", [])
+		d = (d as Dictionary).get("beats", (d as Dictionary).get("lines", []))
 	return lines_from(d)
 
 
@@ -140,12 +140,17 @@ static func dawn_line(ids: Array[StringName], mood: String, rng: RandomNumberGen
 		if e is Array:
 			pool = e
 		elif e is Dictionary:
-			var m: Variant = (e as Dictionary).get(mood, [])
-			if m is Array and not (m as Array).is_empty() and mood != "":
-				pool = m
-			else:
-				var any: Variant = (e as Dictionary).get("any", [])
-				pool = any if any is Array else []
+			# The writer's keys: breached, heavy_loss, clean, plain (first match wins); "big_loss" and "any" are
+			# older names for heavy_loss and plain.
+			var keys: Array[String] = [mood]
+			if mood == "big_loss":
+				keys.append("heavy_loss")
+			keys.append_array(["plain", "any"])
+			for k: String in keys:
+				var m: Variant = (e as Dictionary).get(k, [])
+				if k != "" and m is Array and not (m as Array).is_empty():
+					pool = m
+					break
 		for l: Variant in pool:
 			if l is String and String(l) != "":
 				options.append({"who": String(id), "line": String(l)})
@@ -173,7 +178,10 @@ static func _chats_root() -> Dictionary:
 static func unit_chat(id: StringName, n: int) -> Array[Dictionary]:
 	var u: Variant = _chats_root().get(String(id), {})
 	if u is Dictionary:
-		return lines_from((u as Dictionary).get(str(n), []))
+		var c: Variant = (u as Dictionary).get(str(n), [])
+		if c is String:
+			c = [c]   # the writer's chats are one narrated line each
+		return lines_from(c)
 	if u is Array and n >= 1 and n <= (u as Array).size():
 		return lines_from((u as Array)[n - 1])
 	return []
@@ -212,3 +220,9 @@ static func reset(path: String = "") -> void:
 	seen_path = path
 	_seen_loaded = true
 	_cache.clear()
+
+
+## Tests: act as if the writer had written none of the optional files.
+static func no_files() -> void:
+	for f: String in [HEARTS, ARRIVAL, RUN_END, UNIT_CHATS, DAWN]:
+		_cache[f] = null

@@ -13,6 +13,7 @@ func before_each() -> void:
 	run.gold = 50
 	ShortEvenings.reset("")
 	StoryText.reset("")
+	StoryText.no_files()
 
 
 func after_all() -> void:

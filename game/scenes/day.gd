@@ -344,12 +344,16 @@ func _refresh_dawn_line() -> void:
 		var o: OwnedUnit = run.board[h]
 		if o != null and Bond.is_heroine(o.data.id) and not ids.has(o.data.id):
 			ids.append(o.data.id)
-	var mood: String = ""
-	match ViewGrade.damage_for(run.castle_health, run.castle_max):
-		ViewGrade.Damage.BREACHED:
-			mood = "breached"
-		ViewGrade.Damage.STRONG:
-			mood = "clean" if run.castle_health >= run.castle_max else ""
+	# The writer's moods, first match wins: breached (castle low), heavy_loss (10+ lost last night),
+	# clean (no fight lost last night), else plain.
+	var mood: String = "plain"
+	var last: Dictionary = run.night_log[-1] if not run.night_log.is_empty() else {}
+	if ViewGrade.damage_for(run.castle_health, run.castle_max) == ViewGrade.Damage.BREACHED:
+		mood = "breached"
+	elif int(last.get("castle_start", 0)) - int(last.get("castle_end", 0)) >= 10:
+		mood = "heavy_loss"
+	elif not last.is_empty() and int(last.get("losses", 0)) == 0:
+		mood = "clean"
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(run.night) ^ hash(run.run_seed)
 	var l: Dictionary = StoryText.dawn_line(ids, mood, rng)

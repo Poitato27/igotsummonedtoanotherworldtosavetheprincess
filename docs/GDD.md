@@ -895,7 +895,7 @@ game's words in plain English), Settings and Quit.
 
 **Settings:** text size (normal or large), how long text stays up, fight speed (x1, x2 or x4), hold times (or
 press twice instead), color-blind rings (yours get a shape as well as a color, in blue and orange), reduced
-motion, after a fight (wait for a press, the default, or go on by itself), music, voice and sound volume,
+motion, after a fight (go on by itself, the default, or wait for a press), music, voice and sound volume,
 fullscreen and resolution, and the adult content toggle. Settings are saved and come back the next time you
 play. A setting that can't work yet (music volume before there is music, the adult toggle without its pack)
 is hidden, never shown as a fake. Subtitles are always on.

@@ -504,6 +504,8 @@ func _do_skip() -> void:
 ## Results go on by themselves unless the "auto-continue results" setting is off (GDD section 5).
 static func auto_continue_on() -> bool:
 	var s: Variant = Game.get("settings")
+	if s is Settings:
+		return (s as Settings).auto_continue()
 	if s is Dictionary:
 		return bool((s as Dictionary).get("auto_continue", true))
 	if s is Object:
@@ -610,8 +612,8 @@ func _show_result(fight_no: int, n_fights: int, res: Dictionary, boss: UnitData 
 	if final_stand:
 		b.title = "Final stand"
 		b.sub = "You lost to %s." % (boss.full_name if boss != null else "Lord Malgrave")
-		b.why = "The castle still stands, so you get one last fight against him, and %d more gold to get ready." % NightState.GOLD_FINAL_STAND
-		b.gold += NightState.GOLD_FINAL_STAND
+		b.why = "The castle still stands, so you get one last fight against him, and %d more gold to get ready." % RunState.econ().gold_final_stand
+		b.gold += RunState.econ().gold_final_stand
 	else:
 		b.title = "Victory" if won else "Defeat"
 		b.sub = ("You won fight %d of %d." if won else "You lost fight %d of %d.") % [fight_no, n_fights]
@@ -699,6 +701,7 @@ func _maybe_boss_card() -> void:
 	_boss_card.rule = BossLines.rule(boss)
 	_boss_card.answer = BossLines.answer(boss)
 	_boss_card.quote = BossLines.malgrave(boss, night.final_stand, night.run.run_seed)
+	_boss_card.speaker = BossLines.speaker(boss, night.final_stand)
 	_boss_card.closed.connect(func() -> void:
 		_boss_card = null
 		layer.queue_free()

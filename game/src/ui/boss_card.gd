@@ -12,6 +12,8 @@ var boss_name: String = ""
 var rule: String = ""
 var answer: String = ""
 var quote: String = ""
+## Who says the quote ("Lord Malgrave", or the boss's own name).
+var speaker: String = "Lord Malgrave"
 var button_text: String = "Get ready"
 
 var close_button: WaxSeal
@@ -51,7 +53,7 @@ func _ready() -> void:
 		l.name = String(t[4])
 		v.add_child(l)
 	if quote != "":
-		var q := Period.label("Lord Malgrave: “%s”" % quote, Period.BODY, Period.RED_TEXT, Period.ITALIC_FONT)
+		var q := Period.label("%s: “%s”" % [speaker, quote], Period.BODY, Period.RED_TEXT, Period.ITALIC_FONT)
 		q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		q.custom_minimum_size = Vector2(520, 0)

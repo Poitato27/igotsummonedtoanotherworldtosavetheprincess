@@ -7,6 +7,8 @@ var _saved: Dictionary = {}
 
 
 func before_each() -> void:
+	StoryText.reset("")
+	StoryText.no_files()
 	_saved = Game.profile.to_dict()
 	Game.profile.castle_level = 1
 	Game.profile.runs_won = 0

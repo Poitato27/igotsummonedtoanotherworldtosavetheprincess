@@ -103,8 +103,29 @@ static func loss(boss: UnitData) -> String:
 	return pick("bosses", String(boss.id), "loss") if boss != null else ""
 
 
-## What Lord Malgrave says before this boss fight (or before the Final stand).
+## Who speaks the boss card's quote: the boss itself when the writer's file has its intro, else Malgrave.
+static func speaker(boss: UnitData, final_stand: bool) -> String:
+	if boss == null:
+		return ""
+	var key: String = "final_stand" if final_stand else "intro"
+	var id: String = "malgrave" if final_stand else String(boss.id)
+	if _text(_lookup(_file(), "bosses", id, key), 0) != "":
+		return "Lord Malgrave" if id == "malgrave" else boss.short_name
+	return "Lord Malgrave"
+
+
+## The boss's own line from the writer's file (bosses.<id>.intro / half / final_stand / defeat / victory), or "".
+static func said(id: String, key: String) -> String:
+	return _text(_lookup(_file(), "bosses", id, key), 0)
+
+
+## The quote on the boss card: the boss's own intro (or Malgrave's Final stand line) from the writer's
+## file; without it, what Lord Malgrave says before this boss fight.
 static func malgrave(boss: UnitData, final_stand: bool, n: int = 0) -> String:
+	if boss != null:
+		var own: String = said("malgrave" if final_stand else String(boss.id), "final_stand" if final_stand else "intro")
+		if own != "":
+			return own
 	if final_stand:
 		return pick("malgrave", "final_stand", "", n)
 	return pick("malgrave", String(boss.id), "", n) if boss != null else ""
