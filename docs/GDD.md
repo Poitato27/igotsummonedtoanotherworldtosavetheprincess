@@ -22,7 +22,7 @@ Tactics: buy units, put them on the board, and build the team that beats tonight
 with you all run.** You start small, with cheap 1- and 2-cost soldiers, and grow one garrison over ten nights.
 
 **Every day**, you stand on the wall at dawn and plan. You spend gold inside your castle's buildings: a boost
-for a hard night, a run-long upgrade, or saving up to Raise the Keep so stronger units come to your castle.
+for a hard night, a run-long upgrade, or saving up to upgrade the Keep so stronger units come to your castle.
 You can also spend the evening with one of the eight women who fight for you.
 
 **Between runs**, you spend Renown to upgrade your buildings forever. The castle grows from a bare keep into a
@@ -49,7 +49,7 @@ buildings, Renown or difficulty.
 1. **Choices, not reflexes.** The fun is in gold, placement and traits. Fights play themselves.
 2. **One army per run.** Units, stars and places carry over from night to night. Nothing is refunded at night
    end.
-3. **One purse.** Gold buys units, rerolls, Raise the Keep and building buys. Every gold spent is gold not
+3. **One purse.** Gold buys units, rerolls, Keep upgrades and building buys. Every gold spent is gold not
    spent somewhere else.
 4. **See it coming.** The run map shows every night's kind from the start. The Watchtower shows more. Hard
    nights are something you plan for, never a surprise that ends your run.
@@ -84,8 +84,8 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **trait** | A group units belong to, like Knight or Royal Guard. More on the board gives a bigger bonus. |
 | **gold** | The only money during a run. |
 | **castle health** | Your life. Lost fights take it down. |
-| **Raise the Keep** | A gold buy during a run that opens the next unit cost in the shop (3, then 4, then 5). |
-| **Keep tier** | How far you've raised the Keep this run (1 to 4). Resets every run. |
+| **Upgrade Keep** | A gold buy during a run that opens the next unit cost in the shop (3, then 4, then 5). |
+| **Keep tier** | How far you've upgraded the Keep this run (1 to 4). Resets every run. |
 | **building** | A permanent part of your castle. Each sells buys. |
 | **night buy** | A buy that lasts tonight only, then rests for some nights. |
 | **run buy** | A buy that lasts the rest of the run. It costs more each time you buy it. |
@@ -98,7 +98,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **heart** | A step on a heroine's bond bar (5 hearts). Each heart opens a scene. |
 | **Hang Out** | Spending an evening with one unit in the Great Hall. |
 
-The between-run upgrade is always "castle level", and the in-run gold buy is always "Raise the Keep". They
+The between-run upgrade is always "castle level", and the in-run gold buy is always "Upgrade Keep". They
 never share a name, so players can't mix them up.
 
 ---
@@ -148,12 +148,12 @@ Gold is the only money in a run. It never carries over to the next run, and it n
 | Selling a unit | everything you paid for it |
 
 A run brings in about 400 gold, 35-44 a night. A good player spends about 55% of it on units, about 20% on
-Raise the Keep and 25-30% on building buys. Units stay the main thing you buy. The purse always shows what
+Upgrade Keep and 25-30% on building buys. Units stay the main thing you buy. The purse always shows what
 you'll get after the next fight: "Win +6 · Lose +5".
 
-### Raise the Keep
+### Upgrade Keep
 
-Every run starts at **Keep tier 1**: the shop only sells 1- and 2-cost units. At the Keep you can **Raise the
+Every run starts at **Keep tier 1**: the shop only sells 1- and 2-cost units. At the Keep you can buy **Upgrade
 Keep**, a run buy that opens the next cost for the rest of the run.
 
 | Keep tier | Opens | Price |
@@ -163,9 +163,9 @@ Keep**, a run buy that opens the next cost for the rest of the run.
 | 3 | 4-cost units | 25 gold |
 | 4 | 5-cost units | 40 gold |
 
-You can raise it in the day or during prep between fights. A good player opens 3-costs around night 2,
+You can upgrade it in the day or during prep between fights. A good player opens 3-costs around night 2,
 4-costs around night 4 and 5-costs around night 7. Saving up for the Keep or spending on a boost for
-a hard night is the main gold choice of a run. Five of the eight heroines cost 3 or more, so raising the Keep
+a hard night is the main gold choice of a run. Five of the eight heroines cost 3 or more, so upgrading the Keep
 is also how you bring them into your army.
 
 ### Castle health
@@ -223,7 +223,7 @@ Prep has no timer. You get a **free new shop before every fight**. Then you buy,
 - **Combine:** three copies of a unit become one 2-star unit, and three 2-stars become a 3-star. This works on
   the bench and the board. You can always buy the copy that finishes a combine, even with a full bench.
 - **Team size:** only that many units fight. Extra units wait on the bench.
-- **Raise the Keep** has a button in prep too, so you don't have to wait for the day.
+- **Upgrade Keep** has a button in prep too, so you don't have to wait for the day.
 
 **Stars:** health ×1 / ×1.8 / ×3.24, attack and ability power ×1 / ×1.5 / ×2.25.
 
@@ -404,7 +404,7 @@ look is in section 9.
 ### Buildings
 
 Every building is **permanent**. Its level 1 is free when it opens, and higher levels cost Renown between
-runs. During a run, gold is spent only on units, on Raise the Keep and on buys inside your buildings. There's
+runs. During a run, gold is spent only on units, on Keep upgrades and on buys inside your buildings. There's
 no limit on how many buys you make in a day; gold is the limit.
 
 There are two kinds of buy:
@@ -414,7 +414,7 @@ There are two kinds of buy:
 - **Run buys** (a banner icon) last the rest of the run. Each one costs more the next time you buy it, and
   the next price is on the tag.
 
-**Stacking:** on the same night, your 3rd, 4th and 5th power buy cost +5, +10 and +15 gold more. Raise the
+**Stacking:** on the same night, your 3rd, 4th and 5th power buy cost +5, +10 and +15 gold more. Upgrade
 Keep, Spy, Trader and Loan don't count as power buys. You can still go all in on a boss, but it costs you.
 
 **Camp orders:** Feast, Drill and Shield wall are three versions of one order. You can give one Camp order a
@@ -425,7 +425,7 @@ which to pick.
 
 | Building | Opens | Always does | Buy | Kind | Price (gold) | Rest or limit |
 |---|---|---|---|---|---|---|
-| **Keep** | start | Raise the Keep (section 4). Castle level 3: Hire shows 4 units. | **Hire:** pick 1 of 3 units from the costs you've opened (one is always a copy of a unit you own); it joins your bench now | run | unit cost + 4, then +2 each hire | 1 a night |
+| **Keep** | start | Upgrade Keep (section 4). Castle level 3: Hire shows 4 units. | **Hire:** pick 1 of 3 units from the costs you've opened (one is always a copy of a unit you own); it joins your bench now | run | unit cost + 4, then +2 each hire | 1 a night |
 | **Barracks** | build tutorial | A free guard joins your bench at the start of each night: L1 a random 1-cost, L2 a copy of a unit you own (1-2 cost), L3 pick 1 of 3. From night 5 on, or with a full bench, the L1 guard gives 2 gold instead. | **Muster:** units of one trait show up 50% more often in the shop | run | 8 / 12 / 16 | 3 a run |
 | **Bank** | build tutorial | | **Savings:** +2 gold at the start of each night | run | 10 / 15 / 20 | 1 / 2 / 3 by level |
 | | | | **Interest:** +1 gold for every 10 you hold at the start of each night (up to +3) | run | 10 | once |
@@ -660,7 +660,7 @@ UI rules that hold for any look:
   1280 × 800. Names and flavor text can be 16 px.
 - Every price shows as a number with a coin icon. Every action that costs something shows its result before
   you press it ("23 → 21 gold", "Knight 3 → 4").
-- Buttons are one to three words, verb first: "Start night", "Raise the Keep", "Hang out".
+- Buttons are one to three words, verb first: "Start night", "Upgrade Keep", "Hang out".
 
 ### Sound and voice
 
@@ -765,7 +765,7 @@ Each test runs headless with the bots, on fresh seeds. A test that fails changes
 | Full castle | good bot, Normal, every building at level 3 | 70-80% run wins |
 | Hardest | good bot, difficulty 5, full castle | 15-25% run wins |
 | Simple bot | simple bot, Normal, castle level 1 | 15-30% run wins |
-| Gold split | good bot, full castle | units about 55%, Raise the Keep about 20%, building buys 25-35% of run gold |
+| Gold split | good bot, full castle | units about 55%, Upgrade Keep about 20%, building buys 25-35% of run gold |
 | No solved opening | greedy (Bank first) vs good bot | within 5 points of each other |
 | Fight wins | good bot, no buys | about 70% of normal fights, 50% of elites, 37% of bosses |
 | Boss nights | good bot, two night buys on the final boss | about 55% boss wins |
@@ -787,7 +787,7 @@ An ordered list. Each step is done when its check passes. There are no dates.
 | Step | What | Done when |
 |---|---|---|
 | 1 | **Data and fight sim.** The 20 units and 7 traits from `reference/balance/` as `.tres` files; the headless fight sim; replay hashes in CI. | The sim gives the same fight results as the old balance data on 100 stored fights, and CI checks the hashes. |
-| 2 | **One night, grey boxes.** Board, bench, shop, combine, sell, reroll, lock, team size, Raise the Keep, 5 fights with generated waves, fight result. Controller and mouse. | You can play night 1 to the end with a controller only. |
+| 2 | **One night, grey boxes.** Board, bench, shop, combine, sell, reroll, lock, team size, Upgrade Keep, 5 fights with generated waves, fight result. Controller and mouse. | You can play night 1 to the end with a controller only. |
 | 3 | **The whole run.** 10 nights, enemy types, night modifiers, elites, bosses, castle health, a plain day screen with the 11 buildings and their buys, run end, Renown, saving. | The bots play 2,000 runs and the base game test (section 13) passes. |
 | 4 | **The castle.** Castle grounds screen, castle levels, building levels with Renown, difficulty levels, Story mode. | Every balance test in section 13 passes. |
 | 5 | **Look slice.** The painted board, 3 painted units with poses and one spell, the dawn-on-the-wall screen, the castle grounds from the kit, the picked UI look. | Jorn signs off on screenshots of prep, fight and day. |
