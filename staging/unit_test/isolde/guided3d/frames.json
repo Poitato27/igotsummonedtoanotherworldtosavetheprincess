@@ -58,6 +58,20 @@
     ],
     "flip": false,
     "from": "front_hurt_flati2i85_s2.png"
+   },
+   "swing": {
+    "img": "front_swing.png",
+    "normal": "front_swing_n.png",
+    "hand": [
+     272,
+     242
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_swing_flati2i85_s2.png"
    }
   },
   "back": {
@@ -116,6 +130,20 @@
     ],
     "flip": false,
     "from": "back_hurt_flati2i85_s1.png"
+   },
+   "swing": {
+    "img": "back_swing.png",
+    "normal": "back_swing_n.png",
+    "hand": [
+     264,
+     210
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_swing_flati2i85_s2.png"
    }
   }
  }
