@@ -134,7 +134,7 @@ func test_need_gold_says_how_much() -> void:
 
 
 func test_why_line_in_the_first_heroines_voice() -> void:
-	StoryText.set_data(WhyLine.VOICES, {"voices": {"maren": {"win": "Good.", "loss": "Bad."}}})
+	WhyLine.set_voices({"voices": {"maren": {"win": "Good.", "loss": "Bad."}}})
 	var run := _run(1)
 	assert_eq(WhyLine.voiced(run, "Clean win.", true), "Clean win.", "no heroine on the board: plain")
 	var tobin: UnitData = FightKit.content().unit_by_id(&"tobin")
@@ -144,8 +144,8 @@ func test_why_line_in_the_first_heroines_voice() -> void:
 	assert_eq(WhyLine.first_heroine(run), &"maren")
 	var t: String = WhyLine.voiced(run, "Clean win.", true)
 	assert_eq(t, "Maren: \"Clean win. Good.\"")
-	StoryText.clear_cache()
-	var real: Variant = StoryText.data(WhyLine.VOICES)
+	WhyLine.reset_voices()
+	var real: Variant = WhyLine.voices()
 	assert_true(real is Dictionary and (real as Dictionary).has("voices"), "the writer's file loads")
 
 

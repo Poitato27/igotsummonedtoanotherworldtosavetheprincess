@@ -5,6 +5,31 @@ class_name WhyLine
 extends RefCounted
 
 const VOICES := "why_voices.json"
+const VOICES_PATH := "res://data/text/why_voices.json"
+
+## The parsed why_voices.json (null when it's missing). Read here, not through StoryText, so the night rules
+## never depend on the Game autoload (headless tools load them before it exists).
+static var _voices: Variant = null
+static var _loaded: bool = false
+
+
+static func voices() -> Variant:
+	if not _loaded:
+		_loaded = true
+		_voices = null
+		if FileAccess.file_exists(VOICES_PATH):
+			_voices = JSON.parse_string(FileAccess.get_file_as_string(VOICES_PATH))
+	return _voices
+
+
+## Tests: use this instead of the file (null = no file). reset_voices() reads the file again.
+static func set_voices(d: Variant) -> void:
+	_voices = d
+	_loaded = true
+
+
+static func reset_voices() -> void:
+	_loaded = false
 
 
 static func make(ns: NightState, r: FightResult) -> String:
@@ -18,7 +43,7 @@ static func voiced(run: RunState, line: String, won: bool) -> String:
 	var id: StringName = first_heroine(run)
 	if id == &"":
 		return line
-	var d: Variant = StoryText.data(VOICES)
+	var d: Variant = voices()
 	if not (d is Dictionary) or not ((d as Dictionary).get("voices") is Dictionary):
 		return line
 	var v: Variant = ((d as Dictionary)["voices"] as Dictionary).get(String(id), null)

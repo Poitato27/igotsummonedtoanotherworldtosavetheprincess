@@ -9,6 +9,9 @@ extends RefCounted
 enum Style { SIMPLE, GOOD, GREEDY }
 
 const KEEP_NIGHTS: Array[int] = [2, 4, 7]
+## Bond's numbers (src/hangout/bond.gd), kept here so the bots never load the Game autoload's scripts.
+const BOND_PER_WIN: int = 1
+const BOND_RUN_CAP: int = 40
 
 
 static func value(o: OwnedUnit) -> int:
@@ -82,7 +85,7 @@ static func play(content: ContentSet, run_seed: int, opts: Dictionary = {}) -> D
 				if r.won():
 					st["night1"][0] += 1
 			if r.won() and on_board and night > 0:
-				st["heroine_bond"] = mini(Bond.RUN_CAP, int(st["heroine_bond"]) + Bond.FIGHT_WIN)
+				st["heroine_bond"] = mini(BOND_RUN_CAP, int(st["heroine_bond"]) + BOND_PER_WIN)
 	st.merge({"won": run.won(), "night": run.night, "castle": run.castle_health, "fights_won": run.fights_won,
 			"fights": fights, "over": run.is_over(), "bought": run.bought.duplicate()})
 	return st

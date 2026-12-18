@@ -224,5 +224,6 @@ static func reset(path: String = "") -> void:
 
 ## Tests: act as if the writer had written none of the optional files.
 static func no_files() -> void:
-	for f: String in [HEARTS, ARRIVAL, RUN_END, UNIT_CHATS, DAWN, WhyLine.VOICES]:
+	WhyLine.set_voices(null)
+	for f: String in [HEARTS, ARRIVAL, RUN_END, UNIT_CHATS, DAWN]:
 		_cache[f] = null
