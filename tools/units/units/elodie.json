@@ -1,0 +1,355 @@
+{
+ "_about": "Elodie Marsh, Royal Physician. Healer: blue healing light from the right hand, left hand free.",
+ "look": "Elodie, a grown woman of twenty-six with short wavy blonde hair and a calm kind smile, wearing a long blue physician coat with silver buttons over a white dress, a brown belt with a leather satchel, and brown boots",
+ "back_look": "the back of her head with short wavy blonde hair, the back of a long blue coat over a white dress, a brown belt",
+ "colors": {
+  "skin": [
+   0.93,
+   0.78,
+   0.68
+  ],
+  "trim": [
+   0.85,
+   0.65,
+   0.25
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.86,
+   0.88,
+   0.92
+  ],
+  "book": [
+   0.38,
+   0.12,
+   0.1
+  ],
+  "bow": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "flame": [
+   1.0,
+   0.55,
+   0.12
+  ],
+  "hair": [
+   0.88,
+   0.75,
+   0.45
+  ],
+  "robe": [
+   0.15,
+   0.32,
+   0.62
+  ],
+  "under": [
+   0.92,
+   0.9,
+   0.85
+  ],
+  "boots": [
+   0.35,
+   0.22,
+   0.13
+  ]
+ },
+ "outfit": "robe",
+ "hair": "short",
+ "helmet": false,
+ "props": {},
+ "spell_hand": "hand_r",
+ "poses": {
+  "idle": {
+   "LeftUpperArm": [
+    [
+     "Y",
+     -12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     14
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -40
+    ]
+   ]
+  },
+  "charge": {
+   "Spine": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -6
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -12
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     150
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "Y",
+     15
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "mid": {
+   "Head": [
+    [
+     "X",
+     -6.0
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     -9.0
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "Y",
+     7.5
+    ],
+    [
+     "X",
+     -2.5
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     7.5
+    ]
+   ],
+   "Spine": [
+    [
+     "X",
+     2.0
+    ],
+    [
+     "Z",
+     -9.0
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     1.0
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     79.0
+    ],
+    [
+     "X",
+     -52.5
+    ]
+   ]
+  },
+  "release": {
+   "Spine": [
+    [
+     "X",
+     12
+    ],
+    [
+     "Z",
+     -18
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     8
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -95
+    ],
+    [
+     "Y",
+     8
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     15
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     -18
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -40
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "charge",
+   "mid",
+   "release"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.0
+}
