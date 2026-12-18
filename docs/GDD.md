@@ -525,13 +525,14 @@ There are three kinds of buy:
 - **Run buys** (banner icon) last for the rest of the run. They get more expensive each time you buy them, and
   the tag always shows the next price.
 - **One-off buys** (no icon) give you something right away that then is simply yours: a unit (Hire, Train
-  recruit), castle health (Repair) or an evening (Hang Out). They have their own rule for how often you can buy.
+  recruit, Pick a guard), castle health (Repair) or an evening (Hang Out, Dinner). They have their own rule for
+  how often you can buy.
 
 **Buying a lot in one day costs extra.** The buys that make your army stronger in fights are **power buys**:
 Drill, Feast, Shield wall, Boiling oil, Holy water, Battle plan, Champion, Banner, Blessing and Train recruit.
 On the same day, your 3rd power buy costs 5 gold more, your 4th costs 10 more and your 5th costs 15 more. Every
-other buy (Upgrade Keep, Hire, Muster, Savings, Interest, Loan, Repair, Archer's shot, Open the gate, Trader,
-Hang Out) is never a power buy and never costs extra. You can still go all in
+other buy (Upgrade Keep, Hire, Pick a guard, Muster, Savings, Interest, Loan, Repair, Archer's shot, Open the
+gate, Trader, Hang Out, Dinner) is never a power buy and never costs extra. You can still go all in
 on a boss night, but you'll pay for it.
 
 **Camp orders:** Feast, Drill and Shield wall are three versions of the same order, so you can only give one of
