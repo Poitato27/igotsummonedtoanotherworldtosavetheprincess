@@ -190,7 +190,7 @@ func _build_footer() -> void:
 		_start.font_size = 26
 		_start.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 		_start.position = Vector2(28, -170)
-		_start.pressed.connect(func() -> void: Game.goto(Game.NEW_RUN))
+		_start.pressed.connect(func() -> void: Game.ask_new_run(self))
 		add_child(_start)
 		var title := IronButton.new()
 		title.text = "Title"
@@ -247,6 +247,8 @@ func _select(id: StringName) -> void:
 
 
 func _input(e: InputEvent) -> void:
+	if Game.top_overlay() != null:   # a Hang Out or a yes / no box is open over the grounds
+		return
 	var dir: int = 0
 	if e.is_action_pressed("ui_left"):
 		dir = -1
@@ -417,9 +419,9 @@ func _day_panel(b: BuildingData) -> void:
 		_body.add_child(row)
 	if b.id == &"great_hall":
 		var hang := BuyLine.new()
-		hang.title = "Hang out"
+		hang.title = "Hang Out"
 		hang.kind = &""
-		hang.effect = "Spend the evening with a heroine or any unit you own."
+		hang.effect = "Spend the evening with one of the heroines."
 		hang.price = Bond.price(Bond.profile(), run)
 		hang.pressed.connect(_hang_out)
 		_body.add_child(hang)
@@ -587,7 +589,7 @@ func _meta_panel(b: BuildingData) -> void:
 	for bd: BuyData in b.buys:
 		sells.append(bd.display_name)
 	if b.id == &"great_hall":
-		sells.insert(0, "Hang out")
+		sells.insert(0, "Hang Out")
 	if not sells.is_empty():
 		var rt := RichTextLabel.new()
 		rt.bbcode_enabled = true

@@ -46,7 +46,7 @@ func _ready() -> void:
 	_ribbon = Ribbon.new()
 	_ribbon.font_size = 30
 	_ribbon.width = 270.0
-	_ribbon.custom_minimum_size = Vector2(0, 50)
+	_ribbon.custom_minimum_size = Vector2(0, 62)
 	v.add_child(_ribbon)
 	_body = VBoxContainer.new()
 	_body.add_theme_constant_override("separation", 8)
@@ -71,10 +71,52 @@ func show_empty() -> void:
 	_portrait.set_unit_blank()
 	_ribbon.text = "Your team"
 	_ribbon.blue = true
-	var l := Period.label("Point at a unit on the board, the bench or in the shop to see her sheet here.", 17, Period.INK2, Period.ITALIC_FONT)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 12)   # the ribbon's tails hang below its box
+	_body.add_child(gap)
+	var l := Period.label("Point at a unit on the board, the bench or in the shop to see her sheet here.", Period.SMALL, Period.INK2, Period.ITALIC_FONT)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_body.add_child(l)
+	var game: Node = get_node_or_null("/root/Game") if is_inside_tree() else null
+	_next_fight(game.get("night") as NightState if game != null else null)
+
+
+## The empty sheet in prep: what the next fight brings and what losing it costs the castle.
+func _next_fight(ns: NightState) -> void:
+	if ns == null or ns.run == null or ns.is_over():
+		return
+	var wave: Array[UnitPlacement] = ns.ghost_wave()
+	if wave.is_empty():
+		return
+	_body.add_child(HSeparator.new())
+	var h := Period.title_label("Next fight", Period.BODY, Period.RED_TEXT)
+	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_body.add_child(h)
+	var et: EnemyTypeData = ns.run.enemy_type_for(ns.run.night)
+	var foe: String = et.display_name if et != null else "Enemies"
+	var count: String = "%d enemies" % wave.size()
+	if ns.is_boss_fight():
+		var boss: UnitData = ns.run.boss_for(ns.run.night)
+		count = "%s and %d more" % [boss.short_name, wave.size() - 1] if boss != null else count
+	elif ns.is_elite_fight():
+		count += ", one of them elite"
+	_body.add_child(_rich("[b]%s:[/b] %s." % [foe, count]))
+	if et != null and et.rule_text != "":
+		_body.add_child(_rich(et.rule_text, Period.INK2))
+	_body.add_child(_rich("If you lose, your castle takes up to [b]%d damage[/b]." % ns.at_stake()))
+
+
+func _rich(text: String, col: Color = Period.INK) -> RichTextLabel:
+	var t := RichTextLabel.new()
+	t.bbcode_enabled = true
+	t.fit_content = true
+	t.scroll_active = false
+	t.add_theme_font_size_override("normal_font_size", Period.SMALL)
+	t.add_theme_font_size_override("bold_font_size", Period.SMALL)
+	t.add_theme_color_override("default_color", col)
+	t.text = text
+	return t
 
 
 ## unit: OwnedUnit, CombatUnit or UnitData. board_traits: NightState.active_traits() (may be empty).
@@ -107,10 +149,10 @@ func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 10)
-	row.add_child(Period.label("★".repeat(star) + "☆".repeat(maxi(0, 3 - star)), 18, Color("b08a3a"), Period.BOLD_FONT))
+	row.add_child(Period.label("★".repeat(star) + "☆".repeat(maxi(0, 3 - star)), Period.SMALL, Color("8a6a2a"), Period.BOLD_FONT))
 	if not d.is_enemy:
-		row.add_child(PriceTag.make(d.cost, 16))
-	row.add_child(Period.label(Period.role_name(d.role), 16, Period.INK2, Period.BOLD_FONT))
+		row.add_child(PriceTag.make(d.cost, Period.SMALL))
+	row.add_child(Period.label(Period.role_name(d.role), Period.SMALL, Period.INK2, Period.BOLD_FONT))
 	_body.add_child(row)
 	# trait chips
 	var chips := HFlowContainer.new()
@@ -120,7 +162,7 @@ func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
 		var chip := HBoxContainer.new()
 		chip.add_theme_constant_override("separation", 3)
 		chip.add_child(TraitBadge.make(t, false, true))
-		chip.add_child(Period.label(t.display_name, 15, Period.INK, Period.XBOLD_FONT))
+		chip.add_child(Period.label(t.display_name, Period.SMALL, Period.INK, Period.XBOLD_FONT))
 		chips.add_child(chip)
 	_body.add_child(chips)
 	# stats
@@ -137,17 +179,17 @@ func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
 	# ability
 	if d.ability != null:
 		_body.add_child(HSeparator.new())
-		_body.add_child(Period.title_label(d.ability.display_name, 22, Period.INK))
-		var at := Period.label(d.ability.text, 16, Period.INK)
+		_body.add_child(Period.title_label(d.ability.display_name, Period.BODY, Period.INK))
+		var at := Period.label(d.ability.text, Period.SMALL, Period.INK)
 		at.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_body.add_child(at)
 		if config != null:
 			var mana: int = config.base_mana_max[clampi(d.cost, 1, 5) - 1]
-			_body.add_child(Period.label("Needs %d mana" % mana, 14, Period.BLUE, Period.XBOLD_FONT))
+			_body.add_child(Period.label("Needs %d mana" % mana, Period.SMALL, Period.BLUE, Period.XBOLD_FONT))
 	# her traits on your board
 	if not board_traits.is_empty() and not d.traits.is_empty():
 		_body.add_child(HSeparator.new())
-		var h := Period.title_label("Her traits on your board", 19, Period.RED_TEXT)
+		var h := Period.title_label("Her traits on your board", Period.BODY, Period.RED_TEXT)
 		h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_body.add_child(h)
 		for t: TraitData in d.traits:
@@ -168,8 +210,9 @@ func _trait_bar(t: TraitData, count: int, next: int) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	row.add_child(TraitBadge.make(t, count == 0, true))
-	var n := Period.label(t.display_name, 15, Period.INK, Period.XBOLD_FONT)
-	n.custom_minimum_size.x = 80
+	var n := Period.label(t.display_name, Period.SMALL, Period.INK, Period.XBOLD_FONT)
+	n.custom_minimum_size.x = 96
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(n)
 	var bar := _Pips.new()
 	bar.filled = count
@@ -177,7 +220,7 @@ func _trait_bar(t: TraitData, count: int, next: int) -> Control:
 	bar.color = t.color
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(bar)
-	row.add_child(Period.label("%d/%d" % [count, next], 14, Period.INK2, Period.BOLD_FONT))
+	row.add_child(Period.label("%d/%d" % [count, next], Period.SMALL, Period.INK2, Period.BOLD_FONT))
 	return row
 
 
@@ -192,16 +235,16 @@ func show_tally(sim: CombatSim) -> void:
 		_ribbon.blue = false
 		var tabs := HBoxContainer.new()
 		tabs.alignment = BoxContainer.ALIGNMENT_CENTER
-		tabs.add_theme_constant_override("separation", 6)
+		tabs.add_theme_constant_override("separation", 2)
 		var names: Array[String] = ["Dealt", "Taken", "Healed"]
 		for i: int in names.size():
 			var b := IronButton.new()
 			b.text = names[i]
-			b.font_size = 15
+			b.font_size = Period.CAPTION
 			b.toggle_mode = true
 			b.focus_mode = Control.FOCUS_NONE
 			b.button_pressed = i == tally_mode
-			b.custom_minimum_size = Vector2(84, 34)
+			b.custom_minimum_size = Vector2(80, 36)
 			b.pressed.connect(_set_tally_mode.bind(i))
 			tabs.add_child(b)
 			_tabs.append(b)
@@ -210,7 +253,7 @@ func show_tally(sim: CombatSim) -> void:
 		_tally_rows.add_theme_constant_override("separation", 6)
 		_body.add_child(_tally_rows)
 		_body.add_child(HSeparator.new())
-		_tally_foot = Period.label("", 16, Period.INK2)
+		_tally_foot = Period.label("", Period.SMALL, Period.INK2)
 		_tally_foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_body.add_child(_tally_foot)
 	_fill_tally(sim)
@@ -263,8 +306,8 @@ func _fill_tally(sim: CombatSim) -> void:
 
 class _TallyRow extends HBoxContainer:
 	var pic := Portrait.new()
-	var nm := Period.label("", 17, Period.INK, Period.XBOLD_FONT)
-	var num := Period.label("", 16, Period.INK, Period.XBOLD_FONT)
+	var nm := Period.label("", Period.SMALL, Period.INK, Period.XBOLD_FONT)
+	var num := Period.label("", Period.SMALL, Period.INK, Period.XBOLD_FONT)
 	var bar := _Pips.new()
 
 	func _init() -> void:

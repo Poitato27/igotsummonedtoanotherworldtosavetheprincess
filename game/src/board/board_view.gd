@@ -13,10 +13,20 @@ const BG := Color(0.118, 0.114, 0.118)
 const BOARD_TEX: Texture2D = preload("res://art/board/board.jpg")
 const DESIGN_SIZE := Vector2(1600, 900)
 const DEFAULT_MARGINS := Vector4(300, 0, 360, 190)   # left, top, right, bottom at 1600x900
+## Seconds the sell button (sell_unit: pad Y, keys S / Delete) must be held on a unit to sell it.
+const SELL_HOLD: float = 0.5
+## Hits on one unit this close together (real seconds) add into one number.
+const MERGE_WINDOW: float = 0.3
+## Damage this big or more shows as a bigger orange number.
+const BIG_HIT: int = 150
+## How far apart side by side numbers go when there is no room to stack them up.
+const NUMBER_SIDE_STEP: float = 110.0
 
 signal unit_hovered(unit: Variant)   # OwnedUnit, or CombatUnit during fights, or null
 signal move_requested(from_zone: int, from_index: int, to_zone: int, to_index: int)
 signal sell_requested(zone: int, index: int)
+## A pad Y pressed on a unit and let go before the sell hold filled: Y's tap job (lock the shop).
+signal sell_tapped
 signal fight_finished(result: FightResult)
 
 enum Mode { EMPTY, PREP, FIGHT }
@@ -25,6 +35,8 @@ enum Mode { EMPTY, PREP, FIGHT }
 var input_enabled: bool = true
 var mode: Mode = Mode.EMPTY
 var speed: float = 1.0
+## Height of the top HUD bar (at 1600x900; scaled with the view). Damage numbers stay below it.
+var top_reserved: float = 70.0
 
 var stage: Node2D          # everything in board-painting pixels
 var units_layer: Node2D
@@ -44,6 +56,9 @@ var _cursor_on: bool = false
 var _cursor_zone: int = ZONE_BOARD
 var _cursor_index: int = Hex.index(Vector2i(3, 5))
 var _held_key: String = ""
+# Hold to sell
+var _sell_key: String = ""
+var _sell_t: float = 0.0
 # Fight
 var _sim: CombatSim
 var _fight_units: Array[BoardUnit] = []
@@ -148,6 +163,9 @@ func show_prep(board: Dictionary, bench: Array, ghosts: Array[UnitPlacement]) ->
 	_stop_fight()
 	mode = Mode.PREP
 	var hover_src: Variant = _hover.source if _hover != null else null
+	var sell_key: String = _sell_key
+	var sell_t: float = _sell_t
+	var sell_src: Variant = _prep_units[sell_key].source if _prep_units.has(sell_key) else null
 	_clear_units()
 	for hex: Variant in board:
 		var ou: Object = board[hex] as Object
@@ -171,6 +189,10 @@ func show_prep(board: Dictionary, bench: Array, ghosts: Array[UnitPlacement]) ->
 			if bu.source == hover_src:
 				_hover = bu
 				bu.hovered = true
+	# A sell hold carries on if the same unit is still in the same place.
+	if sell_src != null and _prep_units.has(sell_key) and _prep_units[sell_key].source == sell_src:
+		_sell_key = sell_key
+		_sell_t = sell_t
 	cursor.queue_redraw()
 
 
@@ -185,6 +207,7 @@ func _add_prep(key: String, ou: Object, at: Vector2) -> void:
 
 
 func _clear_units() -> void:
+	_cancel_sell()
 	_drag = null
 	_drag_key = ""
 	_held_key = ""
@@ -344,14 +367,23 @@ func _drop(p: Vector2) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled or not is_visible_in_tree() or mode != Mode.PREP:
 		return
-	if _is_sell_key(event):
-		var key: String = _held_key
-		if key == "" and _hover != null:
-			key = _key_of(_hover)
-		if key != "" and not key.begins_with("g"):
-			_release_held()
-			sell_requested.emit(_key_zone(key), _key_index(key))
+	if event.is_action("sell_unit"):
+		# Hold to sell (GDD section 10: hold Y / hold S). A tap does nothing, so a pad Y meant
+		# for the shop lock never sells by accident; with no unit to sell, Y goes on to the lock.
+		if event.is_pressed() and not event.is_echo():
+			var key: String = _sell_target()
+			if key != "":
+				_sell_key = key
+				_sell_t = 0.0
+				get_viewport().set_input_as_handled()
+		elif event.is_pressed():
+			if _sell_key != "":
+				get_viewport().set_input_as_handled()
+		elif _sell_key != "":
+			_cancel_sell()
 			get_viewport().set_input_as_handled()
+			if event is InputEventJoypadButton:
+				sell_tapped.emit()
 		return
 	var dir := Vector2i.ZERO
 	if event.is_action_pressed("ui_left", true):
@@ -378,12 +410,39 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func _is_sell_key(event: InputEvent) -> bool:
-	var k := event as InputEventKey
-	if k != null and k.pressed and not k.echo:
-		return k.keycode == KEY_S or k.keycode == KEY_DELETE
-	var j := event as InputEventJoypadButton
-	return j != null and j.pressed and j.button_index == JOY_BUTTON_X
+## Key of the unit the sell button would sell: the one held on the cursor, else the one pointed at.
+func _sell_target() -> String:
+	var key: String = _held_key
+	if key == "" and _hover != null:
+		key = _key_of(_hover)
+	if key == "" or key.begins_with("g"):
+		return ""
+	return key
+
+
+func _update_sell(delta: float) -> void:
+	if _sell_key == "":
+		return
+	var bu: BoardUnit = _prep_units.get(_sell_key)
+	if bu == null or not input_enabled or mode != Mode.PREP or _sell_target() != _sell_key:
+		_cancel_sell()
+		return
+	_sell_t += delta
+	bu.sell_fill = clampf(_sell_t / SELL_HOLD, 0.0, 1.0)
+	if _sell_t >= SELL_HOLD:
+		var key: String = _sell_key
+		_cancel_sell()
+		_release_held()
+		sell_requested.emit(_key_zone(key), _key_index(key))
+
+
+func _cancel_sell() -> void:
+	if _sell_key != "":
+		var bu: BoardUnit = _prep_units.get(_sell_key)
+		if bu != null and is_instance_valid(bu):
+			bu.sell_fill = 0.0
+	_sell_key = ""
+	_sell_t = 0.0
 
 
 func _key_of(bu: BoardUnit) -> String:
@@ -523,15 +582,28 @@ func play_fight(sim: CombatSim) -> void:
 	_tick_acc = 0.0
 	_end_wait = -1.0
 	_finished = false
-	for u: CombatUnit in sim.units:
+	_add_new_fight_units(false)
+	_sync_bars()
+	cursor.queue_redraw()
+
+
+## Makes a BoardUnit for every sim unit that has none yet: all of them at the start, and any the
+## sim adds mid-fight (Malgrave's guards) as they come.
+func _add_new_fight_units(arrive: bool) -> void:
+	if _sim == null:
+		return
+	for i: int in range(_fight_units.size(), _sim.units.size()):
+		var u: CombatUnit = _sim.units[i]
 		var bu := BoardUnit.new()
-		bu.position = BoardGeometry.hex_center(u.start_hex)
+		var hex: int = u.hex if u.hex != Hex.INVALID else u.start_hex
+		bu.position = BoardGeometry.hex_center(hex)
 		units_layer.add_child(bu)
 		bu.setup(u, u.data, u.star, u.side == CombatUnit.Team.ENEMY)
 		bu.show_mana = u.max_mana > 0
 		_fight_units.append(bu)
-	_sync_bars()
-	cursor.queue_redraw()
+		if arrive:
+			bu.flash(1.0)
+			_anim_burst(i, UnitArt.ring_color(u.data, bu.enemy).lightened(0.3), 0.6)
 
 
 ## Runs the rest of the fight at once (skip button) and finishes.
@@ -540,6 +612,7 @@ func skip_fight() -> void:
 		return
 	while not _sim.is_over():
 		_sim.step()
+	_add_new_fight_units(false)
 	_ev = _sim.events.size()
 	for i: int in _fight_units.size():
 		var u: CombatUnit = _sim.units[i]
@@ -562,6 +635,8 @@ func _stop_fight() -> void:
 
 
 func _process(delta: float) -> void:
+	if mode == Mode.PREP:
+		_update_sell(delta)
 	if mode != Mode.FIGHT or _sim == null or _finished:
 		return
 	if not _sim.is_over():
@@ -571,6 +646,7 @@ func _process(delta: float) -> void:
 			_sim.step()
 			_tick_acc -= 1.0
 			n += 1
+		_add_new_fight_units(true)
 		_consume_events()
 		_sync_bars()
 		if _sim.is_over():
@@ -590,6 +666,7 @@ func _finish() -> void:
 
 
 func _sync_bars() -> void:
+	_add_new_fight_units(true)
 	for i: int in _fight_units.size():
 		var u: CombatUnit = _sim.units[i]
 		var bu: BoardUnit = _fight_units[i]
@@ -620,7 +697,7 @@ func _consume_events() -> void:
 			CombatSim.Ev.DAMAGE:
 				_anim_damage(a, b)
 			CombatSim.Ev.HEAL:
-				_anim_number(a, "+%d" % b, Color(0.45, 0.95, 0.4), 28)
+				_anim_number(a, &"heal", b)
 			CombatSim.Ev.CAST:
 				_anim_cast(a, b)
 			CombatSim.Ev.SHIELD:
@@ -694,29 +771,94 @@ func _anim_damage(id: int, amount: int) -> void:
 	if bu._pose_left <= 0.0:
 		bu.set_pose(bu.frames.hurt, _dur(0.15))
 	if amount <= 0:
-		_anim_number(id, "Blocked", Color(0.78, 0.88, 1.0), 24)   # all soaked by a shield
+		_anim_number(id, &"blocked", 0)   # all soaked by a shield
 		return
-	var big: bool = amount >= 150
-	_anim_number(id, str(amount), Color(1.0, 0.72, 0.25) if big else Color(1, 1, 1), 46 if big else 36)
+	_anim_number(id, &"damage", amount)
 
 
-func _anim_number(id: int, text: String, col: Color, size_px: int) -> void:
+## A number over a unit. Hits of the same kind on one unit within MERGE_WINDOW add into one
+## number that pops a little bigger each time; other numbers stack above the live ones (no wrap,
+## spacing at least the text height), start above the bar and stars, and stay below the top HUD.
+func _anim_number(id: int, kind: StringName, amount: int) -> void:
 	var bu: BoardUnit = _fu(id)
 	if bu == null:
 		return
-	var ft := FloatText.new()
-	ft.text = text
-	ft.color = col
-	ft.size = size_px
-	ft.life = _dur(0.9) if speed > 1.0 else 0.9
-	# Numbers on the same unit close together stack upward instead of overlapping.
 	var now: float = Time.get_ticks_msec() / 1000.0
-	if now - bu.last_number_at > 0.25:
-		bu.number_stack = 0
-	bu.last_number_at = now
-	ft.position = bu.position + Vector2(randf_range(-14, 14), bu.head_y() - 22.0 - 26.0 * bu.number_stack)
-	bu.number_stack = (bu.number_stack + 1) % 3
+	var live: Array[FloatText] = []
+	for n: FloatText in bu.numbers:
+		if is_instance_valid(n) and not n.is_queued_for_deletion():
+			live.append(n)
+	bu.numbers = live
+	var same: FloatText
+	for n: FloatText in live:
+		if n.kind == kind:
+			same = n   # the newest of this kind
+	if same != null and now - same.last_hit_at <= MERGE_WINDOW:
+		_merge_number(same, amount, now)
+		return
+	var ft := FloatText.new()
+	ft.kind = kind
+	ft.value = amount
+	ft.last_hit_at = now
+	_style_number(ft)
+	ft.life = _dur(0.9) if speed > 1.0 else 0.9
+	var limit: float = _number_top_limit()
+	var h: float = ft.max_height()
+	# Home: just above the stars over the health bar, but never so high the text gets under the
+	# top HUD (the back rows' bars sit right under it).
+	var home: float = maxf(bu.position.y + bu.head_y() - 8.0 * bu.depth - 2.0 * 5.5 * bu.depth - 6.0, limit + h)
+	var x: float = bu.position.x
+	var y: float = home
+	for n: FloatText in live:
+		if absf(n.position.x - x) < 1.0:
+			y = minf(y, n.position.y - n.max_height() - 4.0)
+	if y - h < limit:
+		# No room above: add into the number of this kind already up, or put it beside the stack.
+		if same != null:
+			_merge_number(same, amount, now)
+			return
+		y = home
+		for dx: float in [-NUMBER_SIDE_STEP, NUMBER_SIDE_STEP, -2.0 * NUMBER_SIDE_STEP, 2.0 * NUMBER_SIDE_STEP]:
+			var used: bool = false
+			for n: FloatText in live:
+				used = used or absf(n.position.x - (bu.position.x + dx)) < 1.0
+			if not used:
+				x = bu.position.x + dx
+				break
+	# Rise only as far as the room under the top HUD allows.
+	ft.rise = clampf(y - h - limit, 0.0, ft.rise)
+	ft.position = Vector2(x, y)
 	fx_layer.add_child(ft)
+	bu.numbers.append(ft)
+
+
+func _merge_number(ft: FloatText, amount: int, now: float) -> void:
+	ft.value += amount
+	_style_number(ft)
+	ft.bump(ft.text, now)
+
+
+func _style_number(ft: FloatText) -> void:
+	match ft.kind:
+		&"blocked":
+			ft.text = "Blocked"
+			ft.color = Color(0.86, 0.88, 0.92)
+			ft.size = 26
+		&"heal":
+			ft.text = "+%d" % ft.value
+			ft.color = Color(0.45, 0.95, 0.4)
+			ft.size = 30
+		_:
+			ft.text = str(ft.value)
+			var big: bool = ft.value >= BIG_HIT
+			ft.color = Color(1.0, 0.72, 0.25) if big else Color(1, 1, 1)
+			ft.size = 46 if big else 36
+
+
+## The highest a number's top may go, in board-painting (stage) pixels: just under the top HUD bar.
+func _number_top_limit() -> float:
+	var k: float = size.y / DESIGN_SIZE.y if size.y > 0.0 else 1.0
+	return (top_reserved * k + 6.0 - stage.position.y) / maxf(stage.scale.y, 0.01)
 
 
 func _anim_cast(id: int, _target: int) -> void:

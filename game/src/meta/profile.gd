@@ -20,6 +20,8 @@ var hearts_seen: Dictionary = {}
 var hearts_ready: Dictionary = {}
 var runs_won: int = 0
 var runs_played: int = 0
+## The highest night any run reached (10 for a won run). "Reach night 4 once" opens castle level 2.
+var best_night: int = 0
 var tutorial_done: bool = false
 ## Highest difficulty level opened by wins (GDD section 6): 0 = none yet. A win on Normal opens 1, a win on
 ## level N opens N + 1. Levels 2 and up also need castle level 4 (difficulty_is_open()).
@@ -58,6 +60,7 @@ func building_level(id: StringName) -> int:
 func add_run(r: RunState) -> void:
 	renown += r.renown_earned()
 	runs_played += 1
+	best_night = maxi(best_night, RunState.NIGHTS if r.won() else r.night)
 	if r.won():
 		runs_won += 1
 		if r.difficulty >= RunState.NORMAL:
@@ -100,6 +103,7 @@ func to_dict() -> Dictionary:
 		"hearts_ready": _out(hearts_ready),
 		"runs_won": runs_won,
 		"runs_played": runs_played,
+		"best_night": best_night,
 		"tutorial_done": tutorial_done,
 		"difficulty_open": difficulty_open,
 	}
@@ -116,6 +120,7 @@ func from_dict(d: Dictionary) -> void:
 	hearts_ready = _in(d.get("hearts_ready", {}))
 	runs_won = int(d.get("runs_won", 0))
 	runs_played = int(d.get("runs_played", 0))
+	best_night = clampi(int(d.get("best_night", 0)), 0, RunState.NIGHTS)
 	tutorial_done = bool(d.get("tutorial_done", false))
 	difficulty_open = clampi(int(d.get("difficulty_open", 0)), 0, RunState.MAX_DIFFICULTY)
 

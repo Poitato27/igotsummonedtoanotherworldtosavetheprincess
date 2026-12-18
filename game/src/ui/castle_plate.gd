@@ -31,7 +31,7 @@ func _ready() -> void:
 func _resize() -> void:
 	var w: float = 250.0
 	if gold >= 0:
-		w += 90.0 + Period.BOLD_FONT.get_string_size(gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 20.0
+		w += 90.0 + Period.BOLD_FONT.get_string_size(gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL).x + 20.0
 	custom_minimum_size = Vector2(w, 64)
 	queue_redraw()
 
@@ -52,7 +52,7 @@ func _draw() -> void:
 	var hs: String = str(health)
 	draw_string(Period.XBOLD_FONT, Vector2(x, kc.y + 2), hs, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
 	var hw: float = Period.XBOLD_FONT.get_string_size(hs, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
-	draw_string(Period.BODY_FONT, Vector2(x + hw + 4, kc.y + 1), "/ %d castle" % health_max, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("cdb894"))
+	draw_string(Period.BODY_FONT, Vector2(x + hw + 4, kc.y + 1), "/ %d castle" % health_max, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Color("cdb894"))
 	var bar := Rect2(x, kc.y + 9, 150, 9)
 	draw_rect(bar.grow(2), Color("120a05"))
 	draw_rect(bar, Color("1a0d08"))
@@ -65,7 +65,7 @@ func _draw() -> void:
 	Coin.paint(self, Vector2(gx + 26, kc.y), 11.0, "", false)
 	draw_string(Period.XBOLD_FONT, Vector2(gx + 42, kc.y + 9), str(gold), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Period.GOLD)
 	var gw: float = Period.XBOLD_FONT.get_string_size(str(gold), HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
-	draw_string(Period.BOLD_FONT, Vector2(gx + 50 + gw, kc.y + 6), gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Period.CREAM2)
+	draw_string(Period.BOLD_FONT, Vector2(gx + 50 + gw, kc.y + 6), gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.CREAM2)
 
 
 func _tower(c: Vector2) -> void:

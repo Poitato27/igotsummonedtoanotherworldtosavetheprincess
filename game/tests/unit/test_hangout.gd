@@ -218,6 +218,11 @@ func test_bond_line_on_the_result_banner() -> void:
 	assert_not_null(c)
 	assert_eq(c.get_child_count(), 2, "the bond line and one heart line")
 	c.free()
+	var only_units: Control = BondLine.make({&"tobin": {"gained": 1, "hearts": 0}})
+	assert_null(only_units, "bond for units who aren't heroines isn't shown")
+	var mixed: Control = BondLine.make({&"kes": {"gained": 1, "hearts": 0}, &"tobin": {"gained": 1, "hearts": 0}})
+	assert_eq((mixed.get_child(0) as Label).text, "+%d bond: Kes" % Bond.FIGHT_WIN, "only heroines are named")
+	mixed.free()
 
 
 func test_run_save_keeps_bond_count_and_hang_outs() -> void:

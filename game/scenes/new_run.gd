@@ -16,7 +16,7 @@ const TITLES := {
 	&"kes": "Wildfire Scout", &"astrid": "Winter Duchess",
 }
 ## Used until the writer's file is on main.
-const FALLBACK_INTRO := "Your advisor gives you a tip before every night, and you can hang out with her from the wall. She doesn't need to be in your army, so pick whoever you like."
+const FALLBACK_INTRO := "Your advisor gives you a tip before every night, and you can Hang Out with her from the wall. She doesn't need to be in your army, so pick whoever you like."
 const FALLBACK_LINES := {
 	&"isolde": "Stern and dutiful. She holds the front line and expects you to hold it too.",
 	&"maren": "A sharp-tongued bookworm with fire spells and a pile of old books.",

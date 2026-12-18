@@ -21,7 +21,7 @@ extends Control
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
-	custom_minimum_size = Vector2(maxf(radius * 2.0 + 12.0, Period.XBOLD_FONT.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 8.0), radius * 2.0 + (30.0 if caption != "" else 8.0))
+	custom_minimum_size = Vector2(maxf(radius * 2.0 + 12.0, Period.XBOLD_FONT.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.CAPTION).x + 8.0), radius * 2.0 + (30.0 if caption != "" else 8.0))
 
 
 func _draw() -> void:
@@ -36,4 +36,4 @@ func _draw() -> void:
 	Period.text_centered(self, Period.XBOLD_FONT, int(radius * 0.95), glyph, c, Color("fbf3e0"), Color(0, 0, 0, 0.5))
 	if caption != "":
 		var col: Color = Period.INK if dark_caption else Period.CREAM
-		Period.text_centered(self, Period.XBOLD_FONT, 15, caption, Vector2(c.x, c.y + radius + 14.0), col, Color(0, 0, 0, 0.0) if dark_caption else Color(0, 0, 0, 0.85))
+		Period.text_centered(self, Period.XBOLD_FONT, Period.CAPTION, caption, Vector2(c.x, c.y + radius + 14.0), col, Color(0, 0, 0, 0.0) if dark_caption else Color(0, 0, 0, 0.85))

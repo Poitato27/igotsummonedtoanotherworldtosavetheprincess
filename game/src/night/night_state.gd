@@ -361,6 +361,7 @@ func finish_fight(r: FightResult) -> Dictionary:
 			run._finish(false)
 	if run.is_over():
 		_over = true
+		return_shop()
 		res["night_over"] = true
 		res["run_over"] = true
 	elif res["final_stand"]:
@@ -376,6 +377,14 @@ func finish_fight(r: FightResult) -> Dictionary:
 	changed.emit()
 	run.changed.emit()
 	return res
+
+
+## The shop's unbought cards go back to the shared pool (when the night or the run ends).
+func return_shop() -> void:
+	for i: int in shop.size():
+		if shop[i] != null:
+			run.pool.give(shop[i])
+			shop[i] = null
 
 
 func _next_prep() -> void:

@@ -46,6 +46,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = Period.theme()   # a CanvasLayer cuts the theme off from the screen under it
+	add_to_group(&"focus_overlay")   # closing the pause menu gives focus back here (Game.close_pause)
 	run = Game.run if Game.run != null and not Game.run.is_over() else null
 	profile = Bond.profile()
 	_rng.randomize()
@@ -74,7 +75,7 @@ func _build() -> void:
 	var p := PeriodPanel.new()
 	p.shape = PeriodPanel.Shape.ARCH
 	p.arch_height = 70.0
-	p.title = "Hang out tonight"
+	p.title = "Hang Out"
 	p.ribbon_blue = true
 	p.pad = Vector4(60, 0, 60, 26)
 	p.custom_minimum_size = Vector2(1080, 0)
@@ -223,7 +224,7 @@ func refresh() -> void:
 	if why != "" and run != null and not Bond.done_today(run, selected):
 		_info.text += " [color=#9a2a20]%s[/color]" % why
 	var p_text: String = "free" if price == 0 else str(price)
-	_seal.text = "Hang out\n%s" % p_text
+	_seal.text = "Hang Out\n%s" % p_text
 	_seal.disabled = run == null
 
 
@@ -282,6 +283,7 @@ func _after_evening(id: StringName, r: Dictionary) -> void:
 func close() -> void:
 	if is_queued_for_deletion():
 		return
+	remove_from_group(&"focus_overlay")
 	var layer: Node = get_parent()
 	if layer is CanvasLayer:
 		layer.queue_free()

@@ -23,6 +23,9 @@ var _result_next: WaxSeal
 var _result_layer: CanvasLayer
 var _sim: CombatSim
 var _fighting: bool = false
+## While a result box is up, the top bar (banner, pips, chips, castle plate) keeps showing the fight that
+## was just played, even when that fight ended the night. It moves on after Next fight / End the night.
+var _hold_top: bool = false
 var _last: Dictionary = {}
 var _bond_ids: Array[StringName] = []
 
@@ -64,6 +67,7 @@ func _make_board() -> void:
 	board.unit_hovered.connect(_on_hover)
 	board.move_requested.connect(func(fz: int, fi: int, tz: int, ti: int) -> void: night.move(fz as NightState.Zone, fi, tz as NightState.Zone, ti))
 	board.sell_requested.connect(_on_sell)
+	board.sell_tapped.connect(func() -> void: night.toggle_lock())
 	board.fight_finished.connect(_on_fight_finished)
 
 
@@ -162,34 +166,8 @@ func _build_shelf() -> void:
 
 func refresh() -> void:
 	var run: RunState = night.run
-	_banner.number = run.night
-	var n_fights: int = night.fights()
-	var pips: Array[NightBanner.Pip] = []
-	for f: int in range(1, n_fights + 1):
-		if f < night.fight:
-			pips.append(NightBanner.Pip.DONE)
-		elif f == night.fight:
-			pips.append(NightBanner.Pip.NOW)
-		else:
-			pips.append(NightBanner.Pip.ELITE if f == n_fights else NightBanner.Pip.FUTURE)
-	_banner.pips = pips
-	if run.night == 0:
-		_banner.line = "First night · fight %d of %d" % [mini(night.fight, n_fights), n_fights]
-	else:
-		_banner.line = "Fight %d of 5 · %s night" % [mini(night.fight, 5), String(run.night_kind(run.night))]
-	_plate.health = run.castle_health
-	_plate.health_max = run.castle_max
-	_plate.gold = run.gold
-	if night.has_method("gold_if_win") and night.has_method("gold_if_lose"):
-		_plate.gold_line = "win +%d · lose +%d" % [int(night.call("gold_if_win")), int(night.call("gold_if_lose"))]
-	else:
-		_plate.gold_line = "lose: up to %d castle" % night.at_stake()
-	if _chips.get_child_count() == 0:
-		var et: EnemyTypeData = run.enemy_type_for(run.night)
-		if et != null:
-			_chips.add_child(_chip(et.display_name, et.color if et.color != Color.WHITE else Period.RED, et.rule_text))
-		for m: NightModifierData in run.modifiers_for(run.night):
-			_chips.add_child(_chip(m.display_name, Period.BLUE, m.rule_text))
+	if not _hold_top:
+		_refresh_top()
 	_gold.value = str(run.gold)
 	_reroll.price = night.reroll_price()
 	_reroll.disabled = _fighting
@@ -208,6 +186,38 @@ func refresh() -> void:
 		board.show_prep(run.board, run.bench, night.ghost_wave())
 		_start.disabled = night.on_board_count() == 0
 		_start.text = "Start\nfight"
+
+
+## Banner, pips, castle plate and chips.
+func _refresh_top() -> void:
+	var run: RunState = night.run
+	_banner.number = run.night
+	var n_fights: int = night.fights()
+	var pips: Array[NightBanner.Pip] = []
+	for f: int in range(1, n_fights + 1):
+		if f < night.fight:
+			pips.append(NightBanner.Pip.DONE)
+		elif f == night.fight:
+			pips.append(NightBanner.Pip.NOW)
+		else:
+			pips.append(NightBanner.Pip.ELITE if f == n_fights else NightBanner.Pip.FUTURE)
+	_banner.pips = pips
+	if run.night == 0:
+		_banner.line = "Night 0, fight %d of %d" % [mini(night.fight, n_fights), n_fights]
+	else:
+		var kind: StringName = run.night_kind(run.night)
+		_banner.line = ("Fight %d of 5 on the final night" % mini(night.fight, 5)) if kind == &"final" \
+				else "Fight %d of 5 on a %s night" % [mini(night.fight, 5), String(kind)]
+	_plate.health = run.castle_health
+	_plate.health_max = run.castle_max
+	_plate.gold = run.gold
+	_plate.gold_line = "Win +%d, lose +%d" % [night.gold_if_win(), night.gold_if_lose()]
+	if _chips.get_child_count() == 0:
+		var et: EnemyTypeData = run.enemy_type_for(run.night)
+		if et != null:
+			_chips.add_child(_chip(et.display_name, et.color if et.color != Color.WHITE else Period.RED, et.rule_text))
+		for m: NightModifierData in run.modifiers_for(run.night):
+			_chips.add_child(_chip(m.display_name, Period.BLUE, m.rule_text))
 
 
 func _chip(name: String, col: Color, rule: String) -> RoundChip:
@@ -348,18 +358,19 @@ func _on_fight_finished(r: FightResult) -> void:
 		return
 	_sheet.show_tally(_sim)
 	var fight_no: int = night.fight
+	var n_fights: int = night.fights()   # read before the night ends (night 0 has 3)
+	_hold_top = true
 	_last = night.finish_fight(r)
 	_fighting = false
 	_speed.visible = false
 	if bool(_last.get("won", false)):
-		Game.fights_won += 1
 		_last["bond"] = Bond.fight_won(Bond.profile(), night.run, _bond_ids)
-	_show_result(fight_no, _last)
+	_show_result(fight_no, n_fights, _last)
 	refresh()
 	_start.disabled = true
 
 
-func _show_result(fight_no: int, res: Dictionary) -> void:
+func _show_result(fight_no: int, n_fights: int, res: Dictionary) -> void:
 	var won: bool = bool(res.get("won", false))
 	_result = Control.new()
 	_result.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -380,7 +391,7 @@ func _show_result(fight_no: int, res: Dictionary) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	p.add_child(v)
-	var sub := Period.label("Fight %d of %d %s" % [fight_no, night.fights(), "won" if won else "lost"], 19, Period.INK3)
+	var sub := Period.label("Fight %d of %d %s" % [fight_no, n_fights, "won" if won else "lost"], Period.SMALL, Period.INK2)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(sub)
 	var discs := HBoxContainer.new()
@@ -470,6 +481,7 @@ func _next() -> void:
 		_result_layer.queue_free()
 		_result = null
 		_result_next = null
+	_hold_top = false
 	if night.is_over() or night.run.is_over():
 		Game.end_night()
 		return
