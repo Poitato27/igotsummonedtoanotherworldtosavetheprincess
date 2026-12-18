@@ -479,7 +479,7 @@ you have to wait before you can buy it again.
 | Training Field | **Train recruit** 🚩 (level 2) | One of your 1-star units becomes a 2-star right away. | 4 × the unit's cost + 6 (10 for a 1-cost). Each one after that costs 3 more. | Once a night |
 | Walls | **Repair** | Your castle gets 5 health back. | 6. Each repair after that costs 2 more. | Any time |
 | Walls | **Boiling oil** 🌙 (level 2) | Every enemy has 8% less health tonight. | 10 | Wait 3 nights |
-| Great Hall | **Hang Out** | Spend the evening with one unit for +6 bond. If a heroine has a heart ready, this is how you play her scene (section 8). | 3, and 5 for a second one that day | Once per unit a day |
+| Great Hall | **Hang Out** | Spend the evening with one unit for +6 bond. With a heroine it plays her ready heart scene, or else a short evening with her or a favorite moment you pick (section 8). | 3, and 5 for a second one that day | Once per unit a day |
 | Great Hall | **Champion** 🚩 (level 2) | One heroine gets 15% more health and attack, and +1 bond for every night she fights. | 15 | Once a run |
 | Kitchens | **Feast** 🌙 | Your whole team has more health tonight: +6% (+8% at level 2, +10% at level 3). Best against Casters. | 8 | One Camp order a night, then wait 1 night |
 | Armory | **Shield wall** 🌙 | Your front row has more armor tonight: +6 (+9 at level 2, +12 at level 3). Best against Raiders. | 8 | One Camp order a night, then wait 1 night |
@@ -613,6 +613,10 @@ from fights, but Hang Out still works with her, so a heroine who costs 4 or 5 is
 - **A heart plays when you Hang Out with her.** A heart earned during a night never plays by itself. In the
   day, the heroine gets a glowing heart on the day screen. Hang Out with her in the Great Hall (3 gold, 5 for a
   second Hang Out that day) and her scene plays. You choose the day, so you can also save it for later.
+- **What a Hang Out plays.** If she has a heart ready, the Hang Out plays that heart's scene. If not, it plays
+  a short evening with her (about a minute): a small moment that fits how close you are, picked from her
+  evening pool. Or you can pick a **favorite moment** instead: a short part of one of her heart scenes you've
+  already seen, marked in the writing as a moment worth seeing again. You get the +6 bond either way.
 - **Great Hall level 2 makes your first Hang Out each day free**, so a bigger castle means you can see more of
   the story without spending gold on it.
 - The Great Hall is cheap (20 Renown) and the tutorial gives enough Renown to build it straight away.
@@ -793,6 +797,9 @@ tools/         voice, castle kit, unit painting, balance sims, data checks
   Every piece follows [`WRITING_STYLE.md`](WRITING_STYLE.md): B2 words at most, normal English that flows,
   contractions, and a pause on its own line only when it's a real pause. Each heroine has to sound like
   herself: swap her name for another's, and if nothing feels wrong, it gets rewritten.
+- **Writing per heroine:** 5 heart scenes, each with 1 or 2 marked favorite moments (a short part that still
+  works on its own), and an evening pool of 9 short evenings (3 for hearts 0-1, 3 for hearts 2-3, 3 for
+  hearts 4-5). Other units get 3 short evenings each.
 - **Writing checks:** a script checks word level, sentence length runs, banned phrases and game terms, then a
   read-aloud pass and a pass per heroine voice.
 - **Voices:** written lines go into `tools/voice/lines.csv`, and `bake.py` makes 4 takes per line and keeps the
