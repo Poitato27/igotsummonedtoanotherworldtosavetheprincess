@@ -297,9 +297,18 @@ def project_colours(o, front: Path, back: Path, work: Path) -> dict:
         imgs[key] = img
     # how much of the front picture each corner uses: 1 facing the front (-Y), 0 facing the back
     wt = me.color_attributes.new("front_w", "FLOAT_COLOR", "CORNER")
+    # the head is round, so its sides catch the face from the front picture and it shows up on back views;
+    # in the head band, the half behind the head's middle takes the back picture only
+    head_z = lo.z + (hi.z - lo.z) * 0.86
+    head = [v.co for v in me.vertices if v.co.z > head_z]
+    mid_y = sum(c.y for c in head) / len(head) if head else 0.0
+    depth = (max(c.y for c in head) - min(c.y for c in head)) if head else 1.0
     for loop in me.loops:
-        n = me.vertices[loop.vertex_index].normal
+        vx = me.vertices[loop.vertex_index]
+        n = vx.normal
         f = min(1.0, max(0.0, 0.5 - n.y * 2.5))
+        if vx.co.z > head_z and depth > 0:
+            f *= min(1.0, max(0.0, (mid_y - vx.co.y) / (0.2 * depth) + 0.5))
         wt.data[loop.index].color = (f, f, f, 1)
     return {"flat": tex_mat("fit_flat", imgs, lit=False).name, "shade": tex_mat("fit_shade", imgs, lit=True).name}
 

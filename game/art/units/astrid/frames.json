@@ -87,7 +87,7 @@
      431
     ],
     "flip": false,
-    "from": "back_idle_flati2i85_s1.png"
+    "from": "back_idle_flati2i85_s3.png"
    },
    "charge": {
     "img": "back_charge.png",
@@ -101,7 +101,7 @@
      431
     ],
     "flip": false,
-    "from": "back_charge_flati2i85_s1.png"
+    "from": "back_charge_flati2i85_s3.png"
    },
    "mid": {
     "img": "back_mid.png",
@@ -115,7 +115,7 @@
      431
     ],
     "flip": false,
-    "from": "back_mid_flati2i85_s1.png"
+    "from": "back_mid_flati2i85_s3.png"
    },
    "release": {
     "img": "back_release.png",
@@ -129,7 +129,7 @@
      431
     ],
     "flip": false,
-    "from": "back_release_flati2i85_s1.png"
+    "from": "back_release_flati2i85_s3.png"
    },
    "hurt": {
     "img": "back_hurt.png",
@@ -143,7 +143,7 @@
      431
     ],
     "flip": false,
-    "from": "back_hurt_flati2i85_s1.png"
+    "from": "back_hurt_flati2i85_s3.png"
    }
   }
  },
