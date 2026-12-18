@@ -11,6 +11,7 @@ const END_T := 9.0
 const EMBER := Color(1.0, 0.55, 0.18)
 
 var set_name := "guided"
+var unit_id := "court_mage"
 var board_path := ""
 var t := 0.0
 var hitstop := 0.0
@@ -75,6 +76,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("set="):
 			set_name = a.substr(4)
+		elif a.begins_with("unit="):
+			unit_id = a.substr(5)
 		elif a.begins_with("board="):
 			board_path = a.substr(6)
 	rng.seed = 18
@@ -96,7 +99,7 @@ func _ready() -> void:
 	cam.position = Vector2(960, 540)
 	add_child(cam)
 	cam.make_current()
-	units["maren"] = _make_maren(Vector2(748, 668))
+	units["maren"] = _make_maren(Vector2(748, 668))   # the hero unit (Maren or Isolde)
 	units["a"] = _make_raider(Vector2(1100, 300), 1.3)
 	units["b"] = _make_raider(Vector2(1240, 470), 2.1)
 	units["b"].visible = false
@@ -157,7 +160,7 @@ func _new_unit(pos: Vector2, team: Color, phase: float) -> Unit:
 
 func _make_maren(pos: Vector2) -> Unit:
 	var u := _new_unit(pos, Color(0.35, 0.62, 1.0), 0.0)
-	var dir := ROOT + "/court_mage/" + set_name
+	var dir := ROOT + "/" + unit_id + "/" + set_name
 	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path(dir + "/frames.json")))
 	for facing in cfg.facings:
 		u.frames[facing] = {}
@@ -200,6 +203,9 @@ func at(time: float, f: Callable) -> void:
 
 
 func _script() -> void:
+	if unit_id == "isolde":
+		_script_sword()
+		return
 	var M: Unit = units["maren"]
 	var A: Unit = units["a"]
 	var B: Unit = units["b"]
@@ -211,6 +217,26 @@ func _script() -> void:
 	at(3.6, func(): melee(B, M, 0.22))
 	at(4.6, func(): ember_lance(M, B, 1.0))
 	at(6.6, func(): ember_lance(M, A, 0.7))
+
+
+func _script_sword() -> void:
+	var I: Unit = units["maren"]
+	var A: Unit = units["a"]
+	var B: Unit = units["b"]
+	B.position = Vector2(1380, 640)
+	B.home = B.position
+	at(0.5, func(): hop(I, Vector2(866, 560), 0.4))
+	at(1.0, func(): hop(I, Vector2(985, 455), 0.4))
+	at(1.7, func(): melee(I, A, 0.35))
+	at(2.6, func(): melee(A, I, 0.15))
+	at(3.4, func(): melee(I, A, 0.7))
+	at(4.0, func():
+		B.visible = true
+		hop(B, Vector2(1230, 590), 0.4))
+	at(4.5, func(): hop(B, Vector2(1100, 560), 0.4))
+	at(5.2, func(): melee(I, B, 0.4))
+	at(6.1, func(): melee(B, I, 0.15))
+	at(6.9, func(): melee(I, B, 0.7))
 
 
 func _tween() -> Tween:

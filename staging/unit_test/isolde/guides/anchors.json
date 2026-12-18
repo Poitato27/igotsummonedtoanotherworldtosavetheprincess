@@ -12,7 +12,8 @@
   ]
  },
  "spell_hand": "hand_r",
- "look": "Isolde, a grown woman of twenty-six with long straight silver hair and grey eyes, wearing a steel knight helmet with an open face, polished steel plate armour with big round shoulder plates, a long blue tabard with gold trim and a gold sword sign on the chest, brown leather belts and steel boots, holding a long steel sword",
+ "look": "Isolde, a grown woman of twenty-six with silver hair and grey eyes, wearing a steel knight helmet with an open face, polished steel plate armour with big round shoulder plates, a long blue tabard with gold trim and a gold sword sign on the chest, brown leather belts and steel boots, holding a long steel sword",
+ "back_look": "the back of her steel helmet, a short silver ponytail, a steel back plate with round shoulder plates, steel arm and leg armour, and the long blue tabard with gold trim hanging down her back",
  "frames": {
   "front_idle": {
    "head": [

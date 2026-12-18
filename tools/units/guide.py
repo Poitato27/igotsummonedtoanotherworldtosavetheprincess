@@ -168,10 +168,11 @@ def build_body(arm, unit: dict) -> list[bpy.types.Object]:
     add("hair_top", ball(0.152, V(0, 0.015, 1.57), (1, 1, 1.02)), "Head", "hair", "skin")
     if unit.get("hair") == "long":
         add("hair_long", box((0.26, 0.08, 0.34), V(0, 0.1, 1.36)), "Head", "hair", "skin")
-    elif unit.get("hair") == "very_long":
-        add("hair_long", box((0.27, 0.08, 0.6), V(0, 0.12, 1.24)), "Head", "hair", "skin")
-    if unit.get("helmet"):
-        add("helmet", ball(0.162, V(0, 0.005, 1.6), (1, 1.04, 0.82)), "Head", "armor", "body")
+    elif unit.get("hair") == "ponytail":
+        add("ponytail", cone(0.05, 0.03, V(0, 0.16, 1.45), V(0, 0.2, 1.18), 12), "Head", "hair", "skin")
+    if unit.get("helmet"):   # covers the whole back of the head, so back views read as a helmet, not hair
+        add("helmet", ball(0.168, V(0, 0.012, 1.58), (1.02, 1.08, 0.9)), "Head", "helmet", "body")
+        add("helmet_neck", cone(0.15, 0.12, V(0, 0.05, 1.5), V(0, 0.08, 1.4), 24), "Head", "helmet", "body")
         add("visor_rim", cone(0.165, 0.165, V(0, 0, 1.58), V(0, 0, 1.6), 24), "Head", "trim", "body")
     # torso
     add("chest", cone(0.15, 0.18, V(0, 0, 1.02), V(0, 0, 1.32)), "Chest", cloth)
@@ -366,7 +367,7 @@ def main() -> None:
 
     bpy.context.view_layer.update()   # camera matrix must be current before projecting the foot spot
     anchors = {"camera": {"pitch": PITCH, "ortho_m": ortho, "res": RES, "foot_px": px(V(0, 0, 0))},
-               "spell_hand": unit.get("spell_hand", "hand_r"), "look": unit.get("look", ""), "frames": {}}
+               "spell_hand": unit.get("spell_hand", "hand_r"), "look": unit.get("look", ""), "back_look": unit.get("back_look", ""), "frames": {}}
     for facing, yaw in FACINGS.items():
         arm.rotation_euler = (0, 0, math.radians(yaw))
         for pose, spec in unit["poses"].items():

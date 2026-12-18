@@ -1,6 +1,6 @@
 {
  "_about": "Isolde Varn, Knight-Commander (main heroine). Longsword in the right hand. Melee poses: idle, windup, strike, hurt.",
- "look": "Isolde, a grown woman of twenty-six with long straight silver hair and grey eyes, wearing a steel knight helmet with an open face, polished steel plate armour with big round shoulder plates, a long blue tabard with gold trim and a gold sword sign on the chest, brown leather belts and steel boots, holding a long steel sword",
+ "look": "Isolde, a grown woman of twenty-six with silver hair and grey eyes, wearing a steel knight helmet with an open face, polished steel plate armour with big round shoulder plates, a long blue tabard with gold trim and a gold sword sign on the chest, brown leather belts and steel boots, holding a long steel sword",
  "colors": {
   "skin": [
    0.93,
@@ -8,9 +8,9 @@
    0.68
   ],
   "hair": [
-   0.8,
-   0.82,
-   0.86
+   0.66,
+   0.68,
+   0.74
   ],
   "armor": [
    0.66,
@@ -36,10 +36,15 @@
    0.86,
    0.88,
    0.92
+  ],
+  "helmet": [
+   0.5,
+   0.53,
+   0.6
   ]
  },
  "outfit": "knight",
- "hair": "very_long",
+ "hair": "ponytail",
  "helmet": true,
  "props": {
   "RightHand": "longsword"
@@ -278,5 +283,6 @@
    ]
   }
  },
- "frame_m": 3.0
+ "frame_m": 3.0,
+ "back_look": "the back of her steel helmet, a short silver ponytail, a steel back plate with round shoulder plates, steel arm and leg armour, and the long blue tabard with gold trim hanging down her back"
 }
