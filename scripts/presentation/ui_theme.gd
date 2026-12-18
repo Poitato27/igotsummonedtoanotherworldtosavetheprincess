@@ -101,6 +101,18 @@ static func arms(unit_id: StringName) -> Texture2D:
 	return _icons[path]
 
 
+## A heroine's house color (her arms' field, GDD §9a): her banner, her light in talk scenes.
+const HOUSE: Dictionary = {
+	&"knight_commander": Color("2c5aa8"), &"court_mage": Color("7b2d4f"), &"merc_captain": Color("c4682b"),
+	&"royal_physician": Color("3e78a8"), &"flame_spellblade": Color("6d3f8a"), &"gate_warden": Color("1f2e5a"),
+	&"wildfire_scout": Color("2d7a4c"), &"winter_duchess": Color("3e78a8"),
+}
+
+
+static func house(unit_id: StringName) -> Color:
+	return HOUSE.get(unit_id, Color("5e6470"))
+
+
 ## Heraldry panel: square corners and a hard sable shadow (radius is ignored: no rounded boxes).
 static func panel_box(fill: Color = PANEL, border: Color = GOLD_DIM, width: int = 2, radius: int = 0, pad: int = 10) -> StyleBoxFlat:
 	var b := StyleBoxFlat.new()

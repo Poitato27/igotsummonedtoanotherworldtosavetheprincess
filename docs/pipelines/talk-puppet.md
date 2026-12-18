@@ -23,6 +23,8 @@ in Cubism Editor, which we can't do). If a puppet looks stiff, fix it inside the
 Weak spots seen on Isolde, to fix in the puppet: each arm is one layer, armour is one layer. Split those parts by
 hand in Krita or with a second See-through pass when a pose needs them to move.
 
-Tools: `tools/puppet/` (`prep_layers.py`, `add_mouths.py`, and the test `heroine_puppet.gd` + `hair_sway.gdshader`
-to port into `scripts/presentation/` when game code restarts). The throwaway test project and clips are in the
-shared project files `puppet_test/`.
+Tools: `tools/puppet/` (`prep_layers.py`, `add_mouths.py`, and the test `heroine_puppet.gd` + `hair_sway.gdshader`).
+The game copy is `scripts/presentation/heroine_puppet.gd` (class `HeroinePuppet`) with `art/shaders/hair_sway.gdshader`.
+In the game a heroine's layers go in `art/puppets/<unit id>/` (the PNGs + `puppet.json`); the talk scene and the run
+end use the puppet when that folder exists, else her painting. Isolde's test layers are in. The throwaway test
+project and clips are in the shared project files `puppet_test/`.

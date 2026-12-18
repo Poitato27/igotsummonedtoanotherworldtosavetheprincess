@@ -62,6 +62,11 @@ var _start_info: Label
 var _hold_bar: ProgressBar
 var _legend: Label
 var _modal_dim: ColorRect
+## Run end is her screen (GDD §9a, fix list R2-META-55): full screen, she stands on her banner on the
+## left, the result on the right. Built when the run ends.
+var _end_layer: CanvasLayer
+var _end_back: TalkBackdrop
+var _end_page: Control
 var _modal: PanelContainer
 var _modal_title: Label
 var _modal_body: RichTextLabel
@@ -239,6 +244,10 @@ func _shop_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	UiTheme.center_ui(_ui)
+	if _end_layer != null:
+		var vp: Vector2 = get_viewport().get_visible_rect().size
+		_end_back.size = vp
+		_end_page.position = Vector2(floorf(maxf(0.0, vp.x - 1280.0) * 0.5), floorf(maxf(0.0, vp.y - 800.0) * 0.5))
 	if _message_left > 0.0:
 		_message_left -= delta
 		if _message_left <= 0.0:
@@ -901,7 +910,7 @@ func _refresh_modal() -> void:
 				names.append(run.day_content.relic(id).display_name)
 			var gold_note: String = "No new relic tonight · +◉%d\n\n" % run.dcfg.empty_relic_gold if run.relic_gold_note else ""
 			_modal_body.text = "[center]%sGood place to stop.\n\nRelics: %s[/center]" % [gold_note, ", ".join(names)]
-			_modal_hint.text = "%s Next Day  ·  %s Quit to Menu" % [a, _btn("B", "Backspace")]
+			_modal_hint.text = "%s Go on  ·  %s Quit to Menu" % [a, _btn("B", "Backspace")]
 		Stage.DAWN:
 			var d: Dictionary = day.dawn_card()
 			_modal_title.text = "Dawn · Day %d" % day.day
@@ -951,6 +960,7 @@ func _refresh_modal() -> void:
 			_modal_body.text = "\n".join(day.scout_lines())
 			_modal_hint.text = "%s Back" % a
 		Stage.RUN_END:
+			_show_end_view()
 			var title: String = PartnerLines.story("run_won_title" if run.won else "run_lost_title")
 			_modal_title.text = title if title != "" else ("Victory! Greywall stands." if run.won else "The castle fell")
 			_modal_body.text = run_end_more_text(run, RunFlow.profile) if _run_end_more else _run_end_text()
@@ -966,6 +976,8 @@ func _refresh_modal() -> void:
 					if _voiced != "end:" + str(end_line["key"]):
 						_voiced = "end:" + str(end_line["key"])
 						Audio.voice(str(end_line["speaker"]), str(end_line["key"]))
+				if pu != null:
+					top.append("[center][i]%s[/i][/center]" % END_HOOK)
 				if not top.is_empty():
 					_modal_body.text = "\n".join(top) + "\n\n" + _modal_body.text
 			_modal_hint.text = "%s Back to the menu  ·  %s %s" % [a, _btn("Y", "F"), "Less" if _run_end_more else "More"]
@@ -973,7 +985,72 @@ func _refresh_modal() -> void:
 				_modal_hint.text += "  ·  %s %s" % [_btn("X", "R"), "Story help is on for the next run ✓" if RunFlow.profile.story_next else "Next run with Story help?"]
 	_modal.reset_size()
 	var sz: Vector2 = _modal.get_combined_minimum_size()
-	_modal.position = Vector2(640.0 - sz.x * 0.5, 380.0 - sz.y * 0.5)
+	if stage == Stage.RUN_END:
+		_modal.position = Vector2(860.0 - sz.x * 0.5, maxf(20.0, 400.0 - sz.y * 0.5))
+	else:
+		_modal.position = Vector2(640.0 - sz.x * 0.5, 380.0 - sz.y * 0.5)
+
+
+## The hook under her run-end line (GDD top and §9a).
+const END_HOOK: String = "Your army is gone at dawn. She stays."
+
+
+## Builds her run-end screen once: dawn on the wall walk, her banner on the left with her arms and her
+## (talk puppet, or her painting until her layers exist), and the result panel moved to the right.
+func _show_end_view() -> void:
+	if _end_layer != null:
+		return
+	_end_layer = CanvasLayer.new()
+	_end_layer.layer = 15
+	add_child(_end_layer)
+	var root := Control.new()
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.theme = _ui.theme
+	_end_layer.add_child(root)
+	var pu: UnitData = run.content.unit_by_id(run.partner)
+	var house: Color = UiTheme.house(run.partner)
+	_end_back = TalkBackdrop.new()
+	_end_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_end_back.setup(TalkBackdrop.Place.WALL_WALK, house)
+	_end_back.size = get_viewport().get_visible_rect().size
+	root.add_child(_end_back)
+	_end_page = Control.new()
+	_end_page.size = Vector2(1280, 800)
+	_end_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(_end_page)
+	var banner := Panel.new()
+	banner.add_theme_stylebox_override("panel", HeraldryStyle.banner(house.darkened(0.35)))
+	banner.position = Vector2(60, 16)
+	banner.size = Vector2(400, 690)
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_end_page.add_child(banner)
+	var arms := TextureRect.new()
+	arms.texture = UiTheme.arms(run.partner)
+	arms.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	arms.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	arms.position = Vector2(60 + 200 - 45, 50)
+	arms.size = Vector2(90, 108)
+	_end_page.add_child(arms)
+	if pu != null and HeroinePuppet.has_puppet(pu.id):
+		var her := HeroinePuppet.new()
+		her.reduced_motion = settings.reduced_motion
+		_end_page.add_child(her)
+		her.load_folder(HeroinePuppet.DIR + String(pu.id))
+		var k: float = 440.0 / maxf(her.canvas_size.x, 1.0)
+		her.scale = Vector2(k, k)
+		her.position = Vector2(260.0 - her.canvas_size.x * k * 0.5, 800.0 - her.canvas_size.y * k)
+	elif pu != null and ResourceLoader.exists("res://art/units2d/%s.png" % pu.id):
+		var pic := TextureRect.new()
+		pic.texture = load("res://art/units2d/%s.png" % pu.id)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.position = Vector2(70, 170)
+		pic.size = Vector2(380, 630)
+		_end_page.add_child(pic)
+	_modal_dim.visible = false
+	_modal.get_parent().remove_child(_modal)
+	_end_page.add_child(_modal)
+	_modal.add_theme_stylebox_override("panel", HeraldryStyle.sheet(Color(0.07, 0.06, 0.09, 0.94), false, 26.0, house))
 
 
 ## "Next run with Story help?" (GDD §6): a lost run on runs 1-3 before your first win.
@@ -985,7 +1062,9 @@ static func story_offer(r: RunState, profile: Profile) -> bool:
 func _run_end_text() -> String:
 	var rows := PackedStringArray()
 	var badge: String = run.run_badge()
-	rows.append("[center][b]Nights survived %d/%d  ·  Fights won %d%s[/b][/center]" % [run.nights_survived, RunState.NIGHTS, run.fights_won, "  ·  ◆ " + badge if badge != "" else ""])
+	# Same count as her line (fix list R2-META-55): the night the gate fell, not "nights survived".
+	var how: String = "All %d nights held" % RunState.NIGHTS if run.won else "The gate fell on night %d" % run.night
+	rows.append("[center][b]%s  ·  Fights won %d%s[/b][/center]" % [how, run.fights_won, "  ·  ◆ " + badge if badge != "" else ""])
 	rows.append("[center]%s[/center]" % points_row(run, RunFlow.last_points, RunFlow.last_free_units, RunFlow.profile))
 	var io: Vector2i = run.gold_in_out()
 	rows.append("[center]Gold in %d  ·  out %d[/center]" % [io.x, io.y])

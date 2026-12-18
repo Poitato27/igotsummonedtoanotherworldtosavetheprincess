@@ -26,6 +26,8 @@ var close_on_back: bool = true
 var panel_width: float = 760.0
 ## Banner field: sable (menus are the castle's own dark banner).
 const BANNER: Color = Color("221c27")
+## Moves the panel left or right of the centre (the Gallery puts her trophy page beside it).
+var offset_x: float = 0.0
 ## How dark the screen behind the menu gets.
 var dim_alpha: float = 0.94
 var _dim: ColorRect
@@ -254,11 +256,21 @@ func _fit() -> void:
 	if _panel == null:
 		return
 	var vp: Vector2 = get_viewport_rect().size if is_inside_tree() else Vector2(1280, 800)
-	var rest: float = _title.get_combined_minimum_size().y + 230.0
-	_scroll.custom_minimum_size = Vector2(panel_width - 44.0, minf(_list.get_combined_minimum_size().y, vp.y - rest))
+	_title.custom_minimum_size = Vector2(panel_width - 44.0, 0)
+	_help.custom_minimum_size = Vector2(panel_width - 44.0, 0)
+	var box: StyleBox = _panel.get_theme_stylebox("panel")
+	var rest: float = _title.get_combined_minimum_size().y + _help.get_combined_minimum_size().y \
+		+ _footer.get_combined_minimum_size().y + 30.0 + box.get_margin(SIDE_TOP) + box.get_margin(SIDE_BOTTOM) + 32.0
+	var want: float = _list.get_combined_minimum_size().y
+	var room: float = vp.y - rest
+	if want > room and not _row_nodes.is_empty():
+		# Show whole rows only: a row is never cut in half at the bottom (fix list R2-TALK-53).
+		var step: float = (_row_nodes[0]["box"] as Control).get_combined_minimum_size().y + 4.0
+		room = maxf(step, floorf((room + 4.0) / step) * step - 4.0)
+	_scroll.custom_minimum_size = Vector2(panel_width - 44.0, minf(want, room))
 	var sz: Vector2 = _panel.get_combined_minimum_size()
 	_panel.size = sz
-	_panel.position = Vector2((vp.x - sz.x) * 0.5, maxf(16.0, (vp.y - sz.y) * 0.5))
+	_panel.position = Vector2((vp.x - sz.x) * 0.5 + offset_x, maxf(16.0, (vp.y - sz.y) * 0.5))
 
 
 func _value_text(r: Row) -> String:

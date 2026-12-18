@@ -73,7 +73,7 @@ func _init() -> void:
 		S.new("Hilde is now 2★: more health and more damage. Combining is the main way to get strong.", "prep", "next", PackedStringArray(), "unit:gate_spearman"),
 		S.new("Your board has room again. Nell is waiting on the [b]bench[/b]: point at her, press {A} to pick her up, then put her on the back row with {A}.", "prep", "board:castle_archer", PackedStringArray(["confirm"]), "unit:castle_archer"),
 		S.new("[b]Reroll[/b] gives you 5 new units for 2 gold. Press {REROLL} or click Reroll.", "prep", "reroll", PackedStringArray(["reroll"]), "reroll"),
-		S.new("Buy what you like. A glowing trait mark on a card means it fits your team. Then hold {READY} to fight.", "prep", "fight", PackedStringArray(["confirm", "ready", "reroll", "lock", "sell"])),
+		S.new("Buy what you like. A card with a glowing edge fits your team. Then hold {READY} to fight.", "prep", "fight", PackedStringArray(["confirm", "ready", "reroll", "lock", "sell"])),
 		S.new("Good! To [b]sell[/b] a unit, point at it and hold {SELL}. You get back what you paid. [b]Lock[/b] ({LOCK} tap) keeps the shop for the next fight.", "prep", "next"),
 		S.new("[b]Midnight Bonus![/b] Halfway through the night you get a free gift. It is random, so make the most of it.", "midnight", "next"),
 		S.new("You know the basics. The last fight of the night is the [b]big fight[/b], led by an elite (!). Good luck, Commander!", "prep", "next"),

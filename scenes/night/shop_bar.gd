@@ -302,10 +302,15 @@ func _draw_card(c: Control, s: int) -> void:
 		if own > 0:
 			c.draw_style_box(UiTheme.panel_box(UiTheme.GREEN, UiTheme.INK, 2, 0, 0), Rect2(Vector2(CARD.x - 44, CARD.y - 64), Vector2(38, 22)))
 			c.draw_string(small, Vector2(CARD.x - 40, CARD.y - 47), "%d / 3" % own, HORIZONTAL_ALIGNMENT_LEFT, 40, 16, UiTheme.PARCH)
+		# Buying this one makes a 2★ (GDD §4 Preview): a linen ★★ pennant. ★ only ever means star level.
+		if own == 2:
+			var pen := Rect2(Vector2(CARD.x - 92, CARD.y - 64), Vector2(44, 22))
+			c.draw_style_box(HeraldryStyle.pennant(UiTheme.PARCH, false, 2.0), pen)
+			c.draw_string(small, pen.position + Vector2(4, 17), "★★", HORIZONTAL_ALIGNMENT_LEFT, 36, 16, UiTheme.INK)
+		# Fits your team: the card edge glows linen (no star, no gold).
 		if good_pick_glow and state.is_good_pick(s):
-			var a: float = 0.6 + 0.4 * sin(_pulse * 4.0)
-			c.draw_style_box(_outline(Color(1.0, 0.92, 0.5, a), 3), r.grow(-1))
-			c.draw_texture_rect(UiTheme.icon("star"), Rect2(Vector2(CARD.x - 28, CARD.y - 58), Vector2(22, 22)), false, Color(1, 1, 1, a))
+			var a: float = 0.5 + 0.4 * sin(_pulse * 4.0)
+			c.draw_style_box(_outline(Color(UiTheme.PARCH.r, UiTheme.PARCH.g, UiTheme.PARCH.b, a), 3), r.grow(-1))
 		if not afford:
 			c.draw_rect(r.grow(-3), Color(0, 0, 0, 0.35))
 	if cursor:

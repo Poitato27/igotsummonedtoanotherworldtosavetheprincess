@@ -1,0 +1,363 @@
+{
+  "canvas": [
+    782,
+    1228
+  ],
+  "layers": [
+    {
+      "name": "back hair",
+      "file": "back_hair.png",
+      "tag": "back hair",
+      "side": "",
+      "part": "hair_back",
+      "box": [
+        217,
+        23,
+        527,
+        326
+      ]
+    },
+    {
+      "name": "handwear-l",
+      "file": "handwear_l.png",
+      "tag": "handwear",
+      "side": "l",
+      "part": "body",
+      "box": [
+        535,
+        498,
+        762,
+        1218
+      ]
+    },
+    {
+      "name": "neck",
+      "file": "neck.png",
+      "tag": "neck",
+      "side": "",
+      "part": "body",
+      "box": [
+        315,
+        204,
+        442,
+        376
+      ]
+    },
+    {
+      "name": "handwear-r",
+      "file": "handwear_r.png",
+      "tag": "handwear",
+      "side": "r",
+      "part": "body",
+      "box": [
+        20,
+        483,
+        247,
+        1228
+      ]
+    },
+    {
+      "name": "topwear",
+      "file": "topwear.png",
+      "tag": "topwear",
+      "side": "",
+      "part": "body",
+      "box": [
+        50,
+        318,
+        709,
+        1112
+      ]
+    },
+    {
+      "name": "ears-l",
+      "file": "ears_l.png",
+      "tag": "ears",
+      "side": "l",
+      "part": "head",
+      "box": [
+        455,
+        202,
+        485,
+        258
+      ]
+    },
+    {
+      "name": "face",
+      "file": "face.png",
+      "tag": "face",
+      "side": "",
+      "part": "head",
+      "box": [
+        291,
+        39,
+        479,
+        321
+      ]
+    },
+    {
+      "name": "ears-r",
+      "file": "ears_r.png",
+      "tag": "ears",
+      "side": "r",
+      "part": "head",
+      "box": [
+        269,
+        203,
+        310,
+        258
+      ]
+    },
+    {
+      "name": "mouth",
+      "file": "mouth.png",
+      "tag": "mouth",
+      "side": "",
+      "part": "hidden",
+      "box": [
+        347,
+        250,
+        419,
+        276
+      ]
+    },
+    {
+      "name": "mouth_0",
+      "file": "mouth_0.png",
+      "tag": "mouth",
+      "side": "",
+      "part": "mouth_0",
+      "box": [
+        327,
+        236,
+        445,
+        317
+      ]
+    },
+    {
+      "name": "mouth_1",
+      "file": "mouth_1.png",
+      "tag": "mouth",
+      "side": "",
+      "part": "mouth_1",
+      "box": [
+        327,
+        236,
+        445,
+        317
+      ]
+    },
+    {
+      "name": "mouth_2",
+      "file": "mouth_2.png",
+      "tag": "mouth",
+      "side": "",
+      "part": "mouth_2",
+      "box": [
+        327,
+        236,
+        445,
+        317
+      ]
+    },
+    {
+      "name": "mouth_3",
+      "file": "mouth_3.png",
+      "tag": "mouth",
+      "side": "",
+      "part": "mouth_3",
+      "box": [
+        327,
+        236,
+        445,
+        317
+      ]
+    },
+    {
+      "name": "mouth_4",
+      "file": "mouth_4.png",
+      "tag": "mouth",
+      "side": "",
+      "part": "mouth_4",
+      "box": [
+        327,
+        236,
+        445,
+        317
+      ]
+    },
+    {
+      "name": "mouth_5",
+      "file": "mouth_5.png",
+      "tag": "mouth",
+      "side": "",
+      "part": "mouth_5",
+      "box": [
+        327,
+        236,
+        445,
+        317
+      ]
+    },
+    {
+      "name": "mouth_6",
+      "file": "mouth_6.png",
+      "tag": "mouth",
+      "side": "",
+      "part": "mouth_6",
+      "box": [
+        327,
+        236,
+        445,
+        317
+      ]
+    },
+    {
+      "name": "eyebrow-r",
+      "file": "eyebrow_r.png",
+      "tag": "eyebrow",
+      "side": "r",
+      "part": "brow",
+      "box": [
+        304,
+        156,
+        368,
+        167
+      ]
+    },
+    {
+      "name": "eyebrow-l",
+      "file": "eyebrow_l.png",
+      "tag": "eyebrow",
+      "side": "l",
+      "part": "brow",
+      "box": [
+        401,
+        156,
+        463,
+        169
+      ]
+    },
+    {
+      "name": "nose",
+      "file": "nose.png",
+      "tag": "nose",
+      "side": "",
+      "part": "head",
+      "box": [
+        376,
+        192,
+        404,
+        239
+      ]
+    },
+    {
+      "name": "front hair",
+      "file": "front_hair.png",
+      "tag": "front hair",
+      "side": "",
+      "part": "hair_front",
+      "box": [
+        259,
+        34,
+        514,
+        370
+      ]
+    },
+    {
+      "name": "eyewhite-r",
+      "file": "eyewhite_r.png",
+      "tag": "eyewhite",
+      "side": "r",
+      "part": "eye",
+      "box": [
+        311,
+        177,
+        364,
+        199
+      ]
+    },
+    {
+      "name": "eyewhite-l",
+      "file": "eyewhite_l.png",
+      "tag": "eyewhite",
+      "side": "l",
+      "part": "eye",
+      "box": [
+        410,
+        178,
+        457,
+        199
+      ]
+    },
+    {
+      "name": "irides-r",
+      "file": "irides_r.png",
+      "tag": "irides",
+      "side": "r",
+      "part": "eye",
+      "box": [
+        329,
+        177,
+        353,
+        197
+      ]
+    },
+    {
+      "name": "irides-l",
+      "file": "irides_l.png",
+      "tag": "irides",
+      "side": "l",
+      "part": "eye",
+      "box": [
+        417,
+        178,
+        439,
+        196
+      ]
+    },
+    {
+      "name": "eyelash-r",
+      "file": "eyelash_r.png",
+      "tag": "eyelash",
+      "side": "r",
+      "part": "lash",
+      "box": [
+        297,
+        171,
+        362,
+        200
+      ]
+    },
+    {
+      "name": "eyelash-l",
+      "file": "eyelash_l.png",
+      "tag": "eyelash",
+      "side": "l",
+      "part": "lash",
+      "box": [
+        405,
+        172,
+        469,
+        199
+      ]
+    }
+  ],
+  "pivots": {
+    "neck": [
+      385.0,
+      321
+    ],
+    "hips": [
+      379.5,
+      1228.0
+    ],
+    "hair_root_y": 39,
+    "mouth": [
+      383.0,
+      263.0
+    ],
+    "mouth_top_y": 250
+  },
+  "source": "layers"
+}
