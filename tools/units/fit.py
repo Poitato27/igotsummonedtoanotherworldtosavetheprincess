@@ -37,6 +37,7 @@ import guide  # noqa: E402
 
 ARM_BONES = ("UpperArm", "LowerArm", "Hand")
 MAX_FACES = 40000
+MIN_ARM_DEG = 25     # an A-pose arm with the hands clear of the body is 30-60 deg from straight down
 
 
 def cli():
@@ -123,8 +124,13 @@ def find_arm(o, side: int) -> tuple[Vector, float]:
     """Direction and length from the shoulder to the far end of one arm (side +1 = unit's left = +X)."""
     sh = Vector(guide.BONES["LeftUpperArm" if side > 0 else "RightUpperArm"][0])
     best, far = None, 0.0
+    min_out = math.tan(math.radians(MIN_ARM_DEG))
     for v in o.data.vertices:
         c = v.co
+        out, down = c.x * side - abs(sh.x), sh.z - c.z
+        # a long cloak or sleeve hem hangs almost straight down and reaches further than the hand: skip it
+        if down > 0 and out < down * min_out:
+            continue
         if c.x * side > abs(sh.x) + 0.06 and 0.45 < c.z < sh.z + 0.05:
             d = (c - sh).length
             if d > far:
