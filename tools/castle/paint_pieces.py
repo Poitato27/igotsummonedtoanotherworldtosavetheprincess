@@ -26,10 +26,10 @@ import paint as P  # noqa: E402
 BG = (118, 128, 96)  # plain muted green behind a sprite while it is painted (close to the grass)
 
 WHAT = {
-    "wall": "a straight section of weathered warm sandstone castle wall, all stone, with stone battlements on top, "
-            "moss and a little ivy",
-    "tower": "a round weathered sandstone castle tower, all stone, open at the top with a grey stone floor ringed by "
-             "stone battlements, moss and ivy",
+    "wall": "a straight section of strong, well-kept light sandstone castle wall with clean cut blocks and "
+            "stone battlements on top",
+    "tower": "a round, strong, well-kept light sandstone castle tower, open at the top with a grey stone floor "
+             "ringed by stone battlements",
     "gate": "a stone castle gatehouse with an arched gateway, wooden doors and a blue banner",
     "keep": "a big square stone castle keep with four round corner towers with pointed blue slate roofs and a flag",
     "house": "a small house with cream plaster walls, dark timber beams and a terracotta tiled roof",
@@ -43,20 +43,23 @@ WHAT = {
 }
 GROUND = ("Repaint this picture as a warm storybook watercolour and gouache illustration, soft golden morning "
           "sunlight, cosy fantasy strategy game art. It shows the ground of a castle from above: green grass outside, a "
-          "worn grass and earth yard inside, grey cobblestone roads and a cobbled square. Keep every road and the "
-          "square exactly where they are, with the same shape. Add grass texture, small flowers, worn earth and "
-          "cobblestones. Do not add buildings, walls, people or a border: fill the picture edge to edge.")
+          "tidy packed earth and short grass yard inside, grey cobblestone roads and a cobbled square. Keep every road "
+          "and the square exactly where they are, with the same shape. Short, neat, bright green grass and clean "
+          "cobblestones; no bushes, no trees, no overgrowth. Do not add buildings, walls, people or a border: fill "
+          "the picture edge to edge.")
 
 
-# The look Jorn picked (18 Dec): the first klein painting of the whole castle, a warm storybook watercolour.
+# The look Jorn picked (18 Dec): the first klein painting of the whole castle, a warm storybook watercolour, bright
+# and happy so the screen reads easily. Jorn 11:10: "more castle like", NOT overgrown: no ivy, no moss, kept stone.
 # No roof words here: klein then painted roof tiles on every top (trees, tower tops, battlements, the gold roof).
 # Roofs are named in WHAT only for the pieces that have them.
-STORYBOOK = ("a warm storybook watercolour and gouache illustration, soft golden morning sunlight, fine hand-painted "
-             "detail, cosy fantasy strategy game art")
-VARIANTS = {"wall", "tower"}
-# klein barely changes with the seed alone, so each version also gets its own small detail
-VARIANT_DETAIL = ["", " Thick ivy climbs over the left half.", " A few cracked and darker stones, a patch of moss low "
-                  "on the right.", " Clean warm stone with small yellow flowers along the foot."]  # kinds that repeat a lot: paint a few versions so long walls don't show a pattern
+STORYBOOK = ("a bright, cheerful storybook watercolour and gouache illustration, clear sunny morning light, crisp "
+             "clean edges, fine hand-painted detail, proud well-kept medieval castle, fantasy strategy game art, "
+             "no ivy, no moss, no plants growing on it")
+VARIANTS = {"wall", "tower"}  # kinds that repeat a lot: paint a few versions so long walls don't show a pattern
+# klein barely changes with the seed alone, so each version also gets its own small detail (kept tidy: no plants)
+VARIANT_DETAIL = ["", " A few slightly darker and lighter blocks mixed in.", " One small arrow slit and a thin "
+                  "stone band along the top.", " A small repaired patch of newer, paler stone blocks."]
 
 
 def piece_text(what, style_ref=False):
@@ -66,7 +69,7 @@ def piece_text(what, style_ref=False):
                 "Do not add other objects.")
     return (f"Repaint this 3D render of {what} as {STORYBOOK}. Keep its exact shape, size, outline, angle and colours. "
             "Every surface keeps its material: stone stays stone, leaves stay leaves, metal stays metal, and only "
-            "sloped roofs get roof tiles. Add hand-painted texture and small wear. Keep the plain background plain. "
+            "sloped roofs get roof tiles. Add clean hand-painted texture. Keep the plain background plain. "
             "Do not add other objects.")
 
 
