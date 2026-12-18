@@ -55,8 +55,10 @@ func _play(nights: int) -> void:
 			await _wait(5)
 			if f == 0 and n == 0:
 				await _shot("p04_prep")
-			game.set("fight_speed", 2.0)
+			game.set("fight_speed", 2.0 if (f == 0 and n == 0) else 50.0)
+			scene.get("board").call("set_speed", game.get("fight_speed"))
 			scene.call("_start_fight")
+			scene.get("board").call("set_speed", game.get("fight_speed"))
 			await _wait(90)
 			if f == 0 and n == 0:
 				await _shot("p05_fight")

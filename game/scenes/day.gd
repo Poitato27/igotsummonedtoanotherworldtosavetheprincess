@@ -74,6 +74,7 @@ func _build_greywall() -> void:
 	_castle.radius = 60.0
 	_castle.font_size = 24
 	_castle.position = Vector2(150, 742)
+	p.resized.connect(func() -> void: _castle.position.y = clampf(p.position.y + p.size.y - 30.0, 600.0, 760.0))
 	_castle.pressed.connect(_open_castle)
 	add_child(_castle)
 
@@ -348,14 +349,14 @@ class BuyRow extends PeriodButton:
 
 	func _init() -> void:
 		super._init()
-		custom_minimum_size = Vector2(330, 50)
+		custom_minimum_size = Vector2(330, 60)
 
 	func _draw() -> void:
 		if lit():
 			draw_colored_polygon(Period.round_rect(Rect2(Vector2(-6, 0), size + Vector2(12, 0)), 6.0), Color(0.55, 0.36, 0.12, 0.15))
 		var ink: Color = Period.INK if not short else Period.INK3
 		draw_string(Period.XBOLD_FONT, Vector2(4, 20), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Period.RED_TEXT if lit() else ink)
-		draw_string(Period.BODY_FONT, Vector2(4, 40), effect, HORIZONTAL_ALIGNMENT_LEFT, size.x - 70, 14, Period.INK2)
+		draw_multiline_string(Period.BODY_FONT, Vector2(4, 38), effect, HORIZONTAL_ALIGNMENT_LEFT, size.x - 70, 14, 2, Period.INK2)
 		Coin.paint(self, Vector2(size.x - 46, size.y * 0.5 - 2), 10.0, "", short)
 		draw_string(Period.XBOLD_FONT, Vector2(size.x - 32, size.y * 0.5 + 4), str(price), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Period.GOLD_DARK if not short else Period.RED_TEXT)
 		Period.dashed(self, Vector2(0, size.y - 1), Vector2(size.x, size.y - 1), Color(Period.INK3, 0.4), 3.0, 3.0, 1.0)

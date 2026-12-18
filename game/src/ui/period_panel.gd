@@ -44,7 +44,7 @@ func _relayout() -> void:
 	if shape == Shape.ARCH:
 		top += arch_height * 0.55
 	if title != "":
-		top += title_size * 0.9
+		top += title_size * 1.3
 	add_theme_constant_override("margin_left", int(pad.x))
 	add_theme_constant_override("margin_top", int(top))
 	add_theme_constant_override("margin_right", int(pad.z))
