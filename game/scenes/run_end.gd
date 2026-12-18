@@ -39,7 +39,8 @@ func _ready() -> void:
 	grid.columns = 2
 	grid.add_theme_constant_override("v_separation", 6)
 	_row(grid, "Nights survived", str(nights))
-	_row(grid, "Fights won", str(Game.fights_won))
+	var fw: Variant = run.get("fights_won") if run != null else null
+	_row(grid, "Fights won", str(int(fw) if fw != null else Game.fights_won))
 	if run != null:
 		_row(grid, "Castle health left", "%d / %d" % [maxi(0, run.castle_health), run.castle_max])
 	v.add_child(grid)
