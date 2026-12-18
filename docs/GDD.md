@@ -163,7 +163,7 @@ Keep**, a run buy that opens the next cost for the rest of the run.
 | 3 | 4-cost units | 25 gold |
 | 4 | 5-cost units | 40 gold |
 
-You can upgrade it in the day or during prep between fights. A good player opens 3-costs around night 2,
+You buy it in the day, at the Keep on the castle grounds, never during a night. A good player opens 3-costs around night 2,
 4-costs around night 4 and 5-costs around night 7. Saving up for the Keep or spending on a boost for
 a hard night is the main gold choice of a run. Five of the eight heroines cost 3 or more, so upgrading the Keep
 is also how you bring them into your army.
@@ -223,7 +223,6 @@ Prep has no timer. You get a **free new shop before every fight**. Then you buy,
 - **Combine:** three copies of a unit become one 2-star unit, and three 2-stars become a 3-star. This works on
   the bench and the board. You can always buy the copy that finishes a combine, even with a full bench.
 - **Team size:** only that many units fight. Extra units wait on the bench.
-- **Upgrade Keep** has a button in prep too, so you don't have to wait for the day.
 
 **Stars:** health ×1 / ×1.8 / ×3.24, attack and ability power ×1 / ×1.5 / ×2.25.
 
