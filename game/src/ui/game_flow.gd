@@ -11,6 +11,8 @@ const PAUSE := "res://scenes/pause_menu.tscn"
 const HEROINES: Array[StringName] = [&"isolde", &"maren", &"greta", &"elodie", &"sera", &"wren", &"kes", &"astrid"]
 
 var content: ContentSet
+## What you keep between runs (user://profile.json).
+var profile: Profile
 var run: RunState
 var night: NightState
 ## Settings that live for the session (no save file yet).
@@ -24,6 +26,7 @@ var _pause: Node
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	content = load("res://data/content.tres")
+	profile = Profile.load_or_new()
 	get_tree().root.theme = Period.theme()
 
 
