@@ -18,7 +18,7 @@ import sys
 from collections import deque
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pieces import PIECES, ROADLIKE, cells, sockets  # noqa: E402
+from pieces import ROADLIKE, cells, sockets  # noqa: E402
 from layout import load  # noqa: E402
 
 
