@@ -23,4 +23,5 @@ full_name = "Fighter"
 ability = SubResource("Resource_edjsh")
 age = 30
 is_enemy = true
+pronoun = &"they"
 color = Color(0.55, 0.3, 0.3, 1)

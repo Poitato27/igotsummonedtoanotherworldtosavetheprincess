@@ -14,6 +14,7 @@ var _sheet: UnitSheet
 var _gold: Coin
 var _reroll: IronButton
 var _lock: IronButton
+var _odds: OddsRow   # r2shop: shop odds on the shelf (R1-PREP-T13)
 var _cards: Array[ShopCard] = []
 var _team: Label
 var _start: WaxSeal
@@ -117,15 +118,15 @@ func _build_shelf() -> void:
 	_reroll.size = Vector2(140, 46)
 	_reroll.pressed.connect(_do_reroll)
 	add_child(_reroll)
-	_lock = IronButton.new()
-	_lock.round_only = true
-	_lock.toggle_mode = true
-	_lock.text = "L"
-	_lock.font_size = 20
-	_lock.tooltip_text = "Lock the shop: keep these cards for the next fight"
+	ButtonPrompt.attach(_reroll, &"reroll")   # r2shop: pad / key prompts (R1-INPUT-U8)
+	_odds = OddsRow.new()   # r2shop
+	_odds.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)   # r2shop
+	_odds.position = Vector2(130, -98)   # r2shop
+	add_child(_odds)   # r2shop
+	_lock = LockButton.new()   # r2shop: padlock button (R1-HUD-N9, R1-WORDS-T15)
 	_lock.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_lock.position = Vector2(284, -62)
-	_lock.size = Vector2(46, 46)
+	_lock.size = Vector2(LockButton.W, 46)   # r2shop
 	_lock.pressed.connect(func() -> void: night.toggle_lock())
 	add_child(_lock)
 	var row := HBoxContainer.new()
@@ -154,6 +155,11 @@ func _build_shelf() -> void:
 	_start.position = Vector2(-196, -150)
 	_start.pressed.connect(_start_fight)
 	add_child(_start)
+	ButtonPrompt.attach(_start, &"start_fight").position = Vector2(6, 4)   # r2shop
+	var sell := ButtonPrompt.make(&"sell_unit", "Sell", true)   # r2shop
+	sell.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)   # r2shop
+	sell.position = Vector2(-306, -34)   # r2shop
+	add_child(sell)   # r2shop
 	_speed = IronButton.new()
 	_speed.text = "Speed x1"
 	_speed.font_size = 16
@@ -162,6 +168,7 @@ func _build_shelf() -> void:
 	_speed.position = Vector2(-330, -150)
 	_speed.pressed.connect(_cycle_speed)
 	add_child(_speed)
+	ButtonPrompt.attach(_speed, &"fight_speed", false, true)   # r2shop
 
 
 func refresh() -> void:
@@ -172,13 +179,13 @@ func refresh() -> void:
 	_reroll.price = night.reroll_price()
 	_reroll.disabled = _fighting
 	_lock.set_pressed_no_signal(night.locked)
-	_lock.text = "L" if not night.locked else "U"
-	_lock.tooltip_text = "Unlock the shop" if night.locked else "Lock the shop: keep these cards for the next fight"
 	_lock.queue_redraw()
+	_odds.set_odds(ShopPool.odds(run.keep_tier) if CastleBuys.shop_odds(run).is_empty() else CastleBuys.shop_odds(run), run.keep_tier)   # r2shop
 	for i: int in 5:
 		var u: UnitData = night.shop[i] if i < night.shop.size() else null
 		_cards[i].unit = u
 		_cards[i].short = u != null and u.cost > run.gold
+		_cards[i].owned = ShopCard.copies_owned(run, u)   # r2shop: "2/3" and the combine glow (R1-PREP-T4, N4)
 		_cards[i].disabled = u == null or _fighting
 	_team.text = "%d/%d\non the board" % [night.on_board_count(), run.team_size()]
 	_traits.set_traits(night.active_traits())
@@ -215,14 +222,15 @@ func _refresh_top() -> void:
 	if _chips.get_child_count() == 0:
 		var et: EnemyTypeData = run.enemy_type_for(run.night)
 		if et != null:
-			_chips.add_child(_chip(et.display_name, et.color if et.color != Color.WHITE else Period.RED, et.rule_text))
+			_chips.add_child(_chip(et.display_name, et.color if et.color != Color.WHITE else Period.RED, et.rule_text, et.id))
 		for m: NightModifierData in run.modifiers_for(run.night):
-			_chips.add_child(_chip(m.display_name, Period.BLUE, m.rule_text))
+			_chips.add_child(_chip(m.display_name, Period.BLUE, m.rule_text, m.id))
 
 
-func _chip(name: String, col: Color, rule: String) -> RoundChip:
+func _chip(name: String, col: Color, rule: String, id: StringName = &"") -> RoundChip:
 	var c := RoundChip.new()
 	c.glyph = name.substr(0, 1)
+	c.charge = Heraldry.for_id(id)   # r2shop: a picture, not a letter (R1-HUD-U19)
 	c.caption = name
 	c.chip_color = col
 	c.radius = 26.0
@@ -258,7 +266,7 @@ func _on_hover(u: Variant) -> void:
 func _on_card_focus(i: int) -> void:
 	if _fighting or i >= night.shop.size() or night.shop[i] == null:
 		return
-	_sheet.show_unit(night.shop[i], night.active_traits())
+	_sheet.show_shop_unit(night.shop[i], night)   # r2shop: traits now -> after the buy (R1-PREP-T11)
 
 
 func _buy(i: int) -> void:
@@ -294,6 +302,10 @@ func _input(e: InputEvent) -> void:
 	_peek_input(e)
 	if _fighting or _result != null or Game.get("_pause") != null:
 		return
+	if ButtonPrompt.pressed(e, &"start_fight"):   # r2shop: Space / RT starts the fight (R1-INPUT-T10)
+		get_viewport().set_input_as_handled()   # r2shop
+		_start_fight()   # r2shop
+		return   # r2shop
 	var f: Control = get_viewport().gui_get_focus_owner()
 	if f != null and e.is_action_pressed("ui_up") and (f is ShopCard or f == _reroll or f == _lock or f == _start):
 		get_viewport().gui_release_focus()
@@ -312,9 +324,19 @@ func _unhandled_input(e: InputEvent) -> void:
 		night.toggle_lock()
 	elif e.is_action_pressed("fight_speed") and _fighting:
 		_cycle_speed()
+	elif not _fighting and _result == null and _buy_key(e) >= 0:   # r2shop: 1-5 buy a shop card (R1-INPUT-T10)
+		_buy(_buy_key(e))   # r2shop
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+
+## r2shop: the shop slot a number key buys (buy_1..buy_5), or -1.
+func _buy_key(e: InputEvent) -> int:
+	for k: int in 5:
+		if e.is_action_pressed("buy_%d" % (k + 1)):
+			return k
+	return -1
 
 
 # ---------------------------------------------------------------- fight

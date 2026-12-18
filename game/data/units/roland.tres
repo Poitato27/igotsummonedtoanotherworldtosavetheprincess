@@ -41,4 +41,5 @@ traits = Array[ExtResource("3_trait")]([ExtResource("t_royal_guard"), ExtResourc
 ability = SubResource("Resource_0lbxh")
 is_heroine = false
 age = 39
+pronoun = &"he"
 color = Color(0.8115294, 0.68937254, 0.33337256, 1)

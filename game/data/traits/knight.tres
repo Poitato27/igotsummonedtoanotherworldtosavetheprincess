@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"knight"
 display_name = "Knight"
-text = "Knights get +20 / +45 armor."
+text = "Knights get extra armor, so attacks hurt them less. At 2: 20 more armor. At 4: 45 more armor."
 tiers = PackedInt32Array(2, 4)
 bonus_stat = 4
 bonus_values = PackedInt32Array(20, 45)

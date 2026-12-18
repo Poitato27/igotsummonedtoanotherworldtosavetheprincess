@@ -80,6 +80,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **short name** | The one-word name a unit shows during a run, like Isolde or Kes. |
 | **heroine** | One of the 8 units with a full story and hearts. |
 | **board** | The hex field where fights happen. Your half is 7 wide and 4 deep. |
+| **front row** / **back row** | The rows of your half nearest to and furthest from the enemy. Never "front line" or "back line". |
 | **reroll** | Paying 2 gold for 5 new units in the shop. |
 | **bench** | 9 slots on the castle wall for units that aren't fighting. |
 | **team size** | How many units can stand on your board. |
@@ -262,6 +263,10 @@ Prep has no timer. You get a **free new shop before every fight**. Then you buy,
 **Start fight**.
 
 - **Shop:** 5 units at a time. **Reroll** costs 2 gold. **Lock** keeps the shop for the next fight and is free.
+  Each card shows the unit's face, name, traits and price, in a frame colored by cost (1 stone grey, 2 green,
+  3 blue, 4 purple, 5 gold). A card whose unit you own shows how many copies you have toward the next star
+  ("2/3") and glows gold when buying it finishes a combine. The odds for your Keep tier sit by Reroll, in the
+  same cost colors. Pointing at a card shows what her traits on the board would become ("Knight 2 → 3").
 - **Buy:** a bought unit goes onto the board if there's room, else onto the bench.
 - **Sell:** gives back everything you paid. A unit you got for free sells for 0.
 - **Combine:** three copies of a unit become one 2-star unit, and three 2-stars become a 3-star. This works on
@@ -324,6 +329,10 @@ Each different unit counts once (copies don't count twice).
 | Order of the Flame | 3 / 5 | Flame units' attacks burn for 20% / 40% of their attack each second, for 3 s. |
 | Elven | 2 | Elven units dodge 15% of attacks. |
 
+In the game each trait's text says what it does first, then each step with its number: "Knights get extra
+armor, so attacks hurt them less. At 2: 20 more armor. At 4: 45 more armor." The traits panel says under its
+title that the step numbers are how many units each step needs.
+
 Only two Elven units are in the 20 (Lirael and Thalia), so Elven has one step at 2. The Armory's **Banner**
 buy (section 6) can add a trait to a unit, so bigger trait plans are possible.
 
@@ -354,7 +363,7 @@ A win shows for 2 s, a loss for 3.5 s, then the game moves on (or waits for a pr
 
 - WIN or LOSS, the gold you earned, castle damage on a loss, and bond over each unit that earned it.
 - **The why line.** One plain sentence about what happened, in the first heroine's voice if one is on the
-  board. On a loss it names something you can change: "Their Ambushers jumped your archers.", "Your front line
+  board. On a loss it names something you can change: "Their Ambushers jumped your archers.", "Your front row
   was too thin.", "The Knight trait needed 1 more unit." On a win it names the star: "Maren did 38% of your
   damage."
 - **Tally:** one press opens a sheet with each unit's damage dealt, damage taken and bond gained.
@@ -369,7 +378,7 @@ reason to pick a different Camp order (section 6).
 | **Raiders** | Many fast fighters: +20% attack speed, and +20% damage for the first 5 s. | Shield wall (armor for your front row) |
 | **Brutes** | Fewer, bigger fighters: +25% health, −10% attack speed. | Drill (more attack) |
 | **Casters** | Strong spells: abilities deal +25% damage, and they start with 20 mana. | Feast (more health) |
-| **Ambushers** | At the start of a fight they jump next to your back-row units and attack them first. | Place your back line well, Holy water |
+| **Ambushers** | At the start of a fight they jump next to your back-row units and attack them first. | Place your back row well, Holy water |
 
 Every enemy type has a melee body and a ranged body for each cost (1 to 5), built from the same cost tables
 as your units. Waves are about 60% melee and 40% ranged (Ambushers 40 / 60).
@@ -749,7 +758,10 @@ Picked on 18 Dec 2026: the "period" look (mocks of every screen in `screen_mocks
 files). Medieval look, modern words. Panels are painted oak, parchment, iron and wax, with rounded corners,
 and they overlap in layers instead of sitting in a grid of boxes: titles hang on cloth ribbons, round wax-seal
 buttons for the big actions ("Start night", "Turn to the castle"), and round medallions for heroines and
-trait icons. Each trait has one flat color and a simple shield icon, used the same way everywhere. Titles use
+trait icons. Each trait has one flat color and a shield with a simple heraldic charge (a helm for Knight, a
+crown for Royal Guard, a bow for Archer, a star for Mage, a chalice for Cleric, a flame for Order of the Flame,
+a leaf for Elven), used the same way everywhere. Enemy types and night modifiers get their own small pictures
+(a horned helm for Raiders, a raindrop for Rain), never a letter. Titles use
 an old-style display font; numbers and body text use a plain, easy-to-read font.
 
 Things the look never does, because they make a game look machine-made: the same box for everything,
@@ -793,14 +805,16 @@ the same on every screen.
 | B | back / put back | | back | leave |
 | X | reroll | | | auto |
 | Y | lock shop (tap), sell (hold) | | | skip (hold) |
-| L1 / R1 | jump between shop, bench and board | | switch tabs | log |
-| hold R2 | Start fight | skip to result (from run 2) | Start night | |
-| tap R2 | | fight speed | | |
+| L1 / R1 | jump between shop, bench and board | R1: fight speed | switch tabs | log |
+| L2 / R2 | R2: Start fight | switch the tally tabs (Dealt, Taken, Healed) | hold R2: Start night | |
+| right stick | pick a trait in the traits panel | pick a trait | | |
 | View | traits panel | traits panel | traits panel | |
 | Start | pause menu | pause | pause menu | pause menu |
 
 Mouse: click to buy, pick up and place; drag to move; right-click to go back. Keys: R reroll, E lock, hold S
-sell, Space start fight or night, Esc pause.
+sell, 1 to 5 buy a shop card, Space start fight or night, Tab fight speed, Q and W switch the tally tabs, T traits
+panel, Esc pause. The night screen shows a small prompt by each of these (Reroll, Lock, Sell, Start fight, Speed,
+the tally tabs): the pad button when a pad was used last, the key otherwise.
 
 **Settings:** text size, how long text stays up, fight speed default, hold times (or press twice instead),
 color-blind rings (yours get a shape as well as a color), reduced motion, music, voice and sound volume,
@@ -997,7 +1011,7 @@ Wildwood team brings its tanks from another group.
 **Showing a 6.** When a group reaches 6 in prep, its row in the trait list opens into a full banner and a wax
 seal stamps onto it. At the start of that fight a soft light in the group's color pulses under its units.
 The first time each run, one heroine from that group says a short line (a caption if none is on the board),
-and the why line can credit it: "The Flame burned through their front line." The trait list shows only traits
+and the why line can credit it: "The Flame burned through their front row." The trait list shows only traits
 that are on or one unit away, with "1 more unit" on the next step, so it stays short with 8 units on the
 board.
 
@@ -1095,7 +1109,7 @@ pick rules use it to keep nights even.
 
 | Modifier | Kind | Rule (as the tooltip reads) | Answer or use | W |
 |---|---|---|---|---|
-| **Clear sky** | Help | Your ranged units have 1 more range. | Pull your back line further back. | −3 |
+| **Clear sky** | Help | Your ranged units have 1 more range. | Pull your back row further back. | −3 |
 | **Holy night** | Help | Your heals and shields are 25% stronger. | A good night for Holy water. | −5 |
 | **Payday** | Help | You get 2 extra gold for every fight you win tonight. | Win now, upgrade the Keep tomorrow. | −6 |
 | **Bounty** | Help | Beat tonight's elite for 8 extra gold. | Buy power tonight to cash in. | −4 |
@@ -1112,12 +1126,12 @@ pick rules use it to keep nights even.
 | **Full moon** | Hurt (mild) | Enemies attack 10% faster. | Shield wall. | +8 |
 | **Thick hides** | Hurt (mild) | Enemies have 8% more health. | Boiling oil. | +7 |
 | **Battering ram** | Hurt (mild) | Lost fights deal 2 more castle damage tonight. | Your castle health, not your board: play safe or buy power. | +4 * |
-| **Cutthroats** | Hurt (mild) | In every fight, one enemy jumps your back row at the start. | Place a guard near your back line, or Holy water. | +5 |
+| **Cutthroats** | Hurt (mild) | In every fight, one enemy jumps your back row at the start. | Place a guard near your back row, or Holy water. | +5 |
 | **Fire arrows** | Hurt (mild) | Enemy ranged attacks burn your units for 2 s. | Holy water, Feast. | +5 |
 | **Siege ladders** | Hurt (heavy) | Every fight has one more enemy, and enemies get 10% more budget for it. | Battle plan. | +10 |
 | **War drums** | Hurt (heavy) | Tonight's enemy type rule counts double in every fight, not only the elite. | The Camp order that beats tonight's enemy type is worth double. | +10 |
 | **Blood moon** | Hurt (heavy) | Every fight has an elite, not only the 5th. | Feast and Holy water. | +11 |
-| **Catapults** | Hurt (heavy) | Every 8 s a rock lands on a marked hex in your back two rows, for 8% of max health. | Spread out your back line; Holy water. | +9 |
+| **Catapults** | Hurt (heavy) | Every 8 s a rock lands on a marked hex in your back two rows, for 8% of max health. | Spread out your back row; Holy water. | +9 |
 
 \* Battering ram doesn't change fight wins, so it has a second weight for castle damage: about 4 health a
 night.

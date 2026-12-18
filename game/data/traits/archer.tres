@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"archer"
 display_name = "Archer"
-text = "Each attack gives Archers +5% / +10% attack speed (up to 5 times)."
+text = "Each hit makes your Archers attack faster, and this adds up for 5 hits. At 2: 5% faster per hit. At 4: 10% faster per hit."
 tiers = PackedInt32Array(2, 4)
 special = 1
 special_values = PackedInt32Array(50, 100)

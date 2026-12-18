@@ -35,4 +35,5 @@ ability = SubResource("Resource_edp4e")
 age = 30
 is_enemy = true
 threat = 4
+pronoun = &"he"
 color = Color(0.5, 0.35, 0.2, 1)

@@ -29,4 +29,5 @@ role = 2
 ability = SubResource("Resource_2ou28")
 age = 30
 is_enemy = true
+pronoun = &"they"
 color = Color(0.45, 0.3, 0.45, 1)

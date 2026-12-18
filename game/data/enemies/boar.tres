@@ -24,4 +24,5 @@ ability = SubResource("Resource_boar_ab")
 is_enemy = true
 move_ticks = 8
 health_pm = 1250
+pronoun = &"it"
 color = Color(0.42, 0.3, 0.22, 1)
