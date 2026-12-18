@@ -1,0 +1,288 @@
+{
+ "_about": "Isolde Varn, Knight-Commander (main heroine). Longsword in the right hand. Melee poses: idle, windup, strike, hurt.",
+ "look": "Isolde, a grown woman of twenty-six with silver hair and grey eyes, wearing a steel knight helmet with an open face, polished steel plate armour with big round shoulder plates, a long blue tabard with gold trim and a gold sword sign on the chest, brown leather belts and steel boots, holding a long steel sword",
+ "colors": {
+  "skin": [
+   0.93,
+   0.78,
+   0.68
+  ],
+  "hair": [
+   0.66,
+   0.68,
+   0.74
+  ],
+  "armor": [
+   0.66,
+   0.69,
+   0.74
+  ],
+  "tabard": [
+   0.13,
+   0.3,
+   0.62
+  ],
+  "trim": [
+   0.85,
+   0.65,
+   0.25
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.86,
+   0.88,
+   0.92
+  ],
+  "helmet": [
+   0.5,
+   0.53,
+   0.6
+  ]
+ },
+ "outfit": "knight",
+ "hair": "ponytail",
+ "helmet": true,
+ "props": {
+  "RightHand": "longsword"
+ },
+ "poses": {
+  "idle": {
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -20
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -10
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "windup": {
+   "Spine": [
+    [
+     "X",
+     -8
+    ],
+    [
+     "Z",
+     12
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -4
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -165
+    ],
+    [
+     "Y",
+     10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -50
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -150
+    ],
+    [
+     "Y",
+     20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -60
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -14
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     14
+    ]
+   ]
+  },
+  "strike": {
+   "Spine": [
+    [
+     "X",
+     14
+    ],
+    [
+     "Z",
+     22
+    ]
+   ],
+   "Chest": [
+    [
+     "Z",
+     10
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -85
+    ],
+    [
+     "Z",
+     35
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "Z",
+     15
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -60
+    ],
+    [
+     "Z",
+     -20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -32
+    ]
+   ],
+   "LeftLowerLeg": [
+    [
+     "X",
+     25
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     22
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     30
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -60
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -12
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     10
+    ]
+   ]
+  }
+ },
+ "frame_m": 3.0,
+ "back_look": "the back of her steel helmet, a short silver ponytail, a steel back plate with round shoulder plates, steel arm and leg armour, and the long blue tabard with gold trim hanging down her back"
+}

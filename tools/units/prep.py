@@ -59,7 +59,7 @@ def main() -> None:
         Image.fromarray(nrm[..., :3]).save(od / f"{key}_n.png")
         if key == "front_idle":
             bb = im.getchannel("A").point(lambda v: 255 if v > 128 else 0).getbbox()
-            fig_h = bb[3] - bb[1]
+            fig_h = foot[1] - bb[1]   # head to feet (a sword below the feet doesn't count)
         facings.setdefault(facing, {})[pose] = {"img": f"{key}.png", "normal": f"{key}_n.png", "hand": fr[hand_key],
                                                 "foot": foot, "flip": False, "from": pick}
     out = {"about": "3D-guided klein poses (tools/units), facing screen right", "fig_h": fig_h, "facings": facings}

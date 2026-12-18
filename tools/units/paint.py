@@ -22,23 +22,24 @@ HOST = os.environ.get("COMFY_HOST", "http://127.0.0.1:8188")
 TEXT = {
     "flat": ("Repaint image 1 as the character from image 2. Keep the exact pose, body, camera angle, size and place "
              "in the frame of the simple figure in image 1, and keep the item in her hand where it is. Use the face, "
-             "hair, glasses, clothes, colours and soft painted anime style of image 2. Full body seen from above at an "
+             "hair, clothes, colours and soft painted anime style of image 2. Full body seen from above at an "
              "angle, from head to feet, nothing cut off. Plain white background, no shadow on the ground, no effects, "
              "no text."),
 }
 TEXT["clay"] = TEXT["flat"].replace("the simple figure", "the grey clay figure")
 TEXT["shade"] = TEXT["flat"]
 BACK_TEXT = ("Repaint image 1 as the character from image 2, SEEN FROM BEHIND. We look at her back: we see the back "
-             "of her head, her long hair falling down her back and the back of her robe. Her face is NOT visible, she "
+             "of her head, her hair and the back of her clothes. Her face is NOT visible, she "
              "looks away from us, into the picture. Keep the exact pose, arm positions, camera angle from above, size "
-             "and place in the frame of the simple figure in image 1, and keep the book in her hand where it is. Use "
-             "the hair, clothes, colours and soft painted anime style of image 2. Full body from head to feet. Plain "
-             "white background, no shadow, no effects, no text.")
+             "and place in the frame of the simple figure in image 1, and keep the item in her hand (book, sword, bow...) exactly where it is. Use "
+             "the hair, clothes, colours and soft painted anime style of image 2.{back} Full body from head to feet. "
+             "Plain white background, no shadow, no effects, no text.")
+BACK_LOOK = ""
 LOOK_TEXT = ("Repaint this simple 3D figure as a finished soft painted anime game character: {look}. Keep the exact "
              "pose, arm and leg positions, which way the body and head face, camera angle from above, size and place "
              "in the frame. Keep the item in her hand. Full body from head to feet. Plain white background, no "
              "shadow, no effects, no text.")
-FIX_TEXT = ("Make the woman in image 1 look exactly like the character in image 2: same face, hair, glasses, clothes, "
+FIX_TEXT = ("Make the woman in image 1 look exactly like the character in image 2: same face, hair, clothes, "
             "colours and soft painted anime style. Keep the pose, which way she faces, camera angle and size of "
             "image 1 exactly. Plain white background, no text.")
 
@@ -154,7 +155,8 @@ def paint_one(method, gimg, ref, look, seed, out, name):
     if method == "text":
         return run(graph(gimg, None, LOOK_TEXT.format(look=look), seed))
     if method.startswith("i2i"):
-        text = BACK_TEXT if name.startswith("back_") else TEXT["flat"]
+        back = f" From behind she shows: {BACK_LOOK}." if BACK_LOOK else ""
+        text = BACK_TEXT.format(back=back) if name.startswith("back_") else TEXT["flat"]
         return run(graph(gimg, ref, text, seed, start=gimg, denoise=int(method[3:]) / 100))
     if method.startswith("two"):
         step1 = os.path.join(out, name.replace(method, "text") + "_full.png")
@@ -195,6 +197,8 @@ def main():
     keys = [k for k in anchors["frames"] if not o.only or k in o.only.split(",")]
     ref = upload(o.ref)
     look = anchors.get("look", "a fantasy character")
+    global BACK_LOOK
+    BACK_LOOK = anchors.get("back_look", "")
     t_all = time.time()
     for key in keys:
         for gname in o.guides.split(","):
