@@ -1,49 +1,161 @@
 {
- "about": "STAND-IN: drawn by tools/build/stand_in_animals.py until the painted set is in",
- "fig_h": 220,
+ "about": "3D-guided klein poses (tools/units), facing screen right; four-legged: fig_h is set to a human figure height at this frame scale, so scaling by fig_h keeps the animal its true size next to people (fig_h_measured = its own height)",
+ "fig_h": 258,
  "facings": {
   "front": {
    "idle": {
     "img": "front_idle.png",
+    "normal": "front_idle_n.png",
+    "hand": [
+     256,
+     210
+    ],
     "foot": [
      256,
      431
     ],
-    "flip": false
+    "flip": false,
+    "from": "front_idle_clayi2i85_s1.png"
    },
    "windup": {
     "img": "front_windup.png",
+    "normal": "front_windup_n.png",
+    "hand": [
+     238,
+     193
+    ],
     "foot": [
      256,
      431
     ],
-    "flip": false
+    "flip": false,
+    "from": "front_windup_clayi2i85_s1.png"
+   },
+   "swing": {
+    "img": "front_swing.png",
+    "normal": "front_swing_n.png",
+    "hand": [
+     260,
+     215
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_swing_clayi2i85_s1.png"
    },
    "strike": {
     "img": "front_strike.png",
+    "normal": "front_strike_n.png",
+    "hand": [
+     277,
+     235
+    ],
     "foot": [
      256,
      431
     ],
-    "flip": false
+    "flip": false,
+    "from": "front_strike_clayi2i85_s1.png"
    },
    "hurt": {
     "img": "front_hurt.png",
+    "normal": "front_hurt_n.png",
+    "hand": [
+     265,
+     189
+    ],
     "foot": [
      256,
      431
     ],
-    "flip": false
+    "flip": false,
+    "from": "front_hurt_clayi2i85_s1.png"
+   }
+  },
+  "back": {
+   "idle": {
+    "img": "back_idle.png",
+    "normal": "back_idle_n.png",
+    "hand": [
+     256,
+     210
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_idle_clayi2i85_s1.png"
+   },
+   "windup": {
+    "img": "back_windup.png",
+    "normal": "back_windup_n.png",
+    "hand": [
+     243,
+     233
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_windup_clayi2i85_s1.png"
+   },
+   "swing": {
+    "img": "back_swing.png",
+    "normal": "back_swing_n.png",
+    "hand": [
+     259,
+     205
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_swing_clayi2i85_s1.png"
+   },
+   "strike": {
+    "img": "back_strike.png",
+    "normal": "back_strike_n.png",
+    "hand": [
+     271,
+     189
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_strike_clayi2i85_s1.png"
+   },
+   "hurt": {
+    "img": "back_hurt.png",
+    "normal": "back_hurt_n.png",
+    "hand": [
+     224,
+     218
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_hurt_clayi2i85_s1.png"
    }
   }
  },
+ "unit": "wolf",
  "anim": {
   "idle": "idle",
   "attack": [
    "windup",
-   "strike",
+   "swing",
    "strike"
   ],
   "hurt": "hurt"
- }
+ },
+ "fig_h_measured": 116
 }

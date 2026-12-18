@@ -1,6 +1,6 @@
 {
  "about": "3D-guided klein poses (tools/units), facing screen right",
- "fig_h": 279,
+ "fig_h": 286,
  "facings": {
   "front": {
    "idle": {
@@ -15,7 +15,7 @@
      431
     ],
     "flip": false,
-    "from": "front_idle_flati2i85_s2.png"
+    "from": "front_idle_flati2i85_s1.png"
    },
    "charge": {
     "img": "front_charge.png",
@@ -43,7 +43,7 @@
      431
     ],
     "flip": false,
-    "from": "front_mid_flati2i85_s2.png"
+    "from": "front_mid_flati2i85_s1.png"
    },
    "release": {
     "img": "front_release.png",
@@ -71,7 +71,7 @@
      431
     ],
     "flip": false,
-    "from": "front_hurt_flati2i85_s2.png"
+    "from": "front_hurt_flati2i85_s1.png"
    }
   },
   "back": {
