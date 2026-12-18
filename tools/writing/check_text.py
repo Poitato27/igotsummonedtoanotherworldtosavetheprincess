@@ -203,11 +203,35 @@ def check_advisors() -> int:
     return len(data["heroines"])
 
 
+def check_screen_tips() -> int:
+    """tips.json: the first-time tips (one sentence each) and the tutorial's lines."""
+    data = load("tips.json")
+    n = 0
+    for tid, t in data["tips"].items():
+        where = f"tips/{tid}"
+        if not t.get("name") or not t.get("text"):
+            errors.append(f"{where}: needs a name and a text")
+            continue
+        txt = t["text"]
+        n += 1
+        if len(txt) > 140:
+            errors.append(f"{where}: {len(txt)} characters (max 140)")
+        if len(re.findall(r"[.!?](\s|$)", txt)) != 1 or not txt.endswith((".", "!", "?")):
+            errors.append(f"{where}: a tip is one sentence")
+        if "{" in txt or "\n" in txt:
+            errors.append(f"{where}: tips have no placeholders or line breaks")
+        check_style(where, txt)
+    for k, txt in data["tutorial"].items():
+        check_style(f"tips/tutorial/{k}", txt.replace("\n", " "))
+    return n
+
+
 tips = check_tips()
+screen_tips = check_screen_tips()
 advisors = check_advisors()
 evenings = check_evenings()
 hearts = check_story()
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {tips} advisor tips, {advisors} advisor blurbs, {evenings} short evenings, {hearts} heart scenes, plus arrival, run end, boss, dawn and chat lines")
+print(f"OK: {tips} advisor tips, {screen_tips} screen tips, {advisors} advisor blurbs, {evenings} short evenings, {hearts} heart scenes, plus arrival, run end, boss, dawn and chat lines")

@@ -77,6 +77,10 @@ func _ready() -> void:
 	_item("New run", func() -> void: Game.ask_new_run(self))
 	var castle := _item("Castle grounds", func() -> void: Game.goto(Game.CASTLE))
 	castle.sub = "%d Renown to spend" % Game.profile.renown
+	if Tutorial.needed(Game.profile):   # r3tut: the castle comes after your first night
+		castle.disabled = true   # r3tut
+		castle.focus_mode = Control.FOCUS_NONE   # r3tut
+		castle.sub = Tips.line("castle_first")   # r3tut
 	_gallery_item = _item("Gallery", _open_gallery)
 	_tips_item = _item("Tips", _open_tips)
 	_settings_item = _item("Settings", _open_settings)
@@ -257,6 +261,13 @@ func _open_tips() -> void:
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 6)
 	scroll.add_child(list)
+	# r3tut: the tips you've seen on the screens come first, then the game's words
+	var seen: Array[Array] = Tips.seen_list()
+	if not seen.is_empty():
+		list.add_child(_tips_head("Tips you've seen"))
+		for t: Array in seen:
+			list.add_child(_tip_row(String(t[0]), String(t[1])))
+		list.add_child(_tips_head("The game's words"))
 	for t: Array in TIPS:
 		var rt := RichTextLabel.new()
 		rt.bbcode_enabled = true
@@ -276,6 +287,26 @@ func _open_tips() -> void:
 
 
 var _tips_scroll: ScrollContainer
+
+
+## r3tut: a heading on the Tips page.
+func _tips_head(text: String) -> Label:
+	var l := Period.title_label(text, Period.HEADING, Period.RED_TEXT)
+	return l
+
+
+## r3tut: one "Name: sentence" row on the Tips page.
+func _tip_row(name: String, text: String) -> RichTextLabel:
+	var rt := RichTextLabel.new()
+	rt.bbcode_enabled = true
+	rt.fit_content = true
+	rt.scroll_active = false
+	rt.custom_minimum_size = Vector2(660, 0)
+	rt.add_theme_color_override("default_color", Period.INK)
+	for k: String in ["normal_font_size", "bold_font_size"]:
+		rt.add_theme_font_size_override(k, Period.SMALL)
+	rt.text = "[b]%s:[/b] %s" % [name, text]
+	return rt
 
 
 func _unhandled_input(e: InputEvent) -> void:

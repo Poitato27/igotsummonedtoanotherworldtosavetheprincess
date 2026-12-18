@@ -13,6 +13,7 @@ const CHRONICLE_MAX: int = 4
 var _again: WaxSeal
 var _castle: IronButton
 var _focus_castle: bool = false
+var _to_castle: bool = false   # r3tut: the tutorial run's end
 
 
 func _ready() -> void:
@@ -20,7 +21,7 @@ func _ready() -> void:
 	var won: bool = run != null and run.won()
 	add_child(Period.cover(load("res://art/ui/plates/home.jpg")))
 	var grade := ViewGrade.new()
-	grade.mood = ViewGrade.Mood.MORNING if won else ViewGrade.Mood.FIRE
+	grade.mood = ViewGrade.Mood.MORNING if won or run is TutorialRun else ViewGrade.Mood.FIRE   # r3tut
 	add_child(grade)
 	var p := PeriodPanel.new()
 	p.shape = PeriodPanel.Shape.ARCH
@@ -41,12 +42,20 @@ func _ready() -> void:
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	s.custom_minimum_size = Vector2(620, 0)
 	v.add_child(s)
-	if run != null:
+	if run is TutorialRun:   # r3tut: the tutorial run's end leads to the build tutorial
+		p.title = Tips.line("end_title")   # r3tut
+		s.text = Tips.line("end_line")   # r3tut
+		_tutorial_end(v, run)   # r3tut
+	elif run != null:
 		_chronicle(v, run)
 		_renown(v, run)
 		_bond(v, run)
 		_advisor_line(v, run, won)
 	_buttons()
+	if run is TutorialRun:   # r3tut: the seal goes to the castle, where the build tutorial waits
+		_castle.visible = false   # r3tut
+		_again.text = Tips.line("end_button")   # r3tut
+		_to_castle = true   # r3tut
 	Game.run = null
 	Game.night = null
 	restore_focus()
@@ -128,6 +137,26 @@ func _renown(v: VBoxContainer, run: RunState) -> void:
 			t += " You need %d more." % (int(nb["cost"]) - Game.profile.renown)
 		_focus_castle = bool(nb["can"])
 		v.add_child(Period.label(t, Period.SMALL, Period.BLUE, Period.XBOLD_FONT))
+
+
+## r3tut: what Renown is, and the build tutorial next (GDD section 7, steps 2 and 3).
+func _tutorial_end(v: VBoxContainer, run: RunState) -> void:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	var mark := RenownMark.new()
+	mark.radius = 16.0
+	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(mark)
+	var what := Period.label(Tips.line("end_renown"), Period.SMALL, Period.INK, Period.ITALIC_FONT)
+	what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	what.custom_minimum_size = Vector2(580, 0)
+	h.add_child(what)
+	v.add_child(h)
+	var nx := Period.label(Tips.line("end_next"), Period.SMALL, Period.BLUE, Period.XBOLD_FONT)
+	nx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nx.custom_minimum_size = Vector2(620, 0)
+	v.add_child(nx)
+	_bond(v, run)
 
 
 ## "+12 bond with Isolde, +6 with Kes" for the heroines this run brought closer.
@@ -220,7 +249,7 @@ func _buttons() -> void:
 	_again.font_size = 26
 	_again.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	_again.position = Vector2(-170, -170)
-	_again.pressed.connect(func() -> void: Game.goto(Game.NEW_RUN))
+	_again.pressed.connect(func() -> void: Game.goto(Game.CASTLE if _to_castle else Game.NEW_RUN))   # r3tut
 	add_child(_again)
 	_castle.focus_neighbor_right = _castle.get_path_to(_again)
 	_again.focus_neighbor_left = _again.get_path_to(_castle)

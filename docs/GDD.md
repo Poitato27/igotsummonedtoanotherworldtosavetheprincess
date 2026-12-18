@@ -658,6 +658,16 @@ pick it when you start a run, and it stays for that run.
 6. **After that,** each visit to the castle adds one new thing you can build or upgrade: the Walls and the
    Great Hall first, then the castle level 2 buildings.
 
+The tutorial run has a team size of 2, 3, 3, 4, 4 and 4, and its first shops are set so each lesson can
+happen. It pays no Renown and doesn't count as a run played. The first "New run" offers it with a small "Skip
+tutorial" next to it; skipping builds the three buildings and pays the 40 Renown at once. Players who have
+already played a run never see it.
+
+**New buys, one at a time.** Upgrade Keep is always open, and the build tutorial opens Savings and Drill. After
+that each day of a run opens at most one more building buy, and a run opens at most two. Buys from buildings
+you built with Renown come first. A buy that isn't open yet stays off Ready to buy and shows "This opens on a
+later day" on the castle grounds.
+
 **Tips** show one at a time on the real screen. The thing they're about is lit, the rest dims, and one
 friendly sentence explains it: "Drag a unit onto the board to put it in the fight." Every tip goes to a Tips
 page you can read again.

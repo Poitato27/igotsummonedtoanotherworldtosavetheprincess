@@ -31,7 +31,18 @@ var normal_wins: int = 0
 var run_history: Array[Dictionary] = []
 ## The highest night any run reached (10 for a won run). "Reach night 4 once" opens castle level 2.
 var best_night: int = 0
+## The tutorial run is played (or skipped). GDD section 7.
 var tutorial_done: bool = false
+# r3tut: the guided start (GDD section 7). guided: this profile gets the tutorial, the tips and the paced buys.
+# True for a new player (load_or_new with no file); false for profiles made in code (tests) and for players
+# from before the tutorial. castle_built: the build tutorial is done (the Barracks, Bank and Training Field
+# stand). tips_seen: tip ids already shown (Tips). buys_open: building buys a guided player can use (Pacing).
+# pace: what Pacing opened in the run going now: {"run": seed, "count": int, "night": int}.
+var guided: bool = false
+var castle_built: bool = true
+var tips_seen: Array[String] = []
+var buys_open: Array[String] = []
+var pace: Dictionary = {}
 ## Highest difficulty level opened by wins (GDD section 6): 0 = none yet. A win on Normal opens 1, a win on
 ## level N opens N + 1. Levels 2 and up also need castle level 4 (difficulty_is_open()).
 var difficulty_open: int = 0
@@ -48,6 +59,9 @@ static func load_or_new(p_path: String = PATH) -> Profile:
 		if int(d.get("version", 1)) > VERSION:
 			push_warning("Profile: %s is from a newer build (version %d)" % [p_path, int(d.get("version", 1))])
 		p.from_dict(d)
+	else:   # r3tut: a new player gets the guided start
+		p.guided = true
+		p.castle_built = false
 	return p
 
 
@@ -125,6 +139,8 @@ func to_dict() -> Dictionary:
 		"best_night": best_night,
 		"tutorial_done": tutorial_done,
 		"difficulty_open": difficulty_open,
+		"guided": guided, "castle_built": castle_built, "tips_seen": tips_seen.duplicate(),   # r3tut
+		"buys_open": buys_open.duplicate(), "pace": pace.duplicate(),   # r3tut
 	}
 
 
@@ -150,6 +166,23 @@ func from_dict(d: Dictionary) -> void:
 	best_night = clampi(int(d.get("best_night", 0)), 0, RunState.NIGHTS)
 	tutorial_done = bool(d.get("tutorial_done", false))
 	difficulty_open = clampi(int(d.get("difficulty_open", 0)), 0, RunState.MAX_DIFFICULTY)
+	# r3tut: players from before the tutorial (runs played) are past it; a saved profile with no runs yet
+	# still gets the guided start.
+	var fresh: bool = runs_played == 0 and not tutorial_done
+	guided = bool(d.get("guided", fresh))
+	castle_built = bool(d.get("castle_built", not fresh))
+	if not d.has("guided") and runs_played > 0:
+		tutorial_done = true
+	tips_seen = []
+	for t: Variant in d.get("tips_seen", []):
+		tips_seen.append(str(t))
+	buys_open = []
+	for b: Variant in d.get("buys_open", []):
+		buys_open.append(str(b))
+	var pc: Variant = d.get("pace", {})
+	pace = {}
+	if pc is Dictionary and not (pc as Dictionary).is_empty():
+		pace = {"run": str(pc.get("run", "")), "count": int(pc.get("count", 0)), "night": int(pc.get("night", 0)), "id": str(pc.get("id", ""))}
 
 
 static func _history_in(h: Dictionary) -> Dictionary:
