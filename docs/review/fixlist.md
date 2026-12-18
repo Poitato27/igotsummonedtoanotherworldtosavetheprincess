@@ -2,7 +2,7 @@
 
 One list of review items for the whole game (Flagship method: every note has an id, every fix names it).
 Status: `open` -> `fixed` (with PR) -> `checked` (a new shot or test shows it). Only Jorn can wontfix a must.
-Plan and ranking for round 1: [R1-plan.md](R1-plan.md).
+Plan and ranking for round 1: [R1-plan.md](R1-plan.md). Scores (1-10): [R1-scores.md](R1-scores.md). GDD feature check: [R1-gdd-audit.md](R1-gdd-audit.md).
 
 Shots for round 1: `game/scenes/dev/tour.gd` plays the game with the bot from title to run end and saves every screen:
 ```
