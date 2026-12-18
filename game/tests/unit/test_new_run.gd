@@ -18,8 +18,7 @@ func after_each() -> void:
 
 
 func _set_open(level: int) -> void:
-	if "difficulty_open" in Game.profile:
-		Game.profile.set("difficulty_open", level)
+	Game.profile.difficulty_open = level
 	Game.profile.runs_won = 1 if level >= 1 else 0
 
 
@@ -68,9 +67,6 @@ func test_a_win_on_normal_opens_level_1_only() -> void:
 
 
 func test_higher_levels_need_castle_level_4() -> void:
-	if not ("difficulty_open" in Game.profile):
-		pending("Profile.difficulty_open isn't on main yet")
-		return
 	_set_open(3)
 	Game.profile.castle_level = 3
 	var scene: Node = await _open()

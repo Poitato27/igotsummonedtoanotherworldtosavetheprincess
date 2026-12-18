@@ -5,9 +5,9 @@
 extends Control
 
 const TEXT_PATH := "res://data/text/advisors.json"
-const STORY := -1
-const NORMAL := 0
-const LEVELS := 5
+const STORY := RunState.STORY
+const NORMAL := RunState.NORMAL
+const LEVELS := RunState.MAX_DIFFICULTY
 
 ## Her title under her name (GDD section 8).
 const TITLES := {
@@ -145,30 +145,19 @@ func blurb(id: StringName) -> String:
 
 # ---------------------------------------------------------------- difficulty rules
 
-## Highest difficulty level opened on this profile (0 = only Story and Normal).
-static func opened_level() -> int:
-	var v: Variant = Game.profile.get("difficulty_open")
-	if v == null:
-		return 1 if Game.profile.runs_won > 0 else 0
-	return int(v)
-
-
 ## Story and Normal are always open. Level 1 opens with a win on Normal; 2-5 need castle level 4 and
-## a win on the level below.
+## a win on the level below (Profile.difficulty_is_open).
 static func is_open(level: int) -> bool:
-	if level <= NORMAL:
-		return true
-	if level >= 2 and Game.profile.castle_level < 4:
-		return false
-	return level <= opened_level()
+	return Game.profile.difficulty_is_open(level)
 
 
 static func lock_line(level: int) -> String:
-	if level == 1:
-		return "Win a run on Normal to open it."
-	if Game.profile.castle_level < 4:
-		return "Needs castle level 4 and a win on level %d." % (level - 1)
-	return "Win a run on level %d to open it." % (level - 1)
+	var p: Profile = Game.profile
+	var castle: bool = level >= 2 and p.castle_level < Profile.DIFFICULTY_CASTLE_LEVEL
+	if level > p.difficulty_open:
+		var win: String = "Win a run on Normal" if level == 1 else "Win a run on level %d" % (level - 1)
+		return win + (", and build castle level %d." % Profile.DIFFICULTY_CASTLE_LEVEL if castle else " to open it.")
+	return "Build castle level %d to open it." % Profile.DIFFICULTY_CASTLE_LEVEL
 
 
 static func diff_name(level: int) -> String:
@@ -426,15 +415,7 @@ func start_run() -> void:
 
 
 static func _start_run(advisor: StringName, difficulty: int) -> void:
-	# Until Game.new_run takes (advisor, difficulty) on main, the old one takes (advisor, story_mode).
-	var second: int = TYPE_NIL
-	for m: Dictionary in Game.get_method_list():
-		if m.name == "new_run" and (m.args as Array).size() >= 2:
-			second = int((m.args as Array)[1].type)
-	if second == TYPE_BOOL:
-		Game.call("new_run", advisor, difficulty == STORY)
-	else:
-		Game.call("new_run", advisor, difficulty)
+	Game.new_run(advisor, difficulty)
 
 
 func restore_focus() -> void:
