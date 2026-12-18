@@ -11,10 +11,11 @@ then only moves its sprite; nothing else gets repainted.
 
 Writes to DIR (default out/castle/<layout name>/layers_<cam>):
   ground.png          grass, yard, roads and the square from the game camera, no pieces, no shadows
-  ground_shadowed.png the same with the pieces' shadows on it (compose.py turns the two into a shadow layer)
   full.png            the whole castle in one render, to compare with
   sprites/<key>.png   one picture per kind of piece, alone, transparent background, rendered big for painting
                       (key = piece_t<turn>[_<state>], e.g. bank_t2, wall_t1)
+  sprites/<key>.shadow_on/off.png   the bare ground with and without that piece's shadow (compose.py lays
+                      the shadow wherever the piece stands, so a moved piece takes its shadow along)
   layers.json         the camera's grid (so compose.py can place pieces without Blender); for each sprite:
                       pixels per metre and where its anchor (the piece's centre on the ground) is;
                       for each placed piece: its sprite, where its anchor lands on screen, and its depth
@@ -102,6 +103,11 @@ def main():
     sc = bpy.context.scene
     fwd = cam.matrix_world.to_3x3() @ Vector((0, 0, -1))
     ppm = res[0] / cam.data.ortho_scale                       # screen pixels per metre
+    o0, ox, oy = (px_of(cam, res, v) for v in ((0, 0, 0), (1, 0, 0), (0, 1, 0)))
+    grid = {"origin": [round(v, 3) for v in o0],                 # screen pixel of the world point (0, 0, 0)
+            "x": [round(ox[i] - o0[i], 4) for i in (0, 1)],      # screen pixels per metre along world x
+            "y": [round(oy[i] - o0[i], 4) for i in (0, 1)],      # ... and along world y
+            "forward": [round(v, 4) for v in fwd]}              # camera's view direction (for depth)
 
     objs = {p["id"]: bpy.data.objects[p["id"]] for p in lay["pieces"]}
     ground = bpy.data.objects["ground"]
@@ -112,16 +118,12 @@ def main():
     setup_render(res, o.samples, False)
     shoot(cam, os.path.join(out, "full.png"))
 
-    # ground: everything standing is gone; then the same with the pieces only casting shadows
+    # ground: everything standing is gone
     for ob in standing:
         ob.hide_render = True
     shoot(cam, os.path.join(out, "ground.png"))
     for ob in standing:
         ob.hide_render = False
-        ob.visible_camera = False
-    shoot(cam, os.path.join(out, "ground_shadowed.png"))
-    for ob in standing:
-        ob.visible_camera = True
 
     # placements
     placed = []
@@ -133,14 +135,30 @@ def main():
                        "anchor": [round(v, 2) for v in px_of(cam, res, (x, y, 0))],
                        "depth": round(-(Vector((x, y, 0)) @ fwd), 3)})
 
-    # sprites: one per kind, rendered alone with its own camera (same angle, zoomed in)
+    # sprites: one per kind, rendered alone with its own camera (same angle, zoomed in). Each also gets a shadow
+    # sprite: the bare ground with and without this piece's shadow, so compose.py can lay shadows anywhere.
     first = {}
     for p in lay["pieces"]:
         if p["piece"] not in FLAT:
             first.setdefault(key(p), p)
-    for ob in list(objs.values()) + [ground]:
+    for ob in objs.values():
         ob.hide_render = True
     sprites = {}
+
+    def side_cam(ctr, size):
+        d = cam.data.copy()
+        c = bpy.data.objects.new("cam_sprite", d)
+        sc.collection.objects.link(c)
+        c.rotation_euler = cam.rotation_euler.copy()
+        c.location = cam.location + cam.matrix_world.to_3x3() @ Vector((ctr[0], ctr[1], 0))
+        d.ortho_scale = size
+        d.shift_x = d.shift_y = 0
+        return c
+
+    def frame(c, sres):
+        sc.render.resolution_x, sc.render.resolution_y = sres
+        bpy.context.view_layer.update()
+
     for k, p in ([] if o.no_sprites else first.items()):
         ob = objs[p["id"]]
         ob.hide_render = False
@@ -151,35 +169,40 @@ def main():
         w, h = max(xs) - min(xs), max(ys) - min(ys)
         pad = 0.08 * max(w, h) + 0.5
         w, h = w + 2 * pad, h + 2 * pad
+        ctr = ((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2)
         sres = (o.sprite, max(16, round(o.sprite * h / w))) if w >= h else (max(16, round(o.sprite * w / h)), o.sprite)
-        scam_data = cam.data.copy()
-        scam = bpy.data.objects.new("cam_sprite", scam_data)
-        sc.collection.objects.link(scam)
-        scam.rotation_euler = cam.rotation_euler.copy()
-        cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
-        scam.location = cam.location + cam.matrix_world.to_3x3() @ Vector((cx, cy, 0))
-        scam_data.ortho_scale = max(w, h)
-        scam_data.shift_x = scam_data.shift_y = 0
-        sc.render.resolution_x, sc.render.resolution_y = sres
-        bpy.context.view_layer.update()
+        x, y = centre(p)
+        # the piece
+        scam = side_cam(ctr, max(w, h))
+        frame(scam, sres)
+        ground.hide_render = True
         setup_render(sres, o.samples, True)
         shoot(scam, os.path.join(out, "sprites", k + ".png"))
-        x, y = centre(p)
-        sprites[k] = {"piece": p["piece"], "turn": p["turn"], "state": p["state"], "size": list(sres),
-                      "ppm": round(sres[0] / scam_data.ortho_scale if sres[0] >= sres[1] else sres[1] / scam_data.ortho_scale, 4),
-                      "anchor": [round(v, 2) for v in px_of(scam, sres, (x, y, 0))]}
+        info = {"piece": p["piece"], "turn": p["turn"], "state": p["state"], "size": list(sres),
+                "ppm": round(max(sres) / max(w, h), 4), "anchor": [round(v, 2) for v in px_of(scam, sres, (x, y, 0))]}
         bpy.data.objects.remove(scam)
+        # its shadow: a wider square frame round the same centre, half the pixels per metre
+        span = 2.4 * max(w, h)
+        hres = (min(1024, o.sprite), min(1024, o.sprite))
+        hcam = side_cam(ctr, span)
+        frame(hcam, hres)
+        ground.hide_render = False
+        ob.visible_camera = False
+        setup_render(hres, max(16, o.samples // 2), False)
+        shoot(hcam, os.path.join(out, "sprites", k + ".shadow_on.png"))
         ob.hide_render = True
+        shoot(hcam, os.path.join(out, "sprites", k + ".shadow_off.png"))
+        ob.visible_camera = True
+        info["shadow"] = {"size": list(hres), "ppm": round(hres[0] / span, 4),
+                          "anchor": [round(v, 2) for v in px_of(hcam, hres, (x, y, 0))]}
+        bpy.data.objects.remove(hcam)
+        sprites[k] = info
+    sc.render.resolution_x, sc.render.resolution_y = res
     jpath = os.path.join(out, "layers.json")
     if o.no_sprites and os.path.exists(jpath):
         with open(jpath, encoding="utf8") as f:
             sprites = json.load(f)["sprites"]
     with open(jpath, "w", encoding="utf8") as f:
-        o0, ox, oy = (px_of(cam, res, v) for v in ((0, 0, 0), (1, 0, 0), (0, 1, 0)))
-        grid = {"origin": [round(v, 3) for v in o0],                 # screen pixel of the world point (0, 0, 0)
-                "x": [round(ox[i] - o0[i], 4) for i in (0, 1)],      # screen pixels per metre along world x
-                "y": [round(oy[i] - o0[i], 4) for i in (0, 1)],      # ... and along world y
-                "forward": [round(v, 4) for v in fwd]}              # camera's view direction (for depth)
         json.dump({"layout": lay["name"], "camera": o.cam, "size": list(res), "ppm": round(ppm, 4), "grid": grid,
                    "sprites": sprites, "placed": placed}, f, indent=1)
 

@@ -7,14 +7,15 @@ LAYERS_DIR is what layers.py wrote. Needs Pillow and numpy (ComfyUI's venv has b
   --paint    use the painted ground and sprites (LAYERS_DIR/painted/, made by paint_pieces.py, or the folder
              given) instead of the plain renders
   --layout   place the pieces from this layout file instead of the one layers.py read. This is how you move a
-             building without Blender and without repainting: change its `at`, compose again. (The shadows
-             still come from the old layout until you run layers.py --no-sprites again.)
+             building without Blender and without repainting: change its `at`, compose again. Each piece
+             brings its own shadow along. A piece kind (or turn) that was never rendered needs layers.py first.
   --soft     blur the shadows a little, in pixels (default 1.5), so they look painted
 """
 import argparse
 import json
 import os
 import sys
+import zlib
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -45,38 +46,74 @@ def placements(meta, layout_path):
     return out
 
 
+def _paste(canvas, im, x, y):
+    cx, cy = max(0, -x), max(0, -y)                         # Pillow can't paste at negative positions: crop instead
+    if cx < im.width and cy < im.height:
+        canvas.alpha_composite(im.crop((cx, cy, im.width, im.height)), (x + cx, y + cy))
+
+
+def variant(src, k, pid):
+    """A sprite can have painted variants (<key>.v2.png, .v3...); each piece picks one by its name, always the same."""
+    vs = [os.path.join(src, "sprites", k + ".png")]
+    n = 2
+    while os.path.exists(os.path.join(src, "sprites", f"{k}.v{n}.png")):
+        vs.append(os.path.join(src, "sprites", f"{k}.v{n}.png"))
+        n += 1
+    return vs[zlib.crc32(pid.encode()) % len(vs)]
+
+
 def compose(d, paint=None, layout_path=None, soft=1.5):
     """paint: None for the plain renders, or the folder with the painted ground.png and sprites/."""
     meta = json.load(open(os.path.join(d, "layers.json"), encoding="utf8"))
     src = paint or d
-    bare = np.asarray(Image.open(os.path.join(d, "ground.png")).convert("RGB"), dtype=np.float32)
-    shad = np.asarray(Image.open(os.path.join(d, "ground_shadowed.png")).convert("RGB"), dtype=np.float32)
-    shadow = np.clip(shad.mean(axis=2) / np.maximum(bare.mean(axis=2), 1.0), 0, 1)
+    W, H = meta["size"]
+    scale = meta["ppm"]
+    placed = sorted(placements(meta, layout_path), key=lambda p: p["depth"])
+
+    # shadows: every piece lays its own shadow sprite where it stands (the darkest one wins where they overlap)
+    shadow = np.ones((H, W), dtype=np.float32)
+    shadows = {}
+    for p in placed:
+        k = p["sprite"]
+        s = meta["sprites"].get(k)
+        if not s or "shadow" not in s:
+            continue
+        if k not in shadows:
+            on = np.asarray(Image.open(os.path.join(d, "sprites", k + ".shadow_on.png")).convert("L"), np.float32)
+            off = np.asarray(Image.open(os.path.join(d, "sprites", k + ".shadow_off.png")).convert("L"), np.float32)
+            r = np.clip(on / np.maximum(off, 1.0), 0, 1)
+            f = scale / s["shadow"]["ppm"]
+            im = Image.fromarray((r * 255).astype(np.uint8)).resize(
+                (max(1, round(r.shape[1] * f)), max(1, round(r.shape[0] * f))), Image.BILINEAR)
+            shadows[k] = (np.asarray(im, np.float32) / 255, s["shadow"]["anchor"][0] * f, s["shadow"]["anchor"][1] * f)
+        r, ax, ay = shadows[k]
+        x, y = round(p["anchor"][0] - ax), round(p["anchor"][1] - ay)
+        x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + r.shape[1]), min(H, y + r.shape[0])
+        if x0 < x1 and y0 < y1:
+            np.minimum(shadow[y0:y1, x0:x1], r[y0 - y:y1 - y, x0 - x:x1 - x], out=shadow[y0:y1, x0:x1])
     if soft:
         shadow = np.asarray(Image.fromarray((shadow * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(soft)),
                             dtype=np.float32) / 255
-    ground = Image.open(os.path.join(src, "ground.png")).convert("RGB").resize(tuple(meta["size"]), Image.LANCZOS)
+    ground = Image.open(os.path.join(src, "ground.png")).convert("RGB").resize((W, H), Image.LANCZOS)
     g = np.asarray(ground, dtype=np.float32) * shadow[..., None]
     canvas = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)).convert("RGBA")
+
     cache = {}
     missing = set()
-    for p in sorted(placements(meta, layout_path), key=lambda p: p["depth"]):
+    for p in placed:
         k = p["sprite"]
         if k not in meta["sprites"]:
             missing.add(k)
             continue
-        if k not in cache:
+        path = variant(src, k, p["id"])
+        if path not in cache:
             s = meta["sprites"][k]
-            im = Image.open(os.path.join(src, "sprites", k + ".png")).convert("RGBA")
-            f = meta["ppm"] / s["ppm"] * (s["size"][0] / im.width)     # painted sprites may come back at another size
+            im = Image.open(path).convert("RGBA")
+            f = scale / s["ppm"] * (s["size"][0] / im.width)          # painted sprites may come back at another size
             im = im.resize((max(1, round(im.width * f)), max(1, round(im.height * f))), Image.LANCZOS)
-            a = s["anchor"]
-            cache[k] = (im, a[0] * meta["ppm"] / s["ppm"], a[1] * meta["ppm"] / s["ppm"])
-        im, ax, ay = cache[k]
-        x, y = round(p["anchor"][0] - ax), round(p["anchor"][1] - ay)
-        cx, cy = max(0, -x), max(0, -y)                    # Pillow can't paste at negative positions: crop instead
-        if cx < im.width and cy < im.height:
-            canvas.alpha_composite(im.crop((cx, cy, im.width, im.height)), (x + cx, y + cy))
+            cache[path] = (im, s["anchor"][0] * scale / s["ppm"], s["anchor"][1] * scale / s["ppm"])
+        im, ax, ay = cache[path]
+        _paste(canvas, im, round(p["anchor"][0] - ax), round(p["anchor"][1] - ay))
     if missing:
         print("no sprite yet for:", ", ".join(sorted(missing)), "(run layers.py again to render them)")
     return canvas.convert("RGB")

@@ -13,6 +13,7 @@ every piece, so the kit looks like one painting.
 import argparse
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -25,18 +26,18 @@ import paint as P  # noqa: E402
 BG = (118, 128, 96)  # plain muted green behind a sprite while it is painted (close to the grass)
 
 WHAT = {
-    "wall": "a straight section of grey stone castle wall with battlements on top",
-    "tower": "a round grey stone castle tower with battlements on top",
+    "wall": "a straight section of weathered warm sandstone castle wall with battlements on top, moss and a little ivy",
+    "tower": "a round weathered sandstone castle tower with a flat stone top ringed by battlements (no roof), moss and ivy",
     "gate": "a stone castle gatehouse with an arched gateway, wooden doors and a blue banner",
     "keep": "a big square stone castle keep with four round corner towers with pointed blue slate roofs and a flag",
     "house": "a small house with cream plaster walls, dark timber beams and a red tiled roof",
-    "bank": "a small treasury with cream walls, white columns and a shining golden pyramid roof",
+    "bank": "a small treasury with cream walls, white columns and a smooth shining gold metal pyramid roof (not tiles)",
     "hall": "a long stone hall with a blue-grey slate roof and small windows",
     "chapel": "a small chapel with cream walls, a square bell tower with a pointed slate spire and a golden cross",
     "smithy": "a blacksmith's workshop: a stone house with a slate roof, a big chimney and an open wooden shed with a forge",
     "plot": "an empty square building plot: a low stone border around bare earth with a few loose stones and a small wooden sign",
     "well": "a round stone well with a small red roof on two wooden posts",
-    "tree": "a small round green tree",
+    "tree": "one single small leafy green tree with a brown trunk (a plant, not a building)",
 }
 GROUND = ("Repaint this picture as a warm storybook watercolour and gouache illustration, soft golden morning "
           "sunlight, cosy fantasy strategy game art. It shows the ground of a castle from above: green grass outside, a "
@@ -46,9 +47,10 @@ GROUND = ("Repaint this picture as a warm storybook watercolour and gouache illu
 
 
 # The look Jorn picked (18 Dec): the first klein painting of the whole castle, a warm storybook watercolour.
-STORYBOOK = ("a warm storybook watercolour and gouache illustration, soft golden morning sunlight, sandy cream stone, "
-             "terracotta and blue-grey roofs, a little moss and ivy, fine hand-painted detail, cosy fantasy strategy "
-             "game art")
+STORYBOOK = ("a warm storybook watercolour and gouache illustration, soft golden morning sunlight, weathered warm "
+             "sandstone with moss and creeping ivy, terracotta and blue-grey roofs, fine hand-painted detail, cosy "
+             "fantasy strategy game art")
+VARIANTS = {"wall", "tower"}  # kinds that repeat a lot: paint a few versions so long walls don't show a pattern
 
 
 def piece_text(what, style_ref=False):
@@ -70,7 +72,7 @@ def paint_one(src, text, mode, seed, denoise, dst, tmp, style=None):
     else:
         g = P.zimg_graph(img, text, seed, denoise, mp)
     got = P.run(g, tmp, os.path.splitext(os.path.basename(dst))[0])
-    os.replace(got, dst)
+    shutil.move(got, dst)          # not os.replace: the temp folder can be on another drive
     return dst
 
 
@@ -82,6 +84,7 @@ def main():
     a.add_argument("--denoise", type=float, default=0.6)
     a.add_argument("--only", help="comma list of sprite keys (and/or 'ground') to paint")
     a.add_argument("--out", help="default LAYERS_DIR/painted")
+    a.add_argument("--variants", type=int, default=3, help="versions to paint of each wall and tower sprite")
     a.add_argument("--style", help="a picture whose painting style klein copies onto each piece (not the ground)")
     a.add_argument("--compose", action="store_true")
     o = a.parse_args()
@@ -101,19 +104,23 @@ def main():
     for k, s in meta["sprites"].items():
         if only and k not in only:
             continue
-        t = time.time()
         raw = Image.open(os.path.join(o.layers, "sprites", k + ".png")).convert("RGBA")
         flat = Image.new("RGB", raw.size, BG)
         flat.paste(raw, mask=raw.getchannel("A"))
         src = os.path.join(tmp, k + "_in.png")
         flat.save(src)
-        dst = os.path.join(out, "sprites", k + ".png")
-        paint_one(src, piece_text(WHAT[s["piece"]], bool(style)), o.mode, o.seed, o.denoise, dst, tmp, style)
-        painted = Image.open(dst).convert("RGB").resize(raw.size, Image.LANCZOS)
         alpha = raw.getchannel("A").filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
-        painted.putalpha(alpha)
-        painted.save(dst)
-        print(k, f"{time.time() - t:.1f}s", flush=True)
+        n = o.variants if s["piece"] in VARIANTS else 1
+        for v in range(1, n + 1):
+            t = time.time()
+            name = k if v == 1 else f"{k}.v{v}"
+            dst = os.path.join(out, "sprites", name + ".png")
+            paint_one(src, piece_text(WHAT[s["piece"]], bool(style)), o.mode, o.seed + v - 1, o.denoise, dst, tmp,
+                      style)
+            painted = Image.open(dst).convert("RGB").resize(raw.size, Image.LANCZOS)
+            painted.putalpha(alpha)
+            painted.save(dst)
+            print(name, f"{time.time() - t:.1f}s", flush=True)
 
     if o.compose:
         import compose
