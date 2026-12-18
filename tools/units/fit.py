@@ -36,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import guide  # noqa: E402
 
 ARM_BONES = ("UpperArm", "LowerArm", "Hand")
+MAX_FACES = 40000
 
 
 def cli():
@@ -108,6 +109,11 @@ def load_model(path: Path, height: float, yaw: float) -> bpy.types.Object:
     for p in me.polygons:
         p.use_smooth = True
     o.name = "model"
+    if len(me.polygons) > MAX_FACES:   # TRELLIS gives ~200k faces; ~40k is plenty at fight size and binds fast
+        d = o.modifiers.new("decimate", "DECIMATE")
+        d.ratio = MAX_FACES / len(me.polygons)
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.modifier_apply(modifier="decimate")
     return o
 
 
