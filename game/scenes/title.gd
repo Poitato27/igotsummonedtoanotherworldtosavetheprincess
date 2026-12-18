@@ -37,7 +37,7 @@ func _ready() -> void:
 	_continue = _item("Continue", _on_continue)
 	_continue.disabled = not Game.has_run()
 	_continue.sub = Game.continue_line()
-	_item("New run", func() -> void: Game.goto(Game.NEW_RUN))
+	_item("New run", func() -> void: Game.ask_new_run(self))
 	var castle := _item("Castle grounds", func() -> void: Game.goto(Game.CASTLE))
 	castle.sub = "%d Renown to spend" % Game.profile.renown
 	_item("Settings", _open_settings)

@@ -190,7 +190,7 @@ func _build_footer() -> void:
 		_start.font_size = 26
 		_start.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 		_start.position = Vector2(28, -170)
-		_start.pressed.connect(func() -> void: Game.goto(Game.NEW_RUN))
+		_start.pressed.connect(func() -> void: Game.ask_new_run(self))
 		add_child(_start)
 		var title := IronButton.new()
 		title.text = "Title"
@@ -247,6 +247,8 @@ func _select(id: StringName) -> void:
 
 
 func _input(e: InputEvent) -> void:
+	if Game.top_overlay() != null:   # a Hang Out or a yes / no box is open over the grounds
+		return
 	var dir: int = 0
 	if e.is_action_pressed("ui_left"):
 		dir = -1
