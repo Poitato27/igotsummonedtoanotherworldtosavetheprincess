@@ -1,0 +1,90 @@
+{
+ "about": "Short evenings: what a Hang Out plays when there's no heart ready and no favorite moment picked (GDD section 8). One shared pool for every unit. How the game uses it: game/data/text/README.md.",
+ "evenings": [
+  {
+   "id": "tavern",
+   "lines": [
+    "You and {name} share a drink in the tavern after the night's fighting, at the small table by the fire that nobody else ever seems to want.",
+    "For a while neither of you talks about the war at all, and it's the best hour you've had in days."
+   ]
+  },
+  {
+   "id": "wall_walk",
+   "lines": [
+    "You walk the wall with {name} as the light goes, past the sleepy guards and the new cracks in the stone.",
+    "Halfway around, {name} stops to point out a fox in the field below, and you both watch it until it's gone."
+   ]
+  },
+  {
+   "id": "gate",
+   "lines": [
+    "You find {name} at the gate, checking the bars and hinges one more time before dark.",
+    "You help without being asked, and {name} tries hard not to look pleased about it, which doesn't work very well."
+   ]
+  },
+  {
+   "id": "training_yard",
+   "lines": [
+    "{name} talks you into a practice round in the training yard, with wooden swords and far too many people watching.",
+    "You lose, and then you lose again.",
+    "By the third round the whole yard is laughing, {name} loudest of all."
+   ]
+  },
+  {
+   "id": "kitchens",
+   "lines": [
+    "The cooks have gone to bed, so you and {name} raid the kitchens for bread, cheese and the last of the apples.",
+    "You eat sitting on the flour sacks, talking about nothing much, and leave the place a lot messier than you found it."
+   ]
+  },
+  {
+   "id": "stables",
+   "lines": [
+    "You help {name} settle the horses for the night, brushing them down while they stamp and complain.",
+    "It's quiet, warm work, and when it's done, neither of you is in any hurry to leave."
+   ]
+  },
+  {
+   "id": "keep_roof",
+   "lines": [
+    "You and {name} climb to the top of the Keep with a blanket and a bottle of something cheap.",
+    "The enemy's fires are burning in the tree line, but up here, for an hour, they feel very far away."
+   ]
+  },
+  {
+   "id": "chapel_steps",
+   "lines": [
+    "You sit with {name} on the chapel steps while the bell rings for the evening.",
+    "Neither of you is much for prayers, but you stay until the last note is gone, and somehow that feels like enough."
+   ]
+  },
+  {
+   "id": "armory",
+   "lines": [
+    "{name} is in the armory, sharpening blades, so you pull up a stool and take one too.",
+    "You work side by side, swapping stories about the worst fights you've ever seen, and end up laughing about them anyway."
+   ]
+  },
+  {
+   "id": "guardroom",
+   "lines": [
+    "You find {name} in the guardroom, losing at dice to two of the night guards.",
+    "You sit down to help, and together you lose even faster, which everyone at the table agrees is a kind of talent."
+   ]
+  },
+  {
+   "id": "well_rain",
+   "lines": [
+    "A short rain passes over the castle, and you and {name} wait it out under the little roof by the well.",
+    "You talk about home, whatever that means for each of you, until the rain stops and then for a while after that."
+   ]
+  },
+  {
+   "id": "hall_fire",
+   "lines": [
+    "Most of the castle is asleep, but {name} is still up, sitting by the fire in the Great Hall.",
+    "You sit down, add another log, and talk until it burns low, about everything except tomorrow."
+   ]
+  }
+ ]
+}
