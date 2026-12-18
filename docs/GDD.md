@@ -1,6 +1,6 @@
 # I Got Summoned to Another World to Save the Princess: Game Design Document
 
-GDD v2.1 · 18 Dec 2026 · working title
+GDD v2.2 · 18 Dec 2026 · working title
 
 This is the one plan for the game. It's written to be read from top to bottom. When a decision changes, the
 text below changes with it, so there's never an old version hiding in here. Every number is a starting number:
@@ -104,6 +104,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **bond** | How close you are to a unit. |
 | **heart** | A step on a heroine's bond bar (5 hearts). Each heart opens a scene. |
 | **Hang Out** | Spending an evening with one unit in the Great Hall. |
+| **night 0** | The short first night of a run: 3 fights against wild animals, before the first day. |
 | **advisor** | The heroine you pick at the start of a run. She stands with you on the wall every day of that run. |
 
 The between-run upgrade is always "castle level", and the in-run gold buy is always "Upgrade Keep". They
@@ -115,8 +116,27 @@ never share a name, so players can't mix them up.
 
 ### Shape of a run
 
-A run is **10 nights of 5 fights**, 50 fights in all, with a day before each night. You win the run by
-beating Lord Malgrave at the end of night 10. You lose when castle health reaches 0.
+A run opens in a fight, not on the wall. **Night 0** is a short first night of 3 fights against wild animals,
+so you put your first units on the board before you ever see the castle by day. After that come **10 nights of
+5 fights**, 50 fights in all, with a day before each one. You win the run by beating Lord Malgrave at the end
+of night 10. You lose when castle health reaches 0.
+
+### Night 0: the first night
+
+You arrive at Greywall at dusk with 10 gold, and the shop is already open. Night 0 is a normal prep and fight
+night with a team size of 3, but the enemies are **wild animals** from the forest instead of Malgrave's army:
+
+| Fight | Enemies |
+|---|---|
+| 1 | 2 Wolves |
+| 2 | 2 Wolves and a Boar |
+| 3 | a Bear (elite, with the "!" mark) and 2 Wolves |
+
+Wild animals all fight in melee and move 25% faster than soldiers. Wolf is a 1-cost body, Boar a 2-cost body
+with +25% health, and Bear a 3-cost body; they use the same cost tables as every other unit. Night 0 has no
+night modifiers, and its fights pay gold like any other fight (+5, +1 for a win, +3 for the elite). A lost fight
+does castle damage by the normal rule. Night 0 doesn't count toward the 50 fights, the wave budget formula or
+Renown. After fight 3 the sun comes up, and the first day starts on the wall.
 
 | Night | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -138,16 +158,17 @@ screen.
 
 ### Starting a run
 
-The Start a run screen asks three things:
+The Start a run screen asks two things:
 
 - **Your advisor:** pick one of the 8 heroines. She stands with you on the wall every day of this run, gives
   you a short tip about tonight, and her Hang Out button is right there on the day screen. She doesn't need to
   be in your army, and picking her gives no fight bonus, so pick whoever you like. The tutorial run has no
   pick: Isolde is your advisor.
-- **Difficulty:** Normal, or any difficulty level you've opened (section 6).
-- **Story mode:** on or off (section 6).
+- **Difficulty:** one row with every choice in it: Story, Normal, and difficulty levels 1 to 5. Levels you
+  haven't opened yet show a lock and say how to open them (section 6).
 
-Then "Start night 1" starts the run.
+When you pick a heroine, her picture and a short line about her show next to the row of heroines. Then
+"Start the run" begins night 0.
 
 ### What carries over between nights
 
@@ -160,7 +181,7 @@ Gold is the only money in a run. It never carries over to the next run, and it n
 
 | Source | Gold |
 |---|---|
-| Start of the run | 10 |
+| Start of the run (night 0) | 10 |
 | Castle income (start of each day) | 3 + the night number (4 before night 1, 13 before night 10) |
 | Every fight | +5 |
 | Every fight won | +1 more |
@@ -551,8 +572,9 @@ below. Each level adds one clear rule, and most of its extra strength lands on n
 
 Each level gives +15% Renown. Difficulty never locks story, and story never needs difficulty.
 
-**Story mode** (a setting, any time): enemies 20% weaker and +20 castle health. It gives the same Renown and
-bond, and it's for players who mainly want the heroines' stories.
+**Story** is the easiest choice on the same difficulty row: enemies 20% weaker and +20 castle health. It gives
+the same Renown and bond, and it's for players who mainly want the heroines' stories. Like every difficulty, you
+pick it when you start a run, and it stays for that run.
 
 ---
 
@@ -781,7 +803,7 @@ sell, Space start fight or night, Esc pause.
 
 **Settings:** text size, how long text stays up, fight speed default, hold times (or press twice instead),
 color-blind rings (yours get a shape as well as a color), reduced motion, music, voice and sound volume,
-fullscreen and resolution, Story mode, and the adult content toggle. Subtitles are always on.
+fullscreen and resolution, and the adult content toggle. Subtitles are always on.
 
 **Saving:** the game saves after every buy, sell, move and day action. Quitting, a crash or a sleep goes back
 to the same screen with the same shop. A fight in progress replays from its start with the same board, and the
@@ -876,7 +898,7 @@ An ordered list. Each step is done when its check passes. There are no dates.
 | 1 | **Data and fight sim.** The 20 units and 7 traits from `reference/balance/` as `.tres` files; the headless fight sim; replay hashes in CI. | The sim gives the same fight results as the old balance data on 100 stored fights, and CI checks the hashes. |
 | 2 | **One night, grey boxes.** Board, bench, shop, combine, sell, reroll, lock, team size, Upgrade Keep, 5 fights with generated waves, fight result. Controller and mouse. | You can play night 1 to the end with a controller only. |
 | 3 | **The whole run.** 10 nights, enemy types, night modifiers, elites, bosses, castle health, a plain day screen with the 11 buildings and their buys, run end, Renown, saving. | The bots play 2,000 runs and the base game test (section 13) passes. |
-| 4 | **The castle.** Castle grounds screen, castle levels, building levels with Renown, difficulty levels, Story mode. | Every balance test in section 13 passes. |
+| 4 | **The castle.** Castle grounds screen, castle levels, building levels with Renown, the difficulty row (Story, Normal, levels 1-5). | Every balance test in section 13 passes. |
 | 5 | **Look slice.** The painted board, 3 painted units with poses and one spell, the dawn-on-the-wall screen, the castle grounds from the kit, the picked UI look. | Jorn signs off on screenshots of prep, fight and day. |
 | 6 | **Tutorial.** The tutorial run and the build tutorial, with tips. | A new player gets from the title to run 1 without help (checked with outside testers). |
 | 7 | **First playtest build.** Windows `.exe` with the look slice and the tutorial. | Jorn plays it. (No build goes to him before step 5 and step 6 are done: real board art, themed UI and a tutorial.) |
