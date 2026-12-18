@@ -35,3 +35,8 @@ a short evening (GDD section 8): text on a dark screen, no art, no voice, then t
 - `{name}` is the unit's short name. The texts never use he or she, so they work for every unit.
 - Each entry in `lines` is one click.
 - Pick at random, but not one this unit has seen in its last 3 Hang Outs.
+
+## `advisors.json`: the Start a run screen
+
+- `intro` is the line at the top of the advisor pick: what an advisor is and why you'd pick one.
+- `heroines.<id>` is the "why pick her" line shown next to her picture when she's selected.

@@ -106,9 +106,24 @@ def check_evenings() -> int:
     return len(ids)
 
 
+def check_advisors() -> int:
+    data = json.loads((TEXT / "advisors.json").read_text(encoding="utf-8"))
+    if len(data["intro"]) > 260:
+        errors.append("advisors/intro: too long (max 260)")
+    check_style("advisors/intro", data["intro"])
+    if set(data["heroines"]) != set(HEROINES):
+        errors.append("advisors: needs exactly the 8 heroines")
+    for h, txt in data["heroines"].items():
+        if len(txt) > 160:
+            errors.append(f"advisors/{h}: {len(txt)} characters (max 160)")
+        check_style(f"advisors/{h}", txt)
+    return len(data["heroines"])
+
+
 tips = check_tips()
+advisors = check_advisors()
 evenings = check_evenings()
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {tips} advisor tips, {evenings} short evenings")
+print(f"OK: {tips} advisor tips, {advisors} advisor blurbs, {evenings} short evenings")
