@@ -1,0 +1,420 @@
+{
+ "_about": "Nell Cooper, Royal Guard archer (1 cost). Light crossbow.",
+ "look": "Nell, a grown woman of twenty with a short brown bob, freckles and a cheerful grin, wearing a blue and white royal guard tabard over a padded jacket, a small round blue cap, a brown belt with bolts, white leggings and brown boots, holding a light crossbow",
+ "back_look": "the back of her head with a short brown bob under a small blue cap, a blue and white royal tabard on her back, a brown belt",
+ "colors": {
+  "skin": [
+   0.93,
+   0.78,
+   0.68
+  ],
+  "trim": [
+   0.85,
+   0.65,
+   0.25
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.86,
+   0.88,
+   0.92
+  ],
+  "book": [
+   0.38,
+   0.12,
+   0.1
+  ],
+  "bow": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "flame": [
+   1.0,
+   0.42,
+   0.08
+  ],
+  "flame_core": [
+   1.0,
+   0.88,
+   0.45
+  ],
+  "hair": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "armor": [
+   0.85,
+   0.85,
+   0.88
+  ],
+  "tabard": [
+   0.15,
+   0.3,
+   0.7
+  ],
+  "boots": [
+   0.35,
+   0.22,
+   0.13
+  ]
+ },
+ "outfit": "knight",
+ "hair": "short",
+ "helmet": false,
+ "props": {
+  "RightHand": "crossbow"
+ },
+ "spell_hand": "hand_r",
+ "poses": {
+  "idle": {
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -20
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -10
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "raise": {
+   "Chest": [
+    [
+     "Z",
+     5.0
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     5.0
+    ],
+    [
+     "Z",
+     -12.5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -37.5
+    ],
+    [
+     "Z",
+     -12.5
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -5.0
+    ],
+    [
+     "X",
+     -22.5
+    ],
+    [
+     "Z",
+     -10.0
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -5.0
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -35.0
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     6.0
+    ],
+    [
+     "X",
+     -15.0
+    ],
+    [
+     "Z",
+     5.0
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     5.0
+    ]
+   ],
+   "Spine": [
+    [
+     "Z",
+     15.0
+    ]
+   ]
+  },
+  "aim": {
+   "Spine": [
+    [
+     "Z",
+     30
+    ]
+   ],
+   "Chest": [
+    [
+     "Z",
+     10
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     10
+    ],
+    [
+     "Z",
+     -25
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -35
+    ],
+    [
+     "Z",
+     10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -50
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -40
+    ],
+    [
+     "Z",
+     -20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -50
+    ],
+    [
+     "Z",
+     -25
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     10
+    ]
+   ]
+  },
+  "shoot": {
+   "Spine": [
+    [
+     "X",
+     -6
+    ],
+    [
+     "Z",
+     30
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -4
+    ],
+    [
+     "Z",
+     10
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     4
+    ],
+    [
+     "Z",
+     -25
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -28
+    ],
+    [
+     "Z",
+     10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -62
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -35
+    ],
+    [
+     "Z",
+     -20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -50
+    ],
+    [
+     "Z",
+     -25
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     10
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     30
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -60
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -12
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     10
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "raise",
+   "aim",
+   "shoot"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.0
+}

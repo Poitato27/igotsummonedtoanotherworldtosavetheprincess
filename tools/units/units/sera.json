@@ -1,6 +1,6 @@
 {
  "_about": "Seraphine \"Sera\" Vale, Flame Spellblade. Big flame greatsword in the right hand. Melee poses like Isolde.",
- "look": "Sera, a grown woman of twenty-two with long wild bright red hair tied high, amber eyes and a cocky grin, wearing red and gold plate armour with a gold breastplate, red sleeves and leggings, black gloves, a red cloth skirt and gold greaves, holding a huge red flame greatsword",
+ "look": "Sera, a grown woman of twenty-two with long wild bright red hair tied high, amber eyes and a cocky grin, wearing red and gold plate armour with a gold breastplate, red sleeves and leggings, black gloves, a red cloth skirt and gold greaves, holding a sword wrapped in bright orange and yellow flames",
  "back_look": "the back of her head with long wild bright red hair tied high, red and gold armour on her back and shoulders, a red cloth skirt and gold greaves",
  "colors": {
   "skin": [
@@ -63,7 +63,7 @@
  "hair": "ponytail",
  "helmet": false,
  "props": {
-  "RightHand": "greatsword"
+  "RightHand": "flamesword"
  },
  "spell_hand": "hand_r",
  "poses": {
@@ -393,5 +393,5 @@
   ],
   "hurt": "hurt"
  },
- "frame_m": 3.3
+ "frame_m": 3.0
 }
