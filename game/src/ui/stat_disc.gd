@@ -1,0 +1,31 @@
+## A small parchment disc with a number and a caption under it (Health / Attack / Range).
+class_name StatDisc
+extends Control
+
+var value: String = ""
+var caption: String = ""
+
+
+func _init(v: String = "", cap: String = "") -> void:
+	value = v
+	caption = cap
+	custom_minimum_size = Vector2(80, 86)
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func set_value(v: String) -> void:
+	value = v
+	queue_redraw()
+
+
+func _draw() -> void:
+	var c := Vector2(size.x * 0.5, 30)
+	var r: float = 27.0
+	for i: int in 3:
+		draw_circle(c + Vector2(0, 3), r + 4.0 - i, Color(0, 0, 0, 0.12))
+	draw_circle(c, r + 3.0, Color("6a4a2a"))
+	draw_circle(c, r + 1.5, Color("c9a35a"))
+	Period.fill(self, Period.circle_poly(c, r, 40), Period.Mat.PARCH, 1.0, Color(1.06, 1.04, 1.0))
+	Period.text_centered(self, Period.XBOLD_FONT, 21 if value.length() < 4 else 18, value, c, Period.INK)
+	Period.text_centered(self, Period.BOLD_FONT, 13, caption.to_upper(), Vector2(c.x, 76), Period.INK2)
