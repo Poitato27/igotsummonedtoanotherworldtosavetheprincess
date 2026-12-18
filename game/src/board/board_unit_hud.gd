@@ -41,7 +41,7 @@ func _draw() -> void:
 			var a: float = t * 4.0 + TAU * i / 3.0
 			_star(Vector2(cos(a) * 16.0 * d, sy - 10.0 * d + sin(a) * 5.0 * d), r * 0.9, Color(1, 0.93, 0.4))
 	if unit.hovered and unit.data != null:
-		var font: Font = ThemeDB.fallback_font
+		var font: Font = FloatText.name_font()
 		var fs: int = int(22.0 * d)
 		var text: String = unit.data.short_name
 		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
