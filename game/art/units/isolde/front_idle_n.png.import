@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctik68fmspexn"
-path="res://.godot/imported/cast.png-3c7ff9efb8f61a5759c28d0a3670c3c0.ctex"
+uid="uid://b2li254hv04gc"
+path="res://.godot/imported/front_idle_n.png-b5b0c40be80a9ed71fed26fdd6f30791.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/units/isolde/cast.png"
-dest_files=["res://.godot/imported/cast.png-3c7ff9efb8f61a5759c28d0a3670c3c0.ctex"]
+source_file="res://art/units/isolde/front_idle_n.png"
+dest_files=["res://.godot/imported/front_idle_n.png-b5b0c40be80a9ed71fed26fdd6f30791.ctex"]
 
 [params]
 

@@ -32,7 +32,12 @@ var number_stack: int = 0
 var body: Node2D       # lunges and shakes move this, not the unit
 var sprite: Sprite2D
 var hud: BoardUnitHud
-var frames: Dictionary = {}
+var frames: UnitArt.UnitFrames
+## &"back" on your side (looking up the board), &"front" for enemies; turns toward targets.
+var facing: StringName = &"back"
+var _pose: StringName = &"idle"
+var _seq: Array[StringName] = []
+var _seq_step: float = 0.0
 var _mat: ShaderMaterial
 var _pose_left: float = 0.0
 var _flash: float = 0.0
@@ -52,8 +57,8 @@ func setup(p_source: Variant, p_data: UnitData, p_star: int, p_enemy: bool, p_gh
 	add_child(body)
 	sprite = Sprite2D.new()
 	sprite.centered = false
-	sprite.offset = -UnitArt.FOOT
-	sprite.texture = frames[&"idle"]
+	facing = &"front" if enemy else &"back"
+	_show(frames.idle)
 	_mat = ShaderMaterial.new()
 	_mat.shader = SHADER
 	sprite.material = _mat
@@ -70,19 +75,42 @@ func setup(p_source: Variant, p_data: UnitData, p_star: int, p_enemy: bool, p_gh
 
 func _update_scale() -> void:
 	depth = BoardGeometry.depth_scale(position)
-	var s: float = SPRITE_SCALE * depth * (1.12 if held else 1.0)
+	var s: float = SPRITE_SCALE * depth * (1.12 if held else 1.0) * UnitArt.STAND_IN_FIG_H / frames.fig_h
 	sprite.scale = Vector2(s, s)
 
 
+func _show(pose: StringName) -> void:
+	_pose = pose
+	var t: Texture2D = frames.get_tex(facing, pose)
+	sprite.texture = t
+	var ft: Vector2 = frames.get_foot(facing, pose)
+	sprite.offset = Vector2(-(t.get_width() - ft.x) if sprite.flip_h else -ft.x, -ft.y)
+
+
+## Holds one pose for a while, then goes back to idle.
 func set_pose(pose: StringName, seconds: float) -> void:
-	sprite.texture = frames.get(pose, frames[&"idle"])
+	_seq.clear()
+	_show(pose)
 	_pose_left = seconds
 
 
-func face(dx: float) -> void:
+## Plays poses in order (attack: wind up, swing, hit) over the given time.
+func play_sequence(poses: Array[StringName], seconds: float) -> void:
+	if poses.is_empty():
+		return
+	_seq = poses.duplicate()
+	_seq_step = seconds / poses.size()
+	_show(_seq.pop_front())
+	_pose_left = _seq_step
+
+
+## Turns toward a direction (dx, dy in board pixels): mirror left/right, back view when it is up the board.
+func face(dx: float, dy: float = 0.0) -> void:
 	if absf(dx) > 2.0:
 		sprite.flip_h = dx < 0.0
-		sprite.offset.x = -UnitArt.FOOT.x if not sprite.flip_h else -(320.0 - UnitArt.FOOT.x)
+	if absf(dy) > 2.0 and frames.has_facing(&"front") and frames.has_facing(&"back"):
+		facing = &"back" if dy < 0.0 else &"front"
+	_show(_pose)
 
 
 func flash(strength: float = 1.0) -> void:
@@ -104,7 +132,11 @@ func _process(delta: float) -> void:
 	if _pose_left > 0.0:
 		_pose_left -= delta
 		if _pose_left <= 0.0:
-			sprite.texture = frames[&"idle"]
+			if not _seq.is_empty():
+				_show(_seq.pop_front())
+				_pose_left = _seq_step
+			else:
+				_show(frames.idle)
 	_flash = maxf(0.0, _flash - delta * 7.0)
 	_mat.set_shader_parameter(&"flash", _flash * 0.85)
 	if _shake > 0.0:
@@ -146,4 +178,5 @@ func _draw() -> void:
 ## Ends any lunge or shake and puts the body back.
 func settle() -> void:
 	body.position = Vector2.ZERO
-	sprite.texture = frames[&"idle"]
+	_seq.clear()
+	_show(frames.idle)

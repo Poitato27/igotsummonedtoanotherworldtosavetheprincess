@@ -642,7 +642,7 @@ func _anim_move(id: int, to_hex: int, jump: bool) -> void:
 	if bu == null:
 		return
 	var to: Vector2 = BoardGeometry.hex_center(to_hex)
-	bu.face(to.x - bu.position.x)
+	bu.face(to.x - bu.position.x, to.y - bu.position.y)
 	var u: CombatUnit = _sim.units[id]
 	var t: float = _dur(float(u.move_ticks) / TICKS_PER_SECOND) * 0.95
 	if jump:
@@ -661,12 +661,14 @@ func _anim_attack(id: int, target: int) -> void:
 	if bu == null or tg == null:
 		return
 	var d: Vector2 = tg.position - bu.position
-	bu.face(d.x)
+	bu.face(d.x, d.y)
 	var u: CombatUnit = _sim.units[id]
 	var reach: float = 26.0 if not u.is_ranged else 10.0
 	var lunge: Vector2 = d.normalized() * reach * bu.depth
-	bu.set_pose(&"strike", _dur(0.22))
+	bu.play_sequence(bu.frames.attack, _dur(0.3))
 	var tw: Tween = bu.create_tween()
+	if bu.frames.attack.size() > 1:
+		tw.tween_property(bu.body, "position", -lunge * 0.25, _dur(0.3 * (bu.frames.attack.size() - 1) / bu.frames.attack.size()))
 	tw.tween_property(bu.body, "position", lunge, _dur(0.07)).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tw.tween_property(bu.body, "position", Vector2.ZERO, _dur(0.16)).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	if u.is_ranged:
@@ -690,7 +692,7 @@ func _anim_damage(id: int, amount: int) -> void:
 	bu.flash(1.0)
 	bu.shake(1.0)
 	if bu._pose_left <= 0.0:
-		bu.set_pose(&"hurt", _dur(0.15))
+		bu.set_pose(bu.frames.hurt, _dur(0.15))
 	if amount <= 0:
 		_anim_number(id, "Blocked", Color(0.78, 0.88, 1.0), 24)   # all soaked by a shield
 		return
@@ -721,7 +723,7 @@ func _anim_cast(id: int, _target: int) -> void:
 	var bu: BoardUnit = _fu(id)
 	if bu == null:
 		return
-	bu.set_pose(&"cast", _dur(0.4))
+	bu.play_sequence(bu.frames.cast, _dur(0.4))
 	bu.flash(0.55)
 	_anim_burst(id, UnitArt.ring_color(bu.data, bu.enemy).lightened(0.25), 0.45)
 
