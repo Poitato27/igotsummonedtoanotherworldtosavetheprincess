@@ -223,7 +223,7 @@ func face(u: Unit, target: Vector2) -> void:
 	var d := target - u.position
 	u.flip = d.x < 0.0
 	if u.frames.has("back"):
-		u.facing = "back" if d.y < -60.0 else "front"
+		u.facing = "front" if d.y > 60.0 else "back"
 
 
 func hop(u: Unit, to: Vector2, dur: float) -> void:
