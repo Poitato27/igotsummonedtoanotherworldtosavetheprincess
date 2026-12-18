@@ -36,7 +36,7 @@ func _reload(run: RunState) -> RunState:
 
 
 func test_day_round_trip() -> void:
-	var run := RunState.new(_content(), 4242, &"maren", true)
+	var run := RunState.new(_content(), 4242, &"maren", RunState.STORY)
 	_play(run, 10)
 	assert_true(run.is_day(), "two nights done: it's day")
 	var loaded: RunState = _reload(run)
@@ -44,7 +44,8 @@ func test_day_round_trip() -> void:
 	assert_eq(loaded.to_dict(), run.to_dict())
 	assert_true(loaded.is_day())
 	assert_eq(loaded.advisor, &"maren")
-	assert_true(loaded.story_mode)
+	assert_true(loaded.story_mode())
+	assert_eq(loaded.difficulty, RunState.STORY)
 	assert_eq(loaded.enemy_type_for(5), run.enemy_type_for(5), "same night map from the seed")
 	assert_eq(loaded.boss_for(5), run.boss_for(5))
 

@@ -270,7 +270,7 @@ func start_fight() -> FightSetup:
 	s.rng_seed = RngStreams.stream_seed(run.run_seed, RngStreams.Stream.COMBAT, run.night, fight, 1 if final_stand else 0)
 	s.enemy_type = run.enemy_type_for(run.night)
 	s.record_events = true
-	if run.story_mode:
+	if run.story_mode():
 		s.enemy_health_pm = RunState.STORY_ENEMY_HEALTH_PM
 	var boons: Array[BoonData] = run.boon_list()
 	var hexes: Array = run.board.keys()

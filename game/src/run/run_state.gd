@@ -20,7 +20,11 @@ const DRILL_ATTACK_PM: int = 60
 const REPAIR_PRICE: int = 6
 const REPAIR_HEALTH: int = 5
 const WALLS_HEALTH: int = 5
-## Story mode: enemies 20% weaker and +20 castle health.
+## Difficulty (GDD section 6): -1 = Story, 0 = Normal, 1..5 = difficulty levels.
+const STORY: int = -1
+const NORMAL: int = 0
+const MAX_DIFFICULTY: int = 5
+## Story: enemies 20% weaker and +20 castle health.
 const STORY_ENEMY_HEALTH_PM: int = -200
 const STORY_CASTLE_BONUS: int = 20
 
@@ -28,7 +32,8 @@ var content: ContentSet
 var rc: RunContent
 var run_seed: int = 0
 var advisor: StringName = &""
-var story_mode: bool = false
+## -1 = Story, 0 = Normal, 1..5 = difficulty levels. Picked at the start and kept for the run.
+var difficulty: int = NORMAL
 ## 1..10, the night you are on (or about to start).
 var night: int = 1
 var gold: int = 0
@@ -98,15 +103,15 @@ var _mods: Array[Array] = []
 var _boss5: UnitData
 
 
-func _init(p_content: ContentSet, p_run_seed: int, p_advisor: StringName, p_story_mode: bool = false) -> void:
+func _init(p_content: ContentSet, p_run_seed: int, p_advisor: StringName, p_difficulty: int = NORMAL) -> void:
 	content = p_content
 	rc = RunContent.default()
 	run_seed = p_run_seed
 	advisor = p_advisor
-	story_mode = p_story_mode
+	difficulty = clampi(p_difficulty, STORY, MAX_DIFFICULTY)
 	pool = ShopPool.new(content)
 	bench.resize(BENCH_SLOTS)
-	if story_mode:
+	if story_mode():
 		castle_max += STORY_CASTLE_BONUS
 		castle_health = castle_max
 	gold = START_GOLD
@@ -115,6 +120,11 @@ func _init(p_content: ContentSet, p_run_seed: int, p_advisor: StringName, p_stor
 
 
 # ---------------------------------------------------------------- the run map
+
+## Story: enemies 20% weaker and +20 castle health.
+func story_mode() -> bool:
+	return difficulty == STORY
+
 
 func night_kind(n: int) -> StringName:
 	return KINDS[clampi(n, 1, NIGHTS) - 1]
@@ -540,7 +550,7 @@ func to_dict() -> Dictionary:
 	for id: StringName in boons:
 		bo.append(String(id))
 	return {
-		"seed": str(run_seed), "advisor": String(advisor), "story_mode": story_mode,
+		"seed": str(run_seed), "advisor": String(advisor), "difficulty": difficulty,
 		"night": night, "gold": gold, "castle_health": castle_health, "castle_max": castle_max,
 		"keep_tier": keep_tier, "ledger": ledger.duplicate(), "board": b, "bench": bn, "pool": left,
 		"fights_won": fights_won, "fights_played": fights_played, "won": _won, "lost": _lost,
@@ -554,7 +564,7 @@ func to_dict() -> Dictionary:
 
 
 static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
-	var r := RunState.new(p_content, int(String(d.get("seed", "0"))), StringName(String(d.get("advisor", "isolde"))), bool(d.get("story_mode", false)))
+	var r := RunState.new(p_content, int(String(d.get("seed", "0"))), StringName(String(d.get("advisor", "isolde"))), _difficulty_in(d))
 	r.night = int(d.get("night", 1))
 	r.gold = int(d.get("gold", 0))
 	r.castle_health = int(d.get("castle_health", r.castle_health))
@@ -598,6 +608,13 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 	if ns is Dictionary and not bool(ns.get("over", false)):
 		r.night_state = NightState.from_dict(r, ns)
 	return r
+
+
+## Saves from before difficulty levels had a story_mode switch.
+static func _difficulty_in(d: Dictionary) -> int:
+	if d.has("difficulty"):
+		return int(d["difficulty"])
+	return STORY if bool(d.get("story_mode", false)) else NORMAL
 
 
 ## The castle part of the save: buildings, buys and their waits (CastleBuys).
