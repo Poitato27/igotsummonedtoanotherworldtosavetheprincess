@@ -1,0 +1,344 @@
+## The right side of the night screen: the hovered unit's sheet, or the battle tally during a fight.
+## Pass OwnedUnit, CombatUnit or UnitData to show_unit(); call show_tally() each frame of a fight.
+class_name UnitSheet
+extends PeriodPanel
+
+enum TallyMode { DEALT, TAKEN, HEALED }
+
+var config: FightConfig
+var tally_mode: TallyMode = TallyMode.DEALT
+
+var _portrait: Portrait
+var _ribbon: Ribbon
+var _body: VBoxContainer
+var _seal: Control
+var _tally_rows: VBoxContainer
+var _tally_foot: Label
+var _tabs: Array[IronButton] = []
+var _mode: StringName = &""
+
+
+func _init() -> void:
+	shape = Shape.CARD
+	pad = Vector4(22, 0, 22, 18)
+	custom_minimum_size = Vector2(320, 640)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+func _ready() -> void:
+	super._ready()
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	add_child(v)
+	var top := Control.new()
+	top.custom_minimum_size = Vector2(0, 150)
+	v.add_child(top)
+	_portrait = Portrait.new()
+	_portrait.radius = 66.0
+	_portrait.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_portrait.position = Vector2(-71, -40)
+	top.add_child(_portrait)
+	_seal = _SwordSeal.new()
+	_seal.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_seal.position = Vector2(-71, -40)
+	_seal.size = Vector2(142, 142)
+	top.add_child(_seal)
+	_ribbon = Ribbon.new()
+	_ribbon.font_size = 30
+	_ribbon.width = 270.0
+	_ribbon.custom_minimum_size = Vector2(0, 50)
+	v.add_child(_ribbon)
+	_body = VBoxContainer.new()
+	_body.add_theme_constant_override("separation", 8)
+	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(_body)
+	show_empty()
+
+
+func _clear() -> void:
+	for c: Node in _body.get_children():
+		_body.remove_child(c)
+		c.queue_free()
+	_tabs.clear()
+	_tally_rows = null
+
+
+func show_empty() -> void:
+	_mode = &"empty"
+	_clear()
+	_portrait.visible = true
+	_seal.visible = false
+	_portrait.set_unit_blank()
+	_ribbon.text = "Your team"
+	_ribbon.blue = true
+	var l := Period.label("Point at a unit on the board, the bench or in the shop to see her sheet here.", 17, Period.INK2, Period.ITALIC_FONT)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_body.add_child(l)
+
+
+## unit: OwnedUnit, CombatUnit or UnitData. board_traits: NightState.active_traits() (may be empty).
+func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
+	var d: UnitData = null
+	var star: int = 1
+	var hp_now: int = -1
+	if unit is UnitData:
+		d = unit
+	elif unit is CombatUnit:
+		var cu: CombatUnit = unit
+		d = cu.data
+		star = cu.star
+		hp_now = cu.hp
+	elif unit != null and unit.get("data") is UnitData:
+		d = unit.get("data")
+		star = int(unit.get("star"))
+	if d == null:
+		show_empty()
+		return
+	_mode = &"unit"
+	_clear()
+	_portrait.visible = true
+	_seal.visible = false
+	_portrait.set_unit(d)
+	_portrait.ring = Color("3a6ab8") if not d.is_enemy else Color("b83a2c")
+	_ribbon.text = d.short_name
+	_ribbon.blue = false
+	# stars, price, role
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10)
+	row.add_child(Period.label("★".repeat(star) + "☆".repeat(maxi(0, 3 - star)), 18, Color("b08a3a"), Period.BOLD_FONT))
+	if not d.is_enemy:
+		row.add_child(PriceTag.make(d.cost, 16))
+	row.add_child(Period.label(Period.role_name(d.role), 16, Period.INK2, Period.BOLD_FONT))
+	_body.add_child(row)
+	# trait chips
+	var chips := HFlowContainer.new()
+	chips.alignment = FlowContainer.ALIGNMENT_CENTER
+	chips.add_theme_constant_override("h_separation", 10)
+	for t: TraitData in d.traits:
+		var chip := HBoxContainer.new()
+		chip.add_theme_constant_override("separation", 3)
+		chip.add_child(TraitBadge.make(t, false, true))
+		chip.add_child(Period.label(t.display_name, 15, Period.INK, Period.XBOLD_FONT))
+		chips.add_child(chip)
+	_body.add_child(chips)
+	# stats
+	if config != null:
+		var st: Dictionary = Period.unit_stats(config, d, star)
+		var discs := HBoxContainer.new()
+		discs.alignment = BoxContainer.ALIGNMENT_CENTER
+		discs.add_theme_constant_override("separation", 10)
+		var hp_text: String = str(st["health"]) if hp_now < 0 else str(hp_now)
+		discs.add_child(StatDisc.new(hp_text, "Health"))
+		discs.add_child(StatDisc.new(str(st["attack"]), "Attack"))
+		discs.add_child(StatDisc.new(str(st["range"]), "Range"))
+		_body.add_child(discs)
+	# ability
+	if d.ability != null:
+		_body.add_child(HSeparator.new())
+		_body.add_child(Period.title_label(d.ability.display_name, 22, Period.INK))
+		var at := Period.label(d.ability.text, 16, Period.INK)
+		at.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_body.add_child(at)
+		if config != null:
+			var mana: int = config.base_mana_max[clampi(d.cost, 1, 5) - 1]
+			_body.add_child(Period.label("Needs %d mana" % mana, 14, Period.BLUE, Period.XBOLD_FONT))
+	# her traits on your board
+	if not board_traits.is_empty() and not d.traits.is_empty():
+		_body.add_child(HSeparator.new())
+		var h := Period.title_label("Her traits on your board", 19, Period.RED_TEXT)
+		h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_body.add_child(h)
+		for t: TraitData in d.traits:
+			var count: int = 0
+			for e: Dictionary in board_traits:
+				var et: TraitData = e["trait"]
+				if et.id == t.id:
+					count = int(e["count"])
+			var next: int = t.tiers[t.tiers.size() - 1] if not t.tiers.is_empty() else 1
+			for tier: int in t.tiers:
+				if count < tier:
+					next = tier
+					break
+			_body.add_child(_trait_bar(t, count, next))
+
+
+func _trait_bar(t: TraitData, count: int, next: int) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.add_child(TraitBadge.make(t, count == 0, true))
+	var n := Period.label(t.display_name, 15, Period.INK, Period.XBOLD_FONT)
+	n.custom_minimum_size.x = 80
+	row.add_child(n)
+	var bar := _Pips.new()
+	bar.filled = count
+	bar.total = next
+	bar.color = t.color
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(bar)
+	row.add_child(Period.label("%d/%d" % [count, next], 14, Period.INK2, Period.BOLD_FONT))
+	return row
+
+
+## During a fight: who dealt, took or healed the most. sim.units holds both teams.
+func show_tally(sim: CombatSim) -> void:
+	if _mode != &"tally":
+		_mode = &"tally"
+		_clear()
+		_portrait.visible = false
+		_seal.visible = true
+		_ribbon.text = "Battle tally"
+		_ribbon.blue = false
+		var tabs := HBoxContainer.new()
+		tabs.alignment = BoxContainer.ALIGNMENT_CENTER
+		tabs.add_theme_constant_override("separation", 6)
+		var names: Array[String] = ["Dealt", "Taken", "Healed"]
+		for i: int in names.size():
+			var b := IronButton.new()
+			b.text = names[i]
+			b.font_size = 15
+			b.toggle_mode = true
+			b.focus_mode = Control.FOCUS_NONE
+			b.button_pressed = i == tally_mode
+			b.custom_minimum_size = Vector2(84, 34)
+			b.pressed.connect(_set_tally_mode.bind(i))
+			tabs.add_child(b)
+			_tabs.append(b)
+		_body.add_child(tabs)
+		_tally_rows = VBoxContainer.new()
+		_tally_rows.add_theme_constant_override("separation", 6)
+		_body.add_child(_tally_rows)
+		_body.add_child(HSeparator.new())
+		_tally_foot = Period.label("", 16, Period.INK2)
+		_tally_foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_body.add_child(_tally_foot)
+	_fill_tally(sim)
+
+
+func _set_tally_mode(i: int) -> void:
+	tally_mode = i as TallyMode
+	for j: int in _tabs.size():
+		_tabs[j].set_pressed_no_signal(j == i)
+		_tabs[j].queue_redraw()
+
+
+func _fill_tally(sim: CombatSim) -> void:
+	var mine: Array[CombatUnit] = []
+	var foes_left: int = 0
+	var foes: int = 0
+	var standing: int = 0
+	for u: CombatUnit in sim.units:
+		if u.side == CombatUnit.Team.PLAYER:
+			mine.append(u)
+			if u.alive:
+				standing += 1
+		else:
+			foes += 1
+			if u.alive:
+				foes_left += 1
+	var key: Callable = func(u: CombatUnit) -> int:
+		match tally_mode:
+			TallyMode.TAKEN:
+				return u.damage_taken
+			TallyMode.HEALED:
+				return int(u.get("healing_done")) if u.get("healing_done") != null else 0
+		return u.damage_dealt
+	mine.sort_custom(func(a: CombatUnit, b: CombatUnit) -> bool: return key.call(a) > key.call(b))
+	var top: int = 1
+	for u: CombatUnit in mine:
+		top = maxi(top, key.call(u))
+	while _tally_rows.get_child_count() < mini(mine.size(), 7):
+		_tally_rows.add_child(_TallyRow.new())
+	for i: int in _tally_rows.get_child_count():
+		var r: _TallyRow = _tally_rows.get_child(i)
+		r.visible = i < mine.size()
+		if r.visible:
+			r.set_row(mine[i], key.call(mine[i]), top)
+	var foe_name: String = "enemies"
+	if sim.setup != null and sim.setup.enemy_type != null:
+		foe_name = sim.setup.enemy_type.display_name
+	_tally_foot.text = "%d of %d %s left\nYour team: %d standing" % [foes_left, foes, foe_name, standing]
+
+
+class _TallyRow extends HBoxContainer:
+	var pic := Portrait.new()
+	var nm := Period.label("", 17, Period.INK, Period.XBOLD_FONT)
+	var num := Period.label("", 16, Period.INK, Period.XBOLD_FONT)
+	var bar := _Pips.new()
+
+	func _init() -> void:
+		add_theme_constant_override("separation", 8)
+		pic.radius = 20.0
+		add_child(pic)
+		var v := VBoxContainer.new()
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_theme_constant_override("separation", 0)
+		var h := HBoxContainer.new()
+		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(nm)
+		h.add_child(num)
+		v.add_child(h)
+		bar.solid = true
+		bar.custom_minimum_size = Vector2(0, 10)
+		v.add_child(bar)
+		add_child(v)
+
+	func set_row(u: CombatUnit, value: int, top: int) -> void:
+		pic.set_unit(u.data)
+		pic.dim = not u.alive
+		nm.text = u.data.short_name
+		num.text = str(value)
+		bar.color = Color("3a6ab8") if u.alive else Color("8a7a66")
+		bar.fraction = float(value) / float(maxi(1, top))
+		bar.queue_redraw()
+
+
+## Segmented trait bar, or a solid bar (tally).
+class _Pips extends Control:
+	var filled: int = 0
+	var total: int = 1
+	var color: Color = Color.WHITE
+	var solid: bool = false
+	var fraction: float = 0.0
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(60, 8)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var h: float = 7.0
+		var y: float = (size.y - h) * 0.5
+		if solid:
+			draw_rect(Rect2(0, y, size.x, h), Color("cdb894"))
+			draw_rect(Rect2(0, y, size.x * clampf(fraction, 0.0, 1.0), h), color)
+			draw_rect(Rect2(0, y, size.x, h), Color(0.3, 0.2, 0.1, 0.5), false, 1.0)
+			return
+		var n: int = maxi(1, total)
+		var gap: float = 4.0
+		var w: float = (size.x - gap * (n - 1)) / n
+		for i: int in n:
+			draw_rect(Rect2(i * (w + gap), y, w, h), color if i < filled else Color("d6c4a0"))
+
+
+## The round red seal with a sword, over the tally.
+class _SwordSeal extends Control:
+	func _draw() -> void:
+		var c: Vector2 = size * 0.5
+		var r: float = 66.0
+		for i: int in 4:
+			draw_circle(c + Vector2(0, 5), r + 6.0 - i, Color(0, 0, 0, 0.14))
+		draw_circle(c, r + 5.0, Color("2c2b2e"))
+		draw_circle(c, r + 3.0, Color("6a1610"))
+		for i: int in 10:
+			var t: float = float(i) / 10.0
+			draw_circle(c + Vector2(-8, -10) * t, r * (1.0 - t * 0.85), Color("7a1a14").lerp(Color("c8402f"), t))
+		# a plain sword: blade, guard, grip
+		var a := Vector2(-1, 1).normalized()
+		var tip: Vector2 = c - a * 38.0
+		var base: Vector2 = c + a * 18.0
+		var n := Vector2(a.y, -a.x)
+		draw_colored_polygon(PackedVector2Array([tip, base + n * 8.0, base - n * 8.0]), Color("f6e7c2"))
+		draw_line(base + n * 18.0, base - n * 18.0, Color("f6e7c2"), 6.0, true)
+		draw_line(base, base + a * 22.0, Color("f6e7c2"), 6.0, true)
+		draw_circle(base + a * 26.0, 6.0, Color("f6e7c2"))
