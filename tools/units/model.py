@@ -148,7 +148,14 @@ def shape_graph(img: str, seed: int, prefix: str) -> dict:
                "negative": ["shape", 1], "shape_latent": ["k_shape", 0], "vae": ["svae", 0]}},
         "k_up": ks(["m2", 0], ["up", 0], ["up", 1], ["up", 2], 12, "simple"),
         "mesh": {"class_type": "VaeDecodeShapeTrellis", "inputs": {"samples": ["k_up", 0], "vae": ["svae", 0]}},
-        "file": {"class_type": "MeshToFile3D", "inputs": {"mesh": ["mesh", 0]}},
+        # The raw decode is ~3M faces with holes and crumbs (160 MB), and Blender's automatic weights fail on it,
+        # so the arms never bend. Same clean-up as the template: watertight remesh, then decimate.
+        "remesh": {"class_type": "RemeshMesh", "inputs": {"resolution": 512, "sign_mode": "solid", "sign_mode.fill": 20,
+                   "sign_mode.qef": False, "band": 1, "project_back": 0, "fix_poles": False, "smooth_iters": 20,
+                   "drop_small_components": 0.01, "precluster_max_verts": 20000000, "mesh": ["mesh", 0]}},
+        "decimate": {"class_type": "DecimateMesh", "inputs": {"target_face_count": 100000, "placement_mode": "midpoint",
+                     "mesh": ["remesh", 0]}},
+        "file": {"class_type": "MeshToFile3D", "inputs": {"mesh": ["decimate", 0]}},
         "save": {"class_type": "Save3DAdvanced", "inputs": {"filename_prefix": prefix, "viewport_state": "", "width": 1024,
                  "height": 1024, "model_3d": ["file", 0]}},
     }

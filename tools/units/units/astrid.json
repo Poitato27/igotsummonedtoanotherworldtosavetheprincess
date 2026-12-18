@@ -152,6 +152,18 @@
    ]
   },
   "mid": {
+   "Chest": [
+    [
+     "X",
+     1.0
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -6.0
+    ]
+   ],
    "LeftLowerArm": [
     [
      "Y",
@@ -172,22 +184,6 @@
      -52.5
     ]
    ],
-   "RightUpperLeg": [
-    [
-     "X",
-     7.5
-    ]
-   ],
-   "RightUpperArm": [
-    [
-     "Y",
-     12
-    ],
-    [
-     "X",
-     -5
-    ]
-   ],
    "LeftUpperLeg": [
     [
      "X",
@@ -200,16 +196,20 @@
      -25
     ]
    ],
-   "Head": [
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
     [
      "X",
-     -6.0
+     -5
     ]
    ],
-   "Chest": [
+   "RightUpperLeg": [
     [
      "X",
-     1.0
+     7.5
     ]
    ],
    "Spine": [

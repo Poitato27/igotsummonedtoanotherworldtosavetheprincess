@@ -37,6 +37,7 @@ import guide  # noqa: E402
 
 ARM_BONES = ("UpperArm", "LowerArm", "Hand")
 MAX_FACES = 40000
+MIN_ARM_DEG = 25     # an A-pose arm with the hands clear of the body is 30-60 deg from straight down
 
 
 def cli():
@@ -123,8 +124,13 @@ def find_arm(o, side: int) -> tuple[Vector, float]:
     """Direction and length from the shoulder to the far end of one arm (side +1 = unit's left = +X)."""
     sh = Vector(guide.BONES["LeftUpperArm" if side > 0 else "RightUpperArm"][0])
     best, far = None, 0.0
+    min_out = math.tan(math.radians(MIN_ARM_DEG))
     for v in o.data.vertices:
         c = v.co
+        out, down = c.x * side - abs(sh.x), sh.z - c.z
+        # a long cloak or sleeve hem hangs almost straight down and reaches further than the hand: skip it
+        if down > 0 and out < down * min_out:
+            continue
         if c.x * side > abs(sh.x) + 0.06 and 0.45 < c.z < sh.z + 0.05:
             d = (c - sh).length
             if d > far:
@@ -193,6 +199,26 @@ def bind(o, arm) -> None:
     bpy.ops.object.modifier_move_to_index(modifier="weights", index=0)
     bpy.ops.object.modifier_apply(modifier="weights")
     bpy.data.objects.remove(helper)
+
+
+def hem_off_arms(o, arm) -> None:
+    """Nothing below the fingertips (in the A-pose) is part of an arm: a long cloak or skirt hanging beside the
+    hands otherwise gets arm weights and flies out like a wing when the arm lifts. Its arm weight goes to the hips."""
+    low = min(arm.data.bones[s + "Hand"].tail_local.z for s in ("Left", "Right")) - 0.03
+    arm_ids = {g.index for g in o.vertex_groups if any(g.name.endswith(b) for b in ARM_BONES)}
+    hips = o.vertex_groups["Hips"]
+    moved = 0
+    for v in o.data.vertices:
+        if v.co.z >= low:
+            continue
+        w = sum(g.weight for g in v.groups if g.group in arm_ids)
+        if w <= 0:
+            continue
+        for gi in arm_ids:
+            o.vertex_groups[gi].remove([v.index])
+        hips.add([v.index], w, "ADD")
+        moved += 1
+    print(f"hem: {moved} vertices below the hands moved from the arms to the hips", flush=True)
 
 
 def all_groups_filled(o) -> bool:
@@ -411,6 +437,7 @@ def main() -> None:
         print("wrote", out / "fit_check.png")
         return
     bind(o, arm)
+    hem_off_arms(o, arm)
     mats = project_colours(o, front, back, out / "fit")
     arms_to_rest(o, arm)
     o["mats"] = mats
