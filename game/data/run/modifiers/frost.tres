@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_5i64q"]
+
+[resource]
+script = ExtResource("1_5i64q")
+id = &"frost"
+display_name = "Frost"
+rule_text = "All abilities cost 10 more mana."
+kind = 1

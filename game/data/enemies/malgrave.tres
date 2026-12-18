@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_xds6y"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_dd4j6"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="3_ppss5"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="4_pmrgi"]
+
+[sub_resource type="Resource" id="Resource_oyir1"]
+script = ExtResource("1_xds6y")
+kind = 10
+radius = 2
+
+[sub_resource type="Resource" id="Resource_utg8y"]
+script = ExtResource("1_xds6y")
+value = 300
+
+[sub_resource type="Resource" id="Resource_k8xlg"]
+script = ExtResource("2_dd4j6")
+display_name = "Dark Wave"
+text = "Hits every enemy within 2 hexes for 300 damage."
+target = 1
+effects = Array[ExtResource("1_xds6y")]([SubResource("Resource_oyir1"), SubResource("Resource_utg8y")])
+
+[resource]
+script = ExtResource("3_ppss5")
+id = &"malgrave"
+short_name = "Malgrave"
+full_name = "Lord Malgrave"
+cost = 5
+role = 1
+ability = SubResource("Resource_k8xlg")
+age = 30
+is_enemy = true
+threat = 4
+color = Color(0.3, 0.1, 0.15, 1)

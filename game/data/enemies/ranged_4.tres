@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_n6x56"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_5j42f"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="3_6pfaa"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="4_5jnk3"]
+
+[sub_resource type="Resource" id="Resource_nce53"]
+script = ExtResource("1_n6x56")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_5b8ei"]
+script = ExtResource("1_n6x56")
+value = 320
+
+[sub_resource type="Resource" id="Resource_3afpa"]
+script = ExtResource("2_5j42f")
+display_name = "Aimed Shot"
+text = "Shoots the target for 320 damage."
+effects = Array[ExtResource("1_n6x56")]([SubResource("Resource_nce53"), SubResource("Resource_5b8ei")])
+
+[resource]
+script = ExtResource("3_6pfaa")
+id = &"enemy_ranged_4"
+short_name = "Shooter"
+full_name = "Shooter"
+cost = 4
+role = 2
+ability = SubResource("Resource_3afpa")
+age = 30
+is_enemy = true
+color = Color(0.45, 0.3, 0.45, 1)

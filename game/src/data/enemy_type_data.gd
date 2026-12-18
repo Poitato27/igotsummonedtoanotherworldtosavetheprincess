@@ -20,4 +20,10 @@ enum TargetRule { NONE, BACKLINE_FIRST }
 ## Damage taken from abilities (per mille).
 @export var ability_taken_pm: int = 1000
 @export var move_ticks: int = 0
+## Casters: ability power (per mille) and extra start mana.
+@export var ability_power_pm: int = 1000
+@export var start_mana: int = 0
 @export var color: Color = Color.WHITE
+## Short names for this type's bodies, by cost 1..5 (melee, ranged). Shown in fights instead of the body's own.
+@export var melee_names: PackedStringArray = PackedStringArray()
+@export var ranged_names: PackedStringArray = PackedStringArray()

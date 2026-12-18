@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_qy60t"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_mupoc"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="3_5w36u"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="4_578ms"]
+
+[sub_resource type="Resource" id="Resource_6wgfo"]
+script = ExtResource("1_qy60t")
+value = 260
+
+[sub_resource type="Resource" id="Resource_pfl0g"]
+script = ExtResource("1_qy60t")
+kind = 3
+duration_ticks = 10
+
+[sub_resource type="Resource" id="Resource_oc8ew"]
+script = ExtResource("2_mupoc")
+display_name = "Heavy Swing"
+text = "Hits the target for 260 damage and stuns it for 0.5 s."
+effects = Array[ExtResource("1_qy60t")]([SubResource("Resource_6wgfo"), SubResource("Resource_pfl0g")])
+
+[resource]
+script = ExtResource("3_5w36u")
+id = &"enemy_melee_3"
+short_name = "Fighter"
+full_name = "Fighter"
+cost = 3
+ability = SubResource("Resource_oc8ew")
+age = 30
+is_enemy = true
+color = Color(0.55, 0.3, 0.3, 1)

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="RunContent" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/brannoc.tres" id="1_o7qk2"]
+[ext_resource type="Resource" path="res://data/enemies/brannoc_army.tres" id="2_q7jdp"]
+[ext_resource type="Script" path="res://src/data/enemy_type_data.gd" id="3_bn2u6"]
+[ext_resource type="Resource" path="res://data/enemies/raiders.tres" id="4_x6vn1"]
+[ext_resource type="Resource" path="res://data/enemies/brutes.tres" id="5_ndnca"]
+[ext_resource type="Resource" path="res://data/enemies/casters.tres" id="6_m0v6h"]
+[ext_resource type="Resource" path="res://data/enemies/ambushers.tres" id="7_l72fl"]
+[ext_resource type="Resource" path="res://data/enemies/malgrave.tres" id="8_m3ob2"]
+[ext_resource type="Resource" path="res://data/enemies/malgrave_army.tres" id="9_1uvws"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="10_41wru"]
+[ext_resource type="Resource" path="res://data/enemies/melee_1.tres" id="11_qle3i"]
+[ext_resource type="Resource" path="res://data/enemies/melee_2.tres" id="12_7aarr"]
+[ext_resource type="Resource" path="res://data/enemies/melee_3.tres" id="13_ahw6e"]
+[ext_resource type="Resource" path="res://data/enemies/melee_4.tres" id="14_8y5sj"]
+[ext_resource type="Resource" path="res://data/enemies/melee_5.tres" id="15_br6g3"]
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="16_4l6jn"]
+[ext_resource type="Resource" path="res://data/run/modifiers/fog.tres" id="17_phxpm"]
+[ext_resource type="Resource" path="res://data/run/modifiers/rain.tres" id="18_bla5y"]
+[ext_resource type="Resource" path="res://data/run/modifiers/full_moon.tres" id="19_m30he"]
+[ext_resource type="Resource" path="res://data/run/modifiers/frost.tres" id="20_qommx"]
+[ext_resource type="Resource" path="res://data/run/modifiers/siege_ladders.tres" id="21_hdffq"]
+[ext_resource type="Resource" path="res://data/run/modifiers/clear_sky.tres" id="22_2qigr"]
+[ext_resource type="Resource" path="res://data/run/modifiers/holy_night.tres" id="23_6nlq4"]
+[ext_resource type="Resource" path="res://data/run/modifiers/payday.tres" id="24_bqbjk"]
+[ext_resource type="Resource" path="res://data/enemies/ranged_1.tres" id="25_1yf75"]
+[ext_resource type="Resource" path="res://data/enemies/ranged_2.tres" id="26_2qose"]
+[ext_resource type="Resource" path="res://data/enemies/ranged_3.tres" id="27_i2lya"]
+[ext_resource type="Resource" path="res://data/enemies/ranged_4.tres" id="28_eqtwx"]
+[ext_resource type="Resource" path="res://data/enemies/ranged_5.tres" id="29_ny5wk"]
+[ext_resource type="Script" path="res://src/run/run_content.gd" id="30_b5hu8"]
+[ext_resource type="Resource" path="res://data/enemies/vex.tres" id="31_hy1ja"]
+[ext_resource type="Resource" path="res://data/enemies/vex_army.tres" id="32_3372o"]
+
+[resource]
+script = ExtResource("30_b5hu8")
+enemy_types = Array[ExtResource("3_bn2u6")]([ExtResource("4_x6vn1"), ExtResource("5_ndnca"), ExtResource("6_m0v6h"), ExtResource("7_l72fl")])
+melee_bodies = Array[ExtResource("10_41wru")]([ExtResource("11_qle3i"), ExtResource("12_7aarr"), ExtResource("13_ahw6e"), ExtResource("14_8y5sj"), ExtResource("15_br6g3")])
+ranged_bodies = Array[ExtResource("10_41wru")]([ExtResource("25_1yf75"), ExtResource("26_2qose"), ExtResource("27_i2lya"), ExtResource("28_eqtwx"), ExtResource("29_ny5wk")])
+brannoc = ExtResource("1_o7qk2")
+vex = ExtResource("31_hy1ja")
+malgrave = ExtResource("8_m3ob2")
+brannoc_army = ExtResource("2_q7jdp")
+vex_army = ExtResource("32_3372o")
+malgrave_army = ExtResource("9_1uvws")
+modifiers = Array[ExtResource("16_4l6jn")]([ExtResource("17_phxpm"), ExtResource("18_bla5y"), ExtResource("19_m30he"), ExtResource("20_qommx"), ExtResource("21_hdffq"), ExtResource("22_2qigr"), ExtResource("23_6nlq4"), ExtResource("24_bqbjk")])

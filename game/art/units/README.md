@@ -17,3 +17,10 @@ Each folder has:
   - `anim`: which poses play for `idle`, `attack` (in order: wind up, in-between, hit/release) and `hurt`.
     Pose names differ by weapon (sword: windup/swing/strike, spell: charge/mid/release, bow: raise/draw/release,
     crossbow: raise/aim/shoot), so read them from here.
+
+## Stand-ins
+
+Until a unit has its painted set, its folder holds stand-in frames from `tools/build/stand_in_units.py`:
+`idle.png`, `strike.png`, `cast.png`, `hurt.png` on a 320x320 canvas, feet at (160, 296), figure 200 px tall
+(recolored Isolde or Maren; `raider/` for every enemy). The board (`src/board/unit_art.gd`) reads `frames.json`
+when a folder has one and falls back to the stand-ins otherwise.
