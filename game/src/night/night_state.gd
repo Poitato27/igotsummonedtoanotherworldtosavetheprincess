@@ -228,18 +228,23 @@ func active_traits() -> Array[Dictionary]:
 
 ## Tonight's next wave, enemy side (the ghosts in prep, and the real fight).
 func ghost_wave() -> Array[UnitPlacement]:
-	if _wave_fight != fight and run.night == 0:
-		_wave = WaveBuilder.build_night0(run.rc, fight)
-		_wave_fight = fight
 	if _wave_fight != fight:
-		var extra: int = 1 if run.has_modifier(run.night, &"siege_ladders") else 0
-		var boss: UnitData = run.boss_for(run.night) if fight == 5 else null
-		_wave = WaveBuilder.build(run.rc, run.run_seed, run.night, fight, kind(), run.team_size_for(run.night),
-				run.enemy_type_for(run.night), extra, boss)
-		if fight == 1 and run.tonight.has(&"archers_shot") and not final_stand:
+		_wave = wave_for(fight)
+		if run.night > 0 and fight == 1 and run.tonight.has(&"archers_shot") and not final_stand:
 			CastleBuys.archers_shot(run, _wave)
 		_wave_fight = fight
 	return _wave
+
+
+## Any fight's wave tonight (1..fights()), as the game will build it: the whole night is known ahead,
+## so the banner can show each fight. Doesn't change the night (no Archers' shot here).
+func wave_for(f: int) -> Array[UnitPlacement]:
+	if run.night == 0:
+		return WaveBuilder.build_night0(run.rc, f)
+	var extra: int = 1 if run.has_modifier(run.night, &"siege_ladders") else 0
+	var boss: UnitData = run.boss_for(run.night) if f == 5 else null
+	return WaveBuilder.build(run.rc, run.run_seed, run.night, f, kind(), run.team_size_for(run.night),
+			run.enemy_type_for(run.night), extra, boss)
 
 
 ## "If you lose: up to N"
