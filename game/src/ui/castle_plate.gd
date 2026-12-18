@@ -1,0 +1,76 @@
+## Oak plate with the castle's health (top bar of the day and night screens). The night screen
+## adds gold and a short line next to it.
+@tool
+class_name CastlePlate
+extends Control
+
+@export var health: int = 60:
+	set(v):
+		health = v
+		queue_redraw()
+@export var health_max: int = 60:
+	set(v):
+		health_max = v
+		queue_redraw()
+@export var gold: int = -1:   # -1 = no gold section
+	set(v):
+		gold = v
+		_resize()
+@export var gold_line: String = "":
+	set(v):
+		gold_line = v
+		_resize()
+
+
+func _ready() -> void:
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_resize()
+
+
+func _resize() -> void:
+	var w: float = 250.0
+	if gold >= 0:
+		w += 90.0 + Period.BOLD_FONT.get_string_size(gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 20.0
+	custom_minimum_size = Vector2(w, 64)
+	queue_redraw()
+
+
+func _draw() -> void:
+	var r := Rect2(Vector2(4, 4), size - Vector2(8, 8))
+	var pts := Period.round_rect(r, r.size.y * 0.5)
+	Period.shadow(self, pts, Vector2(0, 5), 8.0, 0.7)
+	Period.fill(self, pts, Period.Mat.WOOD, 1.0, Color(0.6, 0.48, 0.4))
+	Period.inner_shade(self, pts, Color(0, 0, 0, 0.9), 10.0)
+	Period.outline(self, pts, Period.OAK_DARK, 2.5)
+	# iron knob with a tower
+	var kc := Vector2(r.position.x + r.size.y * 0.5, r.get_center().y)
+	draw_circle(kc, 22, Color("120a05"))
+	Period.fill(self, Period.circle_poly(kc, 20, 32), Period.Mat.METAL, 0.5)
+	_tower(kc)
+	var x: float = kc.x + 32.0
+	var hs: String = str(health)
+	draw_string(Period.XBOLD_FONT, Vector2(x, kc.y + 2), hs, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
+	var hw: float = Period.XBOLD_FONT.get_string_size(hs, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
+	draw_string(Period.BODY_FONT, Vector2(x + hw + 4, kc.y + 1), "/ %d castle" % health_max, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("cdb894"))
+	var bar := Rect2(x, kc.y + 9, 150, 9)
+	draw_rect(bar.grow(2), Color("120a05"))
+	draw_rect(bar, Color("1a0d08"))
+	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(float(health) / maxf(1.0, health_max), 0.0, 1.0), bar.size.y)), Color("c0453a"))
+	draw_line(bar.position + Vector2(0, 1), bar.position + Vector2(bar.size.x * clampf(float(health) / maxf(1.0, health_max), 0.0, 1.0), 1), Color(1, 1, 1, 0.25), 1.5)
+	if gold < 0:
+		return
+	var gx: float = x + 175.0
+	draw_line(Vector2(gx, r.position.y + 10), Vector2(gx, r.end.y - 10), Color(0, 0, 0, 0.45), 2.0)
+	Coin.paint(self, Vector2(gx + 26, kc.y), 11.0, "", false)
+	draw_string(Period.XBOLD_FONT, Vector2(gx + 42, kc.y + 9), str(gold), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Period.GOLD)
+	var gw: float = Period.XBOLD_FONT.get_string_size(str(gold), HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
+	draw_string(Period.BOLD_FONT, Vector2(gx + 50 + gw, kc.y + 6), gold_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Period.CREAM2)
+
+
+func _tower(c: Vector2) -> void:
+	var col := Color("e8d8b4")
+	draw_rect(Rect2(c.x - 8, c.y - 4, 16, 12), col)
+	for i: int in 3:
+		draw_rect(Rect2(c.x - 9 + i * 7, c.y - 9, 4, 6), col)
+	draw_rect(Rect2(c.x - 2, c.y + 2, 4, 6), Color("2c2b2e"))
