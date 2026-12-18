@@ -24,6 +24,8 @@ var row: int = 0
 var close_on_back: bool = true
 ## Width of the menu panel.
 var panel_width: float = 760.0
+## Banner field: sable (menus are the castle's own dark banner).
+const BANNER: Color = Color("221c27")
 ## How dark the screen behind the menu gets.
 var dim_alpha: float = 0.94
 var _dim: ColorRect
@@ -47,7 +49,8 @@ func _ready() -> void:
 	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_dim)
 	_panel = PanelContainer.new()
-	_panel.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.1, 0.08, 0.07, 0.97), UiTheme.GOLD, 3, 12, 22))
+	# Heraldry: the menu is a sable banner from a rod; its rows are linen pennants (GDD §9a).
+	_panel.add_theme_stylebox_override("panel", HeraldryStyle.banner(BANNER))
 	add_child(_panel)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
@@ -222,20 +225,19 @@ func redraw() -> void:
 		_build_rows()
 	_title.text = title
 	_title.visible = title != ""
-	var sel: StyleBoxFlat = UiTheme.focus_box(Color(0.15, 0.12, 0.1, 0.9), 6)
-	var plain := UiTheme.panel_box(Color(0.15, 0.12, 0.1, 0.9), Color(0.3, 0.25, 0.2), 1, 6, 8)
-	plain.shadow_size = 0
+	var sel: StyleBox = HeraldryStyle.pennant(UiTheme.PARCH, true, 6.0)
+	var plain: StyleBox = HeraldryStyle.pennant(UiTheme.PARCH, false, 6.0)
 	for i: int in rows.size():
 		var r: Row = rows[i]
 		var n: Dictionary = _row_nodes[i]
 		var box: PanelContainer = n["box"]
 		box.add_theme_stylebox_override("panel", sel if i == row else plain)
-		(n["name"] as Label).add_theme_color_override("font_color", UiTheme.PARCH)
+		(n["name"] as Label).add_theme_color_override("font_color", UiTheme.INK)
 		if not r.values.is_empty():
 			var v: Label = n["value"]
 			v.text = r.values[r.index]
 			var grey: bool = r.is_greyed.is_valid() and r.is_greyed.call(r.index)
-			v.add_theme_color_override("font_color", Color(0.45, 0.43, 0.4) if grey else UiTheme.PARCH)
+			v.add_theme_color_override("font_color", Color(0.45, 0.43, 0.4) if grey else UiTheme.INK)
 	var help: String = rows[row].help if not rows.is_empty() else ""
 	_help.text = help
 	_help.visible = help != ""
@@ -252,7 +254,7 @@ func _fit() -> void:
 	if _panel == null:
 		return
 	var vp: Vector2 = get_viewport_rect().size if is_inside_tree() else Vector2(1280, 800)
-	var rest: float = _title.get_combined_minimum_size().y + 140.0
+	var rest: float = _title.get_combined_minimum_size().y + 230.0
 	_scroll.custom_minimum_size = Vector2(panel_width - 44.0, minf(_list.get_combined_minimum_size().y, vp.y - rest))
 	var sz: Vector2 = _panel.get_combined_minimum_size()
 	_panel.size = sz

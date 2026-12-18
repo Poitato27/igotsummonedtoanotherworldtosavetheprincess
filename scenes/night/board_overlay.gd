@@ -39,7 +39,7 @@ func _draw() -> void:
 		var size: int = label_px + (6 if bool(f["big"]) else 2)
 		var txt: String = f["text"]
 		var w: float = bold.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-		draw_string_outline(bold, sp - Vector2(w * 0.5, 0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 5, Color(0, 0, 0, col.a))
+		draw_string_outline(bold, sp - Vector2(w * 0.5, 0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 4, Color(UiTheme.INK.r, UiTheme.INK.g, UiTheme.INK.b, col.a))
 		draw_string(bold, sp - Vector2(w * 0.5, 0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
 	if hold_progress > 0.0 and not board.in_fight:
 		var c: Vector2 = board.cursor_screen()
@@ -54,15 +54,21 @@ func _draw_tag(tag: Dictionary) -> void:
 	var p: Vector3 = tag["pos"]
 	if not board.is_on_screen(p):
 		return
-	var sp: Vector2 = board.to_screen(p) + Vector2(0, -6)
+	var sp: Vector2 = board.to_screen(p) + Vector2(0, -18)
 	var a: float = 0.55 if bool(tag["ghost"]) else 1.0
 	var hp: float = tag["hp"]
 	var enemy: bool = tag["enemy"]
 	if hp >= 0.0:
-		var w: float = 54.0
+		# Plates (GDD §9a): yours = linen fill in a 2 px blue frame; enemies = red fill with sable ticks.
+		var w: float = 56.0
 		var bar := Rect2(sp + Vector2(-w * 0.5, 0), Vector2(w, 8))
-		draw_rect(bar.grow(1.5), Color(0, 0, 0, 0.85))
-		draw_rect(Rect2(bar.position, Vector2(w * hp, 8)), Color(0.9, 0.28, 0.22) if enemy else Color(0.36, 0.86, 0.36))
+		draw_rect(bar.grow(2.0), UiTheme.RED.darkened(0.3) if enemy else UiTheme.BLUE)
+		draw_rect(bar, UiTheme.INK)
+		draw_rect(Rect2(bar.position, Vector2(w * hp, 8)), UiTheme.RED if enemy else UiTheme.PARCH)
+		if enemy:
+			for k: int in range(1, 4):
+				var tx: float = bar.position.x + w * float(k) / 4.0
+				draw_line(Vector2(tx, bar.position.y), Vector2(tx, bar.end.y), UiTheme.INK, 1.5)
 		if bool(tag["shield"]):
 			draw_rect(bar.grow(2.5), Color(0.65, 0.85, 1.0), false, 2.0)
 		var mana: float = tag["mana"]
@@ -76,13 +82,11 @@ func _draw_tag(tag: Dictionary) -> void:
 		for s: int in stars:
 			var at := Vector2(sp.x - float(stars) * 8.0 + float(s) * 16.0, sp.y - 18.0)
 			draw_texture_rect(star_tex, Rect2(at, Vector2(16, 16)), false, Color(1, 1, 1, a))
-	var mark: Texture2D = null
-	if bool(tag["partner"]):
-		mark = UiTheme.icon("partner")
+	# Her arms beside her plate (GDD §9a: each heroine shows her own arms, no floating heart).
+	if bool(tag["partner"]) and UiTheme.arms(StringName(tag.get("id", ""))) != null:
+		draw_texture_rect(UiTheme.arms(StringName(tag.get("id", ""))), Rect2(sp + Vector2(-50, -6), Vector2(18, 22)), false, Color(1, 1, 1, a))
 	elif bool(tag["elite"]):
-		mark = UiTheme.icon("elite")
-	if mark != null:
-		draw_texture_rect(mark, Rect2(sp + Vector2(30, -14), Vector2(22, 22)), false, Color(1, 1, 1, a))
+		draw_texture_rect(UiTheme.icon("elite"), Rect2(sp + Vector2(30, -14), Vector2(22, 22)), false, Color(1, 1, 1, a))
 	if bool(tag["stun"]):
 		for k: int in 3:
 			var ang: float = _t * 4.0 + float(k) * TAU / 3.0

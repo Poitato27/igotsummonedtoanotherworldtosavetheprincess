@@ -971,7 +971,7 @@ func _build_hud() -> void:
 
 	# Banner (night card, result, Midnight Bonus, night end)
 	_banner_box = PanelContainer.new()
-	_banner_box.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.1, 0.08, 0.07, 0.96), UiTheme.GOLD, 3, 12, 22))
+	_banner_box.add_theme_stylebox_override("panel", HeraldryStyle.banner(Color("1f2e5a")))
 	_banner_box.custom_minimum_size = Vector2(560, 0)
 	_ui.add_child(_banner_box)
 	var bcol := VBoxContainer.new()
@@ -1153,11 +1153,11 @@ func _draw_traits() -> void:
 	for t: TraitData in shown.slice(0, 8):
 		var n: int = counts.get(t.id, 0)
 		var on: bool = t.tier_for(n) >= 0
-		var box := Rect2(Vector2(0, y), Vector2(42, row_h - 6))
-		_traits_ctrl.draw_style_box(UiTheme.panel_box(UiTheme.PARCH if on else Color(0.16, 0.14, 0.13), UiTheme.INK if on else Color(0.35, 0.32, 0.3), 2, 6, 0), box)
-		var ic: Texture2D = UiTheme.trait_icon(t.id)
-		if ic != null:
-			_traits_ctrl.draw_texture_rect(ic, Rect2(box.position + Vector2(5, (box.size.y - 32) * 0.5), Vector2(32, 32)), false, UiTheme.INK if on else Color(1, 1, 1, 0.55))
+		# Trait badge: the trait's shield with 1-3 charges by step reached (GDD §9a); not active = dimmed.
+		var bh: float = minf(row_h - 6.0, 40.0)
+		var badge: Texture2D = UiTheme.trait_badge(t.id, t.tier_for(n) + 1 if on else 1)
+		if badge != null:
+			_traits_ctrl.draw_texture_rect(badge, Rect2(Vector2(4, y + (row_h - 6.0 - bh) * 0.5), Vector2(bh * 0.83, bh)), false, Color.WHITE if on else Color(0.42, 0.42, 0.46, 0.9))
 		_traits_ctrl.draw_string(f, Vector2(52, y + px), t.display_name, HORIZONTAL_ALIGNMENT_LEFT, 176, px, UiTheme.PARCH if on else UiTheme.MUTED)
 		var x: float = 52.0
 		var ty: float = y + float(px) * 2.0 + 2.0
@@ -1223,8 +1223,8 @@ func _refresh_hud() -> void:
 			var title: String = "Victory" if r.won() else ("Time ran out" if r.outcome == FightResult.Outcome.LOSS_TIME else "Defeat")
 			var body: String = ""
 			if not r.won():
-				body += "[center][color=#ff7a66]Castle −%d[/color][/center]\n" % state.last_castle_damage
-			body += "[center][color=#f2c14e]+◉%d[/color][/center]" % state.last_gold_gain
+				body += "[center][b]Castle −%d[/b][/center]\n" % state.last_castle_damage
+			body += "[center][font_size=24][b]+◉%d[/b][/font_size][/center]" % state.last_gold_gain
 			var hint: String = "%s Continue" % _btn("A", "Space")
 			if state.retry > 0 and state.fight == state.fights and not state.is_over() and not r.won():
 				title = "The castle still stands"
@@ -1244,7 +1244,8 @@ func _refresh_hud() -> void:
 			if lost_line != "" and (_why.is_empty() or str(_why["who"]) == ""):
 				body += "\n[center]%s[/center]" % lost_line
 			_set_banner(title, body, hint)
-			_banner_title.add_theme_color_override("font_color", UiTheme.GOOD if r.won() else UiTheme.BAD)
+			# The result is a blue banner for a win, a red one for a loss (no colored text on a color).
+			_banner_box.add_theme_stylebox_override("panel", HeraldryStyle.banner(UiTheme.BLUE if r.won() else UiTheme.RED))
 			_legend.text = _banner_hint.text
 		Mode.MIDNIGHT:
 			_set_banner("Midnight Bonus", "[center]%s[/center]" % state.midnight_text, "%s Keep it" % _btn("A", "Space"))
@@ -1268,7 +1269,7 @@ func _refresh_hud() -> void:
 			_side.text = _night_end_text()
 			_legend.text = _banner_hint.text
 	if mode != Mode.RESULT:
-		_banner_title.remove_theme_color_override("font_color")
+		_banner_box.add_theme_stylebox_override("panel", HeraldryStyle.banner(Color("1f2e5a")))
 	_refresh_tutor()
 	_fit_info()
 

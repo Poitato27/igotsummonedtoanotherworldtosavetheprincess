@@ -500,7 +500,7 @@ func _build_hud() -> void:
 	_card = PanelContainer.new()
 	_card.position = Vector2(894, 70)
 	_card.custom_minimum_size = Vector2(372, 0)
-	_card.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.12, 0.1, 0.09, 0.95), UiTheme.GOLD, 2, 10, 14))
+	_card.add_theme_stylebox_override("panel", HeraldryStyle.banner(Color("1f2e5a")))
 	_ui.add_child(_card)
 	_card_text = RichTextLabel.new()
 	_card_text.bbcode_enabled = true
@@ -522,6 +522,11 @@ func _build_hud() -> void:
 	_start_btn.icon = UiTheme.icon_sized("moon", 26)
 	_start_btn.custom_minimum_size = Vector2(344, 46)
 	_start_btn.pressed.connect(_start_night)
+	# Start Night is the one red wax seal on the hub (GDD §9a).
+	for st: String in ["normal", "hover", "pressed"]:
+		_start_btn.add_theme_stylebox_override(st, HeraldryStyle.seal(st != "normal"))
+	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "icon_normal_color", "icon_hover_color", "icon_pressed_color"]:
+		_start_btn.add_theme_color_override(c, UiTheme.PARCH)
 	scol.add_child(_start_btn)
 	_hold_bar = ProgressBar.new()
 	_hold_bar.custom_minimum_size = Vector2(344, 6)
@@ -546,7 +551,7 @@ func _build_hud() -> void:
 	_modal_dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	_ui.add_child(_modal_dim)
 	_modal = PanelContainer.new()
-	_modal.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.1, 0.08, 0.07, 0.97), UiTheme.GOLD, 3, 12, 22))
+	_modal.add_theme_stylebox_override("panel", HeraldryStyle.banner(Color("1f2e5a")))
 	_ui.add_child(_modal)
 	var mcol := VBoxContainer.new()
 	mcol.add_theme_constant_override("separation", 12)
@@ -569,7 +574,7 @@ func _build_hud() -> void:
 	mcol.add_child(_modal_hint)
 
 	_msg_box = PanelContainer.new()
-	_msg_box.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.16, 0.12, 0.08, 0.97), UiTheme.GOLD, 2, 8, 10))
+	_msg_box.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.16, 0.12, 0.08, 0.97), UiTheme.GOLD_DIM, 2, 8, 10))
 	_msg_box.visible = false
 	_msg_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_msg_box)
@@ -714,7 +719,12 @@ func _make_row(i: int, r: Dictionary) -> PanelContainer:
 		nrow.add_theme_constant_override("separation", 6)
 		nrow.add_child(UiTheme.label(name, settings.ui_px(18), UiTheme.PARCH, "bold"))
 		for t: TraitData in u.traits():
-			nrow.add_child(UiTheme.icon_rect("trait_" + String(t.id), 20))
+			var tb := TextureRect.new()
+			tb.texture = UiTheme.trait_badge(t.id, 1)
+			tb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tb.custom_minimum_size = Vector2(18, 22)
+			nrow.add_child(tb)
 		nrow.add_child(UiTheme.label("Cost %d" % u.cost, settings.ui_px(16), UiTheme.cost_color(u.cost)))
 		txt.add_child(nrow)
 		# Bond bar.
@@ -789,12 +799,12 @@ func _small_button(text: String, on_press: Callable) -> Button:
 func _refresh_card() -> void:
 	var d: Dictionary = day.dawn_card()
 	var lines := PackedStringArray()
-	lines.append("[font_size=%d][color=#f2c14e]TONIGHT · NIGHT %d[/color][/font_size]" % [settings.ui_px(20), run.night])
+	lines.append("[font_size=%d][b]TONIGHT · NIGHT %d[/b][/font_size]" % [settings.ui_px(20), run.night])
 	lines.append("[b]%s[/b]" % d["effect"])
 	if str(d.get("effect_text", "")) != "":
 		lines.append("[i]%s[/i]" % d["effect_text"])
 	if str(d.get("effect_buff", "")) != "":
-		lines.append("[color=#7fdc7a]▲ %s[/color]" % d["effect_buff"])
+		lines.append("▲ %s" % d["effect_buff"])
 	lines.append("Enemies: [b]%s[/b]" % d["enemies"])
 	lines.append("Start level %d  ·  night pay +◉%d" % [day.night_options().start_level, day.night_options().night_pay])
 	if run.night > 1:
@@ -803,16 +813,16 @@ func _refresh_card() -> void:
 	if ask != 0 and day.partner() != null:
 		lines.append("[color=#ff7099]♥[/color] %s asks: %s" % [day.partner().first_name(), AskRules.text(ask, day.partner())])
 	if bool(d["breach"]):
-		lines.append("[color=#f2c14e]Breach: first Heal ◉%d for +%d, partner Rested for free[/color]" % [day.dcfg.breach_heal_price, day.dcfg.breach_heal_amount])
+		lines.append("[b]Breach:[/b] first Heal ◉%d for +%d, partner Rested for free" % [day.dcfg.breach_heal_price, day.dcfg.breach_heal_amount])
 	if int(d["healed"]) > 0:
-		lines.append("[color=#7fdc7a]Chapel: +%d castle health at dawn[/color]" % int(d["healed"]))
+		lines.append("Chapel: +%d castle health at dawn" % int(d["healed"]))
 	if day.is_rested():
 		lines.append("%s is Rested: +%d mana every fight" % [day.partner().first_name(), day.dcfg.rested_mana])
 	for hline: String in d["hearts"]:
 		lines.append("%s" % hline)
 	if day.event != null and day.event_choice >= 0:
 		lines.append("")
-		lines.append("[color=#bbbbbb]%s: %s[/color]" % [day.event_text.get("title", ""), day.event_result])
+		lines.append("[i]%s: %s[/i]" % [day.event_text.get("title", ""), day.event_result])
 	if not run.relics.is_empty():
 		var rn := PackedStringArray()
 		for id: StringName in run.relics:
@@ -907,7 +917,7 @@ func _refresh_modal() -> void:
 			if run.night > 1:
 				body.append("[center]Last night the castle lost %d health. The castle is %s.[/center]" % [int(d["last_night"]), str(d["castle_state"]).to_lower()])
 			if int(d["healed"]) > 0:
-				body.append("[center][color=#7fdc7a]The Chapel heals the walls: +%d castle health.[/color][/center]" % int(d["healed"]))
+				body.append("[center]The Chapel heals the walls: +%d castle health.[/center]" % int(d["healed"]))
 			for hline: String in d["hearts"]:
 				body.append("[center]%s[/center]" % hline)
 			body.append("")
@@ -976,7 +986,7 @@ func _run_end_text() -> String:
 	var rows := PackedStringArray()
 	var badge: String = run.run_badge()
 	rows.append("[center][b]Nights survived %d/%d  ·  Fights won %d%s[/b][/center]" % [run.nights_survived, RunState.NIGHTS, run.fights_won, "  ·  ◆ " + badge if badge != "" else ""])
-	rows.append("[center][color=#ffd76a]%s[/color][/center]" % points_row(run, RunFlow.last_points, RunFlow.last_free_units, RunFlow.profile))
+	rows.append("[center]%s[/center]" % points_row(run, RunFlow.last_points, RunFlow.last_free_units, RunFlow.profile))
 	var io: Vector2i = run.gold_in_out()
 	rows.append("[center]Gold in %d  ·  out %d[/center]" % [io.x, io.y])
 	var p: UnitData = run.content.unit_by_id(run.partner)

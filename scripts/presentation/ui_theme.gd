@@ -25,6 +25,7 @@ const PURPLE: Color = Color("6d3f8a")
 const COST: Array[Color] = [Color("a9aeb6"), Color("2d7a4c"), Color("2c5aa8"), Color("6d3f8a"), Color("efe7d4")]
 
 const ICON_DIR: String = "res://art/ui/drawn/icons/"
+const HERALDRY_DIR: String = "res://art/ui/heraldry/"
 
 static var _fonts: Dictionary[String, Font] = {}
 static var _icons: Dictionary[String, Texture2D] = {}
@@ -80,7 +81,24 @@ static func icon_sized(name: String, px: int) -> Texture2D:
 
 
 static func trait_icon(trait_id: StringName) -> Texture2D:
-	return icon("trait_" + String(trait_id))
+	return trait_badge(trait_id, 1)
+
+
+## Trait badge shield (art/ui/heraldry, built by tools/look/make_heraldry.py): tier 1-3 = 1-3 charges.
+static func trait_badge(trait_id: StringName, tier: int) -> Texture2D:
+	var key: String = "flame" if trait_id == &"order_of_the_flame" else String(trait_id)
+	var path: String = HERALDRY_DIR + "trait_%s_%d.svg" % [key, clampi(tier, 1, 3)]
+	if not _icons.has(path):
+		_icons[path] = load(path) as Texture2D if ResourceLoader.exists(path) else icon("trait_" + String(trait_id))
+	return _icons[path]
+
+
+## A heroine's coat of arms (art/ui/heraldry/arms_<unit id>.svg), or null for other units.
+static func arms(unit_id: StringName) -> Texture2D:
+	var path: String = HERALDRY_DIR + "arms_%s.svg" % String(unit_id)
+	if not _icons.has(path):
+		_icons[path] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	return _icons[path]
 
 
 ## Heraldry panel: square corners and a hard sable shadow (radius is ignored: no rounded boxes).
@@ -108,15 +126,13 @@ static func center_ui(ui: Control) -> void:
 
 
 ## The one focus look (GDD §9a): the 3 px gold stitch line around the thing, never a gold fill or gold text.
-static func focus_box(fill: Color = PARCH, pad: int = 8) -> StyleBoxFlat:
-	var b: StyleBoxFlat = panel_box(fill, FOCUS, 3, 0, pad)
-	b.shadow_size = 0
-	return b
+static func focus_box(fill: Color = PARCH, pad: int = 8) -> StyleBox:
+	return HeraldryStyle.sheet(fill, true, float(pad))
 
 
 ## Marks a pennant button as the focused choice: linen with the gold stitch, sable text.
 static func mark_focus(b: Button) -> void:
-	var f: StyleBoxFlat = focus_box(PARCH, 8)
+	var f: StyleBox = HeraldryStyle.pennant(PARCH, true)
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		b.add_theme_stylebox_override(st, f)
 	for c: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
@@ -147,15 +163,12 @@ static func make(settings: Settings) -> Theme:
 	t.set_stylebox("panel", "PanelContainer", panel_box())
 	t.set_stylebox("panel", "Panel", panel_box())
 	# Buttons
-	# Pennants: linen with sable text; focus = 3 px gold stitch.
-	var normal := panel_box(PARCH, INK, 2, 0, 8)
-	var hover := panel_box(PARCH, GOLD, 3, 0, 8)
-	var pressed := panel_box(Color("d8cdb4"), GOLD, 3, 0, 8)
-	pressed.shadow_offset = Vector2(1, 1)
-	var disabled := panel_box(Color("8c8578"), INK, 2, 0, 8)
-	var focus := panel_box(Color(0, 0, 0, 0), FOCUS, 3, 0, 8)
-	focus.shadow_size = 0
-	focus.shadow_color = Color(0, 0, 0, 0)
+	# Pennants: linen with sable text and a notched right end; focus = 3 px gold stitch (HeraldryStyle).
+	var normal: StyleBox = HeraldryStyle.pennant(PARCH)
+	var hover: StyleBox = HeraldryStyle.pennant(PARCH, true)
+	var pressed: StyleBox = HeraldryStyle.pennant(Color("d8cdb4"), true)
+	var disabled: StyleBox = HeraldryStyle.pennant(Color("8c8578"))
+	var focus := StyleBoxEmpty.new()
 	for kind: String in ["Button"]:
 		t.set_stylebox("normal", kind, normal)
 		t.set_stylebox("hover", kind, hover)
