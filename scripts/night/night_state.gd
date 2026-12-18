@@ -157,6 +157,19 @@ func is_over() -> bool:
 	return phase == Phase.OVER
 
 
+## Gold the next fight pays (GDD §4 purse): [lose, win]. The partner perk counts when she is on the field.
+func next_fight_income() -> Vector2i:
+	var lose: int = cfg.gold_per_fight
+	var win: int = lose + cfg.gold_per_win
+	if opts.perk_gold_per_win > 0 and board.values().any(func(u: OwnedUnit) -> bool: return u.is_partner):
+		win += opts.perk_gold_per_win
+	if is_boss_fight():
+		win += cfg.gold_boss
+	if bounty and is_big_fight():
+		win += cfg.gold_bounty_win
+	return Vector2i(lose, win)
+
+
 func can_level_up() -> bool:
 	return level_ups_this_prep < level_ups_allowed() and level() < cfg.max_level and gold >= level_up_price() and phase == Phase.PREP
 

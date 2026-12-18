@@ -1,9 +1,9 @@
 id,unit,heart,name,card_text
 front_oath,knight_commander,2,Front Oath,"Isolde in the front row: +25% health."
-last_stand,knight_commander,4,Last Stand,"Once a fight, when Isolde drops under 30% health, she takes 40% less damage for 3 s."
+last_stand,knight_commander,4,Last Stand,"Once a fight, when Isolde drops under 30% health, she takes 40% less damage for 3 seconds."
 midnight_oil,court_mage,2,Midnight Oil,Maren starts every fight with +30 mana.
 study_group,court_mage,4,Study Group,"While Maren is on the board, your other Mages get +15% ability power."
-paid_in_full,merc_captain,2,Paid in Full,+1 gold for every fight won with Greta on the board.
+paid_in_full,merc_captain,2,Paid in Full,+◉1 for every fight won with Greta on the board.
 crew_rates,merc_captain,4,Crew Rates,"While Greta is on the board, your other Archers get +15% attack speed."
 bedside_manner,royal_physician,2,Bedside Manner,Elodie in the back row: +25% healing.
 doctors_orders,royal_physician,4,Doctor's Orders,"While Elodie is on the board, your Knights get +15% health."

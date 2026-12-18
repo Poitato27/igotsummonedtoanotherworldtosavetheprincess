@@ -98,6 +98,22 @@ static func panel_box(fill: Color = PANEL, border: Color = GOLD_DIM, width: int 
 	return b
 
 
+## The one focus look (GDD §9a): the 3 px gold stitch line around the thing, never a gold fill or gold text.
+static func focus_box(fill: Color = PARCH, pad: int = 8) -> StyleBoxFlat:
+	var b: StyleBoxFlat = panel_box(fill, FOCUS, 3, 0, pad)
+	b.shadow_size = 0
+	return b
+
+
+## Marks a pennant button as the focused choice: linen with the gold stitch, sable text.
+static func mark_focus(b: Button) -> void:
+	var f: StyleBoxFlat = focus_box(PARCH, 8)
+	for st: String in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, f)
+	for c: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+		b.add_theme_color_override(c, INK)
+
+
 ## A linen sheet (text panels, pennant buttons): linen field with a sable keyline.
 static func linen_box(pad: int = 10) -> StyleBoxFlat:
 	return panel_box(PARCH, INK, 2, 0, pad)

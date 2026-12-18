@@ -156,7 +156,7 @@ func _redraw() -> void:
 	_dim.color = Color(0.02, 0.01, 0.03, 0.7)
 	var lines := PackedStringArray()
 	if _heart_line != "" and _step == 0:
-		lines.append("[center][color=#ff7099]“%s”[/color][/center]" % _heart_line)
+		lines.append("[center]“%s”[/center]" % _heart_line)
 	if str(_chat["note"]) != "":
 		lines.append("[i][color=#c9b8a8]%s[/color][/i]" % _chat["note"])
 	lines.append(str(_chat["text"]))
@@ -170,13 +170,13 @@ func _redraw() -> void:
 			b.custom_minimum_size = Vector2(680, 42)
 			b.add_theme_font_size_override("font_size", _px)
 			if k == _pick:
-				b.add_theme_color_override("font_color", UiTheme.FOCUS)
+				UiTheme.mark_focus(b)
 			b.pressed.connect(func() -> void: _pick = k; _next())
 			_opts.add_child(b)
 		_hint.text = "▲ ▼ pick a reply (both are fine)  ·  A choose  ·  B skip"
 	else:
 		lines.append("[color=#f2c14e]You:[/color] %s" % _chat["replies"][_pick])
-		lines.append("[color=#ff7099]%s:[/color] %s" % [u.first_name() if u != null else "", _chat["answers"][_pick]])
+		lines.append("%s: %s" % [u.first_name() if u != null else "", _chat["answers"][_pick]])
 		var scene: String = str(_chat["scene"])
 		if _pages.is_empty() and scene != "":
 			lines.append("[i][color=#c9b8a8]%s[/color][/i]" % scene)

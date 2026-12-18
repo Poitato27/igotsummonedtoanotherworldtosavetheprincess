@@ -12,6 +12,9 @@ const MODEL_DIR: String = "res://art/units3d/%s/%s.glb"
 ## shared art/units2d/_enemy.png tinted by enemy type.
 const PAINT_DIR: String = "res://art/units2d/%s.png"
 const ENEMY_PAINT: String = "res://art/units2d/_enemy.png"
+## Paintings cut off at the legs (old card crops). On the field they use the shield token until a
+## full-body painting exists (needs PC art; fix list R2-ART-45). Talk scenes may still use them.
+const NOT_FULL_BODY: Array[StringName] = [&"elven_ranger", &"pyromancer", &"royal_champion"]
 const ENEMY_TYPE_PAINT: String = "res://art/units2d/_enemy_%s.png"
 ## Tonight's enemy type id (set by the board before it builds enemy models).
 static var enemy_kind: StringName = &""
@@ -34,6 +37,7 @@ var enemy: bool = false
 var partner: bool = false
 var tint: Color = Color.WHITE
 var ghost: bool = false
+const GHOST: Color = Color(0.5, 0.53, 0.62, 0.5)
 ## True while the board moves this model (plays walk).
 var moving: bool = false
 ## Head height in meters (for bars and floaters), already scaled.
@@ -154,7 +158,7 @@ func _build_paper() -> void:
 	var tex: Texture2D = null
 	var own: String = PAINT_DIR % String(data.id)
 	var kind_paint: String = ENEMY_TYPE_PAINT % String(enemy_kind)
-	if ResourceLoader.exists(own):
+	if ResourceLoader.exists(own) and not NOT_FULL_BODY.has(data.id):
 		tex = load(own)
 	elif enemy and enemy_kind != &"" and ResourceLoader.exists(kind_paint):
 		tex = load(kind_paint)
@@ -256,7 +260,8 @@ func _pose_paper(a: float) -> void:
 		_sprite.modulate = Color(2.2, 2.2, 2.2, _sprite.modulate.a)
 	elif not dead:
 		var base: Color = Color(1, 1, 1).lerp(tint, 0.35) if enemy and _sprite.texture == load(ENEMY_PAINT) else Color.WHITE
-		_sprite.modulate = Color(base.r, base.g, base.b, 0.55 if ghost else 1.0)
+		# Next-wave ghosts (GDD §4): dim grey-blue and see-through, so prep never looks like the fight.
+		_sprite.modulate = GHOST if ghost else Color(base.r, base.g, base.b, 1.0)
 
 
 # ---------------------------------------------------------------- stand-in
@@ -514,7 +519,7 @@ func _build_flat_ring() -> void:
 func set_ghost(on: bool) -> void:
 	ghost = on
 	if _sprite != null:
-		_sprite.modulate.a = 0.55 if on else 1.0
+		_sprite.modulate = GHOST if on else Color.WHITE
 	for m: StandardMaterial3D in _mats:
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if on else BaseMaterial3D.TRANSPARENCY_DISABLED
 		m.albedo_color.a = 0.38 if on else 1.0

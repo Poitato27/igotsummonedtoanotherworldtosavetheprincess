@@ -18,6 +18,7 @@ var prep: PrepBoard
 var sim: CombatSim
 var in_fight: bool = false
 var _bench_slots: Node3D = null
+const BENCH_SCALE: float = 0.55
 var camera: Camera3D
 ## Floating numbers and names, read by the overlay: {pos: Vector3, text, t, color, big}
 var floaters: Array[Dictionary] = []
@@ -163,10 +164,13 @@ func _build_painted_world() -> void:
 	layer.add_child(_plate)
 
 
-## Night 1 is clear; later nights use the moonlit plate.
-func set_night(night: int) -> void:
+## Each night uses the clear plate with a colder night grade; the red-moon plate is only for Blood Moon
+## (GDD §9a; red means danger, so it never shows by accident, fix list R2-ART-46).
+func set_night(night: int, effect_id: StringName = &"") -> void:
 	if _plate != null:
-		_plate.texture = load(PLATE_CLEAR if night <= 1 else PLATE_MOON)
+		var blood: bool = effect_id == &"blood_moon"
+		_plate.texture = load(PLATE_MOON if blood else PLATE_CLEAR)
+		_plate.modulate = Color.WHITE if blood or night <= 1 else Color(0.8, 0.84, 0.97)
 
 
 func _build_world() -> void:
@@ -292,10 +296,10 @@ func _build_painted_board() -> void:
 	for i: int in Hex.COUNT:
 		_mesh(ring, mine if Hex.is_player_side(i) else theirs, hex_pos(i) + Vector3(0, 0.01, 0), null, false)
 	var sq := PackedVector2Array([Vector2(0.62, 0.62), Vector2(-0.62, 0.62), Vector2(-0.62, -0.62), Vector2(0.62, -0.62)])
-	var slot: ArrayMesh = _ring_mesh(sq, 0.05)
-	# Bench slots sit on the stone wall: fainter than the hexes, and hidden while a fight plays (fix list R1-FIGHT-1).
+	var slot: ArrayMesh = _ring_mesh(sq, 0.07)
+	# Bench slots sit on the stone wall: clear in prep (R2-PREP-20), hidden while a fight plays (R1-FIGHT-1).
 	var faint: StandardMaterial3D = mine.duplicate()
-	faint.albedo_color = Color(0.94, 0.9, 0.83, 0.18)
+	faint.albedo_color = Color(0.94, 0.9, 0.83, 0.5)
 	_bench_slots = Node3D.new()
 	add_child(_bench_slots)
 	for s: int in NightState.EXTRA_SLOT:
@@ -415,14 +419,20 @@ func sync_prep(delta: float) -> void:
 
 func _place(want: Dictionary[String, bool], key: String, u: OwnedUnit, spot: Vector3, cursor_pos: Vector3, k: float) -> void:
 	var m: UnitModel = _ensure(key, u.data, u.star, false, u.is_partner, false, Color.WHITE)
+	var held: bool = prep != null and prep.held == u
 	var goal: Vector3 = spot
-	if prep != null and prep.held == u:
+	if held:
 		goal = cursor_pos + Vector3(0, 0.7, 0.25)
+	# Bench units are drawn smaller than field units (GDD §4: 55%), so the two never look the same.
+	var on_bench: bool = not held and UnitModel.painted and is_equal_approx(spot.z, bench_pos(0).z)
+	var sc: Vector3 = Vector3.ONE * (BENCH_SCALE if on_bench else 1.0)
 	if m.has_meta("fresh"):
 		m.remove_meta("fresh")
 		m.position = goal
+		m.scale = sc
 	else:
 		m.position = m.position.lerp(goal, k)
+		m.scale = m.scale.lerp(sc, k)
 	m.moving = false
 	m.face(Vector3(0, 0, -1))
 	want[key] = true
@@ -510,6 +520,7 @@ func start_fight(s: CombatSim) -> void:
 		if b != null:
 			var bm: UnitModel = _ensure("o%d" % b.uid, b.data, b.star, false, b.is_partner, false, Color.WHITE)
 			bm.position = bench_pos(sl)
+			bm.scale = Vector3.ONE * (BENCH_SCALE if UnitModel.painted else 1.0)
 			bm.remove_meta("fresh")
 
 

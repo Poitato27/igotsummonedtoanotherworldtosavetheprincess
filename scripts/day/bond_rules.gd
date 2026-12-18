@@ -26,13 +26,19 @@ static func bar_full(cfg: DayConfig, u: UnitData, points: int) -> bool:
 	return points >= bar_size(cfg, u)
 
 
-## Short bar text: "12/20", "45/100 ♥2", "34/100" (#6-#8 before their hearts: no placeholder text).
+## Bar text, one format everywhere (GDD §9a): "Heart 2 · 45 / 100" for heroines, "12 / 20" for the others
+## (#6-#8 before their hearts: "34 / 100", no placeholder text).
 static func bar_text(cfg: DayConfig, u: UnitData, points: int) -> String:
 	var size: int = bar_size(cfg, u)
-	var t: String = "%d/%d" % [mini(points, size), size]
+	var t: String = "%d / %d" % [mini(points, size), size]
 	if uses_hearts(cfg, u):
-		t += " ♥%d" % stage(cfg, u, points)
+		t = "Heart %d · %s" % [stage(cfg, u, points), t]
 	return t
+
+
+## "+14 this run (max 40)" where the run matters (Units tab, run end).
+static func run_text(cfg: DayConfig, this_run: int) -> String:
+	return "+%d this run (max %d)" % [mini(this_run, cfg.bond_cap_per_run), cfg.bond_cap_per_run]
 
 
 ## Steps or hearts open: like stage(), but Heart 3 and up wait for the Heart 3 challenge, and Heart 5

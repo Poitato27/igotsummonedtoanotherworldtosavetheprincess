@@ -47,6 +47,7 @@ var _title: Label
 var _castle_bar: ProgressBar
 var _castle_val: Label
 var _gold_lbl: Label
+var _home_lbl: Label
 var _tabs: HBoxContainer
 var _tab_castle: Button
 var _tab_units: Button
@@ -432,6 +433,10 @@ func _build_hud() -> void:
 	trow.add_child(UiTheme.icon_rect("gold", 34))
 	_gold_lbl = UiTheme.label("", settings.ui_px(28), UiTheme.GOLD, "title")
 	trow.add_child(_gold_lbl)
+	# War Chest (GDD §3): "◉13 stays home" next to the purse when you hold more than you can carry.
+	_home_lbl = UiTheme.label("", settings.ui_px(17), UiTheme.PARCH)
+	_home_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	trow.add_child(_home_lbl)
 
 	_title = Label.new()
 	_title.theme_type_variation = "Heading"
@@ -611,6 +616,8 @@ func _refresh() -> void:
 	_castle_val.text = "%d / %d" % [castle_hp, run.castle_max]
 	_castle_val.add_theme_font_size_override("font_size", settings.ui_px(17))
 	_gold_lbl.text = str(day.gold_now() if day != null else run.gold)
+	var home: int = day.stays_home() if day != null and stage != Stage.RUN_END else 0
+	_home_lbl.text = "· ◉%d stays home" % home if home > 0 else ""
 	var in_day: bool = stage != Stage.RUN_END and day != null
 	_shop_box.visible = in_day
 	_card.visible = in_day
@@ -629,8 +636,8 @@ func _refresh() -> void:
 func _refresh_shop() -> void:
 	_tab_castle.text = "Castle"
 	_tab_units.text = "Units"
-	_tab_castle.add_theme_color_override("font_color", UiTheme.GOLD if tab == DayState.Tab.CASTLE else UiTheme.MUTED)
-	_tab_units.add_theme_color_override("font_color", UiTheme.GOLD if tab == DayState.Tab.UNITS else UiTheme.MUTED)
+	_tab_castle.add_theme_color_override("font_color", UiTheme.INK if tab == DayState.Tab.CASTLE else Color("6b6458"))
+	_tab_units.add_theme_color_override("font_color", UiTheme.INK if tab == DayState.Tab.UNITS else Color("6b6458"))
 	_filter_lbl.text = ("%s  %s" % [_btn("X", "R"), "Showing: All units" if all_units else "Showing: Tonight's units"]) if tab == DayState.Tab.UNITS else "%s / %s  switch tab" % [_btn("L1", "Q"), _btn("R1", "E")]
 	_rows_data = day.castle_rows() if tab == DayState.Tab.CASTLE else day.unit_rows(all_units)
 	cursor = clampi(cursor, 0, maxi(0, _rows_data.size() - 1))
@@ -655,7 +662,7 @@ func _refresh_shop() -> void:
 func _make_row(i: int, r: Dictionary) -> PanelContainer:
 	var on: bool = i == cursor and stage == Stage.SHOP
 	var box := PanelContainer.new()
-	box.add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.2, 0.16, 0.11, 0.98) if on else Color(0.13, 0.11, 0.09, 0.92), UiTheme.FOCUS if on else UiTheme.GOLD_DIM, 3 if on else 1, 8, 8))
+	box.add_theme_stylebox_override("panel", UiTheme.focus_box(Color(0.13, 0.11, 0.09, 0.92), 8) if on else UiTheme.panel_box(Color(0.13, 0.11, 0.09, 0.92), UiTheme.GOLD_DIM, 1, 8, 8))
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
 	box.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
@@ -703,10 +710,10 @@ func _make_row(i: int, r: Dictionary) -> PanelContainer:
 			name = "♥ " + name + "  (partner)"
 		var nrow := HBoxContainer.new()
 		nrow.add_theme_constant_override("separation", 6)
-		nrow.add_child(UiTheme.label(name, settings.ui_px(18), UiTheme.PINK if r["partner"] else UiTheme.PARCH, "bold"))
+		nrow.add_child(UiTheme.label(name, settings.ui_px(18), UiTheme.PARCH, "bold"))
 		for t: TraitData in u.traits():
 			nrow.add_child(UiTheme.icon_rect("trait_" + String(t.id), 20))
-		nrow.add_child(UiTheme.label("◉%d unit" % u.cost, settings.ui_px(14), UiTheme.cost_color(u.cost)))
+		nrow.add_child(UiTheme.label("Cost %d" % u.cost, settings.ui_px(14), UiTheme.cost_color(u.cost)))
 		txt.add_child(nrow)
 		# Bond bar.
 		var brow := HBoxContainer.new()
@@ -716,7 +723,7 @@ func _make_row(i: int, r: Dictionary) -> PanelContainer:
 		bar.show_percentage = false
 		bar.max_value = BondRules.bar_size(day.dcfg, u)
 		bar.value = int(r["bond"])
-		var fill := UiTheme.panel_box(UiTheme.PINK if u.is_romance() else UiTheme.GOLD, Color(0, 0, 0, 0), 0, 3, 0)
+		var fill := UiTheme.panel_box(UiTheme.PINK, Color(0, 0, 0, 0), 0, 3, 0)
 		fill.shadow_size = 0
 		bar.add_theme_stylebox_override("fill", fill)
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -753,7 +760,7 @@ func _make_row(i: int, r: Dictionary) -> PanelContainer:
 func _restyle_rows() -> void:
 	for k: int in _row_nodes.size():
 		var on: bool = k == cursor
-		_row_nodes[k].add_theme_stylebox_override("panel", UiTheme.panel_box(Color(0.2, 0.16, 0.11, 0.98) if on else Color(0.13, 0.11, 0.09, 0.92), UiTheme.FOCUS if on else UiTheme.GOLD_DIM, 3 if on else 1, 8, 8))
+		_row_nodes[k].add_theme_stylebox_override("panel", UiTheme.focus_box(Color(0.13, 0.11, 0.09, 0.92), 8) if on else UiTheme.panel_box(Color(0.13, 0.11, 0.09, 0.92), UiTheme.GOLD_DIM, 1, 8, 8))
 
 
 func _price_label(price: int, ok: bool) -> Control:
@@ -792,15 +799,15 @@ func _refresh_card() -> void:
 		lines.append("Last night: lost %d castle health · Castle: [b]%s[/b]" % [int(d["last_night"]), d["castle_state"]])
 	var ask: int = day.night_options().ask
 	if ask != 0 and day.partner() != null:
-		lines.append("[color=#ff7099]♥ %s asks: %s[/color]" % [day.partner().first_name(), AskRules.text(ask, day.partner())])
+		lines.append("[color=#ff7099]♥[/color] %s asks: %s" % [day.partner().first_name(), AskRules.text(ask, day.partner())])
 	if bool(d["breach"]):
 		lines.append("[color=#f2c14e]Breach: first Heal ◉%d for +%d, partner Rested for free[/color]" % [day.dcfg.breach_heal_price, day.dcfg.breach_heal_amount])
 	if int(d["healed"]) > 0:
 		lines.append("[color=#7fdc7a]Chapel: +%d castle health at dawn[/color]" % int(d["healed"]))
 	if day.is_rested():
-		lines.append("[color=#ff7099]%s is Rested: +%d mana every fight[/color]" % [day.partner().first_name(), day.dcfg.rested_mana])
+		lines.append("%s is Rested: +%d mana every fight" % [day.partner().first_name(), day.dcfg.rested_mana])
 	for hline: String in d["hearts"]:
-		lines.append("[color=#ff7099]%s[/color]" % hline)
+		lines.append("%s" % hline)
 	if day.event != null and day.event_choice >= 0:
 		lines.append("")
 		lines.append("[color=#bbbbbb]%s: %s[/color]" % [day.event_text.get("title", ""), day.event_result])
@@ -826,7 +833,9 @@ func _refresh_start() -> void:
 	var o: NightOptions = day.night_options()
 	_start_btn.text = "Start Night  (hold %s)" % _btn("R2", "C")
 	_start_btn.disabled = day.event_pending()
-	_start_info.text = "Carry ◉%d → tonight +◉%d pay" % [day.gold_now(), o.night_pay]
+	_start_info.text = "Carry ◉%d → tonight +◉%d pay" % [day.carry(), o.night_pay]
+	if day.stays_home() > 0:
+		_start_info.text += " · ◉%d stays home" % day.stays_home()
 
 
 func _event_options() -> int:
@@ -854,7 +863,7 @@ func _refresh_modal() -> void:
 				b.custom_minimum_size = Vector2(620, 50)
 				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 				if k == relic_pick:
-					b.add_theme_color_override("font_color", UiTheme.FOCUS)
+					UiTheme.mark_focus(b)
 				_modal_opts.add_child(b)
 			_modal_hint.text = "▲ ▼ pick  ·  %s take it" % a
 		Stage.PERK:
@@ -870,7 +879,7 @@ func _refresh_modal() -> void:
 				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				if k == perk_pick:
-					b.add_theme_color_override("font_color", UiTheme.FOCUS)
+					UiTheme.mark_focus(b)
 				_modal_opts.add_child(b)
 			_modal_hint.text = ("▲ ▼ pick  ·  %s take it" % a) if ch.size() > 1 else ("%s take it" % a)
 		Stage.SAVED:
@@ -887,7 +896,7 @@ func _refresh_modal() -> void:
 			var body := PackedStringArray()
 			var line: Dictionary = d["dawn_line"]
 			if not line.is_empty() and settings.shows_line("dawn"):
-				body.append("[center][color=#ff7099][b]%s:[/b][/color] “%s”[/center]" % [line["name"], line["text"]])
+				body.append("[center][b]%s:[/b] “%s”[/center]" % [line["name"], line["text"]])
 				var tag: String = "%d:%s" % [day.day, line["key"]]
 				if _voiced != tag:
 					_voiced = tag
@@ -898,7 +907,7 @@ func _refresh_modal() -> void:
 			if int(d["healed"]) > 0:
 				body.append("[center][color=#7fdc7a]The Chapel heals the walls: +%d castle health.[/color][/center]" % int(d["healed"]))
 			for hline: String in d["hearts"]:
-				body.append("[center][color=#ff7099]%s[/color][/center]" % hline)
+				body.append("[center]%s[/center]" % hline)
 			body.append("")
 			body.append("[center]Tonight: [b]%s[/b]  ·  Enemies: [b]%s[/b][/center]" % [d["effect"], d["enemies"]])
 			_modal_body.text = "\n".join(body)
@@ -919,7 +928,7 @@ func _refresh_modal() -> void:
 					b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 					b.tooltip_text = res
 					if k == event_pick:
-						b.add_theme_color_override("font_color", UiTheme.FOCUS)
+						UiTheme.mark_focus(b)
 					_modal_opts.add_child(b)
 				_modal_hint.text = "▲ ▼ pick  ·  %s choose  ·  gold now %d" % [a, day.gold_now()]
 			else:
@@ -941,7 +950,7 @@ func _refresh_modal() -> void:
 					top.append("[center][i][color=#c9b8a8]%s[/color][/i][/center]" % story)
 				var pu: UnitData = run.content.unit_by_id(run.partner)
 				if not end_line.is_empty() and pu != null and settings.shows_line("run_end"):
-					top.append("[center][color=#ff7099][b]%s:[/b][/color] “%s”[/center]" % [pu.first_name(), end_line["text"]])
+					top.append("[center][b]%s:[/b] “%s”[/center]" % [pu.first_name(), end_line["text"]])
 					if _voiced != "end:" + str(end_line["key"]):
 						_voiced = "end:" + str(end_line["key"])
 						Audio.voice(str(end_line["speaker"]), str(end_line["key"]))
@@ -972,7 +981,7 @@ func _run_end_text() -> String:
 	if p != null:
 		var pts: int = run.bond_total(p.id)
 		var next: int = (BondRules.stage(run.dcfg, p, pts) + 1) * run.dcfg.romance_heart
-		rows.append("[center][color=#ff7099]%s: %s%s[/color][/center]" % [p.first_name(), BondRules.bar_text(run.dcfg, p, pts), "  ·  next heart at %d" % next if next <= run.dcfg.romance_bar else ""])
+		rows.append("[center]%s: %s · %s%s[/center]" % [p.first_name(), BondRules.bar_text(run.dcfg, p, pts), BondRules.run_text(run.dcfg, run.bond_this_run(p.id)), "  ·  next heart at %d" % next if next <= run.dcfg.romance_bar else ""])
 	var gains: Array[Array] = []
 	for id: StringName in run.bond_run:
 		gains.append([id, run.bond_run[id]])

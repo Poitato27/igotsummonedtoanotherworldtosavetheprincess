@@ -309,7 +309,7 @@ func _row(key: String) -> Dictionary:
 func _unit_row(u: UnitData, in_tonight: bool) -> Dictionary:
 	var is_partner: bool = u.id == run.partner
 	var d: Dictionary = {"unit": u, "tab": Tab.UNITS, "partner": is_partner, "in_tonight": in_tonight or is_partner,
-		"bond": bond_after_today(u), "bond_text": BondRules.bar_text(dcfg, u, bond_after_today(u)),
+		"bond": bond_after_today(u), "bond_text": BondRules.bar_text(dcfg, u, bond_after_today(u)) + " · " + BondRules.run_text(dcfg, run.bond_this_run(u.id) + pending_bond(u.id)),
 		"full_for_run": run.bond_this_run(u.id) + pending_bond(u.id) >= dcfg.bond_cap_per_run,
 		"bar_full": BondRules.bar_full(dcfg, u, bond_after_today(u))}
 	# Hire (A, from run 2): a 2★ copy of a 1-2 cost unit on tonight's bench (3-cost with Hiring Sergeant).
@@ -362,7 +362,7 @@ func _unit_tonight_text(u: UnitData, is_partner: bool, in_tonight: bool, no_bond
 		if _friend_rested:
 			return "Tonight: Hang Out gives %s (already Rested)" % bond
 		return "Tonight: Hang Out = %s, Rested (+%d mana)" % [bond, dcfg.rested_mana]
-	return "Fights beside you tonight: +%d in the shop. %s" % [dcfg.hang_out_copies, bond]
+	return "Tonight: Hang Out = %s, %d more in the shop" % [bond, dcfg.hang_out_copies]
 
 
 # ================================================================ actions

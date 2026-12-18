@@ -32,6 +32,7 @@ var _level_lbl: Label
 var _units_lbl: Label
 var _gold_lbl: Label
 var _free_lbl: Label
+var _income_lbl: Label
 var _pulse: float = 0.0
 var _fx: Control
 var _seal: Control
@@ -63,8 +64,12 @@ func _ready() -> void:
 	_units_lbl = UiTheme.label("", 15, UiTheme.MUTED)
 	_units_lbl.position = Vector2(124, 30)
 	add_child(_units_lbl)
+	# Income under the purse (GDD §4): what the next fight pays.
+	_income_lbl = UiTheme.label("", 16, UiTheme.PARCH)
+	_income_lbl.position = Vector2(20, 50)
+	add_child(_income_lbl)
 	_level_btn = _button("level", func() -> void: level_pressed.emit())
-	_level_btn.position = Vector2(16, 64)
+	_level_btn.position = Vector2(16, 76)
 	# Cards
 	for s: int in 5:
 		var c := Control.new()
@@ -137,12 +142,16 @@ func refresh() -> void:
 	var can_level: bool = state.can_level_up()
 	_level_btn.text = "Level Up · ◉%d %s" % [state.level_up_price(), hints["level"]] if state.level() < state.cfg.max_level else "Max level"
 	_level_btn.disabled = not can_level
+	# Run 1 and the tutorial have no Level Up at all (GDD §4, D45): hide the pennant, not just grey it.
+	_level_btn.visible = state.level_ups_allowed() > 0 and not state.opts.tutorial
 	var free: bool = state.free_rerolls > 0
 	_reroll_btn.text = "Reroll · %s" % ["free" if free else "◉%d" % state.reroll_price()]
 	_reroll_btn.disabled = not free and state.gold < state.cfg.reroll_price
 	_lock_btn.text = "Locked" if state.shop_locked else "Lock"
 	_lock_btn.icon = UiTheme.icon_sized("lock" if state.shop_locked else "unlock", 24)
 	_gold_lbl.text = str(state.gold)
+	var inc: Vector2i = state.next_fight_income()
+	_income_lbl.text = "Lose +◉%d · Win +◉%d" % [inc.x, inc.y]
 	_free_lbl.text = "%d free reroll%s" % [state.free_rerolls, "" if state.free_rerolls == 1 else "s"] if free else ""
 	for b: Button in [_level_btn, _reroll_btn, _lock_btn]:
 		b.add_theme_font_size_override("font_size", mini(px, 17))

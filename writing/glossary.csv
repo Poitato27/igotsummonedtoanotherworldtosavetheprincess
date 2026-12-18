@@ -18,12 +18,12 @@ Scene,A romance option's heart scene. You can watch it again in the Gallery.
 Heart 3 trait,The trait a romance option needs for her Heart 3 challenge.
 Heart 3 challenge,Win any fight with her on the board and 3 other different units with her Heart 3 trait.
 Hire,Day shop: a unit from tonight's units waits on your bench at 1 star. Costs unit cost + 2.
-Level Up,"In prep, once a night: pay 6 gold for +1 level right now. More level, more units."
+Level Up,"In prep, once a night: pay ◉6 for +1 level right now. More level, more units."
 Heal Castle,Day shop: +6 castle health. Never above max.
 Tonight's units,"The 18 units the shop sells tonight, 17 with a partner."
 Enemy type,Tonight's enemy army. It shows what they attack first.
 Big fight,"The last fight of a night: an elite on nights 1 and 3, a boss on nights 2 and 4."
-Bounty,Make a big fight on nights 1 to 3 harder. Win: +8 gold and an extra relic pick.
+Bounty,Make a big fight on nights 1 to 3 harder. Win: +◉8 and an extra relic pick.
 Already +1 tonight,"This trait already got +1 from another bonus tonight, so this one does nothing."
 Shop chance,Open it from the level badge. It shows the shop odds and copies left.
 Good pick,This shop unit shares a trait with 2 or more units on your board.
@@ -35,7 +35,7 @@ Bench sold,"When the night ends, units on your bench sell for full price."
 Unlock Points,"Points you earn each run. Spend them to unlock units, relics, buildings and perks."
 Difficulty,Harder settings after your first win. Each level adds one new hard rule.
 Easy,"Castle health 60 instead of 40, but you get fewer Unlock Points."
-Treasury,"Building: more night pay. 8 gold becomes 13, then 18."
+Treasury,"Building: more night pay. ◉8 becomes ◉13, then ◉18."
 Market,"Building: after the Midnight Bonus, your first reroll each fight is free."
 Collector,Starting perk: relic picks show 4 choices instead of 3.
 Day shop,"Where you spend gold in the day: buildings, Hire, Hang Out and more."
