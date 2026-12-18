@@ -3,7 +3,7 @@ class_name PriceTag
 extends HBoxContainer
 
 
-static func make(price: int, font_size: int = 17, on_dark: bool = false) -> PriceTag:
+static func make(price: int, font_size: int = Period.SMALL, on_dark: bool = false) -> PriceTag:
 	var p := PriceTag.new()
 	p.add_theme_constant_override("separation", 4)
 	var c := Coin.new()

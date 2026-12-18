@@ -9,7 +9,7 @@ var caption: String = ""
 func _init(v: String = "", cap: String = "") -> void:
 	value = v
 	caption = cap
-	custom_minimum_size = Vector2(80, 86)
+	custom_minimum_size = Vector2(84, 92)
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -27,5 +27,5 @@ func _draw() -> void:
 	draw_circle(c, r + 3.0, Color("6a4a2a"))
 	draw_circle(c, r + 1.5, Color("c9a35a"))
 	Period.fill(self, Period.circle_poly(c, r, 40), Period.Mat.PARCH, 1.0, Color(1.06, 1.04, 1.0))
-	Period.text_centered(self, Period.XBOLD_FONT, 21 if value.length() < 4 else 18, value, c, Period.INK)
-	Period.text_centered(self, Period.BOLD_FONT, 13, caption.to_upper(), Vector2(c.x, 76), Period.INK2)
+	Period.text_centered(self, Period.XBOLD_FONT, Period.LARGE if value.length() < 4 else Period.SMALL, value, c, Period.INK)
+	Period.text_centered(self, Period.BOLD_FONT, Period.CAPTION, caption.to_upper(), Vector2(c.x, 80), Period.INK2)

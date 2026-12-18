@@ -5,6 +5,8 @@ extends RefCounted
 
 enum Mat { PARCH, WOOD, METAL, CLOTH_RED, CLOTH_BLUE, DARK }
 
+## Ink on parchment. INK and INK2 are for words (INK2 is about 6:1 on the parchment). INK3 is only
+## about 3:1, so it is for rules, dashes and other decoration, never for words.
 const INK := Color("2a1c10")
 const INK2 := Color("5a4630")
 const INK3 := Color("8a7458")
@@ -20,6 +22,17 @@ const CREAM := Color("f6e7c2")
 const CREAM2 := Color("e8d8b4")
 const GREEN := Color("4f8a3a")
 const HEAL := Color("5aa04a")
+
+## Text sizes, in code units. The game is laid out at 1600x900 and scaled down to fit, so on the Steam
+## Deck (1280x800) one unit is 0.8 px: 20 here is 16 px there. Use these instead of loose numbers.
+## Nothing a player needs to read is below SMALL; CAPTION is only for short labels under a number
+## (HEALTH, ATTACK) and footnotes.
+const CAPTION := 18
+const SMALL := 20
+const BODY := 22
+const LARGE := 24
+const HEADING := 26
+const TITLE := 30
 
 const TITLE_FONT: FontFile = preload("res://art/ui/fonts/IMFeENsc28P.ttf")
 const BODY_FONT: FontFile = preload("res://art/ui/fonts/AlegreyaSans-Regular.ttf")
@@ -314,5 +327,7 @@ static func unit_stats(cfg: FightConfig, d: UnitData, star: int) -> Dictionary:
 	return {"health": health, "attack": atk, "range": rng}
 
 
+## The word for where a unit stands and what she does. These never share a name with a trait
+## (Knight, Archer, Mage and Cleric are traits), so one word always means one thing.
 static func role_name(r: UnitData.Role) -> String:
-	return ["Fighter", "Knight", "Archer", "Mage", "Rogue", "Cleric"][r]
+	return ["Fighter", "Front", "Shooter", "Caster", "Sneak", "Healer"][r]

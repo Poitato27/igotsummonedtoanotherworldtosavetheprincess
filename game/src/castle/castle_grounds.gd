@@ -419,9 +419,9 @@ func _day_panel(b: BuildingData) -> void:
 		_body.add_child(row)
 	if b.id == &"great_hall":
 		var hang := BuyLine.new()
-		hang.title = "Hang out"
+		hang.title = "Hang Out"
 		hang.kind = &""
-		hang.effect = "Spend the evening with a heroine or any unit you own."
+		hang.effect = "Spend the evening with one of the heroines."
 		hang.price = Bond.price(Bond.profile(), run)
 		hang.pressed.connect(_hang_out)
 		_body.add_child(hang)
@@ -589,7 +589,7 @@ func _meta_panel(b: BuildingData) -> void:
 	for bd: BuyData in b.buys:
 		sells.append(bd.display_name)
 	if b.id == &"great_hall":
-		sells.insert(0, "Hang out")
+		sells.insert(0, "Hang Out")
 	if not sells.is_empty():
 		var rt := RichTextLabel.new()
 		rt.bbcode_enabled = true

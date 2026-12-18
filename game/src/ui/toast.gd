@@ -10,7 +10,7 @@ static func show_text(host: Control, text: String, at: Vector2 = Vector2(-1, -1)
 	var t := Toast.new()
 	t.radius = 10.0
 	t.pad = Vector4(18, 10, 18, 10)
-	var l := Period.label(text, 18, Period.INK, Period.BOLD_FONT)
+	var l := Period.label(text, Period.SMALL, Period.INK, Period.BOLD_FONT)
 	t.add_child(l)
 	host.add_child(t)
 	t.reset_size()

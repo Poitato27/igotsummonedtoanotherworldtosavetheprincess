@@ -6,5 +6,5 @@
 script = ExtResource("1_nbxhr")
 id = &"holy_night"
 display_name = "Holy night"
-rule_text = "Your Clerics heal 25% more."
+rule_text = "Your Clerics and Healers heal 25% more."
 kind = 2

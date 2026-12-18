@@ -33,8 +33,10 @@ func _ready() -> void:
 	_item("Settings", _open_settings)
 	var q := _item("Quit to title", func() -> void: Game.quit_to_title())
 	q.rule = false
-	var note := Period.label("Runs stay open until you quit the game.", 14, Period.INK3)
+	var note := Period.label("Your run is saved. You can quit and come back to it.", Period.SMALL, Period.INK2, Period.ITALIC_FONT)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.custom_minimum_size = Vector2(300, 0)
 	_menu.add_child(note)
 	_settings = SettingsPanel.new()
 	_settings.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
