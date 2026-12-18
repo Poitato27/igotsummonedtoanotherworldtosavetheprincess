@@ -420,6 +420,7 @@ func _day_panel(b: BuildingData) -> void:
 		hang.title = "Hang out"
 		hang.kind = &""
 		hang.effect = "Spend the evening with a heroine or any unit you own."
+		hang.price = Bond.price(Bond.profile(), run)
 		hang.pressed.connect(_hang_out)
 		_body.add_child(hang)
 
@@ -543,13 +544,9 @@ func _buy_pick(line: DayBuy, value: Variant) -> void:
 	_after_buy()
 
 
-## The Great Hall's Hang Out lives with the heroines (Hangout.open, from src/hangout/).
+## The Great Hall's Hang Out: the Hang Out screen (src/hangout/) over the grounds.
 func _hang_out() -> void:
-	const HANGOUT := "res://src/hangout/hangout.gd"
-	if ResourceLoader.exists(HANGOUT):
-		(load(HANGOUT) as Script).call("open", &"", self)
-	else:
-		Toast.show_text(self, "Hang outs open in the next build.")
+	Hangout.open(&"", self)
 
 
 ## Called when a Hang Out closes (it may have cost gold).

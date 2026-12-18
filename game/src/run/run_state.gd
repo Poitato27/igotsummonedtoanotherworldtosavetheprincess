@@ -61,6 +61,10 @@ var repairs_bought: int = 0
 ## What the Barracks gave at the start of the last night: a unit, or 2 gold.
 var last_guard: OwnedUnit
 var last_guard_gold: int = 0
+## Bond (src/hangout/bond.gd): unit id -> bond gained this run (capped), and unit id -> the night whose
+## day she last had a Hang Out (once per unit a day).
+var bond_run: Dictionary = {}
+var hangout_day: Dictionary = {}
 ## Boons you have (ids, BoonSet), for the rest of the run.
 var boons: Array[StringName] = []
 ## True after beating the night 5 boss until you pick a boon.
@@ -544,6 +548,7 @@ func to_dict() -> Dictionary:
 		"repairs_bought": repairs_bought, "last_guard": _unit_out(last_guard), "last_guard_gold": last_guard_gold,
 		"boons": bo, "boon_pending": boon_pending,
 		"castle": _castle_out(),
+		"bond_run": _ids_out(bond_run), "hangout_day": _ids_out(hangout_day),
 		"night_state": night_state.to_dict() if night_state != null else null,
 	}
 
@@ -586,6 +591,8 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 		r.boons.append(StringName(str(id)))
 	r.boon_pending = bool(d.get("boon_pending", false))
 	r._castle_in(d.get("castle", null))
+	r.bond_run = _ids_in(d.get("bond_run", {}))
+	r.hangout_day = _ids_in(d.get("hangout_day", {}))
 	var ns: Variant = d.get("night_state", null)
 	r.night_state = null
 	if ns is Dictionary and not bool(ns.get("over", false)):
@@ -599,10 +606,10 @@ func _castle_out() -> Dictionary:
 	for u: UnitData in hire_offer:
 		offer.append(String(u.id))
 	return {
-		"buildings": _names_out(buildings), "castle_level": castle_level, "bought": _names_out(bought),
-		"ready_night": _names_out(ready_night), "tonight": _names_out(tonight), "bought_today": _names_out(bought_today),
-		"power_today": power_today, "savings": savings, "loan_due": loan_due, "banners": _names_out(banners),
-		"champion": String(champion), "muster": _names_out(pool.muster), "hire_offer": offer,
+		"buildings": _ids_out(buildings), "castle_level": castle_level, "bought": _ids_out(bought),
+		"ready_night": _ids_out(ready_night), "tonight": _ids_out(tonight), "bought_today": _ids_out(bought_today),
+		"power_today": power_today, "savings": savings, "loan_due": loan_due, "banners": _ids_out(banners),
+		"champion": String(champion), "muster": _ids_out(pool.muster), "hire_offer": offer,
 		"hire_offer_night": hire_offer_night,
 	}
 
@@ -611,18 +618,18 @@ func _castle_in(v: Variant) -> void:
 	if not (v is Dictionary):
 		return
 	var d: Dictionary = v
-	buildings = _names_in(d.get("buildings", {}))
+	buildings = _ids_in(d.get("buildings", {}))
 	castle_level = int(d.get("castle_level", 1))
-	bought = _names_in(d.get("bought", {}))
-	ready_night = _names_in(d.get("ready_night", {}))
-	tonight = _names_in(d.get("tonight", {}))
-	bought_today = _names_in(d.get("bought_today", {}))
+	bought = _ids_in(d.get("bought", {}))
+	ready_night = _ids_in(d.get("ready_night", {}))
+	tonight = _ids_in(d.get("tonight", {}))
+	bought_today = _ids_in(d.get("bought_today", {}))
 	power_today = int(d.get("power_today", 0))
 	savings = int(d.get("savings", 0))
 	loan_due = int(d.get("loan_due", 0))
-	banners = _names_in(d.get("banners", {}))
+	banners = _ids_in(d.get("banners", {}))
 	champion = StringName(str(d.get("champion", "")))
-	pool.muster = _names_in(d.get("muster", {}))
+	pool.muster = _ids_in(d.get("muster", {}))
 	hire_offer.clear()
 	for id: Variant in d.get("hire_offer", []):
 		var u: UnitData = content.unit_by_id(StringName(str(id)))
@@ -631,15 +638,15 @@ func _castle_in(v: Variant) -> void:
 	hire_offer_night = int(d.get("hire_offer_night", 0))
 
 
-## StringName -> int (or bool) dictionaries for JSON.
-static func _names_out(src: Dictionary) -> Dictionary:
+## Id -> int (units, buildings, buys), for JSON and back.
+static func _ids_out(src: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
 	for k: Variant in src:
 		out[String(k)] = int(src[k])
 	return out
 
 
-static func _names_in(src: Variant) -> Dictionary:
+static func _ids_in(src: Variant) -> Dictionary:
 	var out: Dictionary = {}
 	if src is Dictionary:
 		for k: Variant in src:
