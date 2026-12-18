@@ -87,7 +87,7 @@ func _build() -> void:
 	var sub := HBoxContainer.new()
 	sub.alignment = BoxContainer.ALIGNMENT_CENTER
 	sub.add_theme_constant_override("separation", 6)
-	sub.add_child(Period.label("Spend the evening with someone. It costs", 19, Period.INK2))
+	sub.add_child(Period.label("Spend the evening with one of the heroines. It costs", 19, Period.INK2))
 	var coin := Coin.new()
 	coin.radius = 10.0
 	coin.value = ""
