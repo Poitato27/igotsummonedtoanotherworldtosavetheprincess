@@ -1,6 +1,6 @@
 # I Got Summoned to Another World to Save the Princess: Game Design Document
 
-GDD v2.0 · 18 Dec 2026 · working title
+GDD v2.1 · 18 Dec 2026 · working title
 
 This is the one plan for the game. It's written to be read from top to bottom. When a decision changes, the
 text below changes with it, so there's never an old version hiding in here. Every number is a starting number:
@@ -104,6 +104,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **bond** | How close you are to a unit. |
 | **heart** | A step on a heroine's bond bar (5 hearts). Each heart opens a scene. |
 | **Hang Out** | Spending an evening with one unit in the Great Hall. |
+| **advisor** | The heroine you pick at the start of a run. She stands with you on the wall every day of that run. |
 
 The between-run upgrade is always "castle level", and the in-run gold buy is always "Upgrade Keep". They
 never share a name, so players can't mix them up.
@@ -135,6 +136,19 @@ and 10. The Watchtower shows the enemy types and night modifiers ahead (section 
 about an hour. The game saves after every action, so you can stop at any time and come back to the same
 screen.
 
+### Starting a run
+
+The Start a run screen asks three things:
+
+- **Your advisor:** pick one of the 8 heroines. She stands with you on the wall every day of this run, gives
+  you a short tip about tonight, and her Hang Out button is right there on the day screen. She doesn't need to
+  be in your army, and picking her gives no fight bonus, so pick whoever you like. The tutorial run has no
+  pick: Isolde is your advisor.
+- **Difficulty:** Normal, or any difficulty level you've opened (section 6).
+- **Story mode:** on or off (section 6).
+
+Then "Start night 1" starts the run.
+
 ### What carries over between nights
 
 Everything: your board, your bench, every unit's stars and place, your gold, castle health, Keep tier, run
@@ -147,7 +161,7 @@ Gold is the only money in a run. It never carries over to the next run, and it n
 | Source | Gold |
 |---|---|
 | Start of the run | 10 |
-| Dawn pay (start of each day) | 3 + the night number (4 before night 1, 13 before night 10) |
+| Castle income (start of each day) | 3 + the night number (4 before night 1, 13 before night 10) |
 | Every fight | +5 |
 | Every fight won | +1 more |
 | Winning an elite fight | +3 more |
@@ -400,19 +414,25 @@ expensive ones stand in the middle.
 ### The day screen: dawn on the wall
 
 The day opens on the castle wall at dawn. You look out over the same field the fight happened on, with last
-night's damage still there, and tonight's enemy banners waiting in the tree line. Everything you do every day
-is on this screen:
+night's damage still there, and tonight's enemy banners waiting in the tree line. Your advisor stands on the
+wall walk in the middle. Everything you do every day is on this screen:
 
-- **The run map** across the top: ten night shields, the night you're on, the bosses on nights 5 and 10, and
-  whatever the Watchtower has scouted.
-- **Tonight:** enemy type and night modifiers (always shown for tonight; the Watchtower shows the nights
-  ahead) and team size.
-- **Your gold, castle health and Keep tier.**
-- **Hang Out:** the heroines, with their bond bars. A heroine with a heart ready shows a glowing heart
-  (section 8).
-- **Castle grounds:** a button that drops the camera into the castle grounds (about 0.6 s), where every
-  building sits. Click a building to see what it sells. "Back to the wall" takes you up again.
-- **Start night.**
+- **Across the top:** the day number, the run map (ten night shields, the night you're on, the bosses on
+  nights 5 and 10, and whatever the Watchtower has scouted) and castle health.
+- **Greywall, on the left:** your gold, and under it "Gold since last dawn", a short ledger with five lines:
+  Castle income, Interest (only with the Bank's Interest), Combat (gold from last night's fights), Spent and
+  Total. Under the ledger, **Ready to buy** lists the building buys you can use today. Each line shows only the
+  buy's name, what it does and its price, and pressing a line buys it. "Turn to the castle" sits below the
+  panel.
+- **Your advisor, in the middle:** one short tip about tonight in her own voice, and her **Hang out** button
+  with its price. A glowing heart shows when she has a heart ready (section 8).
+- **Tonight, on the right:** the night number, its kind and its 5 fights, the enemy type and night modifiers
+  with one line each on what they do (always shown for tonight; the Watchtower shows the nights ahead), and
+  team size. **Start night** sits below the panel.
+
+**Turn to the castle** turns the camera from the wall to the castle grounds (about 0.6 s), where every
+building sits. Click a building to see what it sells, and click the Great Hall to Hang Out with any heroine.
+"Back to the wall" takes you up again.
 
 The castle grounds use the same screen between runs, where you spend Renown instead of gold. The day screen
 look is in section 9.
@@ -701,15 +721,23 @@ Picked on 18 Dec 2026 (mocks in `day_screen/` in the project files).
 
 ### UI look
 
-Medieval look, modern words. Dark stone and wood frames, parchment cards, warm torch-gold highlights for what
-you can press, and the dusk colors of the board. Each trait has one flat color and a simple shield icon, used
-the same way everywhere. A look study with several directions comes before the real UI art, and the pick
-goes into a style guide next to this document.
+Picked on 18 Dec 2026: the "period" look (mocks of every screen in `screen_mocks/period/` in the project
+files). Medieval look, modern words. Panels are painted oak, parchment, iron and wax, with rounded corners,
+and they overlap in layers instead of sitting in a grid of boxes: titles hang on cloth ribbons, round wax-seal
+buttons for the big actions ("Start night", "Turn to the castle"), and round medallions for heroines and
+trait icons. Each trait has one flat color and a simple shield icon, used the same way everywhere. Titles use
+an old-style display font; numbers and body text use a plain, easy-to-read font.
+
+Things the look never does, because they make a game look machine-made: the same box for everything,
+everything centred, glow and glass effects, and one icon recolored to mean different things.
 
 UI rules that hold for any look:
 
-- **Info like the best games in the genre:** traits in a column on the left, the shop and gold along the bottom,
-  the unit card on the right only when you point at a unit. Short card first, full text one press away.
+- **Info like the best games in the genre:** traits in a column on the left, the shop (a straight row of
+  cards) and gold along the bottom, and the whole right side for the unit you point at. During a fight the
+  right side turns into the battle tally (damage dealt, taken and healed). Short card first, full text one
+  press away. No UI sits on the board.
+- **Plain gamer words** in every label and line, written the way `docs/WRITING_STYLE.md` says.
 - Text you make choices with (gold, prices, odds, trait counts, castle health) is at least 20 px at
   1280 × 800. Names and flavor text can be 16 px.
 - Every price shows as a number with a coin icon. Every action that costs something shows its result before
