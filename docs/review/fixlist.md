@@ -99,6 +99,6 @@ Jorn played the build (msg in project chat, 18 Dec 07:50 UTC). The bigger layout
 | ID | Area | Shot or screen | Problem | Done when | Status | Fixed in |
 |---|---|---|---|---|---|---|
 | R3-HUD-1 | HUD | Jorn's screenshot (fight screen, 16:9, right edge) | The right side of the screen is never really used: at 16:9 the HUD page sits in the middle, so the right strip is only grass. | must: the right side carries useful info at 16:9 (layout from the UI study thread) | open |  |
-| R3-TRAIT-2 | TRAIT | fight and prep, trait column | You can see "Knight 3 / 4" but there is no way to see what the trait does. | must: pointing at a trait shows what each step does, with the step you have marked | fixed | #46 |
+| R3-HUD-2 | HUD | fight and prep, trait column | You can see "Knight 3 / 4" but there is no way to see what the trait does. | must: pointing at a trait shows what each step does, with the step you have marked | fixed | #46 |
 | R3-WORDS-3 | WORDS | all screens | There is a lot of text everywhere. | must: each screen's text cut down to what the player needs now (layout and rules from the UI study thread) | open |  |
 

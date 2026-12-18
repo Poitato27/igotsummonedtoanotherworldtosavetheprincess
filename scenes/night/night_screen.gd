@@ -82,7 +82,7 @@ var _stage_pips: Control
 var _stage_info: Label
 var _traits_box: PanelContainer
 var _traits_ctrl: Control
-## Trait panel (fix list R3-TRAIT-2): point at a trait row to see what each step does.
+## Trait panel (fix list R3-HUD-2): point at a trait row to see what each step does.
 var _trait_tip: PanelContainer
 var _trait_tip_text: RichTextLabel
 var _trait_rows: Array[Array] = []   # [TraitData, top y, height] as drawn

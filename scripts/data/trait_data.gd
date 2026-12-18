@@ -43,7 +43,7 @@ func tier_for(count: int) -> int:
 	return t
 
 
-## What each step does, in plain words (the trait panel, fix list R3-TRAIT-2): "2 · +20 armor".
+## What each step does, in plain words (the trait panel, fix list R3-HUD-2): "2 · +20 armor".
 ## `tps` = fight ticks per second. Armor is flat; every other bonus is per mille (shown as %).
 func step_lines(tps: int = 20) -> PackedStringArray:
 	var out := PackedStringArray()
