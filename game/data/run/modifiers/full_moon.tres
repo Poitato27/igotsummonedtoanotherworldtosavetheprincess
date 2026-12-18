@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_r3nka"]
+
+[resource]
+script = ExtResource("1_r3nka")
+id = &"full_moon"
+display_name = "Full moon"
+rule_text = "Enemies attack 10% faster."
+kind = 1

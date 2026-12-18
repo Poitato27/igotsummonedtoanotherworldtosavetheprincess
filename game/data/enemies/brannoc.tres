@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_e3cla"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_gxwda"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="3_yk6kp"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="4_tiyhb"]
+
+[sub_resource type="Resource" id="Resource_4vu68"]
+script = ExtResource("1_e3cla")
+kind = 5
+
+[sub_resource type="Resource" id="Resource_p4nl8"]
+script = ExtResource("1_e3cla")
+value = 350
+
+[sub_resource type="Resource" id="Resource_1x7fr"]
+script = ExtResource("1_e3cla")
+kind = 3
+duration_ticks = 20
+
+[sub_resource type="Resource" id="Resource_edp4e"]
+script = ExtResource("2_gxwda")
+display_name = "Ram"
+text = "Charges the target, hits it for 350 damage and stuns it for 1 s."
+effects = Array[ExtResource("1_e3cla")]([SubResource("Resource_4vu68"), SubResource("Resource_p4nl8"), SubResource("Resource_1x7fr")])
+
+[resource]
+script = ExtResource("3_yk6kp")
+id = &"brannoc"
+short_name = "Brannoc"
+full_name = "Brannoc the Ram"
+cost = 5
+role = 1
+ability = SubResource("Resource_edp4e")
+age = 30
+is_enemy = true
+threat = 4
+color = Color(0.5, 0.35, 0.2, 1)

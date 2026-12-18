@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_hngmk"]
+
+[resource]
+script = ExtResource("1_hngmk")
+id = &"clear_sky"
+display_name = "Clear sky"
+rule_text = "Your Archers have 1 more range."
+kind = 2

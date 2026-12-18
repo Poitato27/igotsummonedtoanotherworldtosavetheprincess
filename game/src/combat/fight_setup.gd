@@ -15,3 +15,12 @@ var trait_bonus: Dictionary[StringName, int] = {}
 var enemy_health_pm: int = 0
 ## Keep the event log (needed for the board view and replay hashes; off for bulk sims).
 var record_events: bool = false
+## Night modifiers (all default to "no change", so fights without them play exactly as before).
+## Range change for every ranged unit, both sides (Fog: -1). Never below 1.
+var ranged_range_delta: int = 0
+## Range change for your Archers (Clear sky: +1).
+var archer_range_delta: int = 0
+## Extra mana every ability costs (Frost: +10).
+var mana_cost_delta: int = 0
+## Burn damage per mille (Rain: 500).
+var burn_pm: int = 1000

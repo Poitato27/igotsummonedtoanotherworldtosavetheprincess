@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3]
+
+[ext_resource type="Script" path="res://src/data/enemy_type_data.gd" id="1_ol1j1"]
+
+[resource]
+script = ExtResource("1_ol1j1")
+id = &"brutes"
+display_name = "Brutes"
+rule_text = "Big fighters: +25% health, but 10% slower attacks."
+health_pm = 1250
+attack_speed_pm = 900
+color = Color(0.45, 0.4, 0.3, 1)
+melee_names = PackedStringArray("Thug", "Brute", "Ogre", "Crusher", "Juggernaut")
+ranged_names = PackedStringArray("Hurler", "Rockthrower", "Boulderer", "Bolter", "Catapult")
