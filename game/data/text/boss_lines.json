@@ -1,0 +1,20 @@
+{
+ "about": "Boss lines, shown as text (voice later). intro: on the boss prep screen. half: when the boss drops to half health. Malgrave also has final_stand (prep of the Final stand), defeat (you beat him) and victory (the castle falls).",
+ "bosses": {
+  "brannoc": {
+   "intro": "You hear that, little castle? That's me. Line up nice and tight, it makes the charge more fun.",
+   "half": "Ha! Now you've made me angry. Stand still, I'm coming through."
+  },
+  "vex": {
+   "intro": "I've been watching you all night from the trees. I know which of yours is the slowest.",
+   "half": "Clever. But I'm still behind you, and I always will be."
+  },
+  "malgrave": {
+   "intro": "Ten nights, and you're still here. I'll admit, I'm curious. Let's find out how much this castle is really worth to you.",
+   "half": "Enough. Guards, to me. Let's end this properly.",
+   "final_stand": "Still standing? Then come out one last time, and let's finish what we started.",
+   "defeat": "So the stranger keeps the castle. Enjoy it. Walls only last as long as the people who hold them.",
+   "victory": "Greywall is mine. You fought well, stranger, but nobody was ever coming to save you."
+  }
+ }
+}

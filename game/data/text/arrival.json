@@ -1,0 +1,25 @@
+{
+ "about": "Plays once, before night 0 of the first run. Each beat is one click. A '\\n' inside a line is a pause on the same screen.",
+ "beats": [
+  {
+   "who": "",
+   "line": "One moment you're at home in your own world. The next there's a flash of white light, the floor under you is cold stone, and a crowd of very tired soldiers is staring at you."
+  },
+  {
+   "who": "",
+   "line": "An old wizard with a very long beard explains that the kingdom of Aldmere has called you here to save the princess. There's just one problem: she got married and moved to the coast two years ago, and nobody remembered to change the spell."
+  },
+  {
+   "who": "",
+   "line": "So there's no princess to save.\nThere's a castle called Greywall instead, and part of it is on fire."
+  },
+  {
+   "who": "",
+   "line": "Lord Malgrave's army attacks every night, and the king's army is still ten nights away. Until it gets here, Greywall needs someone to lead it, and everyone in the room is looking at you."
+  },
+  {
+   "who": "isolde",
+   "line": "\"I'm Isolde, the Knight-Commander,\" says the woman in armor at the front. \"It's nearly dark, and the wolves come out of the forest first. Let's see what you can do.\""
+  }
+ ]
+}

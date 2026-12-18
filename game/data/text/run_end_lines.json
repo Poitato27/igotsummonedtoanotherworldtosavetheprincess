@@ -1,0 +1,37 @@
+{
+ "about": "The advisor's line on the run end screen: won or lost. Keyed by heroine id.",
+ "lines": {
+  "isolde": {
+   "won": "Ten nights, and the wall's still standing. Get some sleep. That's an order, and I'm giving it to you for once.",
+   "lost": "We lost the castle, but we didn't lose you. I've buried enough people to know which one matters more. We'll do it better next time."
+  },
+  "maren": {
+   "won": "Ten nights, and I only set fire to things I meant to set fire to. I'm going to write a very long report about this, and you're going to read all of it.",
+   "lost": "Well, that didn't go the way the books said it would. Next time we'll write a better book."
+  },
+  "greta": {
+   "won": "Ten nights and the job's done. You know what that means? Payday. And the first round's on you, that's in the contract.",
+   "lost": "I've been on the losing side before. You count who walked out, you count what you learned, and you go again. Both numbers look all right to me."
+  },
+  "elodie": {
+   "won": "It's over, and everyone I sent back out came back in. Now please, for once, go and eat something and sleep for a whole day.",
+   "lost": "The castle fell, but you're still breathing, and so am I. Everything else we can mend. Come here and let me look at you."
+  },
+  "sera": {
+   "won": "Ten nights, one castle, zero excuses. I told you we were the best. I'd like that written down somewhere, preferably on a wall.",
+   "lost": "I hate losing. I really, truly hate it. So we're going to come back and win, and it's going to look amazing."
+  },
+  "wren": {
+   "won": "The king's army is at the gate. I'm going to write it in the gate book, and then I'm going to write your name under it.",
+   "lost": "The gate's gone. But I still have the book, and you're still in it. I think that means we can start again."
+  },
+  "kes": {
+   "won": "Ten nights behind walls. I'm going for a very long walk now, and you're coming with me.",
+   "lost": "We lost the walls, and I'll be honest, I won't miss them. But I'd miss you, so let's go and try that again."
+  },
+  "astrid": {
+   "won": "Ten nights. I'll admit it now that it's over: I wasn't sure. Eastmarch will hear about this, and so will everyone else.",
+   "lost": "We have lost the castle, not the war. In Eastmarch we bury our dead, wait for the spring, and go back out. So will we."
+  }
+ }
+}

@@ -31,8 +31,9 @@ The tip is picked once at dawn and stays the same for that day, even if you buy 
 When you Hang Out with a unit and she has no heart ready, and you don't pick a favorite moment, the game plays
 a short evening (GDD section 8): text on a dark screen, no art, no voice, then the +6 bond.
 
-- One shared pool of 12 for every unit, heroine or not.
-- `{name}` is the unit's short name. The texts never use he or she, so they work for every unit.
+- A heroine plays one of her own 4 evenings (`heroines.<id>`), written in her voice.
+- Every other unit plays one from the shared pool of 12 (`evenings`). `{name}` is the unit's short name, and
+  those texts never use he or she, so they work for every unit.
 - Each entry in `lines` is one click.
 - Pick at random, but not one this unit has seen in its last 3 Hang Outs.
 
@@ -40,3 +41,18 @@ a short evening (GDD section 8): text on a dark screen, no art, no voice, then t
 
 - `intro` is the line at the top of the advisor pick: what an advisor is and why you'd pick one.
 - `heroines.<id>` is the "why pick her" line shown next to her picture when she's selected.
+
+## Story files
+
+All story beats have the same shape: `{"who": "", "line": "..."}`, one click each. `who` is `""` for
+narration, `"you"` for the player, or a heroine id when she speaks in that beat (show her portrait). `line` is
+the full text, quotes included.
+
+| File | Shape | When it plays |
+|---|---|---|
+| `hearts.json` | `hearts.<heroine>.<heart number>` = list of beats; `titles.<heroine>.<n>` = scene name; `favorite_moments.<heroine>.<n>` = list of `{title, from, to}` (beat indexes, inclusive) | Hang Out with a heart ready. A heart with no entry isn't written yet. |
+| `arrival.json` | `beats` = list of beats. A `\n` in a line is a pause on the same screen. | Once, before night 0 of the first run. |
+| `run_end_lines.json` | `lines.<heroine>.won` / `.lost` | The advisor's line on the run end screen. |
+| `boss_lines.json` | `bosses.brannoc` and `.vex`: `intro`, `half`. `bosses.malgrave`: `intro`, `half`, `final_stand`, `defeat`, `victory` | `intro` on the boss prep screen, `half` at half health, `final_stand` on the Final stand prep, `defeat` when you beat him, `victory` when the castle falls. |
+| `dawn_lines.json` | `lines.<heroine>.breached` / `.heavy_loss` / `.clean` / `.plain`, each a list | One a day from a heroine on your board. Use the first key that matches last night: breached (castle health 37% or less), heavy_loss (the castle lost 10 or more health), clean (no fight lost), else plain. |
+| `unit_chats.json` | `chats.<unit id>.1` / `.2`, one line each (about 40 words) | When one of the 12 other units reaches bond step 1 or 2. |

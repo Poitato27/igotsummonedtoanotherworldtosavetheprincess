@@ -1,0 +1,53 @@
+{
+ "about": "Bond chats for the 12 units that aren't heroines (GDD section 8): chats.<unit id>.<step> plays when that unit's bond reaches step 1 (10 bond) or step 2 (20 bond). One line, one click.",
+ "chats": {
+  "nell": {
+   "1": "Nell is putting a new string on her bow on the wall walk. \"Everyone thinks archers are quiet people. We're not. We just don't waste breath shouting at things we can hit from here.\" She grins and hands you an arrow to hold.",
+   "2": "\"My mother was a castle archer too,\" Nell says, looking down an arrow to check it's straight. \"She said the hard part isn't the shot. It's choosing to stay up here when everything you love is down there.\""
+  },
+  "lira": {
+   "1": "Lira hasn't said a word all evening. Then she points at the tree line. \"There are three of them in that oak, and they think the leaves hide them.\" She lets an arrow go. \"Two of them,\" she says.",
+   "2": "\"My people live a long time,\" Lira says, \"so we're slow to make friends. It always feels like we're lending our hearts to someone who will leave.\" She looks at you for a long moment. \"I've decided to lend mine anyway.\""
+  },
+  "tilly": {
+   "1": "Tilly is lighting the chapel candles one by one, very carefully. \"I only started in the Order this spring, so I'm the one who gets all the jobs nobody wants. I don't mind. Candles don't argue with you.\"",
+   "2": "\"I used to think the flame was something you had to be brave to hold,\" Tilly says. \"Now I think it just likes people who keep showing up.\" She holds out a lit candle. \"Here, you keep showing up.\""
+  },
+  "tobin": {
+   "1": "Tobin is polishing a sword that's already shining. \"Sir Roland says a squire's blade should be clean enough to see your face in. I'm twenty-two and he still checks it every morning.\" Tobin looks at his face in the blade. \"I'm not sure it's helping, to be honest.\"",
+   "2": "\"I'm going to be a real knight one day,\" Tobin says, very seriously, then goes a bit red. \"I know everyone says that. But I've decided what kind. The kind that stays on the wall when it gets bad. Like you did.\""
+  },
+  "hilde": {
+   "1": "Hilde leans on her spear at the gate, chewing on a piece of straw. \"Twenty years I've guarded this gate. Three lords, two kings and one very angry goose.\" She thinks. \"The goose was the worst.\"",
+   "2": "\"I've seen lords come and go,\" Hilde says. \"Most of them looked at the gate and saw a door. You look at it and see us, standing in front of it.\" She nods once. \"That's rarer than you'd think.\""
+  },
+  "thalia": {
+   "1": "Thalia has her hands in the earth of the kitchen garden, and the plants around her look greener than they did this morning. \"Don't tell the cook,\" she says. \"She thinks it's her soup water.\"",
+   "2": "\"In the forest we say every wound is just a door for something new to grow,\" Thalia says, wrapping a leaf around a cut on your hand. \"I used to think that was a nice saying. Now I've met you, and I'm sure of it.\""
+  },
+  "dario": {
+   "1": "Dario is sitting on the wall with his feet hanging over the edge, lighting arrow tips and blowing them out again. \"It's for practice,\" he says. \"Also, it looks good. Mostly it looks good.\"",
+   "2": "\"I came to Greywall for the money,\" Dario admits. \"Everyone does, at first. Then you stand on the wall with people long enough, and one night you realize you'd stay even if they stopped paying you.\" He shrugs. \"Don't tell Greta.\""
+  },
+  "magda": {
+   "1": "Magda sets her huge shield down with a sound like a door closing. \"People think a shieldbearer just stands there. We do. That's the hard part. Anyone can run forward. It takes a lot to stay still.\"",
+   "2": "\"My shield's got a dent for every person it saved,\" Magda says, running her hand over the scratched front. She stops on a new one. \"That's yours, from the night of the ladders.\" She smiles a little. \"Don't make me add another.\""
+  },
+  "agnes": {
+   "1": "Agnes is sharpening a mace while humming a hymn. \"The Order teaches that healing and fighting come from the same place,\" she says. \"I've always found it easier to heal people if I've just hit the person who hurt them.\"",
+   "2": "\"I've buried a lot of soldiers and blessed a lot more,\" Agnes says quietly. \"It never gets lighter. But I keep a short list of people I'd like to see grow old.\" She looks at you. \"You've been on it a while now.\""
+  },
+  "zara": {
+   "1": "Zara is drawing burning shapes in the air for fun, leaving little smoke trails behind. \"Maren says I'm too showy. I say if you're going to set something on fire, you might as well make it pretty.\"",
+   "2": "\"Fire is honest,\" Zara says, watching a flame dance in her palm. \"It never pretends to be anything else. I like people like that.\" She closes her hand and the flame goes out. \"You're like that, which is very annoying, and I like it.\""
+  },
+  "roland": {
+   "1": "Sir Roland bows exactly as low as he should, not an inch more. \"I have served three kings of Aldmere, my lord. I will be honest: none of them ever came up to the wall to ask how I was. Thank you.\"",
+   "2": "\"When I was young I wanted songs written about me,\" Sir Roland says, looking out over the field. \"Now I'd rather the songs were about the people who came home.\" He rests a hand on your shoulder. \"See that we give them a good one.\""
+  },
+  "celeste": {
+   "1": "Celeste lights the great candle in the chapel with a touch of her finger. \"The Order says the flame chooses who carries it,\" she says. \"I've always thought it simply prefers people who don't run when it gets hot.\"",
+   "2": "\"I've given blessings to kings and to beggars,\" Celeste says, \"and the words are the same for both.\" She puts a warm hand on your forehead. \"This one isn't in any book. It just says: I'm glad you're here.\""
+  }
+ }
+}
