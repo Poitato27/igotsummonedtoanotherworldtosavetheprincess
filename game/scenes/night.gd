@@ -20,6 +20,7 @@ var _start: WaxSeal
 var _speed: IronButton
 var _result: Control
 var _result_next: WaxSeal
+var _result_layer: CanvasLayer
 var _sim: CombatSim
 var _fighting: bool = false
 var _last: Dictionary = {}
@@ -174,7 +175,10 @@ func refresh() -> void:
 	_plate.health = run.castle_health
 	_plate.health_max = run.castle_max
 	_plate.gold = run.gold
-	_plate.gold_line = "lose: up to %d castle" % night.at_stake()
+	if night.has_method("gold_if_win") and night.has_method("gold_if_lose"):
+		_plate.gold_line = "win +%d · lose +%d" % [int(night.call("gold_if_win")), int(night.call("gold_if_lose"))]
+	else:
+		_plate.gold_line = "lose: up to %d castle" % night.at_stake()
 	if _chips.get_child_count() == 0:
 		var et: EnemyTypeData = run.enemy_type_for(run.night)
 		if et != null:
@@ -272,6 +276,7 @@ func _do_reroll() -> void:
 ## Controller: up from the shelf hands the stick to the board's hex cursor; B (not Esc, that's
 ## pause) hands it back to the shelf.
 func _input(e: InputEvent) -> void:
+	_peek_input(e)
 	if _fighting or _result != null or Game.get("_pause") != null:
 		return
 	var f: Control = get_viewport().gui_get_focus_owner()
@@ -351,6 +356,9 @@ func _show_result(fight_no: int, res: Dictionary) -> void:
 	var won: bool = bool(res.get("won", false))
 	_result = Control.new()
 	_result.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_result_layer = CanvasLayer.new()
+	_result_layer.layer = 10
+	add_child(_result_layer)
 	var shade := ColorRect.new()
 	shade.color = Color(0, 0, 0, 0.45)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -420,7 +428,7 @@ func _show_result(fight_no: int, res: Dictionary) -> void:
 	c.offset_bottom = -80
 	c.add_child(p)
 	_result.add_child(c)
-	add_child(_result)
+	_result_layer.add_child(_result)
 	_result_next.grab_focus()
 
 
@@ -434,7 +442,7 @@ func _peek_tally() -> void:
 	add_child(hint)
 
 
-func _input(e: InputEvent) -> void:
+func _peek_input(e: InputEvent) -> void:
 	if _result == null or _result.visible:
 		return
 	var press: bool = (e is InputEventMouseButton and (e as InputEventMouseButton).pressed) or (e is InputEventJoypadButton and (e as InputEventJoypadButton).pressed) or (e is InputEventKey and (e as InputEventKey).pressed)
@@ -449,7 +457,7 @@ func _input(e: InputEvent) -> void:
 
 func _next() -> void:
 	if _result != null:
-		_result.queue_free()
+		_result_layer.queue_free()
 		_result = null
 		_result_next = null
 	if night.is_over() or night.run.is_over():

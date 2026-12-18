@@ -66,7 +66,8 @@ func _row(t: TraitData, count: int, tier: int) -> Control:
 	var top := HBoxContainer.new()
 	var name := Period.label(t.display_name, 18, Period.INK, Period.XBOLD_FONT)
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name.clip_text = true
+	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name.custom_minimum_size.x = 100
 	top.add_child(name)
 	for step: int in t.tiers:
 		var s := _Step.new()
