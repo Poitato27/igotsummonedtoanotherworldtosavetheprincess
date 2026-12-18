@@ -29,6 +29,13 @@ func _draw() -> void:
 			draw_rect(Rect2(x + w - sw, y, sw, h * 0.5), Color(0.9, 0.95, 1.0, 0.9))
 		if unit.show_mana:
 			draw_rect(Rect2(x, y + h + 1.0 * d, w * unit.mana_ratio, 2.5 * d), MANA)
+	# Elite mark: a red "!" badge left of the bar (GDD section 5, "Elites").
+	if unit.enemy and unit.data != null and unit.data.threat == 2:
+		var bc := Vector2(x - 10.0 * d, y + h * 0.5)
+		draw_circle(bc, 9.5 * d, Color(0.08, 0.05, 0.04))
+		draw_circle(bc, 8.0 * d, Color(0.78, 0.14, 0.1))
+		draw_rect(Rect2(bc.x - 1.4 * d, bc.y - 5.5 * d, 2.8 * d, 7.0 * d), Color(1, 0.95, 0.85))
+		draw_circle(bc + Vector2(0, 4.2 * d), 1.5 * d, Color(1, 0.95, 0.85))
 	# Star mark above the bar.
 	var r: float = 5.5 * d
 	var sy: float = y - r - 3.0 * d

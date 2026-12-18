@@ -24,6 +24,7 @@ func _ready() -> void:
 	run = Game.run
 	if run == null:   # opened on its own (dev / tests): make a run
 		Game.run = RunState.new(Game.content, 1, &"isolde")
+		Game.run.skip_first_night()
 		run = Game.run
 	_rng.seed = hash(run.night) ^ hash(run.advisor)
 	add_child(Period.cover(load("res://art/ui/plates/home.jpg")))

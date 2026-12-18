@@ -187,7 +187,7 @@ static func _data(id: StringName) -> BuyData:
 
 ## Buys it. `pick` is one of options()'s values for buys with a pick.
 static func buy(run: RunState, id: StringName, pick: Variant = null) -> bool:
-	if run.night_state != null or run.is_over():
+	if not run.is_day():
 		return false
 	if id == &"upgrade_keep":
 		return run.building_level(&"keep") > 0 and run.upgrade_keep()
@@ -219,9 +219,10 @@ static func buy(run: RunState, id: StringName, pick: Variant = null) -> bool:
 		run.bought_today[id] = true
 	if bd.kind == &"night":
 		run.tonight[id] = true
-		run.ready_night[id] = run.night + bd.wait + 1
+		var wait: int = bd.wait + run.night_buy_extra_wait()
+		run.ready_night[id] = run.night + wait + 1
 		if bd.camp:
-			run.camp_ready_night = run.night + bd.wait + 1
+			run.camp_ready_night = run.night + wait + 1
 	_apply_now(run, id, pick)
 	run.changed.emit()
 	return true

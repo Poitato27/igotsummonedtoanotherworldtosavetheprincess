@@ -9,6 +9,7 @@ func before_each() -> void:
 	p = Profile.new()
 	p.path = "user://test_hangout_profile.json"
 	run = RunState.new(Game.content, 7, &"isolde")
+	run.skip_first_night()
 	run.gold = 50
 	ShortEvenings.reset("")
 
@@ -41,6 +42,7 @@ func test_run_cap_is_40() -> void:
 	assert_eq(Bond.bond_of(p, &"maren"), Bond.RUN_CAP)
 	assert_true(Bond.full_this_run(run, &"maren"))
 	var next_run := RunState.new(Game.content, 8, &"maren")
+	next_run.skip_first_night()
 	Bond.add(p, next_run, &"maren", 6)
 	assert_eq(Bond.bond_of(p, &"maren"), 46, "a new run opens the cap again")
 

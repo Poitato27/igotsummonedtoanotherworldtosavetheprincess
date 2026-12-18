@@ -1,4 +1,4 @@
-## One night: 5 fights, each with a prep (shop, buy, sell, move) before it (GDD section 5).
+## One night: 5 fights (night 0: 3), each with a prep (shop, buy, sell, move) before it (GDD section 5).
 ## Made by RunState.start_night(). Headless: the screens read it and call its functions.
 class_name NightState
 extends RefCounted
@@ -17,7 +17,7 @@ const GOLD_PAYDAY: int = 2
 const GOLD_FINAL_STAND: int = 10
 
 var run: RunState
-## 1..5, the next fight.
+## 1..5 (night 0: 1..3), the next fight.
 var fight: int = 1
 ## 5 slots, null = bought.
 var shop: Array[UnitData] = []
@@ -55,8 +55,14 @@ func kind() -> StringName:
 	return run.night_kind(run.night)
 
 
+## Fights tonight: 5, or 3 on night 0.
+func fights() -> int:
+	return run.fights_in_night(run.night)
+
+
+## The last fight of a normal night (and night 0's Bear) is the elite fight.
 func is_elite_fight() -> bool:
-	return fight == 5 and kind() != &"boss" and kind() != &"final"
+	return fight == fights() and kind() != &"boss" and kind() != &"final"
 
 
 func is_boss_fight() -> bool:
@@ -70,7 +76,9 @@ func is_over() -> bool:
 # ---------------------------------------------------------------- shop
 
 func reroll_price() -> int:
-	return 0 if free_rerolls > 0 else REROLL_PRICE
+	if free_rerolls > 0:
+		return 0
+	return RunState.LEVEL_REROLL_PRICE if run.difficulty >= 3 else REROLL_PRICE
 
 
 func _new_shop() -> void:
@@ -220,6 +228,9 @@ func active_traits() -> Array[Dictionary]:
 
 ## Tonight's next wave, enemy side (the ghosts in prep, and the real fight).
 func ghost_wave() -> Array[UnitPlacement]:
+	if _wave_fight != fight and run.night == 0:
+		_wave = WaveBuilder.build_night0(run.rc, fight)
+		_wave_fight = fight
 	if _wave_fight != fight:
 		var extra: int = 1 if run.has_modifier(run.night, &"siege_ladders") else 0
 		var boss: UnitData = run.boss_for(run.night) if fight == 5 else null
@@ -270,8 +281,7 @@ func start_fight() -> FightSetup:
 	s.rng_seed = RngStreams.stream_seed(run.run_seed, RngStreams.Stream.COMBAT, run.night, fight, 1 if final_stand else 0)
 	s.enemy_type = run.enemy_type_for(run.night)
 	s.record_events = true
-	if run.story_mode():
-		s.enemy_health_pm = RunState.STORY_ENEMY_HEALTH_PM
+	s.enemy_health_pm = run.enemy_health_pm()
 	var boons: Array[BoonData] = run.boon_list()
 	var hexes: Array = run.board.keys()
 	hexes.sort()
@@ -322,23 +332,27 @@ func finish_fight(r: FightResult) -> Dictionary:
 	run.gold += g
 	combat_gold += g
 	run.ledger["combat"] = int(run.ledger.get("combat", 0)) + g
-	run.fights_played += 1
+	# Night 0 doesn't count toward the 50 fights or Renown.
+	var counts: bool = run.night > 0
+	if counts:
+		run.fights_played += 1
 	if won:
 		wins += 1
-		run.fights_won += 1
+		if counts:
+			run.fights_won += 1
 		if is_boss_fight() and run.night == 5:
 			run.boon_pending = true
 	else:
 		run.castle_health = maxi(0, run.castle_health - dmg)
 	var res: Dictionary = {"won": won, "gold": g, "castle_damage": dmg, "why": WhyLine.make(self, r),
 			"final_stand": false, "night_over": false, "run_over": false}
-	var last_fight: bool = fight >= RunState.FIGHTS_PER_NIGHT
+	var last_fight: bool = fight >= fights()
 	if run.castle_health <= 0:
 		run._finish(false)
 	elif kind() == &"final" and last_fight:
 		if won:
 			run._finish(true)
-		elif not final_stand_used and not final_stand:
+		elif not final_stand_used and not final_stand and run.has_final_stand():
 			final_stand = true
 			final_stand_used = true
 			run.gold += GOLD_FINAL_STAND

@@ -163,16 +163,20 @@ func _build_shelf() -> void:
 func refresh() -> void:
 	var run: RunState = night.run
 	_banner.number = run.night
+	var n_fights: int = night.fights()
 	var pips: Array[NightBanner.Pip] = []
-	for f: int in range(1, 6):
+	for f: int in range(1, n_fights + 1):
 		if f < night.fight:
 			pips.append(NightBanner.Pip.DONE)
 		elif f == night.fight:
 			pips.append(NightBanner.Pip.NOW)
 		else:
-			pips.append(NightBanner.Pip.ELITE if f == 5 else NightBanner.Pip.FUTURE)
+			pips.append(NightBanner.Pip.ELITE if f == n_fights else NightBanner.Pip.FUTURE)
 	_banner.pips = pips
-	_banner.line = "Fight %d of 5 · %s night" % [mini(night.fight, 5), String(run.night_kind(run.night))]
+	if run.night == 0:
+		_banner.line = "First night · fight %d of %d" % [mini(night.fight, n_fights), n_fights]
+	else:
+		_banner.line = "Fight %d of 5 · %s night" % [mini(night.fight, 5), String(run.night_kind(run.night))]
 	_plate.health = run.castle_health
 	_plate.health_max = run.castle_max
 	_plate.gold = run.gold
@@ -376,7 +380,7 @@ func _show_result(fight_no: int, res: Dictionary) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	p.add_child(v)
-	var sub := Period.label("Fight %d of 5 %s" % [fight_no, "won" if won else "lost"], 19, Period.INK3)
+	var sub := Period.label("Fight %d of %d %s" % [fight_no, night.fights(), "won" if won else "lost"], 19, Period.INK3)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(sub)
 	var discs := HBoxContainer.new()

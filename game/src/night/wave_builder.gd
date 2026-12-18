@@ -118,6 +118,23 @@ static func build(rc: RunContent, run_seed: int, night: int, fight: int, kind: S
 	return out
 
 
+## Night 0 (GDD section 4): a fixed table of wild animals, no budget and no seed.
+## Fight 1: 2 Wolves. Fight 2: 2 Wolves and a Boar. Fight 3: a Bear (elite, "!") and 2 Wolves.
+static func build_night0(rc: RunContent, fight: int) -> Array[UnitPlacement]:
+	var melee: Array[UnitPlacement] = []
+	match fight:
+		2:
+			melee.append(UnitPlacement.new(rc.boar, 1))
+		3:
+			var bear := UnitPlacement.new(rc.elite_of(rc.bear), 1)
+			bear.rule_x = 2
+			melee.append(bear)
+	melee.append(UnitPlacement.new(rc.wolf, 1))
+	melee.append(UnitPlacement.new(rc.wolf, 1))
+	_place(melee, MELEE_ROWS)
+	return melee
+
+
 ## Hexes in order: first row first, middle columns first. Spills into the other rows if full.
 static func _place(list: Array[UnitPlacement], rows: Array[int]) -> void:
 	var hexes: Array[int] = []

@@ -3,7 +3,9 @@ extends GutTest
 
 
 func _run(seed: int = 7) -> RunState:
-	return RunState.new(FightKit.content(), seed, &"isolde")
+	var r := RunState.new(FightKit.content(), seed, &"isolde")
+	r.skip_first_night()
+	return r
 
 
 func _result(won: bool, threat: int = 0) -> FightResult:

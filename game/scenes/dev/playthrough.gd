@@ -1,5 +1,5 @@
 ## Dev: plays a run through the real screens (buys, places units, fights) and saves screenshots.
-## xvfb-run -a godot --path game --rendering-driver opengl3 -s res://scenes/dev/playthrough.gd -- <out dir> [nights]
+## xvfb-run -a godot --path game --rendering-driver opengl3 -s res://scenes/dev/playthrough.gd -- <out dir> [nights after night 0]
 extends SceneTree
 
 var out: String
@@ -32,15 +32,17 @@ func _play(nights: int) -> void:
 	game.call("goto", "res://scenes/new_run.tscn")
 	await _wait(10)
 	await _shot("p02_newrun")
+	# A run opens on night 0 (the first night, 3 fights), then a day before every night.
 	game.call("new_run", &"isolde", RunState.NORMAL)
 	await _wait(10)
-	for n: int in nights:
-		await _shot("p03_day_%d" % n)
-		game.call("start_night")
-		await _wait(10)
+	for n: int in nights + 1:
+		if n > 0:
+			await _shot("p03_day_%d" % n)
+			game.call("start_night")
+			await _wait(10)
 		var scene: Node = current_scene
 		var night: NightState = game.get("night")
-		for f: int in 5:
+		for f: int in night.fights():
 			# buy what we can afford, then fill the board from the bench
 			for i: int in 5:
 				if night.shop[i] != null and night.shop[i].cost <= night.run.gold:
@@ -53,15 +55,15 @@ func _play(nights: int) -> void:
 				if night.run.bench[b] != null and night.on_board_count() < night.run.team_size() and not free_hexes.is_empty():
 					night.move(NightState.Zone.BENCH, b, NightState.Zone.BOARD, free_hexes.pop_back())
 			await _wait(5)
-			if f == 0 and n == 0:
-				await _shot("p04_prep")
-			game.set("fight_speed", 2.0 if (f == 0 and n == 0) else 50.0)
+			if n == 0:
+				await _shot("p04_prep_n0_f%d" % (f + 1))
+			game.set("fight_speed", 2.0 if n == 0 else 50.0)
 			scene.get("board").call("set_speed", game.get("fight_speed"))
 			scene.call("_start_fight")
 			scene.get("board").call("set_speed", game.get("fight_speed"))
 			await _wait(90)
-			if f == 0 and n == 0:
-				await _shot("p05_fight")
+			if n == 0:
+				await _shot("p05_fight_n0_f%d" % (f + 1))
 			var guard: int = 0
 			while scene.get("_result") == null and guard < 3000:
 				await process_frame
