@@ -86,6 +86,7 @@ def run(g):
 
 def graph(guide, ref, text, seed, mp=1.0, steps=4, start=None, denoise=1.0):
     """klein edit. ref=None: guide only. start: picture to start from (image-to-image) with `denoise` (0..1)."""
+    text = pronoun(text)
     def ref_latent(cond_in, enc):
         return {"class_type": "ReferenceLatent", "inputs": {"conditioning": cond_in, "latent": [enc, 0]}}
     g = {
@@ -132,6 +133,23 @@ def graph(guide, ref, text, seed, mp=1.0, steps=4, start=None, denoise=1.0):
         g["go"]["inputs"]["sigmas"] = ["split", 1]
         g["go"]["inputs"]["latent_image"] = ["s_enc", 0]
     return g
+
+
+HE = {"her back": "his back", "her head": "his head", "her hair": "his hair", "her clothes": "his clothes",
+      "her hand": "his hand", "Her face": "His face", "she looks": "he looks", "she faces": "he faces",
+      "she shows": "he shows", "The woman": "The man", "the woman": "the man"}
+
+
+def pronoun(text: str) -> str:
+    """Unit files with "pronoun": "he" (most enemies) get he/his in every prompt."""
+    if PRONOUN != "he":
+        return text
+    for a, b in HE.items():
+        text = text.replace(a, b)
+    return text
+
+
+PRONOUN = "she"
 
 
 def paint_one(method, gimg, ref, look, seed, out, name):
@@ -199,6 +217,8 @@ def main():
     look = anchors.get("look", "a fantasy character")
     global BACK_LOOK
     BACK_LOOK = anchors.get("back_look", "")
+    global PRONOUN
+    PRONOUN = anchors.get("pronoun", "she")
     t_all = time.time()
     for key in keys:
         for gname in o.guides.split(","):

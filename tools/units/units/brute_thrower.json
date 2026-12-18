@@ -1,0 +1,403 @@
+{
+ "_about": "Brute (ranged). Big man with a heavy crossbow.",
+ "look": "a big grown man with a shaved head and a scarred face, wearing a heavy black leather coat with iron studs, a dark red sash, heavy boots, holding a heavy iron crossbow",
+ "back_look": "the back of a shaved head, a broad back in a heavy black leather coat with iron studs and a dark red sash",
+ "colors": {
+  "skin": [
+   0.85,
+   0.68,
+   0.55
+  ],
+  "trim": [
+   0.6,
+   0.5,
+   0.35
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.75,
+   0.76,
+   0.8
+  ],
+  "book": [
+   0.38,
+   0.12,
+   0.1
+  ],
+  "bow": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "flame": [
+   1.0,
+   0.55,
+   0.12
+  ],
+  "armor": [
+   0.3,
+   0.3,
+   0.33
+  ],
+  "tabard": [
+   0.45,
+   0.08,
+   0.08
+  ],
+  "robe": [
+   0.2,
+   0.18,
+   0.2
+  ],
+  "under": [
+   0.12,
+   0.1,
+   0.1
+  ],
+  "boots": [
+   0.25,
+   0.16,
+   0.1
+  ],
+  "hair": [
+   0.85,
+   0.68,
+   0.55
+  ]
+ },
+ "outfit": "robe",
+ "hair": "short",
+ "helmet": false,
+ "props": {
+  "RightHand": "crossbow"
+ },
+ "spell_hand": "hand_r",
+ "poses": {
+  "idle": {
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -20
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -10
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "raise": {
+   "LeftLowerArm": [
+    [
+     "X",
+     -32.5
+    ],
+    [
+     "Z",
+     -15.0
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -5.0
+    ],
+    [
+     "X",
+     -32.5
+    ],
+    [
+     "Z",
+     -12.5
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     5.0
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     6.0
+    ],
+    [
+     "X",
+     -35.0
+    ],
+    [
+     "Z",
+     4.0
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -5.0
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -17.5
+    ]
+   ],
+   "Head": [
+    [
+     "Z",
+     -4.0
+    ]
+   ],
+   "Spine": [
+    [
+     "Z",
+     5.0
+    ]
+   ]
+  },
+  "aim": {
+   "Spine": [
+    [
+     "Z",
+     10
+    ]
+   ],
+   "Head": [
+    [
+     "Z",
+     -8
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -75
+    ],
+    [
+     "Z",
+     8
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -15
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -60
+    ],
+    [
+     "Z",
+     -25
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -40
+    ],
+    [
+     "Z",
+     -30
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     10
+    ]
+   ]
+  },
+  "shoot": {
+   "Spine": [
+    [
+     "X",
+     -6
+    ],
+    [
+     "Z",
+     10
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -4
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -6
+    ],
+    [
+     "Z",
+     -8
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -95
+    ],
+    [
+     "Z",
+     8
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -20
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -75
+    ],
+    [
+     "Z",
+     -25
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -40
+    ],
+    [
+     "Z",
+     -30
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     10
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     30
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -60
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -12
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     10
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "raise",
+   "aim",
+   "shoot"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.0,
+ "pronoun": "he",
+ "enemy": true
+}
