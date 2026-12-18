@@ -1,0 +1,358 @@
+{
+ "_about": "Zara Quill, Flame mage (4 cost). Big Boom: fire from a flaming staff.",
+ "look": "Zara, a tall grown woman of twenty-seven with dark brown skin, black hair in a high bun with gold pins, gold earrings and a fierce smile, wearing long crimson and gold mage robes with a high collar, a black sash, gold arm bands and black boots, holding a long staff whose top burns with bright flames",
+ "back_look": "the back of her head with black hair in a high bun with gold pins, long crimson and gold mage robes with a high collar, a black sash",
+ "colors": {
+  "skin": [
+   0.42,
+   0.28,
+   0.2
+  ],
+  "trim": [
+   0.9,
+   0.7,
+   0.25
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.86,
+   0.88,
+   0.92
+  ],
+  "book": [
+   0.38,
+   0.12,
+   0.1
+  ],
+  "bow": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "flame": [
+   1.0,
+   0.42,
+   0.08
+  ],
+  "flame_core": [
+   1.0,
+   0.88,
+   0.45
+  ],
+  "hair": [
+   0.06,
+   0.05,
+   0.05
+  ],
+  "robe": [
+   0.65,
+   0.08,
+   0.1
+  ],
+  "under": [
+   0.1,
+   0.08,
+   0.08
+  ],
+  "boots": [
+   0.1,
+   0.08,
+   0.08
+  ]
+ },
+ "outfit": "robe",
+ "hair": "short",
+ "helmet": false,
+ "props": {
+  "LeftHand": "torch_staff"
+ },
+ "spell_hand": "hand_l",
+ "poses": {
+  "idle": {
+   "LeftUpperArm": [
+    [
+     "Y",
+     -10
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -75
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "charge": {
+   "Spine": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -6
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -12
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -75
+    ],
+    [
+     "Y",
+     -10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -50
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     15
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -60
+    ]
+   ]
+  },
+  "mid": {
+   "Chest": [
+    [
+     "X",
+     1.0
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -6.0
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -27.5
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -62.5
+    ],
+    [
+     "Y",
+     -7.5
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -9.0
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -50.0
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     20.0
+    ],
+    [
+     "X",
+     -7.5
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     7.5
+    ]
+   ],
+   "Spine": [
+    [
+     "X",
+     2.0
+    ],
+    [
+     "Z",
+     9.0
+    ]
+   ]
+  },
+  "release": {
+   "Spine": [
+    [
+     "X",
+     12
+    ],
+    [
+     "Z",
+     18
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     8
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -50
+    ],
+    [
+     "Y",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     25
+    ],
+    [
+     "X",
+     15
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -40
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     15
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -18
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -20
+    ],
+    [
+     "X",
+     -20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "charge",
+   "mid",
+   "release"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.1
+}

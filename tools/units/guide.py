@@ -246,7 +246,9 @@ def build_props(arm, unit: dict) -> list[bpy.types.Object]:
             d = (t - h).normalized()
             add("grip", beam(t - d * 0.12, t + d * 0.08, 0.035, 0.035), bone, "leather", "prop")
             add("guard", beam(t + d * 0.08 + V(0.13, 0, 0), t + d * 0.08 - V(0.13, 0, 0), 0.04, 0.04, V(0, 0, 1)), bone, "trim", "prop")
-            add("blade", beam(t + d * 0.1, t + d * 0.92, 0.065, 0.016), bone, "blade", "prop")
+            # wide enough to read as a blade at 120 px (0.065 painted as a thin grey stick), with a point
+            add("blade", beam(t + d * 0.1, t + d * 0.86, 0.095, 0.02), bone, "blade", "prop")
+            add("tip", cone(0.05, 0.004, t + d * 0.86, t + d * 0.98, 4), bone, "blade", "prop")
             add("pommel", ball(0.03, t - d * 0.14), bone, "trim", "prop")
         elif prop == "axe":
             # one-handed war axe: haft along the hand's direction, a broad head at the far end
@@ -270,6 +272,31 @@ def build_props(arm, unit: dict) -> list[bpy.types.Object]:
             add("guard", beam(t + d * 0.1 + V(0.17, 0, 0), t + d * 0.1 - V(0.17, 0, 0), 0.05, 0.05, V(0, 0, 1)), bone, "trim", "prop")
             add("blade", beam(t + d * 0.12, t + d * 1.2, 0.11, 0.02), bone, "blade", "prop")
             add("pommel", ball(0.035, t - d * 0.18), bone, "trim", "prop")
+        elif prop == "flamesword":
+            # sword-length blade wrapped in flame tongues (a plain long red blade painted as a flat plank)
+            d = (t - h).normalized()
+            add("grip", beam(t - d * 0.14, t + d * 0.08, 0.038, 0.038), bone, "leather", "prop")
+            add("guard", beam(t + d * 0.08 + V(0.15, 0, 0), t + d * 0.08 - V(0.15, 0, 0), 0.045, 0.045, V(0, 0, 1)), bone, "trim", "prop")
+            add("blade", beam(t + d * 0.1, t + d * 0.86, 0.09, 0.02), bone, "blade", "prop")
+            add("tip", cone(0.045, 0.004, t + d * 0.86, t + d * 0.98, 4), bone, "blade", "prop")
+            for i, k in enumerate((0.25, 0.42, 0.58, 0.74)):
+                for sgn in (1, -1):
+                    b0 = t + d * k + V(0.05 * sgn, 0, 0)
+                    add(f"fl{i}{sgn}", cone(0.035, 0.003, b0, b0 + d * 0.12 + V(0.09 * sgn, 0, 0.02), 8), bone, "flame", "prop")
+            add("pommel", ball(0.03, t - d * 0.16), bone, "trim", "prop")
+        elif prop == "rock":
+            # a big throwing rock held in the fist
+            d = (t - h).normalized()
+            add("rock", ball(0.16, t + d * 0.12, (1.1, 0.9, 0.85)), bone, "blade", "prop")
+        elif prop == "hammer":
+            # one-handed war hammer: short haft, small square head
+            d = (t - h).normalized()
+            add("haft", beam(t - d * 0.1, t + d * 0.55, 0.035, 0.035), bone, "bow", "prop")
+            add("hammer_head", beam(t + d * 0.48, t + d * 0.62, 0.2, 0.12, V(1, 0, 0)), bone, "blade", "prop")
+        elif prop == "tower_shield":
+            # tall rectangle on the forearm, from the knee to the shoulder
+            add("tshield", box((0.06, 0.48, 0.95), c + V(0.1, 0, -0.1)), bone, "book", "prop")
+            add("tshield_rim", box((0.065, 0.5, 0.05), c + V(0.1, 0, 0.37)), bone, "trim", "prop")
         elif prop == "bow":
             # held in the fist, limbs across the hand's direction (vertical when the arm points forward),
             # tips bent back towards the archer, string between the tips

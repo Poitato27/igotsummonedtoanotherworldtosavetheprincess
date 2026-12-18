@@ -1,0 +1,358 @@
+{
+ "_about": "Thalia Mossvale, Elven cleric (2 cost). Heals with green light from a living wooden staff.",
+ "look": "Thalia, a grown elf woman with long pointed ears, warm dark brown skin, long dark green hair with small white flowers in it and a gentle smile, wearing a long moss green robe with leaf trim, a brown sash, bare forearms with vine bracelets and soft sandals, holding a tall twisted wooden staff with green leaves on top",
+ "back_look": "the back of her head with long dark green hair with white flowers, pointed ears, a long moss green robe with leaf trim",
+ "colors": {
+  "skin": [
+   0.55,
+   0.38,
+   0.27
+  ],
+  "trim": [
+   0.85,
+   0.65,
+   0.25
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.35,
+   0.65,
+   0.3
+  ],
+  "book": [
+   0.4,
+   0.28,
+   0.15
+  ],
+  "bow": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "flame": [
+   1.0,
+   0.42,
+   0.08
+  ],
+  "flame_core": [
+   1.0,
+   0.88,
+   0.45
+  ],
+  "hair": [
+   0.12,
+   0.3,
+   0.18
+  ],
+  "robe": [
+   0.3,
+   0.45,
+   0.25
+  ],
+  "under": [
+   0.4,
+   0.3,
+   0.2
+  ],
+  "boots": [
+   0.45,
+   0.32,
+   0.2
+  ]
+ },
+ "outfit": "robe",
+ "hair": "long",
+ "helmet": false,
+ "props": {
+  "LeftHand": "staff_up"
+ },
+ "spell_hand": "hand_l",
+ "poses": {
+  "idle": {
+   "LeftUpperArm": [
+    [
+     "Y",
+     -10
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -75
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "charge": {
+   "Spine": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -6
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -12
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -75
+    ],
+    [
+     "Y",
+     -10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -50
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     15
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -60
+    ]
+   ]
+  },
+  "mid": {
+   "Chest": [
+    [
+     "X",
+     1.0
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -6.0
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -27.5
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -62.5
+    ],
+    [
+     "Y",
+     -7.5
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -9.0
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -50.0
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     20.0
+    ],
+    [
+     "X",
+     -7.5
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     7.5
+    ]
+   ],
+   "Spine": [
+    [
+     "X",
+     2.0
+    ],
+    [
+     "Z",
+     9.0
+    ]
+   ]
+  },
+  "release": {
+   "Spine": [
+    [
+     "X",
+     12
+    ],
+    [
+     "Z",
+     18
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     8
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -50
+    ],
+    [
+     "Y",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     25
+    ],
+    [
+     "X",
+     15
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -40
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     15
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -18
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -20
+    ],
+    [
+     "X",
+     -20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "charge",
+   "mid",
+   "release"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.0
+}

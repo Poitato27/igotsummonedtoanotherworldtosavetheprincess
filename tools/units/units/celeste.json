@@ -1,0 +1,360 @@
+{
+ "_about": "Celeste Morrow, Flame cleric (5 cost). High priestess of the dawn, golden sun light from the left hand.",
+ "look": "Celeste, a grown woman of thirty with very long golden hair, a gold sun circlet with rays on her head, warm golden eyes and a serene smile, wearing a long flowing white gown with gold embroidery, a gold and orange sash, a short white cape with gold trim and gold sandals",
+ "back_look": "the back of her head with very long golden hair down to her waist, the rays of a gold sun circlet, a long flowing white gown and a short white cape with gold trim",
+ "colors": {
+  "skin": [
+   0.93,
+   0.78,
+   0.68
+  ],
+  "trim": [
+   0.92,
+   0.72,
+   0.25
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.86,
+   0.88,
+   0.92
+  ],
+  "book": [
+   0.38,
+   0.12,
+   0.1
+  ],
+  "bow": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "flame": [
+   1.0,
+   0.42,
+   0.08
+  ],
+  "flame_core": [
+   1.0,
+   0.88,
+   0.45
+  ],
+  "hair": [
+   0.95,
+   0.78,
+   0.35
+  ],
+  "robe": [
+   0.97,
+   0.95,
+   0.9
+  ],
+  "under": [
+   0.95,
+   0.6,
+   0.2
+  ],
+  "boots": [
+   0.9,
+   0.72,
+   0.3
+  ]
+ },
+ "outfit": "robe",
+ "hair": "long",
+ "helmet": false,
+ "props": {},
+ "spell_hand": "hand_l",
+ "poses": {
+  "idle": {
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -14
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -40
+    ]
+   ]
+  },
+  "charge": {
+   "Spine": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -6
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -12
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -150
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "Y",
+     -15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "mid": {
+   "Chest": [
+    [
+     "X",
+     1.0
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -6.0
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "Y",
+     -7.5
+    ],
+    [
+     "X",
+     -2.5
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -79.0
+    ],
+    [
+     "X",
+     -52.5
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -9.0
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     7.5
+    ]
+   ],
+   "Spine": [
+    [
+     "X",
+     2.0
+    ],
+    [
+     "Z",
+     9.0
+    ]
+   ]
+  },
+  "release": {
+   "Spine": [
+    [
+     "X",
+     12
+    ],
+    [
+     "Z",
+     18
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     8
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -95
+    ],
+    [
+     "Y",
+     -8
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     15
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -18
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -40
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -70
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "charge",
+   "mid",
+   "release"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.0
+}
