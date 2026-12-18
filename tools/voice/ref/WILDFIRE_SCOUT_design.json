@@ -1,0 +1,38 @@
+{
+ "anchor_f0": 223.5,
+ "picked": 4,
+ "candidates": [
+  {
+   "range_st": 10.6,
+   "sd_st": 4.3,
+   "f0": 361.0,
+   "take": 1,
+   "sim": 0.968,
+   "shift": 8.3
+  },
+  {
+   "range_st": 9.8,
+   "sd_st": 3.46,
+   "f0": 398.3,
+   "take": 2,
+   "sim": 0.969,
+   "shift": 10.0
+  },
+  {
+   "range_st": 10.54,
+   "sd_st": 3.84,
+   "f0": 396.0,
+   "take": 3,
+   "sim": 0.97,
+   "shift": 9.9
+  },
+  {
+   "range_st": 14.6,
+   "sd_st": 5.22,
+   "f0": 314.3,
+   "take": 4,
+   "sim": 0.975,
+   "shift": 5.9
+  }
+ ]
+}
