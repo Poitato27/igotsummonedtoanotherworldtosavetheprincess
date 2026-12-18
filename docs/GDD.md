@@ -218,7 +218,7 @@ Castle health starts at **60** (+5 for each Walls level). When you lose a fight,
 `damage = threat of the enemies still alive (+1 from night 6 on), at least 1`
 
 Threat: a normal enemy is 1, an elite is 2 and a boss is 4. Running out of time counts as a loss. Prep always
-shows what's at stake: "If you lose: up to 6".
+shows what's at stake on the top plate, under the gold for a win and a loss: "Lose: up to 6 castle damage".
 
 Without the Walls, castle health never heals by itself. With the Walls, your builders fix part of the damage
 every dawn for free, and the Walls also sell Repair for when you need more (section 6).
@@ -346,11 +346,15 @@ Like Teamfight Tactics, and the same every time for the same seed (section 11).
 - The fight ends when one side has no units left. Time out is a loss. If both sides fall on the same tick, it's
   a win.
 - Crits deal ×1.5. Dodge and crit chance are capped at 80%.
-- **Speed:** ×1, ×2 or ×0.5. From run 2 you can skip a fight to its result.
+- **Speed:** ×1, ×2, ×4 or ×0.5. The speed you pick stays for the next fights. From run 2 you can skip a fight
+  to its result: the Skip button, or hold Space or R2 for half a second.
 
 ### Fight result
 
-A win shows for 2 s, a loss for 3.5 s, then the game moves on (or waits for a press, as a setting).
+The result is a slim band over the shop shelf, so the board with the units still standing stays in view, and
+the battle tally stays up on the right. A win shows for 2 s, a loss for 3.5 s, then the next prep comes (or it
+waits for a press, as a setting). It also waits when you point at it or move off its Next button, and the end
+of a night, the end of the run and the Final stand always wait for a press.
 
 - WIN or LOSS, the gold you earned, castle damage on a loss, and bond over each unit that earned it.
 - **The why line.** One plain sentence about what happened, in the first heroine's voice if one is on the
@@ -405,17 +409,26 @@ ladders.
 | 10 | **Lord Malgrave** | At half health he calls two elite guards and gets a shield of 20% of his max health. |
 
 A boss uses 40% of the fight's budget and leads a wave of his own soldiers. Lord Malgrave says a voiced line
-before each boss fight. Beating the night 5 boss gives a pick of 1 of 3 boons.
+before each boss fight (text on the boss card until voices come in). Beating the night 5 boss gives a pick of 1
+of 3 boons.
+
+The prep before a boss fight opens with a **boss card**: the boss's name, the rule in one line, how to beat it,
+and Malgrave's line. On the field the boss is bigger than its soldiers and has a name plate, and in the fight a
+named boss health bar sits on the empty bench row. A lost boss fight's why line names the boss's rule
+("Brannoc's charge broke your front row."). The words live in `data/text/boss_lines.json`.
 
 **Final stand.** If you lose to Malgrave and the castle still stands, the run isn't over yet. You take the
-damage, get +10 gold and a new prep, and face him one last time in the Final stand. Win it and you win the
+damage, get +10 gold and a new prep, and face him one last time in the Final stand. The result says so ("The
+castle still stands, so you get one last fight against him"), the banner reads "The Final stand", and the boss
+card comes back with Malgrave's Final stand line. Win it and you win the
 run. Lose it and the castle falls, and the run ends with the game over scene. Difficulty level 5 has no Final
 stand.
 
 ### Waves
 
 Waves are made by the game from the night's seed, never by hand, and the ghost preview always matches the
-real fight.
+real fight. The whole night is known ahead: point at a fight's shield on the night banner to see its wave
+in short (how many enemies, elites, stars, or the boss).
 
 Each fight has a **budget** in unit gold (a 1-star unit is worth its cost, a 2-star 3× its cost, a 3-star 9×
 its cost). The fight number counts through the whole run, from 1 to 50:

@@ -196,6 +196,23 @@ func night_kind(n: int) -> StringName:
 	return KINDS[clampi(n, 1, NIGHTS) - 1]
 
 
+## A night's kind in plain words for banners and the run map: "the first night", "an easy night",
+## "a hard night", "the boss night", "the last night". A plain night has no word (""), so it shows nothing.
+func night_kind_text(n: int) -> String:
+	match night_kind(n):
+		&"first":
+			return "the first night"
+		&"calm":
+			return "an easy night"
+		&"hard":
+			return "a hard night"
+		&"boss":
+			return "the boss night"
+		&"final":
+			return "the last night"
+	return ""
+
+
 ## Units that can fight on your board tonight (+1 with the War Room's Battle plan, +2 at War Room level 3).
 func team_size() -> int:
 	return team_size_for(night) + CastleBuys.battle_plan_units(self)

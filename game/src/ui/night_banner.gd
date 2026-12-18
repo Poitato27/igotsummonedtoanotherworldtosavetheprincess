@@ -26,19 +26,49 @@ var pips: Array[Pip] = []:
 	set(v):
 		pips = v
 		queue_redraw()
+## One short text per pip (that fight's wave), shown when the mouse points at the shield. Empty: no tips.
+var pip_tips: PackedStringArray = PackedStringArray()
+
+const DISC_C := Vector2(76, 70)
+const DISC_R: float = 60.0
+const PIP_W: float = 34.0
+const BAND_Y0: float = 36.0
 
 
 func _ready() -> void:
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Takes the mouse only over the shields (for their tips), so the board under the rest still gets it.
+	mouse_filter = Control.MOUSE_FILTER_PASS
 	custom_minimum_size = Vector2(620, 140)
 
 
+## The shield rect of pip i, in this control's space.
+func pip_rect(i: int) -> Rect2:
+	return Rect2(DISC_C.x + DISC_R + 22.0 + i * PIP_W, BAND_Y0 + 7.0, 22.0, 28.0)
+
+
+## Which pip is at p, or -1.
+func pip_at(p: Vector2) -> int:
+	for i: int in pips.size():
+		if pip_rect(i).grow_individual(6, 6, 6, 6).has_point(p):
+			return i
+	return -1
+
+
+func _has_point(p: Vector2) -> bool:
+	return not pip_tips.is_empty() and pip_at(p) >= 0
+
+
+func _get_tooltip(at: Vector2) -> String:
+	var i: int = pip_at(at)
+	return pip_tips[i] if i >= 0 and i < pip_tips.size() else ""
+
+
 func _draw() -> void:
-	var c := Vector2(76, 70)
-	var r: float = 60.0
+	var c := DISC_C
+	var r: float = DISC_R
 	# banner behind the disc
-	var pip_w: float = 34.0
+	var pip_w: float = PIP_W
 	var text_w: float = Period.XBOLD_FONT.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL).x
 	var x0: float = c.x + 40.0
 	var x1: float = c.x + r + 18.0 + pips.size() * pip_w + text_w + 46.0
@@ -53,8 +83,8 @@ func _draw() -> void:
 	draw_line(Vector2(x0, y0 + 2), Vector2(x1 - 4, y0 + 2), Color(1, 1, 1, 0.15), 2.0)
 	Period.dashed(self, Vector2(x0 + 10, y1 - 5), Vector2(x1 - 30, y1 - 5), Color(Period.GOLD, 0.45), 5.0, 4.0, 1.2)
 	var px: float = c.x + r + 22.0
-	for p: Pip in pips:
-		_shield(Rect2(px, y0 + 7, 22, 28), p)
+	for i: int in pips.size():
+		_shield(pip_rect(i), pips[i])
 		px += pip_w
 	var ty: float = (y0 + y1) * 0.5 + 6.0
 	draw_string(Period.XBOLD_FONT, Vector2(px + 4, ty + 1), line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Color(0, 0, 0, 0.7))
