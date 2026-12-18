@@ -13,10 +13,12 @@ Writes to DIR (default out/castle/<layout name>):
   render_<cam>.png    the castle from that camera (the input for the painted layer, paint.py)
   map_<cam>.json      where each piece and each door lands on screen, in pixels (for click areas in the game)
 
-Cameras (both orthographic, so a cell is the same size everywhere on screen):
+Cameras (iso and front are orthographic, so a cell is the same size everywhere on screen):
   iso    turned 45 degrees, looking down at 40 degrees: like the castle grounds mock (grounds.jpg)
   front  straight on, looking down at 55 degrees: gate at the bottom, keep at the top, like a game board
-A layout can change them: [camera.iso] yaw = 45, pitch = 40, zoom = 1.3 (1.0 = the whole castle fits)
+  yard   a normal camera standing on the south wall, turned right, looking low across the yard to the far corner
+A layout can change them: [camera.iso] yaw = 45, pitch = 40, zoom = 1.3 (1.0 = the whole castle fits);
+[camera.yard] eye = [x, y, z], look = [x, y, z] (x and y in cells, z in metres), lens = 26
 """
 import json
 import math
@@ -34,7 +36,9 @@ from check import check, plan  # noqa: E402
 from layout import load  # noqa: E402
 from pieces import CELL, centre, sockets  # noqa: E402
 
-CAMS = {"iso": {"yaw": 45.0, "pitch": 40.0, "zoom": 1.3}, "front": {"yaw": 0.0, "pitch": 55.0, "zoom": 1.05}}
+CAMS = {"iso": {"yaw": 45.0, "pitch": 40.0, "zoom": 1.3}, "front": {"yaw": 0.0, "pitch": 55.0, "zoom": 1.05},
+        # standing on the south wall, turned right toward the far corner: the castle grounds screen (Jorn 18 Dec)
+        "yard": {"type": "persp", "eye": [1.3, 1.3, 22.0], "look": [10.0, 8.5, 0.0], "lens": 24.0}}
 
 
 def args():
@@ -47,6 +51,8 @@ def args():
     a.add_argument("--samples", type=int, default=48)
     a.add_argument("--size", default="1600x900")
     a.add_argument("--no-render", action="store_true")
+    a.add_argument("--style", default="plain", choices=["plain", "painted"],
+                   help="plain = flat colours (to paint over); painted = painted-looking surfaces and ink outlines")
     return a.parse_args(argv)
 
 
@@ -64,6 +70,7 @@ def build(lay):
     root = coll("castle")
     kinds = {}
     sock_c = coll("sockets", root)
+    ink = coll("ink", root)                 # standing pieces again (same objects): the ones that get ink outlines
     for p in lay["pieces"]:
         k = p["piece"]
         if k not in kinds:
@@ -73,6 +80,8 @@ def build(lay):
         ob.location = (x, y, 0)
         ob.rotation_euler = Euler((0, 0, math.radians(90 * p["turn"])))
         ob["piece"], ob["at"], ob["turn"] = k, list(p["at"]), p["turn"]
+        if k not in ("road", "square"):
+            ink.objects.link(ob)
         for i, (cell, (dx, dy), kind) in enumerate(sockets(p)):
             if kind == "wall?":
                 continue
@@ -92,16 +101,16 @@ def build(lay):
     return root
 
 
-def light():
+def light(style="plain"):
     sc = bpy.context.scene
     w = bpy.data.worlds.new("sky")
     w.use_nodes = True
     bg = w.node_tree.nodes["Background"]
     bg.inputs["Color"].default_value = (0.55, 0.65, 0.85, 1)
-    bg.inputs["Strength"].default_value = 0.55
+    bg.inputs["Strength"].default_value = 0.55 if style == "plain" else 0.9    # painted: softer, brighter shadows
     sc.world = w
     sun = bpy.data.lights.new("sun", "SUN")
-    sun.energy = 3.2
+    sun.energy = 3.2 if style == "plain" else 3.6
     sun.color = (1.0, 0.9, 0.75)
     sun.angle = math.radians(6)
     o = bpy.data.objects.new("sun", sun)
@@ -110,6 +119,8 @@ def light():
 
 
 def camera(name, cfg, lay, res):
+    if cfg.get("type") == "persp":
+        return persp_camera(name, cfg)
     W, D = lay["size"]
     cx, cy = W * CELL / 2, D * CELL / 2
     yaw, pitch = math.radians(cfg["yaw"]), math.radians(cfg["pitch"])
@@ -135,6 +146,20 @@ def camera(name, cfg, lay, res):
     cam.ortho_scale = w / cfg.get("zoom", 1.0) * 0.98
     cam.shift_x = (max(xs) + min(xs)) / 2 / cam.ortho_scale
     cam.shift_y = (max(ys) + min(ys)) / 2 / cam.ortho_scale
+    return ob
+
+
+def persp_camera(name, cfg):
+    """A normal (perspective) camera: eye and look are [x cell, y cell, z metres]; lens in mm (36 mm sensor)."""
+    cam = bpy.data.cameras.new(name)
+    cam.lens = cfg.get("lens", 28.0)
+    cam.clip_end = 1000
+    ob = bpy.data.objects.new("cam_" + name, cam)
+    bpy.context.scene.collection.objects.link(ob)
+    eye = Vector((cfg["eye"][0] * CELL, cfg["eye"][1] * CELL, cfg["eye"][2]))
+    look = Vector((cfg["look"][0] * CELL, cfg["look"][1] * CELL, cfg["look"][2]))
+    ob.location = eye
+    ob.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()
     return ob
 
 
@@ -182,6 +207,30 @@ def gpu():
     return False
 
 
+def ink_lines(on):
+    """Soft brown ink outlines round every piece (Freestyle), for the painted style."""
+    sc = bpy.context.scene
+    sc.render.use_freestyle = on
+    bpy.context.view_layer.use_freestyle = on
+    if not on:
+        return
+    sc.render.line_thickness_mode = "ABSOLUTE"
+    sc.render.line_thickness = 1.3
+    fs = bpy.context.view_layer.freestyle_settings
+    ls = fs.linesets[0] if fs.linesets else fs.linesets.new("ink")
+    ls.select_by_visibility = True
+    ink = bpy.data.collections.get("ink")
+    if ink:                                 # only standing pieces: no lines between road and square tiles
+        ls.select_by_collection = True
+        ls.collection = ink
+    ls.select_silhouette = ls.select_border = ls.select_crease = True
+    if ls.linestyle is None:
+        ls.linestyle = bpy.data.linestyles.new("ink")
+    ls.linestyle.color = (0.16, 0.10, 0.06)
+    ls.linestyle.alpha = 0.75
+    ls.linestyle.thickness = 1.3
+
+
 def render(cam, path, res, samples):
     sc = bpy.context.scene
     sc.camera = cam
@@ -218,8 +267,10 @@ def main():
         print("  -", t)
 
     clear()
+    kit.STYLE = o.style
     build(lay)
-    light()
+    light(o.style)
+    ink_lines(o.style == "painted")
     res = tuple(int(v) for v in o.size.lower().split("x"))
     bpy.context.scene.render.resolution_x, bpy.context.scene.render.resolution_y = res
     cams = {}
