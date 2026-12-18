@@ -55,16 +55,9 @@ func _ready() -> void:
 
 
 func _make_board() -> void:
-	var path := "res://src/board/board_view.tscn"
-	if ResourceLoader.exists(path):
-		board = (load(path) as PackedScene).instantiate()
-	else:
-		board = BoardView.new()
+	# full screen behind the panels; BoardView fits itself into the free middle by default
+	board = (load("res://src/board/board_view.tscn") as PackedScene).instantiate()
 	board.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	board.offset_left = 330
-	board.offset_right = -360
-	board.offset_top = 70
-	board.offset_bottom = -120
 	add_child(board)
 	board.unit_hovered.connect(_on_hover)
 	board.move_requested.connect(func(fz: int, fi: int, tz: int, ti: int) -> void: night.move(fz as NightState.Zone, fi, tz as NightState.Zone, ti))
@@ -276,7 +269,23 @@ func _do_reroll() -> void:
 		Toast.show_text(self, "You need %d more gold." % (night.reroll_price() - night.run.gold))
 
 
+## Controller: up from the shelf hands the stick to the board's hex cursor; B (not Esc, that's
+## pause) hands it back to the shelf.
+func _input(e: InputEvent) -> void:
+	if _fighting or _result != null or Game.get("_pause") != null:
+		return
+	var f: Control = get_viewport().gui_get_focus_owner()
+	if f != null and e.is_action_pressed("ui_up") and (f is ShopCard or f == _reroll or f == _lock or f == _start):
+		get_viewport().gui_release_focus()
+		get_viewport().set_input_as_handled()
+		board.input_enabled = true
+
+
 func _unhandled_input(e: InputEvent) -> void:
+	if get_viewport().gui_get_focus_owner() == null and e.is_action_pressed("ui_cancel") and not e.is_action_pressed("pause") and not _fighting and _result == null:
+		get_viewport().set_input_as_handled()
+		restore_focus()
+		return
 	if e.is_action_pressed("reroll"):
 		_do_reroll()
 	elif e.is_action_pressed("lock_shop") and not _fighting:

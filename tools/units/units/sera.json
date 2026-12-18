@@ -1,0 +1,392 @@
+{
+ "_about": "Seraphine \"Sera\" Vale, Flame Spellblade. Big flame greatsword in the right hand. Melee poses like Isolde.",
+ "look": "Sera, a grown woman of twenty-two with long wild bright red hair tied high, amber eyes and a cocky grin, wearing red and gold plate armour with a gold breastplate, red sleeves and leggings, black gloves, a red cloth skirt and gold greaves, holding a huge red flame greatsword",
+ "back_look": "the back of her head with long wild bright red hair tied high, red and gold armour on her back and shoulders, a red cloth skirt and gold greaves",
+ "colors": {
+  "skin": [
+   0.93,
+   0.78,
+   0.68
+  ],
+  "trim": [
+   0.85,
+   0.65,
+   0.25
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.95,
+   0.3,
+   0.08
+  ],
+  "book": [
+   0.38,
+   0.12,
+   0.1
+  ],
+  "bow": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "flame": [
+   1.0,
+   0.55,
+   0.12
+  ],
+  "hair": [
+   0.85,
+   0.15,
+   0.08
+  ],
+  "armor": [
+   0.85,
+   0.6,
+   0.2
+  ],
+  "tabard": [
+   0.7,
+   0.1,
+   0.08
+  ]
+ },
+ "outfit": "knight",
+ "hair": "ponytail",
+ "helmet": false,
+ "props": {
+  "RightHand": "greatsword"
+ },
+ "spell_hand": "hand_r",
+ "poses": {
+  "idle": {
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -20
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -10
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "windup": {
+   "Spine": [
+    [
+     "X",
+     -8
+    ],
+    [
+     "Z",
+     12
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -4
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -165
+    ],
+    [
+     "Y",
+     10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -50
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -150
+    ],
+    [
+     "Y",
+     20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -60
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -14
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     14
+    ]
+   ]
+  },
+  "swing": {
+   "Spine": [
+    [
+     "X",
+     3
+    ],
+    [
+     "Z",
+     17
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -2
+    ],
+    [
+     "Z",
+     5
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -125
+    ],
+    [
+     "Z",
+     18
+    ],
+    [
+     "Y",
+     5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ],
+    [
+     "Z",
+     8
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -105
+    ],
+    [
+     "Z",
+     -10
+    ],
+    [
+     "Y",
+     10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -45
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -23
+    ]
+   ],
+   "LeftLowerLeg": [
+    [
+     "X",
+     12
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     18
+    ]
+   ]
+  },
+  "strike": {
+   "Spine": [
+    [
+     "X",
+     14
+    ],
+    [
+     "Z",
+     22
+    ]
+   ],
+   "Chest": [
+    [
+     "Z",
+     10
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -85
+    ],
+    [
+     "Z",
+     35
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "Z",
+     15
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -60
+    ],
+    [
+     "Z",
+     -20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -32
+    ]
+   ],
+   "LeftLowerLeg": [
+    [
+     "X",
+     25
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     22
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     30
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -60
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -12
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     10
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.3
+}

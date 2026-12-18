@@ -1,0 +1,410 @@
+{
+ "_about": "Raider (melee). Fast fighter of Malgrave army: axe in the right hand, round shield on the left arm.",
+ "look": "a grown man raider with a short dark beard and a horned iron helmet, wearing dark iron plate armour over a dark red gambeson, a red cloth skirt, dark red leggings and brown boots, holding a war axe and a round red shield",
+ "back_look": "the back of a horned iron helmet, dark iron armour on his back, a dark red gambeson and red cloth skirt",
+ "colors": {
+  "skin": [
+   0.85,
+   0.68,
+   0.55
+  ],
+  "trim": [
+   0.6,
+   0.5,
+   0.35
+  ],
+  "leather": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "blade": [
+   0.75,
+   0.76,
+   0.8
+  ],
+  "book": [
+   0.38,
+   0.12,
+   0.1
+  ],
+  "bow": [
+   0.45,
+   0.28,
+   0.15
+  ],
+  "flame": [
+   1.0,
+   0.55,
+   0.12
+  ],
+  "armor": [
+   0.3,
+   0.3,
+   0.33
+  ],
+  "tabard": [
+   0.45,
+   0.08,
+   0.08
+  ],
+  "robe": [
+   0.2,
+   0.18,
+   0.2
+  ],
+  "under": [
+   0.12,
+   0.1,
+   0.1
+  ],
+  "boots": [
+   0.25,
+   0.16,
+   0.1
+  ],
+  "hair": [
+   0.15,
+   0.1,
+   0.08
+  ]
+ },
+ "outfit": "knight",
+ "hair": "short",
+ "helmet": false,
+ "props": {
+  "RightHand": "axe",
+  "LeftLowerArm": "shield"
+ },
+ "spell_hand": "hand_r",
+ "poses": {
+  "idle": {
+   "RightUpperArm": [
+    [
+     "Y",
+     12
+    ],
+    [
+     "X",
+     5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -20
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -10
+    ],
+    [
+     "X",
+     -5
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -25
+    ]
+   ]
+  },
+  "windup": {
+   "Spine": [
+    [
+     "X",
+     -8
+    ],
+    [
+     "Z",
+     12
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -4
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -165
+    ],
+    [
+     "Y",
+     10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -50
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -150
+    ],
+    [
+     "Y",
+     20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -60
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -14
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     14
+    ]
+   ]
+  },
+  "swing": {
+   "Spine": [
+    [
+     "X",
+     3
+    ],
+    [
+     "Z",
+     17
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -2
+    ],
+    [
+     "Z",
+     5
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -125
+    ],
+    [
+     "Z",
+     18
+    ],
+    [
+     "Y",
+     5
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -25
+    ],
+    [
+     "Z",
+     8
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -105
+    ],
+    [
+     "Z",
+     -10
+    ],
+    [
+     "Y",
+     10
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -45
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -23
+    ]
+   ],
+   "LeftLowerLeg": [
+    [
+     "X",
+     12
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     18
+    ]
+   ]
+  },
+  "strike": {
+   "Spine": [
+    [
+     "X",
+     14
+    ],
+    [
+     "Z",
+     22
+    ]
+   ],
+   "Chest": [
+    [
+     "Z",
+     10
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "X",
+     -85
+    ],
+    [
+     "Z",
+     35
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "Z",
+     15
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "X",
+     -60
+    ],
+    [
+     "Z",
+     -20
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -32
+    ]
+   ],
+   "LeftLowerLeg": [
+    [
+     "X",
+     25
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     22
+    ]
+   ]
+  },
+  "hurt": {
+   "Spine": [
+    [
+     "X",
+     -16
+    ]
+   ],
+   "Chest": [
+    [
+     "X",
+     -8
+    ]
+   ],
+   "Head": [
+    [
+     "X",
+     -18
+    ],
+    [
+     "Z",
+     15
+    ]
+   ],
+   "RightUpperArm": [
+    [
+     "Y",
+     30
+    ],
+    [
+     "X",
+     -10
+    ]
+   ],
+   "RightLowerArm": [
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftUpperArm": [
+    [
+     "Y",
+     -35
+    ],
+    [
+     "X",
+     -30
+    ]
+   ],
+   "LeftLowerArm": [
+    [
+     "X",
+     -60
+    ]
+   ],
+   "LeftUpperLeg": [
+    [
+     "X",
+     -12
+    ]
+   ],
+   "RightUpperLeg": [
+    [
+     "X",
+     10
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.0,
+ "pronoun": "he",
+ "enemy": true
+}

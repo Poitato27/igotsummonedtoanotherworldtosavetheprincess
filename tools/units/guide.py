@@ -248,6 +248,53 @@ def build_props(arm, unit: dict) -> list[bpy.types.Object]:
             add("guard", beam(t + d * 0.08 + V(0.13, 0, 0), t + d * 0.08 - V(0.13, 0, 0), 0.04, 0.04, V(0, 0, 1)), bone, "trim", "prop")
             add("blade", beam(t + d * 0.1, t + d * 0.92, 0.065, 0.016), bone, "blade", "prop")
             add("pommel", ball(0.03, t - d * 0.14), bone, "trim", "prop")
+        elif prop == "axe":
+            # one-handed war axe: haft along the hand's direction, a broad head at the far end
+            d = (t - h).normalized()
+            add("haft", beam(t - d * 0.1, t + d * 0.62, 0.035, 0.035), bone, "bow", "prop")
+            add("axe_head", beam(t + d * 0.42 + V(0.1, 0, 0), t + d * 0.62 + V(0.1, 0, 0), 0.22, 0.02), bone, "blade", "prop")
+        elif prop == "maul":
+            # big two-handed hammer: long haft, heavy block head
+            d = (t - h).normalized()
+            add("haft", beam(t - d * 0.35, t + d * 0.8, 0.045, 0.045), bone, "bow", "prop")
+            add("maul_head", beam(t + d * 0.7, t + d * 0.98, 0.32, 0.2, V(1, 0, 0)), bone, "blade", "prop")
+        elif prop == "dagger":
+            d = (t - h).normalized()
+            add("dgrip", beam(t - d * 0.06, t + d * 0.05, 0.03, 0.03), bone, "leather", "prop")
+            add("dguard", beam(t + d * 0.05 + V(0.06, 0, 0), t + d * 0.05 - V(0.06, 0, 0), 0.025, 0.025, V(0, 0, 1)), bone, "trim", "prop")
+            add("dblade", beam(t + d * 0.06, t + d * 0.38, 0.045, 0.012), bone, "blade", "prop")
+        elif prop == "greatsword":
+            # longsword 1.3x: long, wide blade (Sera's flame sword: give "blade" a fire colour in the unit file)
+            d = (t - h).normalized()
+            add("grip", beam(t - d * 0.16, t + d * 0.1, 0.04, 0.04), bone, "leather", "prop")
+            add("guard", beam(t + d * 0.1 + V(0.17, 0, 0), t + d * 0.1 - V(0.17, 0, 0), 0.05, 0.05, V(0, 0, 1)), bone, "trim", "prop")
+            add("blade", beam(t + d * 0.12, t + d * 1.2, 0.11, 0.02), bone, "blade", "prop")
+            add("pommel", ball(0.035, t - d * 0.18), bone, "trim", "prop")
+        elif prop == "bow":
+            # held in the fist, limbs across the hand's direction (vertical when the arm points forward),
+            # tips bent back towards the archer, string between the tips
+            d = (t - h).normalized()
+            side = V(0, 1, 0)                       # at rest: front-back; arm raised forward -> up-down
+            back = -d                               # towards the archer
+            g = t
+            pts = [g + side * (0.62 * k) + back * (0.16 * k * k) for k in (-1, -0.66, -0.33, 0, 0.33, 0.66, 1)]
+            for i in range(len(pts) - 1):
+                add(f"bow{i}", beam(pts[i], pts[i + 1], 0.035, 0.035), bone, "bow", "prop")
+            add("string", beam(pts[0], pts[-1], 0.008, 0.008), bone, "trim", "prop")
+        elif prop == "crossbow":
+            # stock along the hand's direction (points where the forearm points), bow across its front end
+            d = (t - h).normalized()
+            add("stock", beam(t - d * 0.12, t + d * 0.62, 0.06, 0.07), bone, "bow", "prop")
+            f = t + d * 0.55
+            across = V(1, 0, 0)
+            add("prod_l", beam(f, f + across * 0.32 - d * 0.08, 0.035, 0.035), bone, "trim", "prop")
+            add("prod_r", beam(f, f - across * 0.32 - d * 0.08, 0.035, 0.035), bone, "trim", "prop")
+            add("xstring", beam(f + across * 0.32 - d * 0.08, f - across * 0.32 - d * 0.08, 0.008, 0.008), bone, "leather", "prop")
+        elif prop == "torch_staff":
+            # long wooden staff held near its middle, a burning head on top
+            add("staff", cone(0.024, 0.02, c + V(0, 0, -0.7), c + V(0, 0, 0.75)), bone, "bow", "prop")
+            add("torch_head", cone(0.045, 0.05, c + V(0, 0, 0.72), c + V(0, 0, 0.84)), bone, "leather", "prop")
+            add("flame", ball(0.07, c + V(0, 0, 0.92), (1, 1, 1.6)), bone, "flame", "prop")
         elif prop == "shield":
             add("shield", cone(0.3, 0.3, c + V(0.06, 0, 0), c + V(0.1, 0, 0), 32), bone, "book", "prop")
     return parts
@@ -387,7 +434,8 @@ def render_all(unit: dict, arm, parts: list, out: Path) -> None:
 
     bpy.context.view_layer.update()   # camera matrix must be current before projecting the foot spot
     anchors = {"camera": {"pitch": PITCH, "ortho_m": ortho, "res": RES, "foot_px": px(V(0, 0, 0))},
-               "spell_hand": unit.get("spell_hand", "hand_r"), "look": unit.get("look", ""), "back_look": unit.get("back_look", ""), "frames": {}}
+               "spell_hand": unit.get("spell_hand", "hand_r"), "look": unit.get("look", ""), "back_look": unit.get("back_look", ""),
+               "pronoun": unit.get("pronoun", "she"), "frames": {}}
     for facing, yaw in FACINGS.items():
         arm.rotation_euler = (0, 0, math.radians(yaw))
         for pose, spec in unit["poses"].items():
