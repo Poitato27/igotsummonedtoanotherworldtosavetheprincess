@@ -2,7 +2,7 @@
 ## the middle, Tonight on the right, Start night below it.
 extends Control
 
-const MAX_BUY_ROWS: int = 5
+const MAX_BUY_ROWS: int = 4
 
 var run: RunState
 var _rng := RandomNumberGenerator.new()

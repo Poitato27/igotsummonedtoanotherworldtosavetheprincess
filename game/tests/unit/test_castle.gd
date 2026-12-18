@@ -322,6 +322,32 @@ func test_castle_levels() -> void:
 	assert_false(Castle.raise_castle(p))
 
 
+func test_blessing_gives_a_boon() -> void:
+	var run := _run(2)
+	var opts: Array[Dictionary] = CastleBuys.options(run, &"blessing")
+	assert_eq(opts.size(), 2, "Chapel level 2: pick 1 of 2")
+	assert_eq(opts[0]["price"], 10)
+	assert_true(run.buy_day(&"blessing", opts[1]["value"]))
+	assert_has(run.boons, opts[1]["value"])
+	_next_day(run)
+	assert_eq(CastleBuys.options(run, &"blessing")[0]["price"], 20, "10, then 20")
+
+
+func test_castle_buys_survive_save_and_load() -> void:
+	var run := _run(3)
+	var t: StringName = FightKit.content().traits[0].id
+	assert_true(run.buy_day(&"drill"))
+	assert_true(run.buy_day(&"muster", t))
+	assert_true(run.buy_day(&"loan"))
+	var back: RunState = RunState.from_dict(FightKit.content(), JSON.parse_string(JSON.stringify(run.to_dict())))
+	assert_eq(back.building_level(&"gatehouse"), 3)
+	assert_eq(back.power_today, 2)
+	assert_eq(back.loan_due, 20)
+	assert_eq(back.pool.muster.get(t, 0), 1)
+	assert_eq(_line(back, &"feast").why_not, "One Camp order a night")
+	assert_eq(_line(back, &"muster").price, 12 + 5, "2nd Muster, 3rd power buy today")
+
+
 func test_watchtower_scouts() -> void:
 	var run := _run(0)
 	assert_eq(CastleBuys.scout_nights(run), 0)

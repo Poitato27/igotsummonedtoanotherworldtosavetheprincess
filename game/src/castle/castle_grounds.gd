@@ -508,6 +508,8 @@ func _pick_panel() -> void:
 			what = "Pick a trait."
 		&"heroine":
 			what = "Pick a heroine."
+		&"boon":
+			what = "Your boon for the rest of the run." if run.building_level(&"chapel") <= 1 else "Pick a boon for the rest of the run."
 	_body.add_child(_sub(what))
 	for o: Dictionary in CastleBuys.options(run, line.id):
 		var row := BuyLine.new()

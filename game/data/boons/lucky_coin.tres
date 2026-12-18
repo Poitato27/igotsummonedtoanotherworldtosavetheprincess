@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"lucky_coin"
+display_name = "Lucky Coin"
+text = "+1 gold for every fight you win."
+glyph = "C"
+color = Color(0.6039, 0.4784, 0.1686, 1)
+gold_per_win = 1

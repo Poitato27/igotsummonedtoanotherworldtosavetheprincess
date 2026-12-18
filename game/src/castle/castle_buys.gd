@@ -133,7 +133,8 @@ static func _why_not(run: RunState, bd: BuyData) -> String:
 			if options(run, bd.id).is_empty():
 				return "No heroine in your army"
 		&"blessing":
-			return "Boons come in a later build"
+			if run.boon_choices(1).is_empty():
+				return "No boons left"
 	return ""
 
 
@@ -165,6 +166,11 @@ static func options(run: RunState, id: StringName) -> Array[Dictionary]:
 				if o.data.is_heroine and not seen.has(o.data.id):
 					seen[o.data.id] = true
 					out.append({"value": o.data.id, "label": o.data.short_name, "sub": "", "price": bd.price_after(n) + extra})
+		&"boon":
+			# Chapel level 1: one random boon. Level 2: pick 1 of 2. Level 3: pick 1 of 3.
+			var count: int = clampi(run.building_level(&"chapel"), 1, 3)
+			for b: BoonData in run.boon_choices(count, 100 + run.night):
+				out.append({"value": b.id, "label": b.display_name, "sub": b.text, "price": bd.price_after(n) + extra})
 		&"trait":
 			for t: TraitData in run.content.traits:
 				out.append({"value": t.id, "label": t.display_name, "sub": "", "price": bd.price_after(n) + extra})
@@ -241,6 +247,8 @@ static func _apply_now(run: RunState, id: StringName, pick: Variant) -> void:
 			run.banners[pick] = int(run.banners.get(pick, 0)) + 1
 		&"champion":
 			run.champion = pick
+		&"blessing":
+			run.add_boon(pick)
 		&"hire":
 			var u: UnitData = pick
 			run.pool.take(u)

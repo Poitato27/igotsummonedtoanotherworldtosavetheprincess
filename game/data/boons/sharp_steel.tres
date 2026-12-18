@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"sharp_steel"
+display_name = "Sharp Steel"
+text = "Your whole team hits 5% harder."
+glyph = "S"
+color = Color(0.5490, 0.1647, 0.1098, 1)
+stat = 2
+stat_pm = 50

@@ -50,6 +50,10 @@ func _ready() -> void:
 		renown.add_child(rl)
 		renown.add_child(Period.label(str(run.renown_earned()), 21, Period.BLUE, Period.XBOLD_FONT))
 		v.add_child(renown)
+		if Game.profile != null:
+			var total := Period.label("You have %d Renown to spend at the castle." % Game.profile.renown, 17, Period.INK2, Period.ITALIC_FONT)
+			total.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			v.add_child(total)
 	if run != null and won:
 		var d: UnitData = Game.content.unit_by_id(run.advisor)
 		if d != null:

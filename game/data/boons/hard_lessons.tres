@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"hard_lessons"
+display_name = "Hard Lessons"
+text = "+2 gold for every fight you lose."
+glyph = "L"
+color = Color(0.4784, 0.2902, 0.1686, 1)
+gold_per_loss = 2

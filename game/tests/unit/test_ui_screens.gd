@@ -56,6 +56,18 @@ func test_night() -> void:
 	assert_not_null(scene.get("board"), "night screen has a board")
 
 
+func test_boon_pick() -> void:
+	Game.run = RunState.new(Game.content, 3, &"isolde")
+	Game.run.boon_pending = true
+	var scene: Node = await _check("res://scenes/boon.tscn")
+	var cards: int = 0
+	for n: Node in scene.find_children("*", "", true, false):
+		if n is PeriodButton:
+			cards += 1
+	assert_eq(cards, 3, "three boons to pick from")
+	assert_true(_focus_in(scene) is PeriodButton, "a boon card has focus")
+
+
 func test_run_end() -> void:
 	Game.run = RunState.new(Game.content, 3, &"isolde")
 	await _check(SCREENS[4])
