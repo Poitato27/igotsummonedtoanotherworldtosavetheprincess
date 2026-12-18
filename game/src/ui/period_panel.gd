@@ -44,7 +44,7 @@ func _relayout() -> void:
 	if shape == Shape.ARCH:
 		top += arch_height * 0.55
 	if title != "":
-		top += title_size * 0.9
+		top += title_size * 1.3
 	add_theme_constant_override("margin_left", int(pad.x))
 	add_theme_constant_override("margin_top", int(top))
 	add_theme_constant_override("margin_right", int(pad.z))
@@ -78,9 +78,9 @@ func _draw() -> void:
 		Period.fill(self, Period.grow(pts, 5.0), Period.Mat.WOOD, 1.0, Color(0.55, 0.42, 0.34))
 	Period.fill(self, pts, material_kind)
 	if material_kind == Period.Mat.PARCH:
-		Period.inner_shade(self, pts, Color("7a4a1e"), 26.0)
+		Period.inner_shade(self, pts, Color("7a4a1e"), minf(26.0, minf(size.x, size.y) * 0.12))
 	else:
-		Period.inner_shade(self, pts, Color(0, 0, 0, 0.8), 18.0)
+		Period.inner_shade(self, pts, Color(0, 0, 0, 0.8), minf(18.0, minf(size.x, size.y) * 0.12))
 	if rim:
 		Period.outline(self, Period.grow(pts, 5.5), Period.OAK_DARK, 2.0)
 		Period.outline(self, pts, Color(0.1, 0.06, 0.03, 0.9), 1.5)

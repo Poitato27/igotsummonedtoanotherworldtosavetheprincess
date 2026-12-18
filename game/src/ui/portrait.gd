@@ -4,7 +4,7 @@
 class_name Portrait
 extends Control
 
-const PICTURES := {&"isolde": "res://art/ui/plates/isolde_s.png"}
+const PICTURES := {&"isolde": "res://art/ui/plates/isolde_s.png", &"maren": "res://art/ui/plates/maren_front.png"}
 
 @export var unit_color: Color = Color("8e2a22"):
 	set(v):
