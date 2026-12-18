@@ -254,7 +254,8 @@ Plain and clear, like Teamfight Tactics. The full look is in section 9.
 - Your **bench** has 9 slots and sits on the castle wall along the bottom of the screen (10 slots from castle
   level 2).
 - Only units stand on the board. One unit per hex.
-- During prep the next wave shows as faded "ghost" enemies, so you can place against it.
+- During prep the next wave shows as grey "ghost" enemies on dashed red rings, solid enough to count, so you
+  can place against it. Point at one (or move the controller cursor onto it) to read its sheet.
 
 ### Prep (before every fight)
 
@@ -263,9 +264,12 @@ Prep has no timer. You get a **free new shop before every fight**. Then you buy,
 
 - **Shop:** 5 units at a time. **Reroll** costs 2 gold. **Lock** keeps the shop for the next fight and is free.
 - **Buy:** a bought unit goes onto the board if there's room, else onto the bench.
-- **Sell:** gives back everything you paid. A unit you got for free sells for 0.
+- **Sell:** gives back everything you paid. A unit you got for free sells for 0. While you drag a unit with the
+  mouse, the shop row turns into one "Sell for N gold" area; drop the unit there to sell it.
 - **Combine:** three copies of a unit become one 2-star unit, and three 2-stars become a 3-star. This works on
   the bench and the board. You can always buy the copy that finishes a combine, even with a full bench.
+  A combine is a moment: the copies fly into the kept unit, a gold flash and a star stamp, and her stars pop
+  in one by one while she hops.
 - **Team size:** only that many units fight. Extra units wait on the bench.
 
 **Stars:** health ×1 / ×1.8 / ×3.24, attack and ability power ×1 / ×1.5 / ×2.25.
@@ -743,7 +747,8 @@ Settled on 18 Dec 2026. Full spec: `fight_board/fight_board_look.md` in the proj
   The enemy half is a little darker, with a thin line across the middle.
 - **Light:** dusk. Warm evening light, with a torch at each corner of the board.
 - **Bottom edge:** a grey castle wall with merlons across the whole width. The bench sits on the wall walk.
-  There's no gate.
+  There's no gate. Bench units stand a little smaller and darker than units on the board, and show only their
+  stars, so your back row stays clear.
 - **Around the board:** a plain dark background.
 - **Drawn by the game, never painted:** the ring under each unit (blue for yours, red for enemies), health
   bars, mana bars and star marks.
@@ -758,9 +763,15 @@ Units are painted 2D figures, seen from above at the board camera's angle, full 
 - **Proportions:** a bit chunky so they read at small size: about 6 heads tall, weapons 1.3-1.5× real size.
   Each weapon is its own piece so it can swing.
 - **Animation:** a few painted poses per unit (idle, attack, cast, hit, fall) with soft motion between them,
-  plus game "juice": squash on hits, flashes, small shakes and dust.
-- **Spells:** one shared library of painted spell effects (fire, frost, light, arrows, shields), each with its
-  own light. At most 3 big effects on screen at once.
+  plus game "juice": a spark where each blow lands, a short knock back, a brief pause on big hits, squash,
+  flashes and small shakes. A falling unit holds her hurt pose, tips over away from the blow and fades in a
+  puff of dust; enemies lose their helmet. The last kill of a fight plays slower.
+- **Light:** units are lit by the two nearest corner torches through their painted normal maps, with a cold
+  moon rim light that is stronger on enemies.
+- **Spells and shots:** one shared library of effects drawn by the game (fire, frost, holy light, leaves,
+  arrows, bolts, shield bubbles), picked from each unit's ability and weapon: bows shoot arrows, crossbows
+  bolts, flame staffs fire, clerics light. The flat ring is only for buffs. At most 3 big effects on screen
+  at once.
 - The method is tested first on one unit casting one spell, compared side by side with plain 2D, before the
   other units are made.
 
@@ -793,7 +804,8 @@ UI rules that hold for any look:
 
 - **Info like the best games in the genre:** traits in a column on the left, the shop (a straight row of
   cards) and gold along the bottom, and the whole right side for the unit you point at. During a fight the
-  right side turns into the battle tally (damage dealt, taken and healed). Short card first, full text one
+  right side turns into the battle tally (damage dealt, taken and healed: every unit's number and share of the
+  team's total, copies told apart by their stars and place). Short card first, full text one
   press away. No UI sits on the board.
 - **Plain gamer words** in every label and line, written the way `docs/WRITING_STYLE.md` says.
 - Text you make choices with (gold, prices, odds, trait counts, castle health) is at least 20 px at

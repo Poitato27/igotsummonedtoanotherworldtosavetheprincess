@@ -661,6 +661,7 @@ func _apply_casts() -> void:
 				EffectData.Kind.HEAL:
 					var before: int = t.hp
 					t.hp = mini(t.max_hp, t.hp + FixedMath.apply_pm(value, caster.heal_pm))
+					caster.healing_done += t.hp - before
 					if _record:
 						_log(Ev.HEAL, tid, t.hp - before, 0)
 				EffectData.Kind.SHIELD:

@@ -45,6 +45,8 @@ var target_id: int = -1
 var last_hit_by: int = -1
 var damage_taken: int = 0
 var damage_dealt: int = 0
+## Health this unit's spells gave back to its side (tally; not in the hash or the event log).
+var healing_done: int = 0
 
 # Trait extras
 var stack_pm: int = 0
