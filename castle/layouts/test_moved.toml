@@ -1,0 +1,202 @@
+# The test castle with the bank and plot_1 swapped: shows that moving a building only moves its painted piece.
+# Test castle for the kit (18 Dec 2026). Grid cells are 4 m. x goes right, y goes up (away from the camera).
+# Check it:  python tools/castle/check.py castle/layouts/test.toml --plan plan.png
+# Build it:  blender -b --factory-startup -P tools/castle/build.py -- castle/layouts/test.toml
+name = "test_moved"
+size = [20, 17]
+
+# ---- outer wall: towers at the corners, a gate at the bottom
+[[piece]]
+piece = "tower"
+at = [1, 1]
+[[piece]]
+piece = "tower"
+at = [18, 1]
+[[piece]]
+piece = "tower"
+at = [1, 15]
+[[piece]]
+piece = "tower"
+at = [18, 15]
+[[piece]]
+piece = "tower"
+at = [1, 8]
+[[piece]]
+piece = "tower"
+at = [18, 8]
+[[piece]]
+piece = "tower"
+at = [9, 15]
+[[piece]]
+piece = "tower"
+at = [8, 1]
+[[piece]]
+piece = "tower"
+at = [10, 1]
+[[piece]]
+id = "gate"
+piece = "gate"
+at = [9, 1]
+
+[[run]]
+piece = "wall"
+from = [2, 1]
+to = [17, 1]
+skip = [[8, 1], [9, 1], [10, 1]]
+[[run]]
+piece = "wall"
+from = [2, 15]
+to = [17, 15]
+skip = [[9, 15]]
+[[run]]
+piece = "wall"
+from = [1, 2]
+to = [1, 14]
+skip = [[1, 8]]
+[[run]]
+piece = "wall"
+from = [18, 2]
+to = [18, 14]
+skip = [[18, 8]]
+
+# ---- roads: main road from the gate up to the keep, two cross roads, the square with the well
+[[piece]]
+piece = "road"
+at = [9, 0]
+[[run]]
+piece = "road"
+from = [9, 2]
+to = [9, 3]
+[[piece]]
+piece = "road"
+at = [9, 5]
+[[piece]]
+piece = "road"
+at = [9, 9]
+[[piece]]
+piece = "road"
+at = [9, 11]
+[[run]]
+piece = "road"
+from = [3, 4]
+to = [16, 4]
+[[run]]
+piece = "road"
+from = [3, 10]
+to = [16, 10]
+[[run]]
+piece = "square"
+from = [7, 6]
+to = [11, 6]
+[[run]]
+piece = "square"
+from = [7, 7]
+to = [11, 7]
+skip = [[9, 7]]
+[[run]]
+piece = "square"
+from = [7, 8]
+to = [11, 8]
+[[piece]]
+id = "well"
+piece = "well"
+at = [9, 7]
+
+# ---- buildings. turn 2 = front faces up (north), so these open onto the road above them.
+[[piece]]
+id = "keep"
+piece = "keep"
+at = [8, 12]
+
+[[piece]]
+id = "house_a"
+piece = "house"
+at = [3, 2]
+turn = 2
+[[piece]]
+id = "smithy"
+piece = "smithy"
+at = [5, 2]
+turn = 2
+[[piece]]
+id = "bank"
+piece = "bank"
+at = [13, 2]
+turn = 2
+[[piece]]
+id = "plot_1"
+piece = "plot"
+at = [11, 2]
+turn = 2
+
+[[piece]]
+id = "knight_hall"
+piece = "hall"
+at = [2, 5]
+[[piece]]
+id = "plot_2"
+piece = "plot"
+at = [5, 5]
+[[piece]]
+id = "chapel"
+piece = "chapel"
+at = [12, 5]
+[[piece]]
+id = "plot_3"
+piece = "plot"
+at = [14, 5]
+
+[[piece]]
+id = "house_b"
+piece = "house"
+at = [4, 8]
+turn = 2
+[[piece]]
+id = "house_c"
+piece = "house"
+at = [13, 8]
+turn = 2
+
+[[piece]]
+id = "plot_4"
+piece = "plot"
+at = [3, 11]
+[[piece]]
+id = "barracks"
+piece = "hall"
+at = [13, 11]
+
+# ---- trees, inside and outside the walls
+[[piece]]
+piece = "tree"
+at = [16, 2]
+[[piece]]
+piece = "tree"
+at = [15, 3]
+[[piece]]
+piece = "tree"
+at = [2, 13]
+[[piece]]
+piece = "tree"
+at = [0, 3]
+[[piece]]
+piece = "tree"
+at = [0, 11]
+[[piece]]
+piece = "tree"
+at = [19, 5]
+[[piece]]
+piece = "tree"
+at = [19, 12]
+[[piece]]
+piece = "tree"
+at = [4, 0]
+[[piece]]
+piece = "tree"
+at = [15, 0]
+[[piece]]
+piece = "tree"
+at = [6, 16]
+[[piece]]
+piece = "tree"
+at = [13, 16]

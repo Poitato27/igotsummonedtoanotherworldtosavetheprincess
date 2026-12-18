@@ -56,6 +56,29 @@ E:\AI\ComfyUI\.venv\Scripts\python.exe tools\castle\paint.py E:\AI\out\castle\te
 Options: `--mode klein,zimg`, `--seeds 1,2`, `--denoise 0.45,0.6` (Z-Image only: how much it may change),
 `--style picture.png` (klein copies the painting style of that picture).
 
+## Paint each piece on its own (the way to keep the look when the castle changes)
+
+Painting the whole picture never comes out the same twice. So we paint the **kit**, not the castle: each kind of
+piece once, then put the castle together from the painted pieces. The camera is orthographic, so every copy of
+a piece with the same turn looks the same on screen, and one painting fits all of them.
+
+```
+blender -b --factory-startup -P tools/castle/layers.py -- castle/layouts/test.toml --out E:\AI\out\castle\layers_iso
+E:\AI\ComfyUI\.venv\Scripts\python.exe tools\castle\paint_pieces.py E:\AI\out\castle\layers_iso --compose
+python tools/castle/compose.py E:\AI\out\castle\layers_iso --paint --layout castle/layouts/test_moved.toml
+```
+
+1. `layers.py` (Blender, about 1 to 2 minutes) renders the bare ground, then each kind of piece alone at a big
+   size (a "sprite", e.g. `bank_t2` = bank, turned twice), plus that piece's shadow on the ground.
+2. `paint_pieces.py` (ComfyUI, about 4 minutes for the test castle) paints the ground and every sprite in the
+   storybook style Jorn picked, then cuts each one out with the render's own outline, so it keeps its exact
+   shape. Walls and towers get 3 versions each, so long walls don't show one repeating picture.
+3. `compose.py` (a second, no Blender) lays the ground, the shadows, then the pieces from back to front.
+
+**Moving a building:** change its `at` in the layout file and run `compose.py --paint --layout <file>`. The
+building and its shadow move; nothing else changes and nothing is repainted. A new kind of piece, or a piece
+at a turn that was never rendered, needs `layers.py` and `paint_pieces.py --only <its key>` once.
+
 ## Move a piece
 
 Change its `at` (or `turn`) in the layout file, run the check, then build again. The build makes the .blend
@@ -117,8 +140,18 @@ A layout can change them: `[camera.iso]` with `yaw`, `pitch` and `zoom` (1.0 fit
     drift (the well moved). At 0.45 it still looks like a grey render.
   - **klein with a style picture**: drifts too much (new walls and towers, buildings swapped). Not usable here.
 - What this means: painting the **whole picture** at once never gives exactly the same castle twice, so moving
-  one building would repaint everything a bit differently. The next step to test is painting **each piece on
-  its own** (one picture per building from the same camera, then placed on the painted ground). Then a moved
-  or new building only repaints itself, and its spot comes from the screen map.
+  one building would repaint everything a bit differently. Jorn picked painting **each piece on its own**
+  (above), in the style of the first klein painting (`castle_kit/test/paint/render_iso_klein_s1.jpg`).
+- Per-piece paint, rounds 1 and 2: the move test is clean (swapping the bank and a plot changes only those two
+  spots, shadows go along). The ground, keep, houses and chapel look right. klein put roof tiles on every top
+  (trees, tower tops, battlements, the gold roof) while the style words named roofs: those words now sit only on
+  pieces that have roofs. Wall versions looked alike with only a new seed: each version now also gets its own
+  small detail in the prompt.
+- Round 3 (with those fixes): tower tops and battlements are stone, the bank roof is gold, trees are leafy.
+  Left to do: trees keep the blockout's pointed cone shape (they read as bushes; the tree piece needs a rounder
+  model), a strip of red tiles shows behind the bank's gold roof, and the three wall versions differ only a
+  little. The whole-picture klein painting also had props (crates, pots, flowers) that sprites cut away: props
+  should become small kit pieces of their own.
+  Pictures: project folder `castle_kit/pieces/`.
 
 Pictures: project folder `castle_kit/test/` (renders, plan) and `castle_kit/test/paint/` (paint sheets).

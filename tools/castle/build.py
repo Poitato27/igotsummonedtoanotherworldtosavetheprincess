@@ -32,7 +32,7 @@ from mathutils import Euler, Vector  # noqa: E402
 import kit  # noqa: E402
 from check import check, plan  # noqa: E402
 from layout import load  # noqa: E402
-from pieces import CELL, PIECES, centre, sockets  # noqa: E402
+from pieces import CELL, centre, sockets  # noqa: E402
 
 CAMS = {"iso": {"yaw": 45.0, "pitch": 40.0, "zoom": 1.3}, "front": {"yaw": 0.0, "pitch": 55.0, "zoom": 1.05}}
 
