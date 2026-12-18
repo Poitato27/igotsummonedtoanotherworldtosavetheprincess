@@ -593,7 +593,7 @@ Every unit has a bond bar, saved on your profile and never lost.
 | | Heroine (8) | Other unit (12) |
 |---|---|---|
 | Bar | 100 points, 5 hearts of 20 | 20 points, 2 steps of 10 |
-| Each step | a heart: a short talk, then her scene | a short chat (about 40 words) |
+| Each step | a heart: her scene | a short chat (about 40 words) |
 | Time to fill | 3-4 runs where she fights often | 1-2 runs |
 
 **Bond alone opens every heart.** No building, Renown, difficulty or win is needed. A heroine you don't own in
@@ -618,7 +618,6 @@ out of reach.
 - A heart that's still waiting at the end of the run stays waiting. You can play it from the castle grounds
   between runs, or at any day in a later run.
 - Every scene can be skipped and replayed from the **Gallery**. You never lose a scene.
-- Each heart opens with a short talk where you pick one of two replies. Both are fine; there's no wrong answer.
 
 ### Talk scenes and lines
 
@@ -731,7 +730,7 @@ the same on every screen.
 
 | Button | Prep | Fight | Day | Talk scenes |
 |---|---|---|---|---|
-| D-pad / stick | move the cursor | look at units | move between places | pick a reply |
+| D-pad / stick | move the cursor | look at units | move between places | |
 | A | buy / pick up / place | | open / buy | next line |
 | B | back / put back | | back | leave |
 | X | reroll | | | auto |
