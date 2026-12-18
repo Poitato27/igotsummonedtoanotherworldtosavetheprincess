@@ -43,7 +43,8 @@ var _hit_ability: PackedByteArray = PackedByteArray()
 var _burn_tgt: PackedInt32Array = PackedInt32Array()
 var _burn_ps: PackedInt32Array = PackedInt32Array()
 var _burn_until: PackedInt32Array = PackedInt32Array()
-var _casts: Array[Array] = []   # [caster id, target ids (PackedInt32Array), EffectData]
+var _casts: Array[Array] = []
+var _malgrave_called: bool = false   # [caster id, target ids (PackedInt32Array), EffectData]
 
 
 func _init(p_setup: FightSetup) -> void:
@@ -61,6 +62,8 @@ func _init(p_setup: FightSetup) -> void:
 	_team_shields()
 	_ambush_jumps()
 	_rogue_jumps()
+	if p_setup.boss_rule == &"brannoc":
+		_brannoc_charge()
 
 
 # ---------------------------------------------------------------- setup
@@ -185,6 +188,8 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 			u.ability_taken_pm = maxi(0, 1000 - (1000 - et.ability_taken_pm) * x)
 			u.early_attack_pm = 1000 + (et.early_attack_pm - 1000) * x
 			u.early_until = et.early_ticks
+			ap_bonus += (et.ability_power_pm - 1000) * x
+			u.mana += et.start_mana * x
 			# Ambushers x2: the elite's first second after its jump hits twice as hard.
 			if x >= 2 and et.target_rule == EnemyTypeData.TargetRule.BACKLINE_FIRST:
 				u.early_attack_pm = 2000
@@ -194,8 +199,14 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 	u.attack = FixedMath.apply_pm(atk, 1000 + atk_bonus)
 	u.armor = maxi(0, FixedMath.apply_pm(arm, 1000 + armor_pm))
 	u.attack_speed = FixedMath.apply_pm(cfg.base_attack_speed[c], maxi(100, 1000 + as_bonus))
-	u.mana = cfg.base_mana_start[c] + p.start_mana
+	u.mana += cfg.base_mana_start[c] + p.start_mana
 	u.max_mana = cfg.base_mana_max[c] if d.ability != null and not d.ability.effects.is_empty() else 0
+	if u.max_mana > 0 and setup.mana_cost_delta != 0:
+		u.max_mana = maxi(10, u.max_mana + setup.mana_cost_delta)
+	if u.is_ranged and setup.ranged_range_delta != 0:
+		u.attack_range = maxi(1, u.attack_range + setup.ranged_range_delta)
+	if team == CombatUnit.Team.PLAYER and setup.archer_range_delta != 0 and (d.role == UnitData.Role.ARCHER or d.has_trait(&"archer")):
+		u.attack_range = maxi(1, u.attack_range + setup.archer_range_delta)
 	u.ability_pm = FixedMath.apply_pm(cfg.star_ability_pm[s], maxi(0, 1000 + ap_bonus))
 	u.heal_pm = maxi(0, 1000 + heal_bonus)
 	if u.burn_on_hit_pm > 0:
@@ -283,6 +294,92 @@ func _rogue_jumps() -> void:
 				break
 
 
+# ---------------------------------------------------------------- boss rules
+# Only used when setup.boss_rule is set, so fights without a boss play exactly as before.
+
+func _boss() -> CombatUnit:
+	for u: CombatUnit in units:
+		if u.side == CombatUnit.Team.ENEMY and u.data.id == setup.boss_rule:
+			return u
+	return null
+
+
+## Brannoc: at the start he pushes your front row back one hex and stuns it for 1 s.
+func _brannoc_charge() -> void:
+	var b: CombatUnit = _boss()
+	if b == null:
+		return
+	for u: CombatUnit in units:
+		if u.side != CombatUnit.Team.PLAYER:
+			continue
+		var c: Vector2i = Hex.cell(u.hex)
+		if c.y != Hex.PLAYER_FIRST_ROW:
+			continue
+		var back: int = Hex.index(Vector2i(c.x, c.y + 1))
+		if _occ[back] == NO_UNIT:
+			if _record:
+				_log(Ev.MOVE, u.id, u.hex, back)
+			_occ[u.hex] = NO_UNIT
+			u.hex = back
+			_occ[back] = u.id
+		u.stun_ticks = maxi(u.stun_ticks, cfg.ticks_per_second)
+		if _record:
+			_log(Ev.STUN, u.id, cfg.ticks_per_second, 0)
+
+
+## Vex: every 6 s she vanishes and comes back behind your lowest-health back-row unit.
+func _vex_vanish() -> void:
+	var v: CombatUnit = _boss()
+	if v == null or not v.alive:
+		return
+	var target: CombatUnit = null
+	for u: CombatUnit in units:
+		if u.alive and u.side == CombatUnit.Team.PLAYER and FixedMath.floor_div(u.start_hex, Hex.COLS) >= Hex.BACK_ROW - 1:
+			if target == null or u.hp * target.max_hp < target.hp * u.max_hp:
+				target = u
+	if target == null:
+		return
+	var best: int = Hex.INVALID
+	for n: int in Hex.neighbors(target.hex):
+		if _occ[n] == NO_UNIT and (best == Hex.INVALID or n > best):
+			best = n
+	if best == Hex.INVALID:
+		return
+	if _record:
+		_log(Ev.JUMP, v.id, v.hex, best)
+	_occ[v.hex] = NO_UNIT
+	v.hex = best
+	_occ[best] = v.id
+	v.target_id = target.id
+
+
+## Malgrave: at half health he calls two elite guards and gets a shield of 20% of his max health.
+func _malgrave_half() -> void:
+	var m: CombatUnit = _boss()
+	if m == null or not m.alive or m.hp * 2 > m.max_hp:
+		return
+	_malgrave_called = true
+	m.shield += m.max_hp / 5
+	m.shield_until = tick + 10 * cfg.ticks_per_second
+	if _record:
+		_log(Ev.SHIELD, m.id, m.max_hp / 5, 0)
+	if setup.boss_guard == null:
+		return
+	var placed: int = 0
+	for n: int in Hex.neighbors(m.hex):
+		if placed >= 2:
+			break
+		if _occ[n] != NO_UNIT:
+			continue
+		var p := UnitPlacement.new(setup.boss_guard, 2, n)
+		p.rule_x = 2
+		var g: CombatUnit = _make_unit(p, CombatUnit.Team.ENEMY)
+		_add(g)
+		placed += 1
+		if _record:
+			_log(Ev.JUMP, g.id, n, n)
+
+
 # ---------------------------------------------------------------- main loop
 
 func is_over() -> bool:
@@ -316,6 +413,8 @@ func step() -> void:
 	_burn_ps.clear()
 	_burn_until.clear()
 	_casts.clear()
+	if setup.boss_rule == &"vex" and posmod(tick, 6 * cfg.ticks_per_second) == 0:
+		_vex_vanish()
 	for u: CombatUnit in units:
 		if u.alive:
 			_decide(u)
@@ -324,6 +423,8 @@ func step() -> void:
 	_apply_burns()
 	_apply_hits()
 	_remove_dead()
+	if setup.boss_rule == &"malgrave" and not _malgrave_called:
+		_malgrave_half()
 	_check_end()
 
 
@@ -595,7 +696,8 @@ func _apply_burns() -> void:
 		return
 	for u: CombatUnit in units:
 		if u.alive and u.burn_until >= tick and u.burn_per_second > 0:
-			_hit(-1, u.id, _damage_now(u.burn_per_second), true)
+			var ps: int = u.burn_per_second if setup.burn_pm == 1000 else FixedMath.apply_pm(u.burn_per_second, setup.burn_pm)
+			_hit(-1, u.id, _damage_now(ps), true)
 
 
 func _apply_hits() -> void:

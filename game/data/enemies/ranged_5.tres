@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_5w75g"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ph231"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="3_tqk41"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="4_iyr8b"]
+
+[sub_resource type="Resource" id="Resource_3vku2"]
+script = ExtResource("1_5w75g")
+kind = 11
+
+[sub_resource type="Resource" id="Resource_luoq1"]
+script = ExtResource("1_5w75g")
+kind = 10
+radius = 1
+
+[sub_resource type="Resource" id="Resource_jbrig"]
+script = ExtResource("1_5w75g")
+value = 340
+
+[sub_resource type="Resource" id="Resource_tmc8i"]
+script = ExtResource("2_ph231")
+display_name = "Aimed Shot"
+text = "Hits the target and enemies next to it for 340 damage."
+effects = Array[ExtResource("1_5w75g")]([SubResource("Resource_3vku2"), SubResource("Resource_luoq1"), SubResource("Resource_jbrig")])
+
+[resource]
+script = ExtResource("3_tqk41")
+id = &"enemy_ranged_5"
+short_name = "Shooter"
+full_name = "Shooter"
+cost = 5
+role = 3
+ability = SubResource("Resource_tmc8i")
+age = 30
+is_enemy = true
+color = Color(0.45, 0.3, 0.45, 1)

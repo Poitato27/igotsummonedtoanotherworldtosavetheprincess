@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3]
+
+[ext_resource type="Script" path="res://src/data/enemy_type_data.gd" id="1_y3vsh"]
+
+[resource]
+script = ExtResource("1_y3vsh")
+id = &"casters"
+display_name = "Casters"
+rule_text = "Strong spells: abilities deal 25% more damage, and they start with 20 mana."
+ability_power_pm = 1250
+start_mana = 20
+color = Color(0.4, 0.3, 0.7, 1)
+melee_names = PackedStringArray("Acolyte", "Cultist", "Hexblade", "Warlock", "Archon")
+ranged_names = PackedStringArray("Apprentice", "Witch", "Sorcerer", "Hexer", "Archmage")

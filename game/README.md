@@ -8,7 +8,9 @@ The design is [`docs/GDD.md`](../docs/GDD.md); the build order is its section 14
 | `src/core/` | Hex grid, whole-number math, our own random numbers (PCG32) and hash. |
 | `src/data/` | The resource types: units, traits, abilities, enemy types, fight numbers. |
 | `src/combat/` | The fight sim. Headless, whole numbers only, same seed = same fight. |
-| `data/` | The content as `.tres` files: 20 units, 7 traits, `config/fight.tres`, and `content.tres` (the list of everything). |
+| `src/run/` | A run: `RunState` (gold, castle, Keep, board and bench, day buys), the shop pool, `RunBot`. |
+| `src/night/` | A night: `NightState` (prep, shop, fights, gold, why line), `WaveBuilder`, night modifiers. |
+| `data/` | The content as `.tres` files: 20 units, 7 traits, `config/fight.tres`, and `content.tres` (the list of everything), `enemies/` (enemy bodies, types, bosses) and `run/run_content.tres` (enemies and the 8 night modifiers). |
 | `tests/` | GUT tests. `tests/golden/old_sim_fights.json` holds 100 fights from the old game's sim. |
 
 ## Run the tests

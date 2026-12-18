@@ -138,6 +138,11 @@ static func shadowed(l: Label, shadow: Color = Color(0, 0, 0, 0.85), offset: int
 
 ## A rectangle with elliptical corners. Each corner radius is a Vector2 (x, y).
 static func rounded_poly(r: Rect2, tl: Vector2, tr: Vector2, br: Vector2, bl: Vector2, seg: int = 10) -> PackedVector2Array:
+	var lim := Vector2(r.size.x * 0.5, r.size.y * 0.5)
+	tl = tl.min(lim)
+	tr = tr.min(lim)
+	br = br.min(lim)
+	bl = bl.min(lim)
 	var pts := PackedVector2Array()
 	_corner(pts, Vector2(r.position.x + tl.x, r.position.y + tl.y), tl, PI, 1.5 * PI, seg)
 	_corner(pts, Vector2(r.end.x - tr.x, r.position.y + tr.y), tr, 1.5 * PI, 2.0 * PI, seg)
