@@ -16,7 +16,7 @@ const LEVEL_RUNS: Array[int] = [4, 8]
 ## What each castle level opens (index 0 = level 1).
 const LEVEL_TEXTS: Array[String] = [
 	"Keep, Barracks, Bank and Training Field. Walls and Great Hall can be built.",
-	"Kitchens, Armory, Watchtower and Chapel can be built.",
+	"Kitchens, Armory, Watchtower and Chapel can be built, and your bench gets a 10th slot.",
 	"War Room and Gatehouse can be built. Hire shows 4 units.",
 	"Harder difficulty levels open.",
 ]

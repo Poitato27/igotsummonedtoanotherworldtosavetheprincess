@@ -256,7 +256,7 @@ Plain and clear, like Teamfight Tactics. The full look is in section 9.
 - A hex board, 7 wide and 8 deep: 4 rows for you, 4 for the enemy.
 - The camera is tilted about 48° down from the castle side and never moves between prep and fight.
 - Your **bench** has 9 slots and sits on the castle wall along the bottom of the screen (10 slots from castle
-  level 2).
+  level 2: the 10th is at the left end of the wall).
 - Only units stand on the board. One unit per hex.
 - During prep the next wave shows as grey "ghost" enemies on dashed red rings, solid enough to count, so you
   can place against it. Point at one (or move the controller cursor onto it) to read its sheet.
@@ -326,6 +326,7 @@ cut units stay in the balance table (`reference/balance/`), not in the game data
 Each unit has two or three traits. Put more units with the same trait on the board, and the trait turns on.
 Each different unit counts once (copies don't count twice).
 
+<!-- gdd-check: traits -->
 | Trait | Turns on at | What it gives |
 |---|---|---|
 | Knight | 2 / 4 | Knights get +20 / +45 armor. |
@@ -381,7 +382,8 @@ of a night, the end of the run and the Final stand always wait for a press.
 - **The why line.** One plain sentence about what happened, in the first heroine's voice if one is on the
   board. On a loss it names something you can change: "Their Ambushers jumped your archers.", "Your front row
   was too thin.", "The Knight trait needed 1 more unit." On a win it names the star: "Maren did 38% of your
-  damage."
+  damage." With a heroine on the board, the first one (front row first) says it and adds a short
+  line of her own: Isolde: "Maren did 38% of your damage. Good work. Keep it that way."
 - **Tally:** one press opens a sheet with each unit's damage dealt, damage taken and healing done. Bond gained
   shows over each unit on the result itself.
 
@@ -542,6 +544,7 @@ type of enemy, so it pays to scout first and pick the right one.
 
 **What each building is and what it does by itself**
 
+<!-- gdd-check: buildings -->
 | Building | How you get it | What it does by itself |
 |---|---|---|
 | **Keep** | Free. You start with it. | It's where you buy Upgrade Keep (section 4). From castle level 3, Hire shows you 4 units instead of 3. |
@@ -581,9 +584,11 @@ Every level you can buy changes something you can see in a run. Levels 2 and 3 n
 🌙 = night buy (lasts tonight only). 🚩 = run buy (lasts the rest of the run). "Wait" means how many nights
 you have to wait before you can buy it again.
 
+<!-- gdd-check: buys -->
 | Building | Buy | What it does | Gold | How often |
 |---|---|---|---|---|
 | Keep | **Hire** | You see 3 units and pick 1. It joins your bench right away. One of the 3 is always a copy of a unit you own, so it's a good way to finish a 2-star. | Unit's price + 4. Each hire after that costs 2 more. | Once a night |
+| Barracks | **Pick a guard** (level 3) | You see 3 free guards, copies of 1-, 2- or 3-cost units you own, and pick 1. It joins your bench right away. If you don't pick, one of the 3 joins when the night starts. | Free | Once a night |
 | Barracks | **Muster** 🚩 | Units of one trait you pick show up 50% more often in your shop. | 8, then 12, then 16 | Up to 3 times a run |
 | Bank | **Savings** 🚩 | You get 2 extra gold at the start of every night. | 10, then 15, then 20 | 1 at level 1, 2 at level 2, 3 at level 3 |
 | Bank | **Interest** 🚩 | When a night starts, you get 1 extra gold for every 10 gold you still have (up to 3). | 10 | Once a run |
@@ -617,6 +622,7 @@ health once". A boon never repeats in the same run.
 
 ### Castle levels (between runs)
 
+<!-- gdd-check: castle -->
 | Castle level | Renown | Also needs | Opens |
 |---|---|---|---|
 | 1 | free | build tutorial | Keep, Barracks, Bank and Training Field for free; Walls and Great Hall can be built |
@@ -931,8 +937,9 @@ the profile keeps the last 10 runs.
 
 - **Engine:** Godot 4.x, GDScript with static typing everywhere (`var hp: int`, typed arrays, `class_name`).
 - **Data first:** units, traits, buys, buildings, boons, enemy types, night modifiers, bosses, difficulty
-  levels, heroines, scenes and lines are Resource (`.tres`) files, never hard-coded. Text lives in string
-  tables, so every word on screen can be checked against the writing style.
+  levels, heroines, scenes and lines are Resource (`.tres`) files, never hard-coded. Night modifiers are built
+  from shared effects in their data, like boons. The writing check (`tools/writing/check_text.py`) reads every
+  word on screen: the text files, the data's text fields and the scripts' strings.
 - **The fight sim is separate from the screen.** It runs on a fixed tick (20 a second) with a seeded random
   number generator and whole-number math (per mille, like the balance data), so it gives the same result on
   every PC. It can run headless, without drawing anything.
@@ -940,9 +947,11 @@ the profile keeps the last 10 runs.
   changes without a balance change.
 - **Bots:** three bots play whole runs headless: a simple one (buys the strongest unit it can), a good one
   (plays traits, saves for the Keep, uses Camp orders by enemy type) and a greedy one (Bank first). They run
-  thousands of runs for the balance tests in section 13.
-- **One source of truth:** the game data is the source of every number. A CI check fails if a number in the
-  marked tables of this document differs from the data.
+  thousands of runs for the balance tests in section 13 (`tools/balance/balance.sh`); the unit tests play
+  each balance test with a single run, so they always work.
+- **One source of truth:** the game data is the source of every number. A CI check
+  (`tools/review/gdd_numbers.py`) fails if a number in the marked tables of this document (buys, buildings,
+  castle levels, traits) differs from the data.
 
 ```
 game/                Godot project (res://)
@@ -950,17 +959,19 @@ game/                Godot project (res://)
   src/core/          hex grid, whole-number math, PCG32, hash
   src/data/          resource types
   src/combat/        fight sim (no Node or scene code)
-  src/run/           run state, shop pool, bots
+  src/run/           run state, shop pool, bots, balance tests
   src/night/         a night: prep, shop, fights, waves, why line
   src/castle/        buildings, buys, castle grounds
   src/hangout/       bond, hearts, Hang Out, evenings
-  src/meta/          profile and run save
+  src/meta/          profile, run save, settings
+  src/fight/         boss lines
   src/board/         board view, units, effects
   src/ui/            period UI kit, screens' widgets
   scenes/            screens
   art/               painted units, board, plates, UI
   tests/             GUT tests, stored fights
-tools/               voice, castle kit, unit painting, writing checks, build
+tools/               voice, castle kit, unit painting, writing check, GDD number check (review), balance
+                     runs, build
 reference/balance/   the balance table (all 28 units)
 ```
 
