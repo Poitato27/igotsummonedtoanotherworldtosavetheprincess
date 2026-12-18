@@ -116,11 +116,10 @@ beating Lord Malgrave at the end of night 10. You lose when castle health reache
 | Night modifiers | none | 1 | 2 | 1 | boss rule | 1 | 1 | 2 | 1 | boss rule |
 | 5th fight | elite | elite | elite | elite | boss | elite | elite | elite | elite | Malgrave |
 | Team size | 3 | 4 | 5 | 5 | 6 | 6 | 7 | 7 | 8 | 8 |
-| Enemy power | ×0.78 | ×0.83 | ×0.92 | ×0.86 | ×1.07 | ×0.90 | ×0.94 | ×1.01 | ×0.97 | ×1.10 |
 
-"Enemy power" compares the enemy waves to the board a good player should have that night (section 5,
-"Waves"). Under ×1.00 a good player wins most fights without buys. Boss nights sit just above, so a good
-player wants about two night buys there.
+Enemies get stronger with every fight (section 5, "Waves"). With no buys, a good player wins about 70% of
+normal fights, about half of the elite fights and about 37% of boss fights, so about 33 of 50. Two night buys
+lift the final boss to about 55%, which is why boss nights are worth planning for.
 
 The run map (top of the day screen) shows all ten nights from the start: their kind, and the boss on nights 5
 and 10. The Watchtower shows the enemy types and night modifiers ahead (section 6).
@@ -140,16 +139,17 @@ Gold is the only money in a run. It never carries over to the next run, and it n
 
 | Source | Gold |
 |---|---|
-| Start of the run | 6 |
-| Dawn pay (start of each day) | 6 + the night number (7 before night 1, 16 before night 10) |
-| Every fight | +4 |
-| Every fight won | +2 more |
-| Beating a hard night or the first boss | +4 after night 3, +8 after night 5, +4 after night 8 |
+| Start of the run | 10 |
+| Dawn pay (start of each day) | 3 + the night number (4 before night 1, 13 before night 10) |
+| Every fight | +5 |
+| Every fight won | +1 more |
+| Winning an elite fight | +3 more |
+| Beating a boss | +8 more |
 | Selling a unit | everything you paid for it |
 
-A run brings in about 350 gold. A strong board costs about 250 of that, so about 25-30% is left for building
-buys and the Keep. Units stay the main thing you buy. The purse always shows what you'll get after the next
-fight: "Win +6 · Lose +4".
+A run brings in about 400 gold, 35-44 a night. A good player spends about 55% of it on units, about 20% on
+Raise the Keep and 25-30% on building buys. Units stay the main thing you buy. The purse always shows what
+you'll get after the next fight: "Win +6 · Lose +5".
 
 ### Raise the Keep
 
@@ -159,11 +159,12 @@ Keep**, a run buy that opens the next cost for the rest of the run.
 | Keep tier | Opens | Price |
 |---|---|---|
 | 1 | 1- and 2-cost units | free, at the start |
-| 2 | 3-cost units | 20 gold |
-| 3 | 4-cost units | 35 gold |
-| 4 | 5-cost units | 50 gold |
+| 2 | 3-cost units | 15 gold |
+| 3 | 4-cost units | 25 gold |
+| 4 | 5-cost units | 40 gold |
 
-You can raise it in the day or during prep between fights. Saving up for the Keep or spending on a boost for
+You can raise it in the day or during prep between fights. A good player opens 3-costs around night 2,
+4-costs around night 4 and 5-costs around night 7. Saving up for the Keep or spending on a boost for
 a hard night is the main gold choice of a run. Five of the eight heroines cost 3 or more, so raising the Keep
 is also how you bring them into your army.
 
@@ -189,11 +190,12 @@ Castle health never heals by itself. The Walls sell Repair in the day (section 6
 | Source | Renown |
 |---|---|
 | Every night survived | 8 |
-| Every fight won | 2 |
+| Every fight won | 1 |
 | Winning the run | 30 |
+| The build tutorial | 40 (once) |
 | Difficulty bonus | +15% for each difficulty level |
 
-Early runs pay about 55 Renown, and good runs later on pay about 130-150. A lost run keeps all its Renown.
+Early runs pay about 50 Renown, and good runs later on pay about 110-140. A lost run keeps all its Renown.
 
 ---
 
@@ -363,15 +365,14 @@ damage, get +10 gold and a new prep, and fight him again. Difficulty level 5 tur
 Waves are made by the game from the night's seed, never by hand, and the ghost preview always matches the
 real fight.
 
-Each fight has a **budget** in gold value (a 1-star unit is worth its cost, a 2-star 3× its cost, a 3-star 9×
-its cost):
+Each fight has a **budget** in unit gold (a 1-star unit is worth its cost, a 2-star 3× its cost, a 3-star 9×
+its cost). The fight number counts through the whole run, from 1 to 50:
 
-`budget(night, fight) = expected board value(night) × enemy power(night) × fight step(fight)`
+`budget = 4 + 1.6 × fight number`
 
-- **Expected board value** is what a good bot's board is worth on that night. It comes from the bot runs and
-  lives in a data table, checked by CI.
-- **Enemy power** is the row in the table in section 4.
-- **Fight step** is ×0.92 / ×0.96 / ×1.00 / ×1.04 for fights 1-4, and ×1.15 for the elite fight.
+- Elite fights get ×1.15 and boss fights ×1.25.
+- Nights 1 and 2 are softer: ×0.85.
+- The budget table is made from the data and checked by CI, so the doc and the game never disagree.
 
 Max enemies in a fight = team size + 2. Budget left over makes enemies stronger (more stars), not more
 numerous. Melee enemies stand in the two enemy rows nearest you, ranged in the back two, and the most
@@ -413,8 +414,8 @@ There are two kinds of buy:
 - **Run buys** (a banner icon) last the rest of the run. Each one costs more the next time you buy it, and
   the next price is on the tag.
 
-**Stacking:** on the same night, your 3rd, 4th and 5th power buy cost +5, +10 and +15 gold more. Spy, Trader
-and Loan don't count as power buys. You can still go all in on a boss, but it costs you.
+**Stacking:** on the same night, your 3rd, 4th and 5th power buy cost +5, +10 and +15 gold more. Raise the
+Keep, Spy, Trader and Loan don't count as power buys. You can still go all in on a boss, but it costs you.
 
 **Camp orders:** Feast, Drill and Shield wall are three versions of one order. You can give one Camp order a
 night, and they share one rest of 1 night. Each one is best against one enemy type, so scouting tells you
@@ -424,20 +425,20 @@ which to pick.
 
 | Building | Opens | Always does | Buy | Kind | Price (gold) | Rest or limit |
 |---|---|---|---|---|---|---|
-| **Keep** | start | Raise the Keep (section 4). Castle level 3: Hire shows 4 units. | **Hire:** pick 1 of 3 units (opened costs only), it joins your bench now | run | unit cost + 2 | +1 each hire |
-| **Barracks** | build tutorial | A free guard joins your bench at the start of each night: L1 a random 1-cost, L2 a copy of a unit you own (1-2 cost), L3 pick 1 of 3. A full bench gives +1 gold instead. | **Muster:** more copies of one trait's units in the shop | run | 8 / 12 / 16 | 3 a run |
-| **Bank** | build tutorial | | **Savings:** +1 gold every fight for the next 6 nights | run | 10 / 14 / 18 | 1 / 2 / 3 by level |
-| | | | **Interest:** +1 gold for every 10 you hold at the start of each night (up to +4) | run | 10 | once |
+| **Keep** | start | Raise the Keep (section 4). Castle level 3: Hire shows 4 units. | **Hire:** pick 1 of 3 units from the costs you've opened (one is always a copy of a unit you own); it joins your bench now | run | unit cost + 4, then +2 each hire | 1 a night |
+| **Barracks** | build tutorial | A free guard joins your bench at the start of each night: L1 a random 1-cost, L2 a copy of a unit you own (1-2 cost), L3 pick 1 of 3. From night 5 on, or with a full bench, the L1 guard gives 2 gold instead. | **Muster:** units of one trait show up 50% more often in the shop | run | 8 / 12 / 16 | 3 a run |
+| **Bank** | build tutorial | | **Savings:** +2 gold at the start of each night | run | 10 / 15 / 20 | 1 / 2 / 3 by level |
+| | | | **Interest:** +1 gold for every 10 you hold at the start of each night (up to +3) | run | 10 | once |
 | | | | **Loan** (L3): +15 gold now, pay back 20 at the next dawn | night | free | rests 2; not on night 10 |
 | **Training Field** | build tutorial | | **Drill** (Camp order): +6 / 8 / 10% attack tonight | night | 8 | Camp order |
-| | | | **Train recruit** (L2): one 1-star unit becomes 2-star | run | 12 / 18 / 24 | rising |
+| | | | **Train recruit** (L2): one 1-star unit becomes 2-star | run | 4 × unit cost + 6, then +3 each time | 1 a night |
 | **Walls** | after run 1 | +5 castle health per level | **Repair:** +5 castle health | now | 6, then +2 each time | none |
 | | | | **Boiling oil** (L2): enemies have 8% less health tonight | night | 10 | rests 3 |
 | **Great Hall** | after run 1 | L2: one free Hang Out a day. L3: a Hall dinner scene once a run. | **Hang Out:** spend the evening with a unit (+bond) | day | 3, then 5 | once per unit a day |
 | | | | **Champion** (L2): one heroine gets +15% stats for the run and +1 bond each night she fights | run | 15 | once a run |
 | **Kitchens** | castle level 2 | | **Feast** (Camp order): +6 / 8 / 10% health tonight | night | 8 | Camp order |
 | **Armory** | castle level 2 | | **Shield wall** (Camp order): front row +6 / 9 / 12 armor tonight | night | 8 | Camp order |
-| | | | **Banner** (L2): one unit gains a trait you pick, for the run | run | 15 / 25 | 2 a run |
+| | | | **Banner** (L2): one unit gains a trait you pick, for the run | run | 20 / 30 | 2 a run |
 | **Watchtower** | castle level 2 | Shows enemy types and night modifiers 2 nights ahead (L2: 4 nights, L3: the whole run) | **Spy:** see tonight's first wave before you place units | night | 4 | rests 1 |
 | **Chapel** | castle level 2 | | **Blessing:** a boon for the run (L1 random, L2 pick 1 of 2, L3 pick 1 of 3) | run | 10 / 20 / 30 | rising |
 | | | | **Holy water** (L2): every unit starts with a shield of 8% of its max health tonight | night | 8 | rests 3 |
@@ -764,11 +765,12 @@ Each test runs headless with the bots, on fresh seeds. A test that fails changes
 | Full castle | good bot, Normal, every building at level 3 | 70-80% run wins |
 | Hardest | good bot, difficulty 5, full castle | 15-25% run wins |
 | Simple bot | simple bot, Normal, castle level 1 | 15-30% run wins |
-| Gold split | good bot, full castle | building buys take 25-35% of run gold |
+| Gold split | good bot, full castle | units about 55%, Raise the Keep about 20%, building buys 25-35% of run gold |
 | No solved opening | greedy (Bank first) vs good bot | within 5 points of each other |
-| Boss nights | good bot, no night buys vs two night buys on night 5 | about 45% vs about 60% fight wins |
+| Fight wins | good bot, no buys | about 70% of normal fights, 50% of elites, 37% of bosses |
+| Boss nights | good bot, two night buys on the final boss | about 55% boss wins |
 | Full stack | every power buy on one night, full castle | no more than ×1.6 team power |
-| Keep timing | good bot | first Raise the Keep lands on nights 2-4 in most runs |
+| Keep timing | good bot | 3-costs open around night 2, 4-costs around night 4, 5-costs around night 7 |
 | Every buy used | good bot, full castle | every buy is bought in 10-80% of runs |
 | Camp orders follow scouting | good bot with the Watchtower | the matching order is picked on at least 60% of nights |
 | Barracks guard | good bot, night 1 | the free guard adds no more than 8 points of fight win rate |
