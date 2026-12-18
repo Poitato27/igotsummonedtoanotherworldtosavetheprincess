@@ -14,7 +14,7 @@ const BENCH_X0: float = 486.0
 const BENCH_STEP: float = 117.5
 const BENCH_Y: float = 795.0
 ## Part of the painting that must always show (field, wall and bench). Fit into the board rect.
-const FOCUS := Rect2(440, 30, 1050, 815)
+const FOCUS := Rect2(440, 30, 1050, 825)
 ## Hex width at the player's front row; unit sizes are relative to it.
 const REF_HEX_W: float = 115.0
 

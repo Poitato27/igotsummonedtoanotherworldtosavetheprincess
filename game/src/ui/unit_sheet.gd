@@ -13,6 +13,8 @@ var _ribbon: Ribbon
 var _body: VBoxContainer
 var _seal: Control
 var _tally_rows: VBoxContainer
+var _tally_scroll: ScrollContainer
+var _top: Control
 var _tally_foot: Label
 var _tabs: Array[IronButton] = []
 var _mode: StringName = &""
@@ -33,6 +35,7 @@ func _ready() -> void:
 	var top := Control.new()
 	top.custom_minimum_size = Vector2(0, 150)
 	v.add_child(top)
+	_top = top
 	_portrait = Portrait.new()
 	_portrait.radius = 66.0
 	_portrait.set_anchors_preset(Control.PRESET_CENTER_TOP)
@@ -61,6 +64,9 @@ func _clear() -> void:
 		c.queue_free()
 	_tabs.clear()
 	_tally_rows = null
+	_tally_scroll = null
+	if _top != null:
+		_top.custom_minimum_size.y = 150
 
 
 func show_empty() -> void:
@@ -249,9 +255,16 @@ func show_tally(sim: CombatSim) -> void:
 			tabs.add_child(b)
 			_tabs.append(b)
 		_body.add_child(tabs)
+		# Every unit of your team gets a row (up to 9 with Battle plan); the list scrolls if it must.
+		_tally_scroll = ScrollContainer.new()
+		_tally_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		_tally_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_tally_scroll.custom_minimum_size = Vector2(0, 120)
+		_body.add_child(_tally_scroll)
 		_tally_rows = VBoxContainer.new()
 		_tally_rows.add_theme_constant_override("separation", 6)
-		_body.add_child(_tally_rows)
+		_tally_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_tally_scroll.add_child(_tally_rows)
 		_body.add_child(HSeparator.new())
 		_tally_foot = Period.label("", Period.SMALL, Period.INK2)
 		_tally_foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -264,6 +277,33 @@ func _set_tally_mode(i: int) -> void:
 	for j: int in _tabs.size():
 		_tabs[j].set_pressed_no_signal(j == i)
 		_tabs[j].queue_redraw()
+
+
+## What a unit scores on a tally tab.
+static func tally_value(u: CombatUnit, m: TallyMode) -> int:
+	match m:
+		TallyMode.TAKEN:
+			return u.damage_taken
+		TallyMode.HEALED:
+			return u.healing_done
+	return u.damage_dealt
+
+
+## Where a unit started, in one word, to tell copies of one unit apart: "front" or "back" when
+## the copies stand in different rows, else "left", "middle" or "right".
+static func place_hint(hex: int, twins: Array[int]) -> String:
+	if hex == Hex.INVALID:
+		return ""
+	var c: Vector2i = Hex.cell(hex)
+	var front: bool = c.y <= Hex.PLAYER_FIRST_ROW + 1
+	for t: int in twins:
+		if t != hex and t != Hex.INVALID and (Hex.cell(t).y <= Hex.PLAYER_FIRST_ROW + 1) != front:
+			return "front" if front else "back"
+	if c.x < 3:
+		return "left"
+	if c.x > 3:
+		return "right"
+	return "middle"
 
 
 func _fill_tally(sim: CombatSim) -> void:
@@ -280,35 +320,50 @@ func _fill_tally(sim: CombatSim) -> void:
 			foes += 1
 			if u.alive:
 				foes_left += 1
-	var key: Callable = func(u: CombatUnit) -> int:
-		match tally_mode:
-			TallyMode.TAKEN:
-				return u.damage_taken
-			TallyMode.HEALED:
-				return int(u.get("healing_done")) if u.get("healing_done") != null else 0
-		return u.damage_dealt
-	mine.sort_custom(func(a: CombatUnit, b: CombatUnit) -> bool: return key.call(a) > key.call(b))
-	var top: int = 1
+	var m: TallyMode = tally_mode
+	mine.sort_custom(func(a: CombatUnit, b: CombatUnit) -> bool:
+		var va: int = tally_value(a, m)
+		var vb: int = tally_value(b, m)
+		return va > vb if va != vb else a.id < b.id)
+	var total: int = 0
+	var twins: Dictionary = {}   # "id:star" -> start hexes of the copies
 	for u: CombatUnit in mine:
-		top = maxi(top, key.call(u))
-	while _tally_rows.get_child_count() < mini(mine.size(), 7):
+		total += tally_value(u, m)
+		var k: String = "%s:%d" % [u.data.id, u.star]
+		if not twins.has(k):
+			twins[k] = [] as Array[int]
+		(twins[k] as Array[int]).append(u.start_hex)
+	# Big teams: smaller rows, and the seal makes room.
+	var compact: bool = mine.size() > 5
+	_top.custom_minimum_size.y = 40 if compact else 150
+	_seal.visible = not compact
+	while _tally_rows.get_child_count() < mine.size():
 		_tally_rows.add_child(_TallyRow.new())
+	_tally_rows.add_theme_constant_override("separation", 2 if compact else 6)
 	for i: int in _tally_rows.get_child_count():
 		var r: _TallyRow = _tally_rows.get_child(i)
 		r.visible = i < mine.size()
 		if r.visible:
-			r.set_row(mine[i], key.call(mine[i]), top)
+			var u: CombatUnit = mine[i]
+			var group: Array[int] = twins["%s:%d" % [u.data.id, u.star]]
+			r.set_row(u, tally_value(u, m), total, place_hint(u.start_hex, group) if group.size() > 1 else "", compact)
 	var foe_name: String = "enemies"
 	if sim.setup != null and sim.setup.enemy_type != null:
 		foe_name = sim.setup.enemy_type.display_name
 	_tally_foot.text = "%d of %d %s left\nYour team: %d standing" % [foes_left, foes, foe_name, standing]
 
 
+## One unit in the tally: face, name with stars, its number and its share of the team's total
+## (bar and per cent).
 class _TallyRow extends HBoxContainer:
 	var pic := Portrait.new()
 	var nm := Period.label("", Period.SMALL, Period.INK, Period.XBOLD_FONT)
+	var stars := Period.label("", Period.CAPTION, Color("8a6a2a"), Period.BOLD_FONT)
+	var hint := Period.label("", Period.CAPTION, Period.INK2)
 	var num := Period.label("", Period.SMALL, Period.INK, Period.XBOLD_FONT)
 	var bar := _Pips.new()
+	var value: int = 0
+	var share: float = 0.0
 
 	func _init() -> void:
 		add_theme_constant_override("separation", 8)
@@ -318,8 +373,12 @@ class _TallyRow extends HBoxContainer:
 		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		v.add_theme_constant_override("separation", 0)
 		var h := HBoxContainer.new()
-		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_theme_constant_override("separation", 4)
 		h.add_child(nm)
+		h.add_child(stars)
+		hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hint.clip_text = true
+		h.add_child(hint)
 		h.add_child(num)
 		v.add_child(h)
 		bar.solid = true
@@ -327,14 +386,33 @@ class _TallyRow extends HBoxContainer:
 		v.add_child(bar)
 		add_child(v)
 
-	func set_row(u: CombatUnit, value: int, top: int) -> void:
+	func set_row(u: CombatUnit, p_value: int, total: int, place: String, compact: bool) -> void:
+		value = p_value
+		share = float(p_value) / float(total) if total > 0 else 0.0
+		pic.radius = 15.0 if compact else 20.0
 		pic.set_unit(u.data)
+		if pic.picture == null:
+			_stand_in_face(u.data.id)
 		pic.dim = not u.alive
 		nm.text = u.data.short_name
-		num.text = str(value)
+		stars.text = "★".repeat(clampi(u.star, 1, 3))
+		hint.text = place
+		num.text = "%d (%d%%)" % [p_value, roundi(share * 100.0)] if total > 0 else str(p_value)
 		bar.color = Color("3a6ab8") if u.alive else Color("8a7a66")
-		bar.fraction = float(value) / float(maxi(1, top))
+		bar.fraction = share
 		bar.queue_redraw()
+
+	## Units with only stand-in fight frames: the face from the stand-in idle frame, not a letter.
+	func _stand_in_face(id: StringName) -> void:
+		var path: String = "res://art/units/%s/idle.png" % id
+		if not ResourceLoader.exists(path):
+			return
+		var foot: Vector2 = UnitArt.STAND_IN_FOOT
+		var fig: float = UnitArt.STAND_IN_FIG_H
+		var side: float = fig * 0.36
+		pic.picture = load(path)
+		pic.crop = Rect2(foot.x - side * 0.5, foot.y - fig - fig * 0.03, side, side)
+		pic.queue_redraw()
 
 
 ## Segmented trait bar, or a solid bar (tally).

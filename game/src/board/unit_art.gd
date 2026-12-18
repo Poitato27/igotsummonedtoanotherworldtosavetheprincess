@@ -20,6 +20,13 @@ class UnitFrames extends RefCounted:
 	var tex: Dictionary = {}
 	## facing -> pose -> feet pixel (Vector2)
 	var foot: Dictionary = {}
+	## facing -> pose -> normal map (Texture2D), painted sets only
+	var nrm: Dictionary = {}
+	## facing -> pose -> weapon / spell hand pixel (Vector2), painted sets only
+	var hand: Dictionary = {}
+	## What the unit holds, read from its attack pose names: &"bow", &"crossbow", &"staff",
+	## &"melee", or &"" (stand-ins: go by role).
+	var weapon: StringName = &""
 	var fig_h: float = STAND_IN_FIG_H
 	var idle: StringName = &"idle"
 	var attack: Array[StringName] = [&"strike"]
@@ -36,6 +43,20 @@ class UnitFrames extends RefCounted:
 	func get_foot(facing: StringName, pose: StringName) -> Vector2:
 		var fs: Dictionary = foot.get(facing, foot.values()[0])
 		return fs.get(pose, fs.get(idle, STAND_IN_FOOT))
+
+	## The normal map of a frame, or null.
+	func get_normal(facing: StringName, pose: StringName) -> Texture2D:
+		if nrm.is_empty():
+			return null
+		var fs: Dictionary = nrm.get(facing, nrm.values()[0])
+		return fs.get(pose, fs.get(idle))
+
+	## The hand pixel of a frame, or (-1, -1) when the set has none.
+	func get_hand(facing: StringName, pose: StringName) -> Vector2:
+		if hand.is_empty():
+			return Vector2(-1, -1)
+		var fs: Dictionary = hand.get(facing, hand.values()[0])
+		return fs.get(pose, fs.get(idle, Vector2(-1, -1)))
 
 
 static func frames_for(data: UnitData, enemy: bool) -> UnitFrames:
@@ -81,6 +102,8 @@ static func _load_json(id: StringName) -> UnitFrames:
 		var poses: Dictionary = facings[facing]
 		var tex_d: Dictionary = {}
 		var foot_d: Dictionary = {}
+		var nrm_d: Dictionary = {}
+		var hand_d: Dictionary = {}
 		for pose: String in poses:
 			var p: Dictionary = poses[pose]
 			var path: String = dir + String(p.get("img", ""))
@@ -89,9 +112,19 @@ static func _load_json(id: StringName) -> UnitFrames:
 			tex_d[StringName(pose)] = load(path)
 			var ft: Array = p.get("foot", [256, 431])
 			foot_d[StringName(pose)] = Vector2(float(ft[0]), float(ft[1]))
+			var npath: String = dir + String(p.get("normal", ""))
+			if p.has("normal") and ResourceLoader.exists(npath):
+				nrm_d[StringName(pose)] = load(npath)
+			if p.get("hand") is Array and (p["hand"] as Array).size() == 2:
+				var hd: Array = p["hand"]
+				hand_d[StringName(pose)] = Vector2(float(hd[0]), float(hd[1]))
 		if not tex_d.is_empty():
 			f.tex[StringName(facing)] = tex_d
 			f.foot[StringName(facing)] = foot_d
+			if not nrm_d.is_empty():
+				f.nrm[StringName(facing)] = nrm_d
+			if not hand_d.is_empty():
+				f.hand[StringName(facing)] = hand_d
 	if f.tex.is_empty():
 		return null
 	var anim: Dictionary = d.get("anim", {})
@@ -104,6 +137,7 @@ static func _load_json(id: StringName) -> UnitFrames:
 			f.attack.append(StringName(str(a)))
 	else:
 		f.attack.append(StringName(str(atk)))
+	f.weapon = weapon_from_poses(f.attack)
 	var cst: Variant = anim.get("cast", atk)
 	f.cast.clear()
 	if cst is Array:
@@ -112,6 +146,20 @@ static func _load_json(id: StringName) -> UnitFrames:
 	else:
 		f.cast.append(StringName(str(cst)))
 	return f
+
+
+## What a unit holds, from its attack pose names (art/units/README.md: sword windup/swing/strike,
+## spell charge/mid/release, bow raise/draw/release, crossbow raise/aim/shoot).
+static func weapon_from_poses(poses: Array[StringName]) -> StringName:
+	if poses.has(&"shoot") or poses.has(&"aim"):
+		return &"crossbow"
+	if poses.has(&"draw"):
+		return &"bow"
+	if poses.has(&"charge"):
+		return &"staff"
+	if poses.has(&"swing"):
+		return &"melee"
+	return &""
 
 
 static func _load_stand_in(id: StringName) -> UnitFrames:
