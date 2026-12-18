@@ -153,7 +153,8 @@ def main():
             roles[f[:-5]] = names[role]
     iso = isolde_frames()
     mar = maren_frames()
-    save(iso, "isolde")
+    if not os.path.exists(os.path.join(OUT, "isolde", "frames.json")):
+        save(iso, "isolde")   # her painted set (frames.json) wins once it is in
     save(mar, "maren")
     save(raider_frames(), "raider")
     for uid, role in roles.items():

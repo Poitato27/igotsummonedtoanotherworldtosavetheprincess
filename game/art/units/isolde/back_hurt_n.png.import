@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2e0ptgd6bhc7"
-path="res://.godot/imported/strike.png-a39a91f0f356b6bfc31cb7488016cb92.ctex"
+uid="uid://efobbw3ct4wh"
+path="res://.godot/imported/back_hurt_n.png-18f1fb683d5d2fe20fe516dc41e84330.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/units/isolde/strike.png"
-dest_files=["res://.godot/imported/strike.png-a39a91f0f356b6bfc31cb7488016cb92.ctex"]
+source_file="res://art/units/isolde/back_hurt_n.png"
+dest_files=["res://.godot/imported/back_hurt_n.png-18f1fb683d5d2fe20fe516dc41e84330.ctex"]
 
 [params]
 
