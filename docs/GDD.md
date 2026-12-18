@@ -1,6 +1,6 @@
 # I Got Summoned to Another World to Save the Princess: Game Design Document
 
-GDD v2.2 · 18 Dec 2026 · working title
+GDD v2.3 · 18 Dec 2026 · working title
 
 This is the one plan for the game. It's written to be read from top to bottom. When a decision changes, the
 text below changes with it, so there's never an old version hiding in here. Every number is a starting number:
@@ -61,7 +61,8 @@ spending an evening with her in the Great Hall.
 9. **No dead buys.** Every buy has a night where it's the right call, and no buy is right every time.
 10. **Solo-dev size.** Units, traits, buildings, buys, enemies, night modifiers and scenes are all data.
     Waves are made by the game, not by hand.
-11. **Two new things at most per run** for a new player. The castle teaches one building at a time.
+11. **Two new things at most per run** for a new player. The tutorial opens six buys, and after that the castle
+    levels and Renown prices open new buildings one or two at a time. A building's first visit shows one tip.
 12. **System freeze.** The systems are the ones in this document. A new system needs a cut of the same size.
 
 ---
@@ -73,7 +74,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | Word | What it means |
 |---|---|
 | **run** | One try at holding the castle: 10 nights. |
-| **night** | Five fights in a row. The 5th is the elite fight (or a boss). |
+| **night** | Five fights in a row (three on night 0). The last one is the elite fight (or a boss). |
 | **fight** | One wave of enemies against your board. |
 | **day** | The time between two nights, on the wall at dawn. You spend gold in your buildings. |
 | **unit** | Anyone who fights for you. 20 units, 8 of them heroines. |
@@ -91,7 +92,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **Upgrade Keep** | A gold buy during a run that opens the next unit cost in the shop (3, then 4, then 5). |
 | **Keep tier** | How far you've upgraded the Keep this run (1 to 4). Resets every run. |
 | **building** | A permanent part of your castle. Each sells buys. |
-| **power buy** | A building buy that makes your army stronger for a night. Your 3rd, 4th and 5th on the same night cost extra. |
+| **power buy** | A building buy that makes your army stronger in fights (the list is in section 6). Your 3rd, 4th and 5th on the same day cost extra. |
 | **Camp order** | Feast, Drill or Shield wall: one a night, each best against one enemy type. |
 | **night buy** | A buy that lasts tonight only, then rests for some nights. |
 | **run buy** | A buy that lasts the rest of the run. It costs more each time you buy it. |
@@ -104,7 +105,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **enemy type** | The kind of army that attacks tonight: Raiders, Brutes, Casters or Ambushers. |
 | **bond** | How close you are to a unit. |
 | **heart** | A step on a heroine's bond bar (5 hearts). Each heart opens a scene. |
-| **Hang Out** | Spending an evening with one unit in the Great Hall. |
+| **Hang Out** | Spending an evening with one heroine, for gold. |
 | **night 0** | The short first night of a run: 3 fights against wild animals, before the first day. |
 | **advisor** | The heroine you pick at the start of a run. She stands with you on the wall every day of that run. |
 
@@ -153,8 +154,8 @@ lift the final boss to about 55%, which is why boss nights are worth planning fo
 The run map (top of the day screen) shows all ten nights from the start: their kind, and the boss on nights 5
 and 10. The Watchtower shows the enemy types and night modifiers ahead (section 6).
 
-**How long a run takes:** about 50 fights of roughly a minute each, plus a short day before each night, so
-about an hour. The game saves after every action, so you can stop at any time and come back to the same
+**How long a run takes:** 53 fights of about half a minute each at ×1, a prep of about half a minute before
+each one, and a short day before each night, so about 1 to 1½ hours. The game saves after every action, so you can stop at any time and come back to the same
 screen.
 
 ### Starting a run
@@ -303,7 +304,7 @@ talk scenes, the Gallery and the glossary.
 Enemies follow the same rule: "Brannoc", "Vex" and "Malgrave" in fights, full titles only in boss intros.
 
 Names, faces and outfits of the 12 non-heroine units can change with the new art. Their numbers stay. The 8
-cut units in the balance table stay in the data, unused.
+cut units stay in the balance table (`reference/balance/`), not in the game data.
 
 **How stats are made** (already worked out in the table): base numbers by cost, then a change by role
 (Front, Shooter, Caster, Healer, Fighter, Sneak), then stars, then traits and buys. See
@@ -357,7 +358,8 @@ A win shows for 2 s, a loss for 3.5 s, then the game moves on (or waits for a pr
   board. On a loss it names something you can change: "Their Ambushers jumped your archers.", "Your front line
   was too thin.", "The Knight trait needed 1 more unit." On a win it names the star: "Maren did 38% of your
   damage."
-- **Tally:** one press opens a sheet with each unit's damage dealt, damage taken and bond gained.
+- **Tally:** one press opens a sheet with each unit's damage dealt, damage taken and healing done. Bond gained
+  shows over each unit on the result itself.
 
 ### Enemy types
 
@@ -376,6 +378,7 @@ as your units. Waves are about 60% melee and 40% ranged (Ambushers 40 / 60).
 
 **Elites:** the 5th fight of every normal night is the **elite fight**. Its strongest enemy is an elite: one
 star higher than its budget buys (max 3-star), with a "!" mark, and tonight's enemy type rule counts double.
+Night 0's Bear is the one exception: it's a 1-star elite with the "!" mark, and night 0 has no enemy type.
 
 ### Night modifiers
 
@@ -424,6 +427,8 @@ its cost). The fight number counts through the whole run, from 1 to 50:
 
 - Elite fights get ×1.15 and boss fights ×1.25.
 - Nights 1 and 2 are softer: ×0.85.
+- From fight 12 on, every enemy also gets +0.7% health and attack for each fight past 11, so late enemies keep
+  up with your stars even when the team size cap is reached.
 - The budget table is made from the data and checked by CI, so the doc and the game never disagree.
 
 Max enemies in a fight = team size + 2. Budget left over makes enemies stronger (more stars), not more
@@ -454,7 +459,8 @@ wall walk in the middle. Everything you do every day is on this screen:
   team size. **Start night** sits below the panel.
 
 **Turn to the castle** turns the camera from the wall to the castle grounds (about 0.6 s), where every
-building sits. Click a building to see what it sells, and click the Great Hall to Hang Out with any heroine.
+building sits. Click a building to see what it sells. Hang Out with any heroine from your advisor's button or the Great Hall
+spot (Hang Out never needs a building).
 "Back to the wall" takes you up again.
 
 The castle grounds use the same screen between runs, where you spend Renown instead of gold. The day screen
@@ -469,16 +475,20 @@ building costs Renown to build. Higher levels cost Renown too.
 During a run you spend gold on three things: units, Keep upgrades, and buys inside your buildings. You can buy
 as much as you like in a day, as long as you have the gold.
 
-There are two kinds of buy:
+There are three kinds of buy:
 
 - **Night buys** (moon icon) only last for tonight. After you use one, you have to wait before you can buy it
   again: 1 night for small buys and 3 nights for big ones. The button tells you, for example "Ready in 2 nights".
 - **Run buys** (banner icon) last for the rest of the run. They get more expensive each time you buy them, and
   the tag always shows the next price.
+- **One-off buys** (no icon) give you something right away that then is simply yours: a unit (Hire, Train
+  recruit), castle health (Repair) or an evening (Hang Out). They have their own rule for how often you can buy.
 
-**Buying a lot in one night costs extra.** Most buys make your army stronger for the night, and we call those
-power buys. On the same night, your 3rd power buy costs 5 gold more, your 4th costs 10 more and your 5th costs
-15 more. Upgrade Keep, Archer's shot, Trader and Loan aren't power buys, so they never cost extra. You can still go all in
+**Buying a lot in one day costs extra.** The buys that make your army stronger in fights are **power buys**:
+Drill, Feast, Shield wall, Boiling oil, Holy water, Battle plan, Champion, Banner, Blessing and Train recruit.
+On the same day, your 3rd power buy costs 5 gold more, your 4th costs 10 more and your 5th costs 15 more. Every
+other buy (Upgrade Keep, Hire, Muster, Savings, Interest, Loan, Repair, Archer's shot, Open the gate, Trader,
+Hang Out) is never a power buy and never costs extra. You can still go all in
 on a boss night, but you'll pay for it.
 
 **Camp orders:** Feast, Drill and Shield wall are three versions of the same order, so you can only give one of
@@ -498,13 +508,13 @@ type of enemy, so it pays to scout first and pick the right one.
 | **Bank** | Free. You build it in the tutorial. | Nothing. You go there to turn gold now into more gold later. |
 | **Training Field** | Free. You build it in the tutorial. | Nothing. You go there to train your army. |
 | **Walls** | 20 Renown. | Your builders fix the castle every dawn for free: 1 health at level 1, 2 at level 2, 3 at level 3 (never above your max). Each level also gives your castle 5 more max health. |
-| **Great Hall** | 20 Renown. | Level 2: your first Hang Out each day is free. Level 3: once a run, a dinner in the Hall with everyone at the table. |
+| **Great Hall** | 20 Renown. | Level 1: your first Hang Out each run is free. Level 2: your first Hang Out each day is free, and Champion. Level 3: Dinner. |
 | **Kitchens** | 30 Renown, from castle level 2. | Nothing. You go there for a Feast. |
 | **Armory** | 30 Renown, from castle level 2. | Nothing. You go there for armor and Banners. |
-| **Watchtower** | 30 Renown, from castle level 2. | Shows the enemy type and night modifiers ahead: 2 nights at level 1, 4 nights at level 2, the whole run at level 3. |
+| **Watchtower** | 30 Renown, from castle level 2. | Shows the enemy type and night modifiers ahead: 2 nights at level 1, 4 nights at level 2, the whole run at level 3. Archer's shot is the same at every level. |
 | **Chapel** | 30 Renown, from castle level 2. | Nothing. You go there for boons and Holy water. |
-| **War Room** | 50 Renown, from castle level 3. | Nothing. You go there for a Battle plan. |
-| **Gatehouse** | 40 Renown, from castle level 3. | Nothing. You go there for better shops. |
+| **War Room** | 50 Renown, from castle level 3. | Nothing. You go there for a Battle plan. Level 2: Battle plan waits 2 nights instead of 3. Level 3: the extra unit from Battle plan starts each fight with full mana. |
+| **Gatehouse** | 40 Renown, from castle level 3. | Nothing. You go there for better shops. Level 2: Trader gives 5 free rerolls instead of 3. Level 3: Open the gate waits 1 night instead of 2. |
 
 **What you can buy in each building**
 
@@ -513,17 +523,18 @@ you have to wait before you can buy it again.
 
 | Building | Buy | What it does | Gold | How often |
 |---|---|---|---|---|
-| Keep | **Hire** 🚩 | You see 3 units and pick 1. It joins your bench right away. One of the 3 is always a copy of a unit you own, so it's a good way to finish a 2-star. | Unit's price + 4. Each hire after that costs 2 more. | Once a night |
+| Keep | **Hire** | You see 3 units and pick 1. It joins your bench right away. One of the 3 is always a copy of a unit you own, so it's a good way to finish a 2-star. | Unit's price + 4. Each hire after that costs 2 more. | Once a night |
 | Barracks | **Muster** 🚩 | Units of one trait you pick show up 50% more often in your shop. | 8, then 12, then 16 | Up to 3 times a run |
 | Bank | **Savings** 🚩 | You get 2 extra gold at the start of every night. | 10, then 15, then 20 | 1 at level 1, 2 at level 2, 3 at level 3 |
 | Bank | **Interest** 🚩 | When a night starts, you get 1 extra gold for every 10 gold you still have (up to 3). | 10 | Once a run |
 | Bank | **Loan** 🌙 (level 3) | You get 15 gold now and pay back 20 at the next dawn. | Free | Wait 2 nights. Not on night 10. |
 | Training Field | **Drill** 🌙 | Your whole team hits harder tonight: +6% attack (+8% at level 2, +10% at level 3). Best against Brutes. | 8 | One Camp order a night, then wait 1 night |
-| Training Field | **Train recruit** 🚩 (level 2) | One of your 1-star units becomes a 2-star right away. | 4 × the unit's cost + 6 (10 for a 1-cost). Each one after that costs 3 more. | Once a night |
+| Training Field | **Train recruit** (level 2) | One of your 1-star units becomes a 2-star right away. | 4 × the unit's cost + 6 (10 for a 1-cost). Each one after that costs 3 more. | Once a night |
 | Walls | **Repair** | Your castle gets 5 health back. | 6. Each repair after that costs 2 more. | Any time |
 | Walls | **Boiling oil** 🌙 (level 2) | Every enemy has 8% less health tonight. | 10 | Wait 3 nights |
-| Great Hall | **Hang Out** | Spend the evening with one unit for +6 bond. With a heroine it plays her ready heart scene, or else a short evening with her or a favorite moment you pick (section 8). | 3, and 5 for a second one that day | Once per unit a day |
+| Great Hall | **Hang Out** | Spend the evening with one heroine for +6 bond (you don't need to own her, and you don't need the Great Hall built). With a heroine it plays her ready heart scene, or else a short evening with her or a favorite moment you pick (section 8). | 3, and 5 for a second one that day | Once per unit a day |
 | Great Hall | **Champion** 🚩 (level 2) | One heroine gets 15% more health and attack, and +1 bond for every night she fights. | 15 | Once a run |
+| Great Hall | **Dinner** (level 3) | A dinner in the Hall with everyone at the table: every heroine you own (bench and board) gets +4 bond. | 8 | Once a run |
 | Kitchens | **Feast** 🌙 | Your whole team has more health tonight: +6% (+8% at level 2, +10% at level 3). Best against Casters. | 8 | One Camp order a night, then wait 1 night |
 | Armory | **Shield wall** 🌙 | Your front row has more armor tonight: +6 (+9 at level 2, +12 at level 3). Best against Raiders. | 8 | One Camp order a night, then wait 1 night |
 | Armory | **Banner** 🚩 (level 2) | One of your units gets an extra trait you pick, so you can reach a bigger trait bonus. | 20, then 30 | Twice a run |
@@ -539,8 +550,8 @@ more: instead of "night 8 is hard", you see "night 8 is Casters with Frost", so 
 
 ### Boons
 
-Boons are small run-long bonuses from the Chapel's Blessing and from the night 5 boss. The pool starts with
-12, all built from shared effects, for example: "Your Knights start with 20 mana", "+1 gold for every fight
+Boons are small run-long bonuses from the Chapel's Blessing and from the night 5 boss. The pool has
+12 boons, all built from shared effects, for example: "Your Knights start with 20 mana", "+1 gold for every fight
 you lose", "Your 1-cost units get +10% health", "Your first unit to fall each fight comes back with 30%
 health once". A boon never repeats in the same run.
 
@@ -565,15 +576,15 @@ below. Each level adds one clear rule, and most of its extra strength lands on n
 
 | Level | Rule |
 |---|---|
-| 1 | Enemies +5% stronger. |
+| 1 | Enemies have 5% more health. |
 | 2 | Night buys rest 1 night longer. |
 | 3 | Rerolls cost 3 gold. |
-| 4 | Enemies +5% stronger again, and the hard nights get a third modifier. |
+| 4 | Enemies have 5% more health again, and the hard nights get a third modifier. |
 | 5 | No Final stand against Malgrave, and castle health starts 10 lower. |
 
 Each level gives +15% Renown. Difficulty never locks story, and story never needs difficulty.
 
-**Story** is the easiest choice on the same difficulty row: enemies 20% weaker and +20 castle health. It gives
+**Story** is the easiest choice on the same difficulty row: enemies have 20% less health, and the castle has +20 health. It gives
 the same Renown and bond, and it's for players who mainly want the heroines' stories. Like every difficulty, you
 pick it when you start a run, and it stays for that run.
 
@@ -590,9 +601,9 @@ pick it when you start a run, and it stays for that run.
 4. **Build tutorial.** You build the Barracks, the Bank and the Training Field for free. The Barracks gives
    the free guard, the Bank teaches run buys (Savings), and the Training Field teaches night buys and rest
    (Drill). The tutorial pays 40 Renown, enough to build the Walls and the Great Hall, or one level 2.
-5. **Run 1, the real game.** About four buys are open, and each shows one short tip the first time it matters.
-6. **After that,** each visit to the castle adds one new thing you can build or upgrade: the Walls and the
-   Great Hall first, then the castle level 2 buildings.
+5. **Run 1, the real game.** Six buys are open (Upgrade Keep, Hire, Muster, Savings, Interest and Drill), and each shows one short tip the first time it matters.
+6. **After that,** Renown usually buys one or two new things a visit: the Walls and the Great Hall first, then
+   the castle level 2 buildings. Each new building shows one tip the first time you visit it.
 
 **Tips** show one at a time on the real screen. The thing they're about is lit, the rest dims, and one
 friendly sentence explains it: "Drag a unit onto the board to put it in the fight." Every tip goes to a Tips
@@ -631,14 +642,14 @@ All of them chose to be here. Each has a house color that shows on her bond bar 
 Every unit has a bond bar, saved on your profile and never lost.
 
 - **+1 bond** for every fight you win with the unit on the board when the fight starts. Copies don't add more.
-- **Hang Out** in the Great Hall: **+6 bond**.
+- **Hang Out** (heroines only): **+6 bond**.
 - **Champion** (Great Hall): +1 bond for each night she fights.
 - At most **40 bond per unit per run**, from all sources. The bar then says "Full for this run".
 
 | | Heroine (8) | Other unit (12) |
 |---|---|---|
 | Bar | 100 points, 5 hearts of 20 | 20 points, 2 steps of 10 |
-| Each step | a heart: her scene | a short chat (about 40 words) |
+| Each step | a heart: her scene | a short chat (about 40 words) on the fight result |
 | Time to fill | 3-4 runs where she fights often | 1-2 runs |
 
 **Bond opens every heart.** No difficulty or win is needed. A heroine you don't own in a run doesn't gain bond
@@ -662,7 +673,8 @@ from fights, but Hang Out still works with her, so a heroine who costs 4 or 5 is
   after the night's fighting." It's one shared pool of simple places and activities (the gate, the wall walk,
   the tavern, the training yard) with her name filled in, then the bond goes up. No art, no voice. Or you can pick a **favorite moment** instead: a short part of one of her heart scenes you've
   already seen, marked in the writing as a moment worth seeing again. You get the +6 bond either way.
-- **Great Hall level 2 makes your first Hang Out each day free**, so a bigger castle means you can see more of
+- **The Great Hall makes Hang Outs cheaper:** level 1 makes your first Hang Out each run free, and level 2 your
+  first Hang Out each day, so a bigger castle means you can see more of
   the story without spending gold on it.
 - The Great Hall is cheap (20 Renown) and the tutorial gives enough Renown to build it straight away.
 - A heart that's still waiting at the end of the run stays waiting for a Hang Out in a later run.
@@ -722,7 +734,7 @@ Units are painted 2D figures, seen from above at the board camera's angle, full 
   hidden guide. AI paint then paints over it with the character's look, and the background is cut away. This
   keeps proportions, poses and the camera angle the same for every unit. The 3D is never shown in the game.
 - **Proportions:** a bit chunky so they read at small size: about 6 heads tall, weapons 1.3-1.5× real size.
-  Each weapon is its own piece so it can swing.
+  The weapon is painted into each pose, and the pose check makes sure it reads the same in every pose.
 - **Animation:** a few painted poses per unit (idle, attack, cast, hit, fall) with soft motion between them,
   plus game "juice": squash on hits, flashes, small shakes and dust.
 - **Spells:** one shared library of painted spell effects (fire, frost, light, arrows, shields), each with its
@@ -803,7 +815,8 @@ Mouse: click to buy, pick up and place; drag to move; right-click to go back. Ke
 sell, Space start fight or night, Esc pause.
 
 **Settings:** text size, how long text stays up, fight speed default, hold times (or press twice instead),
-color-blind rings (yours get a shape as well as a color), reduced motion, music, voice and sound volume,
+color-blind rings (yours get a shape as well as a color), reduced motion, after a fight (go on by itself, or
+wait for a press), music, voice and sound volume,
 fullscreen and resolution, and the adult content toggle. Subtitles are always on.
 
 **Saving:** the game saves after every buy, sell, move and day action. Quitting, a crash or a sleep goes back
@@ -830,15 +843,23 @@ same seed gives the same result.
   marked tables of this document differs from the data.
 
 ```
-res://
-  data/        units, traits, buildings, buys, boons, enemies, bosses, night_modifiers,
-               difficulty, heroines, scenes, lines, economy (.tres)
-  sim/         fight sim, wave maker, run sim, bots (no Node or scene code)
-  game/        run state, shop, board, day, castle, save
-  ui/          screens and widgets
-  art/         painted units, board, day screens, UI
-  audio/       voice, music, sound
-tools/         voice, castle kit, unit painting, balance sims, data checks
+game/                Godot project (res://)
+  data/              units, traits, config, enemies, run (modifiers), boons, buildings, text (.tres, .json)
+  src/core/          hex grid, whole-number math, PCG32, hash
+  src/data/          resource types
+  src/combat/        fight sim (no Node or scene code)
+  src/run/           run state, shop pool, bots
+  src/night/         a night: prep, shop, fights, waves, why line
+  src/castle/        buildings, buys, castle grounds
+  src/hangout/       bond, hearts, Hang Out, evenings
+  src/meta/          profile and run save
+  src/board/         board view, units, effects
+  src/ui/            period UI kit, screens' widgets
+  scenes/            screens
+  art/               painted units, board, plates, UI
+  tests/             GUT tests, stored fights
+tools/               voice, castle kit, unit painting, writing checks, build
+reference/balance/   the balance table (all 28 units)
 ```
 
 ---
@@ -913,8 +934,10 @@ Builds for Jorn: at most one a day unless he asks.
 
 ## 15. From MVP to 1.0
 
-Sections 1 to 14 describe the MVP: the smallest full game that proves the fun, and the game Jorn plays first
-(build order steps 1 to 7). This section describes what 1.0 adds on top of it, built during steps 8 to 10.
+Sections 1 to 14 describe the first full game. Its **MVP** is build order steps 1 to 7: the run, the castle,
+the look slice and the tutorial, the smallest game that proves the fun and the one Jorn plays first. Steps 8 to
+10 finish sections 8 to 10 on top of it (the heroines' stories, all art and sound, settings and the adult
+pack). This section describes what 1.0 adds on top of all that, also built during steps 8 to 10.
 Each part here replaces the matching MVP part when it's built, and keeps every rule above that it doesn't
 name.
 
