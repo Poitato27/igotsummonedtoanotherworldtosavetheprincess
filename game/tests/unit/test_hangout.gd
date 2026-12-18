@@ -1,0 +1,218 @@
+extends GutTest
+## Bond, hearts, Hang Out prices and the once-a-day rule (src/hangout/), and the Hang Out screens.
+
+var p: Profile
+var run: RunState
+
+
+func before_each() -> void:
+	p = Profile.new()
+	p.path = "user://test_hangout_profile.json"
+	run = RunState.new(Game.content, 7, &"isolde")
+	run.gold = 50
+	ShortEvenings.reset("")
+
+
+func after_all() -> void:
+	Game.run = null
+	if FileAccess.file_exists("user://test_hangout_profile.json"):
+		DirAccess.remove_absolute("user://test_hangout_profile.json")
+
+
+func _ids(list: Array) -> Array[StringName]:
+	var out: Array[StringName] = []
+	for x: Variant in list:
+		out.append(StringName(x))
+	return out
+
+
+# ---------------------------------------------------------------- bond
+
+func test_fight_win_gives_one_bond_per_unit_once() -> void:
+	var r: Dictionary = Bond.fight_won(p, run, _ids([&"isolde", &"isolde", &"tobin"]))
+	assert_eq(Bond.bond_of(p, &"isolde"), 1, "copies don't add more")
+	assert_eq(Bond.bond_of(p, &"tobin"), 1)
+	assert_eq(r.size(), 2)
+
+
+func test_run_cap_is_40() -> void:
+	for i: int in 50:
+		Bond.add(p, run, &"maren", 1)
+	assert_eq(Bond.bond_of(p, &"maren"), Bond.RUN_CAP)
+	assert_true(Bond.full_this_run(run, &"maren"))
+	var next_run := RunState.new(Game.content, 8, &"maren")
+	Bond.add(p, next_run, &"maren", 6)
+	assert_eq(Bond.bond_of(p, &"maren"), 46, "a new run opens the cap again")
+
+
+func test_bars_stop_at_their_max() -> void:
+	p.bond[&"greta"] = 98
+	p.bond[&"tobin"] = 19
+	Bond.add(p, run, &"greta", 6)
+	Bond.add(p, run, &"tobin", 6)
+	assert_eq(Bond.bond_of(p, &"greta"), Bond.HEROINE_MAX)
+	assert_eq(Bond.bond_of(p, &"tobin"), Bond.OTHER_MAX)
+
+
+func test_crossing_a_heart_makes_it_ready() -> void:
+	p.bond[&"kes"] = 19
+	var r: Dictionary = Bond.add(p, run, &"kes", 1)
+	assert_eq(int(r["hearts"]), 1)
+	assert_eq(Bond.hearts_ready(p, &"kes"), 1)
+	assert_eq(Bond.next_heart(p, &"kes"), 1)
+	Bond.add(p, run, &"kes", 1)
+	assert_eq(Bond.hearts_ready(p, &"kes"), 1, "no new heart before 40")
+
+
+func test_other_units_get_no_hearts() -> void:
+	p.bond[&"tobin"] = 9
+	var r: Dictionary = Bond.add(p, run, &"tobin", 2)
+	assert_eq(int(r["hearts"]), 0)
+	assert_eq(Bond.next_heart(p, &"tobin"), 0)
+
+
+func test_heart_thresholds() -> void:
+	assert_eq(Bond.hearts_reached(&"isolde", 19), 0)
+	assert_eq(Bond.hearts_reached(&"isolde", 20), 1)
+	assert_eq(Bond.hearts_reached(&"isolde", 100), 5)
+	assert_eq(Bond.hearts_reached(&"isolde", 140), 5)
+	assert_eq(Bond.hearts_reached(&"tobin", 20), 2)
+
+
+# ---------------------------------------------------------------- prices and the day
+
+func test_price_is_3_then_5() -> void:
+	assert_eq(Bond.price(p, run), 3)
+	var r: Dictionary = Bond.hang_out(p, run, &"wren")
+	assert_true(bool(r["ok"]))
+	assert_eq(int(r["price"]), 3)
+	assert_eq(run.gold, 47)
+	assert_eq(Bond.price(p, run), 5)
+	Bond.hang_out(p, run, &"sera")
+	assert_eq(run.gold, 42)
+	assert_eq(int(run.ledger.get("spent", 0)), 8)
+
+
+func test_great_hall_2_makes_the_first_free() -> void:
+	p.buildings[&"great_hall"] = 2
+	assert_eq(Bond.price(p, run), 0)
+	Bond.hang_out(p, run, &"wren")
+	assert_eq(run.gold, 50)
+	assert_eq(Bond.price(p, run), 5)
+	p.buildings[&"great_hall"] = 1
+	run.night += 1
+	assert_eq(Bond.price(p, run), 3, "a new day, and level 1 is not free")
+
+
+func test_once_per_unit_a_day() -> void:
+	assert_true(bool(Bond.hang_out(p, run, &"astrid")["ok"]))
+	var again: Dictionary = Bond.hang_out(p, run, &"astrid")
+	assert_false(bool(again["ok"]))
+	assert_ne(String(again["why"]), "")
+	assert_eq(Bond.bond_of(p, &"astrid"), 6)
+	run.night += 1
+	assert_true(bool(Bond.hang_out(p, run, &"astrid")["ok"]), "she's free again the next day")
+	assert_eq(Bond.bond_of(p, &"astrid"), 12)
+
+
+func test_not_enough_gold() -> void:
+	run.gold = 2
+	var r: Dictionary = Bond.hang_out(p, run, &"elodie")
+	assert_false(bool(r["ok"]))
+	assert_eq(run.gold, 2)
+	assert_eq(Bond.bond_of(p, &"elodie"), 0)
+
+
+func test_no_run_no_hang_out() -> void:
+	assert_false(bool(Bond.hang_out(p, null, &"elodie")["ok"]))
+
+
+func test_hang_out_plays_the_ready_heart_and_counts_it_seen() -> void:
+	p.bond[&"isolde"] = 39
+	Bond.add(p, run, &"isolde", 1)   # heart 2 earned in a fight
+	p.hearts_seen[&"isolde"] = 1
+	p.hearts_ready[&"isolde"] = 1
+	var r: Dictionary = Bond.hang_out(p, run, &"isolde")
+	assert_eq(int(r["heart"]), 2)
+	assert_eq(Bond.hearts_seen(p, &"isolde"), 2)
+	assert_eq(Bond.hearts_ready(p, &"isolde"), 0)
+	assert_eq(int(r["gained"]), 6)
+	assert_eq(Bond.bond_of(p, &"isolde"), 46)
+	assert_eq(Bond.status_text(p, run, &"isolde"), "Done today")
+
+
+func test_short_evening_when_no_heart() -> void:
+	var r: Dictionary = Bond.hang_out(p, run, &"maren")
+	assert_eq(int(r["heart"]), 0)
+	assert_eq(Bond.status_text(p, run, &"greta"), "Short evening")
+
+
+func test_hang_out_bond_can_make_a_heart_ready() -> void:
+	p.bond[&"sera"] = 16
+	var r: Dictionary = Bond.hang_out(p, run, &"sera")
+	assert_eq(int(r["heart"]), 0, "the heart wasn't ready when the evening started")
+	assert_eq(int(r["hearts"]), 1)
+	assert_eq(Bond.next_heart(p, &"sera"), 1)
+
+
+# ---------------------------------------------------------------- short evenings
+
+func test_short_evenings_load_and_fill_the_name() -> void:
+	assert_gt(ShortEvenings.all().size(), 3)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var lines: Array[String] = ShortEvenings.lines_for(ShortEvenings.pick(&"kes", rng), "Kes")
+	assert_gt(lines.size(), 0)
+	for l: String in lines:
+		assert_false(l.contains("{name}"))
+
+
+func test_short_evenings_skip_the_last_3() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	for i: int in 60:
+		var seen: Array = ShortEvenings.seen_by(&"wren").duplicate()
+		var e: Dictionary = ShortEvenings.pick_for(&"wren", rng)
+		assert_false(seen.has(String(e["id"])), "not one of the last 3")
+		assert_lte(ShortEvenings.seen_by(&"wren").size(), 3)
+
+
+# ---------------------------------------------------------------- screens
+
+func test_hangout_screen_opens_with_focus_and_closes() -> void:
+	Game.run = run
+	var host := Control.new()
+	add_child_autofree(host)
+	var h: Hangout = Hangout.open(&"maren", host)
+	await wait_process_frames(3)
+	assert_eq(h.selected, &"maren")
+	var f: Control = get_viewport().gui_get_focus_owner()
+	assert_not_null(f)
+	assert_true(h.is_ancestor_of(f), "focus is on the Hang Out screen")
+	h.close()
+	await wait_process_frames(2)
+	assert_false(is_instance_valid(h))
+	Game.run = null
+
+
+func test_evening_player_steps_through_lines() -> void:
+	var d: UnitData = Game.content.unit_by_id(&"kes")
+	var lines: Array[String] = ["one", "two"]
+	var e: EveningPlayer = EveningPlayer.make(d, lines, "Kes")
+	add_child_autofree(e)
+	watch_signals(e)
+	await wait_process_frames(2)
+	e.advance()   # finishes the first line appearing
+	e.advance()   # line two
+	assert_eq(e.index, 1)
+	e.advance()
+	e.advance()
+	assert_signal_emitted(e, "finished")
+
+
+func test_bond_line_on_the_result_banner() -> void:
+	assert_null(BondLine.make({}))
+	var c: Control = BondLine.make({&"isolde": {"gained": 1, "hearts": 1}, &"tobin": {"gained": 1, "hearts": 0}})
+	assert_not_null(c)
+	assert_eq(c.get_child_count(), 2, "the bond line and one heart line")
+	c.free()

@@ -60,6 +60,10 @@ var repairs_bought: int = 0
 ## What the Barracks gave at the start of the last night: a unit, or 2 gold.
 var last_guard: OwnedUnit
 var last_guard_gold: int = 0
+## Bond (src/hangout/bond.gd): unit id -> bond gained this run (capped), and unit id -> the night whose
+## day she last had a Hang Out (once per unit a day).
+var bond_run: Dictionary = {}
+var hangout_day: Dictionary = {}
 
 var _types: Array[EnemyTypeData] = []
 var _mods: Array[Array] = []

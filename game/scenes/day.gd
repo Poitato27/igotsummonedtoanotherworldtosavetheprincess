@@ -14,6 +14,9 @@ var _tip: Label
 var _start: WaxSeal
 var _castle: WaxSeal
 var _overlay: Control
+var _hang: IronButton
+var _advisor_heart: HeartIcon
+var _hearts_note: Label
 
 
 func _ready() -> void:
@@ -122,11 +125,22 @@ func _build_advisor() -> void:
 	_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_tip.custom_minimum_size = Vector2(306, 0)
 	v.add_child(_tip)
-	var hang := IronButton.new()
-	hang.text = "Hang out"
-	hang.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	hang.pressed.connect(func() -> void: Toast.show_text(self, "Hang outs come in a later build."))
-	v.add_child(hang)
+	_hang = IronButton.new()
+	_hang.text = "Hang out"
+	_hang.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_hang.pressed.connect(func() -> void: Hangout.open(run.advisor, self))
+	var hang_row := HBoxContainer.new()
+	hang_row.add_theme_constant_override("separation", 4)
+	hang_row.add_child(_hang)
+	_advisor_heart = HeartIcon.new()
+	_advisor_heart.heart_size = 24.0
+	_advisor_heart.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hang_row.add_child(_advisor_heart)
+	v.add_child(hang_row)
+	_hearts_note = Period.label("", 15, Color("b0304e"), Period.BOLD_FONT)
+	_hearts_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hearts_note.custom_minimum_size = Vector2(306, 0)
+	v.add_child(_hearts_note)
 
 
 func _build_tonight() -> void:
@@ -210,7 +224,28 @@ func refresh() -> void:
 	var foot := Period.label("Night 5 ends with a boss." if run.night < 5 else "Night 10 is the last night.", 15, Period.INK3, Period.ITALIC_FONT)
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tonight.add_child(foot)
+	_refresh_hang_out()
 	_tip.text = "\"%s\"" % AdvisorTips.pick(run, _rng) if AdvisorTips.pick(run, _rng) != "" else "\"Look at tonight's enemies and pick your team for them.\""
+
+
+## The advisor's Hang out button (price, a glowing heart when hers is ready) and a note about the others.
+func _refresh_hang_out() -> void:
+	var prof: Profile = Bond.profile()
+	_hang.price = Bond.price(prof, run)
+	var ready: bool = Bond.next_heart(prof, run.advisor) > 0 and not Bond.done_today(run, run.advisor)
+	_advisor_heart.visible = ready
+	var others: Array[String] = []
+	for id: StringName in Bond.ready_heroines(prof):
+		if id != run.advisor and not Bond.done_today(run, id):
+			var d: UnitData = Game.content.unit_by_id(id)
+			others.append(d.short_name if d != null else String(id))
+	if ready:
+		_hearts_note.text = "Heart %d is ready. Hang out with her to see it." % Bond.next_heart(prof, run.advisor)
+	elif not others.is_empty():
+		_hearts_note.text = "%s %s a heart ready." % [", ".join(others), "has" if others.size() == 1 else "have"]
+	else:
+		_hearts_note.text = ""
+	_hearts_note.visible = _hearts_note.text != ""
 
 
 func _ledger_row(name: String, amount: int, bold: bool) -> void:
