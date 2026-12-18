@@ -12,3 +12,6 @@ tools/voice/*_private.csv
 
 # Castle kit renders and .blend files (made by tools/castle/build.py, re-made any time)
 out/
+
+# Game exports (tools/build/build_windows.sh)
+builds/
