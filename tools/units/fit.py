@@ -201,6 +201,26 @@ def bind(o, arm) -> None:
     bpy.data.objects.remove(helper)
 
 
+def hem_off_arms(o, arm) -> None:
+    """Nothing below the fingertips (in the A-pose) is part of an arm: a long cloak or skirt hanging beside the
+    hands otherwise gets arm weights and flies out like a wing when the arm lifts. Its arm weight goes to the hips."""
+    low = min(arm.data.bones[s + "Hand"].tail_local.z for s in ("Left", "Right")) - 0.03
+    arm_ids = {g.index for g in o.vertex_groups if any(g.name.endswith(b) for b in ARM_BONES)}
+    hips = o.vertex_groups["Hips"]
+    moved = 0
+    for v in o.data.vertices:
+        if v.co.z >= low:
+            continue
+        w = sum(g.weight for g in v.groups if g.group in arm_ids)
+        if w <= 0:
+            continue
+        for gi in arm_ids:
+            o.vertex_groups[gi].remove([v.index])
+        hips.add([v.index], w, "ADD")
+        moved += 1
+    print(f"hem: {moved} vertices below the hands moved from the arms to the hips", flush=True)
+
+
 def all_groups_filled(o) -> bool:
     used = set()
     for v in o.data.vertices:
@@ -417,6 +437,7 @@ def main() -> None:
         print("wrote", out / "fit_check.png")
         return
     bind(o, arm)
+    hem_off_arms(o, arm)
     mats = project_colours(o, front, back, out / "fit")
     arms_to_rest(o, arm)
     o["mats"] = mats
