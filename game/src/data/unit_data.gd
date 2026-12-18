@@ -29,6 +29,9 @@ enum Role { MELEE, KNIGHT, ARCHER, MAGE, ROGUE, CLERIC }
 ## How the game's text points at this unit: &"she", &"he", &"it" (animals) or &"they" (plain enemy
 ## bodies). Most units are women, so &"she" is the default; Roland, Tobin, Dario and the male bosses say &"he".
 @export var pronoun: StringName = &"she"
+## Enemy bodies: which painted set in art/units/ they use (set by RunContent.body() from the enemy
+## type and melee/ranged). Empty: the unit's own id.
+@export var art_id: StringName = &""
 ## Stand-in color until the art is in.
 @export var color: Color = Color.WHITE
 

@@ -1,12 +1,14 @@
 ## Fight and prep effects on the board, all drawn in code (no painted art): hit sparks, dust,
 ## arrows, bolts, fire, holy light, ice, leaves, shield bubbles, a dropped helmet, the star-up burst.
-## look_for_attack() and look_for_spell() pick the look from the unit's data (role, traits, ability
-## effects) and from the weapon its attack poses show (bow, crossbow, staff).
+## look_for_attack() and look_for_spell() pick the look from the unit's effect kind (ATTACK_FX and
+## HEAL_FX, keyed by unit id or enemy body art id) and, for units not listed, from its data (role,
+## traits, ability effects) and the weapon its attack poses show (bow, crossbow, staff).
+## Shots leave from the hand spot of the frame (frames.json `hand`; an animal's is its head).
 class_name BoardFx
 extends RefCounted
 
 ## What flies from a ranged attack or a spell.
-enum Shot { NONE, ARROW, BOLT, FIRE_ARROW, FIRE, HOLY, ARCANE, THORN, ICE }
+enum Shot { NONE, ARROW, BOLT, FIRE_ARROW, FIRE, HOLY, ARCANE, THORN, ICE, ROCK }
 ## What shows where a spell lands.
 enum Impact { RING, SPARK, FIRE, ICE, HOLY, NATURE, SHIELD, ARCANE }
 
@@ -17,6 +19,25 @@ const ICE := Color(0.7, 0.9, 1.0)
 const NATURE := Color(0.5, 0.88, 0.35)
 const ARCANE := Color(0.62, 0.55, 1.0)
 const ARCANE_FOE := Color(0.78, 0.35, 0.95)
+const ROCK := Color(0.62, 0.58, 0.52)
+
+## Effect kinds of basic attacks (and of spells that shoot): arrow, fire_arrow, bolt, fire, frost,
+## holy, green, rock. Keyed by unit id, or by an enemy body's art id (RunContent.BODY_ART). Melee
+## units with fire or frost cut with a fire or frost slash; ranged ones shoot it from the hand.
+const ATTACK_FX: Dictionary = {
+	&"wren": &"arrow", &"nell": &"arrow", &"lira": &"arrow", &"dario": &"arrow",
+	&"kes": &"fire_arrow",
+	&"raider_archer": &"arrow", &"ambusher_archer": &"arrow",
+	&"greta": &"bolt",
+	&"maren": &"fire", &"zara": &"fire", &"tilly": &"fire", &"celeste": &"fire",
+	&"caster": &"fire", &"caster_staff": &"fire", &"sera": &"fire",
+	&"astrid": &"frost",
+	&"brute_thrower": &"rock",
+}
+## Heal looks: holy light or green (elven) light. Units not listed: green for elves, holy otherwise.
+const HEAL_FX: Dictionary = {
+	&"elodie": &"holy", &"agnes": &"holy", &"celeste": &"holy", &"thalia": &"green",
+}
 
 
 ## How a unit's attack or spell looks.
@@ -26,8 +47,11 @@ class Look extends RefCounted:
 	var color: Color = Color.WHITE
 	## Spell hits an area (AREA effect): radius in hexes.
 	var area: int = 0
-	## A melee spell swing (fire slash) instead of a projectile.
+	## A melee spell swing (fire slash) instead of a projectile; for a basic attack, a melee unit's
+	## fire or frost cut.
 	var slash: bool = false
+	## The effect kind it was made from (ATTACK_FX), or &"" when it came from the unit's data.
+	var kind: StringName = &""
 
 
 static func _has_trait(d: UnitData, id: StringName) -> bool:
@@ -61,11 +85,66 @@ static func _weapon(d: UnitData, frames: UnitArt.UnitFrames) -> StringName:
 	return &"melee"
 
 
-## The basic attack of a ranged unit: arrows for bows, bolts for crossbows, fire for flame staffs,
-## holy light for clerics, an arcane bolt for other staffs.
+## A unit's effect kind for basic attacks (ATTACK_FX), or &"" when it isn't listed.
+static func attack_kind(d: UnitData) -> StringName:
+	return ATTACK_FX.get(UnitArt.look_id(d), &"")
+
+
+## Look of one effect kind. Melee units get a slash for fire and frost and nothing for the rest.
+static func look_for_kind(kind: StringName, melee: bool = false) -> Look:
+	var lk := Look.new()
+	lk.kind = kind
+	lk.impact = Impact.SPARK
+	match kind:
+		&"arrow":
+			lk.shot = Shot.ARROW
+			lk.color = Color(0.95, 0.9, 0.75)
+		&"fire_arrow":
+			lk.shot = Shot.FIRE_ARROW
+			lk.impact = Impact.FIRE
+			lk.color = FIRE
+		&"bolt":
+			lk.shot = Shot.BOLT
+			lk.color = Color(0.85, 0.85, 0.8)
+		&"fire":
+			lk.shot = Shot.FIRE
+			lk.impact = Impact.FIRE
+			lk.color = FIRE
+		&"frost":
+			lk.shot = Shot.ICE
+			lk.impact = Impact.ICE
+			lk.color = ICE
+		&"holy":
+			lk.shot = Shot.HOLY
+			lk.impact = Impact.HOLY
+			lk.color = HOLY
+		&"green":
+			lk.shot = Shot.THORN
+			lk.impact = Impact.NATURE
+			lk.color = NATURE
+		&"rock":
+			lk.shot = Shot.ROCK
+			lk.color = ROCK
+	if melee:
+		lk.slash = kind in [&"fire", &"frost", &"fire_arrow"]
+		lk.shot = Shot.NONE
+		if not lk.slash:
+			lk.impact = Impact.SPARK
+	return lk
+
+
+## The basic attack: the unit's ATTACK_FX kind when listed. Otherwise, for ranged units, arrows for
+## bows, bolts for crossbows, fire for flame staffs, holy light for clerics, an arcane bolt for
+## other staffs; melee units not listed just hit (no shot, no slash).
 static func look_for_attack(d: UnitData, frames: UnitArt.UnitFrames, enemy: bool) -> Look:
+	var kind: StringName = attack_kind(d)
+	var melee: bool = d != null and not d.is_ranged()
+	if kind != &"":
+		return look_for_kind(kind, melee)
 	var lk := Look.new()
 	lk.impact = Impact.SPARK
+	if melee:
+		return lk
 	var w: StringName = _weapon(d, frames)
 	var flame: bool = _has_trait(d, &"order_of_the_flame")
 	match w:
@@ -111,12 +190,23 @@ static func look_for_spell(d: UnitData, frames: UnitArt.UnitFrames, enemy: bool)
 	lk.impact = Impact.RING
 	lk.color = Color(1.0, 0.85, 0.5)
 	if k.has(EffectData.Kind.HEAL):
-		lk.impact = Impact.NATURE if elven else Impact.HOLY
-		lk.color = NATURE if elven else (HOLY_BLUE if mage else HOLY)
+		var heal: StringName = HEAL_FX.get(UnitArt.look_id(d), &"")
+		var green: bool = heal == &"green" or (heal == &"" and elven)
+		lk.impact = Impact.NATURE if green else Impact.HOLY
+		lk.color = NATURE if green else (HOLY_BLUE if mage and heal == &"" else HOLY)
 		return lk
 	if k.has(EffectData.Kind.SHIELD):
 		lk.impact = Impact.SHIELD
 		lk.color = Color(0.75, 0.88, 1.0)
+		return lk
+	var kind: StringName = attack_kind(d)
+	if k.has(EffectData.Kind.PROJECTILE) and kind != &"" and kind != &"holy":
+		# A spell that shoots: the same thing the unit shoots, with its own landing.
+		var shot: Look = look_for_kind(&"fire_arrow" if kind == &"arrow" and flame else kind)
+		lk.shot = shot.shot
+		lk.impact = shot.impact if shot.impact != Impact.SPARK else (Impact.ICE if k.has(EffectData.Kind.STUN) and mage else Impact.SPARK)
+		lk.color = shot.color if kind != &"arrow" else Color(1.0, 0.85, 0.35)
+		lk.kind = kind
 		return lk
 	if k.has(EffectData.Kind.PROJECTILE):
 		if flame:
@@ -295,6 +385,8 @@ class Projectile extends Fx:
 		match shot:
 			Shot.ARROW, Shot.FIRE_ARROW, Shot.THORN:
 				arc_h = clampf(from.distance_to(to) * 0.12, 6.0, 40.0)
+			Shot.ROCK:
+				arc_h = clampf(from.distance_to(to) * 0.3, 24.0, 90.0)
 			_:
 				arc_h = 0.0
 
@@ -331,6 +423,24 @@ class Projectile extends Fx:
 				_orb(s, color, Color(0.95, 0.95, 1.0), false)
 			Shot.ICE:
 				_shard(s)
+			Shot.ROCK:
+				_rock(s)
+
+	## A thrown rock: a lumpy grey stone tumbling end over end, with a faint dust trail.
+	func _rock(s: float) -> void:
+		_trail_draw(Color(0.7, 0.64, 0.55), 6.0 * s)
+		var rot: float = _t * 14.0
+		var pts := PackedVector2Array()
+		for i: int in 9:
+			var a: float = TAU * i / 9.0
+			var r: float = 11.0 * s * (0.8 + 0.2 * sin(i * 2.7))
+			pts.append(Vector2.from_angle(a + rot) * r)
+		BoardFx.poly(self, pts, Color(0.12, 0.1, 0.09))
+		var inner := PackedVector2Array()
+		for p: Vector2 in pts:
+			inner.append(p * 0.84)
+		BoardFx.poly(self, inner, BoardFx.ROCK)
+		draw_circle(Vector2.from_angle(rot + 2.2) * 3.5 * s, 3.0 * s, Color(0.8, 0.77, 0.7, 0.8))
 
 	func _trail_draw(col: Color, w: float) -> void:
 		for i: int in range(1, _trail.size()):

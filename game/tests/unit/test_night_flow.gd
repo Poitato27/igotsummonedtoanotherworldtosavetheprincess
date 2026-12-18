@@ -262,7 +262,7 @@ func test_boss_card_bar_and_plate() -> void:
 	for n: Node in board.units_layer.get_children():
 		if n is BoardUnit and (n as BoardUnit).get_node_or_null("BossPlate") != null:
 			marked += 1
-			assert_eq((n as BoardUnit).scale, Vector2(1.25, 1.25))
+			assert_almost_eq((n as BoardUnit).size_factor(), BoardUnit.BOSS_SCALE, 0.001, "drawn bigger by BoardUnit")
 	assert_eq(marked, 1, "the boss stands out")
 	scene.call("_on_fight_finished", _result(false, 4))
 	var band: FightResultBand = scene.get("_result")

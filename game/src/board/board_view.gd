@@ -96,6 +96,7 @@ var _pending: Dictionary[int, int] = {}
 ## unit id -> who hit it last (deaths fall away from them)
 var _last_src: Dictionary[int, int] = {}
 var _cast_look: BoardFx.Look
+var _cheered: bool = false
 # Star-ups: source -> Time msec it started (the pop carries on through rebuilds)
 var _star_ups: Dictionary = {}
 
@@ -212,37 +213,62 @@ func set_speed(x: float) -> void:
 
 # ---------------------------------------------------------------- prep
 
-## Shows your board (hex -> OwnedUnit), bench (9 slots, OwnedUnit or null) and the faded
-## enemies of the next wave. Call again after every change (NightState.changed).
+## Shows your board (hex -> OwnedUnit), bench (run.bench: 9 slots, 10 from castle level 2; OwnedUnit
+## or null) and the faded enemies of the next wave. Call again after every change (NightState.changed).
+## Units still there are kept (moved, re-starred), not made again (R1-PERF-C26).
 func show_prep(board: Dictionary, bench: Array, ghosts: Array[UnitPlacement]) -> void:
 	_stop_fight()
+	var was_fight: bool = mode != Mode.PREP
 	mode = Mode.PREP
+	BoardGeometry.set_bench_slots(bench.size())
 	var hover_src: Variant = _hover.source if _hover != null else null
 	var sell_key: String = _sell_key
 	var sell_t: float = _sell_t
 	var sell_src: Variant = _prep_units[sell_key].source if _prep_units.has(sell_key) else null
 	var before: Dictionary = {}   # source -> [star, position, unit id]
+	# Units that can be used again: yours by OwnedUnit, ghosts by hex + body + star.
+	var keep_mine: Dictionary = {}
+	var keep_ghosts: Dictionary = {}
 	for key: String in _prep_units:
 		var old: BoardUnit = _prep_units[key]
 		if not key.begins_with("g") and old.source != null and old.data != null:
 			before[old.source] = [old.star, old.position, old.data.id]
-	_clear_units(false)
+			if not was_fight and not old.dead:
+				keep_mine[old.source] = old
+		elif key.begins_with("g") and not was_fight:
+			keep_ghosts[key] = old
+	_clear_units(false, keep_mine.values() + keep_ghosts.values())
+	var made: Array[BoardUnit] = []
 	for hex: Variant in board:
 		var ou: Object = board[hex] as Object
 		if ou != null:
-			_add_prep("b%d" % int(hex), ou, BoardGeometry.hex_center(int(hex)))
-	for i: int in mini(bench.size(), BoardGeometry.BENCH_SLOTS):
+			_place_prep("b%d" % int(hex), ou, BoardGeometry.hex_center(int(hex)), keep_mine, made)
+	for i: int in mini(bench.size(), BoardGeometry.bench_slots):
 		var ou: Object = bench[i] as Object
 		if ou != null:
-			_add_prep("s%d" % i, ou, _key_home("s%d" % i))
+			_place_prep("s%d" % i, ou, _key_home("s%d" % i), keep_mine, made)
 	for g: UnitPlacement in ghosts:
 		if g == null or g.data == null:
+			continue
+		var gkey: String = "g%d" % g.hex
+		var old_g: BoardUnit = keep_ghosts.get(gkey)
+		if old_g != null and old_g.data == g.data and old_g.star == g.star:
+			keep_ghosts.erase(gkey)
+			old_g.source = g
+			old_g.reuse(g.star, false)
+			old_g.position = BoardGeometry.hex_center(g.hex)
+			_prep_units[gkey] = old_g
 			continue
 		var bu := BoardUnit.new()
 		bu.position = BoardGeometry.hex_center(g.hex)
 		units_layer.add_child(bu)
 		bu.setup(g, g.data, g.star, true, true)
-		_prep_units["g%d" % g.hex] = bu
+		_prep_units[gkey] = bu
+	# Whatever was not used again goes.
+	for bu: BoardUnit in keep_mine.values() + keep_ghosts.values():
+		if is_instance_valid(bu):
+			units_layer.remove_child(bu)
+			bu.queue_free()
 	_hover = null
 	if hover_src != null:
 		for bu: BoardUnit in _prep_units.values():
@@ -253,13 +279,29 @@ func show_prep(board: Dictionary, bench: Array, ghosts: Array[UnitPlacement]) ->
 	if sell_src != null and _prep_units.has(sell_key) and _prep_units[sell_key].source == sell_src:
 		_sell_key = sell_key
 		_sell_t = sell_t
-	_find_star_ups(before)
+		_prep_units[sell_key].sell_fill = clampf(sell_t / SELL_HOLD, 0.0, 1.0)
+	_find_star_ups(before, made)
 	cursor.queue_redraw()
+
+
+## One of your units at a key: the same BoardUnit as before when it is still there, else a new one.
+func _place_prep(key: String, ou: Object, at: Vector2, keep: Dictionary, made: Array[BoardUnit]) -> void:
+	var old: BoardUnit = keep.get(ou)
+	var d: UnitData = ou.get("data") as UnitData
+	var st: Variant = ou.get("star")
+	if old != null and old.data == d:
+		keep.erase(ou)
+		old.reuse(int(st) if st != null else 1, key.begins_with("s"))
+		old.position = at
+		_prep_units[key] = old
+		return
+	_add_prep(key, ou, at)
+	made.append(_prep_units[key])
 
 
 ## A unit whose star went up since the last show_prep (same OwnedUnit, more stars; or a new one with
 ## more stars where copies of it vanished) gets the star-up moment; the vanished copies fly into it.
-func _find_star_ups(before: Dictionary) -> void:
+func _find_star_ups(before: Dictionary, made: Array[BoardUnit] = []) -> void:
 	var now: Dictionary = {}
 	for key: String in _prep_units:
 		if not key.begins_with("g"):
@@ -277,8 +319,8 @@ func _find_star_ups(before: Dictionary) -> void:
 				play_star_up(bu, froms)
 		elif bu.star >= 2 and not froms.is_empty():
 			play_star_up(bu, froms)
-		elif _star_ups.has(bu.source):
-			# Rebuilt in the middle of its star-up: carry the pop on.
+		elif _star_ups.has(bu.source) and made.has(bu):
+			# Made again in the middle of its star-up: carry the pop on.
 			var age: float = (Time.get_ticks_msec() - int(_star_ups[bu.source])) / 1000.0
 			if age < 2.0:
 				bu.star_pop_t = maxf(0.0, age - 0.35)
@@ -342,7 +384,8 @@ func _add_prep(key: String, ou: Object, at: Vector2) -> void:
 	_prep_units[key] = bu
 
 
-func _clear_units(clear_fx: bool = true) -> void:
+## Takes every unit off the board, except those in `keep` (show_prep places them again).
+func _clear_units(clear_fx: bool = true, keep: Array = []) -> void:
 	_cancel_sell()
 	if _drag != null and sell_zone != null:
 		_end_drag_zone()
@@ -351,6 +394,8 @@ func _clear_units(clear_fx: bool = true) -> void:
 	_held_key = ""
 	_hover = null
 	for c: Node in units_layer.get_children():
+		if keep.has(c):
+			continue
 		units_layer.remove_child(c)
 		c.queue_free()
 	if clear_fx:
@@ -620,7 +665,7 @@ func _key_of(bu: BoardUnit) -> String:
 func _move_cursor(dir: Vector2i) -> void:
 	if _cursor_zone == ZONE_BENCH:
 		if dir.x != 0:
-			_cursor_index = clampi(_cursor_index + dir.x, 0, BoardGeometry.BENCH_SLOTS - 1)
+			_cursor_index = clampi(_cursor_index + dir.x, 0, BoardGeometry.bench_slots - 1)
 		elif dir.y < 0:
 			_cursor_zone = ZONE_BOARD
 			_cursor_index = _nearest_hex_in_row(Hex.BACK_ROW, BoardGeometry.bench_center(_cursor_index).x)
@@ -632,7 +677,7 @@ func _move_cursor(dir: Vector2i) -> void:
 	elif dir.y > 0 and c.y == Hex.BACK_ROW:
 		_cursor_zone = ZONE_BENCH
 		var x: float = BoardGeometry.hex_center(_cursor_index).x
-		_cursor_index = clampi(roundi((x - BoardGeometry.BENCH_X0) / BoardGeometry.BENCH_STEP), 0, BoardGeometry.BENCH_SLOTS - 1)
+		_cursor_index = clampi(roundi((x - BoardGeometry.BENCH_X0) / BoardGeometry.bench_step()), 0, BoardGeometry.bench_slots - 1)
 	else:
 		# The enemy half too, to point at the next wave's previews (look only: nothing drops there).
 		var row: int = clampi(c.y + dir.y, 0, Hex.BACK_ROW)
@@ -741,7 +786,8 @@ class _CursorDraw extends Node2D:
 		draw_polyline(pts, col, 3.5, true)
 
 	func _slot(c: Vector2, col: Color) -> void:
-		var r := Rect2(c.x - 52, c.y - 38, 104, 76)
+		var hw: float = 52.0 * BoardGeometry.bench_squeeze()
+		var r := Rect2(c.x - hw, c.y - 38, hw * 2.0, 76)
 		draw_rect(r, Color(0, 0, 0, 0.5), false, 7.0)
 		draw_rect(r, col, false, 3.5)
 
@@ -764,6 +810,7 @@ func play_fight(sim: CombatSim) -> void:
 	_pending.clear()
 	_last_src.clear()
 	_cast_look = null
+	_cheered = false
 	_add_new_fight_units(false)
 	_sync_bars()
 	cursor.queue_redraw()
@@ -803,8 +850,23 @@ func skip_fight() -> void:
 		if not u.alive:
 			bu.dead = true
 			bu.visible = false
+		else:
+			bu.settle()
 	_sync_bars()
+	_cheer_winners(0.0)
 	_finish()
+
+
+## A won fight: your units still standing do a short cheer hop (R1-HUD-A10), a little out of step.
+func _cheer_winners(delay: float) -> void:
+	if _cheered or _sim == null or _sim.result == null or not _sim.result.won():
+		return
+	_cheered = true
+	for i: int in _fight_units.size():
+		var u: CombatUnit = _sim.units[i]
+		var bu: BoardUnit = _fight_units[i]
+		if u.alive and u.side == CombatUnit.Team.PLAYER and not bu.dead:
+			bu.cheer(delay + randf() * 0.18)
 
 
 func is_fight_running() -> bool:
@@ -837,6 +899,7 @@ func _process(delta: float) -> void:
 		_sync_bars()
 		if _sim.is_over():
 			_end_wait = maxf(_end_wait, 1.0)
+			_cheer_winners(0.5)
 	else:
 		_consume_events()
 		_end_wait -= delta * minf(speed, 4.0)
@@ -929,21 +992,57 @@ func _anim_attack(id: int, target: int) -> void:
 	var reach: float = 26.0 if not u.is_ranged else 10.0
 	var lunge: Vector2 = d.normalized() * reach * bu.depth
 	bu.play_sequence(bu.frames.attack, _dur(0.3))
+	bu.attack_juice(d.x, _dur(0.42))
 	var tw: Tween = bu.create_tween()
 	if bu.frames.attack.size() > 1:
 		tw.tween_property(bu.body, "position", -lunge * 0.25, _dur(0.3 * (bu.frames.attack.size() - 1) / bu.frames.attack.size()))
 	tw.tween_property(bu.body, "position", lunge, _dur(0.07)).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tw.tween_property(bu.body, "position", Vector2.ZERO, _dur(0.16)).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	_pending[target] = id
+	var lk: BoardFx.Look = BoardFx.look_for_attack(bu.data, bu.frames, bu.enemy)
 	if u.is_ranged:
-		var lk: BoardFx.Look = BoardFx.look_for_attack(bu.data, bu.frames, bu.enemy)
+		if lk.shot == BoardFx.Shot.NONE:
+			lk = BoardFx.look_for_kind(&"arrow")
 		_later(_release_time(bu), _shoot.bind(_fight_no, id, target, lk, func() -> void: pass))
+	elif lk.slash:
+		_later(_release_time(bu), _melee_cut.bind(_fight_no, id, target, lk))
 
 
-## Seconds from the start of an attack or cast to the swing landing or the shot leaving the hand.
+## A melee unit's fire or frost cut (Astrid's ice sword, Sera's flame sword): a colored slash and a
+## small burst of flame or frost on the target as the blow lands.
+func _melee_cut(fight: int, from_id: int, to_id: int, lk: BoardFx.Look) -> void:
+	var a: BoardUnit = _fu(from_id)
+	var t: BoardUnit = _fu(to_id)
+	if fight != _fight_no or t == null or not is_instance_valid(t) or a == null or not is_instance_valid(a):
+		return
+	var sl := BoardFx.Slash.new()
+	sl.color = lk.color
+	sl.dir = (t.position - a.position).normalized()
+	sl.size = t.depth
+	sl.life = _dur(0.26)
+	sl.position = t.position + t.chest()
+	fx_layer.add_child(sl)
+	var l := BoardFx.Land.new()
+	l.kind = lk.impact
+	l.color = lk.color
+	l.radius = 30.0 * t.depth
+	l.height = -t.head_y()
+	l.life = _dur(0.45)
+	l.position = t.position
+	fx_layer.add_child(l)
+
+
+## Seconds from the start of an attack to the swing landing or the shot leaving the hand (the last
+## attack pose, whose frames.json hand spot the shot starts from).
 func _release_time(bu: BoardUnit) -> float:
 	var n: int = maxi(1, bu.frames.attack.size())
 	return _dur(0.3 * float(n - 1) / n + 0.05)
+
+
+## The same for a spell: its cast poses play over 0.4 s.
+func _cast_release_time(bu: BoardUnit) -> float:
+	var n: int = maxi(1, bu.frames.cast.size())
+	return _dur(0.4 * float(n - 1) / n + 0.04)
 
 
 ## Shoots a projectile of a look from one fighter to another; `then` runs when it lands.
@@ -1101,11 +1200,49 @@ func _anim_number(id: int, kind: StringName, amount: int) -> void:
 			if not used:
 				x = bu.position.x + dx
 				break
+	# Numbers over units standing close together must not cover each other either: nudge it
+	# sideways or up until it is clear of every number that is up now.
+	var spot: Vector2 = _clear_spot(ft, Vector2(x, y), limit)
+	x = spot.x
+	y = spot.y
 	# Rise only as far as the room under the top HUD allows.
 	ft.rise = clampf(y - h - limit, 0.0, ft.rise)
 	ft.position = Vector2(x, y)
 	fx_layer.add_child(ft)
 	bu.numbers.append(ft)
+
+
+## A spot near `want` where a new number is clear of all the numbers up now (other units' too),
+## staying under the top HUD: first `want`, then a little to the sides, then a row higher, then a
+## row lower. `want` when nothing is clear.
+func _clear_spot(ft: FloatText, want: Vector2, limit: float) -> Vector2:
+	var boxes: Array[Rect2] = []
+	for c: Node in fx_layer.get_children():
+		var n: FloatText = c as FloatText
+		if n != null and n != ft and not n.is_queued_for_deletion():
+			boxes.append(n.rect_now().grow(3.0))
+	if boxes.is_empty():
+		return want
+	var r0: Rect2 = ft.rect_at(want)
+	var dx: float = r0.size.x * 0.5 + 8.0
+	var dy: float = r0.size.y + 4.0
+	# Rows: here, higher up while there is room under the top HUD, then lower (over the body) when
+	# units near the top have no room above.
+	for row: int in [0, 1, 2, -1, -2]:
+		var yy: float = want.y - dy * row
+		if row > 0 and yy - r0.size.y < limit:
+			continue
+		for k: float in [0.0, 1.0, -1.0, 2.0, -2.0, 3.0, -3.0]:
+			var p := Vector2(want.x + dx * k, yy)
+			var r: Rect2 = ft.rect_at(p)
+			var free: bool = true
+			for b: Rect2 in boxes:
+				if b.intersects(r):
+					free = false
+					break
+			if free:
+				return p
+	return want
 
 
 func _merge_number(ft: FloatText, amount: int, now: float) -> void:
@@ -1165,9 +1302,9 @@ func _anim_cast(id: int, target: int) -> void:
 	var radius: float = (lk.area + 0.5) * hexes if lk.area > 0 else 55.0 * tg.depth
 	var land: Callable = func() -> void: _spell_land(fight, target, lk, radius)
 	if lk.shot != BoardFx.Shot.NONE and tg != bu:
-		_later(_release_time(bu), _shoot.bind(fight, id, target, lk, land))
+		_later(_cast_release_time(bu), _shoot.bind(fight, id, target, lk, land))
 	elif lk.slash and tg != bu:
-		_later(_release_time(bu), func() -> void:
+		_later(_cast_release_time(bu), func() -> void:
 			var t: BoardUnit = _fu(target)
 			if fight != _fight_no or t == null or not is_instance_valid(t):
 				return
@@ -1188,7 +1325,7 @@ func _anim_cast(id: int, target: int) -> void:
 		fx_layer.add_child(road)
 		_later(_dur(0.2), land)
 	elif lk.impact in [BoardFx.Impact.FIRE, BoardFx.Impact.ARCANE, BoardFx.Impact.SPARK, BoardFx.Impact.ICE] and tg.enemy != bu.enemy:
-		_later(_release_time(bu), land)
+		_later(_cast_release_time(bu), land)
 
 
 func _spell_land(fight: int, target: int, lk: BoardFx.Look, radius: float) -> void:

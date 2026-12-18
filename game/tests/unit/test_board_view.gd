@@ -338,7 +338,7 @@ func test_ranged_attacks_and_spells_look_different() -> void:
 	assert_eq(_attack(&"wren").shot, BoardFx.Shot.ARROW, "bow: arrow")
 	assert_eq(_attack(&"greta").shot, BoardFx.Shot.BOLT, "crossbow: bolt")
 	assert_eq(_attack(&"maren").shot, BoardFx.Shot.FIRE, "flame staff: fire")
-	assert_eq(_attack(&"kes").shot, BoardFx.Shot.FIRE, "Kes's flame staff: fire")
+	assert_eq(_attack(&"kes").shot, BoardFx.Shot.FIRE_ARROW, "Kes's bow: fire-tipped arrows")
 	assert_eq(_attack(&"elodie").shot, BoardFx.Shot.HOLY, "cleric: holy light")
 	assert_eq(_spell(&"kes").impact, BoardFx.Impact.FIRE, "Fire Arrow burns")
 	assert_eq(_spell(&"maren").area, 1, "Fireball hits an area")
@@ -475,3 +475,235 @@ func test_pad_cursor_reaches_enemy_previews_to_read_them() -> void:
 	bv._cursor_accept()
 	assert_signal_not_emitted(bv, "move_requested")
 	assert_eq(bv._held_key, "b%d" % hex, "still held")
+
+
+# ---------------------------------------------------------------- R1 wave 3: per-unit effects, enemy art, juice, reuse
+
+func test_each_unit_has_its_own_attack_effect() -> void:
+	for id: StringName in [&"wren", &"nell", &"lira", &"dario"]:
+		assert_eq(_attack(id).shot, BoardFx.Shot.ARROW, "%s shoots arrows" % id)
+	assert_eq(_attack(&"kes").shot, BoardFx.Shot.FIRE_ARROW, "Kes: arrows with a fire tip")
+	assert_eq(_attack(&"greta").shot, BoardFx.Shot.BOLT, "Greta: crossbow bolts")
+	for id: StringName in [&"maren", &"zara", &"tilly", &"celeste"]:
+		assert_eq(_attack(id).shot, BoardFx.Shot.FIRE, "%s throws fire" % id)
+	var astrid: BoardFx.Look = _attack(&"astrid")
+	assert_eq(astrid.shot, BoardFx.Shot.NONE, "Astrid is a melee knight")
+	assert_true(astrid.slash, "her ice sword cuts")
+	assert_eq(astrid.impact, BoardFx.Impact.ICE, "with frost")
+	for id: StringName in [&"elodie", &"agnes", &"celeste"]:
+		assert_eq(_spell(id).impact, BoardFx.Impact.HOLY, "%s heals with holy light" % id)
+	assert_eq(_spell(&"thalia").impact, BoardFx.Impact.NATURE, "Thalia heals with green light")
+	assert_eq(_attack(&"isolde").shot, BoardFx.Shot.NONE, "a plain melee unit just hits")
+	assert_false(_attack(&"isolde").slash)
+
+
+func _enemy(type_id: StringName, ranged: bool) -> UnitData:
+	var rc: RunContent = RunContent.default()
+	return rc.body(rc.enemy_type(type_id), ranged, 2)
+
+
+func test_enemy_bodies_shoot_what_they_hold() -> void:
+	var looks: Dictionary = {
+		&"raiders": BoardFx.Shot.ARROW, &"ambushers": BoardFx.Shot.ARROW,
+		&"brutes": BoardFx.Shot.ROCK, &"casters": BoardFx.Shot.FIRE,
+	}
+	for type_id: StringName in looks:
+		var d: UnitData = _enemy(type_id, true)
+		assert_eq(BoardFx.look_for_attack(d, UnitArt.frames_for(d, true), true).shot, looks[type_id], "%s ranged bodies" % type_id)
+	var thrower: UnitData = _enemy(&"brutes", true)
+	assert_eq(BoardFx.look_for_spell(thrower, UnitArt.frames_for(thrower, true), true).shot, BoardFx.Shot.ROCK, "the Hurler's spell throws a rock too")
+
+
+func test_enemy_types_use_their_own_painted_sets() -> void:
+	var want: Dictionary = {
+		[&"raiders", false]: &"raider", [&"raiders", true]: &"raider_archer",
+		[&"ambushers", false]: &"ambusher", [&"ambushers", true]: &"ambusher_archer",
+		[&"brutes", false]: &"brute", [&"brutes", true]: &"brute_thrower",
+		[&"casters", false]: &"caster_staff", [&"casters", true]: &"caster",
+	}
+	for k: Array in want:
+		var d: UnitData = _enemy(k[0], k[1])
+		assert_eq(d.art_id, want[k], "%s %s body art" % [k[0], "ranged" if k[1] else "melee"])
+		var painted: bool = FileAccess.file_exists("res://art/units/%s/frames.json" % want[k])
+		assert_eq(UnitArt.art_id(d, true), want[k] if painted else UnitArt.ENEMY_ID, "%s draws from its set, or the raider until it is painted" % want[k])
+	assert_eq(UnitArt.art_id(_enemy(&"ambushers", false), true), &"ambusher", "the ambusher set is painted")
+	assert_eq(UnitArt.art_id(_enemy(&"brutes", false), true), &"brute")
+	assert_eq(UnitArt.art_id(_enemy(&"casters", false), true), &"caster_staff")
+	var rc: RunContent = RunContent.default()
+	assert_eq(rc.body(rc.brannoc_army, false, 2).art_id, &"", "boss armies have no set of their own")
+	assert_eq(UnitArt.art_id(rc.body(rc.brannoc_army, false, 2), true), UnitArt.ENEMY_ID, "and draw as the raider")
+	for boss: UnitData in [rc.brannoc, rc.vex, rc.malgrave]:
+		var painted: bool = FileAccess.file_exists("res://art/units/%s/frames.json" % boss.id)
+		assert_eq(UnitArt.art_id(boss, true), boss.id if painted else UnitArt.ENEMY_ID, "%s uses its own set when painted" % boss.id)
+	assert_eq(UnitArt.art_id(rc.wolf, true), &"wolf", "the wild animals keep theirs")
+	assert_eq(UnitArt.art_id(FightKit.content().unit_by_id(&"maren"), true), UnitArt.ENEMY_ID, "a heroine as an enemy (sim tests) is a raider")
+
+
+func test_bosses_stand_about_one_and_a_half_times_bigger() -> void:
+	var rc: RunContent = RunContent.default()
+	var bu := BoardUnit.new()
+	add_child_autofree(bu)
+	bu.setup(null, rc.vex, 1, true)
+	assert_almost_eq(bu.size_factor(), 1.4, 0.001, "bosses 1.4x")
+	assert_eq(bu.scale, Vector2.ONE, "by the sprite, not the node (hand spots and bars follow)")
+	var plain := BoardUnit.new()
+	add_child_autofree(plain)
+	plain.setup(null, _enemy(&"raiders", false), 1, true)
+	assert_true(bu.head_y() < plain.head_y() * 1.3, "the boss's head is higher")
+
+
+func test_shots_leave_from_the_hand() -> void:
+	var c: ContentSet = FightKit.content()
+	var bu := BoardUnit.new()
+	add_child_autofree(bu)
+	bu.position = BoardGeometry.hex_center(Hex.index(Vector2i(3, 6)))
+	bu.setup(null, c.unit_by_id(&"wren"), 1, false)
+	var release: StringName = bu.frames.attack[bu.frames.attack.size() - 1]
+	bu.set_pose(release, 1.0)
+	var hand: Vector2 = bu.frames.get_hand(bu.facing, release)
+	assert_true(hand.x >= 0.0, "Wren's frames have a hand spot")
+	var foot: Vector2 = bu.frames.get_foot(bu.facing, release)
+	var want: Vector2 = (hand - foot) * bu.sprite.scale
+	assert_almost_eq(bu.hand_point().x, want.x, 1.0, "from the hand, not the middle")
+	assert_almost_eq(bu.hand_point().y, want.y, 1.0)
+	bu.face(-50.0)
+	assert_almost_eq(bu.hand_point().x, -want.x, 1.0, "mirrored when she faces left")
+
+
+func test_a_ranged_attack_shoots_from_the_hand_spot() -> void:
+	var bv: BoardView = _view()
+	var p: Array[UnitPlacement] = [FightKit.place(&"wren", 3, 6, 1)]
+	var e: Array[UnitPlacement] = [FightKit.place(&"tobin", 3, 2, 1)]
+	bv.play_fight(CombatSim.new(FightKit.setup(p, e, 3)))
+	var a: BoardUnit = bv._fu(0)
+	a.set_pose(a.frames.attack[a.frames.attack.size() - 1], 1.0)
+	bv._shoot(bv._fight_no, 0, 1, BoardFx.look_for_attack(a.data, a.frames, false), func() -> void: pass)
+	var pr: BoardFx.Projectile
+	for n: Node in bv.fx_layer.get_children():
+		if n is BoardFx.Projectile:
+			pr = n
+	assert_not_null(pr)
+	assert_eq(pr.shot, BoardFx.Shot.ARROW)
+	assert_true(pr.from.distance_to(a.position + a.hand_point()) < 0.5, "starts at the hand")
+	assert_true(pr.from.distance_to(a.position + a.chest()) > 2.0, "not at the chest")
+
+
+func test_melee_frost_cut_lands_on_the_target() -> void:
+	var bv: BoardView = _view()
+	var p: Array[UnitPlacement] = [FightKit.place(&"astrid", 3, 4, 1)]
+	var e: Array[UnitPlacement] = [FightKit.place(&"tobin", 3, 3, 1)]
+	bv.play_fight(CombatSim.new(FightKit.setup(p, e, 3)))
+	bv._melee_cut(bv._fight_no, 0, 1, BoardFx.look_for_attack(bv._fu(0).data, bv._fu(0).frames, false))
+	var kinds: Array[String] = []
+	for n: Node in bv.fx_layer.get_children():
+		if n is BoardFx.Slash:
+			kinds.append("slash")
+		elif n is BoardFx.Land and (n as BoardFx.Land).kind == BoardFx.Impact.ICE:
+			kinds.append("frost")
+	assert_has(kinds, "slash")
+	assert_has(kinds, "frost")
+
+
+func test_attacks_squash_and_stretch() -> void:
+	var bu := BoardUnit.new()
+	add_child_autofree(bu)
+	bu.setup(null, FightKit.content().unit_by_id(&"isolde"), 1, false)
+	bu.attack_juice(1.0, 0.4)
+	await wait_seconds(0.15)
+	assert_lt(bu.squash, -0.01, "squats on the wind up")
+	assert_ne(bu.body.rotation, 0.0, "and leans")
+	await wait_seconds(0.5)
+	assert_almost_eq(bu.squash, 0.0, 0.001, "then settles")
+	assert_almost_eq(bu.body.rotation, 0.0, 0.001)
+
+
+func test_winners_cheer() -> void:
+	var bv: BoardView = _view()
+	var sim := CombatSim.new(_short_setup(5))
+	bv.play_fight(sim)
+	bv.skip_fight()
+	assert_true(sim.result.won(), "the setup is a win")
+	assert_true(bv._cheered)
+	await wait_seconds(0.25)
+	var hopping: int = 0
+	for i: int in sim.units.size():
+		if sim.units[i].alive and sim.units[i].side == CombatUnit.Team.PLAYER:
+			if bv._fu(i).body.position.y < -1.0:
+				hopping += 1
+	assert_gt(hopping, 0, "the winners hop")
+
+
+func test_numbers_of_neighbours_near_the_top_do_not_overlap() -> void:
+	var bv: BoardView = _view()
+	var p: Array[UnitPlacement] = [FightKit.place(&"isolde", 3, 6, 1)]
+	var e: Array[UnitPlacement] = []
+	for col: int in [2, 3, 4]:
+		e.append(FightKit.place(&"tobin", col, 0, 1))
+	bv.play_fight(CombatSim.new(FightKit.setup(p, e, 3)))
+	for id: int in [1, 2, 3]:
+		bv._anim_damage(id, 1234)
+		bv._anim_number(id, &"heal", 345)
+	var rects: Array[Rect2] = []
+	for n: Node in bv.fx_layer.get_children():
+		if n is FloatText:
+			rects.append((n as FloatText).rect_now())
+	assert_eq(rects.size(), 6)
+	for i: int in rects.size():
+		for j: int in range(i + 1, rects.size()):
+			assert_false(rects[i].intersects(rects[j]), "numbers %d and %d don't overlap" % [i, j])
+
+
+func test_prep_keeps_the_same_board_units() -> void:
+	var c: ContentSet = FightKit.content()
+	var a := OwnedUnit.new(c.unit_by_id(&"isolde"), 1, 1)
+	var b := OwnedUnit.new(c.unit_by_id(&"maren"), 1, 2)
+	var hex: int = Hex.index(Vector2i(3, 6))
+	var bench: Array = _bench9()
+	bench[2] = b
+	var ghosts: Array[UnitPlacement] = BoardDemo.sample_enemies(c)
+	var bv: BoardView = _owned_prep({hex: a}, bench, ghosts)
+	var bu_a: BoardUnit = bv._prep_units["b%d" % hex]
+	var bu_b: BoardUnit = bv._prep_units["s2"]
+	var g_key: String = "g%d" % ghosts[0].hex
+	var bu_g: BoardUnit = bv._prep_units[g_key]
+	# Same again: nothing is made anew.
+	bv.show_prep({hex: a}, bench, ghosts)
+	assert_eq(bv._prep_units["b%d" % hex], bu_a, "the board unit is kept")
+	assert_eq(bv._prep_units["s2"], bu_b, "the bench unit is kept")
+	assert_eq(bv._prep_units[g_key], bu_g, "the enemy preview is kept")
+	# Maren moves from the bench to the board: the same figure, now full size.
+	var bench2: Array = _bench9()
+	var hex2: int = Hex.index(Vector2i(4, 6))
+	bv.show_prep({hex: a, hex2: b}, bench2, ghosts)
+	assert_eq(bv._prep_units["b%d" % hex2], bu_b, "moved, not made again")
+	assert_false(bu_b.on_bench)
+	assert_eq(bu_b.position, BoardGeometry.hex_center(hex2))
+	# Isolde is sold: her figure goes.
+	bv.show_prep({hex2: b}, bench2, ghosts)
+	assert_false(is_instance_valid(bu_a) and bu_a.is_inside_tree(), "a sold unit's figure is gone")
+	assert_eq(bv.units_layer.get_child_count(), 1 + ghosts.size())
+
+
+func test_a_ten_slot_bench_fits_the_wall() -> void:
+	var c: ContentSet = FightKit.content()
+	var bench: Array = []
+	bench.resize(10)
+	bench[9] = OwnedUnit.new(c.unit_by_id(&"isolde"), 1, 1)
+	bench[0] = OwnedUnit.new(c.unit_by_id(&"maren"), 1, 2)
+	var bv: BoardView = _owned_prep({}, bench)
+	assert_eq(BoardGeometry.bench_slots, 10)
+	assert_true(bv._prep_units.has("s9"), "the tenth slot shows its unit")
+	assert_almost_eq(BoardGeometry.bench_center(9).x, BoardGeometry.BENCH_X1, 0.5, "the last slot ends where a 9-slot bench ends")
+	assert_almost_eq(BoardGeometry.bench_center(0).x, BoardGeometry.BENCH_X0, 0.5)
+	for s: int in 10:
+		assert_eq(bv.screen_to_bench(bv.bench_to_screen(s)), s, "slot %d round trip" % s)
+	var bu: BoardUnit = bv._prep_units["s9"]
+	assert_lt(bu.size_factor(), BoardUnit.BENCH_SCALE, "figures a bit smaller on the longer bench")
+	var a: BoardUnit = bv._prep_units["s0"]
+	var w: float = 34.0 * bu.depth * bu.size_factor() * 2.0
+	assert_lt(w, BoardGeometry.bench_step(), "the figures still fit between slots")
+	assert_true(a.position.x < bu.position.x)
+	# Back to nine.
+	bv.show_prep({}, _bench9(), [] as Array[UnitPlacement])
+	assert_eq(BoardGeometry.bench_slots, 9)
+	assert_almost_eq(BoardGeometry.bench_step(), BoardGeometry.BENCH_STEP, 0.001)

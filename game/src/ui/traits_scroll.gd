@@ -6,7 +6,7 @@
 ## line at the bottom says how to read it.
 ## A caption under the title says what the step numbers mean. On a pad, View (or T) puts the cursor on
 ## the scroll: up and down (or the right stick, any time) pick a row and unfold its text; B or View again
-## goes back.
+## goes back. Up from the top row moves on to the night banner's fight pips (NightBanner.pad_focus).
 class_name TraitsScroll
 extends Control
 
@@ -16,6 +16,8 @@ const SHELF_ROOM: float = 240.0
 const INSET := Vector4(10, 14, 10, 14)
 const PAD := Vector4(16, 26, 14, 24)
 const ROW_GAP: int = 6
+## Gap between the title, the caption, the rows and the read-all line (the column's separation).
+const V_SEP: int = 4
 const TITLE_SIZE: int = 28
 const BADGE_W: float = 42.0
 
@@ -48,7 +50,7 @@ func _ready() -> void:
 	_box.clip_contents = true
 	add_child(_box)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
+	v.add_theme_constant_override("separation", V_SEP)
 	_box.add_child(v)
 	v.add_child(Period.title_label("Traits", TITLE_SIZE, Period.RED_TEXT))
 	_caption = Period.label(CAPTION_TEXT, Period.CAPTION, Period.INK2, Period.ITALIC_FONT)
@@ -68,6 +70,9 @@ func _ready() -> void:
 	focus_exited.connect(func() -> void:
 		_sel = -1
 		_render())
+	focus_entered.connect(func() -> void:
+		if _sel < 0 and not _list.is_empty():
+			move_selection(1))
 	var rods := _Rods.new()
 	rods.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	rods.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -114,7 +119,8 @@ func _render() -> void:
 		size.y = _base_h
 		return
 	# Which rows get their text: the picked row first, then on traits from the top, while it still fits.
-	var room: float = _max_h() - INSET.y - INSET.w - PAD.y - PAD.w - _title_h() - _caption_h()
+	# Two column gaps (title, caption, rows); the read-all line brings a third with it (more_h).
+	var room: float = _max_h() - INSET.y - INSET.w - PAD.y - PAD.w - _title_h() - _caption_h() - 2.0 * V_SEP
 	var need: float = 0.0
 	for e: Dictionary in _list:
 		need += _line_h(e["trait"], int(e["count"])) + ROW_GAP
@@ -129,7 +135,7 @@ func _render() -> void:
 			order.append(i)
 	var folded: bool = false
 	_more.text = MORE_TEXT % ("View" if ButtonPrompt.pad_last else "T")
-	var more_h: float = Period.BOLD_FONT.get_multiline_string_size(_more.text, HORIZONTAL_ALIGNMENT_LEFT, _inner_w(), Period.CAPTION).y + 6.0
+	var more_h: float = Period.BOLD_FONT.get_multiline_string_size(_more.text, HORIZONTAL_ALIGNMENT_LEFT, _inner_w(), Period.CAPTION).y + 6.0 + V_SEP
 	var all_text: float = 0.0
 	for i: int in order:
 		all_text += _text_h((_list[i]["trait"] as TraitData).text)
@@ -148,7 +154,7 @@ func _render() -> void:
 	for i: int in _list.size():
 		var e: Dictionary = _list[i]
 		_rows.add_child(_row(e["trait"], int(e["count"]), int(e["tier"]), full[i], i == _sel))
-	size.y = clampf(need + INSET.y + INSET.w + PAD.y + PAD.w + _title_h() + _caption_h() + 8.0, _base_h, _max_h())
+	size.y = clampf(need + INSET.y + INSET.w + PAD.y + PAD.w + _title_h() + _caption_h() + 2.0 * V_SEP + 8.0, _base_h, _max_h())
 
 
 ## Picks the next / previous row (pad, keys or the right stick) and unfolds its text.
@@ -174,6 +180,19 @@ func toggle_focus() -> void:
 		move_selection(1)
 
 
+## Pad: hands the cursor to the night banner's pips above (each fight's wave in short, R1-PREP-T19).
+## They give it back here. False when there is no banner with tips.
+func _pips_up() -> bool:
+	var up: Control = get_node_or_null(focus_neighbor_top) as Control if not focus_neighbor_top.is_empty() else null
+	if up == null and get_parent() != null:
+		for c: Node in get_parent().get_children():
+			if c is NightBanner:
+				up = c
+				break
+	var banner: NightBanner = up as NightBanner
+	return banner != null and banner.pad_focus(self)
+
+
 func _leave() -> void:
 	var back: Control = _back_to
 	_back_to = null
@@ -186,6 +205,8 @@ func _leave() -> void:
 func _gui_input(e: InputEvent) -> void:
 	if e.is_action_pressed("ui_down", true):
 		move_selection(1)
+	elif e.is_action_pressed("ui_up", true) and _sel <= 0 and not e.is_echo() and _pips_up():
+		pass   # up from the top row: the night banner's fight pips, to read each wave
 	elif e.is_action_pressed("ui_up", true):
 		move_selection(-1)
 	elif e.is_action_pressed("ui_cancel") and not e.is_action_pressed("pause"):

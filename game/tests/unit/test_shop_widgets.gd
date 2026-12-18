@@ -311,3 +311,107 @@ func test_male_units_say_him() -> void:
 	for id: StringName in [&"roland", &"tobin", &"dario"]:
 		assert_eq(Game.content.unit_by_id(id).object_pronoun(), "him", String(id))
 	assert_eq(Game.content.unit_by_id(&"kes").object_pronoun(), "her")
+
+
+# ---------------------------------------------------------------- r3board: traits scroll bottom line
+
+func test_traits_scroll_read_all_line_is_not_cut_off() -> void:
+	# The night 4 board of the review (11_night4_f1_prep): three traits on, three off, the Deck's height.
+	var c: ContentSet = Game.content
+	var counts: Dictionary = {&"cleric": 4, &"royal_guard": 4, &"knight": 2, &"archer": 1, &"elven": 1, &"mage": 1}
+	for h: float in [1000.0, 900.0]:
+		var list: Array[Dictionary] = []
+		for id: StringName in counts:
+			var t: TraitData = c.trait_by_id(id)
+			list.append({"trait": t, "count": counts[id], "tier": t.tier_for(counts[id])})
+		var host := Control.new()
+		host.size = Vector2(1600, h)
+		add_child_autofree(host)
+		var scroll := TraitsScroll.new()
+		scroll.position = Vector2(26, 140)
+		scroll.size = Vector2(300, 440)
+		host.add_child(scroll)
+		scroll.set_traits(list)
+		await wait_process_frames(3)
+		var more: Label = scroll.get("_more")
+		var bottom: float = scroll.get_global_rect().end.y - 26.0   # the bottom rod
+		var rows: VBoxContainer = scroll.get("_rows")
+		for r: Node in rows.get_children():
+			assert_lt((r as Control).get_global_rect().end.y, bottom + 0.5, "row ends above the bottom rod (%d high)" % h)
+		if more.visible:
+			assert_lt(more.get_global_rect().end.y, bottom + 0.5, "the read-all line ends above the bottom rod (%d high)" % h)
+		host.queue_free()
+
+
+# ---------------------------------------------------------------- r3board: top bar chips and pips
+
+func test_chips_shrink_to_stay_clear_of_the_seal() -> void:
+	var host := Control.new()
+	host.size = Vector2(1600, 1000)
+	add_child_autofree(host)
+	var row := HBoxContainer.new()
+	row.position = Vector2(900, 4)
+	host.add_child(row)
+	for n: String in ["Ambushers", "Siege ladders", "Holy night"]:
+		var c := RoundChip.new()
+		c.caption = n
+		c.radius = 26.0
+		row.add_child(c)
+	var wide: float = row.get_combined_minimum_size().x
+	var limit: float = 900.0 + wide - 40.0
+	RoundChip.keep_left_of(row, func() -> float: return limit)
+	await wait_process_frames(3)
+	var chip: RoundChip = row.get_child(1)
+	assert_true(chip.compact, "chips go compact when the row reaches the seal")
+	assert_eq(chip.caption_lines(), PackedStringArray(["Siege", "ladders"]), "two words on two lines")
+	assert_lt(row.global_position.x + row.get_combined_minimum_size().x, limit + 0.5, "and the row ends left of it")
+	# A short row stays as it is.
+	var row2 := HBoxContainer.new()
+	row2.position = Vector2(100, 4)
+	host.add_child(row2)
+	var c2 := RoundChip.new()
+	c2.caption = "Rain"
+	row2.add_child(c2)
+	RoundChip.keep_left_of(row2, func() -> float: return 1300.0)
+	await wait_process_frames(2)
+	assert_false(c2.compact)
+
+
+func test_pad_reads_the_fight_pips_from_the_traits_scroll() -> void:
+	var host := Control.new()
+	host.size = Vector2(1600, 900)
+	add_child_autofree(host)
+	var banner := NightBanner.new()
+	banner.pips = [NightBanner.Pip.DONE, NightBanner.Pip.NOW, NightBanner.Pip.FUTURE, NightBanner.Pip.ELITE] as Array[NightBanner.Pip]
+	banner.pip_tips = PackedStringArray(["Fight 1 (done): 4 enemies.", "Fight 2: 5 enemies.", "Fight 3: 5 enemies.", "Fight 4: 6 enemies, 1 elite."])
+	host.add_child(banner)
+	assert_eq(banner.focus_mode, Control.FOCUS_NONE, "the banner takes no clicks or keys by itself")
+	var scroll := TraitsScroll.new()
+	scroll.position = Vector2(26, 140)
+	scroll.size = Vector2(300, 440)
+	host.add_child(scroll)
+	var t: TraitData = Game.content.traits[0]
+	scroll.set_traits([{"trait": t, "count": t.tiers[0], "tier": 0}] as Array[Dictionary])
+	scroll.toggle_focus()
+	assert_eq(scroll.selected(), 0)
+	var up := InputEventAction.new()
+	up.action = &"ui_up"
+	up.pressed = true
+	scroll._gui_input(up)
+	assert_true(banner.has_focus(), "up from the top row goes to the fight pips")
+	assert_eq(banner.pad_pip(), 1, "on this fight's pip")
+	var right := InputEventAction.new()
+	right.action = &"ui_right"
+	right.pressed = true
+	banner._gui_input(right)
+	banner._gui_input(right)
+	banner._gui_input(right)
+	assert_eq(banner.pad_pip(), 3, "right moves on, and stops at the elite")
+	var down := InputEventAction.new()
+	down.action = &"ui_down"
+	down.pressed = true
+	banner._gui_input(down)
+	assert_true(scroll.has_focus(), "down gives the cursor back to the scroll")
+	assert_eq(banner.pad_pip(), -1)
+	assert_eq(banner.focus_mode, Control.FOCUS_NONE)
+	assert_eq(scroll.selected(), 0, "on its top row")
