@@ -1,9 +1,4 @@
-# Godot
-.godot/
-*.translation
-builds/
-
-# Local machine settings for the pipelines (copy of pipeline.toml with your own paths)
+# Local machine settings (copy of pipeline.toml with your own paths)
 pipeline.local.toml
 
 # Python
@@ -11,22 +6,6 @@ __pycache__/
 *.pyc
 .venv/
 
-# Blender backups and build intermediates
-*.blend1
-tools/blender/build/out/
-
 # Voice: raw takes (re-filter without re-baking) and private line files (content pack)
 tools/voice/raw/
 tools/voice/*_private.csv
-
-# Private prompts for the separate adult content pack: kept on the dev PC only
-prompts_private/
-
-# Textures Godot pulls out of the unit .glb files on import (made again on every import)
-art/units3d/**/*_Image_*.jpg
-art/units3d/**/*_Image_*.jpg.import
-art/units3d/**/*_Image_*.png
-art/units3d/**/*_Image_*.png.import
-
-# Review shots and pages (tools/review)
-review_out/

@@ -1,8 +1,0 @@
-id,name,kind,blurb
-raiders,Raiders,enemy_type,Fast riders. They strike early and hit hard. Beat them before they swarm you.
-engineers,Engineers,enemy_type,"Armored siege crews. Slow, tough and hard to burn down."
-ambushers,Ambushers,enemy_type,They jump over your front line and go for your ranged units first.
-shieldwall,Shieldwall,enemy_type,Heavy shields that shrug off magic. No special target: they hit whoever is near.
-brannoc_the_ram,Brannoc the Ram,boss,A huge siege knight with a ram-headed hammer. Malgrave's champion. Hits like a wall falling.
-vex_the_night_hunter,Vex the Night Hunter,boss,"A fast, sneering archer and Malgrave's champion. She hunts officers."
-lord_malgrave,Lord Malgrave,boss,"The warlord himself, in black armor on a grey horse. Cold, patient, sure he has won."

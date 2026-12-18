@@ -1,59 +1,19 @@
-# Every voiced line key the game asks for (GDD v1.9 §7 "Lines" and "Voice"). check.py fails when a speaker lacks one,
-# which is the same rule as the GDD data check "every shipped romance option has 24 voiced lines".
-# scaffold.py adds missing rows (empty text) to lines.csv from this file, so writing starts from the full list.
+# The list of voiced line keys the game asks for. EMPTY on purpose since the fresh start (18 Dec 2026):
+# the old list (and the old lines in lines.csv) belong to the archived game, branch archive/main-2026-12-18.
+# When the new game has voiced lines, put each speaker in a group and list the line keys:
 #
-# Per romance option: 24 voiced lines (GDD cap 24, each max 12 words):
-#   dawn 9 (3 per set), reacting dawn 4, run end 6 (3 win lines by castle state, 3 loss lines by night),
-#   heart reached 5.
-# Sets by heart level: a = hearts 0-1, b = hearts 2-3, c = hearts 4-5. A line doesn't repeat until every line
-# of that kind in her set has played. Reacting dawn and run-end lines are neutral in tone (they fit every heart).
-# Text-only partner lines (end of night, Hang Out, "we lost a fight", ask and advice lines) live in
-# writing/partner_lines.csv, writing/asks.csv and writing/advice.csv, not here.
+# [companion]
+# speakers = ["KNIGHT_COMMANDER"]          # names must match voices.json
+# keys = ["dawn_1", "dawn_2"]
+# [companion.context]
+# dawn = "Plays at dawn before the day shop."   # context by key prefix, shown to the writer and the TTS
+#
+# scaffold.py then adds an empty row to lines.csv for every missing key.
 
 [companion]
-speakers = [
-  "KNIGHT_COMMANDER", "COURT_MAGE", "MERC_CAPTAIN", "ROYAL_PHYSICIAN",
-  "FLAME_SPELLBLADE", "GATE_WARDEN", "WILDFIRE_SCOUT", "WINTER_DUCHESS",
-]
-keys = [
-  "dawn_a_1", "dawn_a_2", "dawn_a_3", "dawn_b_1", "dawn_b_2", "dawn_b_3", "dawn_c_1", "dawn_c_2", "dawn_c_3",
-  "dawn_breached", "dawn_ask_done", "dawn_heavy_loss", "dawn_clean",
-  "run_won_strong", "run_won_damaged", "run_won_breached", "run_lost_early", "run_lost_n3", "run_lost_n4",
-  "heart_1", "heart_2", "heart_3", "heart_4", "heart_5",
-]
-
-[companion.context]
-dawn_a = "Dawn line, hearts 0-1. Plays at dawn before the day shop."
-dawn_b = "Dawn line, hearts 2-3. Plays at dawn before the day shop."
-dawn_c = "Dawn line, hearts 4-5. Plays at dawn before the day shop."
-dawn_breached = "Dawn, instead of a dawn line: the castle is Breached. Neutral tone, any heart."
-dawn_ask_done = "Dawn, instead of a dawn line: you did her ask last night. Neutral tone, any heart."
-dawn_heavy_loss = "Dawn, instead of a dawn line: last night cost 10+ castle health. Neutral tone, any heart."
-dawn_clean = "Dawn, instead of a dawn line: last night had 0 lost fights. Neutral tone, any heart."
-run_won_strong = "Run end, won with the castle Strong. Neutral tone, any heart."
-run_won_damaged = "Run end, won with the castle Damaged. Neutral tone, any heart."
-run_won_breached = "Run end, won with the castle Breached. Neutral tone, any heart."
-run_lost_early = "Run end, the castle fell on night 1 or 2. Neutral tone, any heart."
-run_lost_n3 = "Run end, the castle fell on night 3. Neutral tone, any heart."
-run_lost_n4 = "Run end, the castle fell on night 4. Neutral tone, any heart."
-heart_1 = "Heart 1 reached banner (night end or hub). Her heart scene plays at the next dawn."
-heart_2 = "Heart 2 reached banner (night end or hub). Her heart scene plays at the next dawn."
-heart_3 = "Heart 3 reached banner (night end or hub). Her heart scene plays at the next dawn."
-heart_4 = "Heart 4 reached banner (night end or hub). Her heart scene plays at the next dawn."
-heart_5 = "Heart 5 reached banner (night end or hub). Her heart scene plays at the next dawn."
+speakers = []
+keys = []
 
 [enemy_leader]
-# 3 voiced boss lines in 1.0. The 8 heart3_* taunts come after launch (GDD §7); they stay written so the ledger
-# keeps their slots (voice ledger cap: Lord Malgrave 11).
-speakers = ["ENEMY_LEADER"]
-keys = [
-  "boss_ram", "boss_hunter", "boss_final",
-  "heart3_KNIGHT_COMMANDER", "heart3_COURT_MAGE", "heart3_MERC_CAPTAIN", "heart3_ROYAL_PHYSICIAN",
-  "heart3_FLAME_SPELLBLADE", "heart3_GATE_WARDEN", "heart3_WILDFIRE_SCOUT", "heart3_WINTER_DUCHESS",
-]
-
-[enemy_leader.context]
-boss_ram = "Before the night 2 boss when it is Brannoc the Ram."
-boss_hunter = "Before the night 2 boss when it is Vex the Night Hunter."
-boss_final = "Before the night 4 boss: Lord Malgrave rides out himself."
-heart3 = "After launch. Before the next boss after her Heart 3: he taunts the castle about her."
+speakers = []
+keys = []
