@@ -43,6 +43,8 @@ static func _loss_line(ns: NightState, r: FightResult) -> String:
 				return "Their Brutes were too tough to bring down."
 			&"raiders":
 				return "Their Raiders hit hard and fast at the start."
+			&"wild_animals":
+				return "The animals were on you fast. Put your toughest units in front."
 	if r.top_enemy_name != "" and r.top_enemy_pm > 0:
 		return "Their %s did %d%% of their damage." % [r.top_enemy_name, (r.top_enemy_pm + 5) / 10]
 	return "They were too strong this time."

@@ -140,7 +140,7 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 	# Stars first, then all % bonuses in one multiply per stat.
 	health = FixedMath.apply_pm(health, cfg.star_health_pm[s])
 	atk = FixedMath.apply_pm(atk, cfg.star_attack_pm[s])
-	var health_bonus: int = p.bonus(Stat.Kind.HEALTH)
+	var health_bonus: int = p.bonus(Stat.Kind.HEALTH) + d.health_pm - 1000
 	var as_bonus: int = p.bonus(Stat.Kind.ATTACK_SPEED)
 	var atk_bonus: int = p.bonus(Stat.Kind.ATTACK)
 	var armor_pm: int = p.bonus(Stat.Kind.ARMOR)

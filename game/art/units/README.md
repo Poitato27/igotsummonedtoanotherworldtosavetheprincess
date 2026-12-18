@@ -24,3 +24,7 @@ Until a unit has its painted set, its folder holds stand-in frames from `tools/b
 `idle.png`, `strike.png`, `cast.png`, `hurt.png` on a 320x320 canvas, feet at (160, 296), figure 200 px tall
 (recolored Isolde or Maren; `raider/` for every enemy). The board (`src/board/unit_art.gd`) reads `frames.json`
 when a folder has one and falls back to the stand-ins otherwise.
+
+`wolf/`, `boar/` and `bear/` (night 0's wild animals) hold stand-in sets in the painted-set layout (`frames.json`,
+`front_<pose>.png`, 512x640, feet at (256, 431)), drawn by `tools/build/stand_in_animals.py`. Replace them with
+painted sets when those are made; the other enemies still use `raider/`.

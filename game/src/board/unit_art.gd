@@ -3,7 +3,7 @@
 ##   figure height and an anim map (idle, attack in order, hurt).
 ## - Stand-ins (tools/build/stand_in_units.py): idle/strike/cast/hurt.png on a 320x320 canvas,
 ##   feet at STAND_IN_FOOT, figure STAND_IN_FIG_H tall.
-## Enemies all use the raider until their own frames are in.
+## Enemies use the raider until their own frames are in (the wild animals have stand-in sets).
 class_name UnitArt
 extends RefCounted
 
@@ -42,6 +42,9 @@ static func frames_for(data: UnitData, enemy: bool) -> UnitFrames:
 	var id: StringName = ENEMY_ID
 	if not enemy and data != null and not data.is_enemy:
 		id = data.id
+	elif data != null and data.is_enemy and _has_own_frames(data.id):
+		# Enemies with their own frames (the wild animals); the rest use the raider.
+		id = data.id
 	if _cache.has(id):
 		return _cache[id]
 	var f: UnitFrames = _load_json(id)
@@ -51,6 +54,10 @@ static func frames_for(data: UnitData, enemy: bool) -> UnitFrames:
 		f = frames_for(null, true) if enemy or id == &"isolde" else _isolde()
 	_cache[id] = f
 	return f
+
+
+static func _has_own_frames(id: StringName) -> bool:
+	return FileAccess.file_exists("res://art/units/%s/frames.json" % id)
 
 
 static func _isolde() -> UnitFrames:

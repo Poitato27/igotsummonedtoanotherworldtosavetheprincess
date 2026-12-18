@@ -15,6 +15,11 @@ extends Resource
 @export var vex_army: EnemyTypeData
 @export var malgrave_army: EnemyTypeData
 @export var modifiers: Array[NightModifierData] = []
+## Night 0 (GDD section 4, "Night 0: the first night"): wild animals instead of Malgrave's army.
+@export var wild_animals: EnemyTypeData
+@export var wolf: UnitData
+@export var boar: UnitData
+@export var bear: UnitData
 
 const PATH: String = "res://data/run/run_content.tres"
 
@@ -61,3 +66,14 @@ func body(et: EnemyTypeData, ranged: bool, cost: int, elite: bool = false) -> Un
 		u.threat = 2
 	_named[key] = u
 	return u
+
+
+## An elite copy of one body (threat 2, the "!" mark), cached.
+func elite_of(u: UnitData) -> UnitData:
+	var key: String = "elite:%s" % u.id
+	if _named.has(key):
+		return _named[key]
+	var e: UnitData = u.duplicate(false)
+	e.threat = 2
+	_named[key] = e
+	return e

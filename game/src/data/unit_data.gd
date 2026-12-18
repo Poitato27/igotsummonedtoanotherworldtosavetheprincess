@@ -24,6 +24,8 @@ enum Role { MELEE, KNIGHT, ARCHER, MAGE, ROGUE, CLERIC }
 @export var threat: int = 1
 ## Ticks per hex step. 0 = use FightConfig.move_ticks.
 @export var move_ticks: int = 0
+## Health per mille on top of the cost tables (the Boar: 1250 = +25%). 1000 = no change.
+@export var health_pm: int = 1000
 ## Stand-in color until the art is in.
 @export var color: Color = Color.WHITE
 

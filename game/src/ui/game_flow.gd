@@ -42,10 +42,11 @@ func has_run() -> bool:
 func new_run(advisor: StringName, difficulty: int = RunState.NORMAL) -> void:
 	run = RunState.new(content, int(Time.get_unix_time_from_system()), advisor, difficulty)
 	run.use_castle(Castle.levels(profile), profile.castle_level)
-	night = null
 	fights_won = 0
+	# A run opens in a fight: night 0, the first night, before the first day (GDD section 4).
+	night = run.start_night()
 	watch_run()
-	goto(DAY)
+	goto(NIGHT)
 
 
 func start_night() -> void:
@@ -78,6 +79,9 @@ func continue_run() -> void:
 	if run == null:
 		return
 	_drop_done_night()
+	if night == null and run.night == 0 and not run.is_over():
+		night = run.start_night()
+		watch_run()
 	if run.boon_pending:
 		goto(BOON)
 	elif night != null:
@@ -93,6 +97,8 @@ func continue_line() -> String:
 	_drop_done_night()
 	if run.boon_pending:
 		return "Night 5 · boon"
+	if run.night == 0:
+		return "First night · fight %d of %d" % [mini(night.fight, night.fights()) if night != null else 1, RunState.FIRST_NIGHT_FIGHTS]
 	if night != null:
 		return "Night %d · fight %d" % [run.night, mini(night.fight, 5)]
 	return "Night %d · day" % run.night
