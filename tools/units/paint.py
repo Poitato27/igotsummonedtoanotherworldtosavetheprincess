@@ -140,11 +140,15 @@ HE = {"her back": "his back", "her head": "his head", "her hair": "his hair", "h
       "she shows": "he shows", "The woman": "The man", "the woman": "the man"}
 
 
+IT = {"her back": "its back", "her head": "its head", "her hair": "its fur", "her clothes": "its body",
+      "her hand": "its mouth", "Her face": "Its face", "she looks": "it looks", "she faces": "it faces",
+      "she shows": "it shows", "The woman": "The animal", "the woman": "the animal"}
+
+
 def pronoun(text: str) -> str:
-    """Unit files with "pronoun": "he" (most enemies) get he/his in every prompt."""
-    if PRONOUN != "he":
-        return text
-    for a, b in HE.items():
+    """Unit files with "pronoun": "he" (most enemies) or "it" (animals) get he/his or it/its in every prompt."""
+    swap = HE if PRONOUN == "he" else IT if PRONOUN == "it" else {}
+    for a, b in swap.items():
         text = text.replace(a, b)
     return text
 

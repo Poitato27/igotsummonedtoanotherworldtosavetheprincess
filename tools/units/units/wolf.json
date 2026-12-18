@@ -1,0 +1,70 @@
+{
+ "_about": "Wild wolf (night 0, melee). Four legs: posed by tilting the whole body (tools/units/beast.py).",
+ "look": "a big grey wild wolf with thick shaggy grey and white fur, yellow eyes and bared teeth, snarling",
+ "back_look": "the back of a big grey wolf: shaggy grey fur on its back, raised hackles and a bushy tail",
+ "apose_look": "A big grey wild wolf with thick shaggy grey and white fur, standing on all four legs, seen exactly from the SIDE (profile), whole body from nose to tail",
+ "colors": {
+  "fur": [
+   0.5,
+   0.5,
+   0.52
+  ]
+ },
+ "props": {},
+ "pronoun": "it",
+ "enemy": true,
+ "beast": true,
+ "spell_hand": "head",
+ "poses": {
+  "idle": {},
+  "windup": {
+   "Hips": [
+    [
+     "X",
+     -12
+    ]
+   ]
+  },
+  "swing": {
+   "Hips": [
+    [
+     "X",
+     3
+    ]
+   ]
+  },
+  "strike": {
+   "Hips": [
+    [
+     "X",
+     14
+    ]
+   ]
+  },
+  "hurt": {
+   "Hips": [
+    [
+     "X",
+     -8
+    ],
+    [
+     "Y",
+     10
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.0,
+ "fit": {
+  "height_m": 1.0
+ }
+}
