@@ -282,14 +282,18 @@ def build_props(arm, unit: dict) -> list[bpy.types.Object]:
                 add(f"bow{i}", beam(pts[i], pts[i + 1], 0.035, 0.035), bone, "bow", "prop")
             add("string", beam(pts[0], pts[-1], 0.008, 0.008), bone, "trim", "prop")
         elif prop == "crossbow":
-            # stock along the hand's direction (points where the forearm points), bow across its front end
+            # compact crossbow: short stock along the hand's direction, a curved steel bow across its front end
+            # (tips swept back), the drawn string as a V back to the nut. Kept small: a long stock reads as a pickaxe.
             d = (t - h).normalized()
-            add("stock", beam(t - d * 0.12, t + d * 0.62, 0.06, 0.07), bone, "bow", "prop")
-            f = t + d * 0.55
             across = V(1, 0, 0)
-            add("prod_l", beam(f, f + across * 0.32 - d * 0.08, 0.035, 0.035), bone, "trim", "prop")
-            add("prod_r", beam(f, f - across * 0.32 - d * 0.08, 0.035, 0.035), bone, "trim", "prop")
-            add("xstring", beam(f + across * 0.32 - d * 0.08, f - across * 0.32 - d * 0.08, 0.008, 0.008), bone, "leather", "prop")
+            add("stock", beam(t - d * 0.08, t + d * 0.42, 0.055, 0.06), bone, "bow", "prop")
+            f = t + d * 0.38
+            pts = [f + across * (0.27 * k) - d * (0.09 * k * k) for k in (-1, -0.5, 0, 0.5, 1)]
+            for i in range(len(pts) - 1):
+                add(f"prod{i}", beam(pts[i], pts[i + 1], 0.03, 0.03), bone, "blade", "prop")
+            nut = t + d * 0.14
+            add("xstring_l", beam(pts[0], nut, 0.008, 0.008), bone, "leather", "prop")
+            add("xstring_r", beam(pts[-1], nut, 0.008, 0.008), bone, "leather", "prop")
         elif prop == "torch_staff":
             # long wooden staff held near its middle, a burning head on top
             add("staff", cone(0.024, 0.02, c + V(0, 0, -0.7), c + V(0, 0, 0.75)), bone, "bow", "prop")
