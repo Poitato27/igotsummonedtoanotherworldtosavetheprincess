@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "a lean grown man cutthroat with a black scarf over his mouth and nose and a dark hood, wearing tight dark grey leather armour, black belts with knives, dark trousers and soft boots, holding two long daggers",
+ "back_look": "the back of a dark hood, tight dark grey leather armour with black belts",
+ "pronoun": "he",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    355,
+    314
+   ],
+   "hand_r": [
+    187,
+    380
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_windup": {
+   "head": [
+    238,
+    199
+   ],
+   "hand_l": [
+    297,
+    103
+   ],
+   "hand_r": [
+    175,
+    165
+   ],
+   "foot_l": [
+    294,
+    430
+   ],
+   "foot_r": [
+    213,
+    398
+   ]
+  },
+  "front_swing": {
+   "head": [
+    258,
+    212
+   ],
+   "hand_l": [
+    376,
+    196
+   ],
+   "hand_r": [
+    317,
+    236
+   ],
+   "foot_l": [
+    298,
+    432
+   ],
+   "foot_r": [
+    207,
+    389
+   ]
+  },
+  "front_strike": {
+   "head": [
+    282,
+    225
+   ],
+   "hand_l": [
+    389,
+    311
+   ],
+   "hand_r": [
+    386,
+    305
+   ],
+   "foot_l": [
+    302,
+    432
+   ],
+   "foot_r": [
+    201,
+    380
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    391,
+    228
+   ],
+   "hand_r": [
+    186,
+    379
+   ],
+   "foot_l": [
+    291,
+    427
+   ],
+   "foot_r": [
+    220,
+    407
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    192,
+    269
+   ],
+   "hand_r": [
+    349,
+    349
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_windup": {
+   "head": [
+    250,
+    230
+   ],
+   "hand_l": [
+    142,
+    197
+   ],
+   "hand_r": [
+    287,
+    229
+   ],
+   "foot_l": [
+    252,
+    387
+   ],
+   "foot_r": [
+    257,
+    452
+   ]
+  },
+  "back_swing": {
+   "head": [
+    257,
+    208
+   ],
+   "hand_l": [
+    196,
+    118
+   ],
+   "hand_r": [
+    289,
+    115
+   ],
+   "foot_l": [
+    255,
+    379
+   ],
+   "foot_r": [
+    252,
+    457
+   ]
+  },
+  "back_strike": {
+   "head": [
+    258,
+    190
+   ],
+   "hand_l": [
+    217,
+    190
+   ],
+   "hand_r": [
+    228,
+    174
+   ],
+   "foot_l": [
+    257,
+    372
+   ],
+   "foot_r": [
+    248,
+    462
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    176,
+    158
+   ],
+   "hand_r": [
+    396,
+    289
+   ],
+   "foot_l": [
+    249,
+    391
+   ],
+   "foot_r": [
+    262,
+    446
+   ]
+  }
+ }
+}
