@@ -96,6 +96,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **Renown** | What you earn by playing runs. It upgrades buildings forever. |
 | **castle level** | How big your castle is (1 to 4). Bought with Renown. Opens new buildings. |
 | **boon** | A run-long bonus from the Chapel or from beating a boss. |
+| **Final stand** | A second and last fight against Malgrave if you lose the first one and the castle still stands. |
 | **elite** | A tougher enemy with a "!" mark. The 5th fight of a night has one. |
 | **night modifier** | A rule for one night, like Fog or Full moon. |
 | **enemy type** | The kind of army that attacks tonight: Raiders, Brutes, Casters or Ambushers. |
@@ -368,8 +369,10 @@ ladders.
 A boss uses 40% of the fight's budget and leads a wave of his own soldiers. Lord Malgrave says a voiced line
 before each boss fight. Beating the night 5 boss gives a pick of 1 of 3 boons.
 
-**The final boss can be retried once.** If you lose to Malgrave and the castle still stands, you take the
-damage, get +10 gold and a new prep, and fight him again. Difficulty level 5 turns the retry off.
+**Final stand.** If you lose to Malgrave and the castle still stands, the run isn't over yet. You take the
+damage, get +10 gold and a new prep, and face him one last time in the Final stand. Win it and you win the
+run. Lose it and the castle falls, and the run ends with the game over scene. Difficulty level 5 has no Final
+stand.
 
 ### Waves
 
@@ -521,7 +524,7 @@ below. Each level adds one clear rule, and most of its extra strength lands on n
 | 2 | Night buys rest 1 night longer. |
 | 3 | Rerolls cost 3 gold. |
 | 4 | Enemies +5% stronger again, and the hard nights get a third modifier. |
-| 5 | No retry against Malgrave, and castle health starts 10 lower. |
+| 5 | No Final stand against Malgrave, and castle health starts 10 lower. |
 
 Each level gives +15% Renown. Difficulty never locks story, and story never needs difficulty.
 
