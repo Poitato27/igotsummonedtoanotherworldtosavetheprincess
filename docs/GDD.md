@@ -401,7 +401,7 @@ is on this screen:
 
 - **The run map** across the top: ten night shields, the night you're on, the bosses on nights 5 and 10, and
   whatever the Watchtower has scouted.
-- **Tonight:** enemy type and night modifiers (if scouted), team size, and the ghost of the first wave (with
+- **Tonight:** enemy type and night modifiers (always shown for tonight; the Watchtower shows the nights ahead), team size, and the ghost of the first wave (with
   Spy).
 - **Your gold, castle health and Keep tier.**
 - **Hang Out:** the heroines, with their bond bars.
@@ -842,7 +842,161 @@ Builds for Jorn: at most one a day unless he asks.
 
 ---
 
-## 15. After 1.0
+## 15. From MVP to 1.0
+
+Sections 1 to 14 describe the MVP: the smallest full game that proves the fun, and the game Jorn plays first
+(build order steps 1 to 7). This section describes what 1.0 adds on top of it, built during steps 8 to 10.
+Each part here replaces the matching MVP part when it's built, and keeps every rule above that it doesn't
+name.
+
+### Night modifiers in 1.0
+
+The MVP's eight modifiers (section 5) teach the idea. In 1.0 the pool grows to 23, plus four heroine nights,
+and every modifier is one of three kinds you can tell apart at a glance:
+
+| Kind | What it does | How it looks |
+|---|---|---|
+| **Help** | Good for you only. | Gold sun badge. Shown inside the castle on the day screen (lanterns, wagons). |
+| **Twist** | Changes the fight for both sides. Good or bad depends on your board. | Blue split badge. Shown as weather over the sky and the field. |
+| **Hurt** | Bad for you only. Every Hurt names its answer: a day buy or a way to place. | Red spiked badge. Shown as a siege prop in the tree line (ladders, drums, catapults). |
+
+Color is never the only sign: each kind has its own badge shape. In code, Hurts are marked **mild** or
+**heavy**, but players only ever see "Hurt".
+
+**Which nights get what:**
+
+| Night | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Modifiers | none | 1 | heavy Hurt + Twist | 1 | boss rule | 1 | 1 | heavy Hurt + Twist | 1 | boss rule |
+
+- **Normal nights** roll one modifier: 40% Help, 35% Twist, 25% mild Hurt. On average a normal night is
+  neither easier nor harder than a plain one.
+- **Hard nights** (3 and 8) get one heavy Hurt and one Twist. The heavy Hurt shows on the run map from the
+  start of the run, with no Watchtower needed, so you can plan your night buys around it for days. The Twist
+  is what the Watchtower scouts. Two plain Hurts on one night are never rolled: a hard night is a named siege
+  you prepare for, not a pile of bad luck.
+- **Boss nights** (5 and 10) have no modifiers. The boss's rule is the twist.
+- **Tonight is always shown, for free.** At dawn the day screen shows tonight's enemy type and modifiers. The
+  Watchtower sells knowledge of the nights *ahead* (2, 4 or all of them).
+- All modifiers for the run are rolled at the start from the run's seed, so what the Watchtower shows is
+  always what you get.
+
+**Pick rules** (all data, checked by CI):
+
+- No modifier shows up twice in a run.
+- Helps never roll on hard or boss nights. Heavy Hurts only roll on hard nights.
+- A modifier never doubles up with the enemy type it's most like. Full moon never rolls with Raiders, Thick
+  hides never with Brutes, Cutthroats never with Ambushers, and Watch fires only rolls with Ambushers.
+- Gold modifiers (Payday, Bounty, Supply cart) only roll on nights 2-6, and none moves more than 10 gold in a
+  night. No modifier touches shop odds, the copy pool, the number of shop slots, the Keep price, Savings or
+  Interest.
+- No Help does the same job as a building buy. A Help that touches a buy makes it cheaper or better, never
+  free (Supply cart makes Camp orders cheaper; it doesn't give one away).
+- Modifiers never count double in the elite fight. The elite fight doubles the enemy type rule only.
+- A modifier that changes how many enemies come says where the budget goes (see Siege ladders, Horde and
+  Veterans).
+- Rules that change a price are written as a change ("half price", "1 night less"), so they stack with the
+  difficulty levels instead of undoing them.
+- Modifiers name **tags**, never traits: burn, heal, shield, ranged (range 4 or more), melee, ability. A Help
+  never says "counts as one more trait unit".
+
+**The 23 modifiers.** W is the hidden weight: how much harder the night gets, measured as "like giving the
+enemy W% more budget" (minus means easier). Players never see it. The bots measure it (section 13), and the
+pick rules use it to keep nights even.
+
+| Modifier | Kind | Rule (as the tooltip reads) | Answer or use | W |
+|---|---|---|---|---|
+| **Clear sky** | Help | Your ranged units have 1 more range. | Pull your back line further back. | −3 |
+| **Holy night** | Help | Your heals and shields are 25% stronger. | A good night for Holy water. | −5 |
+| **Payday** | Help | You get 2 extra gold for every fight you win tonight. | Win now, upgrade the Keep tomorrow. | −6 |
+| **Bounty** | Help | Beat tonight's elite for 8 extra gold. | Buy power tonight to cash in. | −4 |
+| **Quiet camp** | Help | Night buys you make today wait 1 night less. | Spend today, so the buy is back for the hard night. | −2 |
+| **Supply cart** | Help | Camp orders cost 4 less gold today. | A cheap Feast, Drill or Shield wall. | −3 |
+| **Watch fires** | Help | Ambushers can't jump tonight. They start in their rows. | Only rolls on Ambusher nights. | −6 |
+| **Fog** | Twist | Units with range 4 or more have 1 less range, on both sides. | Healers (range 2) keep their range; archers and mages lose a little. | +2 |
+| **Rain** | Twist | Burns deal half damage, and enemy ranged units attack 10% slower. | Lean on your other units tonight. | 0 to +6 |
+| **Frost** | Twist | Abilities cost 20% more mana, on both sides. | Units that hit often shine. | +1 |
+| **Mud** | Twist | All units move 40% slower. | Ranged units get free shots; melee waits. | 0 |
+| **Short night** | Twist | Final rush starts at 15 s, not 25 s. | Fast damage wins; slow tanks lose value. | 0 |
+| **Horde** | Twist | Up to 4 more enemies than usual, each with fewer stars (same budget). | Area damage shines (Maren, Zara, Astrid). | 0 |
+| **Veterans** | Twist | Fewer enemies, each one star higher (same budget). | Single-target damage shines (Greta, Sera). | 0 |
+| **Full moon** | Hurt (mild) | Enemies attack 10% faster. | Shield wall. | +8 |
+| **Thick hides** | Hurt (mild) | Enemies have 8% more health. | Boiling oil. | +7 |
+| **Battering ram** | Hurt (mild) | Lost fights deal 2 more castle damage tonight. | Your castle health, not your board: play safe or buy power. | +4 * |
+| **Cutthroats** | Hurt (mild) | In every fight, one enemy jumps your back row at the start. | Place a guard near your back line, or Holy water. | +5 |
+| **Fire arrows** | Hurt (mild) | Enemy ranged attacks burn your units for 2 s. | Holy water, Feast. | +5 |
+| **Siege ladders** | Hurt (heavy) | Every fight has one more enemy, and enemies get 10% more budget for it. | Battle plan. | +10 |
+| **War drums** | Hurt (heavy) | Tonight's enemy type rule counts double in every fight, not only the elite. | The Camp order that beats tonight's enemy type is worth double. | +10 |
+| **Blood moon** | Hurt (heavy) | Every fight has an elite, not only the 5th. | Feast and Holy water. | +11 |
+| **Catapults** | Hurt (heavy) | Every 8 s a rock lands on a marked hex in your back two rows, for 8% of max health. | Spread out your back line; Holy water. | +9 |
+
+\* Battering ram doesn't change fight wins, so it has a second weight for castle damage: about 4 health a
+night.
+
+**Heroine nights.** Four nights that carry one heroine's mood: Isolde, Kes, Greta and Maren for 1.0. At most
+one a run, only on normal nights (2, 4, 6, 7 or 9), and shown ahead in her house color. They are Helps or
+Twists, never Hurts, and stay small (W between −3 and +3). On the dawn after, she talks with you whether you
+won or lost and whether she fought, for +2 bond. A heroine you don't own never makes the night worse. The
+talks are written stories, kept non-explicit.
+
+| Heroine night | Kind | Rule |
+|---|---|---|
+| **Isolde's drill** | Help | If Isolde fights, your front row has 8 more armor tonight. |
+| **Kes can't sit still** | Twist | If Kes fights, she attacks 25% faster but has 15% less health tonight. |
+| **Greta's ledger** | Help | If Greta fights, you get 1 extra gold for every fight you win tonight. |
+| **Maren's late candle** | Help | If Maren fights, your units start every fight with 10 mana. |
+
+**One choice: Read the signs.** A new Watchtower buy at level 3: for 6 gold, once a run, you roll a new
+modifier for one normal night ahead. It can't change a hard night's heavy Hurt or a boss night. There are no
+other modifier choices in 1.0 (Dares stay in section 16).
+
+**How a new player meets them.** Runs 1 and 2 only use six: Fog, Rain, Clear sky, Holy night, Payday and
+Siege ladders (so the first hard nights are Siege ladders plus Fog or Rain). Castle level 2 adds the Twists,
+the other Helps and the heroine nights, together with the Watchtower. Castle level 3 adds the mild and heavy
+Hurts, together with the War Room, so every Hurt's answer can be built before the Hurt shows up. A run never
+shows more than two modifiers marked **New**, and the first time you meet one, a one-line tip explains it.
+
+**Showing them.** Modifiers always sit in the same order on every screen: enemy type, then modifier 1, then
+modifier 2. Each badge opens a "Tonight" panel with:
+
+- the rule in one line;
+- a **"For you"** line built from your own board, like "Kes, Greta and Wren lose 1 range" or "You have no
+  burn units, so Rain changes nothing";
+- the answer, when there is one.
+
+Unit cards show numbers with tonight's modifiers already in them. After a lost fight, the why line names a
+modifier only if it touched two or more of your units or more than 15% of the damage, and it always says what
+to change. On the day screen, heroines' dawn lines react to the weather.
+
+Weather effects never cover units, health bars or the ghost wave, never flash the whole screen, and have a
+setting: full, light or off.
+
+**Difficulty in 1.0.** Level 4's rule becomes "Enemies +5% stronger again, and the hard nights' Twist is a
+mild Hurt instead". Hard nights still show two modifiers, so the screen never gets busier.
+
+**Art and cost.** Every rule above is built from shared effects (stat change, range, mana, budget, burn,
+jump, castle damage) and is small to make, except Catapults (needs a target marker and a hit effect). Art is
+one badge per modifier, one sky or field layer per Twist, and one tree-line prop per Hurt.
+
+**Balance tests for 1.0 modifiers** (same style as section 13):
+
+| Test | Setup | Pass band |
+|---|---|---|
+| Modifier weight | good bot, each modifier alone, nights 2-9, 5,000 fights each | measured W within ±3 of the listed W |
+| No dead modifier | same | every modifier moves fight wins by at least 2 points for at least one enemy type or board |
+| No killer modifier | same | no single modifier moves normal-fight wins by more than 10 points |
+| Normal nights even | good bot, 2,000 runs | average W of normal nights between −2 and +2 |
+| Hard nights | good bot, 2,000 runs | 55-65% of hard-night fights won (normal nights about 70%). If it's higher, add enemy budget, not a second Hurt. |
+| Elite under heavy Hurts | good bot, fight 5 under each heavy Hurt | 35-50% won |
+| Answers work | good bot buys the named answer | it gives back 60-110% of the Hurt's W |
+| Trait fairness | each trait at its top step, worst modifier for it | costs no more than 12 points of fight wins |
+| Watchtower | good bot, Watchtower level 3 vs none, full castle | +3 to +8 points of run wins |
+| Gold model | good bot, full castle, all gold modifiers on | median run gold within 400 ± 30; the gold split test still passes |
+| Difficulty mix | the tests above at difficulty 0 and 4 | all still pass |
+
+---
+
+## 16. After 1.0
 
 Ideas that stay out of 1.0 so the core can prove itself first: Barricade (put two blocks on the board for a
 night), risk buys (Wager at the Bank, Dare at the Watchtower), a +1 team size run buy, a third Elven unit,
