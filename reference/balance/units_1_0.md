@@ -20,13 +20,14 @@ traits change where shown. Vivienne stays cut.
 
 | Unit | Traits in 1.0 | Change |
 |---|---|---|
-| Sable | Free Company, Rogue | was Royal Guard, Rogue |
+| Sable | Free Company, Rogue | was Royal Guard, Rogue; title becomes Sellsword Spy |
 | Ithil | Wildwood, Duelist | was Elven, Rogue (keeps the Rogue role: still jumps to the back line) |
 | Sylvie | Wildwood, Mage | Elven renamed |
 | Vesna | Order of the Flame, Rogue | none |
-| Odette | Free Company, Archer | was Royal Guard, Archer (Greta's crossbow sergeant) |
+| Odette | Free Company, Archer | was Royal Guard, Archer; title becomes Crossbow Sergeant (Greta is the captain) |
 | Kaelen | Wildwood, Rogue, Duelist | was Elven, Rogue |
 | Nyssa | Wildwood, Archer | Elven renamed |
 | Greta (heroine) | Free Company, Archer, Knight | was Royal Guard, Archer, Knight |
 | Kes (heroine) | Wildwood, Archer, Mage | was Order of the Flame, Archer, Mage |
-| Lira, Thalia | Wildwood plus their role | Elven renamed |
+| Lira | Wildwood, Archer | Elven renamed |
+| Thalia | Wildwood, Cleric, Mage | Elven renamed (Mage comes from the MVP fix) |

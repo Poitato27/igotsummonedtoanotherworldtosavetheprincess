@@ -342,6 +342,11 @@ title that the step numbers are how many units each step needs.
 Only two Elven units are in the 20 (Lirael and Thalia), so Elven has one step at 2. The Armory's **Banner**
 buy (section 6) counts one more unit for a trait you pick, so bigger trait plans are possible.
 
+Every trait must fit who the unit is: the unit's title, weapon, ability and story. A healer is a Cleric, a
+spell caster is a Mage, and a unit with a bow or crossbow is an Archer. Sera and Astrid are Mages because
+they fight with fire and ice swords, Kes is a Mage because her arrows burn, and Greta is a Knight because she
+wears plate.
+
 Trait checks the data must pass: every trait has at least two units costing 1 or 2 (so Keep tier 1 can turn
 it on), and no two traits share more than six units. Knight and Royal Guard share six (Hilde, Magda, Isolde,
 Greta, Roland and Astrid), because the castle's own soldiers are mostly knights.
@@ -676,11 +681,11 @@ new art; their names and who they are stay.
 | Heroine | Age | Who she is | Cost | Traits |
 |---|---|---|---|---|
 | **Isolde** (Isolde Varn), Knight-Commander | 26 | Stern, dutiful leader. She holds the front line and expects you to hold it too. | 3 | Royal Guard, Knight, Cleric |
-| **Maren** (Maren Ashby), Court Mage | 22 | Sharp-tongued bookworm. Fire spells, old books. | 3 | Order of the Flame, Mage, Cleric |
+| **Maren** (Maren Ashby), Court Mage | 22 | Sharp-tongued bookworm. Fire spells, old books. | 3 | Order of the Flame, Mage |
 | **Greta** (Greta Rook), Mercenary Captain | 28 | Gruff, money-minded veteran who hides a soft heart. | 3 | Royal Guard, Archer, Knight |
-| **Elodie** (Elodie Marsh), Royal Physician | 26 | Calm carer who gets bossy about your health. | 2 | Royal Guard, Mage, Cleric |
+| **Elodie** (Elodie Marsh), Royal Physician | 26 | Calm carer who gets bossy about your health. | 2 | Royal Guard, Cleric |
 | **Sera** (Seraphine Vale), Flame Spellblade | 22 | Cocky show-off duelist who hates to lose. | 4 | Order of the Flame, Knight, Mage |
-| **Wren** (Wren Halloway), Gate Warden | 24 | Shy, quiet and loyal; she speaks up only when it counts. | 1 | Royal Guard, Mage, Archer |
+| **Wren** (Wren Halloway), Gate Warden | 24 | Shy, quiet and loyal; she speaks up only when it counts. | 1 | Royal Guard, Archer |
 | **Kes** (Kestrel Dunmore), Wildfire Scout | 19 | Teasing free spirit who hates walls and loves the woods. | 2 | Order of the Flame, Archer, Mage |
 | **Astrid** (Astrid of Eastmarch), Winter Duchess | 29 | Cool, proud noble who slowly lets her guard down. | 5 | Royal Guard, Knight, Mage |
 
@@ -1065,9 +1070,9 @@ with the forest folk). Every big group has at least one heroine.
 
 | Cost | Royal Guard | Order of the Flame | Wildwood | Free Company |
 |---|---|---|---|---|
-| 1 | **Wren** (Mage, Archer), Nell (Archer), Hilde (Knight) | Tilly (Cleric), Tobin (Knight) | Lira (Archer), Ithil (Duelist) | Sable (Rogue), Bram (Duelist) |
-| 2 | **Elodie** (Mage, Cleric), Magda (Knight) | Dario (Archer), Vesna (Rogue) | **Kes** (Archer, Mage), Thalia (Cleric), Sylvie (Mage) | Jory (Knight) |
-| 3 | **Isolde** (Knight, Cleric), Agnes (Cleric) | **Maren** (Mage, Cleric) | Kaelen (Rogue, Duelist) | **Greta** (Archer, Knight), Hedda (Cleric), Odette (Archer) |
+| 1 | **Wren** (Archer), Nell (Archer), Hilde (Knight) | Tilly (Cleric), Tobin (Knight) | Lira (Archer), Ithil (Duelist) | Sable (Rogue), Bram (Duelist) |
+| 2 | **Elodie** (Cleric), Magda (Knight) | Dario (Archer), Vesna (Rogue) | **Kes** (Archer, Mage), Thalia (Cleric, Mage), Sylvie (Mage) | Jory (Knight) |
+| 3 | **Isolde** (Knight, Cleric), Agnes (Cleric) | **Maren** (Mage) | Kaelen (Rogue, Duelist) | **Greta** (Archer, Knight), Hedda (Cleric), Odette (Archer) |
 | 4 | Roland (Knight) | **Sera** (Knight, Mage), Zara (Mage) | Nyssa (Archer) | Corin (Rogue, Duelist) |
 | 5 | **Astrid** (Knight, Mage) | Celeste (Cleric) | Elowen (Mage) | Ulla (Duelist) |
 | **Units** | 9 | 8 | 8 | 8 |
@@ -1079,7 +1084,7 @@ Free Company, who still collects the pay herself). All are adults with stated ag
 the stat rules in `reference/balance/` and are listed in
 [`reference/balance/units_1_0.md`](../reference/balance/units_1_0.md).
 
-Roles count 9 Knights, 8 Archers, 9 Mages, 8 Clerics, 4 Rogues and 5 Duelists. Wildwood has no Knights, so a
+Roles count 9 Knights, 8 Archers, 8 Mages, 7 Clerics, 4 Rogues and 5 Duelists. Wildwood has no Knights, so a
 Wildwood team brings its tanks from another group.
 
 **Trait rules in 1.0** (all data, checked by CI):
