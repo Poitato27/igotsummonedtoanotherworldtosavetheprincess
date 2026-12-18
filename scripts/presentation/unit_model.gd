@@ -482,10 +482,12 @@ func _build_ring() -> void:
 	add_child(_ring)
 
 
-## Painted look: a flat ring at the feet (GDD §9a). Yours (partner too): blue with a linen edge. Enemies:
-## a red ring with spikes, so the two sides read apart without color too (fix list R2-ART-44).
+## Painted look: a flat ring at the feet (GDD §9a). Yours (partner too): the cost color (1 grey, 2 green,
+## 3 blue, 4 purple, 5 orange, same as the shop card) with a linen edge, so you see a unit's cost on the board.
+## Enemies: a red ring with spikes and a sable edge. No cost color is red, and the spikes tell the sides apart
+## without color too (fix list R2-ART-44).
 func _build_flat_ring() -> void:
-	var main: Color = Color(0.71, 0.15, 0.18) if enemy else Color(0.17, 0.35, 0.66)
+	var main: Color = Color(0.71, 0.15, 0.18) if enemy else UiTheme.cost_color(data.cost)
 	var edge: Color = Color(0.09, 0.08, 0.1) if enemy else UiTheme.PARCH
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)

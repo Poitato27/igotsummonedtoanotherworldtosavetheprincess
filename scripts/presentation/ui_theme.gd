@@ -22,7 +22,8 @@ const BLUE: Color = Color("2c5aa8")
 const GREEN: Color = Color("2d7a4c")
 const PURPLE: Color = Color("6d3f8a")
 ## Shop tiers (card field color): grey, green, blue, purple, ermine (linen).
-const COST: Array[Color] = [Color("a9aeb6"), Color("2d7a4c"), Color("2c5aa8"), Color("6d3f8a"), Color("efe7d4")]
+## Cost colors (shop card field and the foot ring): 1 grey, 2 green, 3 blue, 4 purple, 5 orange.
+const COST: Array[Color] = [Color("a9aeb6"), Color("2d7a4c"), Color("2c5aa8"), Color("6d3f8a"), Color("d9822b")]
 
 const ICON_DIR: String = "res://art/ui/drawn/icons/"
 const HERALDRY_DIR: String = "res://art/ui/heraldry/"
