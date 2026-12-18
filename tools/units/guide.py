@@ -449,7 +449,7 @@ def render_all(unit: dict, arm, parts: list, out: Path) -> None:
     bpy.context.view_layer.update()   # camera matrix must be current before projecting the foot spot
     anchors = {"camera": {"pitch": PITCH, "ortho_m": ortho, "res": RES, "foot_px": px(V(0, 0, 0))},
                "spell_hand": unit.get("spell_hand", "hand_r"), "look": unit.get("look", ""), "back_look": unit.get("back_look", ""),
-               "pronoun": unit.get("pronoun", "she"), "frames": {}}
+               "pronoun": unit.get("pronoun", "she"), "has_prop": bool(unit.get("props")), "frames": {}}
     for facing, yaw in FACINGS.items():
         arm.rotation_euler = (0, 0, math.radians(yaw))
         for pose, spec in unit["poses"].items():
