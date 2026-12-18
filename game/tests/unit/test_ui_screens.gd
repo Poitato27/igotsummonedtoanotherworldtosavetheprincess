@@ -58,6 +58,7 @@ func test_night() -> void:
 
 func test_boon_pick() -> void:
 	Game.run = RunState.new(Game.content, 3, &"isolde")
+	Game.run.skip_first_night()
 	Game.run.boon_pending = true
 	var scene: Node = await _check("res://scenes/boon.tscn")
 	var cards: int = 0
@@ -70,6 +71,7 @@ func test_boon_pick() -> void:
 
 func test_run_end() -> void:
 	Game.run = RunState.new(Game.content, 3, &"isolde")
+	Game.run.skip_first_night()
 	await _check(SCREENS[4])
 
 
@@ -85,6 +87,7 @@ func test_title_continue_off_without_a_run() -> void:
 
 func test_advisor_tip_comes_from_the_text_file() -> void:
 	var run := RunState.new(Game.content, 5, &"maren")
+	run.skip_first_night()
 	var rng := RandomNumberGenerator.new()
 	var tip: String = AdvisorTips.pick(run, rng)
 	assert_ne(tip, "", "night 1 has a first_day tip")
@@ -92,6 +95,7 @@ func test_advisor_tip_comes_from_the_text_file() -> void:
 
 func test_night_shop_buy_updates_gold() -> void:
 	Game.run = RunState.new(Game.content, 7, &"isolde")
+	Game.run.skip_first_night()
 	Game.run.gold = 50
 	Game.night = Game.run.start_night()
 	var scene: Node = await _check(SCREENS[3])

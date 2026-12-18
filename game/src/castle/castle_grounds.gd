@@ -429,8 +429,9 @@ func _why_text(bd: BuyData, line: DayBuy) -> String:
 	if not line.can_buy:
 		return line.why_not
 	var parts: PackedStringArray = []
-	if bd.kind == &"night" and bd.wait > 0:
-		parts.append("After use, rests %d night%s" % [bd.wait, "" if bd.wait == 1 else "s"])
+	var wait: int = bd.wait + run.night_buy_extra_wait()
+	if bd.kind == &"night" and wait > 0:
+		parts.append("After use, rests %d night%s" % [wait, "" if wait == 1 else "s"])
 	if bd.camp:
 		parts.append("one Camp order a night")
 	if line.power and run.power_today >= CastleBuys.SURCHARGE_FROM - 1:

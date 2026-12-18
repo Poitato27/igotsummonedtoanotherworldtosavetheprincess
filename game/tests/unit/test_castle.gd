@@ -15,6 +15,7 @@ func _profile() -> Profile:
 ## A run with every building at `level` and castle level 3.
 func _run(level: int = 3, seed: int = 11) -> RunState:
 	var run := RunState.new(FightKit.content(), seed, &"isolde")
+	run.skip_first_night()
 	var levels: Dictionary = {}
 	for id: StringName in ALL:
 		levels[id] = mini(level, Castle.by_id(id).max_level())
@@ -64,6 +65,7 @@ func test_every_building_has_data() -> void:
 
 func test_only_built_buildings_sell() -> void:
 	var run := RunState.new(FightKit.content(), 3, &"isolde")
+	run.skip_first_night()
 	run.gold = 200
 	var ids: Array[StringName] = []
 	for b: DayBuy in run.ready_to_buy():
@@ -394,6 +396,7 @@ func test_castle_screen_between_runs() -> void:
 
 func test_castle_screen_in_the_day() -> void:
 	Game.run = RunState.new(Game.content, 4, &"isolde")
+	Game.run.skip_first_night()
 	Game.run.gold = 50
 	Game.night = null
 	var scene: Node = (load("res://scenes/castle.tscn") as PackedScene).instantiate()

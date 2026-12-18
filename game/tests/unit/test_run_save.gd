@@ -37,8 +37,8 @@ func _reload(run: RunState) -> RunState:
 
 func test_day_round_trip() -> void:
 	var run := RunState.new(_content(), 4242, &"maren", RunState.STORY)
-	_play(run, 10)
-	assert_true(run.is_day(), "two nights done: it's day")
+	_play(run, 13)
+	assert_true(run.is_day(), "night 0 and two nights done: it's day")
 	var loaded: RunState = _reload(run)
 	assert_not_null(loaded)
 	assert_eq(loaded.to_dict(), run.to_dict())

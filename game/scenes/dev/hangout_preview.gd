@@ -6,6 +6,7 @@ extends Control
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var run := RunState.new(Game.content, 4, &"isolde")
+	run.skip_first_night()
 	run.gold = 14
 	Game.run = run
 	var p: Profile = Bond.profile()

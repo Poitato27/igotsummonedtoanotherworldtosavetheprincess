@@ -1,4 +1,5 @@
-## One run: 10 nights of 5 fights, with a day before each night (GDD sections 4 and 6).
+## One run: night 0 (3 fights against wild animals), then 10 nights of 5 fights with a day before each
+## (GDD sections 4 and 6).
 ## Headless: the screens read it and call its functions; nothing here touches Nodes.
 class_name RunState
 extends RefCounted
@@ -7,6 +8,9 @@ signal changed
 
 const NIGHTS: int = 10
 const FIGHTS_PER_NIGHT: int = 5
+## Night 0, the first night: 3 fights against wild animals, team size 3, no day before it.
+const FIRST_NIGHT_FIGHTS: int = 3
+const FIRST_NIGHT_TEAM: int = 3
 const BENCH_SLOTS: int = 9
 const START_GOLD: int = 10
 const CASTLE_HEALTH: int = 60
@@ -27,6 +31,12 @@ const MAX_DIFFICULTY: int = 5
 ## Story: enemies 20% weaker and +20 castle health.
 const STORY_ENEMY_HEALTH_PM: int = -200
 const STORY_CASTLE_BONUS: int = 20
+## Levels 1 and 4: enemies +5% stronger each. Level 3: rerolls cost 3. Level 5: castle health 10 lower.
+const LEVEL_ENEMY_HEALTH_PM: int = 50
+const LEVEL_REROLL_PRICE: int = 3
+const LEVEL5_CASTLE_LOSS: int = 10
+## +15% Renown per difficulty level.
+const LEVEL_RENOWN_PCT: int = 15
 
 var content: ContentSet
 var rc: RunContent
@@ -34,8 +44,8 @@ var run_seed: int = 0
 var advisor: StringName = &""
 ## -1 = Story, 0 = Normal, 1..5 = difficulty levels. Picked at the start and kept for the run.
 var difficulty: int = NORMAL
-## 1..10, the night you are on (or about to start).
-var night: int = 1
+## 0..10, the night you are on (or about to start). 0 = the first night, before the first day.
+var night: int = 0
 var gold: int = 0
 var castle_health: int = CASTLE_HEALTH
 var castle_max: int = CASTLE_HEALTH
@@ -113,9 +123,20 @@ func _init(p_content: ContentSet, p_run_seed: int, p_advisor: StringName, p_diff
 	bench.resize(BENCH_SLOTS)
 	if story_mode():
 		castle_max += STORY_CASTLE_BONUS
-		castle_health = castle_max
+	if difficulty >= 5:
+		castle_max -= LEVEL5_CASTLE_LOSS
+	castle_health = castle_max
 	gold = START_GOLD
+	ledger = {"castle_income": 0, "interest": 0, "combat": 0, "spent": 0}
 	_roll_nights()
+
+
+## Night 0 is the first thing a run plays (start_night() opens it). For tools and screen previews that
+## want a run that is already on the day before night 1: plays no fights, just moves on to that dawn.
+func skip_first_night() -> void:
+	if night != 0 or night_state != null:
+		return
+	night = 1
 	_dawn()
 
 
@@ -126,7 +147,41 @@ func story_mode() -> bool:
 	return difficulty == STORY
 
 
+## Extra enemy health per mille for this run's difficulty (Story -20%, levels 1 and 4 +5% each).
+func enemy_health_pm() -> int:
+	if story_mode():
+		return STORY_ENEMY_HEALTH_PM
+	var pm: int = 0
+	if difficulty >= 1:
+		pm += LEVEL_ENEMY_HEALTH_PM
+	if difficulty >= 4:
+		pm += LEVEL_ENEMY_HEALTH_PM
+	return pm
+
+
+## Level 2: night buys rest 1 night longer.
+func night_buy_extra_wait() -> int:
+	return 1 if difficulty >= 2 else 0
+
+
+## Level 5: no Final stand against Malgrave.
+func has_final_stand() -> bool:
+	return difficulty < 5
+
+
+## Night 0 is the first night: wild animals, 3 fights, before the first day.
+static func is_first_night(n: int) -> bool:
+	return n == 0
+
+
+func fights_in_night(n: int) -> int:
+	return FIRST_NIGHT_FIGHTS if n == 0 else FIGHTS_PER_NIGHT
+
+
+## &"first" for night 0, then &"calm", &"normal", &"hard", &"boss", &"final".
 func night_kind(n: int) -> StringName:
+	if n == 0:
+		return &"first"
 	return KINDS[clampi(n, 1, NIGHTS) - 1]
 
 
@@ -136,15 +191,21 @@ func team_size() -> int:
 
 
 func team_size_for(n: int) -> int:
+	if n == 0:
+		return FIRST_NIGHT_TEAM
 	return TEAM_SIZE[clampi(n, 1, NIGHTS) - 1]
 
 
 func enemy_type_for(n: int) -> EnemyTypeData:
+	if n == 0:
+		return rc.wild_animals
 	return _types[clampi(n, 1, NIGHTS) - 1]
 
 
 func modifiers_for(n: int) -> Array[NightModifierData]:
 	var out: Array[NightModifierData] = []
+	if n == 0:
+		return out
 	out.assign(_mods[clampi(n, 1, NIGHTS) - 1])
 	return out
 
@@ -204,6 +265,14 @@ func _roll_nights() -> void:
 				b += 1
 			mods.append(hurts[mini(a, b)])
 			mods.append(hurts[maxi(a, b)])
+			# Difficulty 4: a third one, from those left.
+			if difficulty >= 4:
+				var left: Array[NightModifierData] = []
+				for m: NightModifierData in hurts:
+					if not mods.has(m):
+						left.append(m)
+				if not left.is_empty():
+					mods.append(left[mrng.bounded(left.size())])
 		_mods.append(mods)
 
 
@@ -266,7 +335,7 @@ func keep_price() -> int:
 
 func upgrade_keep() -> bool:
 	var p: int = keep_price()
-	if p <= 0 or gold < p or night_state != null or is_over():
+	if p <= 0 or gold < p or not is_day():
 		return false
 	spend(p)
 	keep_tier += 1
@@ -309,7 +378,12 @@ func start_night() -> NightState:
 		ledger["interest"] = int(ledger.get("interest", 0)) + CastleBuys.SAVINGS_GOLD * savings
 	if tonight.has(&"trader"):
 		ns.free_rerolls = 3
-	_barracks_guard()
+	# Night 0 has no day before it, so no Barracks guard (and no night buys).
+	if night > 0:
+		_barracks_guard()
+	else:
+		last_guard = null
+		last_guard_gold = 0
 	ns.begin()
 	changed.emit()
 	return ns
@@ -383,18 +457,23 @@ func won() -> bool:
 	return _won
 
 
-## Nights you got through (a won run counts all 10).
+## Nights you got through (a won run counts all 10). Night 0 doesn't count.
 func nights_survived() -> int:
-	return NIGHTS if _won else night - 1
+	return NIGHTS if _won else maxi(0, night - 1)
 
 
-## Renown this run earns (GDD section 4): 8 per night survived, 1 per fight won, 30 for a win.
+## Renown this run earns (GDD section 4): 8 per night survived, 1 per fight won (night 0 fights don't
+## count), 30 for a win, then +15% for each difficulty level.
 func renown_earned() -> int:
-	return 8 * nights_survived() + fights_won + (30 if _won else 0)
+	var r: int = 8 * nights_survived() + fights_won + (30 if _won else 0)
+	if difficulty > 0:
+		r = r * (100 + LEVEL_RENOWN_PCT * difficulty) / 100
+	return r
 
 
+## A day on the wall (none before night 0).
 func is_day() -> bool:
-	return night_state == null and not is_over()
+	return night_state == null and not is_over() and night > 0
 
 
 # ---------------------------------------------------------------- units

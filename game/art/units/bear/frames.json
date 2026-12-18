@@ -1,0 +1,49 @@
+{
+ "about": "STAND-IN: drawn by tools/build/stand_in_animals.py until the painted set is in",
+ "fig_h": 220,
+ "facings": {
+  "front": {
+   "idle": {
+    "img": "front_idle.png",
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false
+   },
+   "windup": {
+    "img": "front_windup.png",
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false
+   },
+   "strike": {
+    "img": "front_strike.png",
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false
+   },
+   "hurt": {
+    "img": "front_hurt.png",
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false
+   }
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "strike",
+   "strike"
+  ],
+  "hurt": "hurt"
+ }
+}
