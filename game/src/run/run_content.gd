@@ -25,6 +25,15 @@ const PATH: String = "res://data/run/run_content.tres"
 
 static var _default: RunContent
 
+## Each enemy type's painted sets in art/units/: type id -> [melee body art, ranged body art]. A type
+## not listed (the boss armies) or a set not painted yet draws as the raider (UnitArt.art_id).
+const BODY_ART: Dictionary = {
+	&"raiders": [&"raider", &"raider_archer"],
+	&"ambushers": [&"ambusher", &"ambusher_archer"],
+	&"brutes": [&"brute", &"brute_thrower"],
+	&"casters": [&"caster_staff", &"caster"],
+}
+
 ## Bodies renamed for one enemy type, cached: key "type:m|r:cost:elite".
 var _named: Dictionary = {}
 
@@ -62,10 +71,19 @@ func body(et: EnemyTypeData, ranged: bool, cost: int, elite: bool = false) -> Un
 	if names.size() >= cost:
 		u.short_name = names[cost - 1]
 		u.full_name = names[cost - 1]
+	u.art_id = body_art(et, ranged)
 	if elite:
 		u.threat = 2
 	_named[key] = u
 	return u
+
+
+## The painted set one enemy type's melee or ranged bodies use (&"" for types without their own).
+static func body_art(et: EnemyTypeData, ranged: bool) -> StringName:
+	if et == null or not BODY_ART.has(et.id):
+		return &""
+	var pair: Array = BODY_ART[et.id]
+	return pair[1 if ranged else 0]
 
 
 ## An elite copy of one body (threat 2, the "!" mark), cached.

@@ -42,12 +42,69 @@ const PIP_W: float = 34.0
 const PIP_X0: float = 76.0 + 60.0 + 22.0
 const BAND_Y0: float = 36.0
 
+## The pip the pad cursor is on (its tip shows under the banner), -1 = none.
+var _pad_pip: int = -1
+var _back_to: Control
+
 
 func _ready() -> void:
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	# Takes the mouse only over the shields (for their tips), so the board under the rest still gets it.
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	custom_minimum_size = Vector2(620, 140)
+	# Only takes focus while the pad reads the pips (pad_focus), so clicks and keys stay with the board.
+	focus_mode = Control.FOCUS_NONE
+	focus_exited.connect(func() -> void:
+		_pad_pip = -1
+		focus_mode = Control.FOCUS_NONE
+		queue_redraw())
+
+
+## True when the pips have tips to read.
+func has_tips() -> bool:
+	return not pip_tips.is_empty() and not pips.is_empty()
+
+
+## Pad: puts the cursor on the pips (on this fight's) to read each wave's tip; left and right move,
+## down, B or A give focus back to `back_to`. Returns false when there is nothing to read.
+func pad_focus(back_to: Control = null) -> bool:
+	if not has_tips():
+		return false
+	_back_to = back_to
+	focus_mode = Control.FOCUS_ALL
+	grab_focus()
+	_pad_pip = maxi(0, pips.find(Pip.NOW))
+	queue_redraw()
+	return true
+
+
+## The pip the pad cursor is on, or -1.
+func pad_pip() -> int:
+	return _pad_pip
+
+
+func _gui_input(e: InputEvent) -> void:
+	if _pad_pip < 0:
+		return
+	if e.is_action_pressed("ui_right", true):
+		_pad_pip = mini(_pad_pip + 1, pips.size() - 1)
+	elif e.is_action_pressed("ui_left", true):
+		_pad_pip = maxi(_pad_pip - 1, 0)
+	elif e.is_action_pressed("ui_down") or e.is_action_pressed("ui_accept") or (e.is_action_pressed("ui_cancel") and not e.is_action_pressed("pause")):
+		_leave()
+	else:
+		return
+	queue_redraw()
+	accept_event()
+
+
+func _leave() -> void:
+	var back: Control = _back_to
+	_back_to = null
+	if back != null and is_instance_valid(back) and back.is_visible_in_tree() and back.focus_mode != Control.FOCUS_NONE:
+		back.grab_focus()
+	else:
+		release_focus()
 
 
 ## The shield rect of pip i, in this control's space.
@@ -94,6 +151,10 @@ func _draw() -> void:
 	for i: int in pips.size():
 		_shield(pip_rect(i), pips[i], pip_kinds[i] if i < pip_kinds.size() else &"")
 		px += pip_w
+	if _pad_pip >= 0 and _pad_pip < pips.size():
+		var pr: Rect2 = pip_rect(_pad_pip).grow(5.0)
+		draw_rect(pr, Color(0, 0, 0, 0.6), false, 5.0)
+		draw_rect(pr, Period.GOLD, false, 2.5)
 	var ty: float = (y0 + y1) * 0.5 + 6.0
 	draw_string(Period.XBOLD_FONT, Vector2(px + 4, ty + 1), line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Color(0, 0, 0, 0.7))
 	draw_string(Period.XBOLD_FONT, Vector2(px + 4, ty - 1), line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.CREAM)
@@ -109,6 +170,21 @@ func _draw() -> void:
 		draw_circle(c + Vector2(-10, -12) * t, r * (1.0 - t * 0.85), outer.lerp(inner.lightened(0.15), t))
 	Period.text_centered(self, Period.TITLE_FONT, 22, caption, c + Vector2(0, -22), Period.CREAM, Color(0, 0, 0, 0.5))
 	Period.text_centered(self, Period.TITLE_FONT, 50, str(number), c + Vector2(0, 16), Period.CREAM, Color(0, 0, 0, 0.6))
+	if _pad_pip >= 0 and _pad_pip < pip_tips.size():
+		_pad_tip(pip_tips[_pad_pip], pip_rect(_pad_pip))
+
+
+## The pad cursor's tip: a small parchment note hanging under the pip it is on.
+func _pad_tip(text: String, under: Rect2) -> void:
+	var fs: int = Period.SMALL
+	var tw: float = Period.BODY_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var box := Rect2(maxf(DISC_C.x, under.get_center().x - 40.0), under.end.y + 26.0, tw + 28.0, fs + 20.0)
+	var pts: PackedVector2Array = Period.round_rect(box, 8.0)
+	Period.shadow(self, pts, Vector2(0, 4), 5.0, 0.5)
+	draw_colored_polygon(pts, Color("efe0bd"))
+	draw_polyline(pts + PackedVector2Array([pts[0]]), Color("5a4630"), 2.0, true)
+	draw_colored_polygon(PackedVector2Array([Vector2(under.get_center().x - 7.0, box.position.y + 1.0), Vector2(under.get_center().x + 7.0, box.position.y + 1.0), Vector2(under.get_center().x, box.position.y - 9.0)]), Color("efe0bd"))
+	draw_string(Period.BODY_FONT, Vector2(box.position.x + 14.0, box.position.y + 10.0 + fs * 0.85), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Period.INK)
 
 
 func _shield(r: Rect2, p: Pip, kind: StringName = &"") -> void:

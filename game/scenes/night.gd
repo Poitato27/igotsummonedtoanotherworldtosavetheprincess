@@ -8,8 +8,6 @@ const SKIP_HOLD: float = 0.5
 ## How long a result stays up before it goes on by itself (GDD section 5, "Fight result").
 const RESULT_WIN_SECONDS: float = 2.0
 const RESULT_LOSS_SECONDS: float = 3.5
-## The boss stands out on the field: this much bigger, with a name plate.
-const BOSS_SCALE: float = 1.25
 
 var night: NightState
 var board: BoardView
@@ -265,6 +263,8 @@ func _refresh_top() -> void:
 			_chips.add_child(c)
 		for m: NightModifierData in run.modifiers_for(run.night):
 			_chips.add_child(_chip(m.display_name, Period.BLUE, m.rule_text, m.id))
+		# r3board: chips shrink when they would reach under the unit sheet's seal.
+		RoundChip.keep_left_of(_chips, func() -> float: return _sheet.global_position.x + _sheet.size.x * 0.5 - 78.0)
 
 
 ## The banner line: "Fight 2 of 5", "Fight 3 of 5 on a hard night", "The Final stand".
@@ -717,7 +717,7 @@ func _close_boss_card() -> void:
 	_boss_card = null
 
 
-## Makes the boss stand out on the field: bigger, with a name plate over the bars.
+## Makes the boss stand out on the field with a name plate over the bars (BoardUnit draws bosses bigger).
 func _mark_boss(boss: UnitData) -> void:
 	if boss == null:
 		return
@@ -725,7 +725,6 @@ func _mark_boss(boss: UnitData) -> void:
 		var bu := n as BoardUnit
 		if bu == null or not bu.enemy or bu.data == null or bu.data.id != boss.id:
 			continue
-		bu.scale = Vector2(BOSS_SCALE, BOSS_SCALE)
 		if bu.get_node_or_null("BossPlate") == null:
 			var plate := _BossPlate.new()
 			plate.name = "BossPlate"

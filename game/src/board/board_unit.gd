@@ -7,8 +7,9 @@ const SPRITE_SCALE: float = 0.74
 ## Units on the wall bench stand smaller and a little darker, so the front hex row stays clear.
 const BENCH_SCALE: float = 0.8
 const BENCH_DARK: float = 0.16
-## Bosses stand bigger (prep preview and fight).
-const BOSS_SCALE: float = 1.22
+## Bosses stand bigger (prep preview and fight). Their painted frames are the same size as a plain
+## unit's, so the size comes from here.
+const BOSS_SCALE: float = 1.4
 ## The board painting's four corner torches (painting pixels), lighting the units' normal maps.
 const TORCHES: Array[Vector2] = [Vector2(524, 60), Vector2(1396, 66), Vector2(392, 644), Vector2(1530, 646)]
 const SHADER: Shader = preload("res://src/board/unit_sprite.gdshader")
@@ -64,6 +65,9 @@ var _shake: float = 0.0
 var _time: float = 0.0
 var _phase: float = 0.0
 var _dark: float = -1.0
+## Attack squash and stretch: < 0 squats (wind up), > 0 stretches tall (the blow). Eased by tweens.
+var squash: float = 0.0
+var _juice: Tween
 
 
 func setup(p_source: Variant, p_data: UnitData, p_star: int, p_enemy: bool, p_ghost: bool = false) -> void:
@@ -117,7 +121,7 @@ func _update_scale() -> void:
 func size_factor() -> float:
 	var k: float = 1.12 if held else 1.0
 	if on_bench and not held:
-		k *= BENCH_SCALE
+		k *= BENCH_SCALE * BoardGeometry.bench_squeeze()
 	if is_boss():
 		k *= BOSS_SCALE
 	return k
@@ -141,9 +145,63 @@ func _show(pose: StringName) -> void:
 func hand_point() -> Vector2:
 	var hp: Vector2 = frames.get_hand(facing, _pose)
 	if hp.x < 0.0 or sprite == null or sprite.texture == null:
-		return Vector2(0, head_y() * 0.55)
+		return body.position + Vector2(0, head_y() * 0.55)
 	var x: float = hp.x if not sprite.flip_h else sprite.texture.get_width() - hp.x
-	return body.position + (sprite.offset + Vector2(x, hp.y)) * sprite.scale
+	# Through the sprite's and the body's own moves (lunge, lean, squash), so the shot leaves the hand.
+	return body.transform * (sprite.transform * (sprite.offset + Vector2(x, hp.y)))
+
+
+## The pose shown now.
+func pose() -> StringName:
+	return _pose
+
+
+## Attack juice over `seconds`: squats and leans back on the wind up, stretches and swings forward
+## on the blow (dir_x: +1 hitting to the right, -1 to the left), then settles.
+func attack_juice(dir_x: float, seconds: float) -> void:
+	if dead:
+		return
+	_kill_juice()
+	var lean: float = 0.07 if dir_x >= 0.0 else -0.07
+	var wind: float = seconds * 0.62
+	_juice = create_tween()
+	_juice.tween_property(self, "squash", -0.09, wind).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_juice.parallel().tween_property(body, "rotation", -lean, wind).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_juice.tween_property(self, "squash", 0.1, seconds * 0.14).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	_juice.parallel().tween_property(body, "rotation", lean * 1.6, seconds * 0.14).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	_juice.tween_property(self, "squash", 0.0, seconds * 0.5).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	_juice.parallel().tween_property(body, "rotation", 0.0, seconds * 0.5).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+
+
+## The winners' cheer when a fight is won: after `delay` seconds, two short hops with a little
+## sway (no new art: the idle pose hops).
+func cheer(delay: float = 0.0) -> void:
+	if dead:
+		return
+	_kill_juice()
+	var side: float = 1.0 if randf() < 0.5 else -1.0
+	var h: float = 30.0 * maxf(depth, 0.4)
+	_juice = create_tween()
+	if delay > 0.0:
+		_juice.tween_interval(delay)
+	for i: int in 2:
+		var tilt: float = 0.12 * side * (1.0 if i == 0 else -1.0)
+		_juice.tween_property(self, "squash", -0.08, 0.08).set_ease(Tween.EASE_OUT)
+		_juice.tween_property(self, "squash", 0.08, 0.08).set_ease(Tween.EASE_OUT)
+		_juice.parallel().tween_property(body, "position:y", -h * (1.0 if i == 0 else 0.7), 0.17).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		_juice.parallel().tween_property(body, "rotation", tilt, 0.17).set_ease(Tween.EASE_OUT)
+		_juice.tween_property(body, "position:y", 0.0, 0.15).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		_juice.parallel().tween_property(body, "rotation", 0.0, 0.15).set_ease(Tween.EASE_IN)
+		_juice.parallel().tween_property(self, "squash", 0.0, 0.15)
+	_juice.tween_property(self, "squash", -0.06, 0.06)
+	_juice.tween_property(self, "squash", 0.0, 0.1)
+
+
+func _kill_juice() -> void:
+	if _juice != null and _juice.is_valid():
+		_juice.kill()
+	_juice = null
+	squash = 0.0
 
 ## Holds one pose for a while, then goes back to idle.
 func set_pose(pose: StringName, seconds: float) -> void:
@@ -193,6 +251,7 @@ func chest() -> Vector2:
 ## Returns the seconds it takes.
 func fall(away: Vector2, seconds: float) -> float:
 	dead = true
+	_kill_juice()
 	_seq.clear()
 	_show(frames.hurt)
 	_pose_left = 1000.0
@@ -267,9 +326,9 @@ func _process(delta: float) -> void:
 		sprite.position = knock
 	if Engine.get_process_frames() % 4 == 0 or _time <= delta:
 		_update_light()
-	# Idle breathing: a tiny squash.
+	# Idle breathing: a tiny squash; attacks and cheers add a bigger one (feet stay put).
 	var b: float = 1.0 + 0.012 * sin(_time * 2.3 + _phase)
-	body.scale = Vector2(2.0 - b, b)
+	body.scale = Vector2((2.0 - b) * (1.0 - squash * 0.6), b * (1.0 + squash))
 	if stun_left > 0.0:
 		stun_left -= delta
 	hp_shown = move_toward(hp_shown, hp_ratio, delta * 1.2)
@@ -277,7 +336,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var w: float = 44.0 * depth
+	var w: float = 44.0 * depth * (BOSS_SCALE if is_boss() else 1.0)
 	# Soft shadow.
 	for i: int in 4:
 		var k: float = 1.0 - i * 0.18
@@ -289,7 +348,7 @@ func _draw() -> void:
 		ring = ring.lightened(0.35)
 	if ghost:
 		var n: int = 16
-		var gw: float = w * (BOSS_SCALE if is_boss() else 1.0)
+		var gw: float = w
 		draw_circle(Vector2.ZERO, gw, Color(0.55, 0.08, 0.05, 0.22))
 		for i: int in n:
 			var a0: float = TAU * i / n
@@ -303,8 +362,21 @@ func _draw() -> void:
 
 ## Ends any lunge or shake and puts the body back.
 func settle() -> void:
+	_kill_juice()
 	body.position = Vector2.ZERO
 	body.rotation = 0.0
 	knock = Vector2.ZERO
 	_seq.clear()
 	_show(frames.idle)
+
+
+## Ready to stand again in a new prep refresh (BoardView reuses units that are still there):
+## same unit, maybe a new place, star or bench state; drops hover, hold and sell fill.
+func reuse(p_star: int, p_on_bench: bool) -> void:
+	star = p_star
+	on_bench = p_on_bench
+	held = false
+	z_index = 0
+	sell_fill = 0.0
+	hovered = false
+	_update_scale()

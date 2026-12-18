@@ -36,9 +36,11 @@ func test_castle_level_2_gives_a_10th_bench_slot() -> void:
 	var back: RunState = RunState.from_dict(FightKit.content(), JSON.parse_string(JSON.stringify(run.to_dict())))
 	assert_eq(back.bench.size(), 10, "kept on save and load")
 	assert_not_null(back.bench[9])
-	assert_eq(BoardGeometry.BENCH_SLOTS, 10)
-	assert_lt(BoardGeometry.bench_center(9).x, BoardGeometry.bench_center(0).x, "the 10th sits left of the first")
+	BoardGeometry.set_bench_slots(10)
+	assert_gt(BoardGeometry.bench_center(9).x, BoardGeometry.bench_center(8).x, "10 slots share the wall, left to right")
+	assert_almost_eq(BoardGeometry.bench_center(9).x, BoardGeometry.BENCH_X1, 0.01, "within the painted wall")
 	assert_eq(BoardGeometry.bench_at(BoardGeometry.bench_center(9)), 9)
+	BoardGeometry.set_bench_slots(9)
 
 
 # ---------------------------------------------------------------- Barracks guard

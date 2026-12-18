@@ -3,7 +3,9 @@
 ##   figure height and an anim map (idle, attack in order, hurt).
 ## - Stand-ins (tools/build/stand_in_units.py): idle/strike/cast/hurt.png on a 320x320 canvas,
 ##   feet at STAND_IN_FOOT, figure STAND_IN_FIG_H tall.
-## Enemies use the raider until their own frames are in (the wild animals have stand-in sets).
+## Enemies use their own set when it is in: the art id RunContent.body() gives each enemy body
+## (raider, raider_archer, ambusher, brute_thrower, caster ...), else the body's own id (wild
+## animals, bosses), else the raider.
 class_name UnitArt
 extends RefCounted
 
@@ -60,12 +62,7 @@ class UnitFrames extends RefCounted:
 
 
 static func frames_for(data: UnitData, enemy: bool) -> UnitFrames:
-	var id: StringName = ENEMY_ID
-	if not enemy and data != null and not data.is_enemy:
-		id = data.id
-	elif data != null and data.is_enemy and _has_own_frames(data.id):
-		# Enemies with their own frames (the wild animals); the rest use the raider.
-		id = data.id
+	var id: StringName = art_id(data, enemy)
 	if _cache.has(id):
 		return _cache[id]
 	var f: UnitFrames = _load_json(id)
@@ -78,7 +75,30 @@ static func frames_for(data: UnitData, enemy: bool) -> UnitFrames:
 
 
 static func _has_own_frames(id: StringName) -> bool:
-	return FileAccess.file_exists("res://art/units/%s/frames.json" % id)
+	return id != &"" and FileAccess.file_exists("res://art/units/%s/frames.json" % id)
+
+
+## The art folder a unit draws from. Your units: their own id. Enemies: their body's art id when
+## that set is painted, else their own id when it is (wild animals, bosses), else the raider.
+static func art_id(data: UnitData, enemy: bool) -> StringName:
+	if data == null:
+		return ENEMY_ID
+	if not enemy and not data.is_enemy:
+		return data.id
+	if data.is_enemy:
+		if _has_own_frames(data.art_id):
+			return data.art_id
+		if _has_own_frames(data.id):
+			return data.id
+	return ENEMY_ID
+
+
+## The id a unit's attack look is keyed by: the body's art id when it has one (even before its set
+## is painted), else its own id.
+static func look_id(data: UnitData) -> StringName:
+	if data == null:
+		return &""
+	return data.art_id if data.art_id != &"" else data.id
 
 
 static func _isolde() -> UnitFrames:
