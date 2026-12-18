@@ -66,7 +66,7 @@ def coll(name, parent=None):
     return c
 
 
-def build(lay):
+def build(lay, backdrop=False):
     root = coll("castle")
     kinds = {}
     sock_c = coll("sockets", root)
@@ -98,16 +98,53 @@ def build(lay):
     g.box(W * CELL / 2, D * CELL / 2, -0.2, W * CELL * 4, D * CELL * 4, 0.2, "grass")
     g.box(W * CELL / 2, D * CELL / 2, -0.15, (W - 1.5) * CELL, (D - 1.5) * CELL, 0.17, "yard")
     g.to_object(root)
+    if backdrop:
+        hills(lay, root)
     return root
+
+
+def hills(lay, root):
+    """Soft green hills and tree clumps round the castle, for the low cameras that see the horizon."""
+    import random
+    W, D = lay["size"]
+    cx, cy = W * CELL / 2, D * CELL / 2
+    rnd = random.Random(7)
+    h = kit.Part("hills")
+    for i in range(28):
+        a = 2 * math.pi * i / 28 + rnd.uniform(-0.08, 0.08)
+        r = rnd.uniform(230, 330)
+        h.cyl(cx + r * math.cos(a), cy + r * math.sin(a), -1, rnd.uniform(60, 110), rnd.uniform(6, 16),
+              "grass" if i % 3 else "leaf", segs=20, r_top=rnd.uniform(8, 25))
+    for i in range(60):                                       # tree clumps on the near fields
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(max(W, D) * CELL * 0.75, 160)
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        s = rnd.uniform(0.9, 1.6)
+        h.cyl(x, y, 0, 0.35 * s, 2.4 * s, "wood", segs=6)
+        h.cyl(x, y, 1.8 * s, 2.3 * s, 3.0 * s, "leaf", segs=10, r_top=1.2 * s)
+        h.cyl(x, y, 4.6 * s, 1.4 * s, 2.2 * s, "leaf", segs=10, r_top=0)
+    h.to_object(root)
 
 
 def light(style="plain"):
     sc = bpy.context.scene
     w = bpy.data.worlds.new("sky")
     w.use_nodes = True
-    bg = w.node_tree.nodes["Background"]
+    nt = w.node_tree
+    bg = nt.nodes["Background"]
     bg.inputs["Color"].default_value = (0.55, 0.65, 0.85, 1)
     bg.inputs["Strength"].default_value = 0.55 if style == "plain" else 0.9    # painted: softer, brighter shadows
+    if style == "painted":                  # the camera sees a clear bright blue sky; the light stays as above
+        sky = nt.nodes.new("ShaderNodeBackground")
+        sky.inputs["Color"].default_value = (0.36, 0.62, 1.0, 1)
+        sky.inputs["Strength"].default_value = 1.25
+        path = nt.nodes.new("ShaderNodeLightPath")
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        out = nt.nodes["World Output"]
+        nt.links.new(path.outputs["Is Camera Ray"], mix.inputs[0])
+        nt.links.new(bg.outputs[0], mix.inputs[1])
+        nt.links.new(sky.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], out.inputs["Surface"])
     sc.world = w
     sun = bpy.data.lights.new("sun", "SUN")
     sun.energy = 3.2 if style == "plain" else 3.6
@@ -268,7 +305,9 @@ def main():
 
     clear()
     kit.STYLE = o.style
-    build(lay)
+    cam_names = [c for c in o.cams.split(",") if c]
+    build(lay, backdrop=any(dict(CAMS.get(c, {}), **lay["camera"].get(c, {})).get("type") == "persp"
+                            for c in cam_names))
     light(o.style)
     ink_lines(o.style == "painted")
     res = tuple(int(v) for v in o.size.lower().split("x"))
