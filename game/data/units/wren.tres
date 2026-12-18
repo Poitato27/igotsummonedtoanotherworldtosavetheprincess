@@ -1,10 +1,9 @@
-[gd_resource type="Resource" script_class="UnitData" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="UnitData" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_effect"]
 [ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_ability"]
 [ext_resource type="Script" path="res://src/data/trait_data.gd" id="3_trait"]
 [ext_resource type="Script" path="res://src/data/unit_data.gd" id="4_unit"]
-[ext_resource type="Resource" path="res://data/traits/mage.tres" id="t_mage"]
 [ext_resource type="Resource" path="res://data/traits/archer.tres" id="t_archer"]
 [ext_resource type="Resource" path="res://data/traits/royal_guard.tres" id="t_royal_guard"]
 
@@ -33,7 +32,7 @@ id = &"wren"
 short_name = "Wren"
 full_name = "Wren Halloway"
 role = 2
-traits = Array[ExtResource("3_trait")]([ExtResource("t_royal_guard"), ExtResource("t_mage"), ExtResource("t_archer")])
+traits = Array[ExtResource("3_trait")]([ExtResource("t_royal_guard"), ExtResource("t_archer")])
 ability = SubResource("Resource_6dll3")
 is_heroine = true
 age = 24
