@@ -320,6 +320,7 @@ def main() -> None:
             pb[bone].rotation_quaternion = rest.inverted() @ q @ rest
         bpy.context.view_layer.update()
 
+    bpy.context.view_layer.update()   # camera matrix must be current before projecting the foot spot
     anchors = {"camera": {"pitch": PITCH, "ortho_m": ORTHO, "res": RES, "foot_px": px(V(0, 0, 0))},
                "spell_hand": unit.get("spell_hand", "hand_r"), "look": unit.get("look", ""), "frames": {}}
     for facing, yaw in FACINGS.items():

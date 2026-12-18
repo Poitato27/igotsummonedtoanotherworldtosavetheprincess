@@ -96,8 +96,8 @@ func _ready() -> void:
 	cam.position = Vector2(960, 540)
 	add_child(cam)
 	cam.make_current()
-	units["maren"] = _make_maren(Vector2(742, 640))
-	units["a"] = _make_raider(Vector2(1103, 318), 1.3)
+	units["maren"] = _make_maren(Vector2(748, 668))
+	units["a"] = _make_raider(Vector2(1100, 300), 1.3)
 	units["b"] = _make_raider(Vector2(1240, 470), 2.1)
 	units["b"].visible = false
 	fx = Node2D.new()
@@ -206,8 +206,8 @@ func _script() -> void:
 	at(0.7, func(): ember_lance(M, A, 0.38))
 	at(2.3, func():
 		B.visible = true
-		hop(B, Vector2(1100, 560), 0.4))
-	at(2.85, func(): hop(B, Vector2(900, 640), 0.4))
+		hop(B, Vector2(1052, 560), 0.4))
+	at(2.85, func(): hop(B, Vector2(870, 668), 0.4))
 	at(3.6, func(): melee(B, M, 0.22))
 	at(4.6, func(): ember_lance(M, B, 1.0))
 	at(6.6, func(): ember_lance(M, A, 0.7))

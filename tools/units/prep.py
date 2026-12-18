@@ -21,11 +21,23 @@ def main() -> None:
     a.add_argument("paint")
     a.add_argument("out")
     a.add_argument("--guide", default="")
+    a.add_argument("--force", default="", help="frame=seed list that overrides the pick, e.g. front_release=2")
+    a.add_argument("--prefer-seed", type=int, default=0,
+                   help="use this seed wherever it passes the check (pick by eye), else the best score")
     o = a.parse_args()
     gd, pd, od = Path(o.guides), Path(o.paint), Path(o.out)
     od.mkdir(parents=True, exist_ok=True)
     anchors = json.loads((gd / "anchors.json").read_text())
-    picks = json.loads((pd / "check.json").read_text())["picks"]
+    check = json.loads((pd / "check.json").read_text())
+    picks = check["picks"]
+    if o.prefer_seed:
+        for key, tries in check["scores"].items():
+            ok = [t for t in tries if t["seed"] == o.prefer_seed and t["shape"] >= check["min_iou"] and t["prop"] >= 0.6]
+            if ok:
+                picks[key] = ok[0]["file"]
+    for item in filter(None, o.force.split(",")):
+        key, seed = item.split("=")
+        picks[key] = next(t["file"] for t in check["scores"][key] if t["seed"] == int(seed))
     res = tuple(anchors["camera"]["res"])
     hand_key = anchors.get("spell_hand", "hand_r")
     foot = anchors["camera"]["foot_px"]
