@@ -38,8 +38,9 @@ func _run() -> void:
 	await _frames(5)
 	await _shot("01_prep")
 	demo._fight()
-	var waits: Array[int] = [40, 40, 50, 60]
+	var waits: Array[int] = [40, 90, 120, 150]
 	for i: int in waits.size():
 		await _frames(waits[i])
+		print("tick ", bv._sim.tick, " over ", bv._sim.is_over())
 		await _shot("%02d_fight" % (i + 2))
 	quit()
