@@ -67,9 +67,9 @@ func _ready() -> void:
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.add_theme_constant_override("separation", 24)
 	var back := IronButton.new()
-	back.text = "Back to title"
+	back.text = "To the castle"
 	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	back.pressed.connect(func() -> void: Game.quit_to_title())
+	back.pressed.connect(func() -> void: Game.goto(Game.CASTLE))
 	buttons.add_child(back)
 	var again := WaxSeal.new()
 	again.text = "New\nrun"

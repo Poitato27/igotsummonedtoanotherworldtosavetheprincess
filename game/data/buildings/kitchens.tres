@@ -24,5 +24,5 @@ level_texts = PackedStringArray("Feast: +6% health.", "Feast: +8% health.", "Fea
 costs = PackedInt32Array(30, 50, 110)
 castle_level_needed = 2
 buys = Array[ExtResource("1_qo6up")]([SubResource("Resource_n783h")])
-spot = Vector2(393, 550)
-plot = PackedVector2Array()
+spot = Vector2(401, 566)
+plot = PackedVector2Array(234, 540, 250, 505, 318, 462, 350, 452, 462, 424, 536, 528, 532, 618, 345, 712, 262, 656, 240, 556)

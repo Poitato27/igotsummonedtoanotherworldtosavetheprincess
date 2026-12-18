@@ -24,5 +24,5 @@ level_texts = PackedStringArray("See 2 nights ahead.", "See 4 nights ahead.", "S
 costs = PackedInt32Array(30, 50, 100)
 castle_level_needed = 2
 buys = Array[ExtResource("1_m5aj6")]([SubResource("Resource_8oj5f")])
-spot = Vector2(1478, 610)
+spot = Vector2(1508, 627)
 plot = PackedVector2Array()

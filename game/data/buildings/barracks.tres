@@ -25,5 +25,5 @@ level_texts = PackedStringArray("A random 1-cost unit every night (2 gold from n
 costs = PackedInt32Array(0, 40, 110)
 free = true
 buys = Array[ExtResource("1_ogex4")]([SubResource("Resource_x3hrc")])
-spot = Vector2(810, 240)
+spot = Vector2(826, 250)
 plot = PackedVector2Array()

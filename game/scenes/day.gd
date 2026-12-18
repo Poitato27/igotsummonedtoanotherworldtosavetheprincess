@@ -2,6 +2,8 @@
 ## the middle, Tonight on the right, Start night below it.
 extends Control
 
+const MAX_BUY_ROWS: int = 5
+
 var run: RunState
 var _rng := RandomNumberGenerator.new()
 var _banner: NightBanner
@@ -13,7 +15,6 @@ var _tonight: VBoxContainer
 var _tip: Label
 var _start: WaxSeal
 var _castle: WaxSeal
-var _overlay: Control
 
 
 func _ready() -> void:
@@ -180,12 +181,23 @@ func refresh() -> void:
 		c.queue_free()
 	var buys: Array[DayBuy] = run.ready_to_buy()
 	var has_keep: bool = false
+	var shown: int = 0
+	var more: int = 0
 	for b: DayBuy in buys:
 		if String(b.id).contains("keep"):
 			has_keep = true
-		_buy_row(b.display_name, b.effect_text, b.price, _buy.bind(b.id))
+		# Only what you can use today; waits and full uses are on the castle grounds.
+		if not b.can_buy and b.why_not != "Not enough gold":
+			continue
+		if shown >= MAX_BUY_ROWS:
+			more += 1
+			continue
+		shown += 1
+		_buy_row(b.display_name, b.effect_text, b.price, _buy.bind(b.id) if b.pick == &"" else _open_castle_at.bind(b.building))
 	if not has_keep and run.keep_price() > 0:
 		_buy_row("Upgrade Keep", "One more unit on the board.", run.keep_price(), _buy_keep)
+	if more > 0:
+		_buys.add_child(Period.label("%d more on the castle grounds." % more, 16, Period.INK2, Period.ITALIC_FONT))
 	if _buys.get_child_count() == 0:
 		_buys.add_child(Period.label("Nothing to buy today.", 16, Period.INK2, Period.ITALIC_FONT))
 	# tonight
@@ -200,6 +212,19 @@ func refresh() -> void:
 		_tonight.add_child(_rule_row(et.display_name, et.rule_text, et.color if et.color != Color.WHITE else Period.RED))
 	for m: NightModifierData in run.modifiers_for(run.night):
 		_tonight.add_child(_rule_row(m.display_name, m.rule_text, Period.BLUE))
+	var ahead: int = CastleBuys.scout_nights(run)
+	ahead = mini(ahead, 4)
+	if ahead > 0 and run.night < RunState.NIGHTS:
+		_tonight.add_child(_section("Ahead (Watchtower)"))
+		for n: int in range(run.night + 1, mini(RunState.NIGHTS, run.night + ahead) + 1):
+			var net: EnemyTypeData = run.enemy_type_for(n)
+			var mods: PackedStringArray = []
+			for m: NightModifierData in run.modifiers_for(n):
+				mods.append(m.display_name)
+			var line: String = "Night %d: %s" % [n, net.display_name if net != null else "?"]
+			if not mods.is_empty():
+				line += " · " + ", ".join(mods)
+			_tonight.add_child(Period.label(line, 15, Period.INK2))
 	_tonight.add_child(HSeparator.new())
 	var team := RichTextLabel.new()
 	team.bbcode_enabled = true
@@ -291,54 +316,17 @@ func _refresh_keep_focus() -> void:
 
 
 func restore_focus() -> void:
-	if _overlay != null:
-		return
 	_start.grab_focus()
 
 
+## Buys where you pick something (Hire, Muster ...) open that building on the castle grounds.
+func _open_castle_at(building: StringName) -> void:
+	CastleGrounds.open_at = building
+	Game.goto(Game.CASTLE)
+
+
 func _open_castle() -> void:
-	_overlay = Control.new()
-	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_overlay.add_child(Period.cover(load("res://art/ui/plates/yard.jpg"), 0.15))
-	var p := PeriodPanel.new()
-	p.shape = PeriodPanel.Shape.ARCH
-	p.arch_height = 60.0
-	p.title = "The castle"
-	p.ribbon_blue = true
-	p.pad = Vector4(40, 0, 40, 28)
-	p.custom_minimum_size = Vector2(560, 0)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 16)
-	var l := Period.label("More coming soon. This is where you'll walk the grounds, build and upgrade the castle between nights.", 19, Period.INK)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.custom_minimum_size = Vector2(480, 0)
-	v.add_child(l)
-	var back := IronButton.new()
-	back.text = "Back to the wall"
-	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	back.pressed.connect(_close_castle)
-	v.add_child(back)
-	p.add_child(v)
-	var c := CenterContainer.new()
-	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	c.add_child(p)
-	_overlay.add_child(c)
-	add_child(_overlay)
-	back.grab_focus()
-
-
-func _close_castle() -> void:
-	if _overlay != null:
-		_overlay.queue_free()
-		_overlay = null
-	_castle.grab_focus()
-
-
-func _unhandled_input(e: InputEvent) -> void:
-	if _overlay != null and e.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		_close_castle()
+	Game.goto(Game.CASTLE)
 
 
 ## A Ready to buy line: name and effect on the left, price on the right.

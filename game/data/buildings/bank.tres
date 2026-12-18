@@ -48,5 +48,5 @@ level_texts = PackedStringArray("Savings once a run.", "Savings twice a run.", "
 costs = PackedInt32Array(0, 40, 110)
 free = true
 buys = Array[ExtResource("1_dg5ik")]([SubResource("Resource_o1o27"), SubResource("Resource_d6c77"), SubResource("Resource_ocls3")])
-spot = Vector2(1372, 410)
+spot = Vector2(1399, 423)
 plot = PackedVector2Array()

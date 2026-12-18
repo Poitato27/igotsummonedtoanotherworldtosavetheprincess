@@ -37,5 +37,5 @@ level_texts = PackedStringArray("Upgrade Keep and Hire.")
 costs = PackedInt32Array()
 free = true
 buys = Array[ExtResource("1_3vr2e")]([SubResource("Resource_5ags7"), SubResource("Resource_syi08")])
-spot = Vector2(505, 290)
+spot = Vector2(515, 301)
 plot = PackedVector2Array()

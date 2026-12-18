@@ -25,5 +25,5 @@ about = "Hang Out with any heroine or unit you own."
 level_texts = PackedStringArray("Hang Out.", "Your first Hang Out each day is free, and Champion.", "Once a run, a dinner in the Hall with everyone at the table.")
 costs = PackedInt32Array(20, 30, 70)
 buys = Array[ExtResource("1_64mjl")]([SubResource("Resource_m8w06")])
-spot = Vector2(443, 810)
-plot = PackedVector2Array()
+spot = Vector2(452, 831)
+plot = PackedVector2Array(84, 840, 600, 564, 710, 728, 706, 928, 80, 928)

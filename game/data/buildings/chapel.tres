@@ -36,5 +36,5 @@ level_texts = PackedStringArray("Blessing: a random boon.", "Blessing: pick 1 of
 costs = PackedInt32Array(30, 60, 120)
 castle_level_needed = 2
 buys = Array[ExtResource("1_2o4ff")]([SubResource("Resource_0njx6"), SubResource("Resource_3uvpv")])
-spot = Vector2(1072, 330)
+spot = Vector2(1093, 342)
 plot = PackedVector2Array()

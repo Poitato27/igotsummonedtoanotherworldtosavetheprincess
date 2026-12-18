@@ -34,5 +34,5 @@ level_texts = PackedStringArray("Open the gate and Trader.", "Nothing new yet.",
 costs = PackedInt32Array(40, 70, 150)
 castle_level_needed = 3
 buys = Array[ExtResource("1_anag6")]([SubResource("Resource_wk6la"), SubResource("Resource_dirrs")])
-spot = Vector2(130, 330)
+spot = Vector2(133, 342)
 plot = PackedVector2Array()

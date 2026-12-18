@@ -34,5 +34,5 @@ about = "Your builders fix the castle every dawn for free. Each level also gives
 level_texts = PackedStringArray("+5 max health. Fixes 1 health every dawn.", "+10 max health. Fixes 2 every dawn. Boiling oil.", "+15 max health. Fixes 3 every dawn.")
 costs = PackedInt32Array(20, 40, 90)
 buys = Array[ExtResource("1_xombo")]([SubResource("Resource_in1tw"), SubResource("Resource_iwqtf")])
-spot = Vector2(1108, 160)
+spot = Vector2(1130, 168)
 plot = PackedVector2Array()

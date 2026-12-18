@@ -23,5 +23,5 @@ level_texts = PackedStringArray("Battle plan.", "Nothing new yet.", "Nothing new
 costs = PackedInt32Array(50, 90, 180)
 castle_level_needed = 3
 buys = Array[ExtResource("1_i3tcr")]([SubResource("Resource_xtxie")])
-spot = Vector2(948, 290)
+spot = Vector2(967, 301)
 plot = PackedVector2Array()

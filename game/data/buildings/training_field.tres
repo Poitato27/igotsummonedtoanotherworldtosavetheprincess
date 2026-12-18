@@ -38,5 +38,5 @@ level_texts = PackedStringArray("Drill: +6% attack.", "Drill: +8% attack, and Tr
 costs = PackedInt32Array(0, 40, 110)
 free = true
 buys = Array[ExtResource("1_cqoes")]([SubResource("Resource_e6b1f"), SubResource("Resource_vvkww")])
-spot = Vector2(720, 680)
+spot = Vector2(734, 699)
 plot = PackedVector2Array()
