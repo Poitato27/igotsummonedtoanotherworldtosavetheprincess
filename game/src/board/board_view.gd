@@ -25,6 +25,8 @@ const NUMBER_SIDE_STEP: float = 110.0
 signal unit_hovered(unit: Variant)   # OwnedUnit, or CombatUnit during fights, or null
 signal move_requested(from_zone: int, from_index: int, to_zone: int, to_index: int)
 signal sell_requested(zone: int, index: int)
+## A pad Y pressed on a unit and let go before the sell hold filled: Y's tap job (lock the shop).
+signal sell_tapped
 signal fight_finished(result: FightResult)
 
 enum Mode { EMPTY, PREP, FIGHT }
@@ -380,6 +382,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _sell_key != "":
 			_cancel_sell()
 			get_viewport().set_input_as_handled()
+			if event is InputEventJoypadButton:
+				sell_tapped.emit()
 		return
 	var dir := Vector2i.ZERO
 	if event.is_action_pressed("ui_left", true):

@@ -67,6 +67,7 @@ func _make_board() -> void:
 	board.unit_hovered.connect(_on_hover)
 	board.move_requested.connect(func(fz: int, fi: int, tz: int, ti: int) -> void: night.move(fz as NightState.Zone, fi, tz as NightState.Zone, ti))
 	board.sell_requested.connect(_on_sell)
+	board.sell_tapped.connect(func() -> void: night.toggle_lock())
 	board.fight_finished.connect(_on_fight_finished)
 
 
@@ -204,11 +205,13 @@ func _refresh_top() -> void:
 	if run.night == 0:
 		_banner.line = "Night 0, fight %d of %d" % [mini(night.fight, n_fights), n_fights]
 	else:
-		_banner.line = "Fight %d of 5 · %s night" % [mini(night.fight, 5), String(run.night_kind(run.night))]
+		var kind: StringName = run.night_kind(run.night)
+		_banner.line = ("Fight %d of 5 on the final night" % mini(night.fight, 5)) if kind == &"final" \
+				else "Fight %d of 5 on a %s night" % [mini(night.fight, 5), String(kind)]
 	_plate.health = run.castle_health
 	_plate.health_max = run.castle_max
 	_plate.gold = run.gold
-	_plate.gold_line = "win +%d · lose +%d" % [night.gold_if_win(), night.gold_if_lose()]
+	_plate.gold_line = "Win +%d, lose +%d" % [night.gold_if_win(), night.gold_if_lose()]
 	if _chips.get_child_count() == 0:
 		var et: EnemyTypeData = run.enemy_type_for(run.night)
 		if et != null:
@@ -388,7 +391,7 @@ func _show_result(fight_no: int, n_fights: int, res: Dictionary) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	p.add_child(v)
-	var sub := Period.label("Fight %d of %d %s" % [fight_no, n_fights, "won" if won else "lost"], 19, Period.INK3)
+	var sub := Period.label("Fight %d of %d %s" % [fight_no, n_fights, "won" if won else "lost"], Period.SMALL, Period.INK2)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(sub)
 	var discs := HBoxContainer.new()
