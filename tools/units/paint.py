@@ -31,7 +31,7 @@ TEXT["shade"] = TEXT["flat"]
 BACK_TEXT = ("Repaint image 1 as the character from image 2, SEEN FROM BEHIND. We look at her back: we see the back "
              "of her head, her long hair falling down her back and the back of her robe. Her face is NOT visible, she "
              "looks away from us, into the picture. Keep the exact pose, arm positions, camera angle from above, size "
-             "and place in the frame of the simple figure in image 1, and keep the book in her hand where it is. Use "
+             "and place in the frame of the simple figure in image 1, and keep the item in her hand (book, sword, bow...) exactly where it is. Use "
              "the hair, clothes, colours and soft painted anime style of image 2. Full body from head to feet. Plain "
              "white background, no shadow, no effects, no text.")
 LOOK_TEXT = ("Repaint this simple 3D figure as a finished soft painted anime game character: {look}. Keep the exact "

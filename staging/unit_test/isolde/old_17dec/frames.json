@@ -1,0 +1,56 @@
+{
+ "about": "17 Dec klein poses of Isolde (front view only, painted facing left)",
+ "fig_h": 454,
+ "facings": {
+  "front": {
+   "idle": {
+    "img": "idle_0.png",
+    "hand": [
+     19.5,
+     408.0
+    ],
+    "foot": [
+     97.5,
+     466
+    ],
+    "flip": true
+   },
+   "windup": {
+    "img": "windup_2.png",
+    "hand": [
+     177.65,
+     4.8
+    ],
+    "foot": [
+     93.5,
+     474
+    ],
+    "flip": true
+   },
+   "strike": {
+    "img": "strike_0.png",
+    "hand": [
+     6.3,
+     38.4
+    ],
+    "foot": [
+     157.5,
+     470
+    ],
+    "flip": true
+   },
+   "hurt": {
+    "img": "hurt_2.png",
+    "hand": [
+     209.1,
+     216.0
+    ],
+    "foot": [
+     123.0,
+     473
+    ],
+    "flip": true
+   }
+  }
+ }
+}

@@ -130,6 +130,21 @@ def attach(o: bpy.types.Object, arm: bpy.types.Object, bone: str, color: str, ma
     o["mask"] = mask
 
 
+def beam(a: Vector, b: Vector, width: float, thick: float, flat_axis: Vector = Vector((1, 0, 0))):
+    """Flat box from a to b (a blade): `width` across, `thick` deep. flat_axis = which way the wide side faces."""
+    def build(bm):
+        d = b - a
+        bmesh.ops.create_cube(bm, size=1)
+        z = d.normalized()
+        x = (flat_axis - z * flat_axis.dot(z))
+        x = x.normalized() if x.length > 1e-4 else z.orthogonal().normalized()
+        y = z.cross(x)
+        rot = Matrix((x, y, z)).transposed().to_4x4()
+        bmesh.ops.transform(bm, matrix=Matrix.Translation((a + b) / 2) @ rot @ Matrix.Diagonal((width, thick, d.length, 1)),
+                            verts=bm.verts)
+    return build
+
+
 def V(*a) -> Vector:
     return Vector(a)
 
@@ -143,40 +158,61 @@ def build_body(arm, unit: dict) -> list[bpy.types.Object]:
         parts.append(o)
 
     B = {k: (V(*h), V(*t)) for k, (h, t, _) in BONES.items()}
+    knight = unit.get("outfit") == "knight"
+    cloth = "armor" if knight else "robe"          # torso and arms
+    legs, feet = ("armor", "armor") if knight else ("under", "boots")
+    hands = "leather" if knight else "skin"
     # head, neck, hair
     add("head", ball(0.14, V(0, -0.01, 1.54), (0.95, 1, 1.08)), "Head", "skin", "skin")
     add("neck", cone(0.055, 0.05, V(0, 0, 1.3), V(0, 0, 1.42)), "Neck", "skin", "skin")
     add("hair_top", ball(0.152, V(0, 0.015, 1.57), (1, 1, 1.02)), "Head", "hair", "skin")
     if unit.get("hair") == "long":
         add("hair_long", box((0.26, 0.08, 0.34), V(0, 0.1, 1.36)), "Head", "hair", "skin")
+    elif unit.get("hair") == "very_long":
+        add("hair_long", box((0.27, 0.08, 0.6), V(0, 0.12, 1.24)), "Head", "hair", "skin")
+    if unit.get("helmet"):
+        add("helmet", ball(0.162, V(0, 0.005, 1.6), (1, 1.04, 0.82)), "Head", "armor", "body")
+        add("visor_rim", cone(0.165, 0.165, V(0, 0, 1.58), V(0, 0, 1.6), 24), "Head", "trim", "body")
     # torso
-    add("chest", cone(0.15, 0.18, V(0, 0, 1.02), V(0, 0, 1.32)), "Chest", "robe")
-    add("shoulders", ball(0.2, V(0, 0, 1.27), (1.1, 0.65, 0.35)), "UpperChest", "robe")
+    add("chest", cone(0.15, 0.18, V(0, 0, 1.02), V(0, 0, 1.32)), "Chest", cloth)
+    add("shoulders", ball(0.2, V(0, 0, 1.27), (1.1, 0.65, 0.35)), "UpperChest", cloth)
+    if knight:
+        for x in (0.2, -0.2):
+            add(f"pauldron{x}", ball(0.1, V(x, 0, 1.3), (1.1, 1.1, 0.8)), "UpperChest", "armor")
+        add("tabard_chest", box((0.22, 0.02, 0.3), V(0, -0.17, 1.13)), "Chest", "tabard")
     add("belt", cone(0.165, 0.165, V(0, 0, 0.92), V(0, 0, 0.98)), "Hips", "trim")
     # arms
     for s, x in (("Left", 1), ("Right", -1)):
         h, t = B[f"{s}UpperArm"]
-        add(f"{s}_upper", cone(0.065, 0.06, h, t), f"{s}UpperArm", "robe")
+        add(f"{s}_upper", cone(0.065, 0.06, h, t), f"{s}UpperArm", cloth)
         h, t = B[f"{s}LowerArm"]
         if unit.get("outfit") == "robe":
             add(f"{s}_sleeve", cone(0.06, 0.11, h, t), f"{s}LowerArm", "robe")
             add(f"{s}_cuff", cone(0.112, 0.112, t + (h - t) * 0.08, t), f"{s}LowerArm", "trim")
         else:
-            add(f"{s}_lower", cone(0.055, 0.048, h, t), f"{s}LowerArm", "robe")
+            add(f"{s}_lower", cone(0.058, 0.06 if knight else 0.048, h, t), f"{s}LowerArm", cloth)
         h, t = B[f"{s}Hand"]
-        add(f"{s}_hand", ball(0.06, (h + t) / 2, (0.8, 0.6, 1.2)), f"{s}Hand", "skin", "skin")
+        add(f"{s}_hand", ball(0.06, (h + t) / 2, (0.8, 0.6, 1.2)), f"{s}Hand", hands, "skin")
     # legs and boots
     for s in ("Left", "Right"):
         h, t = B[f"{s}UpperLeg"]
-        add(f"{s}_thigh", cone(0.085, 0.07, h, t), f"{s}UpperLeg", "under")
+        add(f"{s}_thigh", cone(0.085, 0.07, h, t), f"{s}UpperLeg", legs)
         h, t = B[f"{s}LowerLeg"]
-        add(f"{s}_shin", cone(0.07, 0.06, h, t), f"{s}LowerLeg", "boots")
+        add(f"{s}_shin", cone(0.07, 0.065 if knight else 0.06, h, t), f"{s}LowerLeg", feet)
+        if knight:
+            add(f"{s}_knee", ball(0.075, h), f"{s}LowerLeg", "armor")
         h, t = B[f"{s}Foot"]
-        add(f"{s}_foot", ball(0.06, (h + t) / 2 + V(0, 0, -0.01), (0.9, 1.6, 0.6)), f"{s}Foot", "boots")
+        add(f"{s}_foot", ball(0.06, (h + t) / 2 + V(0, 0, -0.01), (0.9, 1.6, 0.6)), f"{s}Foot", feet)
     if unit.get("outfit") == "robe":
         add("skirt", cone(0.17, 0.36, V(0, 0, 0.95), V(0, 0, 0.06), 32), "Hips", "robe")
         add("hem", cone(0.362, 0.362, V(0, 0, 0.1), V(0, 0, 0.06), 32), "Hips", "trim")
         add("front_panel", box((0.14, 0.02, 0.82), V(0, -0.27, 0.5), Matrix.Rotation(math.radians(-14), 3, "X")), "Hips", "under")
+    if knight:
+        add("faulds", cone(0.17, 0.22, V(0, 0, 0.95), V(0, 0, 0.74), 24), "Hips", "armor")
+        tilt = Matrix.Rotation(math.radians(-6), 3, "X")
+        add("tabard_front", box((0.24, 0.02, 0.62), V(0, -0.2, 0.62), tilt), "Hips", "tabard")
+        add("tabard_back", box((0.26, 0.02, 0.62), V(0, 0.2, 0.62), tilt.transposed()), "Hips", "tabard")
+        add("tabard_trim", box((0.25, 0.022, 0.04), V(0, -0.215, 0.33), tilt), "Hips", "trim")
     # props
     for bone, prop in unit.get("props", {}).items():
         h, t = B[bone]
@@ -190,6 +226,13 @@ def build_body(arm, unit: dict) -> list[bpy.types.Object]:
         elif prop == "sword":
             add("blade", box((0.06, 0.015, 0.8), c + V(0, -0.02, 0.5)), bone, "trim", "prop")
             add("guard", box((0.22, 0.04, 0.04), c + V(0, -0.02, 0.08)), bone, "book", "prop")
+        elif prop == "longsword":
+            # held in the fist: the blade carries on from the hand along the hand's direction
+            d = (t - h).normalized()
+            add("grip", beam(t - d * 0.12, t + d * 0.08, 0.035, 0.035), bone, "leather", "prop")
+            add("guard", beam(t + d * 0.08 + V(0.13, 0, 0), t + d * 0.08 - V(0.13, 0, 0), 0.04, 0.04, V(0, 0, 1)), bone, "trim", "prop")
+            add("blade", beam(t + d * 0.1, t + d * 0.92, 0.065, 0.016), bone, "blade", "prop")
+            add("pommel", ball(0.03, t - d * 0.14), bone, "trim", "prop")
         elif prop == "shield":
             add("shield", cone(0.3, 0.3, c + V(0.06, 0, 0), c + V(0.1, 0, 0), 32), bone, "book", "prop")
     return parts
@@ -289,7 +332,8 @@ def main() -> None:
     sun.rotation_euler = (math.radians(40), math.radians(-25), math.radians(-30))
     sc.collection.objects.link(sun)
     cam = bpy.data.cameras.new("cam")
-    cam.type, cam.ortho_scale = "ORTHO", ORTHO
+    ortho = float(unit.get("frame_m", ORTHO))   # bigger for units with long weapons
+    cam.type, cam.ortho_scale = "ORTHO", ortho
     co = bpy.data.objects.new("cam", cam)
     sc.collection.objects.link(co)
     sc.camera = co
@@ -321,7 +365,7 @@ def main() -> None:
         bpy.context.view_layer.update()
 
     bpy.context.view_layer.update()   # camera matrix must be current before projecting the foot spot
-    anchors = {"camera": {"pitch": PITCH, "ortho_m": ORTHO, "res": RES, "foot_px": px(V(0, 0, 0))},
+    anchors = {"camera": {"pitch": PITCH, "ortho_m": ortho, "res": RES, "foot_px": px(V(0, 0, 0))},
                "spell_hand": unit.get("spell_hand", "hand_r"), "look": unit.get("look", ""), "frames": {}}
     for facing, yaw in FACINGS.items():
         arm.rotation_euler = (0, 0, math.radians(yaw))
