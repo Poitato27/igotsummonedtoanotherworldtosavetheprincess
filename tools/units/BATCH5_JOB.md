@@ -15,3 +15,7 @@ Push after each unit so the cloud can pick and prep early.
 3. Sera: flame sword at a sword's length (prop flamesword). Re-run fit.py on her model into guides3d_v4, then paint.
 4. Isolde: wider blade with a point. Re-run fit.py with units/isolde_bare.json on her model into guides3d_v2,
    then paint.
+5. Astrid: now a front-line knight with an ice sword (units/astrid.json changed). Her A-pose had empty hands, so
+   reuse model.glb, front.png and back.png; re-run fit.py into guides3d_sword, then paint.
+6. Redo if batch 4 used the old files: vex (two knives now, melee poses) and brute_thrower (throws a rock).
+   Fit and paint again with the new unit files; their A-poses and models can stay if the hands are empty.
