@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"cleric"
 display_name = "Cleric"
-text = "All your units start with a 100 / 220 shield for 6 s. Clerics heal 20% / 40% more."
+text = "Your whole team starts each fight with a shield that lasts 6 seconds, and Clerics heal more. At 2: a 100 shield and 20% more healing. At 3: a 220 shield and 40% more healing."
 tiers = PackedInt32Array(2, 3)
 bonus_stat = 6
 bonus_values = PackedInt32Array(200, 400)

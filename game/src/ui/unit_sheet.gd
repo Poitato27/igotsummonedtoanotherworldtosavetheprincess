@@ -18,6 +18,7 @@ var _top: Control
 var _tally_foot: Label
 var _tabs: Array[IronButton] = []
 var _mode: StringName = &""
+var _sim_last: CombatSim
 
 
 func _init() -> void:
@@ -80,7 +81,7 @@ func show_empty() -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 12)   # the ribbon's tails hang below its box
 	_body.add_child(gap)
-	var l := Period.label("Point at a unit on the board, the bench or in the shop to see her sheet here.", Period.SMALL, Period.INK2, Period.ITALIC_FONT)
+	var l := Period.label("Point at a unit on the board, the bench or in the shop to see its sheet here.", Period.SMALL, Period.INK2, Period.ITALIC_FONT)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_body.add_child(l)
@@ -192,42 +193,124 @@ func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
 		if config != null:
 			var mana: int = config.base_mana_max[clampi(d.cost, 1, 5) - 1]
 			_body.add_child(Period.label("Needs %d mana" % mana, Period.SMALL, Period.BLUE, Period.XBOLD_FONT))
-	# her traits on your board
+	# how close she is to the next star (your own units)
+	var ns: NightState = _night()
+	if ns != null and not d.is_enemy and unit != null and not (unit is UnitData) and not (unit is CombatUnit) and star < 3:
+		var have: int = ns.run._copies(d, star).size()
+		_body.add_child(_star_line(d, star, have))
+	# traits on your board
 	if not board_traits.is_empty() and not d.traits.is_empty():
 		_body.add_child(HSeparator.new())
-		var h := Period.title_label("Her traits on your board", Period.BODY, Period.RED_TEXT)
+		var h := Period.title_label("Traits on your board", Period.BODY, Period.RED_TEXT)
 		h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_body.add_child(h)
 		for t: TraitData in d.traits:
-			var count: int = 0
-			for e: Dictionary in board_traits:
-				var et: TraitData = e["trait"]
-				if et.id == t.id:
-					count = int(e["count"])
-			var next: int = t.tiers[t.tiers.size() - 1] if not t.tiers.is_empty() else 1
-			for tier: int in t.tiers:
-				if count < tier:
-					next = tier
-					break
-			_body.add_child(_trait_bar(t, count, next))
+			var count: int = _count_of(board_traits, t)
+			_body.add_child(_trait_bar(t, count, count))
 
 
-func _trait_bar(t: TraitData, count: int, next: int) -> Control:
+## A unit in the shop: her sheet, how many copies you have toward a star, and what her traits would
+## become if you bought her and put her on the board ("Knight 2 → 3").
+func show_shop_unit(d: UnitData, ns: NightState) -> void:
+	show_unit(d)
+	if d == null or ns == null or ns.run == null:
+		return
+	var have: int = ns.run._copies(d, 1).size()
+	_body.add_child(_star_line(d, 1, have, true))
+	if d.traits.is_empty():
+		return
+	var board_traits: Array[Dictionary] = ns.active_traits()
+	var on_board: bool = false
+	for h: int in ns.run.board:
+		if (ns.run.board[h] as OwnedUnit).data.id == d.id:
+			on_board = true
+	_body.add_child(HSeparator.new())
+	var head: String = "If you buy %s and put %s on the board" % [d.object_pronoun(), d.object_pronoun()]
+	var hl := Period.title_label(head, Period.BODY, Period.RED_TEXT)
+	hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_body.add_child(hl)
+	if on_board:
+		var same := Period.label("%s is already on your board, so the traits stay the same." % d.short_name, Period.SMALL, Period.INK2, Period.ITALIC_FONT)
+		same.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_body.add_child(same)
+	for t: TraitData in d.traits:
+		var now: int = _count_of(board_traits, t)
+		_body.add_child(_trait_bar(t, now, now if on_board else now + 1))
+
+
+## "Buy 1 more Kes to make a 2-star Kes." (the third copy joins the other two).
+func _star_line(d: UnitData, star: int, have: int, shop: bool = false) -> Control:
+	var need: int = 3 - have - (1 if shop else 0)
+	var nm: String = d.short_name
+	var text: String
+	var col: Color = Period.INK2
+	if star >= 3:
+		text = "%s is at 3 stars, the most there is." % nm
+	elif shop and need <= 0:
+		text = "Buying this %s makes a %d-star %s." % [nm, star + 1, nm]
+		col = Period.GOLD_DARK
+	elif need <= 0:
+		text = "This %s joins the others into a %d-star %s." % [nm, star + 1, nm]
+	elif star == 1:
+		text = "Get %d more %s to make a %d-star %s." % [need, nm, star + 1, nm]
+	else:
+		text = "Get %d more %d-star %s to make a %d-star %s." % [need, star, nm, star + 1, nm]
+	if shop and have == 0:
+		text += " Three of the same unit join into one stronger unit."
+	var l := Period.label(text, Period.SMALL, col, Period.BOLD_FONT)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return l
+
+
+func _count_of(board_traits: Array[Dictionary], t: TraitData) -> int:
+	for e: Dictionary in board_traits:
+		var et: TraitData = e["trait"]
+		if et.id == t.id:
+			return int(e["count"])
+	return 0
+
+
+func _night() -> NightState:
+	var game: Node = get_node_or_null("/root/Game") if is_inside_tree() else null
+	return game.get("night") as NightState if game != null else null
+
+
+## One trait row: badge, name, the steps as pips and "2/4" (now == after), or "2 → 3" with the pips
+## showing the count after the buy and a note when that turns on a step.
+func _trait_bar(t: TraitData, now: int, after: int) -> Control:
+	var next: int = t.tiers[t.tiers.size() - 1] if not t.tiers.is_empty() else 1
+	for tier: int in t.tiers:
+		if after < tier:
+			next = tier
+			break
+	var gains: bool = after != now and t.tier_for(after) > t.tier_for(now)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	row.add_child(TraitBadge.make(t, count == 0, true))
+	row.add_child(TraitBadge.make(t, after == 0, true))
 	var n := Period.label(t.display_name, Period.SMALL, Period.INK, Period.XBOLD_FONT)
 	n.custom_minimum_size.x = 96
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(n)
 	var bar := _Pips.new()
-	bar.filled = count
+	bar.filled = after
+	bar.before = now
 	bar.total = next
 	bar.color = t.color
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(bar)
-	row.add_child(Period.label("%d/%d" % [count, next], Period.SMALL, Period.INK2, Period.BOLD_FONT))
-	return row
+	var num: String = "%d/%d" % [now, next] if now == after else "%d → %d" % [now, after]
+	row.add_child(Period.label(num, Period.SMALL, Period.INK if now != after else Period.INK2, Period.XBOLD_FONT))
+	v.add_child(row)
+	if gains:
+		var what: String = "turns on" if t.tier_for(now) < 0 else "gets stronger"
+		var g := Period.label("%s %s at %d." % [t.display_name, what, t.tiers[t.tier_for(after)]], Period.CAPTION, t.color.darkened(0.35), Period.XBOLD_FONT)
+		g.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		v.add_child(g)
+	return v
 
 
 ## During a fight: who dealt, took or healed the most. sim.units holds both teams.
@@ -254,6 +337,8 @@ func show_tally(sim: CombatSim) -> void:
 			b.pressed.connect(_set_tally_mode.bind(i))
 			tabs.add_child(b)
 			_tabs.append(b)
+		ButtonPrompt.attach(_tabs[0], &"tab_prev")
+		ButtonPrompt.attach(_tabs[_tabs.size() - 1], &"tab_next", false, true)
 		_body.add_child(tabs)
 		# Every unit of your team gets a row (up to 9 with Battle plan); the list scrolls if it must.
 		_tally_scroll = ScrollContainer.new()
@@ -269,7 +354,25 @@ func show_tally(sim: CombatSim) -> void:
 		_tally_foot = Period.label("", Period.SMALL, Period.INK2)
 		_tally_foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_body.add_child(_tally_foot)
+	_sim_last = sim
 	_fill_tally(sim)
+
+
+## LT / RT (or Q / W) step through Dealt, Taken and Healed while the tally shows.
+func _unhandled_input(e: InputEvent) -> void:
+	if _mode != &"tally" or not is_visible_in_tree():
+		return
+	if ButtonPrompt.pressed(e, &"tab_next"):
+		cycle_tab(1)
+	elif ButtonPrompt.pressed(e, &"tab_prev"):
+		cycle_tab(-1)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func cycle_tab(step: int) -> void:
+	_set_tally_mode(wrapi(int(tally_mode) + step, 0, 3))
 
 
 func _set_tally_mode(i: int) -> void:
@@ -277,6 +380,8 @@ func _set_tally_mode(i: int) -> void:
 	for j: int in _tabs.size():
 		_tabs[j].set_pressed_no_signal(j == i)
 		_tabs[j].queue_redraw()
+	if _sim_last != null and _tally_rows != null:
+		_fill_tally(_sim_last)
 
 
 ## What a unit scores on a tally tab.
@@ -418,6 +523,7 @@ class _TallyRow extends HBoxContainer:
 ## Segmented trait bar, or a solid bar (tally).
 class _Pips extends Control:
 	var filled: int = 0
+	var before: int = -1   # pips past this one are the buy (drawn lighter, with a ring)
 	var total: int = 1
 	var color: Color = Color.WHITE
 	var solid: bool = false
@@ -439,7 +545,11 @@ class _Pips extends Control:
 		var gap: float = 4.0
 		var w: float = (size.x - gap * (n - 1)) / n
 		for i: int in n:
-			draw_rect(Rect2(i * (w + gap), y, w, h), color if i < filled else Color("d6c4a0"))
+			var cell := Rect2(i * (w + gap), y, w, h)
+			var new_one: bool = before >= 0 and i >= before and i < filled
+			draw_rect(cell, color.lightened(0.3) if new_one else (color if i < filled else Color("d6c4a0")))
+			if new_one:
+				draw_rect(cell.grow(1.0), Period.INK, false, 1.5)
 
 
 ## The round red seal with a sword, over the tally.
