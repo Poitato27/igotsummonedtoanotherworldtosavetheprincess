@@ -609,10 +609,13 @@ func test_attacks_squash_and_stretch() -> void:
 	add_child_autofree(bu)
 	bu.setup(null, FightKit.content().unit_by_id(&"isolde"), 1, false)
 	bu.attack_juice(1.0, 0.4)
-	await wait_seconds(0.15)
+	# Step the tween by hand, so a slow CI machine can't skip past the wind-up between two frames.
+	var tw: Tween = bu.get("_juice")
+	tw.pause()
+	tw.custom_step(0.15)
 	assert_lt(bu.squash, -0.01, "squats on the wind up")
 	assert_ne(bu.body.rotation, 0.0, "and leans")
-	await wait_seconds(0.5)
+	tw.custom_step(0.5)
 	assert_almost_eq(bu.squash, 0.0, 0.001, "then settles")
 	assert_almost_eq(bu.body.rotation, 0.0, 0.001)
 
