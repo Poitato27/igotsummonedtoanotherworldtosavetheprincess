@@ -9,3 +9,6 @@ __pycache__/
 # Voice: raw takes (re-filter without re-baking) and private line files (content pack)
 tools/voice/raw/
 tools/voice/*_private.csv
+
+# Castle kit renders and .blend files (made by tools/castle/build.py, re-made any time)
+out/
