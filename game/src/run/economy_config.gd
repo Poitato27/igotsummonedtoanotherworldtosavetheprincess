@@ -61,18 +61,18 @@ const PATH := "res://data/config/economy.tres"
 ## Barracks: gold instead of a unit (full bench, or level 1 from barracks_gold_night on).
 @export var barracks_gold: int = 2
 @export var barracks_gold_night: int = 5
-## Great Hall level 3: Dinner gives every unit in your army this much bond.
-@export var dinner_bond: int = 3
+## Great Hall level 3: Dinner gives every heroine you own this much bond.
+@export var dinner_bond: int = 4
 ## Kitchens level 3: a Feast also heals the castle this much.
 @export var feast_heal: int = 2
 ## Training Field level 3: Drill also gives every unit this much mana at the start of each fight.
 @export var drill_mana: int = 20
 
 @export_group("Difficulty")
-## Story: enemies weaker, castle stronger.
+## Story: enemies have less health, castle has more.
 @export var story_enemy_health_pm: int = -200
 @export var story_castle_bonus: int = 20
-## Levels 1 and 4: enemies stronger. Level 3: rerolls cost more. Level 5: castle health lower.
+## Levels 1 and 4: enemies have more health. Level 3: rerolls cost more. Level 5: castle health lower.
 @export var level_enemy_health_pm: int = 50
 @export var level_reroll_price: int = 3
 @export var level5_castle_loss: int = 10

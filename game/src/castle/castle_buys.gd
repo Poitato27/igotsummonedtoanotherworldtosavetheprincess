@@ -8,6 +8,8 @@ extends RefCounted
 ## The numbers live in data/config/economy.tres (EconomyConfig); these names are kept for the screens.
 static var SURCHARGE_FROM: int = EconomyConfig.main().surcharge_from
 static var SAVINGS_GOLD: int = EconomyConfig.main().savings_gold
+## Start mana that fills any unit's bar (the sim casts as soon as mana reaches the unit's max).
+const BATTLE_PLAN_MANA: int = 1000
 
 
 static func surcharge(power_bought_today: int) -> int:
@@ -67,11 +69,17 @@ static func _line(run: RunState, b: BuildingData, bd: BuyData, lvl: int) -> DayB
 		d.price += surcharge(run.power_today)
 	var why: String = _why_not(run, bd)
 	if why == "" and run.gold < d.price:
-		why = "Not enough gold"
+		d.need_gold = d.price - run.gold
+		why = need_gold_text(d.need_gold)
 	if why != "":
 		d.can_buy = false
 		d.why_not = why
 	return d
+
+
+## "You need 4 more gold." (the same words on every screen).
+static func need_gold_text(n: int) -> String:
+	return "You need %d more gold." % maxi(1, n)
 
 
 ## Price before the surcharge (for Hire and Train recruit: the cheapest pick).
@@ -140,8 +148,8 @@ static func _why_not(run: RunState, bd: BuyData) -> String:
 			if run.boon_choices(1).is_empty():
 				return "No boons left"
 		&"dinner":
-			if run.all_units().is_empty():
-				return "No units in your army"
+			if _heroines_owned(run).is_empty():
+				return "No heroine in your army"
 	return ""
 
 
@@ -226,7 +234,7 @@ static func buy(run: RunState, id: StringName, pick: Variant = null) -> bool:
 				what = "%s: %s" % [bd.display_name, o["label"]]
 		if not found:
 			return false
-	if not line.can_buy and not (line.why_not == "Not enough gold" and run.gold >= cost):
+	if not line.can_buy and not (line.need_gold > 0 and run.gold >= cost):
 		return false
 	if run.gold < cost:
 		return false
@@ -294,15 +302,19 @@ static func _apply_now(run: RunState, id: StringName, pick: Variant) -> void:
 			run.combine_all()
 
 
-## Great Hall level 3, once a run: every unit in your army gets bond (copies once). Game pays it into the
-## profile (RunState.bond_due).
+## Great Hall level 3, once a run: every heroine you own (bench and board, copies once) gets bond. Game
+## pays it into the profile (RunState.bond_due).
 static func _dinner(run: RunState) -> void:
-	var seen: Dictionary = {}
+	for id: StringName in _heroines_owned(run):
+		run.add_bond_due(id, EconomyConfig.main().dinner_bond)
+
+
+static func _heroines_owned(run: RunState) -> Array[StringName]:
+	var out: Array[StringName] = []
 	for o: OwnedUnit in run.all_units():
-		if seen.has(o.data.id):
-			continue
-		seen[o.data.id] = true
-		run.add_bond_due(o.data.id, EconomyConfig.main().dinner_bond)
+		if o.data.is_heroine and not out.has(o.data.id):
+			out.append(o.data.id)
+	return out
 
 
 ## Hire: 3 units (4 from castle level 3), one a copy of a unit you own. Same offer all day.
@@ -374,6 +386,11 @@ static func apply_to_fight(run: RunState, s: FightSetup) -> void:
 			var c: int = _value(run, &"champion", &"great_hall")
 			p.add_bonus(Stat.Kind.HEALTH, c)
 			p.add_bonus(Stat.Kind.ATTACK, c)
+	# War Room level 3: the extra unit from Battle plan (the one past tonight's team size, farthest back in
+	# board order) starts each fight with full mana.
+	if battle_plan_units(run) > 0 and run.building_level(&"war_room") >= 3:
+		for i: int in range(run.team_size_for(run.night), s.player.size()):
+			s.player[i].start_mana += BATTLE_PLAN_MANA
 	if run.tonight.has(&"boiling_oil"):
 		s.enemy_health_pm -= _value(run, &"boiling_oil", &"walls")
 	for t: StringName in run.banners:
@@ -385,10 +402,9 @@ static func _value(run: RunState, id: StringName, building: StringName) -> int:
 	return bd.value_at(run.building_level(building)) if bd != null else 0
 
 
-## Archer's shot: one random enemy (never the boss) out of tonight's first wave. Watchtower level 3: out
-## of the first two waves.
-static func archers_shot_waves(run: RunState) -> int:
-	return 2 if run.building_level(&"watchtower") >= 3 else 1
+## Archer's shot: one random enemy (never the boss) out of tonight's first wave, at every Watchtower level.
+static func archers_shot_waves(_run: RunState) -> int:
+	return 1
 
 
 static func archers_shot(run: RunState, wave: Array[UnitPlacement], fight: int = 1) -> void:

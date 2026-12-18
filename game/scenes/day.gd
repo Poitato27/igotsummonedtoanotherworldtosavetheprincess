@@ -236,7 +236,7 @@ func refresh() -> void:
 	# ledger (Interest only once you own it, so a 0 there never reads as a broken number)
 	for c: Node in _ledger.get_children():
 		c.queue_free()
-	var rows: Array = [["Castle income", "castle_income", 1], ["Combat", "combat", 1], ["Spent", "spent", -1]]
+	var rows: Array = [["Castle income", "castle_income", 1], ["Fights", "combat", 1], ["Spent", "spent", -1]]
 	if run.has_interest or int(run.ledger.get("interest", 0)) != 0:
 		rows.insert(1, ["Interest", "interest", 1])
 	var total: int = 0
@@ -267,7 +267,7 @@ func _refresh_buys() -> void:
 	var more: int = 0
 	for b: DayBuy in sorted_buys(run):
 		# Only what you can use today; waits and full uses are on the castle grounds.
-		if not b.can_buy and b.why_not != "Not enough gold":
+		if not b.can_buy and b.need_gold <= 0:
 			continue
 		if shown >= limit:
 			more += 1

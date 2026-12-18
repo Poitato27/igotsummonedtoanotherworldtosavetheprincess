@@ -690,7 +690,7 @@ new art; their names and who they are stay.
 
 | Heroine | Age | Who she is | Cost | Traits |
 |---|---|---|---|---|
-| **Isolde** (Isolde Varn), Knight-Commander | 26 | Stern, dutiful leader. She holds the front line and expects you to hold it too. | 3 | Royal Guard, Knight, Cleric |
+| **Isolde** (Isolde Varn), Knight-Commander | 26 | Stern, dutiful leader. She holds the front row and expects you to hold it too. | 3 | Royal Guard, Knight, Cleric |
 | **Maren** (Maren Ashby), Court Mage | 22 | Sharp-tongued bookworm. Fire spells, old books. | 3 | Order of the Flame, Mage |
 | **Greta** (Greta Rook), Mercenary Captain | 28 | Gruff, money-minded veteran who hides a soft heart. | 3 | Royal Guard, Archer, Knight |
 | **Elodie** (Elodie Marsh), Royal Physician | 26 | Calm carer who gets bossy about your health. | 2 | Royal Guard, Cleric |

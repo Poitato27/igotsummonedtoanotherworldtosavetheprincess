@@ -225,8 +225,8 @@ func test_bond_line_on_the_result_banner() -> void:
 	assert_not_null(c)
 	assert_eq(c.get_child_count(), 2, "the bond line and one heart line")
 	c.free()
-	var only_units: Control = BondLine.make({&"tobin": {"gained": 1, "hearts": 0}})
-	assert_null(only_units, "bond for units who aren't heroines isn't shown")
+	var only_units: Control = BondLine.make({&"tobin": {"gained": 1, "hearts": 0, "chat": 0}})
+	assert_null(only_units, "bond for units who aren't heroines isn't shown (no chat reached)")
 	var mixed: Control = BondLine.make({&"kes": {"gained": 1, "hearts": 0}, &"tobin": {"gained": 1, "hearts": 0}})
 	assert_eq((mixed.get_child(0) as Label).text, "+%d bond: Kes" % Bond.FIGHT_WIN, "only heroines are named")
 	mixed.free()
@@ -293,34 +293,85 @@ func test_unwritten_heart_says_so_and_stays_ready() -> void:
 	Game.run = null
 
 
-func test_other_units_get_their_chats_only_when_written() -> void:
-	p.bond[&"tobin"] = 10
-	assert_eq(Bond.next_chat(p, &"tobin"), 0, "no unit_chats.json: nothing to play")
-	StoryText.set_data(StoryText.UNIT_CHATS, {"tobin": {"1": [{"who": "tobin", "line": "Good fight."}], "2": []}})
-	assert_true(StoryText.has_unit_chats())
-	assert_eq(Bond.next_chat(p, &"tobin"), 1)
-	assert_eq(Bond.status_text(p, run, &"tobin"), "Chat ready")
+func test_other_units_have_no_hang_out_and_play_chats_on_the_result() -> void:
 	var r: Dictionary = Bond.hang_out(p, run, &"tobin")
-	assert_eq(int(r["heart"]), 1)
-	Bond.heart_seen(p, &"tobin", 1)
-	p.bond[&"tobin"] = 20
-	assert_eq(Bond.next_chat(p, &"tobin"), 0, "step 2 isn't written")
+	assert_false(bool(r["ok"]), "Hang Out is for the heroines")
+	assert_eq(run.gold, 50)
+	p.bond[&"tobin"] = 9
+	var g: Dictionary = Bond.fight_won(p, run, _ids([&"tobin"]))
+	assert_eq(int((g[&"tobin"] as Dictionary)["chat"]), 0, "no unit_chats.json: nothing to play")
+	assert_eq(Bond.hearts_seen(p, &"tobin"), 1, "the step is passed anyway")
+	StoryText.set_data(StoryText.UNIT_CHATS, {"chats": {"tobin": {"1": "Step one.", "2": "Good fight, my lord."}}})
+	p.bond[&"tobin"] = 19
+	g = Bond.fight_won(p, run, _ids([&"tobin"]))
+	assert_eq(int((g[&"tobin"] as Dictionary)["chat"]), 2)
+	assert_eq(Bond.hearts_seen(p, &"tobin"), 2, "it plays on the result, so it counts as seen")
+	assert_true(BondLine.has_chat(g))
+	var c: Control = BondLine.make(g)
+	assert_not_null(c, "a chat shows even with no heroine named")
+	assert_eq((c.get_child(0) as Label).text, "Good fight, my lord.")
+	c.free()
 
 
-func test_hang_out_list_shows_owned_units_when_chats_exist() -> void:
+func test_hang_out_list_is_heroines_only() -> void:
 	Game.run = run
 	run.bench[0] = OwnedUnit.new(Game.content.unit_by_id(&"tobin"), 1, 0)
+	StoryText.set_data(StoryText.UNIT_CHATS, {"tobin": {"1": [{"who": "tobin", "line": "Hi."}]}})
 	var h: Hangout = Hangout.open(&"", self)
 	await wait_process_frames(2)
-	assert_false((h.get("_cards") as Dictionary).has(&"tobin"), "hidden with no chats written")
+	assert_false((h.get("_cards") as Dictionary).has(&"tobin"))
+	assert_eq((h.get("_cards") as Dictionary).size(), Bond.HEROINES.size())
 	h.close()
 	await wait_process_frames(2)
-	StoryText.set_data(StoryText.UNIT_CHATS, {"tobin": {"1": [{"who": "tobin", "line": "Hi."}]}})
-	h = Hangout.open(&"", self)
+	Game.run = null
+
+
+func test_great_hall_1_makes_the_first_of_the_run_free() -> void:
+	p.buildings[&"great_hall"] = 1
+	assert_eq(Bond.price(p, run), 0)
+	Bond.hang_out(p, run, &"wren")
+	assert_eq(run.gold, 50)
+	assert_eq(Bond.price(p, run), 5, "the second that day")
+	run.night += 1
+	assert_eq(Bond.price(p, run), 3, "only the first of the run")
+
+
+func test_favorite_moments_from_seen_hearts() -> void:
+	StoryText.set_data(StoryText.HEARTS, {"hearts": {"kes": {"1": ["a", "b", "c", "d"]}},
+			"favorite_moments": {"kes": {"1": [{"title": "Starlings", "from": 1, "to": 2}, {"title": "Too far", "from": 3, "to": 9}]}}})
+	assert_true(Bond.favorite_moments(p, &"kes").is_empty(), "heart 1 not seen yet")
+	p.hearts_seen[&"kes"] = 1
+	var m: Array[Dictionary] = Bond.favorite_moments(p, &"kes")
+	assert_eq(m.size(), 1, "a moment past the scene's end is dropped")
+	assert_eq(String(m[0]["title"]), "Starlings")
+	var lines: Array[Dictionary] = Bond.moment_lines(&"kes", m[0])
+	assert_eq(lines.size(), 2)
+	assert_eq(String(lines[0]["line"]), "b")
+
+
+func test_hang_out_offers_the_favorite_moment_pick() -> void:
+	StoryText.set_data(StoryText.HEARTS, {"hearts": {"kes": {"1": ["a", "b", "c"]}},
+			"favorite_moments": {"kes": {"1": [{"title": "Starlings", "from": 0, "to": 1}]}}})
+	p.hearts_seen[&"kes"] = 1
+	Game.run = run
+	var keep: Profile = Bond._fallback
+	var h: Hangout = Hangout.open(&"kes", self)
 	await wait_process_frames(2)
-	assert_true((h.get("_cards") as Dictionary).has(&"tobin"))
+	h.profile = p
+	h.selected = &"kes"
+	h.call("_hang_out")
+	assert_true(h.has_node("MomentPick"), "a pick: a short evening or her favorite moment")
+	var buttons: Array[Node] = h.get_node("MomentPick").find_children("*", "IronButton", true, false)
+	assert_eq(buttons.size(), 2)
+	(buttons[1] as IronButton).pressed.emit()
+	var pl: EveningPlayer = h.get("_player")
+	assert_not_null(pl)
+	assert_eq(pl.lines.size(), 2, "the moment's two beats")
+	pl.skip()
+	await wait_process_frames(2)
 	h.close()
 	await wait_process_frames(2)
+	Bond._fallback = keep
 	Game.run = null
 
 

@@ -629,6 +629,8 @@ func _show_result(fight_no: int, n_fights: int, res: Dictionary, boss: UnitData 
 	# Only a plain "next fight" goes on by itself; the end of a night, of the run and the Final stand wait.
 	if auto_continue_on() and not ends_run and not night.is_over() and not final_stand:
 		b.auto_seconds = RESULT_WIN_SECONDS if won else RESULT_LOSS_SECONDS
+		if BondLine.has_chat(b.bond):
+			b.auto_seconds = maxf(b.auto_seconds, BondLine.CHAT_SECONDS)   # time to read a unit's chat
 	b.next_pressed.connect(_next)
 	b.tally_pressed.connect(_peek_tally)
 	holder.add_child(b)

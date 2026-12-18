@@ -24,7 +24,7 @@ const TIPS: Array = [
 	["Castle level", "How big your castle is. You raise it with Renown, and it opens new buildings."],
 	["Bond", "How close you are to a unit. It grows when you win fights together and when you Hang Out."],
 	["Heart", "A step on a heroine's bond bar. Each heart opens a scene with her."],
-	["Hang Out", "Spend an evening with someone in the Great Hall. It costs a little gold."],
+	["Hang Out", "Spend an evening with one of the heroines. It costs a little gold, and you don't need any building for it."],
 	["Advisor", "The heroine you pick at the start of a run. She gives you a tip every morning."],
 ]
 

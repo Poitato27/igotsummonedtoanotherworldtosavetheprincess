@@ -1,6 +1,7 @@
 ## The Hang Out screen (Great Hall, GDD sections 6 and 8): the 8 heroines with their bond bars and hearts,
 ## a line when a Hang Out plays something special ("Heart 2 ready"), the price, then the evening plays.
-## The other units you own this run show too, once the writer's unit chats exist (data/text/unit_chats.json).
+## Hang Out is for the heroines only (other units' chats play on the fight result). With no heart ready and
+## a seen heart that has favorite moments, you pick one of them or a short evening.
 ## Open it from anywhere with Hangout.open(&"isolde"): it lays itself over the current screen and frees
 ## itself on Back (B / Esc), then calls the screen's refresh() and restore_focus() if it has them.
 class_name Hangout
@@ -153,18 +154,9 @@ func _build() -> void:
 	_wire_focus()
 
 
-## The 8 heroines, then (when unit chats are written) up to 4 other units you own this run.
+## The 8 heroines.
 func _roster() -> Array[StringName]:
-	var out: Array[StringName] = Bond.HEROINES.duplicate()
-	if run == null or not StoryText.has_unit_chats():
-		return out
-	var extra: int = 0
-	for o: OwnedUnit in run.all_units():
-		if o == null or out.has(o.data.id) or Bond.is_heroine(o.data.id) or extra >= COLS:
-			continue
-		out.append(o.data.id)
-		extra += 1
-	return out
+	return Bond.HEROINES.duplicate()
 
 
 ## Explicit focus links, so a controller never leaves the overlay for the screen under it.
@@ -211,7 +203,7 @@ func refresh() -> void:
 		var card: HeroineCard = _cards[id]
 		card.bond = Bond.bond_of(profile, id)
 		card.seen = Bond.hearts_seen(profile, id)
-		card.ready_hearts = Bond.hearts_ready(profile, id) if Bond.is_heroine(id) else (1 if Bond.next_chat(profile, id) > 0 else 0)
+		card.ready_hearts = Bond.hearts_ready(profile, id)
 		card.status = Bond.status_text(profile, run, id)
 		card.done = Bond.done_today(run, id)
 		card.picked = id == selected
@@ -230,8 +222,6 @@ func refresh() -> void:
 		_info.text = "[b]%s[/b] has heart %d ready, but its story isn't written yet. It stays ready for later." % [name, heart]
 	elif heart > 0:
 		_info.text = "[b]%s[/b] has heart %d ready. Hanging out with her plays it." % [name, heart]
-	elif Bond.next_chat(profile, selected) > 0:
-		_info.text = "[b]%s[/b] has a chat ready. A Hang Out plays it." % name
 	elif Bond.full_this_run(run, selected):
 		_info.text = "[b]%s[/b]: bond is full for this run. A Hang Out still plays a short evening." % name
 	else:
@@ -242,7 +232,7 @@ func refresh() -> void:
 		else:
 			var stp: int = Bond.step(selected)
 			var next_at: int = (b / stp + 1) * stp
-			_info.text = "[b]%s[/b]: bond %d of %d. The next %s comes at %d." % [name, b, top, "heart" if Bond.is_heroine(selected) else "chat", next_at]
+			_info.text = "[b]%s[/b]: bond %d of %d. The next heart comes at %d." % [name, b, top, next_at]
 	if why != "" and run != null and not Bond.done_today(run, selected):
 		_info.text += " [color=#9a2a20]%s[/color]" % why
 	var p_text: String = "free" if price == 0 else str(price)
@@ -257,14 +247,14 @@ func _on_card(id: StringName) -> void:
 
 
 func _on_card_focus(id: StringName) -> void:
-	if _player != null:
+	if _player != null or has_node("MomentPick"):
 		return
 	selected = id
 	refresh()
 
 
 func _hang_out() -> void:
-	if _player != null:
+	if _player != null or has_node("MomentPick"):
 		return
 	var id: StringName = selected
 	var d: UnitData = Game.content.unit_by_id(id)
@@ -274,21 +264,65 @@ func _hang_out() -> void:
 		return
 	var heart: int = int(r["heart"])
 	if heart > 0:
-		var scene: Array[Dictionary] = StoryText.heart(id, heart) if Bond.is_heroine(id) else StoryText.unit_chat(id, heart)
+		var scene: Array[Dictionary] = StoryText.heart(id, heart)
 		var written: bool = not scene.is_empty()
 		if not written:
 			scene = [{"who": "", "line": StoryText.NOT_WRITTEN}]
-		var heading: String = ("Heart %d with %s" % [heart, d.short_name]) if Bond.is_heroine(id) else ("A chat with %s" % d.short_name)
-		_player = EveningPlayer.make_scene(d, scene, heading)
+		_player = EveningPlayer.make_scene(d, scene, "Heart %d with %s" % [heart, d.short_name])
 		if written:
 			# counts as seen only once it has played (or been skipped) to the end
 			_player.finished.connect(func() -> void: Bond.heart_seen(profile, id, heart))
 	else:
+		var moments: Array[Dictionary] = Bond.favorite_moments(profile, id)
+		if not moments.is_empty():
+			_pick_moment(id, d, r, moments)
+			return
 		_player = EveningPlayer.make(d, ShortEvenings.lines_for(ShortEvenings.pick_for(id, _rng), d.short_name), d.short_name)
+	_play(r, id)
+
+
+func _play(r: Dictionary, id: StringName) -> void:
 	_player.finished.connect(_after_evening.bind(id, r))
 	add_child(_player)
 	if host != null and host.has_method("refresh"):
 		host.call("refresh")
+
+
+## Paid already (+6 bond either way): a short evening, or one of her favorite moments from a seen heart.
+func _pick_moment(id: StringName, d: UnitData, r: Dictionary, moments: Array[Dictionary]) -> void:
+	var box := PeriodPanel.new()
+	box.title = "An evening with %s" % d.short_name
+	box.pad = Vector4(40, 0, 40, 24)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	box.add_child(v)
+	v.add_child(Period.label("Pick a favorite moment to see again, or spend a quiet evening.", Period.SMALL, Period.INK2))
+	var first: Control = null
+	var options: Array = [{}]
+	options.append_array(moments)
+	for m: Variant in options:
+		var b := IronButton.new()
+		var md: Dictionary = m
+		b.text = "A short evening" if md.is_empty() else "Heart %d: %s" % [int(md["heart"]), String(md["title"])]
+		b.custom_minimum_size = Vector2(460, 44)
+		b.pressed.connect(func() -> void:
+			var holder: Node = box.get_parent()
+			holder.name = "MomentPickDone"
+			holder.queue_free()
+			if md.is_empty():
+				_player = EveningPlayer.make(d, ShortEvenings.lines_for(ShortEvenings.pick_for(id, _rng), d.short_name), d.short_name)
+			else:
+				_player = EveningPlayer.make_scene(d, Bond.moment_lines(id, md), String(md["title"]))
+			_play(r, id))
+		v.add_child(b)
+		if first == null:
+			first = b
+	var c := CenterContainer.new()
+	c.name = "MomentPick"
+	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	c.add_child(box)
+	add_child(c)
+	first.grab_focus()
 
 
 func _after_evening(id: StringName, r: Dictionary) -> void:
@@ -331,7 +365,7 @@ func restore_focus() -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if _player == null and e.is_action_pressed("ui_cancel") and not e.is_action_pressed("pause"):
+	if _player == null and not has_node("MomentPick") and e.is_action_pressed("ui_cancel") and not e.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
 		close()
 

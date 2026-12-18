@@ -18,7 +18,7 @@ const TITLES := {
 ## Used until the writer's file is on main.
 const FALLBACK_INTRO := "Your advisor gives you a tip before every night, and you can Hang Out with her from the wall. She doesn't need to be in your army, so pick whoever you like."
 const FALLBACK_LINES := {
-	&"isolde": "Stern and dutiful. She holds the front line and expects you to hold it too.",
+	&"isolde": "Stern and dutiful. She holds the front row and expects you to hold it too.",
 	&"maren": "A sharp-tongued bookworm with fire spells and a pile of old books.",
 	&"greta": "A gruff veteran who counts every coin and hides a soft heart.",
 	&"elodie": "A calm carer who gets bossy about your health.",
@@ -29,12 +29,12 @@ const FALLBACK_LINES := {
 }
 ## One line per difficulty: what changes.
 const RULES := {
-	STORY: "Enemies are 20% weaker and your castle has 20 more health. You get the same Renown and bond.",
+	STORY: "Enemies have 20% less health and your castle has 20 more health. You get the same Renown and bond.",
 	NORMAL: "The normal game, with no extra rules.",
-	1: "Enemies are 5% stronger.",
+	1: "Enemies have 5% more health.",
 	2: "Night buys rest 1 night longer.",
 	3: "Rerolls cost 3 gold.",
-	4: "Enemies are 5% stronger again, and hard nights get a third modifier.",
+	4: "Enemies have 5% more health again, and hard nights get a third modifier.",
 	5: "No Final stand against Malgrave, and your castle starts with 10 less health.",
 }
 

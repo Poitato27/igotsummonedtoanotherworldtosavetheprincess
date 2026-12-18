@@ -126,21 +126,48 @@ func test_gatehouse_and_war_room_levels() -> void:
 	var r2 := _run(2)
 	var r3 := _run(3)
 	assert_eq(CastleBuys.wait_for(r1, gate), 2)
-	assert_eq(CastleBuys.wait_for(r2, gate), 1, "Gatehouse level 2: Open the gate rests 1 night")
+	assert_eq(CastleBuys.wait_for(r2, gate), 2)
+	assert_eq(CastleBuys.wait_for(r3, gate), 1, "Gatehouse level 3: Open the gate waits 1 night")
 	assert_eq(CastleBuys.wait_for(r1, plan), 3)
 	assert_eq(CastleBuys.wait_for(r2, plan), 2, "War Room level 2: Battle plan rests 2 nights")
 	assert_true(r2.buy_day(&"battle_plan"))
 	assert_eq(r2.team_size(), r2.team_size_for(1) + 1)
 	assert_true(r3.buy_day(&"battle_plan"))
-	assert_eq(r3.team_size(), r3.team_size_for(1) + 2, "War Room level 3: two extra units")
+	assert_eq(r3.team_size(), r3.team_size_for(1) + 1, "War Room level 3: still one extra unit")
 	assert_true(r1.buy_day(&"trader"))
 	assert_eq(r1.start_night().free_rerolls, 3)
-	assert_true(r3.buy_day(&"trader"))
-	r3.night_state = null
-	assert_eq(r3.start_night().free_rerolls, 5, "Gatehouse level 3: 5 free rerolls")
+	assert_true(r2.buy_day(&"trader"))
+	r2.night_state = null
+	assert_eq(r2.start_night().free_rerolls, 5, "Gatehouse level 2: 5 free rerolls")
 
 
-func test_archers_shot_level_3_hits_two_waves() -> void:
+## War Room level 3: the extra unit from Battle plan starts each fight with full mana; the others don't.
+func test_war_room_level_3_extra_unit_full_mana() -> void:
+	for lvl: int in [2, 3]:
+		var run := _run(lvl)
+		assert_true(run.buy_day(&"battle_plan"))
+		var ns: NightState = run.start_night()
+		var x: int = 0
+		while ns.on_board_count() < run.team_size() and x < 40:
+			x += 1
+			var u: UnitData = _unit(1, x % 3)
+			var hexes: Array = []
+			for c: int in Hex.COLS:
+				for r: int in range(4, 8):
+					var h: int = Hex.index(Vector2i(c, r))
+					if not run.board.has(h):
+						hexes.append(h)
+			run.board[hexes[0]] = OwnedUnit.new(u, 1, 1)
+		var s: FightSetup = ns.start_fight()
+		var full: int = 0
+		for i: int in s.player.size():
+			if s.player[i].start_mana >= CastleBuys.BATTLE_PLAN_MANA:
+				full += 1
+				assert_eq(i, s.player.size() - 1, "the extra one is last in board order")
+		assert_eq(full, 1 if lvl == 3 else 0, "level %d" % lvl)
+
+
+func test_archers_shot_only_first_wave_at_every_level() -> void:
 	var with3 := _run(3, 5)
 	var none3 := _run(3, 5)
 	assert_true(with3.buy_day(&"archers_shot"))
@@ -149,7 +176,7 @@ func test_archers_shot_level_3_hits_two_waves() -> void:
 	assert_eq(a.ghost_wave().size(), b.ghost_wave().size() - 1, "first wave")
 	a.fight = 2
 	b.fight = 2
-	assert_eq(a.ghost_wave().size(), b.ghost_wave().size() - 1, "second wave at Watchtower level 3")
+	assert_eq(a.ghost_wave().size(), b.ghost_wave().size(), "only the first wave, even at Watchtower level 3")
 	a.fight = 3
 	b.fight = 3
 	assert_eq(a.ghost_wave().size(), b.ghost_wave().size(), "not the third")
@@ -196,17 +223,22 @@ func test_feast_drill_and_banner_level_3() -> void:
 	assert_false(one.buy_day(&"banner", one.content.traits[0].id), "one Banner a trait")
 
 
-func test_dinner_gives_every_unit_bond() -> void:
+func test_dinner_gives_every_heroine_bond() -> void:
 	var keep: Profile = Game.profile
 	var keep_run: RunState = Game.run
 	Game.profile = _profile()
 	var run := _run(3)
-	var a: UnitData = _unit(1)
-	var b: UnitData = _unit(2)
-	run.board[Hex.index(Vector2i(3, 4))] = OwnedUnit.new(a, 1, 1)
-	run.bench[0] = OwnedUnit.new(b, 1, 2)
-	run.bench[1] = OwnedUnit.new(b, 1, 2)
+	var a: UnitData = _content().unit_by_id(&"isolde")
+	var b: UnitData = _content().unit_by_id(&"maren")
+	var other: UnitData = _content().unit_by_id(&"tobin")
+	run.board[Hex.index(Vector2i(3, 4))] = OwnedUnit.new(a, 1, a.cost)
+	run.bench[0] = OwnedUnit.new(b, 1, b.cost)
+	run.bench[1] = OwnedUnit.new(b, 1, b.cost)
+	run.bench[2] = OwnedUnit.new(other, 1, other.cost)
+	assert_eq(_line(run, &"dinner").price, 8)
 	assert_true(run.buy_day(&"dinner"))
+	assert_eq(EconomyConfig.main().dinner_bond, 4)
+	assert_false(run.bond_due.has(other.id), "Dinner is for heroines")
 	assert_eq(int(run.bond_due.get(b.id, 0)), EconomyConfig.main().dinner_bond)
 	Game.run = run
 	Game._pay_bond_due()

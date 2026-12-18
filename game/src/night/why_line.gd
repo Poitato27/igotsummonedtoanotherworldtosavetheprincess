@@ -24,7 +24,7 @@ static func _loss_line(ns: NightState, r: FightResult) -> String:
 		return "You had room for %d more unit%s on the board." % [room, "" if room == 1 else "s"]
 	var et: EnemyTypeData = run.enemy_type_for(run.night)
 	if et != null and et.target_rule == EnemyTypeData.TargetRule.BACKLINE_FIRST and r.first_fall_back:
-		return "Their %s jumped your back line." % et.display_name
+		return "Their %s jumped your back row." % et.display_name
 	if r.outcome == FightResult.Outcome.LOSS_TIME:
 		return "Time ran out with %d enem%s still up. You needed more damage." % [r.enemies_alive, "y" if r.enemies_alive == 1 else "ies"]
 	for t: Dictionary in ns.active_traits():
@@ -34,7 +34,7 @@ static func _loss_line(ns: NightState, r: FightResult) -> String:
 		if next_tier < td.tiers.size() and td.tiers[next_tier] - count == 1 and int(t["tier"]) < 0:
 			return "The %s trait needed 1 more unit." % td.display_name
 	if r.first_fall_tick >= 0 and not r.first_fall_back and r.first_fall_tick <= 5 * run.content.config.ticks_per_second:
-		return "Your front line was too thin."
+		return "Your front row was too thin."
 	if et != null:
 		match et.id:
 			&"casters":

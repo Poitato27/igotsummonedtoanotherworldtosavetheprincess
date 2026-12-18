@@ -577,8 +577,8 @@ func _buy(line: DayBuy) -> void:
 
 
 func _no_text(line: DayBuy) -> String:
-	if line.why_not == "Not enough gold" or line.price > run.gold:
-		return "You need %d more gold." % maxi(1, line.price - run.gold)
+	if line.need_gold > 0 or line.price > run.gold:
+		return CastleBuys.need_gold_text(line.price - run.gold)
 	return line.why_not if line.why_not != "" else "You can't buy that now."
 
 

@@ -3,7 +3,8 @@
 class_name BuyData
 extends Resource
 
-## &"night": lasts tonight. &"run": the rest of the run. &"now": happens right away.
+## &"night": lasts tonight. &"run": the rest of the run. &"now": a one-off buy (no icon) that happens
+## right away: Hire, Train recruit, Repair, Dinner.
 @export var id: StringName = &""
 @export var display_name: String = ""
 ## What it does, in one plain line. "{v}" is replaced by `shown` for the building's level, "{price}" by

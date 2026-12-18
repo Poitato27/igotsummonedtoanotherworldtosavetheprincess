@@ -8,7 +8,7 @@ const HEROINES: Array[StringName] = [&"isolde", &"maren", &"greta", &"elodie", &
 
 ## +1 bond for every fight won with the unit on the board when the fight starts.
 const FIGHT_WIN: int = 1
-## Hang Out in the Great Hall.
+## Hang Out (heroines only, no building needed).
 const HANG_OUT: int = 6
 ## At most this much bond per unit per run, from all sources.
 const RUN_CAP: int = 40
@@ -22,8 +22,9 @@ const OTHER_STEP: int = 10
 ## Hang Out prices: the first one today, then every one after it.
 const PRICE_FIRST: int = 3
 const PRICE_MORE: int = 5
-## Great Hall level that makes the first Hang Out each day free.
+## Great Hall level that makes the first Hang Out each day free (level 1: the first one each run).
 const FREE_HALL_LEVEL: int = 2
+const FREE_RUN_HALL_LEVEL: int = 1
 
 static var _fallback: Profile
 
@@ -87,13 +88,15 @@ static func full_this_run(run: RunState, id: StringName) -> bool:
 
 
 ## Adds bond (capped by the run and the bar). A heroine's heart reached here is ready for a Hang Out.
-## Returns {"gained": int, "hearts": int (new hearts ready)}. Does not save.
+## Another unit's bond step reached here plays its chat on the fight result right away, so it counts as
+## seen at once ("chat": the step whose chat to show, 0 = none or not written).
+## Returns {"gained": int, "hearts": int (new hearts ready), "chat": int}. Does not save.
 static func add(p: Profile, run: RunState, id: StringName, amount: int) -> Dictionary:
 	var before: int = bond_of(p, id)
 	var gain: int = mini(amount, room_this_run(run, id))
 	gain = clampi(gain, 0, maxi(0, max_bond(id) - before))
 	if gain <= 0:
-		return {"gained": 0, "hearts": 0}
+		return {"gained": 0, "hearts": 0, "chat": 0}
 	p.bond[id] = before + gain
 	if run != null:
 		run.bond_run[id] = int(run.bond_run.get(id, 0)) + gain
@@ -102,7 +105,14 @@ static func add(p: Profile, run: RunState, id: StringName, amount: int) -> Dicti
 		new_hearts = hearts_reached(id, before + gain) - hearts_reached(id, before)
 		if new_hearts > 0:
 			p.hearts_ready[id] = hearts_ready(p, id) + new_hearts
-	return {"gained": gain, "hearts": new_hearts}
+		return {"gained": gain, "hearts": new_hearts, "chat": 0}
+	var chat: int = 0
+	var reached: int = hearts_reached(id, before + gain)
+	if reached > hearts_seen(p, id):
+		p.hearts_seen[id] = reached
+		if not StoryText.unit_chat(id, reached).is_empty():
+			chat = reached
+	return {"gained": gain, "hearts": 0, "chat": chat}
 
 
 ## After a won fight: +1 bond for every unit that was on the board when it started (copies count once).
@@ -144,17 +154,23 @@ static func done_today(run: RunState, id: StringName) -> bool:
 	return run != null and int(run.hangout_day.get(id, 0)) == run.night
 
 
-## What the next Hang Out today costs: 3, then 5. Great Hall level 2 makes the first one free.
+## What the next Hang Out today costs: 3, then 5. Great Hall level 1 makes the first one of the run free,
+## level 2 the first one each day.
 static func price(p: Profile, run: RunState) -> int:
 	if run != null and hangouts_today(run) > 0:
 		return PRICE_MORE
-	if p.building_level(&"great_hall") >= FREE_HALL_LEVEL:
+	var hall: int = p.building_level(&"great_hall")
+	if hall >= FREE_HALL_LEVEL:
+		return 0
+	if hall >= FREE_RUN_HALL_LEVEL and run != null and run.hangout_day.is_empty():
 		return 0
 	return PRICE_FIRST
 
 
 ## Why you can't Hang Out with her right now, or "" when you can.
 static func blocked_reason(p: Profile, run: RunState, id: StringName) -> String:
+	if not is_heroine(id):
+		return "Hang Out is for the heroines."
 	if run == null or run.is_over():
 		return "You can Hang Out during a run, in the day."
 	if done_today(run, id):
@@ -178,15 +194,13 @@ static func hang_out(p: Profile, run: RunState, id: StringName) -> Dictionary:
 		run.spend(cost)
 	run.hangout_day[id] = run.night
 	var heart: int = next_heart(p, id)
-	if heart <= 0 and not is_heroine(id):
-		heart = next_chat(p, id)
 	var r: Dictionary = add(p, run, id, HANG_OUT)
 	p.save()
 	run.changed.emit()
 	return {"ok": true, "why": "", "price": cost, "heart": heart, "gained": int(r["gained"]), "hearts": int(r["hearts"])}
 
 
-## Heart n (or chat step n, for a unit who isn't a heroine) played to the end: it counts as seen. Saves.
+## Heart n played to the end: it counts as seen. Saves.
 static func heart_seen(p: Profile, id: StringName, n: int) -> void:
 	if n <= hearts_seen(p, id):
 		return
@@ -194,17 +208,6 @@ static func heart_seen(p: Profile, id: StringName, n: int) -> void:
 		p.hearts_ready[id] = maxi(0, hearts_ready(p, id) - 1)
 	p.hearts_seen[id] = n
 	p.save()
-
-
-## For a unit who isn't a heroine: the bond step whose chat plays at her next Hang Out, or 0. Only when
-## the writer's unit_chats.json has that chat.
-static func next_chat(p: Profile, id: StringName) -> int:
-	if is_heroine(id):
-		return 0
-	var n: int = hearts_seen(p, id) + 1
-	if hearts_reached(id, bond_of(p, id)) < n or StoryText.unit_chat(id, n).is_empty():
-		return 0
-	return n
 
 
 ## The line under her name on the Hang Out screen: only when it says something ("" for a plain short
@@ -215,8 +218,6 @@ static func status_text(p: Profile, run: RunState, id: StringName) -> String:
 		return "Done today"
 	if h > 0:
 		return "Heart %d ready" % h if StoryText.has_heart(id, h) else "Heart %d coming soon" % h
-	if next_chat(p, id) > 0:
-		return "Chat ready"
 	if full_this_run(run, id):
 		return "Full for this run"
 	return ""
@@ -229,3 +230,37 @@ static func ready_heroines(p: Profile) -> Array[StringName]:
 		if next_heart(p, id) > 0:
 			out.append(id)
 	return out
+
+
+## Favorite moments she has to offer (GDD section 8): the marked parts of the heart scenes you've already
+## seen, from hearts.json favorite_moments.<id>.<heart> = [{title, from, to}] (beat indexes from 0, both
+## ends kept). Returns [{"heart": int, "title": String, "from": int, "to": int}] in heart order.
+static func favorite_moments(p: Profile, id: StringName) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var d: Variant = StoryText.data(StoryText.HEARTS)
+	if not is_heroine(id) or not (d is Dictionary):
+		return out
+	var all: Variant = (d as Dictionary).get("favorite_moments", {})
+	if not (all is Dictionary) or not ((all as Dictionary).get(String(id)) is Dictionary):
+		return out
+	var hers: Dictionary = (all as Dictionary)[String(id)]
+	for n: int in range(1, hearts_seen(p, id) + 1):
+		var list: Variant = hers.get(str(n), [])
+		if not (list is Array):
+			continue
+		var beats: int = StoryText.heart(id, n).size()
+		for m: Variant in list:
+			if not (m is Dictionary):
+				continue
+			var from: int = int((m as Dictionary).get("from", -1))
+			var to: int = int((m as Dictionary).get("to", -1))
+			if from < 0 or to < from or to >= beats:
+				continue
+			out.append({"heart": n, "title": String((m as Dictionary).get("title", "")), "from": from, "to": to})
+	return out
+
+
+## The beats of one favorite moment (from favorite_moments()).
+static func moment_lines(id: StringName, m: Dictionary) -> Array[Dictionary]:
+	var beats: Array[Dictionary] = StoryText.heart(id, int(m["heart"]))
+	return beats.slice(int(m["from"]), int(m["to"]) + 1)

@@ -153,7 +153,7 @@ func skip_first_night() -> void:
 
 # ---------------------------------------------------------------- the run map
 
-## Story: enemies 20% weaker and +20 castle health.
+## Story: enemies have 20% less health, and +20 castle health.
 func story_mode() -> bool:
 	return difficulty == STORY
 

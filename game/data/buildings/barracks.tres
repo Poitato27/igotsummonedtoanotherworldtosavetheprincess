@@ -10,6 +10,7 @@ display_name = "Muster"
 effect_text = "Units of one trait you pick show up 50% more often in your shop."
 kind = &"run"
 prices = PackedInt32Array(8, 12, 16)
+power = false
 max_buys = 3
 pick = &"trait"
 values = PackedInt32Array()
