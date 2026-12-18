@@ -29,8 +29,8 @@ You can also spend the evening with one of the eight women who fight for you.
 full fortress, and every building adds new things to buy during a run.
 
 **The adult layer:** eight heroines fight in your army. Every fight you win together brings you closer, and
-closeness opens their stories, from a first talk to a shared night. Their stories are never locked behind
-buildings, Renown or difficulty.
+closeness opens their stories, from a first talk to a shared night. When a heart is ready, you see it play by
+spending an evening with her in the Great Hall.
 
 ### What makes it stand out
 
@@ -55,7 +55,8 @@ buildings, Renown or difficulty.
    nights are something you plan for, never a surprise that ends your run.
 5. **Your castle is your life.** Lost fights cost castle health. At 0 the run is over.
 6. **Every run gives progress.** Losing still gives Renown and bond.
-7. **Story is a reward for playing, never for winning.** Bond alone opens a heroine's scenes.
+7. **Story is a reward for playing, never for winning.** Bond opens a heroine's hearts, and a Hang Out plays
+   them. Difficulty never locks story.
 8. **Same units every run** (20 in the MVP, 33 in 1.0). Renown never adds units. It upgrades buildings.
 9. **No dead buys.** Every buy has a night where it's the right call, and no buy is right every time.
 10. **Solo-dev size.** Units, traits, buildings, buys, enemies, night modifiers and scenes are all data.
@@ -407,8 +408,8 @@ is on this screen:
 - **Tonight:** enemy type and night modifiers (always shown for tonight; the Watchtower shows the nights
   ahead) and team size.
 - **Your gold, castle health and Keep tier.**
-- **Hang Out:** the heroines, with their bond bars. A heroine with a heart ready shows a glowing heart and a
-  free "Spend time with her" button (section 8).
+- **Hang Out:** the heroines, with their bond bars. A heroine with a heart ready shows a glowing heart
+  (section 8).
 - **Castle grounds:** a button that drops the camera into the castle grounds (about 0.6 s), where every
   building sits. Click a building to see what it sells. "Back to the wall" takes you up again.
 - **Start night.**
@@ -478,7 +479,7 @@ you have to wait before you can buy it again.
 | Training Field | **Train recruit** 🚩 (level 2) | One of your 1-star units becomes a 2-star right away. | 4 × the unit's cost + 6 (10 for a 1-cost). Each one after that costs 3 more. | Once a night |
 | Walls | **Repair** | Your castle gets 5 health back. | 6. Each repair after that costs 2 more. | Any time |
 | Walls | **Boiling oil** 🌙 (level 2) | Every enemy has 8% less health tonight. | 10 | Wait 3 nights |
-| Great Hall | **Hang Out** | Spend the evening with one unit for +6 bond (section 8). | 3, and 5 for a second one that day | Once per unit a day |
+| Great Hall | **Hang Out** | Spend the evening with one unit for +6 bond. If a heroine has a heart ready, this is how you play her scene (section 8). | 3, and 5 for a second one that day | Once per unit a day |
 | Great Hall | **Champion** 🚩 (level 2) | One heroine gets 15% more health and attack, and +1 bond for every night she fights. | 15 | Once a run |
 | Kitchens | **Feast** 🌙 | Your whole team has more health tonight: +6% (+8% at level 2, +10% at level 3). Best against Casters. | 8 | One Camp order a night, then wait 1 night |
 | Armory | **Shield wall** 🌙 | Your front row has more armor tonight: +6 (+9 at level 2, +12 at level 3). Best against Raiders. | 8 | One Camp order a night, then wait 1 night |
@@ -596,9 +597,8 @@ Every unit has a bond bar, saved on your profile and never lost.
 | Each step | a heart: her scene | a short chat (about 40 words) |
 | Time to fill | 3-4 runs where she fights often | 1-2 runs |
 
-**Bond alone opens every heart.** No building, Renown, difficulty or win is needed. A heroine you don't own in
-a run doesn't gain bond from fights, but Hang Out still works with her, so a heroine who costs 4 or 5 is never
-out of reach.
+**Bond opens every heart.** No difficulty or win is needed. A heroine you don't own in a run doesn't gain bond
+from fights, but Hang Out still works with her, so a heroine who costs 4 or 5 is never out of reach.
 
 ### Hearts and scenes
 
@@ -610,13 +610,14 @@ out of reach.
 | 4 | Her biggest worry comes to a head, and she chooses to stay. Setup, then `[ADULT SCENE: her, after the worry]`. |
 | 5 | She swears her shield to you. Setup, then `[ADULT SCENE: her, the oath]`. Opens her portrait in the Gallery's hall. |
 
-- **You choose when a heart plays.** A heart earned during a night never plays by itself. In the day, the
-  heroine gets a glowing heart next to her on the day screen. Pick **Spend time with her** to play the
-  scene. It's free, needs no building, and you can do it any day you like, or save it for later. Story never
-  costs gold.
-- You can play more than one waiting heart in a day if you want to.
-- A heart that's still waiting at the end of the run stays waiting. You can play it from the castle grounds
-  between runs, or at any day in a later run.
+- **A heart plays when you Hang Out with her.** A heart earned during a night never plays by itself. In the
+  day, the heroine gets a glowing heart on the day screen. Hang Out with her in the Great Hall (3 gold, 5 for a
+  second Hang Out that day) and her scene plays. You choose the day, so you can also save it for later.
+- **Great Hall level 2 makes your first Hang Out each day free**, so a bigger castle means you can see more of
+  the story without spending gold on it.
+- The Great Hall is cheap (20 Renown) and the tutorial gives enough Renown to build it straight away.
+- A heart that's still waiting at the end of the run stays waiting for a Hang Out in a later run.
+- The first heart of the tutorial (Isolde's Heart 1) plays for free at the end of the tutorial run.
 - Every scene can be skipped and replayed from the **Gallery**. You never lose a scene.
 
 ### Talk scenes and lines
