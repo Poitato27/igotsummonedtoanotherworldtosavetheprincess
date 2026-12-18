@@ -1,0 +1,240 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_l",
+ "look": "Astrid, a grown woman of twenty-nine with long silver-white hair, pale blue eyes and a small proud smile, wearing a small ice crown, a long pale blue gown with frost patterns and a long white fur-trimmed cloak",
+ "back_look": "the back of her head with long silver-white hair under a small ice crown, a long white fur-trimmed cloak down to the ground over a pale blue gown",
+ "pronoun": "she",
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    367,
+    305
+   ],
+   "hand_r": [
+    205,
+    381
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_charge": {
+   "head": [
+    236,
+    193
+   ],
+   "hand_l": [
+    273,
+    106
+   ],
+   "hand_r": [
+    210,
+    380
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_mid": {
+   "head": [
+    258,
+    212
+   ],
+   "hand_l": [
+    376,
+    154
+   ],
+   "hand_r": [
+    217,
+    386
+   ],
+   "foot_l": [
+    286,
+    423
+   ],
+   "foot_r": [
+    224,
+    412
+   ]
+  },
+  "front_release": {
+   "head": [
+    288,
+    232
+   ],
+   "hand_l": [
+    409,
+    291
+   ],
+   "hand_r": [
+    219,
+    389
+   ],
+   "foot_l": [
+    300,
+    435
+   ],
+   "foot_r": [
+    212,
+    396
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    374,
+    214
+   ],
+   "hand_r": [
+    199,
+    312
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    199,
+    236
+   ],
+   "hand_r": [
+    354,
+    320
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_charge": {
+   "head": [
+    241,
+    237
+   ],
+   "hand_l": [
+    169,
+    196
+   ],
+   "hand_r": [
+    359,
+    306
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_mid": {
+   "head": [
+    257,
+    208
+   ],
+   "hand_l": [
+    94,
+    209
+   ],
+   "hand_r": [
+    353,
+    312
+   ],
+   "foot_l": [
+    246,
+    398
+   ],
+   "foot_r": [
+    264,
+    443
+   ]
+  },
+  "back_release": {
+   "head": [
+    261,
+    185
+   ],
+   "hand_l": [
+    210,
+    154
+   ],
+   "hand_r": [
+    348,
+    318
+   ],
+   "foot_l": [
+    256,
+    377
+   ],
+   "foot_r": [
+    256,
+    454
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    176,
+    164
+   ],
+   "hand_r": [
+    375,
+    232
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  }
+ }
+}
