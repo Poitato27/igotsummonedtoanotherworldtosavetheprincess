@@ -267,15 +267,14 @@ func _draw_heraldry_card(c: Control, u: UnitData) -> void:
 	# Trait charges, top-right (small linen shields with the trait icon)
 	var y: float = 4.0
 	for t: TraitData in u.traits():
-		var box := Rect2(Vector2(CARD.x - 30, y), Vector2(24, 24))
-		c.draw_rect(box, UiTheme.PARCH)
-		c.draw_rect(box, UiTheme.INK, false, 2.0)
-		var ic: Texture2D = UiTheme.trait_icon(t.id)
+		var ic: Texture2D = UiTheme.trait_badge(t.id, 1)
 		if ic != null:
-			c.draw_texture_rect(ic, box.grow(-3), false, t.color.darkened(0.2))
-		y += 27.0
-	if u.is_romance():
-		c.draw_texture_rect(UiTheme.icon("partner"), Rect2(Vector2(10, 40), Vector2(20, 20)), false, UiTheme.PINK)
+			c.draw_texture_rect(ic, Rect2(Vector2(CARD.x - 28, y), Vector2(22, 26)), false)
+		y += 28.0
+	# A heroine's card shows her own arms (GDD §9a), not a heart.
+	var her_arms: Texture2D = UiTheme.arms(u.id) if u.is_romance() else null
+	if her_arms != null:
+		c.draw_texture_rect(her_arms, Rect2(Vector2(8, 40), Vector2(22, 26)), false)
 
 
 func _draw_card(c: Control, s: int) -> void:

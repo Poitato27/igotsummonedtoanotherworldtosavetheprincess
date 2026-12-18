@@ -474,7 +474,7 @@ func prep_tags() -> Array[Dictionary]:
 		if not is_instance_valid(m) or m.is_queued_for_deletion():
 			continue
 		out.append({"pos": m.position + Vector3(0, m.top_height, 0), "star": m.star, "enemy": m.enemy,
-			"partner": m.partner, "elite": m.data.threat > 1, "hp": -1.0, "mana": -1.0, "ghost": m.ghost, "shield": false, "stun": false})
+			"id": m.data.id, "partner": m.partner, "elite": m.data.threat > 1, "hp": -1.0, "mana": -1.0, "ghost": m.ghost, "shield": false, "stun": false})
 	return out
 
 
@@ -623,7 +623,7 @@ func _burst(at: Vector3, friendly: bool, col: Color = Color(-1, 0, 0)) -> void:
 	var s := SphereMesh.new()
 	s.radius = 0.5
 	s.height = 1.0
-	var c: Color = col if col.r >= 0.0 else (Color(0.7, 0.55, 1.0) if friendly else Color(1.0, 0.4, 0.3))
+	var c: Color = col if col.r >= 0.0 else (Color(0.7, 0.55, 1.0) if friendly else UiTheme.PARCH)
 	var m: StandardMaterial3D = _mat(c, 0.3, 3.0)
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -640,7 +640,7 @@ func fight_tags() -> Array[Dictionary]:
 			continue
 		var m: UnitModel = _fight_models[u.id]
 		out.append({"pos": m.position + Vector3(0, m.top_height, 0), "star": u.star, "enemy": u.side == CombatUnit.Team.ENEMY,
-			"partner": m.partner, "elite": u.data.threat > 1, "hp": float(u.hp) / float(maxi(1, u.max_hp)),
+			"id": u.data.id, "partner": m.partner, "elite": u.data.threat > 1, "hp": float(u.hp) / float(maxi(1, u.max_hp)),
 			"mana": float(u.mana) / float(u.max_mana) if u.max_mana > 0 and u.side == CombatUnit.Team.PLAYER else -1.0,
 			"ghost": false, "shield": u.shield > 0 and u.shield_until >= sim.tick, "stun": u.stun_ticks > 0})
 	return out

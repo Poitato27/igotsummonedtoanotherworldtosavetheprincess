@@ -482,30 +482,36 @@ func _build_ring() -> void:
 	add_child(_ring)
 
 
-## Painted look: a thin flat ring at the feet (yours blue, enemies red, partner rose).
+## Painted look: a flat ring at the feet (GDD §9a). Yours (partner too): blue with a linen edge. Enemies:
+## a red ring with spikes, so the two sides read apart without color too (fix list R2-ART-44).
 func _build_flat_ring() -> void:
-	var c: Color = Color(0.17, 0.35, 0.66)
-	if enemy:
-		c = Color(0.71, 0.15, 0.18)
-	elif partner:
-		c = Color(0.79, 0.34, 0.48)
+	var main: Color = Color(0.71, 0.15, 0.18) if enemy else Color(0.17, 0.35, 0.66)
+	var edge: Color = Color(0.09, 0.08, 0.1) if enemy else UiTheme.PARCH
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var n: int = 40
+	var n: int = 36
 	for k: int in n:
 		var a0: float = TAU * float(k) / float(n)
 		var a1: float = TAU * float(k + 1) / float(n)
-		var o0 := Vector3(cos(a0), 0, sin(a0) * 0.8) * 0.62
-		var o1 := Vector3(cos(a1), 0, sin(a1) * 0.8) * 0.62
-		var i0: Vector3 = o0 * 0.78
-		var i1: Vector3 = o1 * 0.78
-		for v: Vector3 in [o0, o1, i1, o0, i1, i0]:
-			st.add_vertex(v)
+		var d0 := Vector3(cos(a0), 0, sin(a0) * 0.8)
+		var d1 := Vector3(cos(a1), 0, sin(a1) * 0.8)
+		# Band: inner 0.48, main to 0.6, edge to 0.65 (enemy: every other point spikes out to 0.76).
+		var out0: float = (0.76 if k % 2 == 0 else 0.62) if enemy else 0.65
+		var out1: float = (0.76 if (k + 1) % 2 == 0 else 0.62) if enemy else 0.65
+		var bands: Array = [[0.48, 0.6, main], [0.6, 0.0, edge]]
+		for band: Array in bands:
+			var r_in: float = band[0]
+			var c: Color = band[2]
+			var ro0: float = band[1] if float(band[1]) > 0.0 else out0
+			var ro1: float = band[1] if float(band[1]) > 0.0 else out1
+			st.set_color(Color(c.r, c.g, c.b, 0.9))
+			for v: Vector3 in [d0 * ro0, d1 * ro1, d1 * r_in, d0 * ro0, d1 * r_in, d0 * r_in]:
+				st.add_vertex(v)
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.albedo_color = Color(c.r, c.g, c.b, 0.85)
+	m.vertex_color_use_as_albedo = true
 	_ring = MeshInstance3D.new()
 	_ring.mesh = st.commit()
 	_ring.material_override = m
