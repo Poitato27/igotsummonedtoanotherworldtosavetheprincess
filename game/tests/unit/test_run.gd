@@ -386,3 +386,12 @@ func test_bot_plays_200_runs() -> void:
 		fights_won += int(r["fights_won"])
 	gut.p("BOT: won %d of %d runs (%d%%), %.1f fights won per run" % [wins, n, 100 * wins / n, float(fights_won) / n])
 	assert_gt(wins + 1, 0)
+
+
+func test_renown() -> void:
+	var run := _run(4)
+	var ns := run.start_night()
+	for i: int in 5:
+		ns.finish_fight(_result(i < 3))
+	assert_eq(run.nights_survived(), 1)
+	assert_eq(run.renown_earned(), 8 + 3)

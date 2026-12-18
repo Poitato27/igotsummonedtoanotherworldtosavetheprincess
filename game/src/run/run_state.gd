@@ -333,6 +333,16 @@ func won() -> bool:
 	return _won
 
 
+## Nights you got through (a won run counts all 10).
+func nights_survived() -> int:
+	return NIGHTS if _won else night - 1
+
+
+## Renown this run earns (GDD section 4): 8 per night survived, 1 per fight won, 30 for a win.
+func renown_earned() -> int:
+	return 8 * nights_survived() + fights_won + (30 if _won else 0)
+
+
 func is_day() -> bool:
 	return night_state == null and not is_over()
 
