@@ -407,7 +407,8 @@ is on this screen:
 - **Tonight:** enemy type and night modifiers (always shown for tonight; the Watchtower shows the nights
   ahead) and team size.
 - **Your gold, castle health and Keep tier.**
-- **Hang Out:** the heroines, with their bond bars.
+- **Hang Out:** the heroines, with their bond bars. A heroine with a heart ready shows a glowing heart and a
+  free "Spend time with her" button (section 8).
 - **Castle grounds:** a button that drops the camera into the castle grounds (about 0.6 s), where every
   building sits. Click a building to see what it sells. "Back to the wall" takes you up again.
 - **Start night.**
@@ -609,9 +610,13 @@ out of reach.
 | 4 | Her biggest worry comes to a head, and she chooses to stay. Setup, then `[ADULT SCENE: her, after the worry]`. |
 | 5 | She swears her shield to you. Setup, then `[ADULT SCENE: her, the oath]`. Opens her portrait in the Gallery's hall. |
 
-- A heart earned during a night plays at the next dawn, before the day screen. Never between fights.
-- At most one heart scene plays by itself each dawn. Others wait in the Gallery with a "new" mark.
-- A heart earned on night 10 or in a lost run plays on the run end screen.
+- **You choose when a heart plays.** A heart earned during a night never plays by itself. In the day, the
+  heroine gets a glowing heart next to her on the day screen. Pick **Spend time with her** to play the
+  scene. It's free, needs no building, and you can do it any day you like, or save it for later. Story never
+  costs gold.
+- You can play more than one waiting heart in a day if you want to.
+- A heart that's still waiting at the end of the run stays waiting. You can play it from the castle grounds
+  between runs, or at any day in a later run.
 - Every scene can be skipped and replayed from the **Gallery**. You never lose a scene.
 - Each heart opens with a short talk where you pick one of two replies. Both are fine; there's no wrong answer.
 
