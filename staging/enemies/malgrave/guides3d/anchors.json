@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.3,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   421
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Lord Malgrave, a tall grown man in his fifties with a cold stern face, short grey hair and a grey beard, wearing ornate black plate armour with dark red trim, a long dark red cape and no helmet, holding a black greatsword",
+ "back_look": "the back of his head with short grey hair, a long dark red cape over ornate black plate armour",
+ "pronoun": "he",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    220
+   ],
+   "hand_l": [
+    343,
+    311
+   ],
+   "hand_r": [
+    195,
+    370
+   ],
+   "foot_l": [
+    270,
+    400
+   ],
+   "foot_r": [
+    238,
+    417
+   ]
+  },
+  "front_windup": {
+   "head": [
+    240,
+    210
+   ],
+   "hand_l": [
+    293,
+    127
+   ],
+   "hand_r": [
+    184,
+    182
+   ],
+   "foot_l": [
+    290,
+    420
+   ],
+   "foot_r": [
+    217,
+    391
+   ]
+  },
+  "front_swing": {
+   "head": [
+    258,
+    222
+   ],
+   "hand_l": [
+    362,
+    208
+   ],
+   "hand_r": [
+    308,
+    245
+   ],
+   "foot_l": [
+    294,
+    422
+   ],
+   "foot_r": [
+    212,
+    383
+   ]
+  },
+  "front_strike": {
+   "head": [
+    280,
+    234
+   ],
+   "hand_l": [
+    373,
+    309
+   ],
+   "hand_r": [
+    370,
+    306
+   ],
+   "foot_l": [
+    297,
+    422
+   ],
+   "foot_r": [
+    206,
+    375
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    225,
+    199
+   ],
+   "hand_l": [
+    374,
+    236
+   ],
+   "hand_r": [
+    193,
+    369
+   ],
+   "foot_l": [
+    288,
+    418
+   ],
+   "foot_r": [
+    223,
+    399
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    220
+   ],
+   "hand_l": [
+    199,
+    272
+   ],
+   "hand_r": [
+    338,
+    343
+   ],
+   "foot_l": [
+    237,
+    407
+   ],
+   "foot_r": [
+    272,
+    420
+   ]
+  },
+  "back_windup": {
+   "head": [
+    251,
+    238
+   ],
+   "hand_l": [
+    155,
+    210
+   ],
+   "hand_r": [
+    285,
+    239
+   ],
+   "foot_l": [
+    252,
+    381
+   ],
+   "foot_r": [
+    257,
+    440
+   ]
+  },
+  "back_swing": {
+   "head": [
+    257,
+    218
+   ],
+   "hand_l": [
+    202,
+    141
+   ],
+   "hand_r": [
+    287,
+    138
+   ],
+   "foot_l": [
+    255,
+    374
+   ],
+   "foot_r": [
+    253,
+    445
+   ]
+  },
+  "back_strike": {
+   "head": [
+    257,
+    201
+   ],
+   "hand_l": [
+    221,
+    203
+   ],
+   "hand_r": [
+    233,
+    189
+   ],
+   "foot_l": [
+    257,
+    367
+   ],
+   "foot_r": [
+    248,
+    449
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    236,
+    265
+   ],
+   "hand_l": [
+    184,
+    177
+   ],
+   "hand_r": [
+    379,
+    291
+   ],
+   "foot_l": [
+    250,
+    385
+   ],
+   "foot_r": [
+    261,
+    435
+   ]
+  }
+ }
+}

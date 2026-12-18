@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.3,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   421
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Brannoc, a huge grown man siege knight, very broad, in heavy black plate armour with dark red cloth, a great helmet with big curled ram horns, a fur cape, holding a giant hammer with a ram-head",
+ "back_look": "the back of a great helmet with big curled ram horns, a fur cape over heavy black plate armour",
+ "pronoun": "he",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    220
+   ],
+   "hand_l": [
+    347,
+    317
+   ],
+   "hand_r": [
+    193,
+    377
+   ],
+   "foot_l": [
+    270,
+    400
+   ],
+   "foot_r": [
+    238,
+    417
+   ]
+  },
+  "front_windup": {
+   "head": [
+    240,
+    210
+   ],
+   "hand_l": [
+    294,
+    120
+   ],
+   "hand_r": [
+    181,
+    176
+   ],
+   "foot_l": [
+    290,
+    420
+   ],
+   "foot_r": [
+    217,
+    391
+   ]
+  },
+  "front_swing": {
+   "head": [
+    258,
+    222
+   ],
+   "hand_l": [
+    368,
+    206
+   ],
+   "hand_r": [
+    313,
+    243
+   ],
+   "foot_l": [
+    294,
+    422
+   ],
+   "foot_r": [
+    212,
+    383
+   ]
+  },
+  "front_strike": {
+   "head": [
+    280,
+    234
+   ],
+   "hand_l": [
+    380,
+    314
+   ],
+   "hand_r": [
+    378,
+    307
+   ],
+   "foot_l": [
+    297,
+    422
+   ],
+   "foot_r": [
+    206,
+    375
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    225,
+    199
+   ],
+   "hand_l": [
+    382,
+    237
+   ],
+   "hand_r": [
+    191,
+    377
+   ],
+   "foot_l": [
+    288,
+    418
+   ],
+   "foot_r": [
+    223,
+    399
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    220
+   ],
+   "hand_l": [
+    197,
+    274
+   ],
+   "hand_r": [
+    342,
+    349
+   ],
+   "foot_l": [
+    237,
+    407
+   ],
+   "foot_r": [
+    272,
+    420
+   ]
+  },
+  "back_windup": {
+   "head": [
+    251,
+    238
+   ],
+   "hand_l": [
+    151,
+    207
+   ],
+   "hand_r": [
+    284,
+    236
+   ],
+   "foot_l": [
+    252,
+    381
+   ],
+   "foot_r": [
+    257,
+    440
+   ]
+  },
+  "back_swing": {
+   "head": [
+    257,
+    218
+   ],
+   "hand_l": [
+    201,
+    133
+   ],
+   "hand_r": [
+    286,
+    130
+   ],
+   "foot_l": [
+    255,
+    374
+   ],
+   "foot_r": [
+    253,
+    445
+   ]
+  },
+  "back_strike": {
+   "head": [
+    257,
+    201
+   ],
+   "hand_l": [
+    221,
+    200
+   ],
+   "hand_r": [
+    229,
+    185
+   ],
+   "foot_l": [
+    257,
+    367
+   ],
+   "foot_r": [
+    248,
+    449
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    236,
+    265
+   ],
+   "hand_l": [
+    182,
+    170
+   ],
+   "hand_r": [
+    386,
+    292
+   ],
+   "foot_l": [
+    250,
+    385
+   ],
+   "foot_r": [
+    261,
+    435
+   ]
+  }
+ }
+}
