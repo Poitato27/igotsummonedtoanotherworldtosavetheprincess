@@ -1,0 +1,122 @@
+{
+ "about": "3D-guided klein poses (tools/units), facing screen right",
+ "fig_h": 417,
+ "facings": {
+  "front": {
+   "idle": {
+    "img": "front_idle.png",
+    "normal": "front_idle_n.png",
+    "hand": [
+     396,
+     311
+    ],
+    "foot": [
+     256,
+     459
+    ],
+    "flip": false,
+    "from": "front_idle_flati2i85_s1.png"
+   },
+   "charge": {
+    "img": "front_charge.png",
+    "normal": "front_charge_n.png",
+    "hand": [
+     286,
+     46
+    ],
+    "foot": [
+     256,
+     459
+    ],
+    "flip": false,
+    "from": "front_charge_flati2i85_s1.png"
+   },
+   "release": {
+    "img": "front_release.png",
+    "normal": "front_release_n.png",
+    "hand": [
+     450,
+     288
+    ],
+    "foot": [
+     256,
+     459
+    ],
+    "flip": false,
+    "from": "front_release_flati2i85_s2.png"
+   },
+   "hurt": {
+    "img": "front_hurt.png",
+    "normal": "front_hurt_n.png",
+    "hand": [
+     402,
+     191
+    ],
+    "foot": [
+     256,
+     459
+    ],
+    "flip": false,
+    "from": "front_hurt_flati2i85_s1.png"
+   }
+  },
+  "back": {
+   "idle": {
+    "img": "back_idle.png",
+    "normal": "back_idle_n.png",
+    "hand": [
+     194,
+     211
+    ],
+    "foot": [
+     256,
+     459
+    ],
+    "flip": false,
+    "from": "back_idle_flati2i85_s1.png"
+   },
+   "charge": {
+    "img": "back_charge.png",
+    "normal": "back_charge_n.png",
+    "hand": [
+     142,
+     153
+    ],
+    "foot": [
+     256,
+     459
+    ],
+    "flip": false,
+    "from": "back_charge_flati2i85_s1.png"
+   },
+   "release": {
+    "img": "back_release.png",
+    "normal": "back_release_n.png",
+    "hand": [
+     207,
+     102
+    ],
+    "foot": [
+     256,
+     459
+    ],
+    "flip": false,
+    "from": "back_release_flati2i85_s1.png"
+   },
+   "hurt": {
+    "img": "back_hurt.png",
+    "normal": "back_hurt_n.png",
+    "hand": [
+     164,
+     120
+    ],
+    "foot": [
+     256,
+     459
+    ],
+    "flip": false,
+    "from": "back_hurt_flati2i85_s1.png"
+   }
+  }
+ }
+}

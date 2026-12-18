@@ -1,0 +1,56 @@
+{
+ "about": "17 Dec klein poses (front view only, painted facing left)",
+ "fig_h": 467,
+ "facings": {
+  "front": {
+   "idle": {
+    "img": "idle_0.png",
+    "hand": [
+     193.5,
+     172.79999999999998
+    ],
+    "foot": [
+     112.5,
+     478
+    ],
+    "flip": true
+   },
+   "charge": {
+    "img": "windup_2.png",
+    "hand": [
+     49.2,
+     14.399999999999999
+    ],
+    "foot": [
+     123.0,
+     479
+    ],
+    "flip": true
+   },
+   "release": {
+    "img": "cast_2.png",
+    "hand": [
+     21.21,
+     76.8
+    ],
+    "foot": [
+     151.5,
+     480
+    ],
+    "flip": true
+   },
+   "hurt": {
+    "img": "hurt_0.png",
+    "hand": [
+     123.0,
+     144.0
+    ],
+    "foot": [
+     123.0,
+     467
+    ],
+    "flip": true
+   }
+  }
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 2.4,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   459
+  ]
+ },
+ "spell_hand": "hand_l",
+ "look": "Maren, a grown woman in her late twenties with long wavy auburn-red hair, round glasses and a warm smile, wearing a long red hooded mage robe with gold trim and a gold cross on the chest, a dark brown under-dress, a brown belt and brown boots, holding a dark red spellbook",
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    183
+   ],
+   "hand_l": [
+    396,
+    311
+   ],
+   "hand_r": [
+    243,
+    374
+   ],
+   "foot_l": [
+    275,
+    430
+   ],
+   "foot_r": [
+    231,
+    453
+   ]
+  },
+  "front_charge": {
+   "head": [
+    231,
+    161
+   ],
+   "hand_l": [
+    286,
+    46
+   ],
+   "hand_r": [
+    233,
+    328
+   ],
+   "foot_l": [
+    275,
+    430
+   ],
+   "foot_r": [
+    231,
+    453
+   ]
+  },
+  "front_release": {
+   "head": [
+    296,
+    211
+   ],
+   "hand_l": [
+    450,
+    288
+   ],
+   "hand_r": [
+    219,
+    405
+   ],
+   "foot_l": [
+    311,
+    463
+   ],
+   "foot_r": [
+    201,
+    415
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    213,
+    154
+   ],
+   "hand_l": [
+    402,
+    191
+   ],
+   "hand_r": [
+    193,
+    307
+   ],
+   "foot_l": [
+    275,
+    430
+   ],
+   "foot_r": [
+    231,
+    453
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    183
+   ],
+   "hand_l": [
+    194,
+    211
+   ],
+   "hand_r": [
+    392,
+    216
+   ],
+   "foot_l": [
+    230,
+    440
+   ],
+   "foot_r": [
+    278,
+    457
+   ]
+  },
+  "back_charge": {
+   "head": [
+    238,
+    216
+   ],
+   "hand_l": [
+    142,
+    153
+   ],
+   "hand_r": [
+    388,
+    187
+   ],
+   "foot_l": [
+    230,
+    440
+   ],
+   "foot_r": [
+    278,
+    457
+   ]
+  },
+  "back_release": {
+   "head": [
+    262,
+    151
+   ],
+   "hand_l": [
+    207,
+    102
+   ],
+   "hand_r": [
+    382,
+    291
+   ],
+   "foot_l": [
+    257,
+    392
+   ],
+   "foot_r": [
+    256,
+    487
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    229,
+    244
+   ],
+   "hand_l": [
+    164,
+    120
+   ],
+   "hand_r": [
+    401,
+    200
+   ],
+   "foot_l": [
+    230,
+    440
+   ],
+   "foot_r": [
+    278,
+    457
+   ]
+  }
+ }
+}
