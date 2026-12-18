@@ -277,9 +277,15 @@ func start_fight() -> FightSetup:
 	for g: UnitPlacement in ghost_wave():
 		var e := UnitPlacement.new(g.data, g.star, g.hex)
 		e.rule_x = g.rule_x
+		e.bonus_pm = g.bonus_pm.duplicate()
 		if run.has_modifier(run.night, &"full_moon"):
 			e.add_bonus(Stat.Kind.ATTACK_SPEED, 100)
 		s.enemies.append(e)
+	if is_boss_fight():
+		var boss: UnitData = run.boss_for(run.night)
+		s.boss_rule = boss.id
+		if boss == run.rc.malgrave:
+			s.boss_guard = run.rc.body(run.enemy_type_for(run.night), false, 4, true)
 	if run.has_modifier(run.night, &"fog"):
 		s.ranged_range_delta = -1
 	if run.has_modifier(run.night, &"clear_sky"):
