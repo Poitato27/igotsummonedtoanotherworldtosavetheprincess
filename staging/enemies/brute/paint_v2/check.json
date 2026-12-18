@@ -1,0 +1,125 @@
+{
+ "min_iou": 0.7,
+ "passed": 5,
+ "total": 10,
+ "picks": {
+  "back_hurt": "back_hurt_flati2i85_s1.png",
+  "back_hurt@flati2i85": "back_hurt_flati2i85_s1.png",
+  "back_idle": "back_idle_flati2i85_s1.png",
+  "back_idle@flati2i85": "back_idle_flati2i85_s1.png",
+  "back_strike": "back_strike_flati2i85_s1.png",
+  "back_strike@flati2i85": "back_strike_flati2i85_s1.png",
+  "back_swing": "back_swing_flati2i85_s2.png",
+  "back_swing@flati2i85": "back_swing_flati2i85_s2.png",
+  "back_windup": "back_windup_flati2i85_s1.png",
+  "back_windup@flati2i85": "back_windup_flati2i85_s1.png"
+ },
+ "review": [
+  "back_windup"
+ ],
+ "scores": {
+  "back_hurt": [
+   {
+    "shape": 0.959,
+    "prop": 0.947,
+    "spill": 0.0,
+    "score": 1.432,
+    "file": "back_hurt_flati2i85_s1.png",
+    "guide": "flati2i85",
+    "seed": 1
+   },
+   {
+    "shape": 0.462,
+    "prop": 0.984,
+    "spill": 0.445,
+    "score": 0.509,
+    "file": "back_hurt_flati2i85_s2.png",
+    "guide": "flati2i85",
+    "seed": 2
+   }
+  ],
+  "back_idle": [
+   {
+    "shape": 0.902,
+    "prop": 0.973,
+    "spill": 0.015,
+    "score": 1.374,
+    "file": "back_idle_flati2i85_s1.png",
+    "guide": "flati2i85",
+    "seed": 1
+   },
+   {
+    "shape": 0.695,
+    "prop": 0.238,
+    "spill": 0.137,
+    "score": 0.677,
+    "file": "back_idle_flati2i85_s2.png",
+    "guide": "flati2i85",
+    "seed": 2
+   }
+  ],
+  "back_strike": [
+   {
+    "shape": 0.935,
+    "prop": 0.999,
+    "spill": 0.004,
+    "score": 1.431,
+    "file": "back_strike_flati2i85_s1.png",
+    "guide": "flati2i85",
+    "seed": 1
+   },
+   {
+    "shape": 0.829,
+    "prop": 0.97,
+    "spill": 0.079,
+    "score": 1.235,
+    "file": "back_strike_flati2i85_s2.png",
+    "guide": "flati2i85",
+    "seed": 2
+   }
+  ],
+  "back_swing": [
+   {
+    "shape": 0.456,
+    "prop": 0.031,
+    "spill": 0.353,
+    "score": 0.119,
+    "file": "back_swing_flati2i85_s1.png",
+    "guide": "flati2i85",
+    "seed": 1
+   },
+   {
+    "shape": 0.812,
+    "prop": 0.917,
+    "spill": 0.065,
+    "score": 1.205,
+    "file": "back_swing_flati2i85_s2.png",
+    "guide": "flati2i85",
+    "seed": 2
+   }
+  ],
+  "back_windup": [
+   {
+    "shape": 0.599,
+    "prop": 1.0,
+    "spill": 0.301,
+    "score": 0.798,
+    "file": "back_windup_flati2i85_s1.png",
+    "guide": "flati2i85",
+    "seed": 1
+   },
+   {
+    "shape": 0.58,
+    "prop": 1.0,
+    "spill": 0.296,
+    "score": 0.784,
+    "file": "back_windup_flati2i85_s2.png",
+    "guide": "flati2i85",
+    "seed": 2
+   }
+  ]
+ },
+ "mean_shape_by_method": {
+  "flati2i85": 0.723
+ }
+}

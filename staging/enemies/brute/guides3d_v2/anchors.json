@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "a huge grown man brute, broad and heavy, with a bald head and a thick beard, wearing heavy black iron plates over chain mail, a dark red cloth, fur on his shoulders and heavy boots, holding a huge two-handed iron maul",
+ "back_look": "the back of a bald head, a broad back with heavy black iron plates, fur on his shoulders and a dark red cloth",
+ "pronoun": "he",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    360,
+    321
+   ],
+   "hand_r": [
+    184,
+    390
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_windup": {
+   "head": [
+    238,
+    199
+   ],
+   "hand_l": [
+    299,
+    93
+   ],
+   "hand_r": [
+    171,
+    156
+   ],
+   "foot_l": [
+    294,
+    430
+   ],
+   "foot_r": [
+    213,
+    398
+   ]
+  },
+  "front_swing": {
+   "head": [
+    258,
+    212
+   ],
+   "hand_l": [
+    384,
+    193
+   ],
+   "hand_r": [
+    324,
+    233
+   ],
+   "foot_l": [
+    298,
+    432
+   ],
+   "foot_r": [
+    207,
+    389
+   ]
+  },
+  "front_strike": {
+   "head": [
+    282,
+    225
+   ],
+   "hand_l": [
+    398,
+    318
+   ],
+   "hand_r": [
+    398,
+    307
+   ],
+   "foot_l": [
+    302,
+    432
+   ],
+   "foot_r": [
+    201,
+    380
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    401,
+    229
+   ],
+   "hand_r": [
+    184,
+    390
+   ],
+   "foot_l": [
+    291,
+    427
+   ],
+   "foot_r": [
+    220,
+    407
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    190,
+    272
+   ],
+   "hand_r": [
+    353,
+    357
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_windup": {
+   "head": [
+    250,
+    230
+   ],
+   "hand_l": [
+    136,
+    193
+   ],
+   "hand_r": [
+    287,
+    226
+   ],
+   "foot_l": [
+    252,
+    387
+   ],
+   "foot_r": [
+    257,
+    452
+   ]
+  },
+  "back_swing": {
+   "head": [
+    257,
+    208
+   ],
+   "hand_l": [
+    195,
+    107
+   ],
+   "hand_r": [
+    289,
+    103
+   ],
+   "foot_l": [
+    255,
+    379
+   ],
+   "foot_r": [
+    252,
+    457
+   ]
+  },
+  "back_strike": {
+   "head": [
+    258,
+    190
+   ],
+   "hand_l": [
+    218,
+    185
+   ],
+   "hand_r": [
+    222,
+    168
+   ],
+   "foot_l": [
+    257,
+    372
+   ],
+   "foot_r": [
+    248,
+    462
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    173,
+    150
+   ],
+   "hand_r": [
+    406,
+    290
+   ],
+   "foot_l": [
+    249,
+    391
+   ],
+   "foot_r": [
+    262,
+    446
+   ]
+  }
+ }
+}
