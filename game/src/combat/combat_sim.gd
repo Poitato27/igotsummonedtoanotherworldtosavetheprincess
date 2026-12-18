@@ -185,6 +185,8 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 			u.ability_taken_pm = maxi(0, 1000 - (1000 - et.ability_taken_pm) * x)
 			u.early_attack_pm = 1000 + (et.early_attack_pm - 1000) * x
 			u.early_until = et.early_ticks
+			ap_bonus += (et.ability_power_pm - 1000) * x
+			u.mana += et.start_mana * x
 			# Ambushers x2: the elite's first second after its jump hits twice as hard.
 			if x >= 2 and et.target_rule == EnemyTypeData.TargetRule.BACKLINE_FIRST:
 				u.early_attack_pm = 2000
@@ -194,8 +196,14 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 	u.attack = FixedMath.apply_pm(atk, 1000 + atk_bonus)
 	u.armor = maxi(0, FixedMath.apply_pm(arm, 1000 + armor_pm))
 	u.attack_speed = FixedMath.apply_pm(cfg.base_attack_speed[c], maxi(100, 1000 + as_bonus))
-	u.mana = cfg.base_mana_start[c] + p.start_mana
+	u.mana += cfg.base_mana_start[c] + p.start_mana
 	u.max_mana = cfg.base_mana_max[c] if d.ability != null and not d.ability.effects.is_empty() else 0
+	if u.max_mana > 0 and setup.mana_cost_delta != 0:
+		u.max_mana = maxi(10, u.max_mana + setup.mana_cost_delta)
+	if u.is_ranged and setup.ranged_range_delta != 0:
+		u.attack_range = maxi(1, u.attack_range + setup.ranged_range_delta)
+	if team == CombatUnit.Team.PLAYER and setup.archer_range_delta != 0 and (d.role == UnitData.Role.ARCHER or d.has_trait(&"archer")):
+		u.attack_range = maxi(1, u.attack_range + setup.archer_range_delta)
 	u.ability_pm = FixedMath.apply_pm(cfg.star_ability_pm[s], maxi(0, 1000 + ap_bonus))
 	u.heal_pm = maxi(0, 1000 + heal_bonus)
 	if u.burn_on_hit_pm > 0:
@@ -595,7 +603,8 @@ func _apply_burns() -> void:
 		return
 	for u: CombatUnit in units:
 		if u.alive and u.burn_until >= tick and u.burn_per_second > 0:
-			_hit(-1, u.id, _damage_now(u.burn_per_second), true)
+			var ps: int = u.burn_per_second if setup.burn_pm == 1000 else FixedMath.apply_pm(u.burn_per_second, setup.burn_pm)
+			_hit(-1, u.id, _damage_now(ps), true)
 
 
 func _apply_hits() -> void:

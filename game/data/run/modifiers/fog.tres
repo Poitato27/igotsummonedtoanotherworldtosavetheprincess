@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_y3xfk"]
+
+[resource]
+script = ExtResource("1_y3xfk")
+id = &"fog"
+display_name = "Fog"
+rule_text = "All ranged units (both sides) have 1 less range."

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_ietnt"]
+
+[resource]
+script = ExtResource("1_ietnt")
+id = &"siege_ladders"
+display_name = "Siege ladders"
+rule_text = "Every fight has one more enemy."
+kind = 1

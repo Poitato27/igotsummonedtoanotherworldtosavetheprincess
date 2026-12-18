@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_ljml0"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_jryls"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="3_dmnet"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="4_2qpvv"]
+
+[sub_resource type="Resource" id="Resource_2rw5i"]
+script = ExtResource("1_ljml0")
+value = 150
+
+[sub_resource type="Resource" id="Resource_edjsh"]
+script = ExtResource("2_jryls")
+display_name = "Heavy Swing"
+text = "Hits the target for 150 damage."
+effects = Array[ExtResource("1_ljml0")]([SubResource("Resource_2rw5i")])
+
+[resource]
+script = ExtResource("3_dmnet")
+id = &"enemy_melee_1"
+short_name = "Fighter"
+full_name = "Fighter"
+ability = SubResource("Resource_edjsh")
+age = 30
+is_enemy = true
+color = Color(0.55, 0.3, 0.3, 1)

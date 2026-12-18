@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_data.gd" id="1_cquru"]
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="2_idt8j"]
+[ext_resource type="Script" path="res://src/data/unit_data.gd" id="3_nb6hm"]
+[ext_resource type="Script" path="res://src/data/trait_data.gd" id="4_ygufb"]
+
+[sub_resource type="Resource" id="Resource_x071c"]
+script = ExtResource("1_cquru")
+kind = 5
+
+[sub_resource type="Resource" id="Resource_e1sfy"]
+script = ExtResource("1_cquru")
+value = 400
+
+[sub_resource type="Resource" id="Resource_srun5"]
+script = ExtResource("2_idt8j")
+display_name = "Night Cut"
+text = "Dashes to the farthest enemy in range and hits it for 400 damage."
+target = 3
+effects = Array[ExtResource("1_cquru")]([SubResource("Resource_x071c"), SubResource("Resource_e1sfy")])
+
+[resource]
+script = ExtResource("3_nb6hm")
+id = &"vex"
+short_name = "Vex"
+full_name = "Vex the Night Hunter"
+cost = 5
+role = 4
+ability = SubResource("Resource_srun5")
+age = 30
+is_enemy = true
+threat = 4
+color = Color(0.25, 0.2, 0.4, 1)

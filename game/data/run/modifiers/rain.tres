@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_h23yl"]
+
+[resource]
+script = ExtResource("1_h23yl")
+id = &"rain"
+display_name = "Rain"
+rule_text = "Burns deal half damage."
+kind = 1

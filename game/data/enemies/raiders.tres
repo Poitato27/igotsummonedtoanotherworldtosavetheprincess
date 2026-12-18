@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyTypeData" format=3]
+
+[ext_resource type="Script" path="res://src/data/enemy_type_data.gd" id="1_v4qqp"]
+
+[resource]
+script = ExtResource("1_v4qqp")
+id = &"raiders"
+display_name = "Raiders"
+rule_text = "Fast fighters: +20% attack speed, and +20% damage for the first 5 s."
+attack_speed_pm = 1200
+early_attack_pm = 1200
+early_ticks = 100
+color = Color(0.75, 0.35, 0.2, 1)
+melee_names = PackedStringArray("Cutthroat", "Raider", "Reaver", "Marauder", "Warlord")
+ranged_names = PackedStringArray("Slinger", "Bowman", "Hunter", "Sharpshot", "Deadeye")
