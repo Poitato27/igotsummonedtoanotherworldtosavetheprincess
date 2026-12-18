@@ -244,11 +244,16 @@ func gold_if_win() -> int:
 		g += GOLD_BOSS_WIN
 	if run.has_modifier(run.night, &"payday"):
 		g += GOLD_PAYDAY
+	for b: BoonData in run.boon_list():
+		g += b.gold_per_win
 	return g
 
 
 func gold_if_lose() -> int:
-	return GOLD_PER_FIGHT
+	var g: int = GOLD_PER_FIGHT
+	for b: BoonData in run.boon_list():
+		g += b.gold_per_loss
+	return g
 
 
 func start_fight() -> FightSetup:
@@ -260,6 +265,7 @@ func start_fight() -> FightSetup:
 	s.record_events = true
 	if run.story_mode:
 		s.enemy_health_pm = RunState.STORY_ENEMY_HEALTH_PM
+	var boons: Array[BoonData] = run.boon_list()
 	var hexes: Array = run.board.keys()
 	hexes.sort()
 	var count: int = 0
@@ -272,6 +278,8 @@ func start_fight() -> FightSetup:
 			p.add_bonus(Stat.Kind.ATTACK, RunState.DRILL_ATTACK_PM)
 		if run.has_modifier(run.night, &"holy_night") and (o.data.role == UnitData.Role.CLERIC or o.data.has_trait(&"cleric")):
 			p.add_bonus(Stat.Kind.HEALING, 250)
+		for b: BoonData in boons:
+			b.apply(p)
 		s.player.append(p)
 		count += 1
 	for g: UnitPlacement in ghost_wave():
@@ -312,6 +320,8 @@ func finish_fight(r: FightResult) -> Dictionary:
 	if won:
 		wins += 1
 		run.fights_won += 1
+		if is_boss_fight() and run.night == 5:
+			run.boon_pending = true
 	else:
 		run.castle_health = maxi(0, run.castle_health - dmg)
 	var res: Dictionary = {"won": won, "gold": g, "castle_damage": dmg, "why": WhyLine.make(self, r),
@@ -354,3 +364,35 @@ func _next_prep() -> void:
 	else:
 		_rolls = 50 if final_stand else 0
 		_new_shop()
+
+
+# ---------------------------------------------------------------- save / load (GDD section 10)
+
+## Prep state only: a fight in progress isn't saved, it starts again from this prep with the same seed.
+func to_dict() -> Dictionary:
+	var s: Array = []
+	for d: UnitData in shop:
+		s.append(String(d.id) if d != null else null)
+	return {
+		"fight": fight, "shop": s, "locked": locked, "final_stand": final_stand,
+		"final_stand_used": final_stand_used, "combat_gold": combat_gold, "interest_gold": interest_gold,
+		"spent_gold": spent_gold, "wins": wins, "over": _over, "rolls": _rolls,
+	}
+
+
+static func from_dict(p_run: RunState, d: Dictionary) -> NightState:
+	var n := NightState.new(p_run)
+	n.fight = int(d.get("fight", 1))
+	var s: Array = d.get("shop", [])
+	for i: int in mini(s.size(), SHOP_SLOTS):
+		n.shop[i] = p_run.content.unit_by_id(StringName(str(s[i]))) if s[i] != null else null
+	n.locked = bool(d.get("locked", false))
+	n.final_stand = bool(d.get("final_stand", false))
+	n.final_stand_used = bool(d.get("final_stand_used", false))
+	n.combat_gold = int(d.get("combat_gold", 0))
+	n.interest_gold = int(d.get("interest_gold", 0))
+	n.spent_gold = int(d.get("spent_gold", 0))
+	n.wins = int(d.get("wins", 0))
+	n._over = bool(d.get("over", false))
+	n._rolls = int(d.get("rolls", 0))
+	return n
