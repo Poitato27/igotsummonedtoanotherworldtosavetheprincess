@@ -1,6 +1,6 @@
 {
  "about": "3D-guided klein poses (tools/units), facing screen right",
- "fig_h": 259,
+ "fig_h": 255,
  "facings": {
   "front": {
    "idle": {
@@ -15,49 +15,49 @@
      431
     ],
     "flip": false,
-    "from": "front_idle_flati2i85_s2.png"
+    "from": "front_idle_flati2i85_s3.png"
    },
    "raise": {
     "img": "front_raise.png",
     "normal": "front_raise_n.png",
     "hand": [
-     251,
-     374
+     269,
+     376
     ],
     "foot": [
      256,
      431
     ],
     "flip": false,
-    "from": "front_raise_flati2i85_s1.png"
+    "from": "front_raise_flati2i85_s3.png"
    },
    "aim": {
     "img": "front_aim.png",
     "normal": "front_aim_n.png",
     "hand": [
-     291,
-     338
+     337,
+     331
     ],
     "foot": [
      256,
      431
     ],
     "flip": false,
-    "from": "front_aim_flati2i85_s1.png"
+    "from": "front_aim_flati2i85_s3.png"
    },
    "shoot": {
     "img": "front_shoot.png",
     "normal": "front_shoot_n.png",
     "hand": [
-     280,
-     324
+     328,
+     317
     ],
     "foot": [
      256,
      431
     ],
     "flip": false,
-    "from": "front_shoot_flati2i85_s1.png"
+    "from": "front_shoot_flati2i85_s3.png"
    },
    "hurt": {
     "img": "front_hurt.png",
@@ -71,7 +71,7 @@
      431
     ],
     "flip": false,
-    "from": "front_hurt_flati2i85_s2.png"
+    "from": "front_hurt_flati2i85_s3.png"
    }
   },
   "back": {
@@ -87,27 +87,27 @@
      431
     ],
     "flip": false,
-    "from": "back_idle_flati2i85_s2.png"
+    "from": "back_idle_flati2i85_s3.png"
    },
    "raise": {
     "img": "back_raise.png",
     "normal": "back_raise_n.png",
     "hand": [
-     346,
-     265
+     331,
+     262
     ],
     "foot": [
      256,
      431
     ],
     "flip": false,
-    "from": "back_raise_flati2i85_s1.png"
+    "from": "back_raise_flati2i85_s3.png"
    },
    "aim": {
     "img": "back_aim.png",
     "normal": "back_aim_n.png",
     "hand": [
-     328,
+     278,
      200
     ],
     "foot": [
@@ -115,21 +115,21 @@
      431
     ],
     "flip": false,
-    "from": "back_aim_flati2i85_s1.png"
+    "from": "back_aim_flati2i85_s3.png"
    },
    "shoot": {
     "img": "back_shoot.png",
     "normal": "back_shoot_n.png",
     "hand": [
-     325,
-     204
+     280,
+     193
     ],
     "foot": [
      256,
      431
     ],
     "flip": false,
-    "from": "back_shoot_flati2i85_s1.png"
+    "from": "back_shoot_flati2i85_s3.png"
    },
    "hurt": {
     "img": "back_hurt.png",
@@ -143,7 +143,7 @@
      431
     ],
     "flip": false,
-    "from": "back_hurt_flati2i85_s1.png"
+    "from": "back_hurt_flati2i85_s3.png"
    }
   }
  },

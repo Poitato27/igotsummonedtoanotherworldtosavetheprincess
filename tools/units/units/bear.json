@@ -1,0 +1,70 @@
+{
+ "_about": "Brown bear (night 0 elite, melee). Four legs: posed by tilting the whole body (tools/units/beast.py).",
+ "look": "a huge brown bear walking on all four paws, body long and low and level with the ground, with thick shaggy dark brown fur, a big shoulder hump, small eyes and open jaws with sharp teeth",
+ "back_look": "the back of a huge brown bear: thick shaggy dark brown fur and a big shoulder hump",
+ "apose_look": "A huge brown bear with thick shaggy dark brown fur and a big shoulder hump, standing on all four legs, seen exactly from the SIDE (profile), whole body from nose to tail",
+ "colors": {
+  "fur": [
+   0.33,
+   0.22,
+   0.14
+  ]
+ },
+ "props": {},
+ "pronoun": "it",
+ "enemy": true,
+ "beast": true,
+ "spell_hand": "head",
+ "poses": {
+  "idle": {},
+  "windup": {
+   "Hips": [
+    [
+     "X",
+     -12
+    ]
+   ]
+  },
+  "swing": {
+   "Hips": [
+    [
+     "X",
+     3
+    ]
+   ]
+  },
+  "strike": {
+   "Hips": [
+    [
+     "X",
+     14
+    ]
+   ]
+  },
+  "hurt": {
+   "Hips": [
+    [
+     "X",
+     -8
+    ],
+    [
+     "Y",
+     10
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.6,
+ "fit": {
+  "height_m": 1.5
+ }
+}

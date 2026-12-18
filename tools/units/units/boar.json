@@ -1,0 +1,70 @@
+{
+ "_about": "Wild boar (night 0, melee). Four legs: posed by tilting the whole body (tools/units/beast.py).",
+ "look": "a big angry wild boar with bristly dark brown fur, a ridge of black bristles on its back and long curved white tusks",
+ "back_look": "the back of a big wild boar: bristly dark brown fur and a ridge of black bristles along its back",
+ "apose_look": "A big wild boar with bristly dark brown fur and long curved white tusks, standing on all four legs, seen exactly from the SIDE (profile), whole body from snout to tail",
+ "colors": {
+  "fur": [
+   0.35,
+   0.25,
+   0.18
+  ]
+ },
+ "props": {},
+ "pronoun": "it",
+ "enemy": true,
+ "beast": true,
+ "spell_hand": "head",
+ "poses": {
+  "idle": {},
+  "windup": {
+   "Hips": [
+    [
+     "X",
+     -12
+    ]
+   ]
+  },
+  "swing": {
+   "Hips": [
+    [
+     "X",
+     3
+    ]
+   ]
+  },
+  "strike": {
+   "Hips": [
+    [
+     "X",
+     14
+    ]
+   ]
+  },
+  "hurt": {
+   "Hips": [
+    [
+     "X",
+     -8
+    ],
+    [
+     "Y",
+     10
+    ]
+   ]
+  }
+ },
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
+ },
+ "frame_m": 3.0,
+ "fit": {
+  "height_m": 0.95
+ }
+}

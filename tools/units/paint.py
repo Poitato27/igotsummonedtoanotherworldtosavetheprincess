@@ -21,7 +21,7 @@ import uuid
 HOST = os.environ.get("COMFY_HOST", "http://127.0.0.1:8188")
 TEXT = {
     "flat": ("Repaint image 1 as the character from image 2. Keep the exact pose, body, camera angle, size and place "
-             "in the frame of the simple figure in image 1, and keep the item in her hand where it is. Use the face, "
+             "in the frame of the simple figure in image 1, and keep the item in her hand where it is. Do not add any weapon or item that image 1 does not show. Use the face, "
              "hair, clothes, colours and soft painted anime style of image 2. Full body seen from above at an "
              "angle, from head to feet, nothing cut off. Plain white background, no shadow on the ground, no effects, "
              "no text."),
@@ -31,7 +31,7 @@ TEXT["shade"] = TEXT["flat"]
 BACK_TEXT = ("Repaint image 1 as the character from image 2, SEEN FROM BEHIND. We look at her back: we see the back "
              "of her head, her hair and the back of her clothes. Her face is NOT visible, she "
              "looks away from us, into the picture. Keep the exact pose, arm positions, camera angle from above, size "
-             "and place in the frame of the simple figure in image 1, and keep the item in her hand (book, sword, bow...) exactly where it is. Use "
+             "and place in the frame of the simple figure in image 1, and keep the item in her hand (book, sword, bow...) exactly where it is. Do not add any weapon or item that image 1 does not show. Use "
              "the hair, clothes, colours and soft painted anime style of image 2.{back} Full body from head to feet. "
              "Plain white background, no shadow, no effects, no text.")
 BACK_LOOK = ""
@@ -140,11 +140,15 @@ HE = {"her back": "his back", "her head": "his head", "her hair": "his hair", "h
       "she shows": "he shows", "The woman": "The man", "the woman": "the man"}
 
 
+IT = {"her back": "its back", "her head": "its head", "her hair": "its fur", "her clothes": "its body",
+      "her hand": "its mouth", "Her face": "Its face", "she looks": "it looks", "she faces": "it faces",
+      "she shows": "it shows", "The woman": "The animal", "the woman": "the animal"}
+
+
 def pronoun(text: str) -> str:
-    """Unit files with "pronoun": "he" (most enemies) get he/his in every prompt."""
-    if PRONOUN != "he":
-        return text
-    for a, b in HE.items():
+    """Unit files with "pronoun": "he" (most enemies) or "it" (animals) get he/his or it/its in every prompt."""
+    swap = HE if PRONOUN == "he" else IT if PRONOUN == "it" else {}
+    for a, b in swap.items():
         text = text.replace(a, b)
     return text
 
