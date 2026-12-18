@@ -76,6 +76,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **fight** | One wave of enemies against your board. |
 | **day** | The time between two nights, on the wall at dawn. You spend gold in your buildings. |
 | **unit** | Anyone who fights for you. 20 units, 8 of them heroines. |
+| **short name** | The one-word name a unit shows during a run, like Isolde or Kes. |
 | **heroine** | One of the 8 units with a full story and hearts. |
 | **board** | The hex field where fights happen. Your half is 7 wide and 4 deep. |
 | **bench** | 9 slots on the castle wall for units that aren't fighting. |
@@ -244,13 +245,19 @@ You fight with the **same 20 units every run**. Their numbers are in
 [`reference/balance/units_table.md`](../reference/balance/units_table.md) (the rows marked "in the 20"). By
 cost: six 1-cost, five 2-cost, four 3-cost, three 4-cost and two 5-cost.
 
-| Cost | Units (heroines in bold) |
+**One short name per unit.** In fights, the shop, the bench, traits and every in-run screen, a unit only ever
+shows its **short name**: one word, easy to spot at a glance. The full name shows only in the full unit card,
+talk scenes, the Gallery and the glossary.
+
+| Cost | Short names (heroines in bold), full name after |
 |---|---|
-| 1 | **Wren Halloway**, Nell Cooper, Lirael Thornwood, Ottilie Brand, Tobin Reyes, Hilde Brask |
-| 2 | **Elodie Marsh**, **Kestrel "Kes" Dunmore**, Thalia Mossvale, Dario Venn, Magda Stone |
-| 3 | **Isolde Varn**, **Maren Ashby**, **Greta Rook**, Agnes Thorne |
-| 4 | **Seraphine "Sera" Vale**, Zara Quill, Sir Roland Ashford |
-| 5 | **Astrid of Eastmarch**, Celeste Morrow |
+| 1 | **Wren** (Wren Halloway), Nell (Nell Cooper), Lira (Lirael Thornwood), Tilly (Ottilie Brand), Tobin (Tobin Reyes), Hilde (Hilde Brask) |
+| 2 | **Elodie** (Elodie Marsh), **Kes** (Kestrel Dunmore), Thalia (Thalia Mossvale), Dario (Dario Venn), Magda (Magda Stone) |
+| 3 | **Isolde** (Isolde Varn), **Maren** (Maren Ashby), **Greta** (Greta Rook), Agnes (Agnes Thorne) |
+| 4 | **Sera** (Seraphine Vale), Zara (Zara Quill), Roland (Sir Roland Ashford) |
+| 5 | **Astrid** (Astrid of Eastmarch), Celeste (Celeste Morrow) |
+
+Enemies follow the same rule: "Brannoc", "Vex" and "Malgrave" in fights, full titles only in boss intros.
 
 Names, faces and outfits of the 12 non-heroine units can change with the new art. Their numbers stay. The 8
 cut units in the balance table stay in the data, unused.
@@ -490,7 +497,7 @@ bond, and it's for players who mainly want the heroines' stories.
 
 ## 7. A new player's first hour
 
-1. **Tutorial run: 6 fights, one night.** Only units and fights. Isolde Varn, the knight-commander, joins
+1. **Tutorial run: 6 fights, one night.** Only units and fights. Isolde, the knight-commander, joins
    you for free at the start, and the shop sells only 1- and 2-cost units. Each fight teaches one thing: buy
    and place, the bench, a trait turning on, combining to 2-star, reroll, and a small elite fight. Isolde's
    first scene (Heart 1) plays at the end.
@@ -524,14 +531,14 @@ new art; their names and who they are stay.
 
 | Heroine | Age | Who she is | Cost | Traits |
 |---|---|---|---|---|
-| **Isolde Varn**, Knight-Commander | 31 | Stern, dutiful leader. She holds the front line and expects you to hold it too. | 3 | Royal Guard, Knight, Cleric |
-| **Maren Ashby**, Court Mage | 27 | Sharp-tongued bookworm. Fire spells, old books. | 3 | Order of the Flame, Mage, Cleric |
-| **Greta Rook**, Mercenary Captain | 33 | Gruff, money-minded veteran who hides a soft heart. | 3 | Royal Guard, Archer, Knight |
-| **Elodie Marsh**, Royal Physician | 31 | Calm carer who gets bossy about your health. | 2 | Royal Guard, Mage, Cleric |
-| **Seraphine "Sera" Vale**, Flame Spellblade | 27 | Cocky show-off duelist who hates to lose. | 4 | Order of the Flame, Knight, Mage |
-| **Wren Halloway**, Gate Warden | 29 | Shy, quiet and loyal; she speaks up only when it counts. | 1 | Royal Guard, Mage, Archer |
-| **Kestrel "Kes" Dunmore**, Wildfire Scout | 24 | Teasing free spirit who hates walls and loves the woods. | 2 | Order of the Flame, Archer, Mage |
-| **Astrid of Eastmarch**, Winter Duchess | 34 | Cool, proud noble who slowly lets her guard down. | 5 | Royal Guard, Knight, Mage |
+| **Isolde** (Isolde Varn), Knight-Commander | 31 | Stern, dutiful leader. She holds the front line and expects you to hold it too. | 3 | Royal Guard, Knight, Cleric |
+| **Maren** (Maren Ashby), Court Mage | 27 | Sharp-tongued bookworm. Fire spells, old books. | 3 | Order of the Flame, Mage, Cleric |
+| **Greta** (Greta Rook), Mercenary Captain | 33 | Gruff, money-minded veteran who hides a soft heart. | 3 | Royal Guard, Archer, Knight |
+| **Elodie** (Elodie Marsh), Royal Physician | 31 | Calm carer who gets bossy about your health. | 2 | Royal Guard, Mage, Cleric |
+| **Sera** (Seraphine Vale), Flame Spellblade | 27 | Cocky show-off duelist who hates to lose. | 4 | Order of the Flame, Knight, Mage |
+| **Wren** (Wren Halloway), Gate Warden | 29 | Shy, quiet and loyal; she speaks up only when it counts. | 1 | Royal Guard, Mage, Archer |
+| **Kes** (Kestrel Dunmore), Wildfire Scout | 24 | Teasing free spirit who hates walls and loves the woods. | 2 | Order of the Flame, Archer, Mage |
+| **Astrid** (Astrid of Eastmarch), Winter Duchess | 34 | Cool, proud noble who slowly lets her guard down. | 5 | Royal Guard, Knight, Mage |
 
 All of them chose to be here. Each has a house color that shows on her bond bar and her talk screens.
 
