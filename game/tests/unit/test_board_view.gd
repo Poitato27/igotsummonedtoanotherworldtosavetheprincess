@@ -349,7 +349,7 @@ func test_ranged_attacks_and_spells_look_different() -> void:
 	assert_eq(_spell(&"greta").shot, BoardFx.Shot.BOLT, "Heavy Bolt")
 	assert_eq(_spell(&"sera").impact, BoardFx.Impact.FIRE)
 	assert_true(_spell(&"sera").slash, "Flame Duel is a fire slash")
-	assert_eq(_spell(&"wren").shot, BoardFx.Shot.ARCANE, "Ward Bolt")
+	assert_eq(_spell(&"wren").shot, BoardFx.Shot.ARROW, "Ward Bolt: Wren is an archer, not a mage, so an arrow")
 	# The 8 heroines' spells don't all look the same.
 	var seen: Dictionary = {}
 	for id: StringName in [&"isolde", &"maren", &"kes", &"wren", &"greta", &"astrid", &"sera", &"elodie"]:
