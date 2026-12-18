@@ -52,6 +52,9 @@ class Unit extends Node2D:
 		var fl: bool = f.flip != flip
 		spr.scale = Vector2((-1.0 if fl else 1.0) * scale_f * squash.x, scale_f * squash.y)
 
+	func has_pose(p: String) -> bool:
+		return frames.get(facing, frames.values()[0]).has(p)
+
 	func hand_pos() -> Vector2:
 		var f: Dictionary = frames.get(facing, frames.values()[0])[pose]
 		var v: Vector2 = (f.hand - f.foot) * scale_f
@@ -274,13 +277,19 @@ func melee(a: Unit, b: Unit, dmg: float) -> void:
 	a.show_pose("windup")
 	var tw := _tween()
 	tw.tween_property(a, "position", a.home - dir * 8.0, 0.22).set_ease(Tween.EASE_OUT)
+	if a.has_pose("swing"):   # half-lunge in-between: the drop into the lunge reads as motion, not a size pop
+		tw.tween_callback(func(): a.show_pose("swing"))
+		tw.tween_property(a, "position", a.home + dir * 4.0, 0.05)
 	tw.tween_callback(func():
 		a.show_pose("strike")
 		_smear(a.position + Vector2(0, -60), b.position + Vector2(0, -60)))
 	tw.tween_property(a, "position", a.home + dir * 18.0, 0.06)
 	tw.tween_callback(func(): _hit(b, dmg, dir, false))
 	tw.tween_interval(0.25)
-	tw.tween_property(a, "position", a.home, 0.18)
+	if a.has_pose("swing"):
+		tw.tween_property(a, "position", a.home + dir * 8.0, 0.08)
+		tw.tween_callback(func(): a.show_pose("swing"))
+	tw.tween_property(a, "position", a.home, 0.14)
 	tw.tween_callback(func(): a.show_pose("idle"))
 
 
