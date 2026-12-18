@@ -12,6 +12,7 @@
   ]
  },
  "spell_hand": "hand_l",
+ "look": "Maren, a grown woman in her late twenties with long wavy auburn-red hair, round glasses and a warm smile, wearing a long red hooded mage robe with gold trim and a gold cross on the chest, a dark brown under-dress, a brown belt and brown boots, holding a dark red spellbook",
  "frames": {
   "front_idle": {
    "head": [
@@ -189,6 +190,5 @@
     460
    ]
   }
- },
- "look": "Maren, a grown woman in her late twenties with long wavy auburn-red hair, round glasses and a warm smile, wearing a long red hooded mage robe with gold trim and a gold cross on the chest, a dark brown under-dress, a brown belt and brown boots, holding a dark red spellbook"
+ }
 }

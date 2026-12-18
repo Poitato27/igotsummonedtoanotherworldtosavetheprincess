@@ -10,6 +10,7 @@ Body is chunky on purpose (about 6 heads tall, big hands), so it reads at ~120 p
 
 For each facing x pose it writes:
   <facing>_<pose>_flat.png    flat, unlit part colours (the main guide picture for klein)
+  <facing>_<pose>_shade.png   part colours with soft light and shadow (colour + depth: the best klein start picture)
   <facing>_<pose>_clay.png    grey shaded clay (shape only)
   <facing>_<pose>_mask.png    ID colours: red = body and clothes, green = skin and hair, blue = props
   <facing>_<pose>_normal.png  normals for lighting the painted sprite in Godot (r = right, g = up, b = towards camera)
@@ -238,6 +239,15 @@ def normal_mat() -> bpy.types.Material:
     return m
 
 
+def lit_mat(name: str, rgb) -> bpy.types.Material:
+    """Part colour with real light and shadow (the 'shade' guide: colour + depth cues)."""
+    m = new_mat(name)
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*[lin(c) for c in rgb], 1)
+    b.inputs["Roughness"].default_value = 0.75
+    return m
+
+
 def clay_mat() -> bpy.types.Material:
     m = new_mat("clay")
     b = m.node_tree.nodes["Principled BSDF"]
@@ -262,6 +272,7 @@ def main() -> None:
     colors = {k: flat_mat("flat_" + k, v) for k, v in unit["colors"].items()}
     masks = {k: flat_mat("mask_" + k, v) for k, v in MASK.items()}
     clay, nrm = clay_mat(), normal_mat()
+    shaded = {k: lit_mat("shade_" + k, v) for k, v in unit["colors"].items()}
 
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -322,15 +333,16 @@ def main() -> None:
                 spot = b.tail if k.startswith("hand") else (b.head + b.tail) / 2 if k == "head" else b.head
                 fr[k] = px(arm.matrix_world @ spot)
             anchors["frames"][key] = fr
-            for look in ("flat", "clay", "mask", "normal"):
+            for look in ("flat", "shade", "clay", "mask", "normal"):
+                lit = look in ("clay", "shade")
                 for o in parts:
                     o.material_slots[0].material = (colors[o["color"]] if look == "flat" else masks[o["mask"]] if look == "mask"
-                                                    else clay if look == "clay" else nrm)
-                sc.cycles.samples = 24 if look == "clay" else 1
-                sc.cycles.use_denoising = look == "clay"
+                                                    else clay if look == "clay" else shaded[o["color"]] if look == "shade" else nrm)
+                sc.cycles.samples = 24 if lit else 1
+                sc.cycles.use_denoising = lit
                 sc.render.filter_size = 1.5 if look != "mask" else 0.01
-                sun.hide_render = look != "clay"
-                bg.inputs[1].default_value = 0.4 if look == "clay" else 0.0
+                sun.hide_render = not lit
+                bg.inputs[1].default_value = 0.6 if look == "shade" else 0.4 if lit else 0.0
                 sc.render.filepath = str(out / f"{key}_{look}.png")
                 bpy.ops.render.render(write_still=True)
             print("guide", key, flush=True)

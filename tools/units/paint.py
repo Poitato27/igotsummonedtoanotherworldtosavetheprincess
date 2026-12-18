@@ -27,6 +27,7 @@ TEXT = {
              "no text."),
 }
 TEXT["clay"] = TEXT["flat"].replace("the simple figure", "the grey clay figure")
+TEXT["shade"] = TEXT["flat"]
 LOOK_TEXT = ("Repaint this simple 3D figure as a finished soft painted anime game character: {look}. Keep the exact "
              "pose, arm and leg positions, which way the body and head face, camera angle from above, size and place "
              "in the frame. Keep the item in her hand. Full body from head to feet. Plain white background, no "
@@ -132,7 +133,16 @@ def paint_one(method, gimg, ref, look, seed, out, name):
       text     klein with the guide only + a text description of the character.
       i2iNN    two pictures, but start from the guide itself with denoise 0.NN (keeps more of the pose).
       twoNN    'text' first, then i2iNN from that result with the character picture (fixes face/clothes).
+      cNNrMM   i2iNN from the guide, then a second i2iMM pass from that result (adds detail, keeps the pose).
     """
+    if method.startswith("c") and "r" in method:
+        a, b = method[1:].split("r")
+        step1 = os.path.join(out, name.replace(method, f"i2i{a}") + "_full.png")
+        if not os.path.exists(step1):
+            got = run(graph(gimg, ref, TEXT["flat"], seed, start=gimg, denoise=int(a) / 100))
+            open(step1, "wb").write(got["save_full"])
+        s1 = upload(step1)
+        return run(graph(s1, ref, FIX_TEXT, seed + 1000, start=s1, denoise=int(b) / 100))
     if method == "ref":
         return run(graph(gimg, ref, TEXT["flat"], seed))
     if method == "text":
