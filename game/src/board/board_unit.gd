@@ -26,8 +26,14 @@ var show_mana: bool = false
 var dead: bool = false
 var stun_left: float = 0.0
 var depth: float = 1.0
-var last_number_at: float = -10.0
-var number_stack: int = 0
+## Damage / heal numbers over this unit that are still up (BoardView merges and stacks them).
+var numbers: Array[FloatText] = []
+## 0..1 while the sell button is held on this unit (drawn as a filling ring at the feet).
+var sell_fill: float = 0.0:
+	set(v):
+		sell_fill = v
+		if hud != null:
+			hud.queue_redraw()
 
 var body: Node2D       # lunges and shakes move this, not the unit
 var sprite: Sprite2D

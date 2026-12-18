@@ -1,4 +1,4 @@
-## Demo of the board on its own: a sample prep (drag units around, S sells), then a sample fight.
+## Demo of the board on its own: a sample prep (drag units around, hold S sells), then a sample fight.
 ##   godot --path game res://src/board/board_demo.tscn
 class_name BoardDemo
 extends Control
