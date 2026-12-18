@@ -12,7 +12,7 @@
   ]
  },
  "spell_hand": "hand_l",
- "look": "Kes, a grown woman of nineteen with shoulder-length copper-orange hair, green eyes and a teasing grin, wearing a dark green hooded ranger cloak, a green tunic dress with brown leather belts and arm guards, an orange scarf, dark leggings and brown boots, holding a long burning torch staff",
+ "look": "Kes, a grown woman of nineteen with shoulder-length copper-orange hair, green eyes and a teasing grin, wearing a dark green hooded ranger cloak, a green tunic dress with brown leather belts and arm guards, an orange scarf, dark leggings and brown boots, holding a long wooden staff with real bright fire burning on its top end",
  "back_look": "the back of her head with copper-orange hair under a dark green hood, a dark green cloak and green tunic with brown leather belts",
  "pronoun": "she",
  "frames": {
@@ -22,8 +22,8 @@
     210
    ],
    "hand_l": [
-    361,
-    298
+    359,
+    291
    ],
    "hand_r": [
     206,
@@ -44,12 +44,12 @@
     193
    ],
    "hand_l": [
-    273,
-    116
+    348,
+    234
    ],
    "hand_r": [
-    210,
-    371
+    231,
+    341
    ],
    "foot_l": [
     271,
@@ -66,11 +66,11 @@
     212
    ],
    "hand_l": [
-    368,
-    161
+    380,
+    288
    ],
    "hand_r": [
-    218,
+    229,
     378
    ],
    "foot_l": [
@@ -88,12 +88,12 @@
     232
    ],
    "hand_l": [
-    399,
-    286
+    364,
+    307
    ],
    "hand_r": [
-    221,
-    381
+    200,
+    376
    ],
    "foot_l": [
     300,
@@ -110,8 +110,8 @@
     187
    ],
    "hand_l": [
-    366,
-    214
+    361,
+    249
    ],
    "hand_r": [
     200,
@@ -132,8 +132,8 @@
     210
    ],
    "hand_l": [
-    210,
-    223
+    218,
+    208
    ],
    "hand_r": [
     350,
@@ -154,12 +154,12 @@
     237
    ],
    "hand_l": [
-    173,
-    200
+    234,
+    145
    ],
    "hand_r": [
-    354,
-    304
+    366,
+    232
    ],
    "foot_l": [
     235,
@@ -176,12 +176,12 @@
     208
    ],
    "hand_l": [
-    105,
-    211
+    222,
+    172
    ],
    "hand_r": [
-    349,
-    308
+    363,
+    274
    ],
    "foot_l": [
     246,
@@ -198,12 +198,12 @@
     185
    ],
    "hand_l": [
-    211,
-    160
+    196,
+    244
    ],
    "hand_r": [
-    345,
-    312
+    361,
+    313
    ],
    "foot_l": [
     256,
@@ -220,8 +220,8 @@
     259
    ],
    "hand_l": [
-    179,
-    172
+    202,
+    184
    ],
    "hand_r": [
     368,
