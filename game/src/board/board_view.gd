@@ -679,7 +679,7 @@ func _bolt(from: BoardUnit, to: BoardUnit, col: Color) -> void:
 	b.position = from.position + Vector2(0, from.head_y() * 0.6)
 	fx_layer.add_child(b)
 	var tw: Tween = b.create_tween()
-	tw.tween_property(b, "position", to.position + Vector2(0, to.head_y() * 0.5), _dur(0.16))
+	tw.tween_property(b, "position", to.position + Vector2(0, to.head_y() * 0.5), _dur(0.22))
 	tw.tween_callback(b.queue_free)
 
 
@@ -692,10 +692,10 @@ func _anim_damage(id: int, amount: int) -> void:
 	if bu._pose_left <= 0.0:
 		bu.set_pose(&"hurt", _dur(0.15))
 	if amount <= 0:
-		_anim_number(id, "Dodged", Color(0.85, 0.85, 0.8), 22)
+		_anim_number(id, "Blocked", Color(0.78, 0.88, 1.0), 24)   # all soaked by a shield
 		return
 	var big: bool = amount >= 150
-	_anim_number(id, str(amount), Color(1.0, 0.72, 0.25) if big else Color(1, 1, 1), 40 if big else 30)
+	_anim_number(id, str(amount), Color(1.0, 0.72, 0.25) if big else Color(1, 1, 1), 46 if big else 36)
 
 
 func _anim_number(id: int, text: String, col: Color, size_px: int) -> void:
@@ -755,5 +755,6 @@ class _Bolt extends Node2D:
 	var color: Color = Color.WHITE
 
 	func _draw() -> void:
-		draw_circle(Vector2.ZERO, 6.0, Color(color, 0.35))
-		draw_circle(Vector2.ZERO, 3.5, color)
+		draw_circle(Vector2.ZERO, 15.0, Color(color, 0.22))
+		draw_circle(Vector2.ZERO, 9.0, Color(color, 0.5))
+		draw_circle(Vector2.ZERO, 5.0, Color(1, 1, 0.95))

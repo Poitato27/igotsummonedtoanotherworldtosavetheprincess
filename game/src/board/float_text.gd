@@ -13,12 +13,27 @@ var _start: Vector2
 static var _font: FontVariation
 
 
+const NUMBER_FONT: String = "res://art/ui/fonts/AlegreyaSans-ExtraBold.ttf"
+const NAME_FONT: String = "res://art/ui/fonts/AlegreyaSans-Bold.ttf"
+static var _name_font: Font
+
+
+## Numbers: the UI kit's extra bold font (falls back to the engine font, made bold).
 static func font() -> Font:
 	if _font == null:
 		_font = FontVariation.new()
-		_font.base_font = ThemeDB.fallback_font
-		_font.variation_embolden = 0.9
+		if ResourceLoader.exists(NUMBER_FONT):
+			_font.base_font = load(NUMBER_FONT)
+		else:
+			_font.base_font = ThemeDB.fallback_font
+			_font.variation_embolden = 0.9
 	return _font
+
+
+static func name_font() -> Font:
+	if _name_font == null:
+		_name_font = load(NAME_FONT) if ResourceLoader.exists(NAME_FONT) else ThemeDB.fallback_font
+	return _name_font
 
 
 func _ready() -> void:
