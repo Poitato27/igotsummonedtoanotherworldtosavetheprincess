@@ -146,6 +146,90 @@
         ]
       ]
     },
+    "swing": {
+      "Spine": [
+        [
+          "X",
+          3
+        ],
+        [
+          "Z",
+          17
+        ]
+      ],
+      "Chest": [
+        [
+          "X",
+          -2
+        ],
+        [
+          "Z",
+          5
+        ]
+      ],
+      "RightUpperArm": [
+        [
+          "X",
+          -125
+        ],
+        [
+          "Z",
+          18
+        ],
+        [
+          "Y",
+          5
+        ]
+      ],
+      "RightLowerArm": [
+        [
+          "X",
+          -25
+        ],
+        [
+          "Z",
+          8
+        ]
+      ],
+      "LeftUpperArm": [
+        [
+          "X",
+          -105
+        ],
+        [
+          "Z",
+          -10
+        ],
+        [
+          "Y",
+          10
+        ]
+      ],
+      "LeftLowerArm": [
+        [
+          "X",
+          -45
+        ]
+      ],
+      "LeftUpperLeg": [
+        [
+          "X",
+          -23
+        ]
+      ],
+      "LeftLowerLeg": [
+        [
+          "X",
+          12
+        ]
+      ],
+      "RightUpperLeg": [
+        [
+          "X",
+          18
+        ]
+      ]
+    },
     "strike": {
       "Spine": [
         [
