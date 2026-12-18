@@ -74,6 +74,7 @@ func continue_run() -> void:
 		_load_saved_run()
 	if run == null:
 		return
+	_drop_done_night()
 	if run.boon_pending:
 		goto(BOON)
 	elif night != null:
@@ -86,11 +87,18 @@ func continue_run() -> void:
 func continue_line() -> String:
 	if not has_run():
 		return "No run going"
+	_drop_done_night()
 	if run.boon_pending:
 		return "Night 5 · boon"
 	if night != null:
 		return "Night %d · fight %d" % [run.night, mini(night.fight, 5)]
 	return "Night %d · day" % run.night
+
+
+## A night that's over (you quit on its last result) goes on to the day.
+func _drop_done_night() -> void:
+	if night != null and (night.is_over() or run.night_state != night):
+		night = null
 
 
 func _load_saved_run() -> void:
