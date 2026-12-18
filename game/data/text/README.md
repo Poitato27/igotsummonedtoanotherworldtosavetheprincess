@@ -31,9 +31,9 @@ The tip is picked once at dawn and stays the same for that day, even if you buy 
 When you Hang Out with a unit and she has no heart ready, and you don't pick a favorite moment, the game plays
 a short evening (GDD section 8): text on a dark screen, no art, no voice, then the +6 bond.
 
-- A heroine plays one of her own 4 evenings (`heroines.<id>`), written in her voice.
-- Every other unit plays one from the shared pool of 12 (`evenings`). `{name}` is the unit's short name, and
-  those texts never use he or she, so they work for every unit.
+- One shared, generic pool of 12 for every unit, heroine or not. Heroines are made individual by their heart
+  scenes, not here.
+- `{name}` is the unit's short name. The texts never use he or she, so they work for every unit.
 - Each entry in `lines` is one click.
 - Pick at random, but not one this unit has seen in its last 3 Hang Outs.
 

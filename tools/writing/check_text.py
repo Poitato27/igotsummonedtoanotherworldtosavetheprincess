@@ -103,23 +103,8 @@ def check_evenings() -> int:
             if len(line) > EVENING_LINE_MAX_CHARS:
                 errors.append(f"{where}: line is {len(line)} characters (max {EVENING_LINE_MAX_CHARS})")
             check_style(where, line)
-    heroines = data.get("heroines", {})
-    if set(heroines) != set(HEROINES):
-        errors.append("short_evenings: heroines needs all 8 heroines")
-    for h, evs in heroines.items():
-        if len(evs) < 3:
-            errors.append(f"short_evenings/{h}: needs at least 3 evenings")
-        for e in evs:
-            where = f"short_evenings/{h}/{e['id']}"
-            ids.append(e["id"])
-            if not 2 <= len(e["lines"]) <= 3:
-                errors.append(f"{where}: {len(e['lines'])} lines (2-3)")
-            for line in e["lines"]:
-                if "{" in line:
-                    errors.append(f"{where}: heroine evenings use no placeholders")
-                if len(line) > EVENING_LINE_MAX_CHARS:
-                    errors.append(f"{where}: line is {len(line)} characters (max {EVENING_LINE_MAX_CHARS})")
-                check_style(where, line)
+    if "heroines" in data:
+        errors.append("short_evenings: one shared pool only (Jorn, 18 Dec); no per-heroine evenings")
     if len(set(ids)) != len(ids):
         errors.append("short_evenings: an id is used twice")
     return len(ids)
