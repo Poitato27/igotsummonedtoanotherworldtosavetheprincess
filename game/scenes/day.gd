@@ -1,8 +1,12 @@
 ## The day screen: Greywall (gold ledger and Ready to buy) on the left, the advisor on the wall in
-## the middle, Tonight on the right, Start night below it.
+## the middle, Tonight on the right, Start night below it. The run map in the banner shows every night's
+## kind; the dawn view shows the castle's state (cracks and smoke when Damaged, a breach when Breached).
 extends Control
 
 const MAX_BUY_ROWS: int = 3
+## Day 1 of your first runs: only the most useful buys show, the rest waits for day 2.
+const FIRST_DAY_ROWS: int = 2
+const FIRST_DAY_RUNS: int = 2
 
 var run: RunState
 var _rng := RandomNumberGenerator.new()
@@ -16,6 +20,9 @@ var _tip: Label
 var _start: WaxSeal
 var _castle: WaxSeal
 var _hang: IronButton
+var _grade: ViewGrade
+var _dawn_bubble: PeriodPanel
+var _dawn_text: RichTextLabel
 var _advisor_heart: HeartIcon
 var _hearts_note: Label
 
@@ -33,6 +40,9 @@ func _ready() -> void:
 		run = Game.run
 	_rng.seed = hash(run.night) ^ hash(run.advisor)
 	add_child(Period.cover(load("res://art/ui/plates/home.jpg")))
+	_grade = ViewGrade.new()
+	_grade.mood = ViewGrade.Mood.DAWN
+	add_child(_grade)
 	_build_advisor()
 	_banner = NightBanner.new()
 	_banner.caption = "Day"
@@ -45,6 +55,7 @@ func _ready() -> void:
 	add_child(_plate)
 	_build_greywall()
 	_build_tonight()
+	_build_dawn_line()
 	refresh()
 	restore_focus()
 
@@ -75,6 +86,9 @@ func _build_greywall() -> void:
 	_ledger.add_theme_constant_override("v_separation", 2)
 	v.add_child(_ledger)
 	v.add_child(_section("Ready to buy"))
+	var from := Period.label("From the castle grounds", Period.CAPTION, Period.INK2, Period.ITALIC_FONT)
+	from.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(from)
 	_buys = VBoxContainer.new()
 	_buys.add_theme_constant_override("separation", 2)
 	v.add_child(_buys)
@@ -97,6 +111,9 @@ func _section(text: String) -> Label:
 
 func _build_advisor() -> void:
 	var d: UnitData = Game.content.unit_by_id(run.advisor)
+	var ledge := Parapet.new()
+	if run.advisor != &"isolde":
+		add_child(ledge)   # her medal rests on the wall
 	if run.advisor == &"isolde":
 		var tr := TextureRect.new()
 		tr.texture = load("res://art/ui/plates/isolde.png")
@@ -106,11 +123,12 @@ func _build_advisor() -> void:
 		tr.position = Vector2(445, 240)
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(tr)
+		add_child(ledge)   # she stands behind the wall, so her painting isn't cut off in the air
 	else:
 		var por := Portrait.new()
 		por.radius = 130.0
 		por.set_unit(d)
-		por.position = Vector2(520, 420)
+		por.position = Vector2(520, 520)
 		add_child(por)
 	var b := PeriodPanel.new()
 	b.radius = 18.0
@@ -171,61 +189,118 @@ func _build_tonight() -> void:
 	add_child(_start)
 
 
+## A heroine on your board says a line at dawn (data/text/dawn_lines.json). Nothing when there's no file.
+func _build_dawn_line() -> void:
+	_dawn_bubble = PeriodPanel.new()
+	_dawn_bubble.radius = 16.0
+	_dawn_bubble.pad = Vector4(18, 10, 18, 12)
+	_dawn_bubble.position = Vector2(820, 470)
+	_dawn_bubble.custom_minimum_size = Vector2(300, 0)
+	_dawn_bubble.visible = false
+	_dawn_bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_dawn_bubble)
+	_dawn_text = RichTextLabel.new()
+	_dawn_text.bbcode_enabled = true
+	_dawn_text.fit_content = true
+	_dawn_text.scroll_active = false
+	_dawn_text.custom_minimum_size = Vector2(264, 0)
+	_dawn_text.add_theme_color_override("default_color", Period.INK)
+	_rich_size(_dawn_text)
+	_dawn_bubble.add_child(_dawn_text)
+
+
 func refresh() -> void:
 	_banner.number = run.night
 	var pips: Array[NightBanner.Pip] = []
-	for n: int in range(1, 11):
+	var kinds: Array[StringName] = []
+	var tips := PackedStringArray()
+	for n: int in range(1, RunState.NIGHTS + 1):
 		if n < run.night:
 			pips.append(NightBanner.Pip.DONE)
 		elif n == run.night:
 			pips.append(NightBanner.Pip.NOW)
 		else:
-			pips.append(NightBanner.Pip.ELITE if run.night_kind(n) == &"boss" or run.night_kind(n) == &"final" else NightBanner.Pip.FUTURE)
+			pips.append(NightBanner.Pip.FUTURE)
+		kinds.append(run.night_kind(n))
+		tips.append(night_tip(run, n))
 	_banner.pips = pips
+	_banner.pip_kinds = kinds
+	_banner.pip_tips = tips
 	_banner.line = "Night %d of 10" % run.night
 	_plate.health = run.castle_health
 	_plate.health_max = run.castle_max
+	_grade.damage = ViewGrade.damage_for(run.castle_health, run.castle_max)
+	var et_now: EnemyTypeData = run.enemy_type_for(run.night)
+	_grade.banner_color = et_now.color if et_now != null and et_now.color != Color.WHITE else Color(Period.RED, 0.95)
 	_gold.value = str(run.gold)
-	# ledger
+	# ledger (Interest only once you own it, so a 0 there never reads as a broken number)
 	for c: Node in _ledger.get_children():
 		c.queue_free()
-	var rows: Array = [["Castle income", "castle_income", 1], ["Interest", "interest", 1], ["Combat", "combat", 1], ["Spent", "spent", -1]]
+	var rows: Array = [["Castle income", "castle_income", 1], ["Combat", "combat", 1], ["Spent", "spent", -1]]
+	if run.has_interest or int(run.ledger.get("interest", 0)) != 0:
+		rows.insert(1, ["Interest", "interest", 1])
 	var total: int = 0
 	for r: Array in rows:
 		var amount: int = int(run.ledger.get(r[1], 0)) * int(r[2])
 		total += amount
 		_ledger_row(r[0], amount, false)
 	_ledger_row("Total", total, true)
-	# buys
+	_refresh_buys()
+	_refresh_tonight()
+	_refresh_hang_out()
+	_refresh_dawn_line()
+	_tip.text = "\"%s\"" % _todays_tip()
+
+
+## True on day 1 of one of your first runs: a simpler day with fewer buys.
+func first_day() -> bool:
+	var prof: Profile = Game.profile
+	return run.night == 1 and (prof == null or prof.runs_played < FIRST_DAY_RUNS)
+
+
+func _refresh_buys() -> void:
 	for c: Node in _buys.get_children():
 		c.queue_free()
-	var buys: Array[DayBuy] = run.ready_to_buy()
-	var has_keep: bool = false
+	var et: EnemyTypeData = run.enemy_type_for(run.night)
+	var limit: int = FIRST_DAY_ROWS if first_day() else MAX_BUY_ROWS
 	var shown: int = 0
 	var more: int = 0
-	for b: DayBuy in buys:
-		if String(b.id).contains("keep"):
-			has_keep = true
+	for b: DayBuy in sorted_buys(run):
 		# Only what you can use today; waits and full uses are on the castle grounds.
 		if not b.can_buy and b.why_not != "Not enough gold":
 			continue
-		if shown >= MAX_BUY_ROWS:
+		if shown >= limit:
 			more += 1
 			continue
 		shown += 1
-		_buy_row(b.display_name, b.effect_text, b.price, _buy.bind(b.id) if b.pick == &"" else _open_castle_at.bind(b.building))
-	if not has_keep and run.keep_price() > 0:
-		_buy_row("Upgrade Keep", "Your shop sells %d-cost units from now on." % (run.keep_tier + 2), run.keep_price(), _buy_keep)
-	if more > 0:
-		_buys.add_child(Period.label("%d more on the castle grounds." % more, Period.SMALL, Period.INK2, Period.ITALIC_FONT))
+		var note: String = ""
+		var late: bool = not pays_back(run, b)
+		if late:
+			note = "Too late in the run to pay back."
+		elif best_tonight(b, et):
+			note = "Best tonight"
+		_buy_row(b.display_name, b.effect_text, b.price, _buy.bind(b.id) if b.pick == &"" else _open_castle_at.bind(b.building), note, late)
 	if _buys.get_child_count() == 0:
 		_buys.add_child(Period.label("Nothing to buy today.", Period.SMALL, Period.INK2, Period.ITALIC_FONT))
-	# tonight
+	if first_day() and shown > 0:
+		var d: UnitData = Game.content.unit_by_id(run.advisor)
+		var say := Period.label("%s: \"Start with one of these. The rest can wait until tomorrow.\"" % (d.short_name if d != null else "Your advisor"), Period.SMALL, Period.BLUE, Period.ITALIC_FONT)
+		say.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		say.custom_minimum_size.x = BuyRow.W
+		_buys.add_child(say)
+	var all := LinkRow.new()
+	all.text = ("%d more. See all in the castle grounds." % more) if more > 0 else "See all in the castle grounds."
+	all.pressed.connect(_open_castle)
+	_buys.add_child(all)
+
+
+func _refresh_tonight() -> void:
 	for c: Node in _tonight.get_children():
 		c.queue_free()
-	var kind: String = String(run.night_kind(run.night))
-	var head := Period.label("Night %d: a %s night with 5 fights." % [run.night, kind], Period.SMALL, Period.INK2)
+	var head := Period.label(_night_head(run, run.night), Period.SMALL, Period.INK2)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	head.custom_minimum_size.x = 330
 	_tonight.add_child(head)
 	var et: EnemyTypeData = run.enemy_type_for(run.night)
 	if et != null:
@@ -254,13 +329,130 @@ func refresh() -> void:
 	team.fit_content = true
 	team.scroll_active = false
 	_rich_size(team)
-	team.text = "[b]Team size:[/b] %d units on the board" % run.team_size()
+	team.text = "[b]Team size:[/b] " + team_line(run)
 	_tonight.add_child(team)
-	var foot := Period.label("Night 5 ends with a boss." if run.night < 5 else "Night 10 is the last night.", Period.SMALL, Period.INK2, Period.ITALIC_FONT)
+	var foot := Period.label(goal_line(run), Period.SMALL, Period.INK2, Period.ITALIC_FONT)
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	foot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	foot.custom_minimum_size.x = 330
 	_tonight.add_child(foot)
-	_refresh_hang_out()
-	_tip.text = "\"%s\"" % _todays_tip()
+
+
+func _refresh_dawn_line() -> void:
+	var ids: Array[StringName] = []
+	for h: Variant in run.board:
+		var o: OwnedUnit = run.board[h]
+		if o != null and Bond.is_heroine(o.data.id) and not ids.has(o.data.id):
+			ids.append(o.data.id)
+	var mood: String = ""
+	match ViewGrade.damage_for(run.castle_health, run.castle_max):
+		ViewGrade.Damage.BREACHED:
+			mood = "breached"
+		ViewGrade.Damage.STRONG:
+			mood = "clean" if run.castle_health >= run.castle_max else ""
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(run.night) ^ hash(run.run_seed)
+	var l: Dictionary = StoryText.dawn_line(ids, mood, rng)
+	_dawn_bubble.visible = not l.is_empty()
+	if l.is_empty():
+		return
+	var d: UnitData = Game.content.unit_by_id(StringName(String(l["who"])))
+	_dawn_text.text = "[b]%s:[/b] [i]\"%s\"[/i]" % [d.short_name if d != null else String(l["who"]), String(l["line"])]
+
+
+# ---------------------------------------------------------------- rules for what the screen shows
+
+## Ready to buy, most useful first: the Camp order that fits tonight's enemy type, Upgrade Keep, other
+## night buys, buys that happen now, then run buys. Run buys that can't pay back any more go last.
+static func sorted_buys(r: RunState) -> Array[DayBuy]:
+	var et: EnemyTypeData = r.enemy_type_for(r.night)
+	var list: Array[DayBuy] = r.ready_to_buy()
+	var keyed: Array = []
+	for i: int in list.size():
+		var b: DayBuy = list[i]
+		var rank: int = 4
+		if not pays_back(r, b):
+			rank = 6
+		elif best_tonight(b, et):
+			rank = 0
+		elif b.id == &"upgrade_keep":
+			rank = 1
+		elif b.kind == &"night":
+			rank = 2
+		elif b.kind == &"now":
+			rank = 3
+		keyed.append([rank, i, b])
+	keyed.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+	var out: Array[DayBuy] = []
+	for k: Array in keyed:
+		out.append(k[2])
+	return out
+
+
+## A Camp order whose text says it's best against tonight's enemy type.
+static func best_tonight(b: DayBuy, et: EnemyTypeData) -> bool:
+	return et != null and b.kind == &"night" and b.effect_text.contains("Best against %s" % et.display_name)
+
+
+## Savings and Interest pay gold at the start of each night that's left. False when the nights left can't
+## give back their price (rule 9: no buy that's useless late in the run without saying so).
+static func pays_back(r: RunState, b: DayBuy) -> bool:
+	var nights_left: int = RunState.NIGHTS - r.night + 1
+	match b.id:
+		&"savings":
+			return nights_left * CastleBuys.SAVINGS_GOLD >= b.price
+		&"interest":
+			return nights_left * 3 >= b.price
+	return true
+
+
+## "3 units on the board tonight, 4 from night 2."
+static func team_line(r: RunState) -> String:
+	var now: int = r.team_size()
+	var base: int = r.team_size_for(r.night)
+	for n: int in range(r.night + 1, RunState.NIGHTS + 1):
+		var t: int = r.team_size_for(n)
+		if t > base:
+			return "%d units on the board tonight, %d from night %d." % [now, maxi(t, now), n]
+	return "%d units on the board tonight." % now
+
+
+## The run's goal, and what's next.
+static func goal_line(r: RunState) -> String:
+	var goal: String = "Hold the castle for 10 nights. If castle health hits 0, the run ends."
+	if r.night < 5:
+		return goal + " Night 5 ends with a boss."
+	if r.night < RunState.NIGHTS:
+		return "Hold the castle for 10 nights. Night 10 is the last night."
+	return "This is the last night. Hold it and the run is won."
+
+
+static func kind_words(kind: StringName) -> String:
+	match kind:
+		&"calm":
+			return "a calm night"
+		&"hard":
+			return "a hard night"
+		&"boss":
+			return "a boss night"
+		&"final":
+			return "the last night, against Malgrave"
+	return "a normal night"
+
+
+## "Night 8: a hard night with 2 night modifiers."
+static func night_tip(r: RunState, n: int) -> String:
+	var t: String = "Night %d: %s" % [n, kind_words(r.night_kind(n))]
+	var mods: int = r.modifiers_for(n).size()
+	if mods > 0:
+		t += " with %d night modifier%s" % [mods, "" if mods == 1 else "s"]
+	if n < r.night:
+		t += ". You held it"
+	return t + "."
+
+
+func _night_head(r: RunState, n: int) -> String:
+	return "Night %d: %s, with %d fights." % [n, kind_words(r.night_kind(n)), r.fights_in_night(n)]
 
 
 func _todays_tip() -> String:
@@ -310,11 +502,13 @@ func _ledger_row(name: String, amount: int, bold: bool) -> void:
 	_ledger.add_child(a)
 
 
-func _buy_row(name: String, effect: String, price: int, cb: Callable) -> void:
+func _buy_row(name: String, effect: String, price: int, cb: Callable, note: String = "", late: bool = false) -> void:
 	var b := BuyRow.new()
 	b.text = name
 	b.effect = effect
 	b.price = price
+	b.note = note
+	b.late = late
 	b.short = run.gold < price
 	b.pressed.connect(cb)
 	_buys.add_child(b)
@@ -354,14 +548,6 @@ func _buy(id: StringName) -> void:
 	_refresh_keep_focus()
 
 
-func _buy_keep() -> void:
-	if not run.upgrade_keep():
-		Toast.show_text(self, "You need %d more gold." % maxi(0, run.keep_price() - run.gold))
-		return
-	Toast.show_text(self, "Your shop sells %d-cost units from now on." % (run.keep_tier + 1))
-	_refresh_keep_focus()
-
-
 func _short_note(id: StringName) -> void:
 	for b: DayBuy in run.ready_to_buy():
 		if b.id == id and b.price > run.gold:
@@ -397,6 +583,9 @@ class BuyRow extends PeriodButton:
 	var effect: String = ""
 	var price: int = 0
 	var short: bool = false
+	## "Best tonight" (gold) or "Too late in the run to pay back." (red, row dimmed).
+	var note: String = ""
+	var late: bool = false
 
 	func _init() -> void:
 		super._init()
@@ -404,15 +593,105 @@ class BuyRow extends PeriodButton:
 
 	func _ready() -> void:
 		var lines: int = roundi(Period.BODY_FONT.get_multiline_string_size(effect, HORIZONTAL_ALIGNMENT_LEFT, TEXT_W, Period.SMALL).y / Period.BODY_FONT.get_height(Period.SMALL))
-		custom_minimum_size.y = 34.0 + Period.BODY_FONT.get_height(Period.SMALL) * clampi(lines, 1, 3) + 4.0
+		custom_minimum_size.y = 34.0 + Period.BODY_FONT.get_height(Period.SMALL) * clampi(lines, 1, 3) + 4.0 + (20.0 if late else 0.0)
 
 	func _draw() -> void:
 		if lit():
 			draw_colored_polygon(Period.round_rect(Rect2(Vector2(-6, 0), size + Vector2(12, 0)), 6.0), Color(0.55, 0.36, 0.12, 0.15))
 		# INK2 rather than a pale grey when you can't afford it: the price turns red to say so
-		var ink: Color = Period.INK if not short else Period.INK2
+		var ink: Color = Period.INK if not short and not late else Period.INK2
 		draw_string(Period.XBOLD_FONT, Vector2(4, 22), text, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.RED_TEXT if lit() else ink)
-		draw_multiline_string(Period.BODY_FONT, Vector2(4, 44), effect, HORIZONTAL_ALIGNMENT_LEFT, TEXT_W, Period.SMALL, 3, Period.INK2)
-		Coin.paint(self, Vector2(size.x - 46, size.y * 0.5 - 2), 11.0, "", short)
+		if note != "" and not late:
+			var nw: float = Period.XBOLD_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL).x
+			var tag := Rect2(Vector2(nw + 12, 6), Vector2(Period.BOLD_FONT.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.CAPTION).x + 14, 22))
+			draw_colored_polygon(Period.round_rect(tag, 8.0), Color(Period.GOLD, 0.55))
+			draw_string(Period.BOLD_FONT, tag.position + Vector2(7, 16), note, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.CAPTION, Period.INK)
+		draw_multiline_string(Period.BODY_FONT, Vector2(4, 44), effect, HORIZONTAL_ALIGNMENT_LEFT, TEXT_W, Period.SMALL, 3, Period.INK2 if not late else Period.INK3)
+		if late:
+			draw_string(Period.BOLD_FONT, Vector2(4, size.y - 8), note, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.CAPTION, Period.RED_TEXT)
+		# can't afford: still the gold coin, the price turns red (no grey coin: there's only one money)
+		Coin.paint(self, Vector2(size.x - 46, size.y * 0.5 - 2), 11.0, "", false)
 		draw_string(Period.XBOLD_FONT, Vector2(size.x - 32, size.y * 0.5 + 5), str(price), HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.GOLD_DARK if not short else Period.RED_TEXT)
 		Period.dashed(self, Vector2(0, size.y - 1), Vector2(size.x, size.y - 1), Color(Period.INK3, 0.4), 3.0, 3.0, 1.0)
+
+
+## "See all in the castle grounds.": an italic line you can click, red when focused.
+class LinkRow extends PeriodButton:
+	func _init() -> void:
+		super._init()
+		custom_minimum_size = Vector2(BuyRow.W, 32)
+
+	func _draw() -> void:
+		if lit():
+			draw_colored_polygon(Period.round_rect(Rect2(Vector2(-6, 0), size + Vector2(12, 0)), 6.0), Color(0.55, 0.36, 0.12, 0.15))
+		draw_string(Period.ITALIC_FONT, Vector2(4, 22), text, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.RED_TEXT if lit() else Period.BLUE)
+		draw_string(Period.XBOLD_FONT, Vector2(size.x - 22, 22), "›", HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.RED_TEXT if lit() else Period.BLUE)
+
+
+## A stretch of the wall's parapet in front of the advisor, so she stands behind the wall on the wall walk
+## instead of floating. Painted in the warm stone of the view, with coping stones on top, moss, and soft
+## shaded ends. Its top stays put and its bottom follows the screen's bottom edge on every aspect ratio.
+class Parapet extends Control:
+	const TOP: float = 800.0
+	const LEFT: float = 425.0
+	const WIDE: float = 480.0
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		anchor_top = 0.0
+		anchor_bottom = 1.0
+		offset_left = LEFT
+		offset_right = LEFT + WIDE
+		offset_top = TOP
+		offset_bottom = 0.0
+
+	func _draw() -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 41
+		var w: float = size.x
+		var h: float = size.y
+		var mortar := Color("4a3f36")
+		# shadow the wall throws on her
+		draw_polygon(PackedVector2Array([Vector2(0, -26), Vector2(w, -26), Vector2(w, 4), Vector2(0, 4)]), PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0.35), Color(0, 0, 0, 0.35)]))
+		draw_rect(Rect2(0, 14, w, h - 14), mortar)
+		# stone blocks in rows, each a little different
+		var y: float = 18.0
+		var row: int = 0
+		while y < h:
+			var rh: float = 30.0 + rng.randf_range(-3.0, 5.0)
+			var x: float = -rng.randf_range(10.0, 50.0) if row % 2 == 0 else -rng.randf_range(40.0, 80.0)
+			while x < w:
+				var bw: float = rng.randf_range(62.0, 104.0)
+				var shade: float = rng.randf_range(-0.1, 0.06) - minf(0.35, (y / maxf(1.0, h)) * 0.35)
+				var base := Color("857868").lightened(maxf(0.0, shade)).darkened(maxf(0.0, -shade))
+				var x0: float = maxf(x + 2.0, 0.0)
+				var x1: float = minf(x + bw - 2.0, w)
+				x += bw
+				if x1 - x0 < 6.0:
+					continue
+				var r := Rect2(x0, y + 2, x1 - x0, rh - 4)
+				draw_colored_polygon(Period.round_rect(r, 4.0), base)
+				draw_line(r.position + Vector2(3, 2), Vector2(r.end.x - 3, r.position.y + 2), Color(1, 0.96, 0.88, 0.22), 2.0)
+				draw_line(Vector2(r.position.x + 3, r.end.y - 1), r.end - Vector2(3, 1), Color(0, 0, 0, 0.18), 2.0)
+			y += rh
+			row += 1
+		# coping stones on top, slightly wider than the wall
+		var cop := Rect2(-8, 0, w + 16, 22)
+		draw_colored_polygon(Period.round_rect(cop.grow(2.0), 6.0), Color("3a3029"))
+		draw_colored_polygon(Period.round_rect(cop, 5.0), Color("9c8f7c"))
+		draw_line(Vector2(cop.position.x + 6, 3), Vector2(cop.end.x - 6, 3), Color(1, 0.97, 0.9, 0.4), 2.0)
+		var cx: float = cop.position.x + 70.0
+		while cx < cop.end.x - 20.0:
+			draw_line(Vector2(cx, 2), Vector2(cx, 20), Color(0.2, 0.16, 0.13, 0.55), 2.0)
+			cx += rng.randf_range(80.0, 130.0)
+		# moss along the top
+		for i: int in 7:
+			var m := Vector2(rng.randf_range(10.0, w - 10.0), rng.randf_range(16.0, 30.0))
+			draw_circle(m, rng.randf_range(5.0, 11.0), Color(0.55, 0.52, 0.2, 0.55))
+			draw_circle(m + Vector2(4, -2), rng.randf_range(3.0, 6.0), Color(0.7, 0.62, 0.26, 0.45))
+		# the ends fade into shade, so it sits in the view instead of being cut off
+		for side: int in 2:
+			var x0: float = 0.0 if side == 0 else w - 46.0
+			var c0 := Color(0.12, 0.09, 0.07, 0.55 if side == 0 else 0.0)
+			var c1 := Color(0.12, 0.09, 0.07, 0.0 if side == 0 else 0.55)
+			draw_polygon(PackedVector2Array([Vector2(x0, 0), Vector2(x0 + 46, 0), Vector2(x0 + 46, h), Vector2(x0, h)]), PackedColorArray([c0, c1, c1, c0]))

@@ -28,6 +28,12 @@ var pips: Array[Pip] = []:
 		queue_redraw()
 ## One short text per pip (that fight's wave), shown when the mouse points at the shield. Empty: no tips.
 var pip_tips: PackedStringArray = PackedStringArray()
+## The run map (day screen): each night's kind (&"calm", &"normal", &"hard", &"boss", &"final"), parallel
+## to `pips`. Each kind has its own shield shape and color. Empty = plain shields (the night screen).
+var pip_kinds: Array[StringName] = []:
+	set(v):
+		pip_kinds = v
+		queue_redraw()
 
 const DISC_C := Vector2(76, 70)
 const DISC_R: float = 60.0
@@ -84,7 +90,7 @@ func _draw() -> void:
 	Period.dashed(self, Vector2(x0 + 10, y1 - 5), Vector2(x1 - 30, y1 - 5), Color(Period.GOLD, 0.45), 5.0, 4.0, 1.2)
 	var px: float = c.x + r + 22.0
 	for i: int in pips.size():
-		_shield(pip_rect(i), pips[i])
+		_shield(pip_rect(i), pips[i], pip_kinds[i] if i < pip_kinds.size() else &"")
 		px += pip_w
 	var ty: float = (y0 + y1) * 0.5 + 6.0
 	draw_string(Period.XBOLD_FONT, Vector2(px + 4, ty + 1), line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Color(0, 0, 0, 0.7))
@@ -103,9 +109,15 @@ func _draw() -> void:
 	Period.text_centered(self, Period.TITLE_FONT, 50, str(number), c + Vector2(0, 16), Period.CREAM, Color(0, 0, 0, 0.6))
 
 
-func _shield(r: Rect2, p: Pip) -> void:
-	var pts := Period.shield_poly(r)
+func _shield(r: Rect2, p: Pip, kind: StringName = &"") -> void:
 	var col: Color = Color("2a1a10")
+	match kind:
+		&"calm":
+			col = Color("3d5a3a")
+		&"hard":
+			col = Color("7a3a12")
+		&"boss", &"final":
+			col = Color("5a1410")
 	match p:
 		Pip.DONE:
 			col = Color("efe0bd")
@@ -113,5 +125,25 @@ func _shield(r: Rect2, p: Pip) -> void:
 			col = Period.GOLD
 		Pip.ELITE:
 			col = Color("5a1410")
+	var pts: PackedVector2Array
+	match kind:
+		&"calm":   # small round-bottomed shield
+			pts = Period.round_rect(Rect2(r.position + Vector2(2, 5), r.size - Vector2(4, 8)), 8.0)
+		&"hard":   # shield with a spiked top
+			pts = Period.shield_poly(Rect2(r.position + Vector2(0, 4), r.size - Vector2(0, 4)))
+			var spikes := PackedVector2Array([r.position + Vector2(0, 6), r.position + Vector2(4, -1), r.position + Vector2(8, 5), r.position + Vector2(11, -3), r.position + Vector2(14, 5), r.position + Vector2(18, -1), r.position + Vector2(22, 6)])
+			draw_colored_polygon(Period.grow(spikes, 1.5), Color("120a05"))
+			draw_colored_polygon(spikes, col)
+		&"boss", &"final":   # bigger shield with a crown
+			var big := r.grow(3.0)
+			pts = Period.shield_poly(Rect2(big.position + Vector2(0, 6), big.size - Vector2(0, 6)))
+			var crown := PackedVector2Array([big.position + Vector2(2, 9), big.position + Vector2(2, 0), big.position + Vector2(8, 5), big.position + Vector2(14, -3), big.position + Vector2(20, 5), big.position + Vector2(26, 0), big.position + Vector2(26, 9)])
+			draw_colored_polygon(Period.grow(crown, 1.5), Color("120a05"))
+			draw_colored_polygon(crown, Period.GOLD)
+		_:
+			pts = Period.shield_poly(r)
 	draw_colored_polygon(Period.grow(pts, 2.0), Color("120a05"))
 	draw_colored_polygon(pts, col)
+	if kind == &"hard" and p != Pip.DONE:
+		# a small "!" so hard reads without color too
+		Period.text_centered(self, Period.XBOLD_FONT, 16, "!", r.get_center() + Vector2(0, 3), Period.CREAM if p != Pip.NOW else Period.INK)

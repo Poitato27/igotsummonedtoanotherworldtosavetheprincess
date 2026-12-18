@@ -152,7 +152,9 @@ normal fights, about half of the elite fights and about 37% of boss fights, so a
 lift the final boss to about 55%, which is why boss nights are worth planning for.
 
 The run map (top of the day screen) shows all ten nights from the start: their kind, and the boss on nights 5
-and 10. The Watchtower shows the enemy types and night modifiers ahead (section 6).
+and 10. Each kind has its own shield: calm is small and round, normal is plain, hard has spikes and a "!",
+and boss nights are bigger with a crown. Pointing at a shield says what it is ("Night 8: a hard night with 2
+night modifiers."). The Watchtower shows the enemy types and night modifiers ahead (section 6).
 
 **How long a run takes:** 53 fights of roughly a minute each (night 0's 3 included), a prep of about half a
 minute before each fight, and a short day of 2-3 minutes before each night: about an hour and a half. The game
@@ -468,16 +470,24 @@ wall walk in the middle. Everything you do every day is on this screen:
 
 - **Across the top:** the day number, the run map (ten night shields, the night you're on, the bosses on
   nights 5 and 10, and whatever the Watchtower has scouted) and castle health.
-- **Greywall, on the left:** your gold, and under it "Gold since last dawn", a short ledger with five lines:
-  Castle income, Interest (only with the Bank's Interest), Combat (gold from last night's fights), Spent and
-  Total. Under the ledger, **Ready to buy** lists the building buys you can use today. Each line shows only the
-  buy's name, what it does and its price, and pressing a line buys it. "Turn to the castle" sits below the
-  panel.
+- **Greywall, on the left:** your gold, and under it "Gold since last dawn", a short ledger: Castle income,
+  Interest (only once you own the Bank's Interest), Combat (gold from last night's fights), Spent and Total.
+  Under the ledger, **Ready to buy** is a shortcut to the castle grounds' buys you can use today ("From the
+  castle grounds"). The most useful come first: the Camp order that fits tonight's enemy type (marked "Best
+  tonight"), Upgrade Keep, other night buys, then run buys. A run buy that can't pay back before night 10
+  any more goes last, greyed, with "Too late in the run to pay back." Each line shows only the buy's name,
+  what it does and its price, and pressing a line buys it. "See all in the castle grounds" ends the list,
+  and "Turn to the castle" sits below the panel. On day 1 of your first two runs only the two most useful
+  buys show, with one line from your advisor pointing at them; the rest shows from day 2.
 - **Your advisor, in the middle:** one short tip about tonight in her own voice, and her **Hang Out** button
   with its price. A glowing heart shows when she has a heart ready (section 8).
 - **Tonight, on the right:** the night number, its kind and its 5 fights, the enemy type and night modifiers
-  with one line each on what they do (always shown for tonight; the Watchtower shows the nights ahead), and
-  team size. **Start night** sits below the panel.
+  with one line each on what they do (always shown for tonight; the Watchtower shows the nights ahead), team
+  size and when it grows ("3 units on the board tonight, 4 from night 2."), and the run's goal ("Hold the
+  castle for 10 nights. If castle health hits 0, the run ends."). **Start night** sits below the panel, as
+  the main wax seal at the bottom right.
+- **A dawn line:** when a heroine is on your board, she may say one short line in a small bubble (from the
+  writer's dawn lines, section 8).
 
 **Turn to the castle** turns the camera from the wall to the castle grounds (about 0.6 s), where every
 building sits. Click a building to see what it sells, and click the Great Hall to Hang Out with any heroine.
@@ -631,7 +641,10 @@ pick it when you start a run, and it stays for that run.
    you for free at the start, and the shop sells only 1- and 2-cost units. Each fight teaches one thing: buy
    and place, the bench, a trait turning on, combining to 2-star, reroll, and a small elite fight. Isolde's
    first scene (Heart 1) plays at the end.
-2. **Run end screen.** It shows Renown earned and what it's for.
+2. **Run end screen.** It shows Renown earned in rows that add up (nights, fights, the win, and a "Level N"
+   row for the difficulty bonus), one plain line on what Renown is for, the next thing to build with it
+   ("Next: Walls for 20 Renown."), bond gained this run, a short chronicle of the run and your advisor's
+   last line (her own, for a win or a loss). "To the castle" has the focus when you can build something.
 3. **The castle grounds.** You see a bare keep and empty ground.
 4. **Build tutorial.** You build the Barracks, the Bank and the Training Field for free. The Barracks gives
    the free guard, the Bank teaches run buys (Savings), and the Training Field teaches night buys and rest
@@ -651,7 +664,8 @@ page you can read again.
 ### Who you are
 
 You're the castle's lord. You have no name and no fixed face, so any player can step in. You came from far
-away and took the job, and nobody makes a big deal of it. There is no princess: the title is a working title.
+away and took the job, and nobody makes a big deal of it. There is no princess: the title is a joke on
+purpose. On your first run, a short arrival scene plays before night 0 (when the writer's text is in).
 Every bond grows from fighting side by side and spending time together, never from rescue, debt or ownership.
 
 ### The eight heroines
@@ -714,7 +728,13 @@ from fights, but Hang Out still works with her, so a heroine who costs 4 or 5 is
 - The Great Hall is cheap (20 Renown) and the tutorial gives enough Renown to build it straight away.
 - A heart that's still waiting at the end of the run stays waiting for a Hang Out in a later run.
 - The first heart of the tutorial (Isolde's Heart 1) plays for free at the end of the tutorial run.
-- Every scene can be skipped and replayed from the **Gallery**. You never lose a scene.
+- **A heart counts as seen only when its scene has played to the end** (or you skipped it). Quit in the
+  middle and it stays ready. A heart whose story isn't written yet shows "Heart N coming soon" on her card
+  before you pay, plays one plain line ("This story isn't written yet.") and stays ready for later.
+- Every scene can be skipped and replayed from the **Gallery** (on the title menu): each heroine's seen
+  hearts, and the arrival scene. You never lose a scene.
+- **Other units** (not heroines) show on the Hang Out list once their chats are written: the units you own
+  this run, with their bond bar. Each of their 2 bond steps opens a short chat that plays at a Hang Out.
 
 ### Talk scenes and lines
 
@@ -790,7 +810,10 @@ Picked on 18 Dec 2026 (mocks in `day_screen/` in the project files).
 
 - **Dawn on the wall (home):** the same place as the fight, seen by day from the wall walk: the field below
   with last night's ladders and scars, the castle grounds to the side, tonight's enemy banners in the tree
-  line. The mood changes with the castle state and the night ahead (clear, rain, smoke, breach).
+  line. The mood changes with the castle state and the night ahead (clear, rain, smoke, breach). The same
+  painting gets a painted grade for each moment: dusk with torches for the title, dawn for the day (cracks and
+  smoke when Damaged, a breach with fire when Breached), bright morning for a won run, and fire and smoke for
+  a lost one. The advisor stands behind the wall's parapet.
 - **Castle grounds:** a bigger view of the castle yard where every building stands. Locked buildings show as
   empty ground with a marker, so you can see the castle grow.
 - **The castle is a Blender kit** (see [`castle-kit.md`](castle-kit.md)): every wall, tower and building is a
@@ -861,6 +884,14 @@ Mouse: click to buy, pick up and place; drag to move; right-click to go back. Ke
 sell, 1 to 5 buy a shop card, Space start fight or night, Tab fight speed, Q and W switch the tally tabs, T traits
 panel, Esc pause. The night screen shows a small prompt by each of these (Reroll, Lock, Sell, Start fight, Speed,
 the tally tabs): the pad button when a pad was used last, the key otherwise.
+
+**Same place on every screen:** the main action is a wax seal at the bottom right (Start night, Start a run,
+New run), and Back is at the bottom left. On menus the focused row has a gold frame and an iron pointer, and a
+row you can't use is faded. On the castle grounds the stick steps to the nearest building in that direction
+on the map; while a building's panel has the focus, the stick moves inside the panel.
+
+**Title menu:** Continue, New run, Castle grounds, Gallery (scenes you've seen, to play again), Tips (the
+game's words in plain English), Settings and Quit.
 
 **Settings:** text size (normal or large), how long text stays up, fight speed (x1, x2 or x4), hold times (or
 press twice instead), color-blind rings (yours get a shape as well as a color, in blue and orange), reduced

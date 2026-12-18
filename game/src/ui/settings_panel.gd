@@ -38,7 +38,7 @@ func _ready() -> void:
 	_add(&"auto_continue", "After a fight", ["Wait for a press", "Go on by itself"], [false, true], st.auto_continue())
 	if Settings.adult_pack_found():
 		_add(&"adult_content", "Adult scenes", ["Off", "On"], [false, true], bool(st.get_value("adult_content")))
-	var hint := Period.label("Music and voices come in a later build. Large text shows on the next screen.", Period.CAPTION, Period.INK2, Period.ITALIC_FONT)
+	var hint := Period.label("Large text shows on the next screen.", Period.CAPTION, Period.INK2, Period.ITALIC_FONT)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(hint)
 	var back := IronButton.new()

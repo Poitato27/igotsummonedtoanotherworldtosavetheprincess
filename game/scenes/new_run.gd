@@ -51,6 +51,7 @@ var _picks: Array[AdvisorPick] = []
 var _chips: Array[DifficultyChip] = []
 var _start: WaxSeal
 var _back_button: IronButton
+var _arrival: EveningPlayer
 var _intro: Label
 var _picture: HeroPicture
 var _name: Label
@@ -411,7 +412,25 @@ func choose(level: int) -> bool:
 
 
 func start_run() -> void:
+	if _arrival != null:
+		return
+	if plays_arrival():
+		# Your first run: the arrival scene (data/text/arrival.json) plays before night 0.
+		var scene: Array[Dictionary] = StoryText.arrival()
+		_arrival = EveningPlayer.play_over(self, EveningPlayer.first_speaker(scene), scene, "Greywall")
+		_arrival.finished.connect(func() -> void:
+			StoryText.mark_seen("arrival")
+			starter.call(_advisor, _difficulty))
+		return
 	starter.call(_advisor, _difficulty)
+
+
+## True on your first run when the writer's arrival scene exists and you haven't seen it.
+static func plays_arrival() -> bool:
+	var prof: Variant = Game.get("profile")
+	if prof is Profile and (prof as Profile).runs_played > 0:
+		return false
+	return not StoryText.arrival().is_empty() and not StoryText.seen("arrival")
 
 
 static func _start_run(advisor: StringName, difficulty: int) -> void:
@@ -429,6 +448,8 @@ func _back() -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
+	if _arrival != null:
+		return
 	if e.is_action_pressed("ui_cancel") or e.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
 		_back()
