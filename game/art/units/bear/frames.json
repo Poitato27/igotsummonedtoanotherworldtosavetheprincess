@@ -1,5 +1,5 @@
 {
- "about": "3D-guided klein poses (tools/units), facing screen right; four-legged: fig_h is set to a human figure height at this frame scale, so scaling by fig_h keeps the animal its true size next to people (fig_h_measured = its own height)",
+ "about": "3D-guided klein poses (tools/units), facing screen right",
  "fig_h": 215,
  "facings": {
   "front": {
@@ -15,7 +15,7 @@
      413
     ],
     "flip": false,
-    "from": "front_idle_clayi2i85_s1.png"
+    "from": "front_idle_shadei2i78_s1.png"
    },
    "windup": {
     "img": "front_windup.png",
@@ -29,7 +29,7 @@
      413
     ],
     "flip": false,
-    "from": "front_windup_clayi2i85_s1.png"
+    "from": "front_windup_shadei2i78_s1.png"
    },
    "swing": {
     "img": "front_swing.png",
@@ -43,7 +43,7 @@
      413
     ],
     "flip": false,
-    "from": "front_swing_clayi2i85_s1.png"
+    "from": "front_swing_shadei2i78_s3.png"
    },
    "strike": {
     "img": "front_strike.png",
@@ -57,7 +57,7 @@
      413
     ],
     "flip": false,
-    "from": "front_strike_clayi2i85_s1.png"
+    "from": "front_strike_shadei2i78_s3.png"
    },
    "hurt": {
     "img": "front_hurt.png",
@@ -71,13 +71,13 @@
      413
     ],
     "flip": false,
-    "from": "front_hurt_clayi2i85_s1.png"
+    "from": "front_hurt_shadei2i78_s1.png"
    }
   },
   "back": {
    "idle": {
-    "img": "front_idle.png",
-    "normal": "front_idle_n.png",
+    "img": "back_idle.png",
+    "normal": "back_idle_n.png",
     "hand": [
      256,
      228
@@ -87,55 +87,41 @@
      413
     ],
     "flip": false,
-    "from": "front_idle_clayi2i85_s1.png"
+    "from": "back_idle_shadei2i78_s1.png"
    },
    "windup": {
-    "img": "front_windup.png",
-    "normal": "front_windup_n.png",
+    "img": "back_windup.png",
+    "normal": "back_windup_n.png",
     "hand": [
-     241,
-     214
+     245,
+     248
     ],
     "foot": [
      256,
      413
     ],
     "flip": false,
-    "from": "front_windup_clayi2i85_s1.png"
+    "from": "back_windup_shadei2i78_s1.png"
    },
    "swing": {
-    "img": "front_swing.png",
-    "normal": "front_swing_n.png",
+    "img": "back_swing.png",
+    "normal": "back_swing_n.png",
     "hand": [
-     260,
-     232
+     259,
+     224
     ],
     "foot": [
      256,
      413
     ],
     "flip": false,
-    "from": "front_swing_clayi2i85_s1.png"
+    "from": "back_swing_shadei2i78_s1.png"
    },
    "strike": {
-    "img": "front_strike.png",
-    "normal": "front_strike_n.png",
+    "img": "back_strike.png",
+    "normal": "back_strike_n.png",
     "hand": [
-     273,
-     249
-    ],
-    "foot": [
-     256,
-     413
-    ],
-    "flip": false,
-    "from": "front_strike_clayi2i85_s1.png"
-   },
-   "hurt": {
-    "img": "front_hurt.png",
-    "normal": "front_hurt_n.png",
-    "hand": [
-     264,
+     269,
      211
     ],
     "foot": [
@@ -143,19 +129,23 @@
      413
     ],
     "flip": false,
-    "from": "front_hurt_clayi2i85_s1.png"
+    "from": "back_strike_shadei2i78_s1.png"
+   },
+   "hurt": {
+    "img": "back_hurt.png",
+    "normal": "back_hurt_n.png",
+    "hand": [
+     229,
+     235
+    ],
+    "foot": [
+     256,
+     413
+    ],
+    "flip": false,
+    "from": "back_hurt_shadei2i78_s1.png"
    }
   }
  },
- "unit": "bear",
- "anim": {
-  "idle": "idle",
-  "attack": [
-   "windup",
-   "swing",
-   "strike"
-  ],
-  "hurt": "hurt"
- },
- "fig_h_measured": 189
+ "fig_h_measured": 184
 }
