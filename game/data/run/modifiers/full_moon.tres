@@ -8,5 +8,6 @@ id = &"full_moon"
 display_name = "Full moon"
 rule = "Enemies attack {v}% faster."
 kind = 1
+effect = 5
 value = 100
 shown = 10

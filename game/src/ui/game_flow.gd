@@ -196,20 +196,20 @@ func _resolve_started_fight() -> void:
 	resumed_result = res
 
 
-## Where Continue goes, for the title: "Night 3 · fight 2", "Night 4 · day".
+## Where Continue goes, for the title: "Night 3, fight 2", "Day 4".
 func continue_line() -> String:
 	if not has_run():
 		return "No run going"
 	_drop_done_night()
 	if run.boon_pending:
-		return "Night 5 · boon"
+		return "Night 5: pick your boon"
 	if run.night == 0:
-		return "Night 0 · fight %d of %d" % [mini(night.fight, night.fights()) if night != null else 1, RunState.FIRST_NIGHT_FIGHTS]
+		return "Night 0, fight %d of %d" % [mini(night.fight, night.fights()) if night != null else 1, RunState.FIRST_NIGHT_FIGHTS]
 	if night != null and night.fight_started:
-		return "Night %d · fight %d, in progress" % [run.night, mini(night.fight, 5)]
+		return "Night %d, back into fight %d" % [run.night, mini(night.fight, 5)]
 	if night != null:
-		return "Night %d · fight %d" % [run.night, mini(night.fight, 5)]
-	return "Night %d · day" % run.night
+		return "Night %d, fight %d" % [run.night, mini(night.fight, 5)]
+	return "The day before night %d" % run.night
 
 
 ## A night that's over (you quit on its last result) goes on to the day.

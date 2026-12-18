@@ -8,5 +8,6 @@ id = &"payday"
 display_name = "Payday"
 rule = "+{v} gold for every fight you win tonight."
 kind = 2
+effect = 8
 value = 2
 shown = 2

@@ -10,6 +10,8 @@ static var SURCHARGE_FROM: int = EconomyConfig.main().surcharge_from
 static var SAVINGS_GOLD: int = EconomyConfig.main().savings_gold
 ## Start mana that fills any unit's bar (the sim casts as soon as mana reaches the unit's max).
 const BATTLE_PLAN_MANA: int = 1000
+## Barracks level 3: free guards you pick 1 from.
+const GUARD_CHOICES: int = 3
 
 
 static func surcharge(power_bought_today: int) -> int:
@@ -141,6 +143,11 @@ static func _why_not(run: RunState, bd: BuyData) -> String:
 		&"train_recruit":
 			if options(run, bd.id).is_empty():
 				return "No 1-star units"
+		&"guard":
+			if run.bench.find(null) < 0:
+				return "Your bench is full"
+			if guard_offer(run).is_empty():
+				return "No guards left to pick"
 		&"champion":
 			if options(run, bd.id).is_empty():
 				return "No heroine in your army"
@@ -170,6 +177,9 @@ static func options(run: RunState, id: StringName) -> Array[Dictionary]:
 						owned += o.copies()
 				out.append({"value": u, "label": u.short_name, "sub": ("You own %d." % owned) if owned > 0 else "%d-cost" % u.cost,
 						"price": u.cost + bd.price_after(n) + extra})
+		&"guard":
+			for u: UnitData in guard_offer(run):
+				out.append({"value": u, "label": u.short_name, "sub": "%d-cost" % u.cost, "price": bd.price_after(n) + extra})
 		&"unit_1star":
 			for o: OwnedUnit in run.all_units():
 				if o.star == 1:
@@ -284,6 +294,12 @@ static func _apply_now(run: RunState, id: StringName, pick: Variant) -> void:
 			run.champion = pick
 		&"blessing":
 			run.add_boon(pick)
+		&"guard":
+			var g: UnitData = pick
+			run.pool.take(g)
+			run.last_guard = OwnedUnit.new(g, 1, 0)
+			run.bench[run.bench.find(null)] = run.last_guard
+			run.combine_all()
 		&"hire":
 			var u: UnitData = pick
 			run.pool.take(u)
@@ -346,6 +362,27 @@ static func hire_offer(run: RunState) -> Array[UnitData]:
 			break
 		run.hire_offer.append(c[rng.bounded(c.size())])
 	return run.hire_offer
+
+
+## Barracks level 3: 3 different free guards to pick from, copies of 1-, 2- or 3-cost units you own that
+## the pool still has (1-costs when you own none). Same offer all day.
+static func guard_offer(run: RunState) -> Array[UnitData]:
+	if run.guard_offer_night == run.night:
+		return run.guard_offer
+	run.guard_offer_night = run.night
+	run.guard_offer.clear()
+	var can: Array[UnitData] = []
+	for o: OwnedUnit in run.all_units():
+		if o.data.cost <= 3 and run.pool.count(o.data) > 0 and not can.has(o.data):
+			can.append(o.data)
+	if can.is_empty():
+		for u: UnitData in run.content.units_of_cost(1):
+			if run.pool.count(u) > 0:
+				can.append(u)
+	var rng: Pcg32 = RngStreams.make(run.run_seed, RngStreams.Stream.SHOP, run.night, 0, 998)
+	while run.guard_offer.size() < GUARD_CHOICES and not can.is_empty():
+		run.guard_offer.append(can.pop_at(rng.bounded(can.size())))
+	return run.guard_offer
 
 
 # ---------------------------------------------------------------- at night

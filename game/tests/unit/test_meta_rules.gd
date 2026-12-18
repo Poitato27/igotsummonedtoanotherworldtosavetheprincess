@@ -498,7 +498,7 @@ func test_game_continue_resolves_the_fight() -> void:
 	assert_eq(int(Game.resumed_result.get("fight", 0)), fight_no)
 	assert_true(Game.resumed_result.has("won"))
 	assert_false(run.night_state != null and run.night_state.fight_started)
-	assert_true(Game.continue_line().begins_with("Night"))
+	assert_true(Game.continue_line().begins_with("Night") or Game.continue_line().begins_with("The day"))
 	Game.resumed_result = {}
 	Game.run = keep_run
 	Game.night = keep_night

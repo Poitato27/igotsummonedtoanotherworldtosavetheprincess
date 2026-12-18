@@ -83,6 +83,8 @@ var _held_key: String = ""
 var _sell_key: String = ""
 var _sell_t: float = 0.0
 # Fight
+## Bench slots in use (9, or 10 from castle level 2): set by show_prep().
+var _bench_slots: int = BoardGeometry.PAINTED_BENCH_SLOTS
 var _sim: CombatSim
 var _fight_units: Array[BoardUnit] = []
 var _ev: int = 0
@@ -217,6 +219,7 @@ func set_speed(x: float) -> void:
 func show_prep(board: Dictionary, bench: Array, ghosts: Array[UnitPlacement]) -> void:
 	_stop_fight()
 	mode = Mode.PREP
+	_bench_slots = mini(bench.size(), BoardGeometry.BENCH_SLOTS)
 	var hover_src: Variant = _hover.source if _hover != null else null
 	var sell_key: String = _sell_key
 	var sell_t: float = _sell_t
@@ -620,7 +623,13 @@ func _key_of(bu: BoardUnit) -> String:
 func _move_cursor(dir: Vector2i) -> void:
 	if _cursor_zone == ZONE_BENCH:
 		if dir.x != 0:
-			_cursor_index = clampi(_cursor_index + dir.x, 0, BoardGeometry.BENCH_SLOTS - 1)
+			# Left to right on screen: the 10th slot (castle level 2) sits left of the first.
+			var order: Array[int] = []
+			if _bench_slots > BoardGeometry.PAINTED_BENCH_SLOTS:
+				order.append(BoardGeometry.PAINTED_BENCH_SLOTS)
+			order.append_array(range(BoardGeometry.PAINTED_BENCH_SLOTS))
+			var at: int = maxi(0, order.find(_cursor_index))
+			_cursor_index = order[clampi(at + dir.x, 0, order.size() - 1)]
 		elif dir.y < 0:
 			_cursor_zone = ZONE_BOARD
 			_cursor_index = _nearest_hex_in_row(Hex.BACK_ROW, BoardGeometry.bench_center(_cursor_index).x)
@@ -632,7 +641,7 @@ func _move_cursor(dir: Vector2i) -> void:
 	elif dir.y > 0 and c.y == Hex.BACK_ROW:
 		_cursor_zone = ZONE_BENCH
 		var x: float = BoardGeometry.hex_center(_cursor_index).x
-		_cursor_index = clampi(roundi((x - BoardGeometry.BENCH_X0) / BoardGeometry.BENCH_STEP), 0, BoardGeometry.BENCH_SLOTS - 1)
+		_cursor_index = clampi(roundi((x - BoardGeometry.BENCH_X0) / BoardGeometry.BENCH_STEP), 0, BoardGeometry.PAINTED_BENCH_SLOTS - 1)
 	else:
 		# The enemy half too, to point at the next wave's previews (look only: nothing drops there).
 		var row: int = clampi(c.y + dir.y, 0, Hex.BACK_ROW)

@@ -11,6 +11,9 @@ const FIGHTS_PER_NIGHT: int = 5
 ## Night 0, the first night: 3 fights against wild animals, no day before it.
 const FIRST_NIGHT_FIGHTS: int = 3
 const BENCH_SLOTS: int = 9
+## Castle level 2 gives the bench a 10th slot (GDD section 6).
+const BENCH_SLOTS_BIG: int = 10
+const BENCH_BIG_CASTLE_LEVEL: int = 2
 const KINDS: Array[StringName] = [&"calm", &"normal", &"hard", &"normal", &"boss", &"normal", &"normal", &"hard", &"normal", &"final"]
 ## Difficulty (GDD section 6): -1 = Story, 0 = Normal, 1..5 = difficulty levels.
 const STORY: int = -1
@@ -95,6 +98,9 @@ var banners: Dictionary = {}
 var champion: StringName = &""
 var hire_offer: Array[UnitData] = []
 var hire_offer_night: int = 0
+## Barracks level 3: the 3 guards you pick from in the day (CastleBuys.guard_offer()), for this night.
+var guard_offer: Array[UnitData] = []
+var guard_offer_night: int = 0
 ## Bond earned by castle buys that the profile hasn't been given yet: unit id -> amount. The Champion's +1
 ## for every night she fights and the Great Hall's Dinner. RunState doesn't hold the profile, so Game pays
 ## it (Bond.add) and clears this. champion_fought_night: the last night the Champion was on the board.
@@ -253,6 +259,22 @@ func modifier_value(n: int, id: StringName) -> int:
 	return 0
 
 
+## The sum of tonight's modifier values with this effect (0 when none has it).
+func modifier_effect(n: int, e: NightModifierData.Effect) -> int:
+	var v: int = 0
+	for m: NightModifierData in modifiers_for(n):
+		if m.effect == e:
+			v += m.value
+	return v
+
+
+func has_modifier_effect(n: int, e: NightModifierData.Effect) -> bool:
+	for m: NightModifierData in modifiers_for(n):
+		if m.effect == e:
+			return true
+	return false
+
+
 ## The hard nights of this run (3 and 8): the run map marks them from the start (GDD rule 4).
 func hard_nights() -> Array[int]:
 	var out: Array[int] = []
@@ -367,11 +389,23 @@ func use_castle(levels: Dictionary, p_castle_level: int) -> void:
 	castle_max -= WALLS_HEALTH * building_level(&"walls")
 	buildings = levels.duplicate()
 	castle_level = p_castle_level
+	_fit_bench()
 	castle_max += WALLS_HEALTH * building_level(&"walls")
 	if full:
 		castle_health = castle_max
 	castle_health = mini(castle_health, castle_max)
 	changed.emit()
+
+
+## Bench slots this run: 9, or 10 from castle level 2.
+func bench_slots() -> int:
+	return BENCH_SLOTS_BIG if castle_level >= BENCH_BIG_CASTLE_LEVEL else BENCH_SLOTS
+
+
+## Grows the bench to bench_slots() (never shrinks it under a unit).
+func _fit_bench() -> void:
+	if bench.size() < bench_slots():
+		bench.resize(bench_slots())
 
 
 func building_level(id: StringName) -> int:
@@ -455,19 +489,32 @@ func start_night() -> NightState:
 
 
 ## Barracks level 1: a random 1-cost unit joins your bench (from night 5 on: 2 gold instead).
-## Level 2: a copy of a 1- or 2-cost unit you own, every night. Level 3: a copy of a 1-, 2- or 3-cost unit
-## you own. With a full bench, or nothing to copy left in the pool: 2 gold.
+## Level 2: a copy of a 1- or 2-cost unit you own, every night. Level 3: in the day you pick 1 of 3 copies
+## of 1-, 2- or 3-cost units you own (CastleBuys "guard"); if you didn't, one of the 3 joins now.
+## With a full bench, or nothing to copy left in the pool: 2 gold.
 func _barracks_guard() -> void:
 	last_guard = null
 	last_guard_gold = 0
 	var lvl: int = building_level(&"barracks")
-	if lvl <= 0:
+	if lvl <= 0 or (lvl >= 3 and bought_today.has(&"guard")):
 		return
 	var slot: int = bench.find(null)
 	var bg: int = econ().barracks_gold
 	if (night >= econ().barracks_gold_night and lvl == 1) or slot < 0:
 		last_guard_gold = bg
 		gold += bg
+		return
+	if lvl >= 3:
+		var offer: Array[UnitData] = CastleBuys.guard_offer(self)
+		if offer.is_empty():
+			last_guard_gold = bg
+			gold += bg
+			return
+		var pick: UnitData = offer[RngStreams.make(run_seed, RngStreams.Stream.SHOP, night, 0, 997).bounded(offer.size())]
+		pool.take(pick)
+		last_guard = OwnedUnit.new(pick, 1, 0)
+		bench[slot] = last_guard
+		combine_all()
 		return
 	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.SHOP, night, 0, 999)
 	var ones: Array[UnitData] = []
@@ -836,6 +883,8 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 		if o != null:
 			r.board[int(str(k))] = o
 	var bn: Array = d.get("bench", [])
+	if bn.size() > r.bench.size():
+		r.bench.resize(mini(bn.size(), BENCH_SLOTS_BIG))
 	for i: int in mini(bn.size(), r.bench.size()):
 		r.bench[i] = r._unit_in(bn[i])
 	var left: Dictionary = d.get("pool", {})
@@ -856,6 +905,7 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 		r.boons.append(StringName(str(id)))
 	r.boon_pending = bool(d.get("boon_pending", false))
 	r._castle_in(d.get("castle", null))
+	r._fit_bench()
 	r.bond_run = _ids_in(d.get("bond_run", {}))
 	r.hangout_day = _ids_in(d.get("hangout_day", {}))
 	r.night_log = log_in(d.get("log", []))
@@ -911,7 +961,7 @@ func _castle_out() -> Dictionary:
 		"ready_night": _ids_out(ready_night), "tonight": _ids_out(tonight), "bought_today": _ids_out(bought_today),
 		"power_today": power_today, "savings": savings, "loan_due": loan_due, "banners": _ids_out(banners),
 		"champion": String(champion), "muster": _ids_out(pool.muster), "hire_offer": offer,
-		"hire_offer_night": hire_offer_night,
+		"hire_offer_night": hire_offer_night, "guard_offer": _data_ids(guard_offer), "guard_offer_night": guard_offer_night,
 	}
 
 
@@ -937,6 +987,19 @@ func _castle_in(v: Variant) -> void:
 		if u != null:
 			hire_offer.append(u)
 	hire_offer_night = int(d.get("hire_offer_night", 0))
+	guard_offer.clear()
+	for id: Variant in d.get("guard_offer", []):
+		var g: UnitData = content.unit_by_id(StringName(str(id)))
+		if g != null:
+			guard_offer.append(g)
+	guard_offer_night = int(d.get("guard_offer_night", 0))
+
+
+static func _data_ids(list: Array[UnitData]) -> Array:
+	var out: Array = []
+	for u: UnitData in list:
+		out.append(String(u.id))
+	return out
 
 
 ## Id -> int (units, buildings, buys), for JSON and back.

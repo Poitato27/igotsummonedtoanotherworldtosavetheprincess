@@ -244,7 +244,7 @@ func ghost_wave() -> Array[UnitPlacement]:
 func wave_for(f: int) -> Array[UnitPlacement]:
 	if run.night == 0:
 		return WaveBuilder.build_night0(run.rc, f)
-	var extra: int = run.modifier_value(run.night, &"siege_ladders")
+	var extra: int = run.modifier_effect(run.night, NightModifierData.Effect.EXTRA_ENEMIES)
 	var boss: UnitData = run.boss_for(run.night) if f == 5 else null
 	return WaveBuilder.build(run.rc, run.run_seed, run.night, f, kind(), run.team_size_for(run.night),
 			run.enemy_type_for(run.night), extra, boss)
@@ -269,7 +269,7 @@ func gold_if_win() -> int:
 		g += e.gold_elite_win
 	if is_boss_fight():
 		g += e.gold_boss_win
-	g += run.modifier_value(run.night, &"payday")
+	g += run.modifier_effect(run.night, NightModifierData.Effect.GOLD_PER_WIN)
 	for b: BoonData in run.boon_list():
 		g += b.gold_per_win
 	return g
@@ -292,6 +292,8 @@ func start_fight() -> FightSetup:
 	s.record_events = true
 	s.enemy_health_pm = run.enemy_health_pm()
 	var boons: Array[BoonData] = run.boon_list()
+	var healing_pm: int = run.modifier_effect(run.night, NightModifierData.Effect.CLERIC_HEALING_PM)
+	var enemy_speed_pm: int = run.modifier_effect(run.night, NightModifierData.Effect.ENEMY_ATTACK_SPEED_PM)
 	var hexes: Array = run.board.keys()
 	hexes.sort()
 	var count: int = 0
@@ -300,18 +302,20 @@ func start_fight() -> FightSetup:
 			break
 		var o: OwnedUnit = run.board[h]
 		var p := UnitPlacement.new(o.data, o.star, h)
-		if run.has_modifier(run.night, &"holy_night") and (o.data.role == UnitData.Role.CLERIC or o.data.has_trait(&"cleric")):
-			p.add_bonus(Stat.Kind.HEALING, run.modifier_value(run.night, &"holy_night"))
+		if healing_pm != 0 and (o.data.role == UnitData.Role.CLERIC or o.data.has_trait(&"cleric")):
+			p.add_bonus(Stat.Kind.HEALING, healing_pm)
 		for b: BoonData in boons:
 			b.apply(p)
 		s.player.append(p)
 		count += 1
+	for b: BoonData in boons:
+		s.revive_first_pm = maxi(s.revive_first_pm, b.revive_first_pm)
 	for g: UnitPlacement in ghost_wave():
 		var e := UnitPlacement.new(g.data, g.star, g.hex)
 		e.rule_x = g.rule_x
 		e.bonus_pm = g.bonus_pm.duplicate()
-		if run.has_modifier(run.night, &"full_moon"):
-			e.add_bonus(Stat.Kind.ATTACK_SPEED, run.modifier_value(run.night, &"full_moon"))
+		if enemy_speed_pm != 0:
+			e.add_bonus(Stat.Kind.ATTACK_SPEED, enemy_speed_pm)
 		s.enemies.append(e)
 	if is_boss_fight():
 		var boss: UnitData = run.boss_for(run.night)
@@ -319,14 +323,12 @@ func start_fight() -> FightSetup:
 		if boss == run.rc.malgrave:
 			s.boss_guard = run.rc.body(run.enemy_type_for(run.night), false, 4, true)
 	CastleBuys.apply_to_fight(run, s)
-	if run.has_modifier(run.night, &"fog"):
-		s.ranged_range_delta = -run.modifier_value(run.night, &"fog")
-	if run.has_modifier(run.night, &"clear_sky"):
-		s.archer_range_delta = run.modifier_value(run.night, &"clear_sky")
-	if run.has_modifier(run.night, &"frost"):
-		s.mana_cost_delta = run.modifier_value(run.night, &"frost")
-	if run.has_modifier(run.night, &"rain"):
-		s.burn_pm = run.modifier_value(run.night, &"rain")
+	# Night modifiers, by their shared effect (data/run/modifiers/).
+	s.ranged_range_delta = -run.modifier_effect(run.night, NightModifierData.Effect.RANGED_RANGE_LESS)
+	s.archer_range_delta = run.modifier_effect(run.night, NightModifierData.Effect.ARCHER_RANGE_MORE)
+	s.mana_cost_delta = run.modifier_effect(run.night, NightModifierData.Effect.MANA_COST_MORE)
+	if run.has_modifier_effect(run.night, NightModifierData.Effect.BURN_PM):
+		s.burn_pm = run.modifier_effect(run.night, NightModifierData.Effect.BURN_PM)
 	if run.champion != &"":
 		for p: UnitPlacement in s.player:
 			if p.data.id == run.champion:

@@ -483,7 +483,7 @@ func _start_fight() -> void:
 	_boss_bar.boss_name = boss.full_name if boss != null else ""
 	_boss_bar.visible = _boss_unit != null
 	# On the bench row, which is empty in a fight: in view, and off the field and the top bar.
-	var c: Vector2 = board.bench_to_screen(BoardGeometry.BENCH_SLOTS / 2)
+	var c: Vector2 = board.bench_to_screen(BoardGeometry.PAINTED_BENCH_SLOTS / 2)
 	_boss_bar.position = c - Vector2(BossBar.W * 0.5, BossBar.H * 0.8)
 	_update_boss_bar()
 	_sheet.show_tally(_sim)
@@ -741,7 +741,7 @@ func _place_bench_hint() -> void:
 	if not _bench_hint.visible:
 		return
 	_bench_hint.reset_size()
-	var c: Vector2 = board.bench_to_screen(BoardGeometry.BENCH_SLOTS / 2)
+	var c: Vector2 = board.bench_to_screen(BoardGeometry.PAINTED_BENCH_SLOTS / 2)
 	_bench_hint.position = Vector2(c.x - _bench_hint.size.x * 0.5, c.y + 34.0 * board.stage.scale.x)
 
 

@@ -44,6 +44,7 @@ var _burn_tgt: PackedInt32Array = PackedInt32Array()
 var _burn_ps: PackedInt32Array = PackedInt32Array()
 var _burn_until: PackedInt32Array = PackedInt32Array()
 var _casts: Array[Array] = []
+var _revived: bool = false   # the Second Wind boon was used this fight
 var _malgrave_called: bool = false   # [caster id, target ids (PackedInt32Array), EffectData]
 
 
@@ -753,6 +754,12 @@ func _apply_hits() -> void:
 
 func _remove_dead() -> void:
 	for u: CombatUnit in units:
+		if u.alive and u.hp <= 0 and setup.revive_first_pm > 0 and not _revived and u.side == CombatUnit.Team.PLAYER:
+			_revived = true
+			u.hp = maxi(1, FixedMath.apply_pm(u.max_hp, setup.revive_first_pm))
+			if _record:
+				_log(Ev.HEAL, u.id, u.hp, -1)
+			continue
 		if u.alive and u.hp <= 0:
 			u.hp = 0
 			u.alive = false

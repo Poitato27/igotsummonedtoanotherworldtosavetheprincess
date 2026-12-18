@@ -601,7 +601,7 @@ func _pick_panel() -> void:
 	_panel.title = line.display_name
 	var what: String = "Pick one"
 	match line.pick:
-		&"hire":
+		&"hire", &"guard":
 			what = "Pick 1. It joins your bench right away."
 		&"unit_1star":
 			what = "Pick a 1-star unit. It becomes a 2-star."

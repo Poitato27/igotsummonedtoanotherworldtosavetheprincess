@@ -152,6 +152,12 @@ func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
 	_portrait.ring = Color("3a6ab8") if not d.is_enemy else Color("b83a2c")
 	_ribbon.text = d.short_name
 	_ribbon.blue = false
+	# the full name under the ribbon (GDD section 5: short names everywhere else)
+	if d.full_name != "" and d.full_name != d.short_name:
+		var fn := Period.label(d.full_name, Period.SMALL, Period.INK2, Period.ITALIC_FONT)
+		fn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		fn.name = "FullName"
+		_body.add_child(fn)
 	# stars, price, role
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER

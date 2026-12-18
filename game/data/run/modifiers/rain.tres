@@ -8,5 +8,6 @@ id = &"rain"
 display_name = "Rain"
 rule = "Burns deal half damage."
 kind = 1
+effect = 4
 value = 500
 shown = 0

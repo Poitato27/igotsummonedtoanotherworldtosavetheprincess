@@ -7,5 +7,6 @@ script = ExtResource("1_y3xfk")
 id = &"fog"
 display_name = "Fog"
 rule = "All ranged units (both sides) have {v} less range."
+effect = 1
 value = 1
 shown = 1

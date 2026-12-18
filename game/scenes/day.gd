@@ -308,7 +308,8 @@ func _refresh_tonight() -> void:
 	for m: NightModifierData in run.modifiers_for(run.night):
 		_tonight.add_child(_rule_row(m.display_name, m.rule_text, Period.BLUE))
 	var ahead: int = CastleBuys.scout_nights(run)
-	ahead = mini(ahead, 4)
+	# Watchtower level 3 shows the whole run: the lines get smaller so they fit the panel.
+	var small: bool = ahead > 4 and RunState.NIGHTS - run.night > 4
 	if ahead > 0 and run.night < RunState.NIGHTS:
 		_tonight.add_child(_section("Ahead (Watchtower)"))
 		for n: int in range(run.night + 1, mini(RunState.NIGHTS, run.night + ahead) + 1):
@@ -319,7 +320,7 @@ func _refresh_tonight() -> void:
 			var line: String = "Night %d: %s" % [n, net.display_name if net != null else "?"]
 			if not mods.is_empty():
 				line += ", with " + " and ".join(mods)
-			var al := Period.label(line, Period.SMALL, Period.INK2)
+			var al := Period.label(line, Period.CAPTION if small else Period.SMALL, Period.INK2)
 			al.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			al.custom_minimum_size.x = 320
 			_tonight.add_child(al)

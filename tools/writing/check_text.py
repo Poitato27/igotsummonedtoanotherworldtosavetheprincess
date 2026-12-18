@@ -1,7 +1,9 @@
-"""Check the game text files in game/data/text/ against docs/WRITING_STYLE.md.
+"""Check every word the player reads against docs/WRITING_STYLE.md: the text files in game/data/text/,
+the text fields of the .tres data files, and the string literals in the game's .gd scripts.
 
 Run: python tools/writing/check_text.py
-Fails (exit 1) on missing keys, broken placeholders, banned phrases, hard words or runs of tiny sentences.
+Fails (exit 1) on missing keys, broken placeholders, banned phrases, hard words, words the GDD term list
+rules out, "·"-joined fragments or runs of tiny sentences.
 """
 import json
 import re
@@ -19,6 +21,9 @@ BANNED = ["i noticed", "slow and unhurried", "thee", "thou", "hath", "let us beg
 # Words above B2 that have slipped into game text before. Add to this list when a review finds one.
 HARD_WORDS = ["lopsided", "muffled", "bookkeeping", "insufferable", "reckless", "crumble", "scramble",
               "scrambling", "sturdiest", "sturdy", "fletching", "restringing", "sprig", "kneading", "battered", "beleaguered", "henceforth", "perchance"]
+# Words the GDD term list (section 3) rules out, with the word to use instead.
+WRONG_TERMS = {"front line": "front row", "back line": "back row", "not enough gold": "You need N more gold.",
+               "frontline": "front row", "backline": "back row"}
 NO_PRONOUNS = re.compile(r"\b(he|she|him|her|his|hers|himself|herself)\b", re.I)
 
 errors = []
@@ -26,6 +31,11 @@ errors = []
 
 def check_style(where: str, text: str) -> None:
     low = text.lower()
+    for w, use in WRONG_TERMS.items():
+        if re.search(r"\b" + re.escape(w) + r"\b", low):
+            errors.append(f"{where}: '{w}' (say '{use}')")
+    if "\u00b7" in text:
+        errors.append(f"{where}: '\u00b7'-joined fragments (write a sentence)")
     for b in BANNED:
         if re.search(r"\b" + re.escape(b) + r"\b", low):
             errors.append(f"{where}: banned phrase '{b}'")
@@ -203,11 +213,78 @@ def check_advisors() -> int:
     return len(data["heroines"])
 
 
+# ---------------------------------------------------------------- .tres text fields and .gd strings
+
+GAME = ROOT / "game"
+# Text fields of the data resources that the player reads.
+TRES_FIELDS = {"display_name", "full_name", "text", "effect_text", "effect_texts", "about", "level_texts",
+               "rule", "rule_text", "description", "title", "glyph_name", "ability_text"}
+TRES_LINE = re.compile(r'^(\w+) = (.*)$')
+TRES_STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
+# A .gd string is player text when it has a space and a letter, and isn't a path, a format-only string,
+# code, or a dev/debug message.
+GD_STRING = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
+GD_SKIP_LINE = re.compile(r'^\s*(#|##|print|push_error|push_warning|assert|printerr)|\b(print|push_error|push_warning|printerr|assert)\(')
+GD_SKIP_DIRS = {"addons", "tests", "dev"}
+
+
+def _unescape(t: str) -> str:
+    return t.replace('\\"', '"').replace("\\n", " ").replace("\\t", " ")
+
+
+def _is_player_text(t: str) -> bool:
+    if " " not in t.strip() or not re.search(r"[A-Za-z]{2}", t):
+        return False
+    if t.startswith(("res://", "user://", "uid://")) or re.fullmatch(r"[%\w\s.,:/\-+()\[\]{}=<>]*%[sdf][\s\S]*", t) and not re.search(r"[A-Za-z]{3,} [A-Za-z]{3,}", t):
+        return False
+    if re.search(r"[;=]|\bfunc\b|\bvar\b|\[/?[a-z]+(=[^\]]*)?\]$", t) and not re.search(r"[A-Za-z]{3,} [A-Za-z]{3,}", t):
+        return False
+    return True
+
+
+def check_tres() -> int:
+    n = 0
+    for f in sorted((GAME / "data").rglob("*.tres")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            m = TRES_LINE.match(line)
+            if not m or m.group(1) not in TRES_FIELDS:
+                continue
+            for t in TRES_STRING.findall(m.group(2)):
+                t = _unescape(t)
+                if t.strip():
+                    n += 1
+                    check_style(f"{f.relative_to(ROOT)}:{m.group(1)}", t.replace("{v}", "6"))
+    return n
+
+
+def check_gd() -> int:
+    n = 0
+    for f in sorted(GAME.rglob("*.gd")):
+        if GD_SKIP_DIRS & set(f.relative_to(GAME).parts):
+            continue
+        for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if GD_SKIP_LINE.search(line):
+                continue
+            code = line.split(" # ")[0]
+            for t in GD_STRING.findall(code):
+                t = _unescape(t)
+                if not _is_player_text(t):
+                    continue
+                n += 1
+                # Format holes and BBCode aren't words.
+                plain = re.sub(r"%[-+0-9.]*[sdf]|\[/?[a-z]+(=[^\]]*)?\]|\{\w+\}", "N", t)
+                check_style(f"{f.relative_to(ROOT)}:{i}", plain.strip())
+    return n
+
+
 tips = check_tips()
 advisors = check_advisors()
 evenings = check_evenings()
 hearts = check_story()
+tres = check_tres()
+gd = check_gd()
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {tips} advisor tips, {advisors} advisor blurbs, {evenings} short evenings, {hearts} heart scenes, plus arrival, run end, boss, dawn and chat lines")
+print(f"OK: {tips} advisor tips, {advisors} advisor blurbs, {evenings} short evenings, {hearts} heart scenes, plus arrival, run end, boss, dawn and chat lines, "
+      f"{tres} data text fields and {gd} script strings")

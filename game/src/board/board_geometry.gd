@@ -9,7 +9,10 @@ const IMAGE_SIZE := Vector2(1920, 1088)
 const TOP := Vector3(150, 600, 1350)
 const BOTTOM := Vector3(735, 478, 1462)
 const ROW_Y: Array[float] = [183.0, 240.0, 298.0, 357.0, 437.0, 520.0, 604.0, 690.0]
-const BENCH_SLOTS: int = 9
+## Bench slots the board can show: the 9 painted slabs, and a 10th (castle level 2, GDD section 6) at the
+## left end of the wall, next to the first slab. Only RunState.bench.size() of them hold units.
+const BENCH_SLOTS: int = 10
+const PAINTED_BENCH_SLOTS: int = 9
 const BENCH_X0: float = 486.0
 const BENCH_STEP: float = 117.5
 const BENCH_Y: float = 795.0
@@ -40,6 +43,8 @@ static func hex_center(i: int) -> Vector2:
 
 
 static func bench_center(slot: int) -> Vector2:
+	if slot >= PAINTED_BENCH_SLOTS:
+		return Vector2(BENCH_X0 - BENCH_STEP * (slot - PAINTED_BENCH_SLOTS + 1), BENCH_Y)
 	return Vector2(BENCH_X0 + slot * BENCH_STEP, BENCH_Y)
 
 
