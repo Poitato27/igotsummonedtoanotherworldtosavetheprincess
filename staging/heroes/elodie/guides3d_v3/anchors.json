@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Elodie, a grown woman of twenty-six with short wavy blonde hair and a calm kind smile, wearing a long blue physician coat with silver buttons over a white dress, a brown belt with a leather satchel, and brown boots",
+ "back_look": "the back of her head with short wavy blonde hair, the back of a long blue coat over a white dress, a brown belt",
+ "pronoun": "she",
+ "has_prop": false,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    344,
+    294
+   ],
+   "hand_r": [
+    217,
+    368
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_charge": {
+   "head": [
+    236,
+    193
+   ],
+   "hand_l": [
+    348,
+    292
+   ],
+   "hand_r": [
+    172,
+    175
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_mid": {
+   "head": [
+    257,
+    212
+   ],
+   "hand_l": [
+    346,
+    305
+   ],
+   "hand_r": [
+    120,
+    291
+   ],
+   "foot_l": [
+    259,
+    394
+   ],
+   "foot_r": [
+    251,
+    441
+   ]
+  },
+  "front_release": {
+   "head": [
+    268,
+    243
+   ],
+   "hand_l": [
+    343,
+    312
+   ],
+   "hand_r": [
+    235,
+    366
+   ],
+   "foot_l": [
+    247,
+    378
+   ],
+   "foot_r": [
+    265,
+    453
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    361,
+    215
+   ],
+   "hand_r": [
+    200,
+    304
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    194,
+    260
+   ],
+   "hand_r": [
+    356,
+    289
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_charge": {
+   "head": [
+    241,
+    237
+   ],
+   "hand_l": [
+    197,
+    249
+   ],
+   "hand_r": [
+    288,
+    242
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_mid": {
+   "head": [
+    258,
+    208
+   ],
+   "hand_l": [
+    205,
+    255
+   ],
+   "hand_r": [
+    381,
+    306
+   ],
+   "foot_l": [
+    226,
+    429
+   ],
+   "foot_r": [
+    284,
+    411
+   ]
+  },
+  "back_release": {
+   "head": [
+    283,
+    193
+   ],
+   "hand_l": [
+    209,
+    261
+   ],
+   "hand_r": [
+    387,
+    225
+   ],
+   "foot_l": [
+    217,
+    440
+   ],
+   "foot_r": [
+    295,
+    391
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    180,
+    176
+   ],
+   "hand_r": [
+    363,
+    238
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  }
+ }
+}

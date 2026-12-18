@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.6,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   413
+  ]
+ },
+ "spell_hand": "head",
+ "look": "a huge brown bear walking on all four paws, body long and low and level with the ground, with thick shaggy dark brown fur, a big shoulder hump, small eyes and open jaws with sharp teeth",
+ "back_look": "the back of a huge brown bear: thick shaggy dark brown fur and a big shoulder hump",
+ "pronoun": "it",
+ "has_prop": false,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    228
+   ],
+   "hand_l": [
+    301,
+    313
+   ],
+   "hand_r": [
+    217,
+    357
+   ],
+   "foot_l": [
+    269,
+    394
+   ],
+   "foot_r": [
+    239,
+    409
+   ]
+  },
+  "front_windup": {
+   "head": [
+    241,
+    214
+   ],
+   "hand_l": [
+    305,
+    316
+   ],
+   "hand_r": [
+    220,
+    360
+   ],
+   "foot_l": [
+    285,
+    409
+   ],
+   "foot_r": [
+    256,
+    425
+   ]
+  },
+  "front_swing": {
+   "head": [
+    260,
+    232
+   ],
+   "hand_l": [
+    300,
+    312
+   ],
+   "hand_r": [
+    216,
+    356
+   ],
+   "foot_l": [
+    264,
+    389
+   ],
+   "foot_r": [
+    235,
+    404
+   ]
+  },
+  "front_strike": {
+   "head": [
+    273,
+    249
+   ],
+   "hand_l": [
+    297,
+    309
+   ],
+   "hand_r": [
+    213,
+    353
+   ],
+   "foot_l": [
+    250,
+    370
+   ],
+   "foot_r": [
+    220,
+    385
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    264,
+    211
+   ],
+   "hand_l": [
+    299,
+    323
+   ],
+   "hand_r": [
+    216,
+    354
+   ],
+   "foot_l": [
+    260,
+    415
+   ],
+   "foot_r": [
+    231,
+    426
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    228
+   ],
+   "hand_l": [
+    212,
+    312
+   ],
+   "hand_r": [
+    305,
+    344
+   ],
+   "foot_l": [
+    238,
+    400
+   ],
+   "foot_r": [
+    271,
+    411
+   ]
+  },
+  "back_windup": {
+   "head": [
+    245,
+    248
+   ],
+   "hand_l": [
+    214,
+    307
+   ],
+   "hand_r": [
+    308,
+    339
+   ],
+   "foot_l": [
+    250,
+    379
+   ],
+   "foot_r": [
+    283,
+    391
+   ]
+  },
+  "back_swing": {
+   "head": [
+    259,
+    224
+   ],
+   "hand_l": [
+    211,
+    313
+   ],
+   "hand_r": [
+    304,
+    346
+   ],
+   "foot_l": [
+    235,
+    405
+   ],
+   "foot_r": [
+    268,
+    416
+   ]
+  },
+  "back_strike": {
+   "head": [
+    269,
+    211
+   ],
+   "hand_l": [
+    208,
+    317
+   ],
+   "hand_r": [
+    302,
+    350
+   ],
+   "foot_l": [
+    224,
+    419
+   ],
+   "foot_r": [
+    257,
+    430
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    229,
+    235
+   ],
+   "hand_l": [
+    219,
+    316
+   ],
+   "hand_r": [
+    311,
+    336
+   ],
+   "foot_l": [
+    268,
+    395
+   ],
+   "foot_r": [
+    300,
+    402
+   ]
+  }
+ }
+}

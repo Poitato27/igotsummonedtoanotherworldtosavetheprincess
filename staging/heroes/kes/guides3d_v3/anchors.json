@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_l",
+ "look": "Kes, a grown woman of nineteen with shoulder-length copper-orange hair, green eyes and a teasing grin, wearing a dark green hooded ranger cloak, a green tunic dress with brown leather belts and arm guards, an orange scarf, dark leggings and brown boots, holding a long wooden torch staff whose top end burns with bright yellow and orange flames",
+ "back_look": "the back of her head with copper-orange hair under a dark green hood, a dark green cloak and green tunic with brown leather belts",
+ "pronoun": "she",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    359,
+    291
+   ],
+   "hand_r": [
+    206,
+    373
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_charge": {
+   "head": [
+    236,
+    193
+   ],
+   "hand_l": [
+    348,
+    234
+   ],
+   "hand_r": [
+    231,
+    341
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_mid": {
+   "head": [
+    258,
+    212
+   ],
+   "hand_l": [
+    380,
+    288
+   ],
+   "hand_r": [
+    229,
+    378
+   ],
+   "foot_l": [
+    286,
+    423
+   ],
+   "foot_r": [
+    224,
+    412
+   ]
+  },
+  "front_release": {
+   "head": [
+    288,
+    232
+   ],
+   "hand_l": [
+    364,
+    307
+   ],
+   "hand_r": [
+    200,
+    376
+   ],
+   "foot_l": [
+    300,
+    435
+   ],
+   "foot_r": [
+    212,
+    396
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    361,
+    249
+   ],
+   "hand_r": [
+    200,
+    308
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    218,
+    208
+   ],
+   "hand_r": [
+    350,
+    316
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_charge": {
+   "head": [
+    241,
+    237
+   ],
+   "hand_l": [
+    234,
+    145
+   ],
+   "hand_r": [
+    366,
+    232
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_mid": {
+   "head": [
+    257,
+    208
+   ],
+   "hand_l": [
+    222,
+    172
+   ],
+   "hand_r": [
+    363,
+    274
+   ],
+   "foot_l": [
+    246,
+    398
+   ],
+   "foot_r": [
+    264,
+    443
+   ]
+  },
+  "back_release": {
+   "head": [
+    261,
+    185
+   ],
+   "hand_l": [
+    196,
+    244
+   ],
+   "hand_r": [
+    361,
+    313
+   ],
+   "foot_l": [
+    256,
+    377
+   ],
+   "foot_r": [
+    256,
+    454
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    202,
+    184
+   ],
+   "hand_r": [
+    368,
+    235
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  }
+ }
+}

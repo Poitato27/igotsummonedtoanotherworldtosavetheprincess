@@ -1,0 +1,35 @@
+{
+ "min_iou": 0.7,
+ "passed": 2,
+ "total": 2,
+ "picks": {
+  "front_strike": "front_strike_flati2i65_s1.png",
+  "front_strike@flati2i65": "front_strike_flati2i65_s1.png"
+ },
+ "review": [],
+ "scores": {
+  "front_strike": [
+   {
+    "shape": 0.976,
+    "prop": 0.989,
+    "spill": 0.0,
+    "score": 1.471,
+    "file": "front_strike_flati2i65_s1.png",
+    "guide": "flati2i65",
+    "seed": 1
+   },
+   {
+    "shape": 0.972,
+    "prop": 0.992,
+    "spill": 0.0,
+    "score": 1.467,
+    "file": "front_strike_flati2i65_s2.png",
+    "guide": "flati2i65",
+    "seed": 2
+   }
+  ]
+ },
+ "mean_shape_by_method": {
+  "flati2i65": 0.974
+ }
+}

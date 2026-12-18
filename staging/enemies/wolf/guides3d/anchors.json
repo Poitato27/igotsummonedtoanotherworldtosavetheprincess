@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "head",
+ "look": "a big grey wild wolf with thick shaggy grey and white fur, yellow eyes and bared teeth, snarling",
+ "back_look": "the back of a big grey wolf: shaggy grey fur on its back, raised hackles and a bushy tail",
+ "pronoun": "it",
+ "has_prop": false,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    310,
+    312
+   ],
+   "hand_r": [
+    209,
+    365
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_windup": {
+   "head": [
+    238,
+    193
+   ],
+   "hand_l": [
+    315,
+    315
+   ],
+   "hand_r": [
+    213,
+    368
+   ],
+   "foot_l": [
+    291,
+    427
+   ],
+   "foot_r": [
+    256,
+    445
+   ]
+  },
+  "front_swing": {
+   "head": [
+    260,
+    215
+   ],
+   "hand_l": [
+    309,
+    311
+   ],
+   "hand_r": [
+    208,
+    364
+   ],
+   "foot_l": [
+    266,
+    403
+   ],
+   "foot_r": [
+    231,
+    421
+   ]
+  },
+  "front_strike": {
+   "head": [
+    277,
+    235
+   ],
+   "hand_l": [
+    305,
+    307
+   ],
+   "hand_r": [
+    204,
+    359
+   ],
+   "foot_l": [
+    248,
+    380
+   ],
+   "foot_r": [
+    213,
+    398
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    265,
+    189
+   ],
+   "hand_l": [
+    307,
+    324
+   ],
+   "hand_r": [
+    208,
+    361
+   ],
+   "foot_l": [
+    261,
+    435
+   ],
+   "foot_r": [
+    226,
+    447
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    203,
+    311
+   ],
+   "hand_r": [
+    315,
+    349
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_windup": {
+   "head": [
+    243,
+    233
+   ],
+   "hand_l": [
+    206,
+    304
+   ],
+   "hand_r": [
+    318,
+    343
+   ],
+   "foot_l": [
+    249,
+    391
+   ],
+   "foot_r": [
+    288,
+    405
+   ]
+  },
+  "back_swing": {
+   "head": [
+    259,
+    205
+   ],
+   "hand_l": [
+    202,
+    312
+   ],
+   "hand_r": [
+    314,
+    351
+   ],
+   "foot_l": [
+    231,
+    422
+   ],
+   "foot_r": [
+    270,
+    435
+   ]
+  },
+  "back_strike": {
+   "head": [
+    271,
+    189
+   ],
+   "hand_l": [
+    199,
+    317
+   ],
+   "hand_r": [
+    311,
+    356
+   ],
+   "foot_l": [
+    218,
+    439
+   ],
+   "foot_r": [
+    257,
+    452
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    224,
+    218
+   ],
+   "hand_l": [
+    211,
+    315
+   ],
+   "hand_r": [
+    322,
+    339
+   ],
+   "foot_l": [
+    271,
+    410
+   ],
+   "foot_r": [
+    309,
+    418
+   ]
+  }
+ }
+}

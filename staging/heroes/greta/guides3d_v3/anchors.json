@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Greta, a grown woman of twenty-eight with short black hair, a scar and a wry smile, wearing a steel breastplate and shoulder plates over brown leather, a long brown battle skirt, dark leggings, steel knee guards and brown boots, holding a heavy crossbow",
+ "back_look": "the back of her head with short black hair, steel shoulder plates, a brown leather back with belts and a long brown battle skirt",
+ "pronoun": "she",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    345,
+    301
+   ],
+   "hand_r": [
+    192,
+    364
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_raise": {
+   "head": [
+    258,
+    212
+   ],
+   "hand_l": [
+    350,
+    301
+   ],
+   "hand_r": [
+    269,
+    376
+   ],
+   "foot_l": [
+    279,
+    417
+   ],
+   "foot_r": [
+    228,
+    417
+   ]
+  },
+  "front_aim": {
+   "head": [
+    260,
+    213
+   ],
+   "hand_l": [
+    347,
+    284
+   ],
+   "hand_r": [
+    337,
+    331
+   ],
+   "foot_l": [
+    287,
+    424
+   ],
+   "foot_r": [
+    220,
+    407
+   ]
+  },
+  "front_shoot": {
+   "head": [
+    239,
+    207
+   ],
+   "hand_l": [
+    340,
+    276
+   ],
+   "hand_r": [
+    328,
+    317
+   ],
+   "foot_l": [
+    287,
+    424
+   ],
+   "foot_r": [
+    220,
+    407
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    374,
+    227
+   ],
+   "hand_r": [
+    189,
+    361
+   ],
+   "foot_l": [
+    291,
+    427
+   ],
+   "foot_r": [
+    220,
+    407
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    196,
+    264
+   ],
+   "hand_r": [
+    341,
+    337
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_raise": {
+   "head": [
+    257,
+    208
+   ],
+   "hand_l": [
+    212,
+    236
+   ],
+   "hand_r": [
+    331,
+    262
+   ],
+   "foot_l": [
+    241,
+    406
+   ],
+   "foot_r": [
+    267,
+    438
+   ]
+  },
+  "back_aim": {
+   "head": [
+    257,
+    206
+   ],
+   "hand_l": [
+    224,
+    208
+   ],
+   "hand_r": [
+    278,
+    200
+   ],
+   "foot_l": [
+    247,
+    396
+   ],
+   "foot_r": [
+    262,
+    446
+   ]
+  },
+  "back_shoot": {
+   "head": [
+    259,
+    224
+   ],
+   "hand_l": [
+    224,
+    209
+   ],
+   "hand_r": [
+    280,
+    193
+   ],
+   "foot_l": [
+    247,
+    396
+   ],
+   "foot_r": [
+    262,
+    446
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    180,
+    172
+   ],
+   "hand_r": [
+    380,
+    288
+   ],
+   "foot_l": [
+    249,
+    391
+   ],
+   "foot_r": [
+    262,
+    446
+   ]
+  }
+ }
+}
