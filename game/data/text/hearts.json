@@ -1,0 +1,1025 @@
+{
+ "about": "Heart scenes (GDD section 8). hearts.<heroine>.<heart number> is a list of beats; each beat is one click. who: '' = narration, 'you' = the player, a heroine id = she speaks in this beat (show her portrait). line is the full text, quotes included. titles has a short name per scene for the Gallery. favorite_moments marks beats from..to (inclusive) that play on their own as a favorite moment. A heart with no entry here isn't written yet.",
+ "hearts": {
+  "isolde": {
+   "1": [
+    {
+     "who": "",
+     "line": "You haven't been able to fall asleep, so you decide to go and look for something to eat. There's a light under the kitchen door. Inside, Isolde is standing at the big table with her sleeves pushed up and flour up to her elbows. She looks up, sees it's you, and goes straight back to her work as if you were expected."
+    },
+    {
+     "who": "isolde",
+     "line": "\"If you're here for the cheese, Cook hid it on the top shelf, behind the pickled onions. He thinks nobody knows.\""
+    },
+    {
+     "who": "you",
+     "line": "\"How do you know?\""
+    },
+    {
+     "who": "isolde",
+     "line": "\"I've been Knight-Commander for two years. I know where everything's hidden.\" She pushes the heel of her hand into the dough, folds it, turns it and does it again."
+    },
+    {
+     "who": "",
+     "line": "Push, fold, turn."
+    },
+    {
+     "who": "isolde",
+     "line": "\"Couldn't sleep either?\""
+    },
+    {
+     "who": "",
+     "line": "You shake your head."
+    },
+    {
+     "who": "isolde",
+     "line": "\"Last night was bad,\" she says, and lets out a huge sigh."
+    },
+    {
+     "who": "",
+     "line": "You don't really know what to say to that."
+    },
+    {
+     "who": "isolde",
+     "line": "\"Pull up a stool. If you're going to watch, at least sit down, you're making the place look untidy.\""
+    },
+    {
+     "who": "",
+     "line": "You sit, and for a while there's nothing but the sound of the dough and the crackle of the fire. She's good at this, better than she is at most things that aren't swords, though you're not sure that's fair to her."
+    },
+    {
+     "who": "you",
+     "line": "\"Who taught you?\""
+    },
+    {
+     "who": "isolde",
+     "line": "\"Captain Holt, my first commander,\" she says without looking up. \"Big man, hands like shovels. He used to bake every time we lost someone. He said you can't fix the dead, but you can make sure the living have breakfast.\""
+    },
+    {
+     "who": "",
+     "line": "She pushes into the dough a little harder than she needs to."
+    },
+    {
+     "who": "isolde",
+     "line": "\"I thought it was the stupidest thing I'd ever heard. I was eighteen.\""
+    },
+    {
+     "who": "you",
+     "line": "\"And now?\""
+    },
+    {
+     "who": "isolde",
+     "line": "\"Now it's three in the morning and I'm covered in flour,\" she says, with a small breath through her nose that's almost a laugh. \"So you tell me.\""
+    },
+    {
+     "who": "",
+     "line": "She cuts the dough into pieces and shapes them into round loaves, quick and neat and all the same size. Then she stops, looks at you, and slides one piece across the table."
+    },
+    {
+     "who": "isolde",
+     "line": "\"Go on.\""
+    },
+    {
+     "who": "you",
+     "line": "\"I don't know how.\""
+    },
+    {
+     "who": "isolde",
+     "line": "\"Nobody knows how the first time. Fold the edges under, turn it, and don't squeeze it like it owes you money.\""
+    },
+    {
+     "who": "",
+     "line": "You try your best, but it comes out crooked with a big crack down one side, and next to hers it looks like a rock someone dropped."
+    },
+    {
+     "who": "",
+     "line": "Isolde looks at it for a long moment."
+    },
+    {
+     "who": "isolde",
+     "line": "\"That,\" she says, \"is the worst loaf I've seen in my life. Even the new boys on the gate do better.\""
+    },
+    {
+     "who": "",
+     "line": "But she doesn't take it away. She puts it on the tray at the end of the row with the others and slides the whole tray into the oven."
+    },
+    {
+     "who": "",
+     "line": "While it bakes, she cleans the table and you help, and neither of you says much. Through the small window the sky slowly turns from black to dark blue, and somewhere above you a guard is changing shift."
+    },
+    {
+     "who": "",
+     "line": "When the bread comes out, she breaks your ugly loaf open first. It's hot and a bit flat, but it's fine inside. She tears off a piece and hands it to you, then takes one for herself."
+    },
+    {
+     "who": "isolde",
+     "line": "\"Holt was right,\" she says after a while, so quietly it's like she doesn't want the bread to hear. \"I hate that he was right.\""
+    },
+    {
+     "who": "",
+     "line": "She doesn't say anything else, and you don't push."
+    },
+    {
+     "who": "",
+     "line": "By the time the first soldiers come in for breakfast, the ugly loaf is already gone. She ate most of it."
+    }
+   ]
+  },
+  "maren": {
+   "1": [
+    {
+     "who": "",
+     "line": "Everybody in the castle knows about the hay barn by now. Last night, in the middle of the fight, one of Maren's fireballs went wide. Nobody got hurt, but the barn burned down to the stones, and the horses have nothing to eat for a week."
+    },
+    {
+     "who": "",
+     "line": "You find her in the library, of course, at her usual desk by the window. She has three books open and a fourth one on her head to keep the sun out of her eyes, and there's ink on her fingers, on her cheek and probably on the book too."
+    },
+    {
+     "who": "maren",
+     "line": "\"If you're here to tell me about the barn, I've heard,\" she says. \"From the stable master, twice, and from the cook, who doesn't even like horses.\" She turns a page hard enough to nearly rip it. \"I've written the report and I'm paying for the hay. Anything else, my lord, or can I go back to being the most useless person in Greywall?\""
+    },
+    {
+     "who": "you",
+     "line": "\"I wanted to learn a spell.\""
+    },
+    {
+     "who": "",
+     "line": "She takes the book off her head and looks at you properly for the first time."
+    },
+    {
+     "who": "maren",
+     "line": "\"You want to what?\""
+    },
+    {
+     "who": "you",
+     "line": "\"Something small. Lighting a candle, maybe.\""
+    },
+    {
+     "who": "maren",
+     "line": "\"Is this you trying to cheer me up? Because it's very obvious.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Is it working?\""
+    },
+    {
+     "who": "maren",
+     "line": "\"No.\" But she's already pulling a candle across the desk. \"Sit down and put your hands flat on the table. No, flat, you look like you're about to play the piano.\""
+    },
+    {
+     "who": "",
+     "line": "She shows you how: you breathe in, picture the flame and say the word. Nothing happens. You try again, and still nothing. On the fifth try the candle sort of sighs, and a thin line of smoke comes off the top."
+    },
+    {
+     "who": "maren",
+     "line": "\"That's amazing,\" Maren says, in a voice that means it isn't. \"You've found a way to make candles sad.\""
+    },
+    {
+     "who": "you",
+     "line": "\"What am I doing wrong?\""
+    },
+    {
+     "who": "maren",
+     "line": "\"You're scared of it,\" she says quickly, without thinking, the way she says most things. \"You're holding back because you think it'll go wrong, and fire knows. Fire always knows. If you push it half a...\""
+    },
+    {
+     "who": "",
+     "line": "She stops."
+    },
+    {
+     "who": "",
+     "line": "You don't say anything. Outside, somebody is shouting at somebody else about the hay."
+    },
+    {
+     "who": "maren",
+     "line": "\"Oh, shut up,\" she says, even though you haven't said a word, and puts her face in her hands. \"I hate it when I give good advice. It's so annoying.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Last night...\""
+    },
+    {
+     "who": "maren",
+     "line": "\"Last night I saw Sera on the left, and I thought, if this goes too far, I'll hit her. So I held back, and it went somewhere else instead.\" She looks up. Her eyes are a bit red, but she's almost laughing at herself. \"Four years at the Order, top of my class, and Master Penn used to say I was the best student he'd ever had. And I set fire to a barn because I was worried about doing it wrong.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Nobody got hurt.\""
+    },
+    {
+     "who": "maren",
+     "line": "\"The horses are very upset.\""
+    },
+    {
+     "who": "you",
+     "line": "\"The horses will live.\""
+    },
+    {
+     "who": "",
+     "line": "She looks at you for a while. Then she pulls the candle back across the desk, closer to herself this time, and puts her hands flat on the table."
+    },
+    {
+     "who": "maren",
+     "line": "\"Watch properly this time,\" she says. \"Not like you're waiting for me to cry.\""
+    },
+    {
+     "who": "",
+     "line": "She doesn't hold back, and the candle lights at once with a clean, tall flame, steady as anything."
+    },
+    {
+     "who": "",
+     "line": "Maren stares at it."
+    },
+    {
+     "who": "maren",
+     "line": "\"Well,\" she says quietly. \"That's irritating.\""
+    },
+    {
+     "who": "",
+     "line": "She leaves it burning. When you get up to go, she's already back in her books, but she's moved the candle to the middle of the desk, where she can see it."
+    }
+   ]
+  },
+  "greta": {
+   "1": [
+    {
+     "who": "",
+     "line": "The Rook Company keeps its money in the old guard room by the stables. When you walk in, Greta is sitting at a table covered in coins, with a pen behind her ear and her boots up on a chair. She's stacked the coins into little towers, and most of them aren't very tall."
+    },
+    {
+     "who": "greta",
+     "line": "\"Don't touch anything,\" she says without looking up. \"I know exactly how many there are, and if one goes missing I'll know it was you and take it out of your pay.\""
+    },
+    {
+     "who": "you",
+     "line": "\"I don't get paid.\""
+    },
+    {
+     "who": "greta",
+     "line": "\"Then I'll start paying you, just so I can take it out.\" She writes a number in a thick book, crosses it out and writes another one. \"What do you want, my lord? I'm busy being poor.\""
+    },
+    {
+     "who": "",
+     "line": "You tell her the crown's gold came in this morning, so her company should have plenty."
+    },
+    {
+     "who": "greta",
+     "line": "\"Should,\" she says. \"Yes, lovely word, should.\""
+    },
+    {
+     "who": "",
+     "line": "You look at the book. You're not great with numbers, but even you can see that the line at the bottom is a lot smaller than the line at the top."
+    },
+    {
+     "who": "you",
+     "line": "\"Where did it go?\""
+    },
+    {
+     "who": "greta",
+     "line": "\"Drink, cards, fancy hats.\" She flicks a coin at you, and you catch it. \"Put that back on the third tower.\""
+    },
+    {
+     "who": "",
+     "line": "As you put it back, you see a name written next to a big number in the book: Halla, for Joss. Below that it says Halla, for Joss, again, and again below that, every month, going back a long way."
+    },
+    {
+     "who": "",
+     "line": "Greta sees you looking. She closes the book, not fast, because she's too smart for that, but calmly, like she was done with it anyway."
+    },
+    {
+     "who": "greta",
+     "line": "\"Joss was one of mine,\" she says. \"He took an arrow at Redford two winters ago. Halla's his wife, and she's got three kids and a farm with a roof that leaks.\" She shrugs. \"So I fix the roof. It's not a story, so don't make it one.\""
+    },
+    {
+     "who": "you",
+     "line": "\"The crew doesn't know?\""
+    },
+    {
+     "who": "greta",
+     "line": "\"The crew thinks I'm the meanest woman in Aldmere, and I'd like to keep it that way. Do you know how hard it is to get forty sellswords out of bed? Fear and breakfast, that's how.\" She points the pen at you. \"If you tell them, I'll say you're lying, and they'll believe me. I'm very convincing.\""
+    },
+    {
+     "who": "",
+     "line": "You reach for your purse, but she sees that coming too."
+    },
+    {
+     "who": "greta",
+     "line": "\"No.\""
+    },
+    {
+     "who": "you",
+     "line": "\"I haven't said anything.\""
+    },
+    {
+     "who": "greta",
+     "line": "\"You were going to give me gold and look all kind about it, and then I'd owe you.\" She leans back in her chair. \"I don't take charity. I take contracts.\""
+    },
+    {
+     "who": "",
+     "line": "You think about that for a moment. Then you take the pen from behind her ear, open the book again, and write on a new line: Loan from the lord. To be paid back in drinks. No hurry."
+    },
+    {
+     "who": "",
+     "line": "Greta reads it, and then she reads it again."
+    },
+    {
+     "who": "greta",
+     "line": "\"That's the worst contract I've ever seen,\" she says."
+    },
+    {
+     "who": "you",
+     "line": "\"Is that a no?\""
+    },
+    {
+     "who": "greta",
+     "line": "\"I didn't say that.\" She takes the pen back, changes No hurry to Some hurry, and draws a line under it. \"There, now it's a proper contract. Interest is one drink a week, starting tonight.\""
+    },
+    {
+     "who": "",
+     "line": "You put the gold on the table. She counts it twice, very carefully, and adds it to the smallest tower, which isn't the smallest anymore."
+    },
+    {
+     "who": "",
+     "line": "As you leave, she calls after you."
+    },
+    {
+     "who": "greta",
+     "line": "\"Oh, and the first drink is on you as well. That's in the small print.\""
+    },
+    {
+     "who": "you",
+     "line": "\"There's no small print.\""
+    },
+    {
+     "who": "greta",
+     "line": "\"There is now.\""
+    }
+   ]
+  },
+  "elodie": {
+   "1": [
+    {
+     "who": "",
+     "line": "It's well past midnight when you walk past the infirmary and see the lamp still burning. Inside, every bed is empty except one, where a young guard is asleep with a fresh bandage on his arm. Elodie is sitting at her little table by the door, writing in a book, and she doesn't look up."
+    },
+    {
+     "who": "elodie",
+     "line": "\"Sit on the end bed and take your shirt off, please.\""
+    },
+    {
+     "who": "you",
+     "line": "\"I'm not hurt.\""
+    },
+    {
+     "who": "elodie",
+     "line": "\"You were on the wall when the ladders came up, and you've been holding your left shoulder like it's made of glass since you walked in.\" She finishes her line, puts the pen down neatly next to the book, and only then looks at you. \"Shirt.\""
+    },
+    {
+     "who": "",
+     "line": "You sit. She has cold hands and a very calm face, and she presses on your shoulder in three places until you make a noise you're not proud of."
+    },
+    {
+     "who": "elodie",
+     "line": "\"There it is. Nothing's broken, it's only a bad bruise.\" She's already reaching for a jar on the shelf behind her without looking, the way you'd reach for your own cup. \"This will smell like a wet dog, and you'll thank me in the morning.\""
+    },
+    {
+     "who": "",
+     "line": "It does smell like a wet dog. She rubs it in with slow, firm circles, and the ache starts to melt a little."
+    },
+    {
+     "who": "you",
+     "line": "\"When did you last eat?\""
+    },
+    {
+     "who": "",
+     "line": "Her hands stop for half a second, then keep going."
+    },
+    {
+     "who": "elodie",
+     "line": "\"I had something.\""
+    },
+    {
+     "who": "you",
+     "line": "\"What did you have?\""
+    },
+    {
+     "who": "elodie",
+     "line": "\"Tea.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Tea isn't food.\""
+    },
+    {
+     "who": "elodie",
+     "line": "\"It is if you put enough honey in it,\" she says, and you can hear that she knows exactly how bad that answer is."
+    },
+    {
+     "who": "",
+     "line": "When she's done, you put your shirt back on, go to the cupboard where she keeps the clean cloths, and find the bread and cheese the cook leaves for her every night. It's still there, wrapped up, not touched. You put it on her table, right on top of her book."
+    },
+    {
+     "who": "elodie",
+     "line": "\"That's my book.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Now it's your plate.\""
+    },
+    {
+     "who": "",
+     "line": "She looks at the bread, then at you, with the face of someone who's told a hundred soldiers to eat and has never once been told herself."
+    },
+    {
+     "who": "elodie",
+     "line": "\"You're very bossy for a patient.\""
+    },
+    {
+     "who": "you",
+     "line": "\"I learned from the best.\""
+    },
+    {
+     "who": "",
+     "line": "That gets something close to a smile. She tears off a piece of bread, and once she starts, she eats all of it, quickly and without any manners at all, like her body only just remembered it was hungry."
+    },
+    {
+     "who": "elodie",
+     "line": "\"My father was a village healer,\" she says when it's gone. \"He used to say a healer who doesn't sleep starts making mistakes, and a healer who makes mistakes starts counting them.\" She runs her thumb along the edge of the book. \"This is where I write down everyone who comes in. Name, what was wrong, what I did. If they walked out, I put a little line next to it.\""
+    },
+    {
+     "who": "you",
+     "line": "\"And if they didn't?\""
+    },
+    {
+     "who": "elodie",
+     "line": "\"Then I don't put a line.\" She closes the book. \"There are more lines than not. I keep telling myself that.\""
+    },
+    {
+     "who": "",
+     "line": "You don't try to say anything clever. You just sit with her for a while, listening to the young guard snore, until her eyes start to close on their own."
+    },
+    {
+     "who": "elodie",
+     "line": "\"Go to bed,\" she says, without opening them. \"Doctor's orders.\""
+    },
+    {
+     "who": "you",
+     "line": "\"You first.\""
+    },
+    {
+     "who": "",
+     "line": "She opens one eye, looks at you for a long moment, and then, to your surprise, she puts out the lamp."
+    }
+   ]
+  },
+  "sera": {
+   "1": [
+    {
+     "who": "",
+     "line": "The training yard is empty at dawn, except for Sera. She's been out here since before the sun came up, and you can tell, because there's a deep line worn into the sand where she keeps stepping in on the same foot and making the same cut at a straw dummy that has lost most of its straw."
+    },
+    {
+     "who": "",
+     "line": "Step, turn, cut."
+    },
+    {
+     "who": "",
+     "line": "She does it again, and then again, and every time she makes a small angry noise, as if the dummy has said something rude about her."
+    },
+    {
+     "who": "sera",
+     "line": "\"If you've come to watch, you're late,\" she says, without stopping. \"The good part was an hour ago.\""
+    },
+    {
+     "who": "you",
+     "line": "\"What are you practicing?\""
+    },
+    {
+     "who": "sera",
+     "line": "\"Nothing. I'm warming up.\""
+    },
+    {
+     "who": "",
+     "line": "You look at the dummy. Its head is on the ground."
+    },
+    {
+     "who": "sera",
+     "line": "\"It was a very long warm-up,\" she says."
+    },
+    {
+     "who": "",
+     "line": "You wait. Sera is a lot of things, but she's never been good at keeping quiet, and after the third cut she gives up and turns around with the sword on her shoulder."
+    },
+    {
+     "who": "sera",
+     "line": "\"Last night, fight four, there was a raider with an axe. I went in on the left like this,\" she shows you, quick and sharp, \"and he stepped back, and I missed. In front of everyone. Then Isolde had to come and finish him, and she gave me that look. You know the look.\""
+    },
+    {
+     "who": "",
+     "line": "You know the look."
+    },
+    {
+     "who": "sera",
+     "line": "\"So I'm fixing it.\""
+    },
+    {
+     "who": "you",
+     "line": "\"By doing it a thousand times?\""
+    },
+    {
+     "who": "sera",
+     "line": "\"It's only been about four hundred.\" She points the sword at you, then at the rack of wooden practice swords by the wall. \"Since you're here, you can be the raider. Pick one.\""
+    },
+    {
+     "who": "",
+     "line": "You pick one. It's heavier than it looks, and you hold it the way you think people hold swords, which makes Sera close her eyes like you've hurt her personally."
+    },
+    {
+     "who": "sera",
+     "line": "\"Both hands, and feet apart. No, wider than that. You look like you're waiting for a cart.\""
+    },
+    {
+     "who": "",
+     "line": "She comes at you on the left, exactly the same cut, and you step back the only way you know how, which is badly. You trip over your own heel, your sword swings up on its own, and somehow, by pure accident, it knocks hers wide."
+    },
+    {
+     "who": "",
+     "line": "For a second, neither of you moves."
+    },
+    {
+     "who": "",
+     "line": "Then Sera starts to laugh. It isn't her loud, show-off laugh from the tavern. It's a surprised, helpless one, and she has to lean on her sword to stay up."
+    },
+    {
+     "who": "sera",
+     "line": "\"That's it,\" she says when she can breathe again. \"That's what he did. He wasn't clever, he was just bad at standing up.\" She wipes her eyes. \"I've been practicing against a good fighter all morning, and the problem was a clumsy one.\""
+    },
+    {
+     "who": "you",
+     "line": "\"I'm going to choose to take that as a thank you.\""
+    },
+    {
+     "who": "sera",
+     "line": "\"Take it however you like, it's the only one you're getting.\""
+    },
+    {
+     "who": "",
+     "line": "But she doesn't send you away. She shows you how to stand, properly this time, moving your feet with the toe of her boot and your hands with hers. She's a better teacher than you expected, patient in a way she'd hate to hear about."
+    },
+    {
+     "who": "sera",
+     "line": "\"Don't tell anyone I can be nice,\" she says, when the bell for breakfast goes. \"I have a name to protect.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Which name?\""
+    },
+    {
+     "who": "sera",
+     "line": "\"The best sword in Greywall.\" She picks the dummy's head up off the ground and puts it back on, a bit crooked. \"Second best this morning. Don't get used to it.\""
+    }
+   ]
+  },
+  "wren": {
+   "1": [
+    {
+     "who": "",
+     "line": "It's raining, the kind of soft rain that doesn't really fall so much as hang in the air, and the only light at the main gate comes from the little room built into the wall beside it. You knock, because it feels like the kind of door you knock on."
+    },
+    {
+     "who": "",
+     "line": "Nobody answers. Then, very quietly, the door opens a hand's width, and Wren looks out at you."
+    },
+    {
+     "who": "wren",
+     "line": "\"Oh,\" she says. \"It's you. Sorry, I thought you were the bread cart.\" She opens the door a bit wider. \"You can come in. If you want. It's small.\""
+    },
+    {
+     "who": "",
+     "line": "It is small. There's a stool, a bench, a fire about the size of a dinner plate, and a big book open on a shelf under the window, where she can see the road. She gives you the stool and sits on the bench herself, with her knees pulled up."
+    },
+    {
+     "who": "you",
+     "line": "\"What's the book?\""
+    },
+    {
+     "who": "wren",
+     "line": "\"It's the gate book.\" She says it like you should know, then goes a bit red. \"Everyone who comes in or goes out. The warden before me started it. I just kept going.\""
+    },
+    {
+     "who": "",
+     "line": "You look closer. It's written in very small, very neat writing, and it isn't only names."
+    },
+    {
+     "who": "",
+     "line": "Tom Baker, flour, three sacks. Grumpy, but said thank you."
+    },
+    {
+     "who": "",
+     "line": "Two soldiers from Millbrook, both very tall. One had a cold."
+    },
+    {
+     "who": "",
+     "line": "A grey cat. Came in alone. Didn't say where it was going."
+    },
+    {
+     "who": "you",
+     "line": "\"You wrote down the cat.\""
+    },
+    {
+     "who": "wren",
+     "line": "\"It came through the gate,\" she says, as if that settles it. Then, after a moment: \"It's still here. It sleeps in the stables now. I think it's happy, so that's good. It's good to know where everyone ends up.\""
+    },
+    {
+     "who": "",
+     "line": "You turn back a few pages, and there's your own day of arrival. Under all the soldiers and carts, in the same small writing:"
+    },
+    {
+     "who": "",
+     "line": "The new lord. Came in at dusk, looked lost. Said thank you to the guards, which nobody does."
+    },
+    {
+     "who": "",
+     "line": "You look up. Wren is staring very hard at the fire."
+    },
+    {
+     "who": "wren",
+     "line": "\"I didn't mean anything by lost,\" she says quickly. \"Everyone looks lost when they first come in. The gate's very big.\""
+    },
+    {
+     "who": "you",
+     "line": "\"I was lost.\""
+    },
+    {
+     "who": "wren",
+     "line": "\"Oh.\" She thinks about that. \"Are you still?\""
+    },
+    {
+     "who": "",
+     "line": "You think about it too, honestly, while the rain hangs outside and her tiny fire pops."
+    },
+    {
+     "who": "you",
+     "line": "\"A bit less.\""
+    },
+    {
+     "who": "",
+     "line": "Wren nods slowly, like that's a good answer, maybe the best one she's heard in a while. Then she reaches past you, takes the pen from its little pot, and holds it out."
+    },
+    {
+     "who": "wren",
+     "line": "\"You can write tonight's line, if you want. Nobody's come in yet, so it can be about anything.\""
+    },
+    {
+     "who": "you",
+     "line": "\"What do I write?\""
+    },
+    {
+     "who": "wren",
+     "line": "\"Whatever's true,\" she says. \"That's the only rule.\""
+    },
+    {
+     "who": "",
+     "line": "You think for a while, and then you write, in much worse writing than hers: Rain. Wren at the gate. It was warm in here."
+    },
+    {
+     "who": "",
+     "line": "She reads it upside down and doesn't say anything at all, but when you leave, she's still looking at the page, and she hasn't closed the book."
+    }
+   ]
+  },
+  "kes": {
+   "1": [
+    {
+     "who": "",
+     "line": "You're halfway up the north tower stairs when someone drops down onto the step in front of you from the window above, light as a cat, and you nearly fall all the way back down."
+    },
+    {
+     "who": "kes",
+     "line": "\"Oh good, it's you,\" Kes says, as if this is a normal way to say hello. \"I was going to come and find you. Come on, quick, before it's gone.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Before what's gone?\""
+    },
+    {
+     "who": "",
+     "line": "But she's already climbing back out of the window, and after a moment of thinking this is a very bad idea, you follow her onto the roof."
+    },
+    {
+     "who": "",
+     "line": "It's cold up here and the slates are wet, but the view is enormous. The whole forest is spread out below you, dark green and silver, with mist sitting in the low parts like milk in a bowl. Far off, past Malgrave's camp, the sky is just starting to go pink."
+    },
+    {
+     "who": "kes",
+     "line": "\"There,\" she says, and points. \"Wait. Wait for it.\""
+    },
+    {
+     "who": "",
+     "line": "A long line of birds lifts out of the trees all at once, turns in the air like a single thing, and drops back down somewhere further off."
+    },
+    {
+     "who": "kes",
+     "line": "\"Starlings,\" she says, very pleased with herself, as if she made them. \"They do that every morning, and nobody in this whole castle ever looks.\""
+    },
+    {
+     "who": "",
+     "line": "She sits down on the wet slates without a care, and you sit next to her, more carefully. For a while she names things for you: that's an oak, that's the river you can't see but can hear, that's where the deer go when it rains, that dark patch is where Malgrave's scouts think nobody can see them, which is funny, because she can."
+    },
+    {
+     "who": "you",
+     "line": "\"You really hate being inside, don't you?\""
+    },
+    {
+     "who": "kes",
+     "line": "\"I don't hate it.\" She pulls her knees up and puts her chin on them. \"It's just, walls make everything smaller. You go to bed and wake up and it's the same room, and the same stones, and you start to forget there's anything else.\" She looks at you. \"What about you? Where you're from, are there walls?\""
+    },
+    {
+     "who": "you",
+     "line": "\"Lots. And very few starlings.\""
+    },
+    {
+     "who": "kes",
+     "line": "\"That's terrible.\""
+    },
+    {
+     "who": "you",
+     "line": "\"I didn't really notice, until now.\""
+    },
+    {
+     "who": "",
+     "line": "Kes is quiet for a moment, which isn't like her."
+    },
+    {
+     "who": "kes",
+     "line": "\"Do you miss it?\""
+    },
+    {
+     "who": "",
+     "line": "You think about the answer longer than you mean to, and she watches you think, and that's an answer all by itself."
+    },
+    {
+     "who": "kes",
+     "line": "\"Right,\" she says, and digs in her jacket pocket, and pulls out a pine cone. A very ordinary pine cone, a bit squashed. She puts it in your hand and closes your fingers around it. \"There. Now you've got something from outside. For when the walls get small.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Where did you get this?\""
+    },
+    {
+     "who": "kes",
+     "line": "\"From outside,\" she says, as if you're being slow. \"I keep a few. Don't tell Isolde I go over the wall, she'll make it a whole thing.\""
+    },
+    {
+     "who": "",
+     "line": "The sun comes up properly then, and the forest turns gold all at once. Kes leans back on her hands and closes her eyes in the light like a cat, and you sit there holding a squashed pine cone, feeling, for the first time in a while, that the world goes on a long way past the walls."
+    }
+   ]
+  },
+  "astrid": {
+   "1": [
+    {
+     "who": "",
+     "line": "Everyone in Greywall knows that the east tower room is the coldest room in the castle, because the Duchess of Eastmarch keeps every window in it open, even at night, even now that autumn's turning into winter. The servants draw straws for who has to take her tea up."
+    },
+    {
+     "who": "",
+     "line": "Tonight you take it up yourself."
+    },
+    {
+     "who": "",
+     "line": "You knock, and her voice says \"Come,\" in the same tone she'd use to tell a whole army to march, and you go in. It's so cold your breath comes out white. Astrid is standing at the north window in a dark dress with a fur over her shoulders, looking out at nothing at all."
+    },
+    {
+     "who": "astrid",
+     "line": "\"You're not the maid.\""
+    },
+    {
+     "who": "you",
+     "line": "\"The maid drew the short straw. I took pity on her.\""
+    },
+    {
+     "who": "astrid",
+     "line": "\"Then you'll take pity on me and put the tea down before it freezes.\" She doesn't turn around, but there's something in her voice that might, one day, become amused."
+    },
+    {
+     "who": "",
+     "line": "You put the tray on the table. Then, because it's cold enough to hurt your teeth, you reach for the nearest window."
+    },
+    {
+     "who": "astrid",
+     "line": "\"Leave it.\""
+    },
+    {
+     "who": "",
+     "line": "It isn't loud. It doesn't need to be. Your hand stops on its own."
+    },
+    {
+     "who": "astrid",
+     "line": "\"Please,\" she adds, a moment later, and that word sounds much less used than the first one."
+    },
+    {
+     "who": "",
+     "line": "You leave it. She comes away from the window at last, pours two cups of tea without asking if you want one, and hands you the second."
+    },
+    {
+     "who": "astrid",
+     "line": "\"In Eastmarch the winter comes in the ninth month and leaves in the fourth,\" she says, looking at the steam. \"The snow comes up to the windows. My father used to say that a warm room makes a lazy mind, so every room in our house was cold, and every one of us was very, very awake.\" She almost smiles. \"I've been here three months, and I can't sleep where it's warm. It feels like I'm forgetting something.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Forgetting what?\""
+    },
+    {
+     "who": "astrid",
+     "line": "\"Who I am. Where I'm from. That there are four hundred people in Eastmarch who sent their sons and daughters here because I said I would bring them home again.\" She drinks her tea. \"Warm rooms make it easy to forget promises. So I keep the windows open.\""
+    },
+    {
+     "who": "",
+     "line": "You don't know what to say to that, so you don't say anything. You sit down in the cold chair across from her and drink your tea, and you stay, even though your hands have gone numb and you can't really feel your nose anymore."
+    },
+    {
+     "who": "",
+     "line": "After a while she looks at you over her cup, properly, the way she'd look at a map."
+    },
+    {
+     "who": "astrid",
+     "line": "\"You're shaking.\""
+    },
+    {
+     "who": "you",
+     "line": "\"I'm fine.\""
+    },
+    {
+     "who": "astrid",
+     "line": "\"You're a very bad liar, for a lord.\" She stands up, takes the fur from her own shoulders, and puts it around yours. It's heavy and warm and smells like snow and something sweet, like a flower you don't know the name of. \"There. Now you're a lord in a fur. Much more believable.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Thank you, Your Grace.\""
+    },
+    {
+     "who": "",
+     "line": "She stops at the window, her back to you again."
+    },
+    {
+     "who": "astrid",
+     "line": "\"Astrid,\" she says. \"In this room, you may call me Astrid.\""
+    },
+    {
+     "who": "you",
+     "line": "\"Only in this room?\""
+    },
+    {
+     "who": "astrid",
+     "line": "\"It's a very cold room,\" she says. \"Few people come in. I think the name will be safe here.\""
+    },
+    {
+     "who": "",
+     "line": "When you finally go back down the stairs, your fingers have only just started to work again, and you realize, halfway down, that you're still wearing her fur. You think about going back. You decide she knew exactly what she was doing."
+    }
+   ]
+  }
+ },
+ "titles": {
+  "isolde": {
+   "1": "Bread at three in the morning"
+  },
+  "maren": {
+   "1": "The spell that went wrong"
+  },
+  "greta": {
+   "1": "The numbers that don't add up"
+  },
+  "elodie": {
+   "1": "The doctor's orders"
+  },
+  "sera": {
+   "1": "The same cut, a hundred times"
+  },
+  "wren": {
+   "1": "The gate book"
+  },
+  "kes": {
+   "1": "Something from outside"
+  },
+  "astrid": {
+   "1": "The cold room"
+  }
+ },
+ "favorite_moments": {
+  "isolde": {
+   "1": [
+    {
+     "title": "The worst loaf",
+     "from": 21,
+     "to": 24
+    },
+    {
+     "title": "Holt was right",
+     "from": 27,
+     "to": 29
+    }
+   ]
+  },
+  "maren": {
+   "1": [
+    {
+     "title": "Sad candles",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "title": "A clean flame",
+     "from": 23,
+     "to": 27
+    }
+   ]
+  },
+  "greta": {
+   "1": [
+    {
+     "title": "Joss",
+     "from": 11,
+     "to": 13
+    },
+    {
+     "title": "The worst contract",
+     "from": 20,
+     "to": 22
+    }
+   ]
+  },
+  "elodie": {
+   "1": [
+    {
+     "title": "Bread and honey",
+     "from": 7,
+     "to": 13
+    },
+    {
+     "title": "Every name",
+     "from": 21,
+     "to": 23
+    }
+   ]
+  },
+  "sera": {
+   "1": [
+    {
+     "title": "Be the raider",
+     "from": 14,
+     "to": 18
+    },
+    {
+     "title": "Nobody else tells me",
+     "from": 22,
+     "to": 25
+    }
+   ]
+  },
+  "wren": {
+   "1": [
+    {
+     "title": "The cat",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "title": "Your line",
+     "from": 21,
+     "to": 25
+    }
+   ]
+  },
+  "kes": {
+   "1": [
+    {
+     "title": "Starlings",
+     "from": 8,
+     "to": 8
+    },
+    {
+     "title": "A pine cone",
+     "from": 17,
+     "to": 19
+    }
+   ]
+  },
+  "astrid": {
+   "1": [
+    {
+     "title": "Leave it open",
+     "from": 7,
+     "to": 9
+    },
+    {
+     "title": "Astrid",
+     "from": 19,
+     "to": 23
+    }
+   ]
+  }
+ }
+}

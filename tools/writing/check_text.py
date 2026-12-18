@@ -18,7 +18,7 @@ BANNED = ["i noticed", "slow and unhurried", "thee", "thou", "hath", "let us beg
           "proceed", "synergy", "garrison"]
 # Words above B2 that have slipped into game text before. Add to this list when a review finds one.
 HARD_WORDS = ["lopsided", "muffled", "bookkeeping", "insufferable", "reckless", "crumble", "scramble",
-              "scrambling", "sturdiest", "sturdy", "beleaguered", "henceforth", "perchance"]
+              "scrambling", "sturdiest", "sturdy", "fletching", "restringing", "sprig", "kneading", "battered", "beleaguered", "henceforth", "perchance"]
 NO_PRONOUNS = re.compile(r"\b(he|she|him|her|his|hers|himself|herself)\b", re.I)
 
 errors = []
@@ -103,7 +103,105 @@ def check_evenings() -> int:
             if len(line) > EVENING_LINE_MAX_CHARS:
                 errors.append(f"{where}: line is {len(line)} characters (max {EVENING_LINE_MAX_CHARS})")
             check_style(where, line)
+    heroines = data.get("heroines", {})
+    if set(heroines) != set(HEROINES):
+        errors.append("short_evenings: heroines needs all 8 heroines")
+    for h, evs in heroines.items():
+        if len(evs) < 3:
+            errors.append(f"short_evenings/{h}: needs at least 3 evenings")
+        for e in evs:
+            where = f"short_evenings/{h}/{e['id']}"
+            ids.append(e["id"])
+            if not 2 <= len(e["lines"]) <= 3:
+                errors.append(f"{where}: {len(e['lines'])} lines (2-3)")
+            for line in e["lines"]:
+                if "{" in line:
+                    errors.append(f"{where}: heroine evenings use no placeholders")
+                if len(line) > EVENING_LINE_MAX_CHARS:
+                    errors.append(f"{where}: line is {len(line)} characters (max {EVENING_LINE_MAX_CHARS})")
+                check_style(where, line)
+    if len(set(ids)) != len(ids):
+        errors.append("short_evenings: an id is used twice")
     return len(ids)
+
+
+def load(name: str) -> dict:
+    return json.loads((TEXT / name).read_text(encoding="utf-8"))
+
+
+def check_beats(where: str, beats: list, allowed_who: set) -> None:
+    for i, b in enumerate(beats):
+        if b["who"] not in allowed_who:
+            errors.append(f"{where}[{i}]: who '{b['who']}' is not allowed here")
+        if not b["line"].strip():
+            errors.append(f"{where}[{i}]: empty line")
+        check_style(f"{where}[{i}]", b["line"])
+
+
+def check_story() -> int:
+    n = 0
+    who = set(HEROINES) | {"", "you"}
+    h = load("hearts.json")
+    for hid, hearts in h["hearts"].items():
+        if hid not in HEROINES:
+            errors.append(f"hearts: unknown heroine {hid}")
+        for num, beats in hearts.items():
+            if num not in ("1", "2", "3", "4", "5"):
+                errors.append(f"hearts/{hid}: heart {num} doesn't exist")
+            check_beats(f"hearts/{hid}/{num}", beats, who)
+            if not h["titles"].get(hid, {}).get(num):
+                errors.append(f"hearts/{hid}/{num}: no title")
+            favs = h["favorite_moments"].get(hid, {}).get(num, [])
+            if not 1 <= len(favs) <= 2:
+                errors.append(f"hearts/{hid}/{num}: needs 1 or 2 favorite moments")
+            for f in favs:
+                if not 0 <= f["from"] <= f["to"] < len(beats):
+                    errors.append(f"hearts/{hid}/{num}: favorite moment '{f['title']}' is out of range")
+            n += 1
+    for hid in HEROINES:
+        if "1" not in h["hearts"].get(hid, {}):
+            errors.append(f"hearts/{hid}: Heart 1 is missing")
+    a = load("arrival.json")
+    if not 3 <= len(a["beats"]) <= 5:
+        errors.append("arrival: 3 to 5 beats")
+    check_beats("arrival", a["beats"], who)
+    r = load("run_end_lines.json")["lines"]
+    for hid in HEROINES:
+        for k in ("won", "lost"):
+            if not r.get(hid, {}).get(k):
+                errors.append(f"run_end_lines/{hid}: no '{k}' line")
+            else:
+                check_style(f"run_end_lines/{hid}/{k}", r[hid][k])
+    b = load("boss_lines.json")["bosses"]
+    need = {"brannoc": {"intro", "half"}, "vex": {"intro", "half"},
+            "malgrave": {"intro", "half", "final_stand", "defeat", "victory"}}
+    for boss, keys in need.items():
+        if set(b.get(boss, {})) != keys:
+            errors.append(f"boss_lines/{boss}: keys should be {sorted(keys)}")
+        for k, txt in b.get(boss, {}).items():
+            check_style(f"boss_lines/{boss}/{k}", txt)
+    d = load("dawn_lines.json")["lines"]
+    for hid in HEROINES:
+        for k in ("breached", "heavy_loss", "clean", "plain"):
+            lines = d.get(hid, {}).get(k, [])
+            if not lines:
+                errors.append(f"dawn_lines/{hid}: no '{k}' lines")
+            for txt in lines:
+                check_style(f"dawn_lines/{hid}/{k}", txt)
+    c = load("unit_chats.json")["chats"]
+    others = {"nell", "lira", "tilly", "tobin", "hilde", "thalia", "dario", "magda", "agnes", "zara", "roland",
+              "celeste"}
+    if set(c) != others:
+        errors.append(f"unit_chats: units differ: {sorted(set(c) ^ others)}")
+    for u, steps in c.items():
+        if set(steps) != {"1", "2"}:
+            errors.append(f"unit_chats/{u}: needs steps 1 and 2")
+        for k, txt in steps.items():
+            words = len(txt.split())
+            if not 25 <= words <= 55:
+                errors.append(f"unit_chats/{u}/{k}: {words} words (about 40)")
+            check_style(f"unit_chats/{u}/{k}", txt)
+    return n
 
 
 def check_advisors() -> int:
@@ -123,7 +221,8 @@ def check_advisors() -> int:
 tips = check_tips()
 advisors = check_advisors()
 evenings = check_evenings()
+hearts = check_story()
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {tips} advisor tips, {advisors} advisor blurbs, {evenings} short evenings")
+print(f"OK: {tips} advisor tips, {advisors} advisor blurbs, {evenings} short evenings, {hearts} heart scenes, plus arrival, run end, boss, dawn and chat lines")

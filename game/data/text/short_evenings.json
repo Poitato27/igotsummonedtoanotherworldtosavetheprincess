@@ -1,5 +1,5 @@
 {
- "about": "Short evenings: what a Hang Out plays when there's no heart ready and no favorite moment picked (GDD section 8). One shared pool for every unit. How the game uses it: game/data/text/README.md.",
+ "about": "Short evenings: what a Hang Out plays when there's no heart ready and no favorite moment picked (GDD section 8). A heroine plays one of her own 4 (heroines.<id>). Every other unit plays one from the shared pool (evenings), where {name} is the unit's short name. How the game uses it: game/data/text/README.md.",
  "evenings": [
   {
    "id": "tavern",
@@ -86,5 +86,247 @@
     "You sit down, add another log, and talk until it burns low, about everything except tomorrow."
    ]
   }
- ]
+ ],
+ "heroines": {
+  "isolde": [
+   {
+    "id": "isolde_armor",
+    "lines": [
+     "Isolde is in the armory, cleaning her armor piece by piece, so you sit down and take the other glove.",
+     "She watches you work for a while, then quietly takes it back and shows you the right way, and you both pretend that was the plan."
+    ]
+   },
+   {
+    "id": "isolde_wall",
+    "lines": [
+     "You find Isolde on the wall, walking the same stretch she walks every evening, checking every stone like it might have moved since yesterday.",
+     "You walk it with her. She doesn't say much, but she slows down so you can keep up."
+    ]
+   },
+   {
+    "id": "isolde_cards",
+    "lines": [
+     "Isolde plays cards with the guards in the gatehouse, and she's very good, and very serious about it.",
+     "You lose four hands in a row. On the fifth, she lets you win, and when you call her on it, she denies it with a completely straight face."
+    ]
+   },
+   {
+    "id": "isolde_kitchen",
+    "lines": [
+     "It's late, and Isolde is back in the kitchen, making dough for the morning.",
+     "She doesn't ask you to help this time. She just moves over to make room at the table."
+    ]
+   }
+  ],
+  "maren": [
+   {
+    "id": "maren_library",
+    "lines": [
+     "Maren is in the library, buried in books, and she asks you to hold a candle closer so she can read a very small note in a very old book.",
+     "She reads the whole page out loud, gets angry at the writer twice, and seems to have a wonderful time."
+    ]
+   },
+   {
+    "id": "maren_stars",
+    "lines": [
+     "Maren drags you up to the roof of the Keep with a book of star charts.",
+     "She tells you the name of every star you point at, and you're almost sure she makes up at least three of them."
+    ]
+   },
+   {
+    "id": "maren_tea",
+    "lines": [
+     "You find Maren in the kitchens, trying to make tea with a fire spell, which isn't going well for the kettle.",
+     "In the end you make it the normal way, and she insists, with great dignity, that hers would have been better."
+    ]
+   },
+   {
+    "id": "maren_debate",
+    "lines": [
+     "Maren wants to argue about something she read, and you're the only one awake.",
+     "You disagree on purpose to see what happens, and an hour goes by before she notices."
+    ]
+   }
+  ],
+  "greta": [
+   {
+    "id": "greta_tavern",
+    "lines": [
+     "Greta buys the first round at the tavern, which is so rare that two of her crew stop talking to stare.",
+     "She tells you the story of the worst contract she ever signed, and by the end you're both laughing too hard to finish your drinks."
+    ]
+   },
+   {
+    "id": "greta_bow",
+    "lines": [
+     "Greta is putting a new string on her bow by the fire, and she makes you hold the other end.",
+     "You get it wrong twice, and she's oddly patient about it, as long as you don't tell anyone."
+    ]
+   },
+   {
+    "id": "greta_dice",
+    "lines": [
+     "You play dice with Greta in the guard room, and she counts every coin you lose to her very slowly, out loud.",
+     "Then, when she thinks you aren't looking, she slides half of it back into your purse."
+    ]
+   },
+   {
+    "id": "greta_roof",
+    "lines": [
+     "Greta takes you up on the stable roof, where she keeps a bottle hidden behind the chimney.",
+     "You share it and watch the stars, and she says this is the only place in the castle nobody comes to ask her for money."
+    ]
+   }
+  ],
+  "elodie": [
+   {
+    "id": "elodie_herbs",
+    "lines": [
+     "Elodie is in the small garden behind the infirmary, picking herbs before the frost gets them.",
+     "She tells you what each one does, and gives you a leaf of mint to chew, because she says you look like you need it."
+    ]
+   },
+   {
+    "id": "elodie_bandages",
+    "lines": [
+     "Elodie is rolling clean bandages for tomorrow, and she hands you a pile without asking.",
+     "Your rolls are terrible, and she redoes every one, but she keeps giving you more anyway."
+    ]
+   },
+   {
+    "id": "elodie_soup",
+    "lines": [
+     "Elodie makes you sit in the kitchen while she heats up a pot of soup, because she's decided you haven't eaten properly today.",
+     "She's right. She watches you eat all of it with the quiet face of someone who has won."
+    ]
+   },
+   {
+    "id": "elodie_walk",
+    "lines": [
+     "Elodie asks you to walk with her around the courtyard, slowly, just to stretch her legs after a long day.",
+     "Halfway around, she takes your arm, and doesn't explain why, and doesn't let go until you're back at the door."
+    ]
+   }
+  ],
+  "sera": [
+   {
+    "id": "sera_duel",
+    "lines": [
+     "Sera challenges you to a duel in the training yard, with wooden swords and her hand behind her back.",
+     "You still lose, but you make her use the hand once, and she talks about it for the rest of the night."
+    ]
+   },
+   {
+    "id": "sera_tavern",
+    "lines": [
+     "Sera arm-wrestles half the tavern, and wins, and then wants to arm-wrestle you.",
+     "You lose very fast. She orders you a drink anyway, as a prize for being brave."
+    ]
+   },
+   {
+    "id": "sera_fire",
+    "lines": [
+     "Sera shows off a fire trick in the courtyard, spinning a flame around her sword until the kitchen girls start clapping.",
+     "When they've gone, she admits that she burned her eyebrows off the first time she tried it, and makes you swear not to tell."
+    ]
+   },
+   {
+    "id": "sera_polish",
+    "lines": [
+     "Sera polishes her sword in the barracks, and tells you about every scratch on the blade.",
+     "Every story ends with her winning, and you're fairly sure about half of them are true."
+    ]
+   }
+  ],
+  "wren": [
+   {
+    "id": "wren_gate",
+    "lines": [
+     "You keep Wren company in her little room by the gate, with the tiny fire and the big book.",
+     "Nobody comes in all evening, and neither of you minds."
+    ]
+   },
+   {
+    "id": "wren_cat",
+    "lines": [
+     "Wren takes you to the stables to see the grey cat that came in through the gate.",
+     "It sits on her lap the whole time, and she speaks to it much more easily than she speaks to most people."
+    ]
+   },
+   {
+    "id": "wren_lamps",
+    "lines": [
+     "You help Wren light the lamps along the gate road as it gets dark.",
+     "She knows each one by a name she gave it, and she tells you the names quietly, as if they might hear."
+    ]
+   },
+   {
+    "id": "wren_arrows",
+    "lines": [
+     "Wren is making arrows by the gate fire, and she shows you how to set the feathers straight.",
+     "Yours come out crooked, but she puts them in her own quiver anyway, right at the front."
+    ]
+   }
+  ],
+  "kes": [
+   {
+    "id": "kes_roof",
+    "lines": [
+     "Kes takes you out onto the roof of the north tower, where you definitely aren't supposed to be.",
+     "She points out every owl in the forest by its call, and gets a little upset when you can't hear the difference."
+    ]
+   },
+   {
+    "id": "kes_climb",
+    "lines": [
+     "Kes bets you can't climb the old oak in the courtyard.",
+     "You can't, but you get further than she expected, and she spends the rest of the evening telling everyone you're half squirrel."
+    ]
+   },
+   {
+    "id": "kes_stories",
+    "lines": [
+     "Kes tells you ghost stories in the stables, with a lamp under her chin.",
+     "They're terrible stories, and she laughs at all of them before she gets to the end."
+    ]
+   },
+   {
+    "id": "kes_garden",
+    "lines": [
+     "Kes has planted something in a corner of the kitchen garden, and she makes you come and look.",
+     "It's very small, and she can't remember what it is, but she says it's the only green thing she's ever grown on purpose."
+    ]
+   }
+  ],
+  "astrid": [
+   {
+    "id": "astrid_chess",
+    "lines": [
+     "Astrid teaches you an Eastmarch board game that's like chess, but colder and much less fair.",
+     "You lose every game, but by the last one she's stopped explaining the rules in that tone, and started smiling when you make a good move."
+    ]
+   },
+   {
+    "id": "astrid_letters",
+    "lines": [
+     "Astrid is writing letters home, and asks you to warm the sealing wax for her.",
+     "She reads one line out loud, about you, and won't tell you if it was a kind one."
+    ]
+   },
+   {
+    "id": "astrid_walk",
+    "lines": [
+     "Astrid walks the frozen courtyard with you, under a sky full of stars.",
+     "She names the Eastmarch stars for you, which are the same as yours, but with older and sadder names."
+    ]
+   },
+   {
+    "id": "astrid_music",
+    "lines": [
+     "Astrid plays a slow tune on an old harp in the Great Hall, after everyone else has gone to bed.",
+     "She stops when she sees you, then, after a moment, starts again from the beginning."
+    ]
+   }
+  ]
+ }
 }

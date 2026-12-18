@@ -1,0 +1,125 @@
+{
+ "about": "One dawn line a day from a heroine on your board (GDD section 8). Pick the first key that matches last night: breached (castle health 37% or less), heavy_loss (the castle lost 10 or more health last night), clean (no fight lost), else plain. Pick a random line from the list. Keyed by heroine id.",
+ "lines": {
+  "isolde": {
+   "breached": [
+    "There's a hole in our wall wide enough for a cart. We fix what we can today and hold what we can't tonight."
+   ],
+   "clean": [
+    "Not one fight lost. Tell the cooks to put something extra in the porridge."
+   ],
+   "heavy_loss": [
+    "That was a hard night, and the wall paid for it. We learn from it, and we don't do it twice."
+   ],
+   "plain": [
+    "Morning. The wall held, the porridge is cold, and the enemy's still out there. A normal day, then.",
+    "I've walked the whole wall already. Nothing we can't fix before dark."
+   ]
+  },
+  "maren": {
+   "breached": [
+    "The wall has a hole in it, which I'm told is bad. I'd like it noted that it wasn't me this time."
+   ],
+   "clean": [
+    "Not a single fight lost. I'm going to write that down before something ruins it."
+   ],
+   "heavy_loss": [
+    "We lost a lot of wall last night. I've read about castles like this, and I didn't like the endings."
+   ],
+   "plain": [
+    "Good morning. I've had four hours of sleep and six cups of tea, so I'm basically fine.",
+    "The sun's up, the books are dry, and nobody's on fire. A good start."
+   ]
+  },
+  "greta": {
+   "breached": [
+    "Wall's broken. Repairs cost money, and losing the castle costs more. Simple sums."
+   ],
+   "clean": [
+    "Clean night. Nobody lost, nothing broken, everyone paid. That's my favorite kind."
+   ],
+   "heavy_loss": [
+    "We paid for last night in stone. I don't like paying that much for anything."
+   ],
+   "plain": [
+    "Morning. The crew's awake, the purse is light, and the day's not getting any longer.",
+    "Another dawn. Let's spend it on something useful."
+   ]
+  },
+  "elodie": {
+   "breached": [
+    "The castle's broken in places, and so are some of our people. Please be careful tonight."
+   ],
+   "clean": [
+    "Nobody came into the infirmary last night. I sat there with nothing to do, and it was lovely."
+   ],
+   "heavy_loss": [
+    "Last night was too much. I need fewer people coming through my door, so please don't do that again."
+   ],
+   "plain": [
+    "Good morning. Did you sleep? Don't answer, I can see you didn't.",
+    "Morning. Everyone's patched up and fed. Now it's your turn."
+   ]
+  },
+  "sera": {
+   "breached": [
+    "They've got a hole in our wall. That's embarrassing, and I don't do embarrassing. Let's fix it."
+   ],
+   "clean": [
+    "Not one fight lost. I'd like to say it was all me, and I'm going to."
+   ],
+   "heavy_loss": [
+    "Last night was ugly. I'm in a terrible mood, so tonight they're going to have a terrible time."
+   ],
+   "plain": [
+    "Morning! I've already beaten three straw dummies. Anyone else want a turn?",
+    "Another day, another chance to look good. Let's not waste it."
+   ]
+  },
+  "wren": {
+   "breached": [
+    "I walked the wall this morning. The broken part is big. Please be careful tonight."
+   ],
+   "clean": [
+    "We didn't lose a single fight last night. I wrote it in the gate book."
+   ],
+   "heavy_loss": [
+    "The wall took a lot last night. I'm sorry. I'll keep watching the gate."
+   ],
+   "plain": [
+    "Good morning. The gate's fine, I checked it twice.",
+    "It's quiet this morning. I like it when it's quiet."
+   ]
+  },
+  "kes": {
+   "breached": [
+    "There's a hole in the wall now. Funny, I always wanted a door out of here, but not like this."
+   ],
+   "clean": [
+    "Not one fight lost! The birds are singing and so am I. Don't worry, only a bit."
+   ],
+   "heavy_loss": [
+    "We got hurt last night. Malgrave's lot are laughing about it in the woods, I could hear them."
+   ],
+   "plain": [
+    "Morning! The forest smells like rain. Tonight's going to be a good one, I can feel it.",
+    "I've been up since before the sun. Did you know there's a fox living under the east bridge?"
+   ]
+  },
+  "astrid": {
+   "breached": [
+    "The wall is broken, and the enemy can see it. Show them it changes nothing."
+   ],
+   "clean": [
+    "Not one fight lost. Eastmarch would have rung its bells for a night like that."
+   ],
+   "heavy_loss": [
+    "We paid dearly last night. Remember the price, and make them pay it back."
+   ],
+   "plain": [
+    "Good morning. There's frost on the battlements. It almost feels like home.",
+    "Another dawn. In Eastmarch we'd say a dawn is a promise kept."
+   ]
+  }
+ }
+}
