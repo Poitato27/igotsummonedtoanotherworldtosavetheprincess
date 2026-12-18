@@ -51,7 +51,7 @@ func row_help(u: UnlockData) -> String:
 		return t
 	if profile.unlock_points < meta.price(u):
 		return "%s Need %d more points." % [t, meta.price(u) - profile.unlock_points]
-	return "%s Press A to buy." % t
+	return "%s Press %s to buy." % [t, KeyBindings.shown("A", "Enter", KeyBindings.pad_in_use)]
 
 
 ## The real text of a unit, relic or building when it exists, else the unlock's own line.
@@ -67,7 +67,7 @@ func text_of(u: UnlockData) -> String:
 func _show(at: int) -> void:
 	_menu.rows.clear()
 	_menu.title = "Roll of Arms · %d Unlock Points" % profile.unlock_points
-	_menu.footer = "▲ ▼ pick · A buy · B back"
+	_menu.footer = "▲ ▼ pick · {A} buy · {B} back"
 	for w: CastleWorkData in meta.castle_works:
 		_menu.add_button("Castle Works · " + work_label(w), _buy_work.bind(w), work_help(w))
 	# Row 2 relics, then row 3 perks.
@@ -98,7 +98,7 @@ func work_help(w: CastleWorkData) -> String:
 		return "Castle Works: %s." % w.text
 	if profile.unlock_points < price:
 		return "Castle Works: %s. Need %d more points." % [w.text, price - profile.unlock_points]
-	return "Castle Works: %s. Press A to buy." % w.text
+	return "Castle Works: %s. Press %s to buy." % [w.text, KeyBindings.shown("A", "Enter", KeyBindings.pad_in_use)]
 
 
 func _buy_work(w: CastleWorkData) -> void:

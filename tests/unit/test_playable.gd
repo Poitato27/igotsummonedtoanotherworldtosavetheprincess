@@ -113,7 +113,7 @@ func test_tutorial_text_names_the_buttons() -> void:
 	var t := Tutorial.new()
 	t.index = 7
 	assert_string_contains(t.text(true), "R2")
-	assert_string_contains(t.text(false), "C")
+	assert_string_contains(t.text(false), "Space")
 
 
 # ---------------------------------------------------------------- 3D board

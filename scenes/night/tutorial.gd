@@ -94,9 +94,9 @@ func text(pad: bool) -> String:
 	if s == null:
 		return ""
 	var t: String = s.text
-	var names: Dictionary[String, String] = {"{A}": KeyBindings.shown("A", "Space", pad) + ("" if pad else " / click"),
-		"{READY}": KeyBindings.shown("R2", "C", pad), "{LEVEL}": KeyBindings.shown("L2", "Z", pad),
-		"{REROLL}": KeyBindings.shown("X", "R", pad), "{SELL}": KeyBindings.shown("Y", "F", pad), "{LOCK}": KeyBindings.shown("Y", "F", pad)}
+	var names: Dictionary[String, String] = {"{A}": KeyBindings.shown("A", "Enter", pad) + ("" if pad else " / click"),
+		"{READY}": KeyBindings.shown("R2", "Space", pad), "{LEVEL}": KeyBindings.shown("L2", "F", pad),
+		"{REROLL}": KeyBindings.shown("X", "R", pad), "{SELL}": KeyBindings.shown("Ysell", "S", pad), "{LOCK}": KeyBindings.shown("Y", "E", pad)}
 	for k: String in names:
 		t = t.replace(k, "[b]%s[/b]" % names[k])
 	return t

@@ -49,7 +49,7 @@ func test_a_used_button_swaps_so_nothing_is_left_unbound() -> void:
 	var clash: StringName = KeyBindings.bind(InputActions.CONFIRM, KeyBindings.bindable(_key(KEY_R), KeyBindings.Device.KEYS))
 	assert_eq(clash, InputActions.REROLL, "R was Reroll")
 	assert_true(InputMap.action_has_event(InputActions.CONFIRM, _key(KEY_R)))
-	assert_true(InputMap.action_has_event(InputActions.REROLL, _key(KEY_SPACE)), "Reroll took Confirm's old key")
+	assert_true(InputMap.action_has_event(InputActions.REROLL, _key(KEY_ENTER)), "Reroll took Confirm's old key")
 	# Controller too: put Reroll on A, Confirm gets X.
 	clash = KeyBindings.bind(InputActions.REROLL, KeyBindings.bindable(_pad(JOY_BUTTON_A), KeyBindings.Device.PAD))
 	assert_eq(clash, InputActions.CONFIRM)
@@ -63,8 +63,8 @@ func test_reset_to_default() -> void:
 	KeyBindings.bind(InputActions.CONFIRM, KeyBindings.bindable(_key(KEY_R), KeyBindings.Device.KEYS))
 	KeyBindings.reset_defaults()
 	assert_true(KeyBindings.changed().is_empty())
-	assert_true(InputMap.action_has_event(InputActions.CONFIRM, _key(KEY_SPACE)))
-	assert_true(InputMap.action_has_event(InputActions.CURSOR_LEFT, _key(KEY_A)), "WASD is back")
+	assert_true(InputMap.action_has_event(InputActions.CONFIRM, _key(KEY_ENTER)))
+	assert_true(InputMap.action_has_event(InputActions.CURSOR_LEFT, _key(KEY_LEFT)), "the arrows are back")
 
 
 func test_what_can_be_bound() -> void:
@@ -95,7 +95,7 @@ func test_codes_round_trip_and_saved_map_comes_back() -> void:
 	KeyBindings.reset_defaults()
 	KeyBindings.apply(saved)
 	assert_true(InputMap.action_has_event(InputActions.CONFIRM, _key(KEY_R)))
-	assert_true(InputMap.action_has_event(InputActions.REROLL, _key(KEY_SPACE)))
+	assert_true(InputMap.action_has_event(InputActions.REROLL, _key(KEY_ENTER)))
 	assert_eq(KeyBindings.label(KeyBindings.primary(InputActions.ZONE_PREV, KeyBindings.Device.PAD)), "L2")
 	KeyBindings.apply({"nonsense": "key:1", "confirm.keys": "bad"})
 	assert_true(KeyBindings.changed().is_empty(), "broken entries are skipped")
@@ -103,11 +103,14 @@ func test_codes_round_trip_and_saved_map_comes_back() -> void:
 
 func test_legends_and_tips_follow_the_map() -> void:
 	assert_eq(KeyBindings.shown("A", "Space", true), "A")
-	assert_eq(KeyBindings.shown("A", "Space", false), "Space")
+	assert_eq(KeyBindings.shown("A", "Enter", false), "Enter")
+	assert_eq(KeyBindings.shown("R2", "Space", false), "Space", "GDD §4: Space = R2")
+	assert_eq(KeyBindings.shown("Ysell", "S", false), "S", "hold S = Sell")
+	assert_eq(KeyBindings.shown("Y", "E", false), "E", "E = Lock")
 	KeyBindings.bind(InputActions.CONFIRM, KeyBindings.bindable(_pad(JOY_BUTTON_X), KeyBindings.Device.PAD))
 	assert_eq(KeyBindings.shown("A", "Space", true), "X")
 	assert_eq(KeyBindings.fill("Press {A} to buy. {X} rerolls.", true), "Press X to buy. A rerolls.")
-	assert_eq(KeyBindings.fill("Press {L2} now", false), "Press Z now")
+	assert_eq(KeyBindings.fill("Press {L2} now", false), "Press F now")
 	for r: Dictionary in WritingTable.rows("tips.csv"):
 		var t: String = KeyBindings.fill(String(r["text"]), true)
 		assert_false(t.contains("{"), "tip '%s' has an unknown button token" % r["id"])

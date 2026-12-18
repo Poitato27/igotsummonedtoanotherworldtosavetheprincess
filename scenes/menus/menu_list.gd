@@ -152,6 +152,7 @@ func add_choice(label: String, values: PackedStringArray, index: int, on_change:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	KeyBindings.note_device(event)
 	if not visible or rows.is_empty():
 		return
 	var handled: bool = true
@@ -238,7 +239,7 @@ func redraw() -> void:
 	var help: String = rows[row].help if not rows.is_empty() else ""
 	_help.text = help
 	_help.visible = help != ""
-	_footer.text = footer
+	_footer.text = KeyBindings.fill(footer, KeyBindings.pad_in_use)
 	_footer.visible = footer != ""
 	_fit()
 	_fit.call_deferred()

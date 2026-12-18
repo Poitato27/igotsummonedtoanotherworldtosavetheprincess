@@ -53,7 +53,7 @@ func _open_stage(u: UnitData) -> int:
 func _show_list() -> void:
 	_unit = null
 	_menu.title = "Gallery"
-	_menu.footer = "▲ ▼ pick · A open · B back"
+	_menu.footer = "▲ ▼ pick · {A} open · {B} back"
 	_menu.rows.clear()
 	var units: Array[UnitData] = content.romance_options()
 	var rest: Array[UnitData] = content.units.filter(func(u: UnitData) -> bool: return not u.is_romance())
@@ -86,7 +86,7 @@ func _show_unit(u: UnitData) -> void:
 		return
 	_unit = u
 	_menu.title = "%s · %s" % [u.display_name, BondRules.bar_text(dcfg, u, _points(u))]
-	_menu.footer = "▲ ▼ pick · A play · B back to the list"
+	_menu.footer = "▲ ▼ pick · {A} play · {B} back to the list"
 	_menu.rows.clear()
 	var open: int = _open_stage(u)
 	_menu.add_button("About %s" % u.first_name(), func() -> void: pass, about_text(u))

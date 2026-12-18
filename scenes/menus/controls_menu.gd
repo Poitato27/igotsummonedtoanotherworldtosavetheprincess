@@ -19,7 +19,7 @@ var _note: String = ""
 func _ready() -> void:
 	_s = Settings.current()
 	title = "CONTROLS"
-	footer = "◀ ▶ keyboard or controller · A change · B back"
+	footer = "◀ ▶ keyboard or controller · {A} change · {B} back"
 	panel_width = 860.0
 	for a: StringName in KeyBindings.REMAPPABLE:
 		var act: StringName = a

@@ -98,6 +98,15 @@ static func panel_box(fill: Color = PANEL, border: Color = GOLD_DIM, width: int 
 	return b
 
 
+## The HUD is laid out on a 1280 x 800 page. On wider screens (16:9) the page sits in the middle, so the
+## castle shield, ribbon and tray are centred instead of pinned left (fix list R2-HUD-35).
+static func center_ui(ui: Control) -> void:
+	if ui == null or not ui.is_inside_tree():
+		return
+	var vp: Vector2 = ui.get_viewport().get_visible_rect().size
+	ui.position = Vector2(floorf(maxf(0.0, vp.x - 1280.0) * 0.5), floorf(maxf(0.0, vp.y - 800.0) * 0.5))
+
+
 ## The one focus look (GDD §9a): the 3 px gold stitch line around the thing, never a gold fill or gold text.
 static func focus_box(fill: Color = PARCH, pad: int = 8) -> StyleBoxFlat:
 	var b: StyleBoxFlat = panel_box(fill, FOCUS, 3, 0, pad)
@@ -176,7 +185,7 @@ static func make(settings: Settings) -> Theme:
 	# Small muted label
 	t.add_type("Small")
 	t.set_type_variation("Small", "Label")
-	t.set_font_size("font_size", "Small", maxi(13, roundi(float(body) * 0.85)))
+	t.set_font_size("font_size", "Small", maxi(16, roundi(float(body) * 0.9)))
 	t.set_color("font_color", "Small", MUTED)
 	# Progress bars (castle health)
 	var bar_bg := panel_box(Color(0.08, 0.06, 0.05, 0.95), GOLD_DIM, 2, 5, 0)

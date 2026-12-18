@@ -149,6 +149,7 @@ func _on_chat_done(chat_key: String) -> void:
 # ================================================================ input
 
 func _unhandled_input(event: InputEvent) -> void:
+	KeyBindings.note_device(event)
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		_last_was_pad = true
 	elif event is InputEventKey or event is InputEventMouseButton:
@@ -237,6 +238,7 @@ func _shop_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	UiTheme.center_ui(_ui)
 	if _message_left > 0.0:
 		_message_left -= delta
 		if _message_left <= 0.0:
@@ -407,7 +409,7 @@ func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	_ui = Control.new()
-	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_ui.size = Vector2(1280, 800)
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.theme = UiTheme.make(settings)
 	layer.add_child(_ui)
@@ -579,7 +581,7 @@ func _build_hud() -> void:
 
 	_pause = MenuList.new()
 	_pause.title = "Paused"
-	_pause.footer = "A confirm · B back"
+	_pause.footer = "{A} confirm · {B} back"
 	_pause.add_button("Back to the day", func() -> void: _pause.visible = false)
 	# Change Assist at any dawn (GDD §6). Stored on the run, never in Settings. Any Assist puts the run on Normal.
 	var castle_i: int = maxi(0, RunState.ASSIST_CASTLE.find(run.assist_castle))
@@ -692,9 +694,9 @@ func _make_row(i: int, r: Dictionary) -> PanelContainer:
 		if int(r["bought"]) > 0:
 			title += "   ✓ bought" + (" ×%d" % int(r["bought"]) if int(r["bought"]) > 1 else "")
 		txt.add_child(UiTheme.label(title, settings.ui_px(19), UiTheme.PARCH, "bold"))
-		txt.add_child(UiTheme.label(str(r["tonight"]), settings.ui_px(15), UiTheme.GOOD if r["can_buy"] else UiTheme.MUTED))
+		txt.add_child(UiTheme.label(str(r["tonight"]), settings.ui_px(16), UiTheme.GOOD if r["can_buy"] else UiTheme.MUTED))
 		if not r["can_buy"] and str(r["why_not"]) != "":
-			txt.add_child(UiTheme.label(str(r["why_not"]), settings.ui_px(14), UiTheme.BAD if r["why_not"] == "Not enough gold" else UiTheme.MUTED))
+			txt.add_child(UiTheme.label(str(r["why_not"]), settings.ui_px(16), UiTheme.BAD if r["why_not"] == "Not enough gold" else UiTheme.MUTED))
 		h.add_child(_price_label(int(r["price"]), r["can_buy"]))
 		if r["can_undo"]:
 			h.add_child(_small_button("Undo", func() -> void: cursor = i; _press_b(i)))
@@ -713,7 +715,7 @@ func _make_row(i: int, r: Dictionary) -> PanelContainer:
 		nrow.add_child(UiTheme.label(name, settings.ui_px(18), UiTheme.PARCH, "bold"))
 		for t: TraitData in u.traits():
 			nrow.add_child(UiTheme.icon_rect("trait_" + String(t.id), 20))
-		nrow.add_child(UiTheme.label("Cost %d" % u.cost, settings.ui_px(14), UiTheme.cost_color(u.cost)))
+		nrow.add_child(UiTheme.label("Cost %d" % u.cost, settings.ui_px(16), UiTheme.cost_color(u.cost)))
 		txt.add_child(nrow)
 		# Bond bar.
 		var brow := HBoxContainer.new()
@@ -733,9 +735,9 @@ func _make_row(i: int, r: Dictionary) -> PanelContainer:
 			bt += " · Bar full"
 		elif r["full_for_run"]:
 			bt += " · Full for this run"
-		brow.add_child(UiTheme.label(bt, settings.ui_px(14), UiTheme.MUTED))
+		brow.add_child(UiTheme.label(bt, settings.ui_px(16), UiTheme.MUTED))
 		txt.add_child(brow)
-		txt.add_child(UiTheme.label(str(r["tonight"]), settings.ui_px(14), UiTheme.GOOD if r["hang_ok"] or r["hire_ok"] else UiTheme.MUTED))
+		txt.add_child(UiTheme.label(str(r["tonight"]), settings.ui_px(16), UiTheme.GOOD if r["hang_ok"] or r["hire_ok"] else UiTheme.MUTED))
 		# Hire and Hang Out buttons.
 		var hire_txt: String = "Hire —" if int(r["hire_price"]) < 0 else ("Hired ✓" if int(r["hire_bought"]) > 0 else "Hire ◉%d" % int(r["hire_price"]))
 		var hb: Button = _small_button(hire_txt, func() -> void: cursor = i; _press_a(i))
@@ -753,7 +755,7 @@ func _make_row(i: int, r: Dictionary) -> PanelContainer:
 			if not r["hang_ok"] and str(r["hang_why"]) != "" and int(r["hang_bought"]) == 0:
 				why.append("Hang Out: " + str(r["hang_why"]))
 			if not why.is_empty():
-				txt.add_child(UiTheme.label("  ·  ".join(why), settings.ui_px(13), UiTheme.MUTED))
+				txt.add_child(UiTheme.label("  ·  ".join(why), settings.ui_px(16), UiTheme.MUTED))
 	return box
 
 
@@ -779,7 +781,7 @@ func _small_button(text: String, on_press: Callable) -> Button:
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(0, 36)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	b.add_theme_font_size_override("font_size", settings.ui_px(15))
+	b.add_theme_font_size_override("font_size", settings.ui_px(16))
 	b.pressed.connect(on_press)
 	return b
 

@@ -173,7 +173,7 @@ func _redraw() -> void:
 				UiTheme.mark_focus(b)
 			b.pressed.connect(func() -> void: _pick = k; _next())
 			_opts.add_child(b)
-		_hint.text = "▲ ▼ pick a reply (both are fine)  ·  A choose  ·  B skip"
+		_hint.text = KeyBindings.fill("▲ ▼ pick a reply (both are fine)  ·  {A} choose  ·  {B} skip", KeyBindings.pad_in_use)
 	else:
 		lines.append("[color=#f2c14e]You:[/color] %s" % _chat["replies"][_pick])
 		lines.append("%s: %s" % [u.first_name() if u != null else "", _chat["answers"][_pick]])
@@ -181,7 +181,7 @@ func _redraw() -> void:
 		if _pages.is_empty() and scene != "":
 			lines.append("[i][color=#c9b8a8]%s[/color][/i]" % scene)
 		_body.text = "\n\n".join(lines)
-		_hint.text = ("A / click: to the scene  ·  B skip" if not _pages.is_empty() else "A / click: go on  ·  It stays in the Gallery")
+		_hint.text = KeyBindings.fill("{A} / click: to the scene  ·  {B} skip" if not _pages.is_empty() else "{A} / click: go on  ·  It stays in the Gallery", KeyBindings.pad_in_use)
 	_fit()
 	_fit.call_deferred()
 
@@ -201,7 +201,7 @@ func _draw_page(i: int) -> void:
 			out.append(para.replace("[", "[lb]"))
 	_body.text = "\n\n".join(out)
 	var last: bool = i == _pages.size() - 1
-	_hint.text = "Page %d of %d  ·  A / click: %s  ·  B skip" % [i + 1, _pages.size(), "close" if last else "next page"]
+	_hint.text = KeyBindings.fill("Page %d of %d  ·  {A} / click: %s  ·  {B} skip" % [i + 1, _pages.size(), "close" if last else "next page"], KeyBindings.pad_in_use)
 
 
 func _fit() -> void:
