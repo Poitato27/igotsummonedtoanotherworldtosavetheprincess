@@ -401,8 +401,8 @@ is on this screen:
 
 - **The run map** across the top: ten night shields, the night you're on, the bosses on nights 5 and 10, and
   whatever the Watchtower has scouted.
-- **Tonight:** enemy type and night modifiers (always shown for tonight; the Watchtower shows the nights ahead), team size, and the ghost of the first wave (with
-  Spy).
+- **Tonight:** enemy type and night modifiers (always shown for tonight; the Watchtower shows the nights
+  ahead) and team size.
 - **Your gold, castle health and Keep tier.**
 - **Hang Out:** the heroines, with their bond bars.
 - **Castle grounds:** a button that drops the camera into the castle grounds (about 0.6 s), where every
@@ -430,7 +430,7 @@ There are two kinds of buy:
 
 **Buying a lot in one night costs extra.** Most buys make your army stronger for the night, and we call those
 power buys. On the same night, your 3rd power buy costs 5 gold more, your 4th costs 10 more and your 5th costs
-15 more. Upgrade Keep, Spy, Trader and Loan aren't power buys, so they never cost extra. You can still go all in
+15 more. Upgrade Keep, Archer's shot, Trader and Loan aren't power buys, so they never cost extra. You can still go all in
 on a boss night, but you'll pay for it.
 
 **Camp orders:** Feast, Drill and Shield wall are three versions of the same order, so you can only give one of
@@ -479,7 +479,7 @@ you have to wait before you can buy it again.
 | Kitchens | **Feast** 🌙 | Your whole team has more health tonight: +6% (+8% at level 2, +10% at level 3). Best against Casters. | 8 | One Camp order a night, then wait 1 night |
 | Armory | **Shield wall** 🌙 | Your front row has more armor tonight: +6 (+9 at level 2, +12 at level 3). Best against Raiders. | 8 | One Camp order a night, then wait 1 night |
 | Armory | **Banner** 🚩 (level 2) | One of your units gets an extra trait you pick, so you can reach a bigger trait bonus. | 20, then 30 | Twice a run |
-| Watchtower | **Spy** 🌙 | You see tonight's first wave before you place your units. | 4 | Wait 1 night |
+| Watchtower | **Archer's shot** 🌙 | An archer on the tower takes out one random enemy from tonight's first wave before the fight starts. A cheap way to save gold early in the night. | 4 | Wait 1 night |
 | Chapel | **Blessing** 🚩 | You get a boon (see below). Level 1: random. Level 2: pick 1 of 2. Level 3: pick 1 of 3. | 10, then 20, then 30 | Any time |
 | Chapel | **Holy water** 🌙 (level 2) | Every unit starts each fight tonight with a shield worth 8% of its max health. | 8 | Wait 3 nights |
 | War Room | **Battle plan** 🌙 | One extra unit can fight on your board tonight. | 15 | Wait 3 nights |
