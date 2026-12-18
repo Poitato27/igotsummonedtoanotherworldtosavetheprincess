@@ -6,5 +6,7 @@
 script = ExtResource("1_r3nka")
 id = &"full_moon"
 display_name = "Full moon"
-rule_text = "Enemies attack 10% faster."
+rule = "Enemies attack {v}% faster."
 kind = 1
+value = 100
+shown = 10

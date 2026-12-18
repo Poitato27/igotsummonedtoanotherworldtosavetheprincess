@@ -1,16 +1,8 @@
 ## The shared pool of shop copies (GDD section 5, "Copies in the shop"): 11 / 15 / 12 / 10 / 9 copies of
-## each unit by cost. Units you own and units showing in the shop are out of the pool.
+## each unit by cost (EconomyConfig.pool_copies; shop odds: EconomyConfig.shop_odds). Units you own and
+## units showing in the shop are out of the pool.
 class_name ShopPool
 extends RefCounted
-
-const COPIES: Array[int] = [11, 15, 12, 10, 9]
-## Shop odds in % by Keep tier (rows) and cost (columns).
-const ODDS: Array[Array] = [
-	[70, 30, 0, 0, 0],
-	[45, 35, 20, 0, 0],
-	[30, 33, 25, 12, 0],
-	[20, 27, 28, 18, 7],
-]
 
 var content: ContentSet
 var left: Dictionary[StringName, int] = {}
@@ -21,7 +13,7 @@ var muster: Dictionary = {}
 func _init(p_content: ContentSet) -> void:
 	content = p_content
 	for u: UnitData in content.units:
-		left[u.id] = COPIES[clampi(u.cost, 1, 5) - 1]
+		left[u.id] = max_copies(u)
 
 
 func count(d: UnitData) -> int:
@@ -33,11 +25,17 @@ func take(d: UnitData, n: int = 1) -> void:
 
 
 func give(d: UnitData, n: int = 1) -> void:
-	left[d.id] = mini(COPIES[clampi(d.cost, 1, 5) - 1], left.get(d.id, 0) + n)
+	left[d.id] = mini(max_copies(d), left.get(d.id, 0) + n)
 
 
+## Copies of a unit in a full pool.
+static func max_copies(d: UnitData) -> int:
+	return EconomyConfig.main().pool_copies[clampi(d.cost, 1, 5) - 1]
+
+
+## Shop odds in % by cost 1..5 for a Keep tier.
 static func odds(keep_tier: int) -> Array:
-	return ODDS[clampi(keep_tier, 1, 4) - 1]
+	return EconomyConfig.main().shop_odds[clampi(keep_tier, 1, 4) - 1]
 
 
 ## Rolls one shop slot and takes it out of the pool. Null if the pool is empty for every open cost.

@@ -6,5 +6,7 @@
 script = ExtResource("1_5i64q")
 id = &"frost"
 display_name = "Frost"
-rule_text = "All abilities cost 10 more mana."
+rule = "All abilities cost {v} more mana."
 kind = 1
+value = 10
+shown = 10

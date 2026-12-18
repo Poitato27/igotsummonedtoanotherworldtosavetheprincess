@@ -6,5 +6,7 @@
 script = ExtResource("1_ietnt")
 id = &"siege_ladders"
 display_name = "Siege ladders"
-rule_text = "Every fight has one more enemy."
+rule = "Every fight has one more enemy."
 kind = 1
+value = 1
+shown = 0

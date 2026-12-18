@@ -6,4 +6,6 @@
 script = ExtResource("1_y3xfk")
 id = &"fog"
 display_name = "Fog"
-rule_text = "All ranged units (both sides) have 1 less range."
+rule = "All ranged units (both sides) have {v} less range."
+value = 1
+shown = 1

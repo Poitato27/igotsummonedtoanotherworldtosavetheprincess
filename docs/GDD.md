@@ -104,7 +104,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **enemy type** | The kind of army that attacks tonight: Raiders, Brutes, Casters or Ambushers. |
 | **bond** | How close you are to a unit. |
 | **heart** | A step on a heroine's bond bar (5 hearts). Each heart opens a scene. |
-| **Hang Out** | Spending an evening with one unit in the Great Hall. |
+| **Hang Out** | Spending an evening with one unit: your advisor from the day screen, anyone in the Great Hall. |
 | **night 0** | The short first night of a run: 3 fights against wild animals, before the first day. |
 | **advisor** | The heroine you pick at the start of a run. She stands with you on the wall every day of that run. |
 
@@ -153,9 +153,9 @@ lift the final boss to about 55%, which is why boss nights are worth planning fo
 The run map (top of the day screen) shows all ten nights from the start: their kind, and the boss on nights 5
 and 10. The Watchtower shows the enemy types and night modifiers ahead (section 6).
 
-**How long a run takes:** about 50 fights of roughly a minute each, plus a short day before each night, so
-about an hour. The game saves after every action, so you can stop at any time and come back to the same
-screen.
+**How long a run takes:** 53 fights of roughly a minute each (night 0's 3 included), a prep of about half a
+minute before each fight, and a short day of 2-3 minutes before each night: about an hour and a half. The game
+saves after every action, so you can stop at any time and come back to the same screen.
 
 ### Starting a run
 
@@ -325,7 +325,7 @@ Each different unit counts once (copies don't count twice).
 | Elven | 2 | Elven units dodge 15% of attacks. |
 
 Only two Elven units are in the 20 (Lirael and Thalia), so Elven has one step at 2. The Armory's **Banner**
-buy (section 6) can add a trait to a unit, so bigger trait plans are possible.
+buy (section 6) counts one more unit for a trait you pick, so bigger trait plans are possible.
 
 Trait checks the data must pass: every trait has at least two units costing 1 or 2 (so Keep tier 1 can turn
 it on), and no two traits share more than six units. Knight and Royal Guard share six (Hilde, Magda, Isolde,
@@ -494,17 +494,36 @@ type of enemy, so it pays to scout first and pick the right one.
 | Building | How you get it | What it does by itself |
 |---|---|---|
 | **Keep** | Free. You start with it. | It's where you buy Upgrade Keep (section 4). From castle level 3, Hire shows you 4 units instead of 3. |
-| **Barracks** | Free. You build it in the tutorial. | A free guard joins your bench every night. Level 1: a random 1-cost unit. Level 2: a copy of a 1- or 2-cost unit you own. Level 3: you pick 1 of 3. With a full bench, or from night 5 on at level 1, you get 2 gold instead. |
+| **Barracks** | Free. You build it in the tutorial. | A free unit joins your bench every night. When your bench is full, you get 2 gold instead (see the levels below). |
 | **Bank** | Free. You build it in the tutorial. | Nothing. You go there to turn gold now into more gold later. |
 | **Training Field** | Free. You build it in the tutorial. | Nothing. You go there to train your army. |
 | **Walls** | 20 Renown. | Your builders fix the castle every dawn for free: 1 health at level 1, 2 at level 2, 3 at level 3 (never above your max). Each level also gives your castle 5 more max health. |
-| **Great Hall** | 20 Renown. | Level 2: your first Hang Out each day is free. Level 3: once a run, a dinner in the Hall with everyone at the table. |
+| **Great Hall** | 20 Renown. | You can Hang Out with any heroine, not just your advisor. |
 | **Kitchens** | 30 Renown, from castle level 2. | Nothing. You go there for a Feast. |
 | **Armory** | 30 Renown, from castle level 2. | Nothing. You go there for armor and Banners. |
-| **Watchtower** | 30 Renown, from castle level 2. | Shows the enemy type and night modifiers ahead: 2 nights at level 1, 4 nights at level 2, the whole run at level 3. |
+| **Watchtower** | 30 Renown, from castle level 2. | Shows the enemy type and night modifiers of the nights ahead (see the levels below). |
 | **Chapel** | 30 Renown, from castle level 2. | Nothing. You go there for boons and Holy water. |
 | **War Room** | 50 Renown, from castle level 3. | Nothing. You go there for a Battle plan. |
 | **Gatehouse** | 40 Renown, from castle level 3. | Nothing. You go there for better shops. |
+
+**What each level adds**
+
+Every level you can buy changes something you can see in a run. Levels 2 and 3 never just repeat level 1.
+
+| Building | Level 1 | Level 2 | Level 3 |
+|---|---|---|---|
+| **Keep** | Upgrade Keep and Hire. | | |
+| **Barracks** | A random 1-cost unit every night. From night 5 on, 2 gold instead. | A copy of a 1- or 2-cost unit you own, every night of the run. | A copy of a 1-, 2- or 3-cost unit you own. |
+| **Bank** | Savings once a run, and Interest. | Savings twice a run. | Savings 3 times a run, and Loan. |
+| **Training Field** | Drill: +6% attack. | Drill: +8% attack, and Train recruit. | Drill: +10% attack, and every unit starts each fight with 20 mana. |
+| **Walls** | +5 max health. Fixes 1 health every dawn. | +10 max health. Fixes 2 every dawn. Boiling oil. | +15 max health. Fixes 3 every dawn. |
+| **Great Hall** | Hang Out with any heroine. | Your first Hang Out each day is free, and Champion. | Dinner: once a run, everyone in your army gets 3 bond. |
+| **Kitchens** | Feast: +6% health. | Feast: +8% health. | Feast: +10% health, and it heals your castle by 2. |
+| **Armory** | Shield wall: +6 armor. | Shield wall: +9 armor, and Banner twice a run. | Shield wall: +12 armor, and a third Banner. |
+| **Watchtower** | See 2 nights ahead, and Archer's shot. | See 4 nights ahead. | See the whole run, and Archer's shot also hits the second wave. |
+| **Chapel** | Blessing: a random boon. | Blessing: pick 1 of 2 boons. Holy water. | Blessing: pick 1 of 3 boons. |
+| **War Room** | Battle plan. | Battle plan rests 2 nights instead of 3. | Battle plan: two extra units instead of one. |
+| **Gatehouse** | Open the gate and Trader. | Open the gate rests 1 night instead of 2. | Trader gives 5 free rerolls instead of 3. |
 
 **What you can buy in each building**
 
@@ -517,22 +536,23 @@ you have to wait before you can buy it again.
 | Barracks | **Muster** 🚩 | Units of one trait you pick show up 50% more often in your shop. | 8, then 12, then 16 | Up to 3 times a run |
 | Bank | **Savings** 🚩 | You get 2 extra gold at the start of every night. | 10, then 15, then 20 | 1 at level 1, 2 at level 2, 3 at level 3 |
 | Bank | **Interest** 🚩 | When a night starts, you get 1 extra gold for every 10 gold you still have (up to 3). | 10 | Once a run |
-| Bank | **Loan** 🌙 (level 3) | You get 15 gold now and pay back 20 at the next dawn. | Free | Wait 2 nights. Not on night 10. |
-| Training Field | **Drill** 🌙 | Your whole team hits harder tonight: +6% attack (+8% at level 2, +10% at level 3). Best against Brutes. | 8 | One Camp order a night, then wait 1 night |
-| Training Field | **Train recruit** 🚩 (level 2) | One of your 1-star units becomes a 2-star right away. | 4 × the unit's cost + 6 (10 for a 1-cost). Each one after that costs 3 more. | Once a night |
+| Bank | **Loan** 🌙 (level 3) | You get 15 gold now and pay back 20 at the next dawn. What you can't pay then stays owed and is paid at the dawn after. The day ledger shows it. | Free | Wait 2 nights. Not on night 10, and not while you still owe one. |
+| Training Field | **Drill** 🌙 | Your whole team hits harder tonight: +6% attack (+8% at level 2, +10% at level 3). At level 3, every unit also starts each fight with 20 mana. Best against Brutes. | 8 | One Camp order a night, then wait 1 night |
+| Training Field | **Train recruit** 🚩 (level 2) | One of your 1-star units becomes a 2-star right away. The 2 extra copies come out of the shop pool, and it sells for what a 2-star made of 3 copies sells for. | 4 × the unit's cost + 6 (10 for a 1-cost). Each one after that costs 3 more. | Once a night |
 | Walls | **Repair** | Your castle gets 5 health back. | 6. Each repair after that costs 2 more. | Any time |
 | Walls | **Boiling oil** 🌙 (level 2) | Every enemy has 8% less health tonight. | 10 | Wait 3 nights |
-| Great Hall | **Hang Out** | Spend the evening with one unit for +6 bond. With a heroine it plays her ready heart scene, or else a short evening with her or a favorite moment you pick (section 8). | 3, and 5 for a second one that day | Once per unit a day |
+| Great Hall | **Hang Out** | Spend the evening with one unit for +6 bond. With a heroine it plays her ready heart scene, or else a short evening with her or a favorite moment you pick (section 8). Your advisor's Hang Out is on the day screen from the first run; the Great Hall opens it for every heroine. | 3, and 5 for a second one that day | Once per unit a day |
 | Great Hall | **Champion** 🚩 (level 2) | One heroine gets 15% more health and attack, and +1 bond for every night she fights. | 15 | Once a run |
-| Kitchens | **Feast** 🌙 | Your whole team has more health tonight: +6% (+8% at level 2, +10% at level 3). Best against Casters. | 8 | One Camp order a night, then wait 1 night |
+| Great Hall | **Dinner** 🚩 (level 3) | Everyone in your army sits at the table in the Hall. Each unit gets 3 bond. | 5 | Once a run |
+| Kitchens | **Feast** 🌙 | Your whole team has more health tonight: +6% (+8% at level 2, +10% at level 3). At level 3 your castle also gets 2 health back. Best against Casters. | 8 | One Camp order a night, then wait 1 night |
 | Armory | **Shield wall** 🌙 | Your front row has more armor tonight: +6 (+9 at level 2, +12 at level 3). Best against Raiders. | 8 | One Camp order a night, then wait 1 night |
-| Armory | **Banner** 🚩 (level 2) | One of your units gets an extra trait you pick, so you can reach a bigger trait bonus. | 20, then 30 | Twice a run |
-| Watchtower | **Archer's shot** 🌙 | An archer on the tower takes out one random enemy from tonight's first wave before the fight starts. A cheap way to save gold early in the night. | 4 | Wait 1 night |
+| Armory | **Banner** 🚩 (level 2) | Pick a trait: it counts one more unit whenever at least one of its units is on your board, so you can reach a bigger trait bonus. Each trait can have one Banner. | 20, then 30, then 40 | Twice a run (3 times at level 3) |
+| Watchtower | **Archer's shot** 🌙 | An archer on the tower takes out one random enemy from tonight's first wave before the fight starts (at level 3, also one from the second wave). A cheap way to save gold early in the night. | 4 | Wait 1 night |
 | Chapel | **Blessing** 🚩 | You get a boon (see below). Level 1: random. Level 2: pick 1 of 2. Level 3: pick 1 of 3. | 10, then 20, then 30 | Any time |
 | Chapel | **Holy water** 🌙 (level 2) | Every unit starts each fight tonight with a shield worth 8% of its max health. | 8 | Wait 3 nights |
-| War Room | **Battle plan** 🌙 | One extra unit can fight on your board tonight. | 15 | Wait 3 nights |
-| Gatehouse | **Open the gate** 🌙 | 4- and 5-cost units show up more often in tonight's shops (4-cost +4%, 5-cost +2%, fewer 1-cost). | 10 | Wait 2 nights |
-| Gatehouse | **Trader** 🌙 | You get 3 free rerolls tonight. | 4 | Wait 1 night |
+| War Room | **Battle plan** 🌙 | One extra unit can fight on your board tonight (two at level 3). | 15 | Wait 3 nights (2 from level 2) |
+| Gatehouse | **Open the gate** 🌙 | 4- and 5-cost units show up more often in tonight's shops (4-cost +4%, 5-cost +2%, fewer 1-cost). | 10 | Wait 2 nights (1 from level 2) |
+| Gatehouse | **Trader** 🌙 | You get 3 free rerolls tonight (5 at level 3). | 4 | Wait 1 night |
 
 Even without scouting, the run map shows which nights are hard and which have a boss. The Watchtower tells you
 more: instead of "night 8 is hard", you see "night 8 is Casters with Frost", so you know to save Feast for it.
@@ -551,7 +571,7 @@ health once". A boon never repeats in the same run.
 | 1 | free | build tutorial | Keep, Barracks, Bank and Training Field for free; Walls and Great Hall can be built |
 | 2 | 60 | reach night 4 once, or play 4 runs | Kitchens, Armory, Watchtower and Chapel can be built; +1 bench slot |
 | 3 | 150 | reach night 7 once, or play 8 runs | War Room and Gatehouse can be built; Hire shows 4 units |
-| 4 | 250 | win a run on Normal | difficulty levels 2-5 |
+| 4 | 250 | win a run on Normal or harder (a Story win doesn't count) | difficulty levels 2-5 |
 
 Building a new building costs 20-50 Renown (the table above). Levels 2 and 3 cost 40-60 and 90-130 Renown
 (Great Hall 30 / 70, Gatehouse 70 / 150, War Room 90 / 180). The full castle costs about 2,540 Renown and fills
@@ -633,6 +653,7 @@ Every unit has a bond bar, saved on your profile and never lost.
 - **+1 bond** for every fight you win with the unit on the board when the fight starts. Copies don't add more.
 - **Hang Out** in the Great Hall: **+6 bond**.
 - **Champion** (Great Hall): +1 bond for each night she fights.
+- **Dinner** (Great Hall level 3): +3 bond for every unit in your army, once a run.
 - At most **40 bond per unit per run**, from all sources. The bar then says "Full for this run".
 
 | | Heroine (8) | Other unit (12) |
@@ -802,13 +823,22 @@ the same on every screen.
 Mouse: click to buy, pick up and place; drag to move; right-click to go back. Keys: R reroll, E lock, hold S
 sell, Space start fight or night, Esc pause.
 
-**Settings:** text size, how long text stays up, fight speed default, hold times (or press twice instead),
-color-blind rings (yours get a shape as well as a color), reduced motion, music, voice and sound volume,
-fullscreen and resolution, and the adult content toggle. Subtitles are always on.
+**Settings:** text size (normal or large), how long text stays up, fight speed (x1, x2 or x4), hold times (or
+press twice instead), color-blind rings (yours get a shape as well as a color, in blue and orange), reduced
+motion, after a fight (wait for a press, the default, or go on by itself), music, voice and sound volume,
+fullscreen and resolution, and the adult content toggle. Settings are saved and come back the next time you
+play. A setting that can't work yet (music volume before there is music, the adult toggle without its pack)
+is hidden, never shown as a fake. Subtitles are always on.
 
-**Saving:** the game saves after every buy, sell, move and day action. Quitting, a crash or a sleep goes back
-to the same screen with the same shop. A fight in progress replays from its start with the same board, and the
-same seed gives the same result.
+**Saving:** the game saves after every buy, sell, move and day action, once per action. Quitting, a crash or a
+sleep goes back to the same screen with the same shop. Each save is written to a new file first and then takes
+the old one's place, and the last good save is kept beside it, so a crash mid-save never loses a run or the
+castle. If you quit during a fight, Continue plays that fight to its end with the same board and seed, so it
+gives the same result, and shows you how it went. You can't get a second try by quitting.
+
+**Play log:** every run keeps a short log, one line a night: the enemy type, the night modifiers, the day's
+buys, fights won and lost, castle health and the boon. The run end screen shows it as "How the run went", and
+the profile keeps the last 10 runs.
 
 ---
 
@@ -885,7 +915,7 @@ Each test runs headless with the bots, on fresh seeds. A test that fails changes
 | Camp orders follow scouting | good bot with the Watchtower | the matching order is picked on at least 60% of nights |
 | Barracks guard | good bot, night 1 | the free guard adds no more than 8 points of fight win rate |
 | Heroines | each heroine forced into the army | run wins within ±5 points of the middle heroine |
-| Run length | good bot | median run of 50 fights at ×1 speed under 75 min |
+| Run length | good bot, prep time counted (about 30 s a prep) | median run of 53 fights and 53 preps at ×1 speed under 100 min |
 | Bond | good bot, a heroine on the board most nights | 30-40 bond a run |
 
 ---
@@ -990,7 +1020,7 @@ Wildwood team brings its tanks from another group.
 - A big group has at least 7 units, at least one at every cost, and its own 4- or 5-cost unit that's its
   best damage or its best tank, so a group never needs an outsider as its star.
 - At most one added trait counts toward any one trait. A Banner can go on any trait, big groups included, so
-  6 always needs at least 5 real members. A Banner can't add a trait the unit already has.
+  6 always needs at least 5 real members. A Banner only counts when the trait has a unit on the board.
 - Trait text names tags (burn, heal, shield, ranged, melee, ability) the same way night modifiers do, and no
   trait names a night modifier. Modifiers stay the counter, never undone by a trait.
 

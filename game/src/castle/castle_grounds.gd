@@ -431,7 +431,7 @@ func _why_text(bd: BuyData, line: DayBuy) -> String:
 	if not line.can_buy:
 		return line.why_not
 	var parts: PackedStringArray = []
-	var wait: int = bd.wait + run.night_buy_extra_wait()
+	var wait: int = CastleBuys.wait_for(run, bd)
 	if bd.kind == &"night" and wait > 0:
 		parts.append("After use, rests %d night%s" % [wait, "" if wait == 1 else "s"])
 	if bd.camp:
