@@ -8,7 +8,6 @@ const SKIP_HOLD: float = 0.5
 ## How long a result stays up before it goes on by itself (GDD section 5, "Fight result").
 const RESULT_WIN_SECONDS: float = 2.0
 const RESULT_LOSS_SECONDS: float = 3.5
-## The boss stands out on the field: this much bigger, with a name plate.
 
 var night: NightState
 var board: BoardView
