@@ -33,6 +33,24 @@ const BODY := 22
 const LARGE := 24
 const HEADING := 26
 const TITLE := 30
+## The "Text size" setting (Settings.text_scale()): 1.0 normal, more for large. Every label made with
+## Period.label() / title_label() and the theme's default sizes go through size(); widgets that pass a
+## size to draw_string should use Period.size(Period.BODY) and so on too.
+static var text_scale: float = 1.0
+
+
+## A size from the table above (or any font size), scaled by the Text size setting.
+static func size(n: int) -> int:
+	return roundi(n * text_scale)
+
+
+## Sets the text scale and drops the cached theme so the next theme() call uses it. Screens built after
+## this pick it up.
+static func set_text_scale(x: float) -> void:
+	if is_equal_approx(x, text_scale):
+		return
+	text_scale = x
+	_theme = null
 
 const TITLE_FONT: FontFile = preload("res://art/ui/fonts/IMFeENsc28P.ttf")
 const BODY_FONT: FontFile = preload("res://art/ui/fonts/AlegreyaSans-Regular.ttf")
@@ -83,7 +101,7 @@ static func theme() -> Theme:
 		return _theme
 	var t := Theme.new()
 	t.default_font = BODY_FONT
-	t.default_font_size = 18
+	t.default_font_size = size(18)
 	t.set_color("font_color", "Label", INK)
 	var empty := StyleBoxEmpty.new()
 	for cls: String in ["Button", "CheckButton", "BaseButton"]:
@@ -104,9 +122,9 @@ static func theme() -> Theme:
 	t.set_font("bold_font", "RichTextLabel", XBOLD_FONT)
 	t.set_font("italics_font", "RichTextLabel", ITALIC_FONT)
 	t.set_color("default_color", "RichTextLabel", INK)
-	t.set_font_size("normal_font_size", "RichTextLabel", 18)
-	t.set_font_size("bold_font_size", "RichTextLabel", 18)
-	t.set_font_size("italics_font_size", "RichTextLabel", 18)
+	t.set_font_size("normal_font_size", "RichTextLabel", size(18))
+	t.set_font_size("bold_font_size", "RichTextLabel", size(18))
+	t.set_font_size("italics_font_size", "RichTextLabel", size(18))
 	var sep := StyleBoxLine.new()
 	sep.color = Color(INK3, 0.45)
 	sep.thickness = 1
@@ -126,17 +144,17 @@ static func theme() -> Theme:
 
 # ---------------------------------------------------------------- labels
 
-static func label(text: String, size: int = 18, color: Color = INK, font: Font = BODY_FONT) -> Label:
+static func label(text: String, font_size: int = 18, color: Color = INK, font: Font = BODY_FONT) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_override("font", font)
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", size(font_size))
 	l.add_theme_color_override("font_color", color)
 	return l
 
 
-static func title_label(text: String, size: int = 30, color: Color = INK) -> Label:
-	return label(text, size, color, TITLE_FONT)
+static func title_label(text: String, font_size: int = 30, color: Color = INK) -> Label:
+	return label(text, font_size, color, TITLE_FONT)
 
 
 ## Light text with a hard dark drop shadow, for text on wood, cloth or paintings.
@@ -271,14 +289,14 @@ static func dashed(ci: CanvasItem, a: Vector2, b: Vector2, col: Color, dash: flo
 
 
 ## Draws text centered on a point (used by the round seals, coins and badges).
-static func text_centered(ci: CanvasItem, font: Font, size: int, text: String, center: Vector2, col: Color, shadow_col: Color = Color(0, 0, 0, 0)) -> void:
-	var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-	var asc: float = font.get_ascent(size)
-	var desc: float = font.get_descent(size)
+static func text_centered(ci: CanvasItem, font: Font, font_size: int, text: String, center: Vector2, col: Color, shadow_col: Color = Color(0, 0, 0, 0)) -> void:
+	var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var asc: float = font.get_ascent(font_size)
+	var desc: float = font.get_descent(font_size)
 	var pos := Vector2(center.x - w * 0.5, center.y + (asc - desc) * 0.5)
 	if shadow_col.a > 0.0:
-		ci.draw_string(font, pos + Vector2(0, 2), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, shadow_col)
-	ci.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
+		ci.draw_string(font, pos + Vector2(0, 2), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, shadow_col)
+	ci.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, col)
 
 
 ## A painted plate (background painting) that covers the whole screen, cropped like CSS cover.

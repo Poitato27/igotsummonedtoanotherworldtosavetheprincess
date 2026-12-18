@@ -7,7 +7,7 @@
 script = ExtResource("1_64mjl")
 id = &"champion"
 display_name = "Champion"
-effect_text = "One heroine gets 15% more health and attack for the rest of the run."
+effect_text = "One heroine gets 15% more health and attack for the rest of the run, and +1 bond for every night she fights."
 kind = &"run"
 prices = PackedInt32Array(15)
 max_buys = 1
@@ -16,14 +16,27 @@ pick = &"heroine"
 values = PackedInt32Array(150)
 shown = PackedInt32Array()
 
+[sub_resource type="Resource" id="Resource_d1nnr"]
+script = ExtResource("1_64mjl")
+id = &"dinner"
+display_name = "Dinner"
+effect_text = "Everyone in your army sits at the table in the Hall. Each unit gets {dinner_bond} bond."
+kind = &"run"
+prices = PackedInt32Array(5)
+max_buys = 1
+power = false
+level_needed = 3
+values = PackedInt32Array()
+shown = PackedInt32Array()
+
 [resource]
 script = ExtResource("2_ma7kq")
 id = &"great_hall"
 display_name = "Great Hall"
 glyph = "H"
-about = "Hang Out with any of the heroines."
-level_texts = PackedStringArray("Hang Out.", "Your first Hang Out each day is free, and Champion.", "Once a run, a dinner in the Hall with everyone at the table.")
+about = "Hang Out with any heroine, not just your advisor."
+level_texts = PackedStringArray("Hang Out with any heroine.", "Your first Hang Out each day is free, and Champion.", "Dinner: once a run, everyone in your army gets 3 bond.")
 costs = PackedInt32Array(20, 30, 70)
-buys = Array[ExtResource("1_64mjl")]([SubResource("Resource_m8w06")])
+buys = Array[ExtResource("1_64mjl")]([SubResource("Resource_m8w06"), SubResource("Resource_d1nnr")])
 spot = Vector2(452, 831)
 plot = PackedVector2Array(84, 840, 600, 564, 710, 728, 706, 928, 80, 928)

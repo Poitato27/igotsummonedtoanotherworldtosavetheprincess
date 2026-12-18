@@ -9,7 +9,8 @@ const IDS: Array[StringName] = [&"keep", &"barracks", &"bank", &"training_field"
 const MAX_LEVEL: int = 4
 ## Renown to reach castle level 2, 3, 4.
 const LEVEL_PRICES: Array[int] = [60, 150, 250]
-## Reach this night once, or play this many runs, to buy castle level 2 / 3. Level 4 needs a won run.
+## Reach this night once, or play this many runs, to buy castle level 2 / 3. Level 4 needs a run won on
+## Normal or harder (a Story win doesn't count).
 const LEVEL_NIGHT: Array[int] = [4, 7]
 const LEVEL_RUNS: Array[int] = [4, 8]
 ## What each castle level opens (index 0 = level 1).
@@ -100,7 +101,7 @@ static func castle_needs(p: Profile) -> String:
 			var i: int = p.castle_level - 1
 			return "Reach night %d once, or play %d runs." % [LEVEL_NIGHT[i], LEVEL_RUNS[i]]
 		3:
-			return "Win a run."
+			return "Win a run on Normal or harder."
 	return ""
 
 
@@ -119,7 +120,7 @@ static func castle_why_not(p: Profile) -> String:
 			var i: int = p.castle_level - 1
 			met = best_night(p) >= LEVEL_NIGHT[i] or p.runs_played >= LEVEL_RUNS[i]
 		3:
-			met = p.runs_won >= 1
+			met = p.normal_wins >= 1
 	if not met:
 		return castle_needs(p)
 	if p.renown < price:

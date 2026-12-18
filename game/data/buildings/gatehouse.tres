@@ -10,6 +10,7 @@ display_name = "Open the gate"
 effect_text = "4- and 5-cost units show up more often in tonight's shops."
 prices = PackedInt32Array(10)
 wait = 2
+waits = PackedInt32Array(2, 1, 1)
 values = PackedInt32Array()
 shown = PackedInt32Array()
 
@@ -17,12 +18,12 @@ shown = PackedInt32Array()
 script = ExtResource("1_anag6")
 id = &"trader"
 display_name = "Trader"
-effect_text = "You get 3 free rerolls tonight."
+effect_text = "You get {v} free rerolls tonight."
 prices = PackedInt32Array(4)
 wait = 1
 power = false
-values = PackedInt32Array(3)
-shown = PackedInt32Array()
+values = PackedInt32Array(3, 3, 5)
+shown = PackedInt32Array(3, 3, 5)
 
 [resource]
 script = ExtResource("2_m5eqn")
@@ -30,7 +31,7 @@ id = &"gatehouse"
 display_name = "Gatehouse"
 glyph = "G"
 about = "Nothing by itself. You go there for better shops."
-level_texts = PackedStringArray("Open the gate and Trader.", "Nothing new yet.", "Nothing new yet.")
+level_texts = PackedStringArray("Open the gate and Trader.", "Open the gate rests 1 night instead of 2.", "Trader gives 5 free rerolls instead of 3.")
 costs = PackedInt32Array(40, 70, 150)
 castle_level_needed = 3
 buys = Array[ExtResource("1_anag6")]([SubResource("Resource_wk6la"), SubResource("Resource_dirrs")])

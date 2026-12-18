@@ -5,19 +5,21 @@ class_name CastleBuys
 extends RefCounted
 
 ## Power buys: the 3rd one in a day costs 5 more, the 4th 10 more, the 5th 15 more (and so on).
-const SURCHARGE_FROM: int = 3
-const SURCHARGE_STEP: int = 5
-const LOAN_GOLD: int = 15
-const LOAN_BACK: int = 20
-const SAVINGS_GOLD: int = 2
-const HIRE_EXTRA: int = 4
-const TRAIN_BASE: int = 6
-const OPEN_GATE_ODDS: Array[int] = [-6, 0, 0, 4, 2]
+## The numbers live in data/config/economy.tres (EconomyConfig); these names are kept for the screens.
+static var SURCHARGE_FROM: int = EconomyConfig.main().surcharge_from
+static var SAVINGS_GOLD: int = EconomyConfig.main().savings_gold
 
 
 static func surcharge(power_bought_today: int) -> int:
+	var e: EconomyConfig = EconomyConfig.main()
 	var n: int = power_bought_today + 1
-	return maxi(0, n - SURCHARGE_FROM + 1) * SURCHARGE_STEP
+	return maxi(0, n - e.surcharge_from + 1) * e.surcharge_step
+
+
+## Nights a night buy rests after use at this building level (the War Room's Battle plan and the
+## Gatehouse's Open the gate rest less at higher levels), plus difficulty level 2's extra night.
+static func wait_for(run: RunState, bd: BuyData) -> int:
+	return bd.wait_at(run.building_level(_building_of(bd.id))) + run.night_buy_extra_wait()
 
 
 ## Every buy you can use today, in building order. Lines you can't buy right now still show, with
@@ -87,7 +89,7 @@ static func price(run: RunState, bd: BuyData) -> int:
 					cheapest = mini(cheapest, u.cost)
 			return cheapest + bd.price_after(n)
 		&"train_recruit":
-			return 4 * _cheapest_1star(run) + bd.price_after(n)
+			return EconomyConfig.main().train_cost_x * _cheapest_1star(run) + bd.price_after(n)
 	return bd.price_after(n)
 
 
@@ -115,6 +117,8 @@ static func _why_not(run: RunState, bd: BuyData) -> String:
 			return "Ready in %d night%s" % [w, "" if w == 1 else "s"]
 		if bd.not_last_night and run.night >= RunState.NIGHTS:
 			return "Not on the last night"
+	if bd.id == &"loan" and run.loan_due > 0:
+		return "Pay back your last loan first"
 	if bd.once_a_night and run.bought_today.has(bd.id):
 		return "Once a night"
 	match bd.id:
@@ -135,6 +139,9 @@ static func _why_not(run: RunState, bd: BuyData) -> String:
 		&"blessing":
 			if run.boon_choices(1).is_empty():
 				return "No boons left"
+		&"dinner":
+			if run.all_units().is_empty():
+				return "No units in your army"
 	return ""
 
 
@@ -159,7 +166,7 @@ static func options(run: RunState, id: StringName) -> Array[Dictionary]:
 			for o: OwnedUnit in run.all_units():
 				if o.star == 1:
 					out.append({"value": o, "label": o.data.short_name, "sub": "%d-cost" % o.data.cost,
-							"price": 4 * o.data.cost + bd.price_after(n) + extra})
+							"price": EconomyConfig.main().train_cost_x * o.data.cost + bd.price_after(n) + extra})
 		&"heroine":
 			var seen: Dictionary = {}
 			for o: OwnedUnit in run.all_units():
@@ -173,6 +180,9 @@ static func options(run: RunState, id: StringName) -> Array[Dictionary]:
 				out.append({"value": b.id, "label": b.display_name, "sub": b.text, "price": bd.price_after(n) + extra})
 		&"trait":
 			for t: TraitData in run.content.traits:
+				# A Banner: one per trait (GDD section 15, "At most one added trait counts toward any one trait").
+				if id == &"banner" and run.banners.has(t.id):
+					continue
 				out.append({"value": t.id, "label": t.display_name, "sub": "", "price": bd.price_after(n) + extra})
 	return out
 
@@ -183,6 +193,13 @@ static func _data(id: StringName) -> BuyData:
 		if bd != null:
 			return bd
 	return null
+
+
+static func _building_of(id: StringName) -> StringName:
+	for b: BuildingData in Castle.all():
+		if b.buy_by_id(id) != null:
+			return b.id
+	return &""
 
 
 ## Buys it. `pick` is one of options()'s values for buys with a pick.
@@ -199,12 +216,14 @@ static func buy(run: RunState, id: StringName, pick: Variant = null) -> bool:
 		return false
 	var bd: BuyData = _data(id)
 	var cost: int = line.price
+	var what: String = bd.display_name
 	if bd.pick != &"":
 		var found: bool = false
 		for o: Dictionary in options(run, id):
 			if o["value"] == pick:
 				found = true
 				cost = int(o["price"])
+				what = "%s: %s" % [bd.display_name, o["label"]]
 		if not found:
 			return false
 	if not line.can_buy and not (line.why_not == "Not enough gold" and run.gold >= cost):
@@ -219,10 +238,11 @@ static func buy(run: RunState, id: StringName, pick: Variant = null) -> bool:
 		run.bought_today[id] = true
 	if bd.kind == &"night":
 		run.tonight[id] = true
-		var wait: int = bd.wait + run.night_buy_extra_wait()
+		var wait: int = wait_for(run, bd)
 		run.ready_night[id] = run.night + wait + 1
 		if bd.camp:
 			run.camp_ready_night = run.night + wait + 1
+	run.note_buy(what)
 	_apply_now(run, id, pick)
 	run.changed.emit()
 	return true
@@ -236,10 +256,16 @@ static func _apply_now(run: RunState, id: StringName, pick: Variant) -> void:
 			run.drill_tonight = true
 		&"repair":
 			run.repairs_bought += 1
-			run.castle_health = mini(run.castle_max, run.castle_health + RunState.REPAIR_HEALTH)
+			run.castle_health = mini(run.castle_max, run.castle_health + EconomyConfig.main().repair_health)
+		&"feast":
+			# Kitchens level 3: the Feast also heals the castle.
+			if run.building_level(&"kitchens") >= 3:
+				run.castle_health = mini(run.castle_max, run.castle_health + EconomyConfig.main().feast_heal)
 		&"loan":
-			run.gold += LOAN_GOLD
-			run.loan_due += LOAN_BACK
+			run.gold += EconomyConfig.main().loan_gold
+			run.loan_due += EconomyConfig.main().loan_back
+		&"dinner":
+			_dinner(run)
 		&"savings":
 			run.savings += 1
 		&"muster":
@@ -257,11 +283,26 @@ static func _apply_now(run: RunState, id: StringName, pick: Variant) -> void:
 			run.hire_offer.erase(u)
 			run.combine_all()
 		&"train_recruit":
+			# A 2-star stands for 3 copies: the 2 more come out of the pool, and what it is worth when sold
+			# (paid) grows by them, as with a combine. Copies the pool didn't have are marked short.
 			var o: OwnedUnit = pick
-			var left: int = run.pool.count(o.data)
-			run.pool.take(o.data, mini(2, left))
+			var taken: int = mini(2, run.pool.count(o.data))
+			run.pool.take(o.data, taken)
 			o.star = 2
+			o.paid += taken * o.data.cost
+			o.short += 2 - taken
 			run.combine_all()
+
+
+## Great Hall level 3, once a run: every unit in your army gets bond (copies once). Game pays it into the
+## profile (RunState.bond_due).
+static func _dinner(run: RunState) -> void:
+	var seen: Dictionary = {}
+	for o: OwnedUnit in run.all_units():
+		if seen.has(o.data.id):
+			continue
+		seen[o.data.id] = true
+		run.add_bond_due(o.data.id, EconomyConfig.main().dinner_bond)
 
 
 ## Hire: 3 units (4 from castle level 3), one a copy of a unit you own. Same offer all day.
@@ -303,10 +344,11 @@ static func shop_odds(run: RunState) -> Array:
 		return []
 	var row: Array = ShopPool.odds(run.keep_tier).duplicate()
 	var moved: int = 0
+	var gate: Array[int] = EconomyConfig.main().open_gate_odds
 	for i: int in [3, 4]:
 		if int(row[i]) > 0:
-			row[i] = int(row[i]) + OPEN_GATE_ODDS[i]
-			moved += OPEN_GATE_ODDS[i]
+			row[i] = int(row[i]) + gate[i]
+			moved += gate[i]
 	row[0] = maxi(0, int(row[0]) - moved)
 	return row
 
@@ -319,6 +361,9 @@ static func apply_to_fight(run: RunState, s: FightSetup) -> void:
 	for p: UnitPlacement in s.player:
 		if run.drill_tonight:
 			p.add_bonus(Stat.Kind.ATTACK, _value(run, &"drill", &"training_field"))
+			# Training Field level 3: Drill also starts every unit with mana.
+			if run.building_level(&"training_field") >= 3:
+				p.start_mana += EconomyConfig.main().drill_mana
 		if run.tonight.has(&"feast"):
 			p.add_bonus(Stat.Kind.HEALTH, _value(run, &"feast", &"kitchens"))
 		if run.tonight.has(&"shield_wall") and Hex.cell(p.hex).y == front:
@@ -340,16 +385,33 @@ static func _value(run: RunState, id: StringName, building: StringName) -> int:
 	return bd.value_at(run.building_level(building)) if bd != null else 0
 
 
-## Archer's shot: one random enemy (never the boss) out of tonight's first wave.
-static func archers_shot(run: RunState, wave: Array[UnitPlacement]) -> void:
+## Archer's shot: one random enemy (never the boss) out of tonight's first wave. Watchtower level 3: out
+## of the first two waves.
+static func archers_shot_waves(run: RunState) -> int:
+	return 2 if run.building_level(&"watchtower") >= 3 else 1
+
+
+static func archers_shot(run: RunState, wave: Array[UnitPlacement], fight: int = 1) -> void:
 	var can: Array[int] = []
 	for i: int in wave.size():
 		if run.boss_for(run.night) == null or wave[i].data != run.boss_for(run.night):
 			can.append(i)
 	if wave.size() <= 1 or can.is_empty():
 		return
-	var rng: Pcg32 = RngStreams.make(run.run_seed, RngStreams.Stream.WAVES, run.night, 1, 77)
+	var rng: Pcg32 = RngStreams.make(run.run_seed, RngStreams.Stream.WAVES, run.night, fight, 77)
 	wave.remove_at(can[rng.bounded(can.size())])
+
+
+## Free rerolls from the Gatehouse's Trader (its value at this Gatehouse level).
+static func trader_rerolls(run: RunState) -> int:
+	return _value(run, &"trader", &"gatehouse")
+
+
+## Extra units on your board tonight from the War Room's Battle plan (0 without it).
+static func battle_plan_units(run: RunState) -> int:
+	if not run.tonight.has(&"battle_plan"):
+		return 0
+	return maxi(1, _value(run, &"battle_plan", &"war_room"))
 
 
 ## How many nights ahead the Watchtower shows (0 without it).

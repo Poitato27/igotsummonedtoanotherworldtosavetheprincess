@@ -6,5 +6,7 @@
 script = ExtResource("1_5gkkd")
 id = &"payday"
 display_name = "Payday"
-rule_text = "+2 gold for every fight you win tonight."
+rule = "+{v} gold for every fight you win tonight."
 kind = 2
+value = 2
+shown = 2

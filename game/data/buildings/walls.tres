@@ -7,7 +7,7 @@
 script = ExtResource("1_xombo")
 id = &"repair"
 display_name = "Repair"
-effect_text = "Your castle gets 5 health back."
+effect_text = "Your castle gets {repair_health} health back."
 kind = &"now"
 prices = PackedInt32Array(6)
 price_step = 2

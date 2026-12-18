@@ -8,35 +8,23 @@ signal changed
 
 const NIGHTS: int = 10
 const FIGHTS_PER_NIGHT: int = 5
-## Night 0, the first night: 3 fights against wild animals, team size 3, no day before it.
+## Night 0, the first night: 3 fights against wild animals, no day before it.
 const FIRST_NIGHT_FIGHTS: int = 3
-const FIRST_NIGHT_TEAM: int = 3
 const BENCH_SLOTS: int = 9
-const START_GOLD: int = 10
-const CASTLE_HEALTH: int = 60
-const TEAM_SIZE: Array[int] = [3, 4, 5, 5, 6, 6, 7, 7, 8, 8]
 const KINDS: Array[StringName] = [&"calm", &"normal", &"hard", &"normal", &"boss", &"normal", &"normal", &"hard", &"normal", &"final"]
-## Price to reach Keep tier 2, 3, 4.
-const KEEP_PRICES: Array[int] = [15, 25, 40]
-const INTEREST_PRICE: int = 10
-const DRILL_PRICE: int = 8
-const DRILL_ATTACK_PM: int = 60
-const REPAIR_PRICE: int = 6
-const REPAIR_HEALTH: int = 5
-const WALLS_HEALTH: int = 5
 ## Difficulty (GDD section 6): -1 = Story, 0 = Normal, 1..5 = difficulty levels.
 const STORY: int = -1
 const NORMAL: int = 0
 const MAX_DIFFICULTY: int = 5
-## Story: enemies 20% weaker and +20 castle health.
-const STORY_ENEMY_HEALTH_PM: int = -200
-const STORY_CASTLE_BONUS: int = 20
-## Levels 1 and 4: enemies +5% stronger each. Level 3: rerolls cost 3. Level 5: castle health 10 lower.
-const LEVEL_ENEMY_HEALTH_PM: int = 50
-const LEVEL_REROLL_PRICE: int = 3
-const LEVEL5_CASTLE_LOSS: int = 10
-## +15% Renown per difficulty level.
-const LEVEL_RENOWN_PCT: int = 15
+## The gold, health and Renown numbers live in data/config/economy.tres (EconomyConfig). These names are
+## kept for the screens and tests that read them.
+static var START_GOLD: int = EconomyConfig.main().start_gold
+static var CASTLE_HEALTH: int = EconomyConfig.main().castle_health
+static var REPAIR_HEALTH: int = EconomyConfig.main().repair_health
+static var WALLS_HEALTH: int = EconomyConfig.main().walls_health
+static var LEVEL_REROLL_PRICE: int = EconomyConfig.main().level_reroll_price
+## Drill at Training Field level 1 (data/buildings/training_field.tres).
+static var DRILL_ATTACK_PM: int = _drill_level1()
 
 var content: ContentSet
 var rc: RunContent
@@ -107,6 +95,18 @@ var banners: Dictionary = {}
 var champion: StringName = &""
 var hire_offer: Array[UnitData] = []
 var hire_offer_night: int = 0
+## Bond earned by castle buys that the profile hasn't been given yet: unit id -> amount. The Champion's +1
+## for every night she fights and the Great Hall's Dinner. RunState doesn't hold the profile, so Game pays
+## it (Bond.add) and clears this. champion_fought_night: the last night the Champion was on the board.
+var bond_due: Dictionary = {}
+var champion_fought_night: int = -1
+
+## The play log (GDD section 10): one entry a night, oldest first. See log_entry_for().
+## {"night": int, "kind": String, "enemy": String, "modifiers": Array[String], "buys": Array[String],
+##  "wins": int, "losses": int, "castle_start": int, "castle_end": int, "castle_max": int, "boon": String}
+var night_log: Array[Dictionary] = []
+## Day buys since the last night started, for the next log entry.
+var _day_buys: Array[String] = []
 
 var _types: Array[EnemyTypeData] = []
 var _mods: Array[Array] = []
@@ -122,13 +122,24 @@ func _init(p_content: ContentSet, p_run_seed: int, p_advisor: StringName, p_diff
 	pool = ShopPool.new(content)
 	bench.resize(BENCH_SLOTS)
 	if story_mode():
-		castle_max += STORY_CASTLE_BONUS
+		castle_max += econ().story_castle_bonus
 	if difficulty >= 5:
-		castle_max -= LEVEL5_CASTLE_LOSS
+		castle_max -= econ().level5_castle_loss
 	castle_health = castle_max
 	gold = START_GOLD
 	ledger = {"castle_income": 0, "interest": 0, "combat": 0, "spent": 0}
 	_roll_nights()
+
+
+## The run's gold, health and Renown numbers (data/config/economy.tres).
+static func econ() -> EconomyConfig:
+	return EconomyConfig.main()
+
+
+static func _drill_level1() -> int:
+	var tf: BuildingData = load("res://data/buildings/training_field.tres") as BuildingData
+	var bd: BuyData = tf.buy_by_id(&"drill") if tf != null else null
+	return bd.value_at(1) if bd != null else 0
 
 
 ## Night 0 is the first thing a run plays (start_night() opens it). For tools and screen previews that
@@ -150,12 +161,12 @@ func story_mode() -> bool:
 ## Extra enemy health per mille for this run's difficulty (Story -20%, levels 1 and 4 +5% each).
 func enemy_health_pm() -> int:
 	if story_mode():
-		return STORY_ENEMY_HEALTH_PM
+		return econ().story_enemy_health_pm
 	var pm: int = 0
 	if difficulty >= 1:
-		pm += LEVEL_ENEMY_HEALTH_PM
+		pm += econ().level_enemy_health_pm
 	if difficulty >= 4:
-		pm += LEVEL_ENEMY_HEALTH_PM
+		pm += econ().level_enemy_health_pm
 	return pm
 
 
@@ -185,15 +196,15 @@ func night_kind(n: int) -> StringName:
 	return KINDS[clampi(n, 1, NIGHTS) - 1]
 
 
-## Units that can fight on your board tonight (+1 with the War Room's Battle plan).
+## Units that can fight on your board tonight (+1 with the War Room's Battle plan, +2 at War Room level 3).
 func team_size() -> int:
-	return team_size_for(night) + (1 if tonight.has(&"battle_plan") else 0)
+	return team_size_for(night) + CastleBuys.battle_plan_units(self)
 
 
 func team_size_for(n: int) -> int:
 	if n == 0:
-		return FIRST_NIGHT_TEAM
-	return TEAM_SIZE[clampi(n, 1, NIGHTS) - 1]
+		return econ().first_night_team
+	return econ().team_size[clampi(n, 1, NIGHTS) - 1]
 
 
 func enemy_type_for(n: int) -> EnemyTypeData:
@@ -215,6 +226,30 @@ func has_modifier(n: int, id: StringName) -> bool:
 		if m.id == id:
 			return true
 	return false
+
+
+## A night modifier's number (NightModifierData.value) when it is on that night, else 0.
+func modifier_value(n: int, id: StringName) -> int:
+	for m: NightModifierData in modifiers_for(n):
+		if m.id == id:
+			return m.value
+	return 0
+
+
+## The hard nights of this run (3 and 8): the run map marks them from the start (GDD rule 4).
+func hard_nights() -> Array[int]:
+	var out: Array[int] = []
+	for n: int in range(1, NIGHTS + 1):
+		if night_kind(n) == &"hard":
+			out.append(n)
+	return out
+
+
+## What the run map can always show about a night, scouted or not (GDD section 4):
+## {"night", "kind" (&"calm", &"normal", &"hard", &"boss", &"final"), "modifier_count", "boss" (UnitData or null)}.
+## A boss night's count is 0: it has a boss rule instead.
+func night_summary(n: int) -> Dictionary:
+	return {"night": n, "kind": night_kind(n), "modifier_count": modifiers_for(n).size(), "boss": boss_for(n)}
 
 
 ## The boss of night 5 or 10, else null.
@@ -284,19 +319,28 @@ func _dawn() -> void:
 		ledger["combat"] = night_state.combat_gold
 		ledger["interest"] = night_state.interest_gold
 		ledger["spent"] = night_state.spent_gold
-	var income: int = 3 + night
+	var income: int = econ().income_base + night
 	gold += income
 	ledger["castle_income"] = income
 	power_today = 0
 	bought_today.clear()
-	if loan_due > 0:
-		var back: int = mini(gold, loan_due)
-		gold -= back
-		ledger["spent"] = int(ledger.get("spent", 0)) + back
-		loan_due = 0
+	_pay_loan()
 	# Walls: the builders fix 1 / 2 / 3 health every dawn.
 	castle_health = mini(castle_max, castle_health + building_level(&"walls"))
 	changed.emit()
+
+
+## The Bank's Loan is paid back at dawn, as much as your gold allows. What you can't pay stays owed and is
+## paid at the next dawn (GDD section 6). The day ledger shows it as "loan" (and in "spent").
+func _pay_loan() -> void:
+	ledger["loan"] = 0
+	if loan_due <= 0:
+		return
+	var back: int = mini(gold, loan_due)
+	gold -= back
+	loan_due -= back
+	ledger["spent"] = int(ledger.get("spent", 0)) + back
+	ledger["loan"] = back
 
 
 ## The castle for this run: building levels and castle level from the Profile (Castle.levels()).
@@ -330,7 +374,7 @@ func spend(amount: int) -> void:
 
 
 func keep_price() -> int:
-	return 0 if keep_tier >= 4 else KEEP_PRICES[keep_tier - 1]
+	return 0 if keep_tier >= 4 else econ().keep_prices[keep_tier - 1]
 
 
 func upgrade_keep() -> bool:
@@ -339,12 +383,13 @@ func upgrade_keep() -> bool:
 		return false
 	spend(p)
 	keep_tier += 1
+	note_buy("Upgrade Keep to tier %d" % keep_tier)
 	changed.emit()
 	return true
 
 
 func repair_price() -> int:
-	return REPAIR_PRICE + 2 * repairs_bought
+	return econ().repair_price + econ().repair_step * repairs_bought
 
 
 ## Building buys you can use today (GDD section 6), from the buildings this run's castle has.
@@ -369,16 +414,17 @@ func start_night() -> NightState:
 	night_state = ns
 	ledger = {"castle_income": 0, "interest": 0, "combat": 0, "spent": 0}
 	if has_interest:
-		var i: int = mini(3, gold / 10)
+		var i: int = mini(econ().interest_max, gold / econ().interest_step)
 		gold += i
 		ns.interest_gold = i
 		ledger["interest"] = i
 	if savings > 0:
-		gold += CastleBuys.SAVINGS_GOLD * savings
-		ns.interest_gold += CastleBuys.SAVINGS_GOLD * savings
-		ledger["interest"] = int(ledger.get("interest", 0)) + CastleBuys.SAVINGS_GOLD * savings
+		var sv: int = econ().savings_gold * savings
+		gold += sv
+		ns.interest_gold += sv
+		ledger["interest"] = int(ledger.get("interest", 0)) + sv
 	if tonight.has(&"trader"):
-		ns.free_rerolls = 3
+		ns.free_rerolls = CastleBuys.trader_rerolls(self)
 	# Night 0 has no day before it, so no Barracks guard (and no night buys).
 	if night > 0:
 		_barracks_guard()
@@ -386,12 +432,14 @@ func start_night() -> NightState:
 		last_guard = null
 		last_guard_gold = 0
 	ns.begin()
+	_log_night_start()
 	changed.emit()
 	return ns
 
 
-## Barracks level 1: a random 1-cost unit joins your bench. Full bench, or from night 5 on: 2 gold.
-## Level 2 and up: a copy of a 1- or 2-cost unit you own, every night.
+## Barracks level 1: a random 1-cost unit joins your bench (from night 5 on: 2 gold instead).
+## Level 2: a copy of a 1- or 2-cost unit you own, every night. Level 3: a copy of a 1-, 2- or 3-cost unit
+## you own. With a full bench, or nothing to copy left in the pool: 2 gold.
 func _barracks_guard() -> void:
 	last_guard = null
 	last_guard_gold = 0
@@ -399,16 +447,18 @@ func _barracks_guard() -> void:
 	if lvl <= 0:
 		return
 	var slot: int = bench.find(null)
-	if (night >= 5 and lvl == 1) or slot < 0:
-		last_guard_gold = 2
-		gold += 2
+	var bg: int = econ().barracks_gold
+	if (night >= econ().barracks_gold_night and lvl == 1) or slot < 0:
+		last_guard_gold = bg
+		gold += bg
 		return
 	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.SHOP, night, 0, 999)
 	var ones: Array[UnitData] = []
 	var total: int = 0
 	if lvl >= 2:
+		var top_cost: int = 3 if lvl >= 3 else 2
 		for o: OwnedUnit in all_units():
-			if o.data.cost <= 2 and pool.count(o.data) > 0 and not ones.has(o.data):
+			if o.data.cost <= top_cost and pool.count(o.data) > 0 and not ones.has(o.data):
 				ones.append(o.data)
 				total += pool.count(o.data)
 	if ones.is_empty():
@@ -417,8 +467,8 @@ func _barracks_guard() -> void:
 				ones.append(u)
 				total += pool.count(u)
 	if total <= 0:
-		last_guard_gold = 2
-		gold += 2
+		last_guard_gold = bg
+		gold += bg
 		return
 	var r: int = rng.bounded(total)
 	for u: UnitData in ones:
@@ -433,6 +483,7 @@ func _barracks_guard() -> void:
 
 ## Called by NightState when the night's last fight is done.
 func _end_night() -> void:
+	_log_night_end()
 	if night_state != null:
 		night_state.return_shop()
 	drill_tonight = false
@@ -470,6 +521,7 @@ func _finish(won_run: bool) -> void:
 	else:
 		_lost = true
 		castle_health = 0
+	_log_night_end()
 
 
 func is_over() -> bool:
@@ -488,10 +540,33 @@ func nights_survived() -> int:
 ## Renown this run earns (GDD section 4): 8 per night survived, 1 per fight won (night 0 fights don't
 ## count), 30 for a win, then +15% for each difficulty level.
 func renown_earned() -> int:
-	var r: int = 8 * nights_survived() + fights_won + (30 if _won else 0)
+	var total: int = 0
+	for row: Dictionary in renown_rows():
+		total += int(row["value"])
+	return total
+
+
+## The Renown of this run as rows that add up to renown_earned(), for the run end screen:
+## [{"id": StringName, "label": String, "value": int}]. Rows: nights, fights (and win when you won),
+## then the difficulty bonus on levels 1 to 5 ("Difficulty level 2: +30%").
+func renown_rows() -> Array[Dictionary]:
+	var e: EconomyConfig = econ()
+	var rows: Array[Dictionary] = []
+	var nights: int = nights_survived()
+	rows.append({"id": &"nights", "label": "%d night%s survived" % [nights, "" if nights == 1 else "s"],
+			"value": e.renown_per_night * nights})
+	rows.append({"id": &"fights", "label": "%d fight%s won" % [fights_won, "" if fights_won == 1 else "s"],
+			"value": e.renown_per_win * fights_won})
+	if _won:
+		rows.append({"id": &"win", "label": "You won the run", "value": e.renown_run_win})
 	if difficulty > 0:
-		r = r * (100 + LEVEL_RENOWN_PCT * difficulty) / 100
-	return r
+		var base: int = 0
+		for row: Dictionary in rows:
+			base += int(row["value"])
+		var pct: int = e.renown_level_pct * difficulty
+		rows.append({"id": &"difficulty", "label": "Difficulty level %d: +%d%%" % [difficulty, pct],
+				"value": base * (100 + pct) / 100 - base})
+	return rows
 
 
 ## A day on the wall (none before night 0).
@@ -572,6 +647,7 @@ func combine_all() -> bool:
 				for i: int in [1, 2]:
 					var other: OwnedUnit = unit_at(c[i][0], c[i][1])
 					keep.paid += other.paid
+					keep.short += other.short
 					_remove_at(c[i][0], c[i][1])
 				keep.star += 1
 				any = true
@@ -590,6 +666,59 @@ func all_units() -> Array[OwnedUnit]:
 		if o != null:
 			out.append(o)
 	return out
+
+
+# ---------------------------------------------------------------- play log (GDD section 10)
+
+## Bond for a unit, paid into the profile by Game (bond_due).
+func add_bond_due(id: StringName, amount: int) -> void:
+	bond_due[id] = int(bond_due.get(id, 0)) + amount
+
+
+## A day buy, for the next night's log entry (CastleBuys.buy, upgrade_keep).
+func note_buy(what: String) -> void:
+	_day_buys.append(what)
+
+
+## The log entry of night n, or {} when that night hasn't started.
+func log_entry_for(n: int) -> Dictionary:
+	for e: Dictionary in night_log:
+		if int(e["night"]) == n:
+			return e
+	return {}
+
+
+func _log_night_start() -> void:
+	if not log_entry_for(night).is_empty():
+		return
+	var mods: Array[String] = []
+	for m: NightModifierData in modifiers_for(night):
+		mods.append(m.display_name)
+	var et: EnemyTypeData = enemy_type_for(night)
+	night_log.append({"night": night, "kind": String(night_kind(night)), "enemy": et.display_name if et != null else "",
+			"modifiers": mods, "buys": _day_buys.duplicate(), "wins": 0, "losses": 0, "castle_start": castle_health,
+			"castle_end": castle_health, "castle_max": castle_max, "boon": ""})
+	_day_buys.clear()
+
+
+## A fight of tonight was won or lost (NightState.finish_fight).
+func _log_fight(won_fight: bool) -> void:
+	var e: Dictionary = log_entry_for(night)
+	if e.is_empty():
+		return
+	e["wins" if won_fight else "losses"] = int(e["wins" if won_fight else "losses"]) + 1
+	e["castle_end"] = castle_health
+
+
+func _log_night_end() -> void:
+	# Champion: +1 bond for the night she fought (paid by Game, which holds the profile).
+	if champion != &"" and champion_fought_night == night:
+		add_bond_due(champion, 1)
+		champion_fought_night = -1
+	var e: Dictionary = log_entry_for(night)
+	if not e.is_empty():
+		e["castle_end"] = castle_health
+		e["castle_max"] = castle_max
 
 
 # ---------------------------------------------------------------- boons
@@ -626,6 +755,11 @@ func add_boon(id: StringName) -> bool:
 	if b == null or boons.has(id):
 		return false
 	boons.append(id)
+	if boon_pending:
+		# The night 5 boss's boon goes on night 5's log line; a Blessing is a day buy.
+		var e: Dictionary = log_entry_for(5)
+		if not e.is_empty():
+			e["boon"] = b.display_name
 	boon_pending = false
 	gold += b.gold_now
 	castle_max += b.castle_max
@@ -662,6 +796,8 @@ func to_dict() -> Dictionary:
 		"castle": _castle_out(),
 		"bond_run": _ids_out(bond_run), "hangout_day": _ids_out(hangout_day),
 		"night_state": night_state.to_dict() if night_state != null else null,
+		"log": night_log.duplicate(true), "day_buys": _day_buys.duplicate(),
+		"bond_due": _ids_out(bond_due), "champion_fought_night": champion_fought_night,
 	}
 
 
@@ -705,11 +841,40 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 	r._castle_in(d.get("castle", null))
 	r.bond_run = _ids_in(d.get("bond_run", {}))
 	r.hangout_day = _ids_in(d.get("hangout_day", {}))
+	r.night_log = log_in(d.get("log", []))
+	r._day_buys = _strings_in(d.get("day_buys", []))
+	r.bond_due = _ids_in(d.get("bond_due", {}))
+	r.champion_fought_night = int(d.get("champion_fought_night", -1))
 	var ns: Variant = d.get("night_state", null)
 	r.night_state = null
 	if ns is Dictionary and not bool(ns.get("over", false)):
 		r.night_state = NightState.from_dict(r, ns)
 	return r
+
+
+## A play log from JSON (numbers come back as floats): the same shape as night_log.
+static func log_in(v: Variant) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not (v is Array):
+		return out
+	for item: Variant in v:
+		if not (item is Dictionary):
+			continue
+		var e: Dictionary = item
+		out.append({"night": int(e.get("night", 0)), "kind": str(e.get("kind", "")), "enemy": str(e.get("enemy", "")),
+				"modifiers": _strings_in(e.get("modifiers", [])), "buys": _strings_in(e.get("buys", [])),
+				"wins": int(e.get("wins", 0)), "losses": int(e.get("losses", 0)),
+				"castle_start": int(e.get("castle_start", 0)), "castle_end": int(e.get("castle_end", 0)),
+				"castle_max": int(e.get("castle_max", 0)), "boon": str(e.get("boon", ""))})
+	return out
+
+
+static func _strings_in(v: Variant) -> Array[String]:
+	var out: Array[String] = []
+	if v is Array:
+		for x: Variant in v:
+			out.append(str(x))
+	return out
 
 
 ## Saves from before difficulty levels had a story_mode switch.
@@ -776,7 +941,7 @@ static func _ids_in(src: Variant) -> Dictionary:
 static func _unit_out(o: OwnedUnit) -> Variant:
 	if o == null:
 		return null
-	return {"id": String(o.data.id), "star": o.star, "paid": o.paid}
+	return {"id": String(o.data.id), "star": o.star, "paid": o.paid, "short": o.short}
 
 
 func _unit_in(v: Variant) -> OwnedUnit:
@@ -785,4 +950,6 @@ func _unit_in(v: Variant) -> OwnedUnit:
 	var u: UnitData = content.unit_by_id(StringName(str(v.get("id", ""))))
 	if u == null:
 		return null
-	return OwnedUnit.new(u, int(v.get("star", 1)), int(v.get("paid", 0)))
+	var o := OwnedUnit.new(u, int(v.get("star", 1)), int(v.get("paid", 0)))
+	o.short = int(v.get("short", 0))
+	return o

@@ -10,7 +10,9 @@ display_name = "Battle plan"
 effect_text = "One extra unit can fight on your board tonight."
 prices = PackedInt32Array(15)
 wait = 3
-values = PackedInt32Array()
+waits = PackedInt32Array(3, 2, 2)
+effect_texts = PackedStringArray("", "", "Two extra units can fight on your board tonight.")
+values = PackedInt32Array(1, 1, 2)
 shown = PackedInt32Array()
 
 [resource]
@@ -19,7 +21,7 @@ id = &"war_room"
 display_name = "War Room"
 glyph = "R"
 about = "Nothing by itself. You go there for a Battle plan."
-level_texts = PackedStringArray("Battle plan.", "Nothing new yet.", "Nothing new yet.")
+level_texts = PackedStringArray("Battle plan.", "Battle plan rests 2 nights instead of 3.", "Battle plan: two extra units instead of one.")
 costs = PackedInt32Array(50, 90, 180)
 castle_level_needed = 3
 buys = Array[ExtResource("1_i3tcr")]([SubResource("Resource_xtxie")])

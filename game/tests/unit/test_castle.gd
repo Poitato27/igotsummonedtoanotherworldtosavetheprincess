@@ -98,12 +98,13 @@ func test_night_buys_wait() -> void:
 		assert_true(run.buy_day(id), "%s night 1" % id)
 		assert_false(run.buy_day(id), "%s: once tonight" % id)
 		assert_eq(_line(run, id).why_not, "Bought for tonight")
-		for w: int in bd.wait:
+		var wait: int = CastleBuys.wait_for(run, bd)
+		for w: int in wait:
 			_next_day(run)
 			assert_false(_line(run, id).can_buy, "%s rests night %d" % [id, run.night])
 			assert_string_starts_with(_line(run, id).why_not, "Ready in")
 		_next_day(run)
-		assert_true(run.buy_day(id), "%s ready again after %d nights" % [id, bd.wait])
+		assert_true(run.buy_day(id), "%s ready again after %d nights" % [id, wait])
 
 
 func test_one_camp_order_a_night() -> void:
@@ -232,8 +233,9 @@ func test_buys_change_the_fight() -> void:
 	assert_eq(s2.player[0].armor_flat, 12, "front row: Shield wall at Armory level 3")
 	assert_eq(s2.player[1].armor_flat, 0, "back row: no Shield wall")
 	assert_eq(ns2.reroll_price(), 0, "Trader: free rerolls")
+	assert_eq(ns2.free_rerolls, 5, "Trader at Gatehouse level 3: 5 free rerolls")
 	var g: int = run2.gold
-	for i: int in 3:
+	for i: int in 5:
 		assert_true(ns2.reroll())
 	assert_eq(run2.gold, g)
 	assert_eq(ns2.reroll_price(), NightState.REROLL_PRICE)
@@ -317,6 +319,8 @@ func test_castle_levels() -> void:
 	assert_eq(Castle.castle_price(p), 250)
 	assert_false(Castle.raise_castle(p), "needs a won run")
 	p.runs_won = 1
+	assert_false(Castle.raise_castle(p), "a Story win doesn't count")
+	p.normal_wins = 1
 	assert_true(Castle.raise_castle(p))
 	assert_eq(p.castle_level, 4)
 	assert_eq(p.renown, 500 - 60 - 150 - 250)
