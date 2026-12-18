@@ -144,6 +144,7 @@ def main():
     a.add_argument("--seeds", default="1,2")
     a.add_argument("--denoise", default="0.45,0.6")
     a.add_argument("--style")
+    a.add_argument("--prompt", help="use this text instead of the built-in one (both modes)")
     a.add_argument("--mp", type=float, default=1.44, help="output size in megapixels (1.44 = 1600x900)")
     a.add_argument("--out")
     a.add_argument("--sheet", action="store_true")
@@ -160,13 +161,13 @@ def main():
             for s in seeds:
                 t = time.time()
                 if mode == "klein":
-                    g = klein_graph(img, style, KLEIN_STYLE_TEXT if style else KLEIN_TEXT, s, o.mp)
+                    g = klein_graph(img, style, o.prompt or (KLEIN_STYLE_TEXT if style else KLEIN_TEXT), s, o.mp)
                     made.append(run(g, out, f"{base}_klein{'_style' if style else ''}_s{s}"))
                     print(made[-1], f"{time.time() - t:.1f}s", flush=True)
                 elif mode == "zimg":
                     for dn in (float(x) for x in o.denoise.split(",")):
                         t = time.time()
-                        made.append(run(zimg_graph(img, ZIMG_TEXT, s, dn, o.mp), out, f"{base}_zimg_s{s}_d{dn:g}"))
+                        made.append(run(zimg_graph(img, o.prompt or ZIMG_TEXT, s, dn, o.mp), out, f"{base}_zimg_s{s}_d{dn:g}"))
                         print(made[-1], f"{time.time() - t:.1f}s", flush=True)
                 else:
                     raise SystemExit(f"unknown mode {mode}")

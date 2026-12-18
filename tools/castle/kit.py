@@ -43,6 +43,82 @@ def _lin(c):
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
 
 
+# "plain": flat colours (for painting over). "painted": hand-painted-looking surfaces made from shader nodes
+# (stone blocks, roof tiles, cobbles, soft colour blotches), for rendering the game picture straight from Blender.
+STYLE = "plain"
+
+# name: (where the pattern lies, pattern, brick width, row height, mortar size, colour spread)
+#   where: "wall" = on upright faces, "floor" = on the ground; pattern: "brick" or "blotch"
+PATTERN = {
+    "stone":      ("wall", "brick", 0.95, 0.48, 0.035, 0.10),
+    "stone_dark": ("wall", "brick", 0.80, 0.40, 0.035, 0.08),
+    "plaster":    ("wall", "blotch", 0, 0, 0, 0.06),
+    "wood":       ("wall", "brick", 0.25, 3.0, 0.02, 0.10),
+    "roof_red":   ("wall", "brick", 0.42, 0.30, 0.05, 0.12),
+    "roof_slate": ("wall", "brick", 0.40, 0.28, 0.05, 0.10),
+    "cobble":     ("floor", "brick", 0.40, 0.32, 0.06, 0.08),
+    "square":     ("floor", "brick", 0.50, 0.42, 0.05, 0.08),
+    "dirt":       ("floor", "blotch", 0, 0, 0, 0.10),
+    "grass":      ("floor", "blotch", 0, 0, 0, 0.12),
+    "yard":       ("floor", "blotch", 0, 0, 0, 0.10),
+    "leaf":       ("wall", "blotch", 0, 0, 0, 0.15),
+}
+
+
+def _shift(c, f):
+    return tuple(min(1.0, max(0.0, x * f)) for x in c)
+
+
+def _painted(m, name, col):
+    nt = m.node_tree
+    N, L = nt.nodes, nt.links
+    b = N.get("Principled BSDF")
+    where, kind, bw, rh, mortar, spread = PATTERN[name]
+    geo = N.new("ShaderNodeNewGeometry")
+    sep = N.new("ShaderNodeSeparateXYZ")
+    L.new(geo.outputs["Position"], sep.inputs[0])
+    comb = N.new("ShaderNodeCombineXYZ")
+    if where == "wall":                      # walls run along x or y: lay the pattern on (x + y, z)
+        add = N.new("ShaderNodeMath")
+        L.new(sep.outputs[0], add.inputs[0])
+        L.new(sep.outputs[1], add.inputs[1])
+        L.new(add.outputs[0], comb.inputs[0])
+        L.new(sep.outputs[2], comb.inputs[1])
+    else:
+        L.new(sep.outputs[0], comb.inputs[0])
+        L.new(sep.outputs[1], comb.inputs[1])
+    lin = _lin(col)
+    # soft watercolour blotches: a brightness factor between 1 - spread and 1 + spread
+    noise = N.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 0.35
+    noise.inputs["Detail"].default_value = 3.0
+    L.new(geo.outputs["Position"], noise.inputs["Vector"])
+    fac = N.new("ShaderNodeMath")
+    fac.operation = "MULTIPLY_ADD"
+    L.new(noise.outputs["Fac"], fac.inputs[0])
+    fac.inputs[1].default_value = 2 * spread
+    fac.inputs[2].default_value = 1 - spread
+    scale = N.new("ShaderNodeVectorMath")
+    scale.operation = "SCALE"
+    L.new(fac.outputs[0], scale.inputs["Scale"])
+    if kind == "brick":
+        br = N.new("ShaderNodeTexBrick")
+        br.inputs["Scale"].default_value = 1.0
+        br.inputs["Brick Width"].default_value = bw
+        br.inputs["Row Height"].default_value = rh
+        br.inputs["Mortar Size"].default_value = mortar
+        br.inputs["Mortar Smooth"].default_value = 0.3
+        br.inputs["Bias"].default_value = 0.0
+        br.inputs["Color1"].default_value = (*_shift(lin, 0.92), 1)
+        br.inputs["Color2"].default_value = (*_shift(lin, 1.06), 1)
+        br.inputs["Mortar"].default_value = (*_shift(lin, 0.68), 1)
+        L.new(comb.outputs[0], br.inputs["Vector"])
+        L.new(br.outputs["Color"], scale.inputs[0])
+    else:
+        scale.inputs[0].default_value = lin
+    L.new(scale.outputs[0], b.inputs["Base Color"])
+
+
 def material(name):
     m = bpy.data.materials.get("kit_" + name)
     if m:
@@ -55,6 +131,8 @@ def material(name):
     b.inputs["Roughness"].default_value = rough
     b.inputs["Metallic"].default_value = metal
     m.diffuse_color = (*_lin(col), 1.0)
+    if STYLE == "painted" and name in PATTERN:
+        _painted(m, name, col)
     return m
 
 

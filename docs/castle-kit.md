@@ -155,3 +155,22 @@ A layout can change them: `[camera.iso]` with `yaw`, `pitch` and `zoom` (1.0 fit
   Pictures: project folder `castle_kit/pieces/`.
 
 Pictures: project folder `castle_kit/test/` (renders, plan) and `castle_kit/test/paint/` (paint sheets).
+
+## The low yard view (Jorn, 18 Dec: render the castle grounds straight from Blender)
+
+The castle grounds screen is now planned as a low view: the camera stands on the wall (the home screen) and
+pans right, looking across the yard to the far corner and its two walls. Everything is rendered from the
+Blender build, so the layout works with simple models now and each building gets nicer over time.
+
+```
+blender -b --factory-startup -P tools/castle/build.py -- castle/layouts/test.toml --cams yard --style painted
+```
+
+- `yard` camera: a normal (perspective) camera; move it with `[camera.yard] eye`, `look`, `lens` in the layout.
+- `--style painted`: stone blocks, roof tiles and cobbles made by shader nodes, soft colour blotches, brighter
+  light, a blue sky, brown ink outlines (Freestyle) on standing pieces, and hills with trees round the castle.
+  About 15 s on Jorn's PC.
+- Test on Jorn's PC: the raw painted render reads clearly but still looks like a 3D mockup. A light klein
+  paint-over (`paint.py --mode klein --prompt "..."`) keeps every building in place and gives a bright, clean
+  watercolour; Z-Image at 0.3 changes almost nothing, at 0.45 it starts adding things. Pictures:
+  project folder `castle_kit/yard/`.
