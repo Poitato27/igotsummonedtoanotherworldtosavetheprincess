@@ -64,4 +64,4 @@ func _draw() -> void:
 	var pc := Vector2(r.end.x - 18, r.end.y - 10 + lift)
 	Coin.paint(self, pc, 13.0, str(unit.cost), short)
 	if short:
-		Period.text_centered(self, Period.XBOLD_FONT, 13, "Need gold", Vector2(size.x * 0.5, 22 + lift), Period.RED_TEXT)
+		Period.text_centered(self, Period.XBOLD_FONT, Period.CAPTION, "Need gold", Vector2(size.x * 0.5, 22 + lift), Period.RED_TEXT)

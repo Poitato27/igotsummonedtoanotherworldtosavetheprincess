@@ -15,7 +15,7 @@ extends PeriodButton
 
 
 func _get_minimum_size() -> Vector2:
-	return Vector2(Period.TITLE_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 40.0, font_size * 1.55 + (18.0 if sub != "" else 0.0))
+	return Vector2(Period.TITLE_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 40.0, font_size * 1.55 + (22.0 if sub != "" else 0.0))
 
 
 func _draw() -> void:
@@ -27,13 +27,13 @@ func _draw() -> void:
 		col = Color(Period.INK3, 0.75)
 	elif lit():
 		col = Period.RED_TEXT
-	var cy: float = size.y * 0.5 - (9.0 if sub != "" else 0.0)
+	var cy: float = size.y * 0.5 - (11.0 if sub != "" else 0.0)
 	if align_left:
 		var asc: float = Period.TITLE_FONT.get_ascent(font_size)
 		draw_string(Period.TITLE_FONT, Vector2(18, cy + asc * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, col)
 	else:
 		Period.text_centered(self, Period.TITLE_FONT, font_size, text, Vector2(size.x * 0.5, cy), col)
 	if sub != "":
-		Period.text_centered(self, Period.BOLD_FONT, 14, sub, Vector2(size.x * 0.5, cy + font_size * 0.62), Period.INK2)
+		Period.text_centered(self, Period.BOLD_FONT, Period.CAPTION, sub, Vector2(size.x * 0.5, cy + font_size * 0.62), Period.INK2)
 	if rule:
 		Period.dashed(self, Vector2(size.x * 0.06, size.y - 1), Vector2(size.x * 0.94, size.y - 1), Color(Period.INK3, 0.45), 3.0, 3.0, 1.0)

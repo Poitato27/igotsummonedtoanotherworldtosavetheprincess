@@ -39,7 +39,7 @@ func _draw() -> void:
 	var r: float = 60.0
 	# banner behind the disc
 	var pip_w: float = 34.0
-	var text_w: float = Period.XBOLD_FONT.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+	var text_w: float = Period.XBOLD_FONT.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL).x
 	var x0: float = c.x + 40.0
 	var x1: float = c.x + r + 18.0 + pips.size() * pip_w + text_w + 46.0
 	var y0: float = 36.0
@@ -57,8 +57,8 @@ func _draw() -> void:
 		_shield(Rect2(px, y0 + 7, 22, 28), p)
 		px += pip_w
 	var ty: float = (y0 + y1) * 0.5 + 6.0
-	draw_string(Period.XBOLD_FONT, Vector2(px + 4, ty + 1), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0, 0, 0, 0.7))
-	draw_string(Period.XBOLD_FONT, Vector2(px + 4, ty - 1), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Period.CREAM)
+	draw_string(Period.XBOLD_FONT, Vector2(px + 4, ty + 1), line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Color(0, 0, 0, 0.7))
+	draw_string(Period.XBOLD_FONT, Vector2(px + 4, ty - 1), line, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.CREAM)
 	# the disc
 	for i: int in 5:
 		draw_circle(c + Vector2(0, 6), r + 7.0 - i * 1.5, Color(0, 0, 0, 0.14))

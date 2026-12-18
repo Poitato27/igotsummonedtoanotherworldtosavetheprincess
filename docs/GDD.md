@@ -85,6 +85,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **team size** | How many units can stand on your board. |
 | **star** | A unit's rank. Three copies make a 2-star, three 2-stars make a 3-star. |
 | **trait** | A group units belong to, like Knight or Royal Guard. More on the board gives a bigger bonus. |
+| **role** | Where a unit stands and how she fights: Front, Fighter, Sneak, Shooter, Caster or Healer. Shown on her sheet. Role words are never trait names. |
 | **gold** | The only money during a run. |
 | **castle health** | Your life. Lost fights take it down. |
 | **Upgrade Keep** | A gold buy during a run that opens the next unit cost in the shop (3, then 4, then 5). |
@@ -305,7 +306,7 @@ Names, faces and outfits of the 12 non-heroine units can change with the new art
 cut units in the balance table stay in the data, unused.
 
 **How stats are made** (already worked out in the table): base numbers by cost, then a change by role
-(Knight, Archer, Mage, Cleric, Melee), then stars, then traits and buys. See
+(Front, Shooter, Caster, Healer, Fighter, Sneak), then stars, then traits and buys. See
 [`reference/balance/README.md`](../reference/balance/README.md).
 
 ### Traits
@@ -389,8 +390,8 @@ only something to survive.
 | Full moon | Enemies attack 10% faster. | hurts |
 | Frost | All abilities cost 10 more mana. | hurts |
 | Siege ladders | Every fight has one more enemy. | hurts |
-| Clear sky | Your Archers have 1 more range. | helps |
-| Holy night | Your Clerics heal 25% more. | helps |
+| Clear sky | Your Archers and Shooters have 1 more range. | helps |
+| Holy night | Your Clerics and Healers heal 25% more. | helps |
 | Payday | +2 gold for every fight you win tonight. | helps |
 
 Hard nights roll two that hurt. A normal night rolls one from the whole list. Night 2 never rolls Siege
@@ -446,7 +447,7 @@ wall walk in the middle. Everything you do every day is on this screen:
   Total. Under the ledger, **Ready to buy** lists the building buys you can use today. Each line shows only the
   buy's name, what it does and its price, and pressing a line buys it. "Turn to the castle" sits below the
   panel.
-- **Your advisor, in the middle:** one short tip about tonight in her own voice, and her **Hang out** button
+- **Your advisor, in the middle:** one short tip about tonight in her own voice, and her **Hang Out** button
   with its price. A glowing heart shows when she has a heart ready (section 8).
 - **Tonight, on the right:** the night number, its kind and its 5 fights, the enemy type and night modifiers
   with one line each on what they do (always shown for tonight; the Watchtower shows the nights ahead), and
@@ -765,7 +766,7 @@ UI rules that hold for any look:
   1280 × 800. Names and flavor text can be 16 px.
 - Every price shows as a number with a coin icon. Every action that costs something shows its result before
   you press it ("23 → 21 gold", "Knight 3 → 4").
-- Buttons are one to three words, verb first: "Start night", "Upgrade Keep", "Hang out".
+- Buttons are one to three words, verb first: "Start night", "Upgrade Keep", "Hang Out".
 
 ### Sound and voice
 

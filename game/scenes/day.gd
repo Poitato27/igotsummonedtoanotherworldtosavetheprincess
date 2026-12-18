@@ -2,7 +2,7 @@
 ## the middle, Tonight on the right, Start night below it.
 extends Control
 
-const MAX_BUY_ROWS: int = 4
+const MAX_BUY_ROWS: int = 3
 
 var run: RunState
 var _rng := RandomNumberGenerator.new()
@@ -18,6 +18,11 @@ var _castle: WaxSeal
 var _hang: IronButton
 var _advisor_heart: HeartIcon
 var _hearts_note: Label
+
+## Today's tip, picked once at dawn and kept for the whole day (buys and trips to the castle
+## grounds don't change it). Keyed by run and night.
+static var _tip_day: String = ""
+static var _tip_text: String = ""
 
 
 func _ready() -> void:
@@ -85,7 +90,7 @@ func _build_greywall() -> void:
 
 
 func _section(text: String) -> Label:
-	var l := Period.title_label(text, 21, Period.RED_TEXT)
+	var l := Period.title_label(text, Period.BODY, Period.RED_TEXT)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return l
 
@@ -119,16 +124,16 @@ func _build_advisor() -> void:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 8)
 	h.add_child(Period.title_label(d.short_name if d != null else "Advisor", 26, Period.BLUE))
-	var sub := Period.label("YOUR ADVISOR", 13, Period.INK2, Period.XBOLD_FONT)
+	var sub := Period.label("YOUR ADVISOR", Period.CAPTION, Period.INK2, Period.XBOLD_FONT)
 	sub.size_flags_vertical = Control.SIZE_SHRINK_END
 	h.add_child(sub)
 	v.add_child(h)
-	_tip = Period.label("", 17, Period.INK)
+	_tip = Period.label("", Period.SMALL, Period.INK)
 	_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_tip.custom_minimum_size = Vector2(306, 0)
 	v.add_child(_tip)
 	_hang = IronButton.new()
-	_hang.text = "Hang out"
+	_hang.text = "Hang Out"
 	_hang.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_hang.pressed.connect(func() -> void: Hangout.open(run.advisor, self))
 	var hang_row := HBoxContainer.new()
@@ -139,7 +144,7 @@ func _build_advisor() -> void:
 	_advisor_heart.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hang_row.add_child(_advisor_heart)
 	v.add_child(hang_row)
-	_hearts_note = Period.label("", 15, Color("b0304e"), Period.BOLD_FONT)
+	_hearts_note = Period.label("", Period.SMALL, Color("a02a44"), Period.BOLD_FONT)
 	_hearts_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hearts_note.custom_minimum_size = Vector2(306, 0)
 	v.add_child(_hearts_note)
@@ -210,16 +215,16 @@ func refresh() -> void:
 		shown += 1
 		_buy_row(b.display_name, b.effect_text, b.price, _buy.bind(b.id) if b.pick == &"" else _open_castle_at.bind(b.building))
 	if not has_keep and run.keep_price() > 0:
-		_buy_row("Upgrade Keep", "One more unit on the board.", run.keep_price(), _buy_keep)
+		_buy_row("Upgrade Keep", "Your shop sells %d-cost units from now on." % (run.keep_tier + 2), run.keep_price(), _buy_keep)
 	if more > 0:
-		_buys.add_child(Period.label("%d more on the castle grounds." % more, 16, Period.INK2, Period.ITALIC_FONT))
+		_buys.add_child(Period.label("%d more on the castle grounds." % more, Period.SMALL, Period.INK2, Period.ITALIC_FONT))
 	if _buys.get_child_count() == 0:
-		_buys.add_child(Period.label("Nothing to buy today.", 16, Period.INK2, Period.ITALIC_FONT))
+		_buys.add_child(Period.label("Nothing to buy today.", Period.SMALL, Period.INK2, Period.ITALIC_FONT))
 	# tonight
 	for c: Node in _tonight.get_children():
 		c.queue_free()
 	var kind: String = String(run.night_kind(run.night))
-	var head := Period.label("Night %d · %s · 5 fights" % [run.night, kind], 19, Period.INK3)
+	var head := Period.label("Night %d: a %s night with 5 fights." % [run.night, kind], Period.SMALL, Period.INK2)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tonight.add_child(head)
 	var et: EnemyTypeData = run.enemy_type_for(run.night)
@@ -238,23 +243,37 @@ func refresh() -> void:
 				mods.append(m.display_name)
 			var line: String = "Night %d: %s" % [n, net.display_name if net != null else "?"]
 			if not mods.is_empty():
-				line += " · " + ", ".join(mods)
-			_tonight.add_child(Period.label(line, 15, Period.INK2))
+				line += ", with " + " and ".join(mods)
+			var al := Period.label(line, Period.SMALL, Period.INK2)
+			al.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			al.custom_minimum_size.x = 320
+			_tonight.add_child(al)
 	_tonight.add_child(HSeparator.new())
 	var team := RichTextLabel.new()
 	team.bbcode_enabled = true
 	team.fit_content = true
 	team.scroll_active = false
+	_rich_size(team)
 	team.text = "[b]Team size:[/b] %d units on the board" % run.team_size()
 	_tonight.add_child(team)
-	var foot := Period.label("Night 5 ends with a boss." if run.night < 5 else "Night 10 is the last night.", 15, Period.INK3, Period.ITALIC_FONT)
+	var foot := Period.label("Night 5 ends with a boss." if run.night < 5 else "Night 10 is the last night.", Period.SMALL, Period.INK2, Period.ITALIC_FONT)
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tonight.add_child(foot)
 	_refresh_hang_out()
-	_tip.text = "\"%s\"" % AdvisorTips.pick(run, _rng) if AdvisorTips.pick(run, _rng) != "" else "\"Look at tonight's enemies and pick your team for them.\""
+	_tip.text = "\"%s\"" % _todays_tip()
 
 
-## The advisor's Hang out button (price, a glowing heart when hers is ready) and a note about the others.
+func _todays_tip() -> String:
+	var day_key: String = "%d:%d:%s" % [run.get_instance_id(), run.night, run.advisor]
+	if day_key != _tip_day:
+		_tip_day = day_key
+		_tip_text = AdvisorTips.pick(run, _rng)
+		if _tip_text == "":
+			_tip_text = "Look at tonight's enemies and pick your team for them."
+	return _tip_text
+
+
+## The advisor's Hang Out button (price, a glowing heart when hers is ready) and a note about the others.
 func _refresh_hang_out() -> void:
 	var prof: Profile = Bond.profile()
 	_hang.price = Bond.price(prof, run)
@@ -266,7 +285,7 @@ func _refresh_hang_out() -> void:
 			var d: UnitData = Game.content.unit_by_id(id)
 			others.append(d.short_name if d != null else String(id))
 	if ready:
-		_hearts_note.text = "Heart %d is ready. Hang out with her to see it." % Bond.next_heart(prof, run.advisor)
+		_hearts_note.text = "Heart %d is ready. Hang Out with her to see it." % Bond.next_heart(prof, run.advisor)
 	elif not others.is_empty():
 		_hearts_note.text = "%s %s a heart ready." % [", ".join(others), "has" if others.size() == 1 else "have"]
 	else:
@@ -276,7 +295,7 @@ func _refresh_hang_out() -> void:
 
 func _ledger_row(name: String, amount: int, bold: bool) -> void:
 	var font: Font = Period.XBOLD_FONT if bold else Period.BODY_FONT
-	var l := Period.label(name, 19 if bold else 17, Period.INK, font)
+	var l := Period.label(name, Period.BODY if bold else Period.SMALL, Period.INK, font)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.custom_minimum_size.x = 250
 	_ledger.add_child(l)
@@ -285,7 +304,7 @@ func _ledger_row(name: String, amount: int, bold: bool) -> void:
 		col = Period.RED_TEXT
 	elif bold and amount > 0:
 		col = Period.GREEN
-	var a := Period.label(("+%d" % amount) if amount > 0 else ("−%d" % -amount if amount < 0 else "0"), 17, col, Period.XBOLD_FONT)
+	var a := Period.label(("+%d" % amount) if amount > 0 else ("−%d" % -amount if amount < 0 else "0"), Period.BODY if bold else Period.SMALL, col, Period.XBOLD_FONT)
 	a.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	a.custom_minimum_size.x = 80
 	_ledger.add_child(a)
@@ -315,9 +334,15 @@ func _rule_row(name: String, rule: String, col: Color) -> Control:
 	t.fit_content = true
 	t.scroll_active = false
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_rich_size(t)
 	t.text = "[b]%s:[/b] %s" % [name, rule]
 	h.add_child(t)
 	return h
+
+
+func _rich_size(t: RichTextLabel) -> void:
+	for k: String in ["normal_font_size", "bold_font_size", "italics_font_size"]:
+		t.add_theme_font_size_override(k, Period.SMALL)
 
 
 func _buy(id: StringName) -> void:
@@ -333,7 +358,7 @@ func _buy_keep() -> void:
 	if not run.upgrade_keep():
 		Toast.show_text(self, "You need %d more gold." % maxi(0, run.keep_price() - run.gold))
 		return
-	Toast.show_text(self, "The keep is bigger now: %d units on the board." % run.team_size())
+	Toast.show_text(self, "Your shop sells %d-cost units from now on." % (run.keep_tier + 1))
 	_refresh_keep_focus()
 
 
@@ -365,22 +390,29 @@ func _open_castle() -> void:
 	Game.goto(Game.CASTLE)
 
 
-## A Ready to buy line: name and effect on the left, price on the right.
+## A Ready to buy line: name and effect on the left, price on the right. As tall as its effect text.
 class BuyRow extends PeriodButton:
+	const W: float = 330.0
+	const TEXT_W: float = W - 70.0
 	var effect: String = ""
 	var price: int = 0
 	var short: bool = false
 
 	func _init() -> void:
 		super._init()
-		custom_minimum_size = Vector2(330, 60)
+		custom_minimum_size = Vector2(W, 60)
+
+	func _ready() -> void:
+		var lines: int = roundi(Period.BODY_FONT.get_multiline_string_size(effect, HORIZONTAL_ALIGNMENT_LEFT, TEXT_W, Period.SMALL).y / Period.BODY_FONT.get_height(Period.SMALL))
+		custom_minimum_size.y = 34.0 + Period.BODY_FONT.get_height(Period.SMALL) * clampi(lines, 1, 3) + 4.0
 
 	func _draw() -> void:
 		if lit():
 			draw_colored_polygon(Period.round_rect(Rect2(Vector2(-6, 0), size + Vector2(12, 0)), 6.0), Color(0.55, 0.36, 0.12, 0.15))
-		var ink: Color = Period.INK if not short else Period.INK3
-		draw_string(Period.XBOLD_FONT, Vector2(4, 20), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Period.RED_TEXT if lit() else ink)
-		draw_multiline_string(Period.BODY_FONT, Vector2(4, 38), effect, HORIZONTAL_ALIGNMENT_LEFT, size.x - 70, 14, 2, Period.INK2)
-		Coin.paint(self, Vector2(size.x - 46, size.y * 0.5 - 2), 10.0, "", short)
-		draw_string(Period.XBOLD_FONT, Vector2(size.x - 32, size.y * 0.5 + 4), str(price), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Period.GOLD_DARK if not short else Period.RED_TEXT)
+		# INK2 rather than a pale grey when you can't afford it: the price turns red to say so
+		var ink: Color = Period.INK if not short else Period.INK2
+		draw_string(Period.XBOLD_FONT, Vector2(4, 22), text, HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.RED_TEXT if lit() else ink)
+		draw_multiline_string(Period.BODY_FONT, Vector2(4, 44), effect, HORIZONTAL_ALIGNMENT_LEFT, TEXT_W, Period.SMALL, 3, Period.INK2)
+		Coin.paint(self, Vector2(size.x - 46, size.y * 0.5 - 2), 11.0, "", short)
+		draw_string(Period.XBOLD_FONT, Vector2(size.x - 32, size.y * 0.5 + 5), str(price), HORIZONTAL_ALIGNMENT_LEFT, -1, Period.SMALL, Period.GOLD_DARK if not short else Period.RED_TEXT)
 		Period.dashed(self, Vector2(0, size.y - 1), Vector2(size.x, size.y - 1), Color(Period.INK3, 0.4), 3.0, 3.0, 1.0)

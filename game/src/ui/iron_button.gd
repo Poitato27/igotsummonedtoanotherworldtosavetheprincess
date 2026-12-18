@@ -1,4 +1,4 @@
-## Iron pill button for small actions (Back, Reroll, Hang out, See the tally). Can carry a price.
+## Iron pill button for small actions (Back, Reroll, Hang Out, See the tally). Can carry a price.
 @tool
 class_name IronButton
 extends PeriodButton
@@ -8,7 +8,7 @@ extends PeriodButton
 		price = v
 		update_minimum_size()
 		queue_redraw()
-@export var font_size: int = 19
+@export var font_size: int = Period.SMALL
 @export var icon_text: String = ""   # one glyph drawn before the text (e.g. a heart)
 @export var icon_color: Color = Color("e86a8a")
 @export var round_only: bool = false  # a round iron knob (menu, lock)

@@ -104,3 +104,68 @@ func test_night_shop_buy_updates_gold() -> void:
 	assert_lt(Game.run.gold, before)
 	var gold_coin: Coin = scene.get("_gold")
 	assert_eq(gold_coin.value, str(Game.run.gold))
+
+
+func test_advisor_tip_stays_the_same_all_day() -> void:
+	Game.run = RunState.new(Game.content, 11, &"kes")
+	Game.run.skip_first_night()
+	Game.run.night = 4
+	Game.run.gold = 60
+	var scene: Node = await _check(SCREENS[2])
+	var tip: Label = scene.get("_tip")
+	var first: String = tip.text
+	assert_ne(first, "")
+	for i: int in 6:
+		Game.run.gold = 60 - i * 9
+		scene.call("refresh")
+		assert_eq(tip.text, first, "the tip doesn't change after a buy")
+	scene.queue_free()
+	await wait_process_frames(1)
+	var again: Node = await _check(SCREENS[2])
+	assert_eq((again.get("_tip") as Label).text, first, "back from the castle grounds: the same tip")
+
+
+func test_empty_unit_sheet_shows_the_next_fight() -> void:
+	Game.run = RunState.new(Game.content, 7, &"isolde")
+	Game.run.skip_first_night()
+	Game.night = Game.run.start_night()
+	var sheet := UnitSheet.new()
+	sheet.config = Game.content.config
+	add_child_autofree(sheet)
+	await wait_process_frames(1)
+	sheet.show_empty()
+	var texts: PackedStringArray = []
+	for n: Node in sheet.find_children("*", "", true, false):
+		if n is Label:
+			texts.append((n as Label).text)
+		elif n is RichTextLabel:
+			texts.append((n as RichTextLabel).get_parsed_text())
+	var all: String = "\n".join(texts)
+	assert_string_contains(all, "Next fight")
+	assert_string_contains(all, "%d enemies" % Game.night.ghost_wave().size())
+	assert_string_contains(all, "takes up to %d damage" % Game.night.at_stake())
+
+
+func test_traits_scroll_shows_seven_traits_inside_the_rods() -> void:
+	var list: Array[Dictionary] = []
+	for t: TraitData in Game.content.traits:
+		if list.size() >= 7:
+			break
+		var count: int = t.tiers[0] if not t.tiers.is_empty() else 1
+		list.append({"trait": t, "count": count, "tier": t.tier_for(count)})
+	assert_eq(list.size(), 7, "the content has 7 traits")
+	var host := Control.new()
+	host.size = Vector2(1600, 900)
+	add_child_autofree(host)
+	var scroll := TraitsScroll.new()
+	scroll.position = Vector2(26, 140)
+	scroll.size = Vector2(300, 440)
+	host.add_child(scroll)
+	scroll.set_traits(list)
+	await wait_process_frames(2)
+	var rows: VBoxContainer = scroll.get("_rows")
+	assert_eq(rows.get_child_count(), 7, "one row for each trait")
+	var bottom: float = scroll.get_global_rect().end.y - 26.0   # the bottom rod
+	for r: Node in rows.get_children():
+		assert_lt((r as Control).get_global_rect().end.y, bottom + 0.5, "row ends above the bottom rod")
+	assert_lt(scroll.get_global_rect().end.y, 900.0 - 104.0, "the scroll stays above the shelf")

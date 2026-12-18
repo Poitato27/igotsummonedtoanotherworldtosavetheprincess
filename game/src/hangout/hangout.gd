@@ -74,7 +74,7 @@ func _build() -> void:
 	var p := PeriodPanel.new()
 	p.shape = PeriodPanel.Shape.ARCH
 	p.arch_height = 70.0
-	p.title = "Hang out tonight"
+	p.title = "Hang Out"
 	p.ribbon_blue = true
 	p.pad = Vector4(60, 0, 60, 26)
 	p.custom_minimum_size = Vector2(1080, 0)
@@ -223,7 +223,7 @@ func refresh() -> void:
 	if why != "" and run != null and not Bond.done_today(run, selected):
 		_info.text += " [color=#9a2a20]%s[/color]" % why
 	var p_text: String = "free" if price == 0 else str(price)
-	_seal.text = "Hang out\n%s" % p_text
+	_seal.text = "Hang Out\n%s" % p_text
 	_seal.disabled = run == null
 
 
