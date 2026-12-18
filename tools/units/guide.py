@@ -31,7 +31,7 @@ import bmesh
 from mathutils import Matrix, Quaternion, Vector
 
 PITCH = 48.0
-FACINGS = {"front": 35.0, "back": 145.0}   # unit yaw; 0 = looks straight at the camera, 180 = back to the camera
+FACINGS = {"front": 35.0, "back": 155.0}   # unit yaw; 0 = looks straight at the camera, 180 = back to the camera
 RES = (512, 640)
 ORTHO = 2.4                                # metres the picture is tall
 AXES = {"X": Vector((1, 0, 0)), "Y": Vector((0, 1, 0)), "Z": Vector((0, 0, 1))}

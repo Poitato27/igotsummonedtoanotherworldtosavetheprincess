@@ -28,6 +28,12 @@ TEXT = {
 }
 TEXT["clay"] = TEXT["flat"].replace("the simple figure", "the grey clay figure")
 TEXT["shade"] = TEXT["flat"]
+BACK_TEXT = ("Repaint image 1 as the character from image 2, SEEN FROM BEHIND. We look at her back: we see the back "
+             "of her head, her long hair falling down her back and the back of her robe. Her face is NOT visible, she "
+             "looks away from us, into the picture. Keep the exact pose, arm positions, camera angle from above, size "
+             "and place in the frame of the simple figure in image 1, and keep the book in her hand where it is. Use "
+             "the hair, clothes, colours and soft painted anime style of image 2. Full body from head to feet. Plain "
+             "white background, no shadow, no effects, no text.")
 LOOK_TEXT = ("Repaint this simple 3D figure as a finished soft painted anime game character: {look}. Keep the exact "
              "pose, arm and leg positions, which way the body and head face, camera angle from above, size and place "
              "in the frame. Keep the item in her hand. Full body from head to feet. Plain white background, no "
@@ -148,7 +154,8 @@ def paint_one(method, gimg, ref, look, seed, out, name):
     if method == "text":
         return run(graph(gimg, None, LOOK_TEXT.format(look=look), seed))
     if method.startswith("i2i"):
-        return run(graph(gimg, ref, TEXT["flat"], seed, start=gimg, denoise=int(method[3:]) / 100))
+        text = BACK_TEXT if name.startswith("back_") else TEXT["flat"]
+        return run(graph(gimg, ref, text, seed, start=gimg, denoise=int(method[3:]) / 100))
     if method.startswith("two"):
         step1 = os.path.join(out, name.replace(method, "text") + "_full.png")
         if not os.path.exists(step1):
