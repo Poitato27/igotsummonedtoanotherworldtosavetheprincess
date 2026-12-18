@@ -614,8 +614,9 @@ from fights, but Hang Out still works with her, so a heroine who costs 4 or 5 is
   day, the heroine gets a glowing heart on the day screen. Hang Out with her in the Great Hall (3 gold, 5 for a
   second Hang Out that day) and her scene plays. You choose the day, so you can also save it for later.
 - **What a Hang Out plays.** If she has a heart ready, the Hang Out plays that heart's scene. If not, it plays
-  a short evening with her (about a minute): a small moment that fits how close you are, picked from her
-  evening pool. Or you can pick a **favorite moment** instead: a short part of one of her heart scenes you've
+  a **short evening**: a few lines of text on a dark screen, like "You and Greta share a drink in the tavern
+  after the night's fighting." It's one shared pool of simple places and activities (the gate, the wall walk,
+  the tavern, the training yard) with her name filled in, then the bond goes up. No art, no voice. Or you can pick a **favorite moment** instead: a short part of one of her heart scenes you've
   already seen, marked in the writing as a moment worth seeing again. You get the +6 bond either way.
 - **Great Hall level 2 makes your first Hang Out each day free**, so a bigger castle means you can see more of
   the story without spending gold on it.
@@ -798,8 +799,9 @@ tools/         voice, castle kit, unit painting, balance sims, data checks
   contractions, and a pause on its own line only when it's a real pause. Each heroine has to sound like
   herself: swap her name for another's, and if nothing feels wrong, it gets rewritten.
 - **Writing per heroine:** 5 heart scenes, each with 1 or 2 marked favorite moments (a short part that still
-  works on its own), and an evening pool of 9 short evenings (3 for hearts 0-1, 3 for hearts 2-3, 3 for
-  hearts 4-5). Other units get 3 short evenings each.
+  works on its own).
+- **Short evenings:** one shared pool of about 12 short texts (2-3 lines each) that work with any unit, with
+  the name filled in.
 - **Writing checks:** a script checks word level, sentence length runs, banned phrases and game terms, then a
   read-aloud pass and a pass per heroine voice.
 - **Voices:** written lines go into `tools/voice/lines.csv`, and `bake.py` makes 4 takes per line and keeps the
