@@ -55,4 +55,5 @@ the full text, quotes included.
 | `run_end_lines.json` | `lines.<heroine>.won` / `.lost` | The advisor's line on the run end screen. |
 | `boss_lines.json` | `bosses.brannoc` and `.vex`: `intro`, `half`. `bosses.malgrave`: `intro`, `half`, `final_stand`, `defeat`, `victory` | `intro` on the boss prep screen, `half` at half health, `final_stand` on the Final stand prep, `defeat` when you beat him, `victory` when the castle falls. |
 | `dawn_lines.json` | `lines.<heroine>.breached` / `.heavy_loss` / `.clean` / `.plain`, each a list | One a day from a heroine on your board. Use the first key that matches last night: breached (castle health 37% or less), heavy_loss (the castle lost 10 or more health), clean (no fight lost), else plain. |
-| `unit_chats.json` | `chats.<unit id>.1` / `.2`, one line each (about 40 words) | When one of the 12 other units reaches bond step 1 or 2. |
+| `unit_chats.json` | `chats.<unit id>.1` / `.2`, one line each (about 40 words) | On the fight result where one of the 12 other units reaches bond step 1 or 2 (they have no Hang Out). |
+| `why_voices.json` | `voices.<heroine>.win` / `.loss`, one short tail each | The why line on a fight result, said by the first heroine on your board, with her tail after it. |

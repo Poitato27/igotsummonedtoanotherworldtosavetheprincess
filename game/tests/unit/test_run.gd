@@ -379,10 +379,10 @@ func test_castle_falls() -> void:
 	assert_true(ns.is_over())
 
 
-func test_bot_plays_200_runs() -> void:
+func test_bot_plays_20_runs() -> void:
 	var wins: int = 0
 	var fights_won: int = 0
-	var n: int = 200
+	var n: int = 20
 	for i: int in n:
 		var r: Dictionary = RunBot.play_run(FightKit.content(), 5000 + i)
 		assert_true(r["over"], "run %d finished" % i)

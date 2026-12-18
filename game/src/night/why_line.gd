@@ -1,13 +1,44 @@
 ## The why line under a fight result (GDD section 5, "Fight result"): one plain sentence.
-## On a loss it names something you can change; on a win it names the star.
+## On a loss it names something you can change; on a win it names the star. When a heroine is on the
+## board, the first one (in board order) says it, with a short tail in her voice (data/text/why_voices.json).
 class_name WhyLine
 extends RefCounted
 
+const VOICES := "why_voices.json"
+
 
 static func make(ns: NightState, r: FightResult) -> String:
-	if r.won():
-		return _win_line(ns, r)
-	return _loss_line(ns, r)
+	var line: String = _win_line(ns, r) if r.won() else _loss_line(ns, r)
+	return voiced(ns.run, line, r.won())
+
+
+## `line` as the first heroine on the board says it: 'Isolde: "Maren did 38% of your damage. Good work."'.
+## The plain line when no heroine is on the board or her voice isn't written.
+static func voiced(run: RunState, line: String, won: bool) -> String:
+	var id: StringName = first_heroine(run)
+	if id == &"":
+		return line
+	var d: Variant = StoryText.data(VOICES)
+	if not (d is Dictionary) or not ((d as Dictionary).get("voices") is Dictionary):
+		return line
+	var v: Variant = ((d as Dictionary)["voices"] as Dictionary).get(String(id), null)
+	if not (v is Dictionary):
+		return line
+	var tail: String = String((v as Dictionary).get("win" if won else "loss", ""))
+	var u: UnitData = run.content.unit_by_id(id)
+	var who: String = u.short_name if u != null else String(id).capitalize()
+	return "%s: \"%s%s\"" % [who, line, (" " + tail) if tail != "" else ""]
+
+
+## The first heroine on the board in board order (front row first, left to right), or &"".
+static func first_heroine(run: RunState) -> StringName:
+	var hexes: Array = run.board.keys()
+	hexes.sort()
+	for h: Variant in hexes:
+		var o: OwnedUnit = run.board[h]
+		if o != null and o.data.is_heroine:
+			return o.data.id
+	return &""
 
 
 static func _win_line(ns: NightState, r: FightResult) -> String:

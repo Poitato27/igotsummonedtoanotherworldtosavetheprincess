@@ -1,0 +1,13 @@
+{
+ "about": "The why line under a fight result in the first heroine's voice (GDD section 5). When a heroine is on your board, the result says the plain why line as her words and adds her short tail: win after a won fight, loss after a lost one. Keep each tail to one short sentence or two, plain words, her own way of talking.",
+ "voices": {
+  "isolde": {"win": "Good work. Keep it that way.", "loss": "We fix it and go again."},
+  "maren": {"win": "I'd like that in writing, please.", "loss": "I'm writing that down so we don't do it twice."},
+  "greta": {"win": "That's money well spent.", "loss": "That one cost us. Don't let it cost us twice."},
+  "elodie": {"win": "And for once nobody needs me.", "loss": "Let me patch everyone up, and then we fix it."},
+  "sera": {"win": "Not bad. I'd have done it faster.", "loss": "I hate losing, so let's not do that again."},
+  "wren": {"win": "That was good, I think.", "loss": "I think we can fix that."},
+  "kes": {"win": "Told you we'd be fine.", "loss": "Well, that went badly. The next one's ours."},
+  "astrid": {"win": "Acceptable, I suppose.", "loss": "Fix it. I won't watch that a second time."}
+ }
+}

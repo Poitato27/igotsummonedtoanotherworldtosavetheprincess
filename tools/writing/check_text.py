@@ -199,6 +199,21 @@ def check_story() -> int:
     return n
 
 
+def check_why_voices() -> int:
+    v = load("why_voices.json")["voices"]
+    if set(v) != set(HEROINES):
+        errors.append("why_voices: needs exactly the 8 heroines")
+    for h, tails in v.items():
+        for k in ("win", "loss"):
+            t = tails.get(k, "")
+            if not t:
+                errors.append(f"why_voices/{h}: no '{k}' tail")
+            elif len(t) > 60:
+                errors.append(f"why_voices/{h}/{k}: {len(t)} characters (max 60)")
+            check_style(f"why_voices/{h}/{k}", t)
+    return len(v)
+
+
 def check_advisors() -> int:
     data = json.loads((TEXT / "advisors.json").read_text(encoding="utf-8"))
     if len(data["intro"]) > 260:
@@ -281,6 +296,7 @@ tips = check_tips()
 advisors = check_advisors()
 evenings = check_evenings()
 hearts = check_story()
+check_why_voices()
 tres = check_tres()
 gd = check_gd()
 if errors:
