@@ -564,19 +564,19 @@ Every bond grows from fighting side by side and spending time together, never fr
 
 ### The eight heroines
 
-All are adults, with stated ages of 24 or older and adult bodies and faces. Their looks will change with the
+All are adults, with stated ages of 19 or older and adult bodies and faces. Their looks will change with the
 new art; their names and who they are stay.
 
 | Heroine | Age | Who she is | Cost | Traits |
 |---|---|---|---|---|
-| **Isolde** (Isolde Varn), Knight-Commander | 31 | Stern, dutiful leader. She holds the front line and expects you to hold it too. | 3 | Royal Guard, Knight, Cleric |
-| **Maren** (Maren Ashby), Court Mage | 27 | Sharp-tongued bookworm. Fire spells, old books. | 3 | Order of the Flame, Mage, Cleric |
-| **Greta** (Greta Rook), Mercenary Captain | 33 | Gruff, money-minded veteran who hides a soft heart. | 3 | Royal Guard, Archer, Knight |
-| **Elodie** (Elodie Marsh), Royal Physician | 31 | Calm carer who gets bossy about your health. | 2 | Royal Guard, Mage, Cleric |
-| **Sera** (Seraphine Vale), Flame Spellblade | 27 | Cocky show-off duelist who hates to lose. | 4 | Order of the Flame, Knight, Mage |
-| **Wren** (Wren Halloway), Gate Warden | 29 | Shy, quiet and loyal; she speaks up only when it counts. | 1 | Royal Guard, Mage, Archer |
-| **Kes** (Kestrel Dunmore), Wildfire Scout | 24 | Teasing free spirit who hates walls and loves the woods. | 2 | Order of the Flame, Archer, Mage |
-| **Astrid** (Astrid of Eastmarch), Winter Duchess | 34 | Cool, proud noble who slowly lets her guard down. | 5 | Royal Guard, Knight, Mage |
+| **Isolde** (Isolde Varn), Knight-Commander | 26 | Stern, dutiful leader. She holds the front line and expects you to hold it too. | 3 | Royal Guard, Knight, Cleric |
+| **Maren** (Maren Ashby), Court Mage | 22 | Sharp-tongued bookworm. Fire spells, old books. | 3 | Order of the Flame, Mage, Cleric |
+| **Greta** (Greta Rook), Mercenary Captain | 28 | Gruff, money-minded veteran who hides a soft heart. | 3 | Royal Guard, Archer, Knight |
+| **Elodie** (Elodie Marsh), Royal Physician | 26 | Calm carer who gets bossy about your health. | 2 | Royal Guard, Mage, Cleric |
+| **Sera** (Seraphine Vale), Flame Spellblade | 22 | Cocky show-off duelist who hates to lose. | 4 | Order of the Flame, Knight, Mage |
+| **Wren** (Wren Halloway), Gate Warden | 24 | Shy, quiet and loyal; she speaks up only when it counts. | 1 | Royal Guard, Mage, Archer |
+| **Kes** (Kestrel Dunmore), Wildfire Scout | 19 | Teasing free spirit who hates walls and loves the woods. | 2 | Order of the Flame, Archer, Mage |
+| **Astrid** (Astrid of Eastmarch), Winter Duchess | 29 | Cool, proud noble who slowly lets her guard down. | 5 | Royal Guard, Knight, Mage |
 
 All of them chose to be here. Each has a house color that shows on her bond bar and her talk screens.
 
