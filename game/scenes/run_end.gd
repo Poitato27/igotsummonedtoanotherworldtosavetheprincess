@@ -21,8 +21,7 @@ func _ready() -> void:
 	p.add_child(v)
 	var nights: int = 0
 	if run != null:
-		nights = run.night - 1 if not won else 10
-	nights = clampi(nights, 0, 10)
+		nights = clampi(run.nights_survived(), 0, 10)
 	var story: String
 	if won:
 		story = "The king's army reached Greywall at dawn. Malgrave's banners are gone from the tree line."
@@ -36,14 +35,21 @@ func _ready() -> void:
 	s.custom_minimum_size = Vector2(580, 0)
 	v.add_child(s)
 	var grid := GridContainer.new()
-	grid.columns = 2
+	grid.columns = 3
 	grid.add_theme_constant_override("v_separation", 6)
-	_row(grid, "Nights survived", str(nights))
-	var fw: Variant = run.get("fights_won") if run != null else null
-	_row(grid, "Fights won", str(int(fw) if fw != null else Game.fights_won))
 	if run != null:
-		_row(grid, "Castle health left", "%d / %d" % [maxi(0, run.castle_health), run.castle_max])
+		_row(grid, "Nights survived", "%d × 8" % nights, str(nights * 8))
+		_row(grid, "Fights won", "%d × 1" % run.fights_won, str(run.fights_won))
+		if won:
+			_row(grid, "Winning the run", "", "30")
 	v.add_child(grid)
+	if run != null:
+		var renown := HBoxContainer.new()
+		var rl := Period.label("Renown earned", 21, Period.BLUE, Period.XBOLD_FONT)
+		rl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		renown.add_child(rl)
+		renown.add_child(Period.label(str(run.renown_earned()), 21, Period.BLUE, Period.XBOLD_FONT))
+		v.add_child(renown)
 	if run != null and won:
 		var d: UnitData = Game.content.unit_by_id(run.advisor)
 		if d != null:
@@ -76,14 +82,16 @@ func _ready() -> void:
 	again.grab_focus()
 
 
-func _row(grid: GridContainer, name: String, value: String) -> void:
+func _row(grid: GridContainer, name: String, math: String, value: String) -> void:
 	var l := Period.label(name, 18, Period.INK)
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.custom_minimum_size.x = 440
+	l.custom_minimum_size.x = 320
 	grid.add_child(l)
+	var m := Period.label(math, 17, Period.INK2)
+	m.custom_minimum_size.x = 160
+	grid.add_child(m)
 	var r := Period.label(value, 18, Period.INK, Period.XBOLD_FONT)
 	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	r.custom_minimum_size.x = 140
+	r.custom_minimum_size.x = 100
 	grid.add_child(r)
 
 
