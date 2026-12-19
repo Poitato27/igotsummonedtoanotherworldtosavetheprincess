@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_l",
+ "look": "Thalia, a grown elf woman with long pointed ears, warm dark brown skin, long dark green hair with small white flowers in it and a gentle smile, wearing a long moss green robe with leaf trim, a brown sash, bare forearms with vine bracelets and soft sandals, holding a tall twisted wooden staff with green leaves on top",
+ "back_look": "the back of her head with long dark green hair with white flowers, pointed ears, a long moss green robe with leaf trim",
+ "pronoun": "she",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    362,
+    294
+   ],
+   "hand_r": [
+    205,
+    378
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_charge": {
+   "head": [
+    236,
+    193
+   ],
+   "hand_l": [
+    351,
+    235
+   ],
+   "hand_r": [
+    231,
+    344
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_mid": {
+   "head": [
+    258,
+    212
+   ],
+   "hand_l": [
+    385,
+    291
+   ],
+   "hand_r": [
+    229,
+    383
+   ],
+   "foot_l": [
+    286,
+    423
+   ],
+   "foot_r": [
+    224,
+    412
+   ]
+  },
+  "front_release": {
+   "head": [
+    288,
+    232
+   ],
+   "hand_l": [
+    368,
+    310
+   ],
+   "hand_r": [
+    198,
+    381
+   ],
+   "foot_l": [
+    300,
+    435
+   ],
+   "foot_r": [
+    212,
+    396
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    365,
+    251
+   ],
+   "hand_r": [
+    200,
+    310
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    218,
+    206
+   ],
+   "hand_r": [
+    353,
+    319
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_charge": {
+   "head": [
+    241,
+    237
+   ],
+   "hand_l": [
+    235,
+    140
+   ],
+   "hand_r": [
+    370,
+    230
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_mid": {
+   "head": [
+    257,
+    208
+   ],
+   "hand_l": [
+    222,
+    169
+   ],
+   "hand_r": [
+    367,
+    275
+   ],
+   "foot_l": [
+    246,
+    398
+   ],
+   "foot_r": [
+    264,
+    443
+   ]
+  },
+  "back_release": {
+   "head": [
+    261,
+    185
+   ],
+   "hand_l": [
+    195,
+    245
+   ],
+   "hand_r": [
+    364,
+    316
+   ],
+   "foot_l": [
+    256,
+    377
+   ],
+   "foot_r": [
+    256,
+    454
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    202,
+    180
+   ],
+   "hand_r": [
+    372,
+    233
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  }
+ }
+}
