@@ -268,7 +268,8 @@ func _hang_out() -> void:
 		var written: bool = not scene.is_empty()
 		if not written:
 			scene = [{"who": "", "line": StoryText.NOT_WRITTEN}]
-		_player = EveningPlayer.make_scene(d, scene, "Heart %d with %s" % [heart, d.short_name])
+		_player = EveningPlayer.make_scene(d, scene, "Heart %d with %s" % [heart, d.short_name], "heart_%d" % heart if written else "")
+		AudioDirector.cue(&"sting_heart")
 		if written:
 			# counts as seen only once it has played (or been skipped) to the end
 			_player.finished.connect(func() -> void: Bond.heart_seen(profile, id, heart))

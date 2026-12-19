@@ -56,7 +56,7 @@ func _draw() -> void:
 	var hi := PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), Vector2(r.position.x + r.size.x * 0.2, r.position.y + r.size.y * 0.55), Vector2(r.position.x, r.position.y + r.size.y * 0.58)])
 	draw_colored_polygon(hi, Color(1, 1, 1, 0.16))
 	if Heraldry.has(charge):
-		Heraldry.draw(self, charge, r.position + Vector2(r.size.x * 0.5, r.size.y * 0.42), r.size.x * 0.33, _letter_color(col))
+		Heraldry.draw(self, charge, r.position + Vector2(r.size.x * 0.5, r.size.y * 0.42), r.size.x * 0.33, _letter_color(col), not off)
 		return
 	var fs: int = int(badge_size.y * 0.5)
 	Period.text_centered(self, Period.TITLE_FONT, fs, letter, r.position + Vector2(r.size.x * 0.5, r.size.y * 0.4), _letter_color(col), Color(0, 0, 0, 0.5) if col.get_luminance() < 0.6 else Color(0, 0, 0, 0))

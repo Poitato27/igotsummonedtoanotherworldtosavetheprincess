@@ -588,6 +588,7 @@ func _buy(id: StringName) -> void:
 	if not run.buy_day(id):
 		_short_note(id)
 		return
+	AudioDirector.cue(&"gold")
 	Toast.show_text(self, "Bought. %d gold left." % run.gold if run.gold != before else "Done.")
 	_refresh_keep_focus()
 

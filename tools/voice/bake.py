@@ -1,4 +1,4 @@
-r"""Bakes the voice lines with Qwen3-TTS (Apache 2.0), locally, to audio/vo/<speaker>/<key>.ogg.
+r"""Bakes the voice lines with Qwen3-TTS (Apache 2.0), locally, to game/audio/vo/<speaker>/<key>.ogg.
 
   <voice python> tools/voice/bake.py [--only KNIGHT_COMMANDER] [--keys heart_1,heart_2] [--limit N] [--redo]
                                      [--refilter] [--lines tools/voice/lines_private.csv --out DIR]
@@ -58,7 +58,7 @@ def main() -> None:
     ap.add_argument("--redo", action="store_true", help="bake again even if unchanged")
     ap.add_argument("--refilter", action="store_true", help="only re-run the post-pass from raw/")
     ap.add_argument("--lines", help="another line file (e.g. a private one for the content pack)")
-    ap.add_argument("--out", help="output folder instead of audio/vo (with --lines)")
+    ap.add_argument("--out", help="output folder instead of game/audio/vo (with --lines)")
     ap.add_argument("--device", default=CFG.get("voice", {}).get("device", "cuda:0"))
     ap.add_argument("--takes", type=int, default=4, help="takes per line; the liveliest good one is kept")
     ap.add_argument("--tones", action="store_true", help="use per-tone reference clips (method B, off by default)")

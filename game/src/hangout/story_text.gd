@@ -44,13 +44,17 @@ static func clear_cache() -> void:
 
 
 ## One line of a scene: {"who": String (a unit id, "you", or "" for the narrator), "line": String}.
-## Accepts plain strings too (narrator lines).
+## Accepts plain strings too (narrator lines). An adult beat ({"adult": "[ADULT SCENE: ...]"}, Hearts 3-5) is a
+## placeholder for the adult content pack, so the base game leaves it out and the scene runs from its setup
+## straight to the morning after.
 static func lines_from(list: Variant) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not (list is Array):
 		return out
 	for e: Variant in list:
 		if e is Dictionary:
+			if (e as Dictionary).has("adult"):
+				continue
 			var line: String = String((e as Dictionary).get("line", (e as Dictionary).get("text", "")))
 			if line != "":
 				out.append({"who": String((e as Dictionary).get("who", "")), "line": line})

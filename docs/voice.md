@@ -54,7 +54,7 @@ reference lively and keeps the woman the same.
 5. Post-pass: trim to 40 ms of silence, cap pauses at 0.35 s, normalise to **-18 LUFS** per line with a true-peak
    ceiling of **-1 dBTP** (ASWG-R001's target for handheld/portable play; the Deck is the reference device), mono
    Ogg Vorbis. The mix level is set by the Voice bus, not by the files.
-6. A **mouth track** goes into `audio/vo/vo_manifest.json` for the portrait's mouth (see "Lip sync" below).
+6. A **mouth track** goes into `game/audio/vo/vo_manifest.json` for the portrait's mouth (see "Lip sync" below).
 
 Do not go back to a calm reference for cloning, and do not raise her pitch to sound "lively": both were tried
 and rejected (flat, or a different woman).
@@ -98,6 +98,11 @@ VPY tools\voice\bake.py --lines D:\private\lines_private.csv --out <content pack
 
 Same voices (`ref/`), same post-pass, own manifest in the pack. In the SFW script those moments appear only as
 `[ADULT SCENE: <who>, <context>]`.
+
+## In the new game
+
+The `Audio` autoload plays baked lines, and heart scenes are voiced beat by beat. How to add the heart scene
+lines: [`audio.md`](audio.md), "Voices".
 
 ## In the game (old game, archived: an example to copy)
 
