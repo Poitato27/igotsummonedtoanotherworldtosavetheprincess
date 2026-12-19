@@ -26,6 +26,16 @@ func _draw() -> void:
 	paint(self, size * 0.5, radius, value, false)
 
 
+## Shows a new amount: the number counts to it and the coin bumps (bigger when gold comes in).
+func show_amount(n: int) -> void:
+	var old: int = int(value) if value.is_valid_int() else n
+	if old == n:
+		value = str(n)
+		return
+	UiFx.roll(self, old, n, func(v: int) -> void: value = str(v), 0.6 if n > old else 0.35)
+	UiFx.pop(self, 1.12 if n > old else 0.92, 0.3)
+
+
 static func paint(ci: CanvasItem, c: Vector2, r: float, text: String, dull: bool) -> void:
 	var rim := Color("9a6a1a") if not dull else Color("6a6460")
 	var face := Color("f0c45a") if not dull else Color("a8a298")

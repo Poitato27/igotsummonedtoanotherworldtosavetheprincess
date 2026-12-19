@@ -101,6 +101,26 @@ func set_traits(list: Array[Dictionary]) -> void:
 	if _sel >= _list.size():
 		_sel = _list.size() - 1
 	_render()
+	# A trait that just turned on (or went up a step) pops its medal, so the player sees what changed.
+	var tiers: Dictionary = {}
+	for e: Dictionary in _list:
+		var id: StringName = (e["trait"] as TraitData).id
+		tiers[id] = int(e["tier"])
+		if _tiers_seen and int(e["tier"]) > int(_tiers.get(id, -1)) and _badges.has(id):
+			_pop_later.call_deferred(_badges[id])
+	_tiers = tiers
+	_tiers_seen = true
+
+
+## trait id -> tier last shown, and the badge drawn for it now (for the turn-on pop).
+var _tiers: Dictionary = {}
+var _tiers_seen: bool = false
+var _badges: Dictionary = {}
+
+
+func _pop_later(b: Control) -> void:
+	if is_instance_valid(b):
+		UiFx.pop(b, 1.45, 0.55)
 
 
 func _render() -> void:
@@ -109,6 +129,7 @@ func _render() -> void:
 	for c: Node in _rows.get_children():
 		_rows.remove_child(c)
 		c.queue_free()
+	_badges.clear()
 	_caption.visible = not _list.is_empty()
 	_more.visible = false
 	if _list.is_empty():
@@ -273,6 +294,7 @@ func _row(t: TraitData, count: int, tier: int, with_text: bool, picked: bool = f
 	h.mouse_filter = Control.MOUSE_FILTER_PASS
 	box.add_child(h)
 	var badge := TraitBadge.make(t, not on, true)
+	_badges[t.id] = badge
 	badge.badge_size = Vector2(26, 30)
 	badge.custom_minimum_size.x = BADGE_W - 4.0
 	badge.size_flags_vertical = Control.SIZE_SHRINK_BEGIN

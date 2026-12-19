@@ -71,3 +71,11 @@ func _draw() -> void:
 	for i: int in lines.size():
 		var s: int = fs if i == 0 else int(fs * 0.85)
 		Period.text_centered(self, Period.TITLE_FONT, s, lines[i], Vector2(c.x, y0 + lh * i), col, shade)
+
+
+func lift() -> float:
+	return 1.06
+
+
+func lift_pivot() -> float:
+	return 0.5

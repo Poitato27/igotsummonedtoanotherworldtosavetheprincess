@@ -78,6 +78,25 @@ func _ready() -> void:
 	night.changed.connect(refresh)
 	refresh()
 	restore_focus()
+	_enter.call_deferred()
+
+
+## The screen opens piece by piece: the top drops in, the scroll and sheet slide in from their sides,
+## the shelf rises, the cards are dealt and the wax seal lands last.
+func _enter() -> void:
+	if not UiFx.on() or Living.reduced:
+		return
+	var pieces: Array = [[_banner, Vector2(0, -130)], [_plate.get_parent() as Control, Vector2(0, -110)], [_traits, Vector2(-360, 0)],
+		[_sheet, Vector2(380, 0)], [_gold, Vector2(0, 170)], [_reroll, Vector2(0, 170)], [_lock, Vector2(0, 170)], [_odds, Vector2(0, 170)]]
+	UiFx.enter(pieces, 0.05, 0.45)
+	for k: int in _cards.size():
+		var c: ShopCard = _cards[k]
+		c.modulate.a = 0.0
+		var tw: Tween = c.create_tween()
+		tw.tween_interval(0.3 + k * 0.07)
+		tw.tween_callback(func() -> void: UiFx.pop(c, 1.12, 0.3))
+		tw.tween_property(c, "modulate:a", 1.0, 0.12)
+	UiFx.stamp(_start, 0.75)
 
 
 func _make_board() -> void:
@@ -210,7 +229,7 @@ func refresh() -> void:
 	var run: RunState = night.run
 	if not _hold_top:
 		_refresh_top()
-	_gold.value = str(run.gold)
+	_gold.show_amount(run.gold)
 	var busy: bool = _fighting or _result != null
 	_reroll.price = night.reroll_price()
 	_reroll.disabled = busy
@@ -384,13 +403,38 @@ func _buy(i: int) -> void:
 		return
 	if u.cost > night.run.gold:
 		Toast.show_text(self, "You need %d more gold." % (u.cost - night.run.gold))
+		UiFx.shake(_gold, 4.0, 0.25)
 		return
+	var bench_before: Array = night.run.bench.duplicate()
+	var card_at: Vector2 = _cards[i].get_global_rect().get_center() - get_global_rect().position
 	if not night.buy(i):
 		Toast.show_text(self, "Your bench is full. Drag a unit onto the shop to sell it.")
 		return
 	AudioDirector.cue(&"buy")
+	_buy_fx(u, card_at, bench_before)
 	if _cards[i].disabled:
 		restore_focus()
+
+
+## Cause and effect for a buy: coins jump from the purse to the card, then the card arcs down onto the
+## bench slot it filled (a buy that made a star-up has its own animation on the board).
+func _buy_fx(u: UnitData, card_at: Vector2, bench_before: Array) -> void:
+	if not UiFx.on():
+		return
+	var purse: Vector2 = _gold.get_global_rect().get_center() - get_global_rect().position
+	UiFx.coins(self, purse, card_at, mini(u.cost, 5), 0.32)
+	var slot: int = -1
+	for k: int in mini(bench_before.size(), night.run.bench.size()):
+		if bench_before[k] == null and night.run.bench[k] != null:
+			slot = k
+			break
+	if slot < 0:
+		return
+	var ghost := ShopCard.new()
+	ghost.unit = u
+	ghost.disabled = true
+	ghost.size = _cards[0].size
+	UiFx.fly(self, ghost, card_at, board.bench_to_screen(slot), 0.42, 140.0, 0.3 + mini(u.cost, 5) * 0.08, 0.3)
 
 
 func _on_sell(zone: int, index: int) -> void:
@@ -409,6 +453,15 @@ func _do_reroll() -> void:
 			Toast.show_text(self, "You need %d more gold." % short)
 		return
 	AudioDirector.cue(&"reroll")
+	# the five cards flip over one after another to show the new ones
+	if UiFx.on():
+		for k: int in _cards.size():
+			var c: ShopCard = _cards[k]
+			c.pivot_offset = c.size * 0.5
+			var tw: Tween = c.create_tween()
+			tw.tween_interval(k * 0.055)
+			tw.tween_property(c, "scale:x", 0.0, UiFx.dur(0.09)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			tw.tween_property(c, "scale:x", 1.0, UiFx.dur(0.22)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _do_lock() -> void:
@@ -701,6 +754,10 @@ func _show_result(fight_no: int, n_fights: int, res: Dictionary, boss: UnitData 
 	b.next_pressed.connect(_next)
 	b.tally_pressed.connect(_peek_tally)
 	holder.add_child(b)
+	if b.gold > 0 and UiFx.on():   # the gold won flies from the field into the purse
+		var from: Vector2 = board.get_board_rect().get_center()
+		var purse: Vector2 = _gold.get_global_rect().get_center() - get_global_rect().position
+		UiFx.coins(holder, from, purse, clampi(b.gold / 2, 3, 8), 0.65, func() -> void: UiFx.pop(_gold, 1.1, 0.2), 90.0)
 	b.tally_button.text = "See the board"
 	_result = b
 	_result_next = b.next_button
