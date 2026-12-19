@@ -1,0 +1,67 @@
+"""Adds a lines.csv row for every spoken beat of the written heart scenes (game/data/text/hearts.json), so
+bake.py can voice them. Only the words in quotes are spoken; the narration around them stays text.
+
+Key per beat: heart_<heart>_<beat number, 2 digits>, e.g. knight_commander/heart_1_03. The game plays it on that
+beat (EveningPlayer.voice_id). Rows you already have keep their tone, say and context; their text is
+updated when the scene's words changed, so bake.py bakes them again. Safe to run any time.
+
+  python tools/voice/heart_rows.py            # every heroine
+  python tools/voice/heart_rows.py isolde     # one heroine
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+
+import vocommon as V
+
+HEARTS = V.ROOT / "game" / "data" / "text" / "hearts.json"
+# Unit id -> voices.json speaker. Same map as the game's AudioDirector.SPEAKERS.
+SPEAKERS = {
+    "isolde": "KNIGHT_COMMANDER", "maren": "COURT_MAGE", "greta": "MERC_CAPTAIN", "elodie": "ROYAL_PHYSICIAN",
+    "sera": "FLAME_SPELLBLADE", "wren": "GATE_WARDEN", "kes": "WILDFIRE_SCOUT", "astrid": "WINTER_DUCHESS",
+}
+QUOTE = re.compile(r"[\"\u201c]([^\"\u201d]+)[\"\u201d]")
+
+
+def spoken(line: str) -> str:
+    """The words in quotes, joined: '"Couldn't sleep?" She looks up. "Me neither."' -> 'Couldn't sleep? Me neither.'"""
+    return " ".join(p.strip() for p in QUOTE.findall(line) if p.strip())
+
+
+def main(argv: list[str]) -> int:
+    hearts = json.loads(HEARTS.read_text(encoding="utf-8"))["hearts"]
+    only = set(argv)
+    rows = V.load_lines()
+    have = {(r["speaker"], r["key"]): r for r in rows}
+    added = changed = 0
+    for who, scenes in hearts.items():
+        if who not in SPEAKERS or (only and who not in only):
+            continue
+        sp = SPEAKERS[who]
+        for heart, beats in scenes.items():
+            for i, beat in enumerate(beats):
+                if beat.get("who") != who:
+                    continue
+                text = spoken(beat.get("line", ""))
+                if not text:
+                    continue
+                key = f"heart_{heart}_{i + 1:02d}"
+                r = have.get((sp, key))
+                if r is None:
+                    r = {"speaker": sp, "key": key, "text": text, "tone": "calm", "say": "",
+                         "context": f"Heart {heart} with {who.title()}, beat {i + 1}: {beat.get('line', '')[:160]}"}
+                    rows.append(r)
+                    have[(sp, key)] = r
+                    added += 1
+                elif r["text"] != text:
+                    r["text"] = text
+                    changed += 1
+    V.save_lines(rows)
+    print(f"{added} rows added, {changed} updated, {len(rows)} in {V.LINES.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

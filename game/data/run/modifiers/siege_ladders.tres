@@ -8,6 +8,7 @@ id = &"siege_ladders"
 display_name = "Siege ladders"
 rule = "Every fight has one more enemy."
 kind = 1
+heavy = true
 effect = 7
 value = 1
 shown = 0

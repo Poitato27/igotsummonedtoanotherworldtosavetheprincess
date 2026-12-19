@@ -1,7 +1,7 @@
 ## Settings on parchment (title and pause menu): rows of "name ‹ value ›", changed with
 ## left/right (D-pad, stick, arrows) or a click. Every change goes through Game.set_setting(), which saves
 ## it to user://settings.json and puts it into effect (Settings, GDD section 10). Rows that can't work yet
-## are hidden: music and sound effect volume (no music yet) and the adult content toggle without its pack.
+## are hidden: voice volume until a line is voiced, and the adult content toggle without its pack.
 class_name SettingsPanel
 extends PeriodPanel
 
@@ -31,7 +31,12 @@ func _ready() -> void:
 	_add(&"fullscreen", "Screen", ["Window", "Fullscreen"], [false, true], st.fullscreen())
 	var vol: Array = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 	var names: Array = vol.map(func(x: float) -> String: return "%d%%" % roundi(x * 100.0))
-	_add(&"master_volume", "Sound", names, vol, snappedf(st.master_volume(), 0.1))
+	_add(&"master_volume", "All sound", names, vol, snappedf(st.master_volume(), 0.1))
+	_add(&"music_volume", "Music", names, vol, snappedf(st.music_volume(), 0.1))
+	_add(&"sfx_volume", "Effects", names, vol, snappedf(st.sfx_volume(), 0.1))
+	var audio := AudioDirector.get_director()
+	if audio != null and audio.has_voice():
+		_add(&"voice_volume", "Voices", names, vol, snappedf(st.voice_volume(), 0.1))
 	_add(&"text_size", "Text size", ["Normal", "Large"], ["normal", "large"], String(st.text_size()))
 	_add(&"colorblind_rings", "Team rings", ["Red and blue", "Color-blind"], [false, true], st.colorblind_rings())
 	_add(&"reduced_motion", "Motion", ["Full", "Reduced"], [false, true], st.reduced_motion())

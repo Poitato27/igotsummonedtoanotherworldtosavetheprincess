@@ -234,6 +234,8 @@ func refresh() -> void:
 	_banner.pips = pips
 	_banner.pip_kinds = kinds
 	_banner.pip_tips = tips
+	_banner.heroine_color = heroine_color(run)
+	_banner.heroine_pip = run.heroine_night - 1
 	_banner.line = "Night %d of 10" % run.night
 	_plate.health = run.castle_health
 	_plate.health_max = run.castle_max
@@ -317,7 +319,7 @@ func _refresh_tonight() -> void:
 	if et != null:
 		_tonight.add_child(_rule_row(et.display_name, et.rule_text, et.color if et.color != Color.WHITE else Period.RED))
 	for m: NightModifierData in run.modifiers_for(run.night):
-		_tonight.add_child(_rule_row(m.display_name, m.rule_text, Period.BLUE))
+		_tonight.add_child(_rule_row(m.display_name, m.rule_text, heroine_color(run) if m.heroine != &"" else Period.BLUE))
 	var ahead: int = CastleBuys.scout_nights(run)
 	# Watchtower level 3 shows the whole run: the lines get smaller so they fit the panel.
 	var small: bool = ahead > 4 and RunState.NIGHTS - run.night > 4
@@ -368,12 +370,28 @@ func _refresh_dawn_line() -> void:
 		mood = "clean"
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(run.night) ^ hash(run.run_seed)
+	# The dawn after her night, the advisor talks with you, won or lost, whether she fought or not.
+	var after_hers: bool = run.is_dawn_after_heroine_night()
+	if after_hers:
+		ids.clear()
+		ids.append(run.advisor)
 	var l: Dictionary = StoryText.dawn_line(ids, mood, rng)
-	_dawn_bubble.visible = not l.is_empty()
-	if l.is_empty():
-		return
-	var d: UnitData = Game.content.unit_by_id(StringName(String(l["who"])))
-	_dawn_text.text = "[b]%s:[/b] [i]\"%s\"[/i]" % [d.short_name if d != null else String(l["who"]), String(l["line"])]
+	_dawn_bubble.visible = not l.is_empty() or after_hers
+	_dawn_text.text = ""
+	if not l.is_empty():
+		var d: UnitData = Game.content.unit_by_id(StringName(String(l["who"])))
+		_dawn_text.text = "[b]%s:[/b] [i]\"%s\"[/i]" % [d.short_name if d != null else String(l["who"]), String(l["line"])]
+	if after_hers:
+		if _dawn_text.text != "":
+			_dawn_text.text += "\n"
+		_dawn_text.text += "[color=#%s]%s[/color]" % [Color("a02a44").to_html(false), heroine_bond_line(run)]
+
+
+## The day screen's line on the dawn after the advisor's night: "Isolde likes you a bit more after her
+## night. (+2 bond)"
+static func heroine_bond_line(r: RunState) -> String:
+	var d: UnitData = Game.content.unit_by_id(r.advisor)
+	return "%s likes you a bit more after her night. (+%d bond)" % [d.short_name if d != null else String(r.advisor), RunState.HEROINE_NIGHT_BOND]
 
 
 # ---------------------------------------------------------------- rules for what the screen shows
@@ -464,7 +482,17 @@ static func night_tip(r: RunState, n: int) -> String:
 		t += " with %d night modifier%s" % [mods, "" if mods == 1 else "s"]
 	if n < r.night:
 		t += ". You held it"
+	var hn: NightModifierData = r.heroine_mod(n)
+	if hn != null:
+		var d: UnitData = Game.content.unit_by_id(hn.heroine)
+		t += ". It's %s's night: %s" % [d.short_name if d != null else String(hn.heroine), hn.display_name]
 	return t + "."
+
+
+## The advisor's house color (her heroine night shows in it).
+static func heroine_color(r: RunState) -> Color:
+	var d: UnitData = Game.content.unit_by_id(r.advisor)
+	return d.color if d != null else Period.GOLD
 
 
 func _night_head(r: RunState, n: int) -> String:
@@ -560,6 +588,7 @@ func _buy(id: StringName) -> void:
 	if not run.buy_day(id):
 		_short_note(id)
 		return
+	AudioDirector.cue(&"gold")
 	Toast.show_text(self, "Bought. %d gold left." % run.gold if run.gold != before else "Done.")
 	_refresh_keep_focus()
 

@@ -1,8 +1,8 @@
 ## The player's settings (GDD section 10), saved to user://settings.json (SafeFile: temp file, then
 ## rename) and loaded at start. The Game autoload holds the one in use: Game.settings, and emits
 ## Game.settings_changed(key) after every change.
-## Rows that can't work yet (music and sound effect volume, the adult content toggle without its pack)
-## are kept here but the Settings panel hides them.
+## Rows that can't work yet (voice volume before any line is voiced, the adult content toggle without its
+## pack) are kept here but the Settings panel hides them.
 class_name Settings
 extends RefCounted
 
@@ -30,6 +30,7 @@ const DEFAULTS: Dictionary = {
 	"master_volume": 1.0,
 	"music_volume": 0.8,
 	"sfx_volume": 1.0,
+	"voice_volume": 1.0,
 	"text_size": "normal",
 	"colorblind_rings": false,
 	"reduced_motion": false,
@@ -90,7 +91,7 @@ static func _clean(key: String, value: Variant) -> Variant:
 		"fight_speed":
 			# x0.5 is still allowed (the fight speed button may offer it); anything else snaps to x1..x4.
 			return clampf(float(value), 0.5, 4.0)
-		"master_volume", "music_volume", "sfx_volume":
+		"master_volume", "music_volume", "sfx_volume", "voice_volume":
 			return clampf(snappedf(float(value), 0.1), 0.0, 1.0)
 		"text_size":
 			var t: String = str(value)
@@ -120,6 +121,10 @@ func music_volume() -> float:
 
 func sfx_volume() -> float:
 	return float(get_value("sfx_volume"))
+
+
+func voice_volume() -> float:
+	return float(get_value("voice_volume"))
 
 
 func text_size() -> StringName:

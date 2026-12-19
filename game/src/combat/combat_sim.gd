@@ -223,6 +223,8 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 	u.move_ticks = d.move_ticks if d.move_ticks > 0 else cfg.move_ticks
 	if team == CombatUnit.Team.ENEMY and setup.enemy_type != null and setup.enemy_type.move_ticks > 0:
 		u.move_ticks = setup.enemy_type.move_ticks
+	if setup.move_ticks_pm != 1000:
+		u.move_ticks = maxi(1, FixedMath.apply_pm_round(u.move_ticks, setup.move_ticks_pm))
 	return u
 
 
@@ -555,7 +557,7 @@ func _apply_moves() -> void:
 # ---------------------------------------------------------------- attacks and abilities
 
 func _damage_now(base: int) -> int:
-	if tick >= cfg.overtime_tick:
+	if tick >= cfg.overtime_tick - setup.final_rush_sooner_ticks:
 		return FixedMath.apply_pm(base, cfg.overtime_damage_pm)
 	return base
 

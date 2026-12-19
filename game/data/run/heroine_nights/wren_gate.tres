@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_hn007"]
+
+[resource]
+script = ExtResource("1_hn007")
+id = &"wren_gate"
+display_name = "Wren holds the gate"
+rule = "If Wren fights, your back row starts every fight with a shield of {v}% of its health."
+kind = 2
+effect = 13
+value = 100
+shown = 10
+heroine = &"wren"
+target = 3
+stat = 0
+stat_b = 0
+value_b = 0

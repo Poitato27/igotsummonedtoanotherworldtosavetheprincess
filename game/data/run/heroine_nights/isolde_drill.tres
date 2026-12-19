@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_hn001"]
+
+[resource]
+script = ExtResource("1_hn001")
+id = &"isolde_drill"
+display_name = "Isolde's drill"
+rule = "If Isolde fights, your front row has {v} more armor tonight."
+kind = 2
+effect = 12
+value = 8
+shown = 8
+heroine = &"isolde"
+target = 2
+stat = 0
+stat_b = 0
+value_b = 0

@@ -223,7 +223,7 @@ func test_waves_stay_in_budget_and_rows() -> void:
 	for seed: int in [1, 2, 3, 40, 77]:
 		var run := _run(seed)
 		for n: int in range(1, 11):
-			var extra: int = 1 if run.has_modifier(n, &"siege_ladders") else 0
+			var extra: int = run.modifier_effect(n, NightModifierData.Effect.EXTRA_ENEMIES)
 			for f: int in range(1, 6):
 				var boss: UnitData = run.boss_for(n) if f == 5 else null
 				var w := WaveBuilder.build(run.rc, seed, n, f, run.night_kind(n), run.team_size_for(n), run.enemy_type_for(n), extra, boss)
@@ -311,20 +311,128 @@ func test_night_modifiers_and_kinds() -> void:
 		assert_eq(run.modifiers_for(1).size(), 0)
 		assert_eq(run.modifiers_for(5).size(), 0)
 		assert_eq(run.modifiers_for(10).size(), 0)
-		for m: NightModifierData in run.modifiers_for(2):
-			assert_ne(m.id, &"siege_ladders")
+		var heavy: int = 0
 		for n: int in [3, 8]:
+			# A hard night is one Hurt and one Twist, never two Hurts.
 			var mods := run.modifiers_for(n)
 			assert_eq(mods.size(), 2)
-			assert_ne(mods[0], mods[1])
-			for m: NightModifierData in mods:
-				assert_eq(m.kind, NightModifierData.Kind.HURTS)
+			assert_eq(mods[0].kind, NightModifierData.Kind.HURT, "seed %d night %d opens with a Hurt" % [seed, n])
+			assert_eq(mods[1].kind, NightModifierData.Kind.TWIST, "seed %d night %d has a Twist" % [seed, n])
+			assert_ne(mods[0].effect, mods[1].effect)
+			heavy += 1 if mods[0].heavy else 0
+		assert_eq(heavy, 1, "the one heavy Hurt (Siege ladders) opens one hard night, the other gets a mild Hurt")
 		for n: int in [2, 4, 6, 7, 9]:
 			assert_eq(run.modifiers_for(n).size(), 1)
+			assert_false(run.modifiers_for(n)[0].heavy, "heavy Hurts only come on hard nights")
+		_assert_no_repeats(run, seed)
 		assert_not_null(run.enemy_type_for(1))
 		assert_true(run.boss_for(5) == run.rc.brannoc or run.boss_for(5) == run.rc.vex)
 	assert_eq(_run().night_kind(3), &"hard")
 	assert_eq(_run().night_kind(10), &"final")
+
+
+func _assert_no_repeats(run: RunState, seed: int) -> void:
+	var seen: Dictionary = {}
+	for n: int in range(1, 11):
+		for m: NightModifierData in run.modifiers_for(n):
+			assert_false(seen.has(m.id), "seed %d: %s comes twice (night %d)" % [seed, m.id, n])
+			seen[m.id] = true
+
+
+func test_no_modifier_twice_on_difficulty_4_either() -> void:
+	# Difficulty 4 adds a third modifier to each hard night: 11 of the 11 modifiers get used, still none twice.
+	for seed: int in 100:
+		var run := RunState.new(FightKit.content(), seed, &"isolde", 4)
+		run.skip_first_night()
+		for n: int in [3, 8]:
+			assert_eq(run.modifiers_for(n).size(), 3)
+		for n: int in [2, 4, 6, 7, 9]:
+			assert_eq(run.modifiers_for(n).size(), 1, "the pool never runs dry")
+		_assert_no_repeats(run, seed)
+
+
+func test_new_twists_roll_on_normal_and_hard_nights() -> void:
+	var where: Dictionary = {}
+	for seed: int in 300:
+		var run := _run(seed)
+		for n: int in range(2, 10):
+			for m: NightModifierData in run.modifiers_for(n):
+				where[String(m.id) + ":" + String(run.night_kind(n))] = true
+	for id: String in ["mud", "short_night", "horde"]:
+		assert_true(where.has(id + ":normal"), "%s rolls on a normal night" % id)
+		assert_true(where.has(id + ":hard"), "%s rolls on a hard night" % id)
+
+
+func _night_with(id: StringName) -> NightState:
+	for seed: int in 300:
+		var run := _run(seed)
+		for n: int in range(2, 10):
+			if run.has_modifier(n, id):
+				run.night = n
+				return NightState.new(run)
+	return null
+
+
+func test_mud_slows_every_step() -> void:
+	var ns := _night_with(&"mud")
+	assert_not_null(ns)
+	ns.run.board[Hex.index(Vector2i(3, 4))] = OwnedUnit.new(_unit(&"nell"), 1, 1)
+	var s := ns.start_fight()
+	assert_eq(s.move_ticks_pm, 1400)
+	var sim := CombatSim.new(s)
+	for u: CombatUnit in sim.units:
+		var base: int = u.data.move_ticks if u.data.move_ticks > 0 else s.config.move_ticks
+		if u.side == CombatUnit.Team.ENEMY and s.enemy_type != null and s.enemy_type.move_ticks > 0:
+			base = s.enemy_type.move_ticks
+		assert_eq(u.move_ticks, FixedMath.apply_pm_round(base, 1400), "both sides move 40% slower")
+	var plain := FightKit.setup([FightKit.place(&"nell", 3, 4)], [])
+	assert_eq(CombatSim.new(plain).units[0].move_ticks, plain.config.move_ticks, "no Mud, no change")
+
+
+func test_short_night_brings_the_final_rush_to_15_seconds() -> void:
+	var ns := _night_with(&"short_night")
+	assert_not_null(ns)
+	ns.run.board[Hex.index(Vector2i(3, 4))] = OwnedUnit.new(_unit(&"nell"), 1, 1)
+	var s := ns.start_fight()
+	assert_eq(s.final_rush_sooner_ticks, 10 * s.config.ticks_per_second)
+	var sim := CombatSim.new(s)
+	sim.tick = 15 * s.config.ticks_per_second - 1
+	assert_eq(sim._damage_now(100), 100, "not yet")
+	sim.tick = 15 * s.config.ticks_per_second
+	assert_eq(sim._damage_now(100), 150, "the Final rush from 15 s")
+	var plain := CombatSim.new(FightKit.setup([FightKit.place(&"nell", 3, 4)], []))
+	plain.tick = 15 * s.config.ticks_per_second
+	assert_eq(plain._damage_now(100), 100, "a plain night waits for 25 s")
+
+
+func test_horde_brings_more_enemies_with_the_same_budget() -> void:
+	var more: int = 0
+	for seed: int in [1, 2, 3, 40, 77]:
+		var run := _run(seed)
+		for n: int in [4, 6, 7, 9]:
+			for f: int in range(1, 6):
+				var et := run.enemy_type_for(n)
+				var plain := WaveBuilder.build(run.rc, seed, n, f, &"normal", run.team_size_for(n), et, 0, null)
+				var horde := WaveBuilder.build(run.rc, seed, n, f, &"normal", run.team_size_for(n), et, 4, null)
+				assert_gte(horde.size(), plain.size())
+				assert_lte(horde.size(), plain.size() + 4)
+				var stars_plain: int = 0
+				var stars_horde: int = 0
+				var spent: int = 0
+				for p: UnitPlacement in plain:
+					stars_plain += p.star
+				for p: UnitPlacement in horde:
+					stars_horde += p.star
+					if p.rule_x != 2:
+						spent += WaveBuilder.value(p.data.cost, p.star)
+				assert_lte(spent, WaveBuilder.budget(n, f, &"normal"), "same budget")
+				# Fewer stars each: the average star never goes up.
+				assert_lte(stars_horde * plain.size(), stars_plain * horde.size(), "night %d fight %d stars" % [n, f])
+				if horde.size() > plain.size():
+					more += 1
+	assert_gt(more, 10, "a Horde night usually brings more enemies")
+	var ns := _night_with(&"horde")
+	assert_eq(ns.run.modifier_effect(ns.run.night, NightModifierData.Effect.EXTRA_ENEMIES), 4)
 
 
 func test_ghost_wave_is_the_real_fight() -> void:

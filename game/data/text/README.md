@@ -31,7 +31,7 @@ The tip is picked once at dawn and stays the same for that day, even if you buy 
 When you Hang Out with a unit and she has no heart ready, and you don't pick a favorite moment, the game plays
 a short evening (GDD section 8): text on a dark screen, no art, no voice, then the +6 bond.
 
-- One shared, generic pool of 12 for every unit, heroine or not. Heroines are made individual by their heart
+- One shared, generic pool of 24 for every unit, heroine or not. Heroines are made individual by their heart
   scenes, not here.
 - `{name}` is the unit's short name. The texts never use he or she, so they work for every unit.
 - Each entry in `lines` is one click.
@@ -50,13 +50,20 @@ the full text, quotes included.
 
 | File | Shape | When it plays |
 |---|---|---|
-| `hearts.json` | `hearts.<heroine>.<heart number>` = list of beats; `titles.<heroine>.<n>` = scene name; `favorite_moments.<heroine>.<n>` = list of `{title, from, to}` (beat indexes, inclusive) | Hang Out with a heart ready. A heart with no entry isn't written yet. |
+| `hearts.json` | `hearts.<heroine>.<heart number>` = list of beats; `titles.<heroine>.<n>` = scene name; `favorite_moments.<heroine>.<n>` = list of `{title, from, to}` (beat indexes, inclusive, counting only the beats the base game plays) | Hang Out with a heart ready. A heart with no entry isn't written yet. |
 | `arrival.json` | `beats` = list of beats. A `\n` in a line is a pause on the same screen. | Once, before night 0 of the first run. |
 | `run_end_lines.json` | `lines.<heroine>.won` / `.lost` | The advisor's line on the run end screen. |
 | `boss_lines.json` | `bosses.brannoc` and `.vex`: `intro`, `half`. `bosses.malgrave`: `intro`, `half`, `final_stand`, `defeat`, `victory` | `intro` on the boss prep screen, `half` at half health, `final_stand` on the Final stand prep, `defeat` when you beat him, `victory` when the castle falls. |
 | `dawn_lines.json` | `lines.<heroine>.breached` / `.heavy_loss` / `.clean` / `.plain`, each a list | One a day from a heroine on your board. Use the first key that matches last night: breached (castle health 37% or less), heavy_loss (the castle lost 10 or more health), clean (no fight lost), else plain. |
 | `unit_chats.json` | `chats.<unit id>.1` / `.2`, one line each (about 40 words) | On the fight result where one of the 12 other units reaches bond step 1 or 2 (they have no Hang Out). |
 | `why_voices.json` | `voices.<heroine>.win` / `.loss`, one short tail each | The why line on a fight result, said by the first heroine on your board, with her tail after it. |
+
+**Adult beats.** Hearts 3, 4 and 5 each have one beat shaped `{"adult": "[ADULT SCENE: Name, context]"}`, placed
+after the scene's setup (where she asks and you say yes) and before the morning after. It's a placeholder that
+Jorn fills in for the adult content pack. The base game leaves it out, so the scene goes from the setup line
+that fades out straight to the morning after. Favorite moment indexes skip adult beats, and a favorite moment is
+never part of one. Hearts 1 and 2 are safe for work and have no adult beat. The story behind each heroine's five
+hearts is in [`docs/HEROINE_STORIES.md`](../../../docs/HEROINE_STORIES.md).
 
 ## `tips.json`: first-time tips and the tutorial's lines
 
@@ -69,3 +76,17 @@ and one sentence explains it. Every tip the player has seen is listed on the tit
   (`build_*`), and one `buy_<id>` for every building buy.
 - `tutorial.*` are the tutorial's other lines: the offer on the first New run, the banner ("{fight}" and
   "{fights}" are filled in), the tutorial run's end screen and the build tutorial's buttons.
+
+## `barks.json`: fight barks
+
+A short line in a bubble over a heroine on your board (GDD section 8). Every heroine has both moments.
+
+- `first_cast`: she casts her spell for the first time in a fight. This only happens in about one fight in
+  three (picked from the run's seed, the night and the fight), so the same lines don't come every fight.
+- `elite_win`: the team wins the elite fight (fight 5 of a normal night). One heroine still standing says it.
+- `heart_reached`: after a won fight where she reaches a new heart (and she's still standing), she asks to see
+  you later. This isn't a bark, so it can follow one, and it takes the place of the elite win line.
+- Never more than one bark per fight. Pick a random line. Keep each line under 70 characters so the bubble
+  stays small.
+- Voice keys are `bark_<moment>_<n>`, counted from 1 in list order (`tools/voice/voice_rows.py` adds them to
+  `lines.csv`).

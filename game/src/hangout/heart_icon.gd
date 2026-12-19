@@ -64,7 +64,15 @@ static func paint(ci: CanvasItem, c: Vector2, w: float, st: State, pulse: float 
 		ci.draw_colored_polygon(pts, Color(0.2, 0.12, 0.08, 0.18))
 		Period.outline(ci, pts, Color(Period.INK2, 0.75), maxf(1.2, w * 0.07))
 		return
+	var t: float = Living.clock(ci) if Living.enabled else -1.0
+	if t >= 0.0:   # a slow double beat, like a heart; an empty heart stays still
+		var ph: float = fposmod(t * 0.55, 1.0)
+		var beat: float = maxf(0.0, sin(ph * TAU * 4.0)) * (1.0 if ph < 0.25 else 0.0)
+		pts = poly(c, w * (1.0 + beat * 0.05))
+		Living.watch(ci)
 	var fill: Color = PINK if st == State.FULL else PINK.lightened(0.15 + 0.15 * pulse)
 	ci.draw_colored_polygon(pts, fill)
 	Period.outline(ci, pts, PINK_DARK, maxf(1.2, w * 0.07))
 	ci.draw_circle(c + Vector2(-w * 0.2, -w * 0.12), w * 0.09, Color(1, 1, 1, 0.55))
+	if t >= 0.0:
+		Living.sparkle(ci, c + Vector2(w * 0.1, -w * 0.15), w * 0.5, t, 13.0, 0.14, 0.5)
