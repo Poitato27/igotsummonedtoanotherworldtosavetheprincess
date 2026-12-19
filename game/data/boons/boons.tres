@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BoonSet" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="BoonSet" load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://src/run/boon_set.gd" id="1_set"]
 [ext_resource type="Script" path="res://src/run/boon_data.gd" id="0_data"]
@@ -14,7 +14,19 @@
 [ext_resource type="Resource" path="res://data/boons/hard_lessons.tres" id="11_b"]
 [ext_resource type="Resource" path="res://data/boons/stone_walls.tres" id="12_b"]
 [ext_resource type="Resource" path="res://data/boons/second_wind.tres" id="13_b"]
+[ext_resource type="Resource" path="res://data/boons/squires_shield.tres" id="14_s"]
+[ext_resource type="Resource" path="res://data/boons/steady_aim.tres" id="15_s"]
+[ext_resource type="Resource" path="res://data/boons/small_prayer.tres" id="16_s"]
+[ext_resource type="Resource" path="res://data/boons/first_spark.tres" id="17_s"]
+[ext_resource type="Resource" path="res://data/boons/leaf_song.tres" id="18_s"]
+[ext_resource type="Resource" path="res://data/boons/royal_bread.tres" id="19_s"]
+[ext_resource type="Resource" path="res://data/boons/hot_coals.tres" id="20_s"]
+[ext_resource type="Resource" path="res://data/boons/whetstone.tres" id="21_s"]
+[ext_resource type="Resource" path="res://data/boons/new_boots.tres" id="22_s"]
+[ext_resource type="Resource" path="res://data/boons/small_purse.tres" id="23_s"]
+[ext_resource type="Resource" path="res://data/boons/spare_coins.tres" id="24_s"]
+[ext_resource type="Resource" path="res://data/boons/fresh_mortar.tres" id="25_s"]
 
 [resource]
 script = ExtResource("1_set")
-boons = Array[ExtResource("0_data")]([ExtResource("2_b"), ExtResource("3_b"), ExtResource("4_b"), ExtResource("5_b"), ExtResource("6_b"), ExtResource("7_b"), ExtResource("8_b"), ExtResource("9_b"), ExtResource("10_b"), ExtResource("11_b"), ExtResource("12_b"), ExtResource("13_b")])
+boons = Array[ExtResource("0_data")]([ExtResource("2_b"), ExtResource("3_b"), ExtResource("4_b"), ExtResource("5_b"), ExtResource("6_b"), ExtResource("7_b"), ExtResource("8_b"), ExtResource("9_b"), ExtResource("10_b"), ExtResource("11_b"), ExtResource("12_b"), ExtResource("13_b"), ExtResource("14_s"), ExtResource("15_s"), ExtResource("16_s"), ExtResource("17_s"), ExtResource("18_s"), ExtResource("19_s"), ExtResource("20_s"), ExtResource("21_s"), ExtResource("22_s"), ExtResource("23_s"), ExtResource("24_s"), ExtResource("25_s")])

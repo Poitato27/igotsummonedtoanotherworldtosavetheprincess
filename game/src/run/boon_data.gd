@@ -1,5 +1,6 @@
-## A boon (GDD section 6, "Boons"): a small bonus that lasts the rest of the run. From the night 5 boss
-## (pick 1 of 3) and later the Chapel. Every boon is built from the same few shared hooks below.
+## A boon (GDD section 6, "Boons"): a bonus that lasts the rest of the run. From the night 5 boss (pick 1 of
+## 3) and the Chapel. Small boons (small = true) are weaker and come only from the picks after nights 2 and
+## 7. Every boon is built from the same few shared hooks below.
 class_name BoonData
 extends Resource
 
@@ -13,6 +14,8 @@ enum Who { ALL, COST_1, COST_2_OR_LESS, MELEE, RANGED, TRAIT }
 ## One or two letters for the round badge.
 @export var glyph: String = ""
 @export var color: Color = Color("8a5a2b")
+## A small boon: offered only after nights 2 and 7 (RunState.SMALL_BOON_NIGHTS), never by the boss or the Chapel.
+@export var small: bool = false
 
 @export_group("Units")
 @export var who: Who = Who.ALL

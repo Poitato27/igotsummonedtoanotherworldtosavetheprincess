@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"fresh_mortar"
+display_name = "Fresh Mortar"
+text = "Your castle gets 4 more max health, and 4 health back now."
+glyph = "M"
+color = Color(0.5333, 0.5059, 0.4627, 1)
+small = true
+castle_max = 4

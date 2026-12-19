@@ -14,6 +14,8 @@ const BENCH_SLOTS: int = 9
 ## Castle level 2 gives the bench a 10th slot (GDD section 6).
 const BENCH_SLOTS_BIG: int = 10
 const BENCH_BIG_CASTLE_LEVEL: int = 2
+## Bond the advisor gives at the dawn after her heroine night.
+const HEROINE_NIGHT_BOND: int = 2
 const KINDS: Array[StringName] = [&"calm", &"normal", &"hard", &"normal", &"boss", &"normal", &"normal", &"hard", &"normal", &"final"]
 ## Difficulty (GDD section 6): -1 = Story, 0 = Normal, 1..5 = difficulty levels.
 const STORY: int = -1
@@ -73,7 +75,7 @@ var bond_run: Dictionary = {}
 var hangout_day: Dictionary = {}
 ## Boons you have (ids, BoonSet), for the rest of the run.
 var boons: Array[StringName] = []
-## True after beating the night 5 boss until you pick a boon.
+## True after beating the night 5 boss, or after nights 2 and 7 (a small boon), until you pick a boon.
 var boon_pending: bool = false
 ## Gear (CastleGear): the chest's spare pieces (up to 3), the piece waiting for "Who gets it?", the piece
 ## the trader brings at the dawn after a lost carrier fight, and whether gear is on (CastleGear.AUTO: with
@@ -84,6 +86,8 @@ var gear_buyback: Dictionary = {}
 var gear_mode: int = CastleGear.AUTO
 ## Balance tests only (not saved): every carrier elite wears this piece.
 var gear_test_piece: StringName = &""
+## The night the pick waiting in boon_pending comes from: 5 (the boss) or 2 or 7 (a small boon).
+var boon_from_night: int = 5
 
 # The castle this run uses (CastleBuys holds the rules). Set by use_castle() before night 1.
 ## Building id -> level (0 = not built).
@@ -114,6 +118,9 @@ var guard_offer_night: int = 0
 ## for every night she fights and the Great Hall's Dinner. RunState doesn't hold the profile, so Game pays
 ## it (Bond.add) and clears this. champion_fought_night: the last night the Champion was on the board.
 var bond_due: Dictionary = {}
+## The normal night the advisor's heroine night is on (GDD section 15), -1 = none. Rolled from the seed.
+var heroine_night: int = -1
+var _heroine_bond_night: int = -1
 var champion_fought_night: int = -1
 
 ## The play log (GDD section 10): one entry a night, oldest first. See log_entry_for().
@@ -263,25 +270,39 @@ func has_modifier(n: int, id: StringName) -> bool:
 ## A night modifier's number (NightModifierData.value) when it is on that night, else 0.
 func modifier_value(n: int, id: StringName) -> int:
 	for m: NightModifierData in modifiers_for(n):
-		if m.id == id:
+		if m.id == id and m.heroine == &"":
 			return m.value
 	return 0
 
 
-## The sum of tonight's modifier values with this effect (0 when none has it).
+## The sum of tonight's modifier values with this effect (0 when none has it). A heroine night is left
+## out: it only works if she fights (NightState applies it).
 func modifier_effect(n: int, e: NightModifierData.Effect) -> int:
 	var v: int = 0
 	for m: NightModifierData in modifiers_for(n):
-		if m.effect == e:
+		if m.effect == e and m.heroine == &"":
 			v += m.value
 	return v
 
 
 func has_modifier_effect(n: int, e: NightModifierData.Effect) -> bool:
 	for m: NightModifierData in modifiers_for(n):
-		if m.effect == e:
+		if m.effect == e and m.heroine == &"":
 			return true
 	return false
+
+
+## Night n's heroine night (the advisor's), or null.
+func heroine_mod(n: int) -> NightModifierData:
+	for m: NightModifierData in modifiers_for(n):
+		if m.heroine != &"":
+			return m
+	return null
+
+
+## The dawn after the advisor's night: she gave +HEROINE_NIGHT_BOND bond (the day screen says so).
+func is_dawn_after_heroine_night() -> bool:
+	return heroine_night > 0 and night == heroine_night + 1
 
 
 ## The hard nights of this run (3 and 8): the run map marks them from the start (GDD rule 4).
@@ -314,7 +335,6 @@ func _roll_nights() -> void:
 	_boss5 = rc.brannoc if trng.bounded(2) == 0 else rc.vex
 	var prev: EnemyTypeData = null
 	for n: int in range(1, NIGHTS + 1):
-		var kind: StringName = night_kind(n)
 		var et: EnemyTypeData
 		if n == 5:
 			et = rc.brannoc_army if _boss5 == rc.brannoc else rc.vex_army
@@ -329,34 +349,74 @@ func _roll_nights() -> void:
 			et = choices[trng.bounded(choices.size())]
 			prev = et
 		_types.append(et)
-		var mrng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.NIGHT_MODIFIER, n, 0)
-		var mods: Array[NightModifierData] = []
-		if kind == &"normal":
-			var pool_m: Array[NightModifierData] = []
-			for m: NightModifierData in rc.modifiers:
-				if not (n == 2 and m.id == &"siege_ladders"):
-					pool_m.append(m)
-			mods.append(pool_m[mrng.bounded(pool_m.size())])
-		elif kind == &"hard":
-			var hurts: Array[NightModifierData] = []
-			for m: NightModifierData in rc.modifiers:
-				if m.kind == NightModifierData.Kind.HURTS:
-					hurts.append(m)
-			var a: int = mrng.bounded(hurts.size())
-			var b: int = mrng.bounded(hurts.size() - 1)
-			if b >= a:
-				b += 1
-			mods.append(hurts[mini(a, b)])
-			mods.append(hurts[maxi(a, b)])
-			# Difficulty 4: a third one, from those left.
-			if difficulty >= 4:
-				var left: Array[NightModifierData] = []
-				for m: NightModifierData in hurts:
-					if not mods.has(m):
-						left.append(m)
-				if not left.is_empty():
-					mods.append(left[mrng.bounded(left.size())])
-		_mods.append(mods)
+		_mods.append([] as Array[NightModifierData])
+	_roll_modifiers()
+
+
+## Night modifiers for the whole run (GDD section 5, "Night modifiers"), all from the seed at the start.
+## Hard nights are rolled first, so they get their Hurt and Twist; then the normal nights take one each
+## from what is left (the advisor's heroine night stands in for one of them). No modifier comes twice in
+## a run. If a list runs dry, the night takes the nearest kind that is left (and only when every one is
+## used up, one that came before).
+func _roll_modifiers() -> void:
+	var used: Array[NightModifierData] = []
+	var rngs: Dictionary[int, Pcg32] = {}
+	for n: int in range(1, NIGHTS + 1):
+		rngs[n] = RngStreams.make(run_seed, RngStreams.Stream.NIGHT_MODIFIER, n, 0)
+	var hurt: Array = [NightModifierData.Kind.HURT]
+	var twist: Array = [NightModifierData.Kind.TWIST]
+	# Hard nights, one slot at a time over both nights, so each gets its Hurt before any gets a third.
+	for n: int in hard_nights():
+		# A heavy Hurt; a mild one once the heavy ones are used.
+		_take(n, used, rngs[n], [_pool(used, n, hurt, true), _pool(used, n, hurt, false), _pool(used, n, twist, false)])
+	for n: int in hard_nights():
+		_take(n, used, rngs[n], [_pool(used, n, twist, false), _pool(used, n, hurt, false)])
+	if difficulty >= 4:
+		# Difficulty 4: a third one, a Hurt if one is left, else a Twist.
+		for n: int in hard_nights():
+			_take(n, used, rngs[n], [_pool(used, n, hurt, false), _pool(used, n, twist, false)])
+	# The advisor's heroine night takes one normal night, picked from the seed (GDD section 15).
+	heroine_night = -1
+	var hn: NightModifierData = rc.heroine_night(advisor)
+	if hn != null:
+		var normal: Array[int] = []
+		for n: int in range(1, NIGHTS + 1):
+			if night_kind(n) == &"normal":
+				normal.append(n)
+		heroine_night = normal[RngStreams.make(run_seed, RngStreams.Stream.NIGHT_MODIFIER, 0, 1).bounded(normal.size())]
+		_mods[heroine_night - 1].append(hn)
+	var any: Array = [NightModifierData.Kind.HELP, NightModifierData.Kind.TWIST, NightModifierData.Kind.HURT]
+	var none: Array[NightModifierData] = []
+	for n: int in range(1, NIGHTS + 1):
+		if night_kind(n) == &"normal" and n != heroine_night:
+			_take(n, used, rngs[n], [_pool(used, n, any, false, true), _pool(none, n, any, false, true)])
+
+
+## The modifiers of these kinds not yet used. heavy_only: heavy Hurts only. no_heavy: never a heavy
+## Hurt (they only come on hard nights). Never one with the same effect as a modifier already on the night.
+func _pool(used: Array[NightModifierData], n: int, kinds: Array, heavy_only: bool,
+		no_heavy: bool = false) -> Array[NightModifierData]:
+	var tonight: Array = _mods[n - 1]
+	var out: Array[NightModifierData] = []
+	for m: NightModifierData in rc.modifiers:
+		if used.has(m) or not kinds.has(m.kind) or (heavy_only and not m.heavy) or (no_heavy and m.heavy):
+			continue
+		var clash: bool = false
+		for t: NightModifierData in tonight:
+			clash = clash or t.effect == m.effect
+		if not clash:
+			out.append(m)
+	return out
+
+
+## Picks one from the first list that isn't empty and adds it to night n.
+func _take(n: int, used: Array[NightModifierData], mrng: Pcg32, pools: Array) -> void:
+	for p: Array[NightModifierData] in pools:
+		if not p.is_empty():
+			var m: NightModifierData = p[mrng.bounded(p.size())]
+			_mods[n - 1].append(m)
+			used.append(m)
+			return
 
 
 # ---------------------------------------------------------------- day
@@ -564,6 +624,7 @@ func _end_night() -> void:
 	tonight.clear()
 	if is_over():
 		return
+	_offer_small_boon()
 	night += 1
 	_dawn()
 	fit_board()
@@ -787,6 +848,10 @@ func _log_fight(won_fight: bool) -> void:
 
 
 func _log_night_end() -> void:
+	# The advisor's night: she gives bond at the dawn after it, won or lost, whether she fought or not.
+	if night == heroine_night and _heroine_bond_night != night:
+		_heroine_bond_night = night
+		add_bond_due(advisor, HEROINE_NIGHT_BOND)
 	# Champion: +1 bond for the night she fought (paid by Game, which holds the profile).
 	if champion != &"" and champion_fought_night == night:
 		add_bond_due(champion, 1)
@@ -800,6 +865,8 @@ func _log_night_end() -> void:
 # ---------------------------------------------------------------- boons
 
 const BOON_PICKS: int = 3
+## A small boon pick comes after these nights (GDD section 6, "Boons").
+const SMALL_BOON_NIGHTS: Array[int] = [2, 7]
 
 
 func boon_list() -> Array[BoonData]:
@@ -812,17 +879,58 @@ func boon_list() -> Array[BoonData]:
 	return out
 
 
-## The boons offered after the night 5 boss: 3 you don't have yet, same seed = same 3.
+## The boons offered by the pick waiting now: after the night 5 boss (and for the Chapel's Blessing),
+## 3 boons you don't have yet; after nights 2 and 7, small_boon_choices(). Same seed = same 3.
 func boon_choices(count: int = BOON_PICKS, retry: int = 0) -> Array[BoonData]:
+	if boon_pick_is_small():
+		return small_boon_choices(count)
 	var left: Array[BoonData] = []
 	for b: BoonData in BoonSet.default().boons:
-		if not boons.has(b.id):
+		if not b.small and not boons.has(b.id):
 			left.append(b)
 	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.BOONS, 5, 5, retry + boons.size() * 10)
 	var out: Array[BoonData] = []
 	while out.size() < count and not left.is_empty():
 		out.append(left.pop_at(rng.bounded(left.size())))
 	return out
+
+
+## True when the pick waiting now is a small boon (after night 2 or 7).
+func boon_pick_is_small() -> bool:
+	return boon_pending and SMALL_BOON_NIGHTS.has(boon_from_night)
+
+
+## The small boons offered after night 2 or 7: 3 you don't have yet, and the first is tied to a trait one of
+## your board units has (when there is one left for those traits), so the pick pushes a build.
+func small_boon_choices(count: int = BOON_PICKS) -> Array[BoonData]:
+	var on_board: Dictionary = {}
+	for h: Variant in board:
+		for t: TraitData in (board[h] as OwnedUnit).data.traits:
+			on_board[t.id] = true
+	var tied: Array[BoonData] = []
+	var left: Array[BoonData] = []
+	for b: BoonData in BoonSet.default().boons:
+		if b.small and not boons.has(b.id):
+			left.append(b)
+			if b.who == BoonData.Who.TRAIT and on_board.has(b.trait_id):
+				tied.append(b)
+	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.BOONS, boon_from_night, 2, boons.size())
+	var out: Array[BoonData] = []
+	if count > 0 and not tied.is_empty():
+		var first: BoonData = tied[rng.bounded(tied.size())]
+		out.append(first)
+		left.erase(first)
+	while out.size() < count and not left.is_empty():
+		out.append(left.pop_at(rng.bounded(left.size())))
+	return out
+
+
+## After night 2 or 7 (RunState._end_night): a small boon pick waits before the day.
+func _offer_small_boon() -> void:
+	if not SMALL_BOON_NIGHTS.has(night) or boon_pending:
+		return
+	boon_pending = true
+	boon_from_night = night
 
 
 ## Takes a boon for the rest of the run. Gold and castle boons pay out right away.
@@ -832,11 +940,12 @@ func add_boon(id: StringName) -> bool:
 		return false
 	boons.append(id)
 	if boon_pending:
-		# The night 5 boss's boon goes on night 5's log line; a Blessing is a day buy.
-		var e: Dictionary = log_entry_for(5)
+		# A picked boon goes on the log line of the night it came from; a Blessing is a day buy.
+		var e: Dictionary = log_entry_for(boon_from_night)
 		if not e.is_empty():
 			e["boon"] = b.display_name
 	boon_pending = false
+	boon_from_night = 5
 	gold += b.gold_now
 	castle_max += b.castle_max
 	castle_health = mini(castle_max, castle_health + b.castle_max)
@@ -868,7 +977,7 @@ func to_dict() -> Dictionary:
 		"fights_won": fights_won, "fights_played": fights_played, "won": _won, "lost": _lost,
 		"has_interest": has_interest, "drill_tonight": drill_tonight, "camp_ready_night": camp_ready_night,
 		"repairs_bought": repairs_bought, "last_guard": _unit_out(last_guard), "last_guard_gold": last_guard_gold,
-		"boons": bo, "boon_pending": boon_pending,
+		"boons": bo, "boon_pending": boon_pending, "boon_from_night": boon_from_night,
 		"castle": _castle_out(),
 		"bond_run": _ids_out(bond_run), "hangout_day": _ids_out(hangout_day),
 		"night_state": night_state.to_dict() if night_state != null else null,
@@ -919,6 +1028,7 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 	for id: Variant in d.get("boons", []):
 		r.boons.append(StringName(str(id)))
 	r.boon_pending = bool(d.get("boon_pending", false))
+	r.boon_from_night = int(d.get("boon_from_night", 5))
 	r._castle_in(d.get("castle", null))
 	r._fit_bench()
 	r.bond_run = _ids_in(d.get("bond_run", {}))

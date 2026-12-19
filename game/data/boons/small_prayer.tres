@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"small_prayer"
+display_name = "Small Prayer"
+text = "Your Clerics heal 10% more."
+glyph = "P"
+color = Color(0.6902, 0.5843, 0.3098, 1)
+small = true
+who = 5
+trait_id = &"cleric"
+stat = 6
+stat_pm = 100

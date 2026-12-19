@@ -299,7 +299,8 @@ func _refresh_top() -> void:
 			c.tooltip_text = "Tonight's enemies are %s. %s" % [et.display_name, et.rule_text]
 			_chips.add_child(c)
 		for m: NightModifierData in run.modifiers_for(run.night):
-			_chips.add_child(_chip(m.display_name, Period.BLUE, m.rule_text, m.id))
+			var her: UnitData = Game.content.unit_by_id(m.heroine) if m.heroine != &"" else null
+			_chips.add_child(_chip(m.display_name, her.color if her != null else Period.BLUE, m.rule_text, m.id))
 		# r3board: chips shrink when they would reach under the unit sheet's seal.
 		RoundChip.keep_left_of(_chips, func() -> float: return _sheet.global_position.x + _sheet.size.x * 0.5 - 78.0)
 

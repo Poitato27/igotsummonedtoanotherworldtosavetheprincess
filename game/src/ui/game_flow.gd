@@ -150,8 +150,8 @@ func start_night() -> void:
 	goto(NIGHT)
 
 
-## After fight 5 (or when the castle falls): the boon pick after the night 5 boss, the next day, or
-## the run end screen.
+## After fight 5 (or when the castle falls): the boon pick (after the night 5 boss, or the small one after
+## nights 2 and 7), the next day, or the run end screen.
 func end_night() -> void:
 	night = null
 	if run is TutorialRun and run.is_over():   # r3tut: Isolde's Heart 1, then the run end
@@ -216,7 +216,7 @@ func continue_line() -> String:
 		return "No run going"
 	_drop_done_night()
 	if run.boon_pending:
-		return "Night 5: pick your boon"
+		return "Night %d: pick your boon" % run.boon_from_night
 	if run.night == 0:
 		return "Night 0, fight %d of %d" % [mini(night.fight, night.fights()) if night != null else 1, run.fights_in_night(0)]   # r3tut
 	if night != null and night.fight_started:

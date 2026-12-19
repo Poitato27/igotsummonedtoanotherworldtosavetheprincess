@@ -189,6 +189,16 @@ func _run() -> void:
 	await _frames(10)
 	await _shot("hangout")
 	await _goto(g.DAY)
+	_ff_to_night(g, 2)
+	# the small boon pick after night 2
+	RunBot._day(g.run)
+	g.night = g.run.start_night()
+	_ff_night(g)
+	g.night = null
+	if g.run.boon_pending:
+		await _goto(g.BOON)
+		await _shot("boon_pick_small")
+		run_add_first_boon(g)
 	_ff_to_night(g, 4)
 	await _goto(g.DAY)
 	await _shot("day4")
@@ -218,6 +228,8 @@ func _run() -> void:
 	g.night = null
 	if g.run.has_method("end_night"):
 		g.run.call("end_night")
+	if not g.run.is_over():
+		g.run.boon_pending = true   # the bot may lose the boss fight: show the boss pick anyway
 	if g.run.boon_pending:
 		await _goto(g.BOON)
 		await _shot("boon_pick")

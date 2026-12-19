@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_h0rd3"]
+
+[resource]
+script = ExtResource("1_h0rd3")
+id = &"horde"
+display_name = "Horde"
+rule = "Up to {v} more enemies come, but they have fewer stars."
+effect = 7
+value = 4
+shown = 4

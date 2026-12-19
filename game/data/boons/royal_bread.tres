@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"royal_bread"
+display_name = "Royal Bread"
+text = "Your Royal Guard units get 6% more health."
+glyph = "R"
+color = Color(0.5490, 0.2471, 0.2471, 1)
+small = true
+who = 5
+trait_id = &"royal_guard"
+stat = 1
+stat_pm = 60

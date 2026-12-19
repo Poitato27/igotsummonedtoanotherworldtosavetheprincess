@@ -1,4 +1,5 @@
-## Pick a boon: after beating the night 5 boss, 1 of 3 boons for the rest of the run. Then the day.
+## Pick a boon: after beating the night 5 boss, 1 of 3 boons for the rest of the run, or after nights 2
+## and 7, 1 of 3 small boons (the first tied to a trait on your board). Then the day.
 extends Control
 
 var _cards: Array[BoonCard] = []
@@ -18,12 +19,16 @@ func _ready() -> void:
 	head.size = Vector2(800, 110)
 	head.add_theme_constant_override("separation", -4)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var t := Period.shadowed(Period.title_label("Pick a boon", 60, Color("fbf1da")), Color("2a1408"), 3)
+	var small: bool = run.boon_pick_is_small()
+	var t := Period.shadowed(Period.title_label("Pick a small boon" if small else "Pick a boon", 60, Color("fbf1da")), Color("2a1408"), 3)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	head.add_child(t)
-	var boss: UnitData = run.boss_for(5)
-	var who: String = boss.full_name if boss != null and boss.full_name != "" else (boss.short_name if boss != null else "the boss")
-	var sub := Period.shadowed(Period.label(("You beat %s" % who).to_upper(), 20, Color("f0a090"), Period.XBOLD_FONT), Color("2a1408"), 2)
+	var line: String = "You held the wall on night %d" % run.boon_from_night
+	if not small:
+		var boss: UnitData = run.boss_for(5)
+		var who: String = boss.full_name if boss != null and boss.full_name != "" else (boss.short_name if boss != null else "the boss")
+		line = "You beat %s" % who
+	var sub := Period.shadowed(Period.label(line.to_upper(), 20, Color("f0a090"), Period.XBOLD_FONT), Color("2a1408"), 2)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	head.add_child(sub)
 	add_child(head)
@@ -96,6 +101,7 @@ class BoonCard extends PeriodButton:
 		_box.add_child(t)
 		var f := Period.label(BoonCard.helps_text(boon), Period.CAPTION, Period.INK2, Period.ITALIC_FONT)
 		f.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		f.custom_minimum_size.x = W - 52
 		_box.add_child(f)
 		add_child(_box)
@@ -124,6 +130,9 @@ class BoonCard extends PeriodButton:
 		return &"star"
 
 	static func helps_text(b: BoonData) -> String:
+		if b.who == BoonData.Who.TRAIT:
+			var td: TraitData = Game.content.trait_by_id(b.trait_id) if Game.content != null else null
+			return "For your %s units" % (td.display_name if td != null else String(b.trait_id).capitalize())
 		match BoonCard.icon_kind(b):
 			&"tower":
 				return "For your castle"

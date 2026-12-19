@@ -99,7 +99,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **run buy** | A buy that lasts the rest of the run. It costs more each time you buy it. |
 | **Renown** | What you earn by playing runs. It upgrades buildings forever. |
 | **castle level** | How big your castle is (1 to 4). Bought with Renown. Opens new buildings. |
-| **boon** | A run-long bonus from the Chapel or from beating a boss. |
+| **boon** | A run-long bonus from the Chapel or from beating a boss. A **small boon** is a weaker one, picked after nights 2 and 7. |
 | **Final stand** | A second and last fight against Malgrave if you lose the first one and the castle still stands. |
 | **elite** | A tougher enemy with a "!" mark. The 5th fight of a night has one. |
 | **gear** | A piece of kit, like a Brute's chain, that an elite wears on nights 1, 3, 4, 6 and 8. Beat him and one of your units can wear it. Spare pieces wait in the **gear chest**. |
@@ -167,14 +167,15 @@ screen.
 The Start a run screen asks two things:
 
 - **Your advisor:** pick one of the 8 heroines. She stands with you on the wall every day of this run, gives
-  you a short tip about tonight, and her Hang Out button is right there on the day screen. She doesn't need to
-  be in your army, and picking her gives no fight bonus, so pick whoever you like. The tutorial run has no
-  pick: Isolde is your advisor.
+  you a short tip about tonight, and her Hang Out button is right there on the day screen. She also brings her
+  **heroine night** (section 5): one normal night of the run with a small rule of hers that works if she
+  fights. She doesn't need to be in your army, so pick whoever you like. The tutorial run has no pick: Isolde
+  is your advisor.
 - **Difficulty:** one row with every choice in it: Story, Normal, and difficulty levels 1 to 5. Levels you
   haven't opened yet show a lock and say how to open them (section 6).
 
-When you pick a heroine, her picture and a short line about her show next to the row of heroines. Then
-"Start the run" begins night 0.
+When you pick a heroine, her picture, a short line about her and her night ("Her night: Isolde's drill. If
+Isolde fights, ...") show next to the row of heroines. Then "Start the run" begins night 0.
 
 ### What carries over between nights
 
@@ -365,8 +366,8 @@ Like Teamfight Tactics, and the same every time for the same seed (section 11).
 - **Moving:** the shortest path on the hex grid, with a fixed neighbor order (E, NE, NW, W, SW, SE). If the
   next hex is taken, the unit waits a tick; after 10 ticks of waiting it steps around.
 - **Mana:** +10 per attack, +5 when hit (at most once every half second). A full mana bar casts the ability.
-- **Clock:** 20 ticks a second. A fight lasts at most 35 s (45 s with a boss). From 25 s on, every hit deals
-  +50% ("Final rush"), so fights always end.
+- **Clock:** 20 ticks a second. A fight lasts at most 35 s (45 s with a boss). From 25 s on (15 s on a Short night), every hit
+  deals +50% ("Final rush"), so fights always end.
 - The fight ends when one side has no units left. Time out is a loss. If both sides fall on the same tick, it's
   a win.
 - Crits deal ×1.5. Dodge and crit chance are capped at 80%.
@@ -493,21 +494,43 @@ the Suits column and their last fight's tally, and buy back a lost piece when th
 
 From night 2 on, each normal night has one night modifier, and hard nights (3 and 8) have two. Boss nights
 have none: the boss's rule is the twist. Some modifiers help you, so a night modifier is something to use, not
-only something to survive.
+only something to survive. Every modifier is one of three kinds (the same kinds as in 1.0, section 15): a
+**Help** is good for you only, a **Twist** changes the fight for both sides, and a **Hurt** is bad for you
+only. In code a Hurt is mild or heavy; players only ever see "Hurt".
 
-| Modifier | Rule | Helps or hurts |
+| Modifier | Kind | Rule |
 |---|---|---|
-| Fog | All ranged units (both sides) have 1 less range. | mixed |
-| Rain | Burns deal half damage. | hurts Flame |
-| Full moon | Enemies attack 10% faster. | hurts |
-| Frost | All abilities cost 10 more mana. | hurts |
-| Siege ladders | Every fight has one more enemy. | hurts |
-| Clear sky | Your Archers and Shooters have 1 more range. | helps |
-| Holy night | Your Clerics and Healers heal 25% more. | helps |
-| Payday | +2 gold for every fight you win tonight. | helps |
+| Clear sky | Help | Your Archers and Shooters have 1 more range. |
+| Holy night | Help | Your Clerics and Healers heal 25% more. |
+| Payday | Help | +2 gold for every fight you win tonight. |
+| Fog | Twist | All ranged units (both sides) have 1 less range. |
+| Rain | Twist | Burns deal half damage. |
+| Frost | Twist | All abilities cost 10 more mana. |
+| Mud | Twist | Every unit on both sides moves 40% slower (a hex step takes 1.4× as long). |
+| Short night | Twist | The Final rush starts at 15 s, not 25 s. |
+| Horde | Twist | Up to 4 more enemies than usual, from the same budget, so they have fewer stars. |
+| Full moon | Hurt (mild) | Enemies attack 10% faster. |
+| Siege ladders | Hurt (heavy) | Every fight has one more enemy. |
 
-Hard nights roll two that hurt. A normal night rolls one from the whole list. Night 2 never rolls Siege
-ladders.
+**Pick rules.** All modifiers for the run are rolled at the start from the run's seed.
+
+- No modifier comes twice in a run.
+- A hard night is one heavy Hurt and one Twist, never two Hurts. The MVP has one heavy Hurt (Siege
+  ladders), so one hard night gets it and the other gets the mild Hurt (Full moon).
+- Heavy Hurts only come on hard nights. A normal night rolls one from all the Helps, Twists and mild Hurts
+  that are still left.
+- Two modifiers that work the same way never share a night (Siege ladders and Horde both add enemies, so
+  they never come together).
+- Difficulty 4's third modifier on a hard night is a Hurt if one is left, else a Twist.
+- If the list for a slot runs dry, the night takes the nearest kind that is left. Only when every modifier
+  is used up can one come back.
+
+**Heroine nights.** Your advisor brings her own night to the run. It takes the place of the modifier on one
+normal night (2, 4, 6, 7 or 9, picked from the run's seed) and shows on the run map from the start: that
+night's shield is in her house color with a heart, and its tip names her night. Its rule only works if she is
+in the fight, so a heroine you don't own never makes the night worse. Each is a Help or a Twist and stays
+small. On the dawn after it, she gives +2 bond, whether you won or lost and whether she fought, and the day
+screen says so under her dawn line. The eight are in the table in section 15.
 
 ### Bosses
 
@@ -702,10 +725,35 @@ more: instead of "night 8 is hard", you see "night 8 is Casters with Frost", so 
 
 ### Boons
 
-Boons are small run-long bonuses from the Chapel's Blessing and from the night 5 boss. The pool has
-12 boons, all built from shared effects, for example: "Your Knights start with 20 mana", "+1 gold for every fight
-you lose", "Your 1-cost units get +10% health", "Your first unit to fall each fight comes back with 30%
-health once". A boon never repeats in the same run.
+Boons are run-long bonuses. There are two pools, and every boon in both is built from the same shared
+effects (a stat or starting mana for some of your units, gold, castle health, or bringing back the first unit
+to fall).
+
+- **Boons** (12) come from the night 5 boss (pick 1 of 3) and the Chapel's Blessing. For example: "Your
+  Knights start each fight with 20 mana", "+2 gold for every fight you lose", "Your first unit to fall in a
+  fight comes back with 30% health".
+- **Small boons** (12) come from a pick of 1 of 3 after nights 2 and 7, before the day. They are weaker than
+  boons, but they come early, so each run gets a direction from the start. One of the 3 is always for a trait
+  that a unit on your board has, so the pick pushes a build. There is one small boon for each of the 7 traits,
+  and 5 for everyone:
+
+| Small boon | What it does |
+|---|---|
+| Squire's Shield | Your Knights get 10% more armor. |
+| Steady Aim | Your Archers attack 5% faster. |
+| Small Prayer | Your Clerics heal 10% more. |
+| First Spark | Your Mages start each fight with 10 mana. |
+| Leaf Song | Your Elven units' abilities hit 10% harder. |
+| Royal Bread | Your Royal Guard units get 6% more health. |
+| Hot Coals | Your Flame units hit 5% harder. |
+| Whetstone | Your melee units hit 4% harder. |
+| New Boots | Your 1-cost units get 8% more health. |
+| Small Purse | Get 6 gold right now. |
+| Spare Coins | +1 gold for every fight you lose. |
+| Fresh Mortar | Your castle gets 4 more max health, and 4 health back now. |
+
+The boss and the Chapel never offer small boons. A boon never repeats in the same run, and a pick you
+haven't made yet is saved with the run.
 
 ### Castle levels (between runs)
 
@@ -1281,7 +1329,7 @@ a 6. Everything else is data.
 
 ### Night modifiers in 1.0
 
-The MVP's eight modifiers (section 5) teach the idea. In 1.0 the pool grows to 23, plus four heroine nights,
+The MVP's eleven modifiers (section 5) teach the idea. In 1.0 the pool grows to 23, plus eight heroine nights,
 and every modifier is one of three kinds you can tell apart at a glance:
 
 | Kind | What it does | How it looks |
@@ -1363,11 +1411,12 @@ pick rules use it to keep nights even.
 \* Battering ram doesn't change fight wins, so it has a second weight for castle damage: about 4 health a
 night.
 
-**Heroine nights.** Four nights that carry one heroine's mood: Isolde, Kes, Greta and Maren for 1.0. At most
-one a run, only on normal nights (2, 4, 6, 7 or 9), and shown ahead in her house color. They are Helps or
-Twists, never Hurts, and stay small (W between −3 and +3). On the dawn after, she talks with you whether you
-won or lost and whether she fought, for +2 bond. A heroine you don't own never makes the night worse. The
-talks are written stories, kept non-explicit.
+**Heroine nights.** Eight nights that carry one heroine's mood, one for each heroine. The MVP already has
+them (section 5): your advisor brings hers. At most one a run, only on normal nights (2, 4, 6, 7 or 9), and
+shown ahead in her house color. They are Helps or Twists, never Hurts, and stay small (W between −3 and +3).
+On the dawn after, she talks with you whether you won or lost and whether she fought, for +2 bond. A heroine
+you don't own never makes the night worse. In 1.0 the talks become written stories, kept non-explicit; the
+MVP uses her dawn line and a bond line.
 
 | Heroine night | Kind | Rule |
 |---|---|---|
@@ -1375,16 +1424,21 @@ talks are written stories, kept non-explicit.
 | **Kes can't sit still** | Twist | If Kes fights, she attacks 25% faster but has 15% less health tonight. |
 | **Greta's ledger** | Help | If Greta fights, you get 1 extra gold for every fight you win tonight. |
 | **Maren's late candle** | Help | If Maren fights, your units start every fight with 10 mana. |
+| **Elodie's rounds** | Help | If Elodie fights, your units have 5% more health tonight. |
+| **Sera's big show** | Twist | If Sera fights, she hits 25% harder but has 25% less armor tonight. |
+| **Wren holds the gate** | Help | If Wren fights, your back row starts every fight with a shield of 10% of its health. |
+| **Astrid's winter court** | Twist | If Astrid fights, every unit on both sides attacks 10% slower tonight. |
 
 **One choice: Read the signs.** A new Watchtower buy at level 3: for 6 gold, once a run, you roll a new
 modifier for one normal night ahead. It can't change a hard night's heavy Hurt or a boss night. There are no
 other modifier choices in 1.0 (Dares stay in section 16).
 
 **How a new player meets them.** Runs 1 and 2 only use six: Fog, Rain, Clear sky, Holy night, Payday and
-Siege ladders (so the first hard nights are Siege ladders plus Fog or Rain). Castle level 2 adds the Twists,
-the other Helps and the heroine nights, together with the Watchtower. Castle level 3 adds the mild and heavy
-Hurts, together with the War Room, so every Hurt's answer can be built before the Hurt shows up. A run never
-shows more than two modifiers marked **New**, and the first time you meet one, a one-line tip explains it.
+Siege ladders (so the first hard nights are Siege ladders plus Fog or Rain), plus your advisor's heroine
+night. Castle level 2 adds the Twists and the other Helps, together with the Watchtower. Castle level 3 adds
+the mild and heavy Hurts, together with the War Room, so every Hurt's answer can be built before the Hurt
+shows up. A run never shows more than two modifiers marked **New**, and the first time you meet one, a
+one-line tip explains it.
 
 **Showing them.** Modifiers always sit in the same order on every screen: enemy type, then modifier 1, then
 modifier 2. Each badge opens a "Tonight" panel with:
