@@ -213,8 +213,9 @@ func test_level_4_hard_nights_have_3_modifiers() -> void:
 	for n: int in [3, 8]:
 		assert_eq(run.modifiers_for(n).size(), 3, "night %d" % n)
 		assert_eq(normal.modifiers_for(n).size(), 2)
+		assert_eq(run.modifiers_for(n)[0].kind, NightModifierData.Kind.HURT, "a hard night opens with a Hurt")
 		for m: NightModifierData in run.modifiers_for(n):
-			assert_eq(m.kind, NightModifierData.Kind.HURTS)
+			assert_ne(m.kind, NightModifierData.Kind.HELP, "never a Help on a hard night")
 	assert_eq(run.modifiers_for(2).size(), 1)
 
 

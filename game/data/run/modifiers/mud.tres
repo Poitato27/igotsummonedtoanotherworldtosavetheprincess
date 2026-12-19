@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_m4dq1"]
+
+[resource]
+script = ExtResource("1_m4dq1")
+id = &"mud"
+display_name = "Mud"
+rule = "Every unit on both sides moves {v}% slower."
+effect = 9
+value = 400
+shown = 40

@@ -363,8 +363,8 @@ Like Teamfight Tactics, and the same every time for the same seed (section 11).
 - **Moving:** the shortest path on the hex grid, with a fixed neighbor order (E, NE, NW, W, SW, SE). If the
   next hex is taken, the unit waits a tick; after 10 ticks of waiting it steps around.
 - **Mana:** +10 per attack, +5 when hit (at most once every half second). A full mana bar casts the ability.
-- **Clock:** 20 ticks a second. A fight lasts at most 35 s (45 s with a boss). From 25 s on, every hit deals
-  +50% ("Final rush"), so fights always end.
+- **Clock:** 20 ticks a second. A fight lasts at most 35 s (45 s with a boss). From 25 s on (15 s on a Short night), every hit
+  deals +50% ("Final rush"), so fights always end.
 - The fight ends when one side has no units left. Time out is a loss. If both sides fall on the same tick, it's
   a win.
 - Crits deal ×1.5. Dodge and crit chance are capped at 80%.
@@ -410,21 +410,36 @@ Night 0's Bear is the one exception: it's a 1-star elite with the "!" mark, and 
 
 From night 2 on, each normal night has one night modifier, and hard nights (3 and 8) have two. Boss nights
 have none: the boss's rule is the twist. Some modifiers help you, so a night modifier is something to use, not
-only something to survive.
+only something to survive. Every modifier is one of three kinds (the same kinds as in 1.0, section 15): a
+**Help** is good for you only, a **Twist** changes the fight for both sides, and a **Hurt** is bad for you
+only. In code a Hurt is mild or heavy; players only ever see "Hurt".
 
-| Modifier | Rule | Helps or hurts |
+| Modifier | Kind | Rule |
 |---|---|---|
-| Fog | All ranged units (both sides) have 1 less range. | mixed |
-| Rain | Burns deal half damage. | hurts Flame |
-| Full moon | Enemies attack 10% faster. | hurts |
-| Frost | All abilities cost 10 more mana. | hurts |
-| Siege ladders | Every fight has one more enemy. | hurts |
-| Clear sky | Your Archers and Shooters have 1 more range. | helps |
-| Holy night | Your Clerics and Healers heal 25% more. | helps |
-| Payday | +2 gold for every fight you win tonight. | helps |
+| Clear sky | Help | Your Archers and Shooters have 1 more range. |
+| Holy night | Help | Your Clerics and Healers heal 25% more. |
+| Payday | Help | +2 gold for every fight you win tonight. |
+| Fog | Twist | All ranged units (both sides) have 1 less range. |
+| Rain | Twist | Burns deal half damage. |
+| Frost | Twist | All abilities cost 10 more mana. |
+| Mud | Twist | Every unit on both sides moves 40% slower (a hex step takes 1.4× as long). |
+| Short night | Twist | The Final rush starts at 15 s, not 25 s. |
+| Horde | Twist | Up to 4 more enemies than usual, from the same budget, so they have fewer stars. |
+| Full moon | Hurt (mild) | Enemies attack 10% faster. |
+| Siege ladders | Hurt (heavy) | Every fight has one more enemy. |
 
-Hard nights roll two that hurt. A normal night rolls one from the whole list. Night 2 never rolls Siege
-ladders.
+**Pick rules.** All modifiers for the run are rolled at the start from the run's seed.
+
+- No modifier comes twice in a run.
+- A hard night is one heavy Hurt and one Twist, never two Hurts. The MVP has one heavy Hurt (Siege
+  ladders), so one hard night gets it and the other gets the mild Hurt (Full moon).
+- Heavy Hurts only come on hard nights. A normal night rolls one from all the Helps, Twists and mild Hurts
+  that are still left.
+- Two modifiers that work the same way never share a night (Siege ladders and Horde both add enemies, so
+  they never come together).
+- Difficulty 4's third modifier on a hard night is a Hurt if one is left, else a Twist.
+- If the list for a slot runs dry, the night takes the nearest kind that is left. Only when every modifier
+  is used up can one come back.
 
 ### Bosses
 
@@ -1187,7 +1202,7 @@ a 6. Everything else is data.
 
 ### Night modifiers in 1.0
 
-The MVP's eight modifiers (section 5) teach the idea. In 1.0 the pool grows to 23, plus four heroine nights,
+The MVP's eleven modifiers (section 5) teach the idea. In 1.0 the pool grows to 23, plus four heroine nights,
 and every modifier is one of three kinds you can tell apart at a glance:
 
 | Kind | What it does | How it looks |

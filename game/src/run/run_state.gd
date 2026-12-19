@@ -305,7 +305,6 @@ func _roll_nights() -> void:
 	_boss5 = rc.brannoc if trng.bounded(2) == 0 else rc.vex
 	var prev: EnemyTypeData = null
 	for n: int in range(1, NIGHTS + 1):
-		var kind: StringName = night_kind(n)
 		var et: EnemyTypeData
 		if n == 5:
 			et = rc.brannoc_army if _boss5 == rc.brannoc else rc.vex_army
@@ -320,34 +319,63 @@ func _roll_nights() -> void:
 			et = choices[trng.bounded(choices.size())]
 			prev = et
 		_types.append(et)
-		var mrng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.NIGHT_MODIFIER, n, 0)
-		var mods: Array[NightModifierData] = []
-		if kind == &"normal":
-			var pool_m: Array[NightModifierData] = []
-			for m: NightModifierData in rc.modifiers:
-				if not (n == 2 and m.id == &"siege_ladders"):
-					pool_m.append(m)
-			mods.append(pool_m[mrng.bounded(pool_m.size())])
-		elif kind == &"hard":
-			var hurts: Array[NightModifierData] = []
-			for m: NightModifierData in rc.modifiers:
-				if m.kind == NightModifierData.Kind.HURTS:
-					hurts.append(m)
-			var a: int = mrng.bounded(hurts.size())
-			var b: int = mrng.bounded(hurts.size() - 1)
-			if b >= a:
-				b += 1
-			mods.append(hurts[mini(a, b)])
-			mods.append(hurts[maxi(a, b)])
-			# Difficulty 4: a third one, from those left.
-			if difficulty >= 4:
-				var left: Array[NightModifierData] = []
-				for m: NightModifierData in hurts:
-					if not mods.has(m):
-						left.append(m)
-				if not left.is_empty():
-					mods.append(left[mrng.bounded(left.size())])
-		_mods.append(mods)
+		_mods.append([] as Array[NightModifierData])
+	_roll_modifiers()
+
+
+## Night modifiers for the whole run (GDD section 5, "Night modifiers"), all from the seed at the start.
+## Hard nights are rolled first, so they get their Hurt and Twist; then the normal nights take one each
+## from what is left. No modifier comes twice in a run. If a list runs dry, the night takes the nearest
+## kind that is left (and only when every one is used up, one that came before).
+func _roll_modifiers() -> void:
+	var used: Array[NightModifierData] = []
+	var rngs: Dictionary[int, Pcg32] = {}
+	for n: int in range(1, NIGHTS + 1):
+		rngs[n] = RngStreams.make(run_seed, RngStreams.Stream.NIGHT_MODIFIER, n, 0)
+	var hurt: Array = [NightModifierData.Kind.HURT]
+	var twist: Array = [NightModifierData.Kind.TWIST]
+	# Hard nights, one slot at a time over both nights, so each gets its Hurt before any gets a third.
+	for n: int in hard_nights():
+		# A heavy Hurt; a mild one once the heavy ones are used.
+		_take(n, used, rngs[n], [_pool(used, n, hurt, true), _pool(used, n, hurt, false), _pool(used, n, twist, false)])
+	for n: int in hard_nights():
+		_take(n, used, rngs[n], [_pool(used, n, twist, false), _pool(used, n, hurt, false)])
+	if difficulty >= 4:
+		# Difficulty 4: a third one, a Hurt if one is left, else a Twist.
+		for n: int in hard_nights():
+			_take(n, used, rngs[n], [_pool(used, n, hurt, false), _pool(used, n, twist, false)])
+	var any: Array = [NightModifierData.Kind.HELP, NightModifierData.Kind.TWIST, NightModifierData.Kind.HURT]
+	var none: Array[NightModifierData] = []
+	for n: int in range(1, NIGHTS + 1):
+		if night_kind(n) == &"normal":
+			_take(n, used, rngs[n], [_pool(used, n, any, false, true), _pool(none, n, any, false, true)])
+
+
+## The modifiers of these kinds not yet used. heavy_only: heavy Hurts only. no_heavy: never a heavy
+## Hurt (they only come on hard nights). Never one with the same effect as a modifier already on the night.
+func _pool(used: Array[NightModifierData], n: int, kinds: Array, heavy_only: bool,
+		no_heavy: bool = false) -> Array[NightModifierData]:
+	var tonight: Array = _mods[n - 1]
+	var out: Array[NightModifierData] = []
+	for m: NightModifierData in rc.modifiers:
+		if used.has(m) or not kinds.has(m.kind) or (heavy_only and not m.heavy) or (no_heavy and m.heavy):
+			continue
+		var clash: bool = false
+		for t: NightModifierData in tonight:
+			clash = clash or t.effect == m.effect
+		if not clash:
+			out.append(m)
+	return out
+
+
+## Picks one from the first list that isn't empty and adds it to night n.
+func _take(n: int, used: Array[NightModifierData], mrng: Pcg32, pools: Array) -> void:
+	for p: Array[NightModifierData] in pools:
+		if not p.is_empty():
+			var m: NightModifierData = p[mrng.bounded(p.size())]
+			_mods[n - 1].append(m)
+			used.append(m)
+			return
 
 
 # ---------------------------------------------------------------- day

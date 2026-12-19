@@ -334,6 +334,8 @@ func start_fight() -> FightSetup:
 	s.mana_cost_delta = run.modifier_effect(run.night, NightModifierData.Effect.MANA_COST_MORE)
 	if run.has_modifier_effect(run.night, NightModifierData.Effect.BURN_PM):
 		s.burn_pm = run.modifier_effect(run.night, NightModifierData.Effect.BURN_PM)
+	s.move_ticks_pm = 1000 + run.modifier_effect(run.night, NightModifierData.Effect.MOVE_SLOWER_PM)
+	s.final_rush_sooner_ticks = run.modifier_effect(run.night, NightModifierData.Effect.FINAL_RUSH_SOONER) * s.config.ticks_per_second
 	if run.champion != &"":
 		for p: UnitPlacement in s.player:
 			if p.data.id == run.champion:
