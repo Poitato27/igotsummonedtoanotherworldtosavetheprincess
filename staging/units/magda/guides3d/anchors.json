@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.1,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   428
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Magda, a stout broad grown woman of forty with short cropped grey hair, a weathered face and a stern look, wearing heavy dark steel plate armour with a blue cloth skirt, holding a tall rectangular blue tower shield with a white crown and a war hammer",
+ "back_look": "the back of her head with short cropped grey hair, heavy dark steel plate armour on her broad back, a blue cloth skirt, a tall tower shield on her arm",
+ "pronoun": "she",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    214
+   ],
+   "hand_l": [
+    343,
+    302
+   ],
+   "hand_r": [
+    194,
+    362
+   ],
+   "foot_l": [
+    271,
+    405
+   ],
+   "foot_r": [
+    237,
+    423
+   ]
+  },
+  "front_windup": {
+   "head": [
+    239,
+    203
+   ],
+   "hand_l": [
+    293,
+    126
+   ],
+   "hand_r": [
+    183,
+    183
+   ],
+   "foot_l": [
+    293,
+    426
+   ],
+   "foot_r": [
+    215,
+    396
+   ]
+  },
+  "front_swing": {
+   "head": [
+    258,
+    215
+   ],
+   "hand_l": [
+    359,
+    203
+   ],
+   "hand_r": [
+    304,
+    244
+   ],
+   "foot_l": [
+    297,
+    429
+   ],
+   "foot_r": [
+    209,
+    387
+   ]
+  },
+  "front_strike": {
+   "head": [
+    281,
+    228
+   ],
+   "hand_l": [
+    371,
+    300
+   ],
+   "hand_r": [
+    364,
+    303
+   ],
+   "foot_l": [
+    300,
+    429
+   ],
+   "foot_r": [
+    203,
+    378
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    223,
+    191
+   ],
+   "hand_l": [
+    371,
+    230
+   ],
+   "hand_r": [
+    191,
+    360
+   ],
+   "foot_l": [
+    290,
+    424
+   ],
+   "foot_r": [
+    221,
+    404
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    214
+   ],
+   "hand_l": [
+    198,
+    266
+   ],
+   "hand_r": [
+    338,
+    336
+   ],
+   "foot_l": [
+    236,
+    413
+   ],
+   "foot_r": [
+    273,
+    426
+   ]
+  },
+  "back_windup": {
+   "head": [
+    251,
+    233
+   ],
+   "hand_l": [
+    155,
+    208
+   ],
+   "hand_r": [
+    287,
+    237
+   ],
+   "foot_l": [
+    252,
+    385
+   ],
+   "foot_r": [
+    257,
+    448
+   ]
+  },
+  "back_swing": {
+   "head": [
+    257,
+    211
+   ],
+   "hand_l": [
+    201,
+    142
+   ],
+   "hand_r": [
+    290,
+    139
+   ],
+   "foot_l": [
+    255,
+    377
+   ],
+   "foot_r": [
+    252,
+    453
+   ]
+  },
+  "back_strike": {
+   "head": [
+    258,
+    194
+   ],
+   "hand_l": [
+    218,
+    200
+   ],
+   "hand_r": [
+    238,
+    186
+   ],
+   "foot_l": [
+    257,
+    370
+   ],
+   "foot_r": [
+    248,
+    457
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    235,
+    261
+   ],
+   "hand_l": [
+    182,
+    177
+   ],
+   "hand_r": [
+    376,
+    289
+   ],
+   "foot_l": [
+    250,
+    389
+   ],
+   "foot_r": [
+    261,
+    442
+   ]
+  }
+ }
+}
