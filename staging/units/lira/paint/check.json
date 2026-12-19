@@ -1,7 +1,7 @@
 {
  "min_iou": 0.7,
- "passed": 13,
- "total": 20,
+ "passed": 19,
+ "total": 26,
  "picks": {
   "back_draw": "back_draw_flati2i85_s3.png",
   "back_draw@flati2i85": "back_draw_flati2i85_s3.png",
@@ -13,20 +13,18 @@
   "back_raise@flati2i85": "back_raise_flati2i85_s3.png",
   "back_release": "back_release_flati2i85_s3.png",
   "back_release@flati2i85": "back_release_flati2i85_s3.png",
-  "front_draw": "front_draw_flati2i85_s3.png",
-  "front_draw@flati2i85": "front_draw_flati2i85_s3.png",
+  "front_draw": "front_draw_flati2i85_s5.png",
+  "front_draw@flati2i85": "front_draw_flati2i85_s5.png",
   "front_hurt": "front_hurt_flati2i85_s1.png",
   "front_hurt@flati2i85": "front_hurt_flati2i85_s1.png",
-  "front_idle": "front_idle_flati2i85_s3.png",
-  "front_idle@flati2i85": "front_idle_flati2i85_s3.png",
+  "front_idle": "front_idle_flati2i85_s5.png",
+  "front_idle@flati2i85": "front_idle_flati2i85_s5.png",
   "front_raise": "front_raise_flati2i85_s3.png",
   "front_raise@flati2i85": "front_raise_flati2i85_s3.png",
-  "front_release": "front_release_flati2i85_s1.png",
-  "front_release@flati2i85": "front_release_flati2i85_s1.png"
+  "front_release": "front_release_flati2i85_s5.png",
+  "front_release@flati2i85": "front_release_flati2i85_s5.png"
  },
- "review": [
-  "front_draw"
- ],
+ "review": [],
  "scores": {
   "back_draw": [
    {
@@ -146,6 +144,24 @@
     "file": "front_draw_flati2i85_s3.png",
     "guide": "flati2i85",
     "seed": 3
+   },
+   {
+    "shape": 0.853,
+    "prop": 0.992,
+    "spill": 0.001,
+    "score": 1.348,
+    "file": "front_draw_flati2i85_s4.png",
+    "guide": "flati2i85",
+    "seed": 4
+   },
+   {
+    "shape": 0.967,
+    "prop": 0.998,
+    "spill": 0.0,
+    "score": 1.466,
+    "file": "front_draw_flati2i85_s5.png",
+    "guide": "flati2i85",
+    "seed": 5
    }
   ],
   "front_hurt": [
@@ -186,6 +202,24 @@
     "file": "front_idle_flati2i85_s3.png",
     "guide": "flati2i85",
     "seed": 3
+   },
+   {
+    "shape": 0.939,
+    "prop": 0.984,
+    "spill": 0.0,
+    "score": 1.431,
+    "file": "front_idle_flati2i85_s4.png",
+    "guide": "flati2i85",
+    "seed": 4
+   },
+   {
+    "shape": 0.965,
+    "prop": 0.996,
+    "spill": 0.0,
+    "score": 1.464,
+    "file": "front_idle_flati2i85_s5.png",
+    "guide": "flati2i85",
+    "seed": 5
    }
   ],
   "front_raise": [
@@ -226,10 +260,28 @@
     "file": "front_release_flati2i85_s3.png",
     "guide": "flati2i85",
     "seed": 3
+   },
+   {
+    "shape": 0.889,
+    "prop": 0.94,
+    "spill": 0.001,
+    "score": 1.358,
+    "file": "front_release_flati2i85_s4.png",
+    "guide": "flati2i85",
+    "seed": 4
+   },
+   {
+    "shape": 0.965,
+    "prop": 1.0,
+    "spill": 0.0,
+    "score": 1.465,
+    "file": "front_release_flati2i85_s5.png",
+    "guide": "flati2i85",
+    "seed": 5
    }
   ]
  },
  "mean_shape_by_method": {
-  "flati2i85": 0.858
+  "flati2i85": 0.874
  }
 }
