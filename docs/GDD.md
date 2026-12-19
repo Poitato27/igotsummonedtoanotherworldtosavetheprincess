@@ -997,7 +997,7 @@ reference/balance/   the balance table (all 28 units)
   herself: swap her name for another's, and if nothing feels wrong, it gets rewritten.
 - **Writing per heroine:** 5 heart scenes, each with 1 or 2 marked favorite moments (a short part that still
   works on its own).
-- **Short evenings:** one shared pool of about 12 short texts (2-3 lines each) that work with any unit, with
+- **Short evenings:** one shared pool of 24 short texts (2-3 lines each) that work with any unit, with
   the name filled in.
 - **Writing checks:** a script checks word level, sentence length runs, banned phrases and game terms, then a
   read-aloud pass and a pass per heroine voice.
