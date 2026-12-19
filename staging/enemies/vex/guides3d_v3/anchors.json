@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Vex, a lean grown man with a narrow sneering face, a thin moustache and long black hair, wearing a black hooded long coat with dark red lining, black leather armour, a dark red scarf and tall boots, holding two long curved knives",
+ "back_look": "the back of a black hood with long black hair, a black long coat with dark red lining, black leather armour",
+ "pronoun": "he",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    349,
+    306
+   ],
+   "hand_r": [
+    190,
+    369
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_windup": {
+   "head": [
+    238,
+    199
+   ],
+   "hand_l": [
+    295,
+    114
+   ],
+   "hand_r": [
+    179,
+    174
+   ],
+   "foot_l": [
+    294,
+    430
+   ],
+   "foot_r": [
+    213,
+    398
+   ]
+  },
+  "front_swing": {
+   "head": [
+    258,
+    212
+   ],
+   "hand_l": [
+    367,
+    198
+   ],
+   "hand_r": [
+    309,
+    240
+   ],
+   "foot_l": [
+    298,
+    432
+   ],
+   "foot_r": [
+    207,
+    389
+   ]
+  },
+  "front_strike": {
+   "head": [
+    282,
+    225
+   ],
+   "hand_l": [
+    379,
+    303
+   ],
+   "hand_r": [
+    373,
+    303
+   ],
+   "foot_l": [
+    302,
+    432
+   ],
+   "foot_r": [
+    201,
+    380
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    380,
+    227
+   ],
+   "hand_r": [
+    188,
+    367
+   ],
+   "foot_l": [
+    291,
+    427
+   ],
+   "foot_r": [
+    220,
+    407
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    195,
+    265
+   ],
+   "hand_r": [
+    343,
+    341
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_windup": {
+   "head": [
+    250,
+    230
+   ],
+   "hand_l": [
+    149,
+    202
+   ],
+   "hand_r": [
+    288,
+    233
+   ],
+   "foot_l": [
+    252,
+    387
+   ],
+   "foot_r": [
+    257,
+    452
+   ]
+  },
+  "back_swing": {
+   "head": [
+    257,
+    208
+   ],
+   "hand_l": [
+    198,
+    130
+   ],
+   "hand_r": [
+    290,
+    128
+   ],
+   "foot_l": [
+    255,
+    379
+   ],
+   "foot_r": [
+    252,
+    457
+   ]
+  },
+  "back_strike": {
+   "head": [
+    258,
+    190
+   ],
+   "hand_l": [
+    217,
+    194
+   ],
+   "hand_r": [
+    235,
+    179
+   ],
+   "foot_l": [
+    257,
+    372
+   ],
+   "foot_r": [
+    248,
+    462
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    179,
+    168
+   ],
+   "hand_r": [
+    385,
+    288
+   ],
+   "foot_l": [
+    249,
+    391
+   ],
+   "foot_r": [
+    262,
+    446
+   ]
+  }
+ }
+}
