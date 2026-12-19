@@ -30,8 +30,28 @@ static func has(charge: StringName) -> bool:
 	return CHARGES.has(charge)
 
 
-## Draws `charge` centered on c, about 2 * s across, in col with a thin dark rim.
-static func draw(ci: CanvasItem, charge: StringName, c: Vector2, s: float, col: Color) -> void:
+## Draws `charge` centered on c, about 2 * s across, in col with a thin dark rim. With alive (the
+## default) the charge moves a little on its own clock (Living: flames burn, gold sparkles, banners
+## sway) and the widget is redrawn while visible; pass alive = false for an "off" or still icon.
+static func draw(ci: CanvasItem, charge: StringName, c: Vector2, s: float, col: Color, alive: bool = true) -> void:
+	if not alive or not Living.enabled:
+		_body(ci, charge, c, s, col, -1.0)
+		return
+	Living.watch(ci)
+	var t: float = Living.clock(ci)
+	Living.charge_under(ci, charge, c, s, col, t)
+	var pose: Transform2D = Living.charge_pose(charge, c, s, t)
+	var posed: bool = pose != Transform2D.IDENTITY
+	if posed:
+		ci.draw_set_transform_matrix(pose)
+	_body(ci, charge, c, s, col, t)
+	if posed:
+		ci.draw_set_transform_matrix(Transform2D.IDENTITY)
+	Living.charge_over(ci, charge, c, s, col, t)
+
+
+## The charge itself. t is the Living clock, or below 0 for the still drawing.
+static func _body(ci: CanvasItem, charge: StringName, c: Vector2, s: float, col: Color, lt: float) -> void:
 	var rim := Color(0, 0, 0, 0.55) if col.get_luminance() > 0.45 else Color(1, 1, 1, 0.25)
 	var w: float = maxf(1.0, s * 0.09)
 	match charge:
@@ -57,7 +77,11 @@ static func draw(ci: CanvasItem, charge: StringName, c: Vector2, s: float, col: 
 			ci.draw_arc(Vector2(c.x - s * 0.55, c.y), s * 0.95, -PI * 0.42, PI * 0.42, 16, col, s * 0.2, true)
 			var top := Vector2(c.x - s * 0.55, c.y) + Vector2(cos(-PI * 0.42), sin(-PI * 0.42)) * s * 0.95
 			var bot := Vector2(top.x, 2.0 * c.y - top.y)
-			ci.draw_line(top, bot, col, maxf(1.0, s * 0.07), true)
+			if lt < 0.0:
+				ci.draw_line(top, bot, col, maxf(1.0, s * 0.07), true)
+			else:   # the string trembles a little
+				var mid := Vector2(top.x + sin(lt * 9.0) * s * 0.03 * (0.5 + 0.5 * sin(lt * 0.6)), c.y)
+				ci.draw_polyline(PackedVector2Array([top, mid, bot]), col, maxf(1.0, s * 0.07), true)
 			ci.draw_line(Vector2(c.x - s * 0.75, c.y), Vector2(c.x + s * 0.7, c.y), col, s * 0.11, true)
 			_poly(ci, PackedVector2Array([Vector2(c.x + s * 0.95, c.y), Vector2(c.x + s * 0.58, c.y - s * 0.2), Vector2(c.x + s * 0.58, c.y + s * 0.2)]), col, rim, w)
 		&"star":
@@ -75,8 +99,10 @@ static func draw(ci: CanvasItem, charge: StringName, c: Vector2, s: float, col: 
 			_poly(ci, PackedVector2Array([Vector2(c.x - s * 0.55, c.y + s * 0.9), Vector2(c.x - s * 0.2, c.y + s * 0.55),
 				Vector2(c.x + s * 0.2, c.y + s * 0.55), Vector2(c.x + s * 0.55, c.y + s * 0.9)]), col, rim, w)
 		&"flame":
-			_poly(ci, _flame(c, s), col, rim, w)
-			ci.draw_colored_polygon(_flame(c + Vector2(0, s * 0.3), s * 0.5), Color(col.lightened(0.5), 0.9))
+			_poly(ci, _flame(c, s, lt), col, rim, w)
+			ci.draw_colored_polygon(_flame(c + Vector2(0, s * 0.3), s * 0.5, lt + 1.3), Color(col.lightened(0.5), 0.9))
+			if lt >= 0.0:   # a bright core that shifts as it burns
+				ci.draw_colored_polygon(_flame(c + Vector2(0, s * 0.5), s * 0.24, lt + 2.1), Color(1.0, 0.97, 0.85, 0.85))
 		&"leaf":
 			var p := PackedVector2Array()
 			for i: int in 24:
@@ -115,15 +141,18 @@ static func draw(ci: CanvasItem, charge: StringName, c: Vector2, s: float, col: 
 				ci.draw_circle(c + q * s, s * 0.2, col)
 		&"banner":
 			ci.draw_line(Vector2(c.x - s * 0.7, c.y - s * 0.95), Vector2(c.x - s * 0.7, c.y + s * 0.95), col, s * 0.13, true)
-			_poly(ci, PackedVector2Array([Vector2(c.x - s * 0.62, c.y - s * 0.85), Vector2(c.x + s * 0.85, c.y - s * 0.85),
-				Vector2(c.x + s * 0.55, c.y - s * 0.4), Vector2(c.x + s * 0.85, c.y + s * 0.05), Vector2(c.x - s * 0.62, c.y + s * 0.05)]), col, rim, w)
+			var wv: float = 0.0 if lt < 0.0 else s * 0.07
+			var ph: float = maxf(lt, 0.0) * 2.2
+			_poly(ci, PackedVector2Array([Vector2(c.x - s * 0.62, c.y - s * 0.85), Vector2(c.x + s * 0.1, c.y - s * 0.85 + sin(ph) * wv * 0.6), Vector2(c.x + s * 0.85, c.y - s * 0.85 + sin(ph - 1.4) * wv),
+				Vector2(c.x + s * 0.55, c.y - s * 0.4 + sin(ph - 1.0) * wv), Vector2(c.x + s * 0.85, c.y + s * 0.05 + sin(ph - 1.4) * wv), Vector2(c.x + s * 0.1, c.y + s * 0.05 + sin(ph) * wv * 0.6), Vector2(c.x - s * 0.62, c.y + s * 0.05)]), col, rim, w)
 		&"fog":
 			for i: int in 3:
 				var y: float = c.y - s * 0.55 + i * s * 0.55
 				var p := PackedVector2Array()
 				for k: int in 9:
 					var x: float = c.x - s * 0.9 + k * s * 0.225
-					p.append(Vector2(x, y + sin(k * 1.2 + i) * s * 0.12))
+					var drift: float = 0.0 if lt < 0.0 else lt * (0.7 + i * 0.25)
+					p.append(Vector2(x, y + sin(k * 1.2 + i - drift) * s * 0.12))
 				ci.draw_polyline(p, col, s * 0.16, true)
 		&"drop":
 			var p := PackedVector2Array()
@@ -185,12 +214,19 @@ static func _poly(ci: CanvasItem, p: PackedVector2Array, col: Color, rim: Color,
 	Period.outline(ci, p, rim, w)
 
 
-static func _flame(c: Vector2, s: float) -> PackedVector2Array:
+## A flame outline. With time >= 0 the upper part licks from side to side and the tip stretches and
+## shrinks, so it burns instead of standing still.
+static func _flame(c: Vector2, s: float, time: float = -1.0) -> PackedVector2Array:
 	var p := PackedVector2Array()
 	for i: int in 24:
 		var t: float = float(i) / 24.0
 		var a: float = PI * 0.5 + TAU * t   # start at the bottom, go around
 		var r: Vector2 = Vector2(cos(a) * s * 0.62, sin(a) * s * 0.55)
 		var up: float = maxf(0.0, -sin(a))   # top half stretches into a point
-		p.append(c + Vector2(r.x * (1.0 - up * 0.85), s * 0.3 + r.y - up * s * 0.75))
+		var pt := Vector2(r.x * (1.0 - up * 0.85), s * 0.3 + r.y - up * s * 0.75)
+		if time >= 0.0:
+			var lick: float = sin(time * 3.1 - pt.y / s * 2.6) * 0.6 + sin(time * 5.3 + pt.y / s * 4.0) * 0.4
+			pt.x += lick * s * 0.11 * up
+			pt.y -= up * up * s * 0.12 * (0.5 + 0.5 * sin(time * 2.3))
+		p.append(c + pt)
 	return p

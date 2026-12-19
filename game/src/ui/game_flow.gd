@@ -82,6 +82,8 @@ func apply_settings(key: String = "") -> void:
 		_set_bus(&"Music", settings.music_volume())
 		_set_bus(&"SFX", settings.sfx_volume())
 		_set_bus(&"Voice", settings.voice_volume())
+	if key == "" or key == "reduced_motion":
+		Living.reduced = settings.reduced_motion()
 	if key == "" or key == "text_size":
 		Period.set_text_scale(settings.text_scale())
 		if is_inside_tree():

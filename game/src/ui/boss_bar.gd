@@ -43,8 +43,8 @@ func _draw() -> void:
 	draw_rect(r, Color("1a0d08"))
 	if _shown > ratio:
 		draw_rect(Rect2(r.position, Vector2(r.size.x * _shown, r.size.y)), Color(1, 0.92, 0.8))
-	draw_rect(Rect2(r.position, Vector2(r.size.x * ratio, r.size.y)), Color("b8322a"))
-	draw_line(r.position + Vector2(0, 2), r.position + Vector2(r.size.x * ratio, 2), Color(1, 1, 1, 0.25), 2.0)
+	Living.liquid_bar(self, r, ratio, Color("b8322a"), Living.clock(self))
+	Living.watch(self)
 	if shield_ratio > 0.0:
 		var sw: float = r.size.x * minf(shield_ratio, 1.0)
 		draw_rect(Rect2(r.end.x - sw, r.position.y, sw, r.size.y * 0.45), Color(0.9, 0.95, 1.0, 0.85))
