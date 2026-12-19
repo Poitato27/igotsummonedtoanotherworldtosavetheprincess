@@ -203,6 +203,16 @@ def check_story() -> int:
                 errors.append(f"dawn_lines/{hid}: no '{k}' lines")
             for txt in lines:
                 check_style(f"dawn_lines/{hid}/{k}", txt)
+    k = load("barks.json")["lines"]
+    for hid in HEROINES:
+        for key in ("first_cast", "elite_win", "heart_reached"):
+            lines = k.get(hid, {}).get(key, [])
+            if not lines:
+                errors.append(f"barks/{hid}: no '{key}' lines")
+            for txt in lines:
+                check_style(f"barks/{hid}/{key}", txt)
+                if len(txt) > 70:
+                    errors.append(f"barks/{hid}/{key}: {len(txt)} characters (a bark bubble fits 70)")
     c = load("unit_chats.json")["chats"]
     others = {"nell", "lira", "tilly", "tobin", "hilde", "thalia", "dario", "magda", "agnes", "zara", "roland",
               "celeste"}
@@ -346,5 +356,5 @@ gd = check_gd()
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {tips} advisor tips, {screen_tips} screen tips, {advisors} advisor blurbs, {evenings} short evenings, {hearts} heart scenes, plus arrival, run end, boss, dawn and chat lines, "
+print(f"OK: {tips} advisor tips, {screen_tips} screen tips, {advisors} advisor blurbs, {evenings} short evenings, {hearts} heart scenes, plus arrival, run end, boss, dawn, bark and chat lines, "
       f"{tres} data text fields and {gd} script strings")

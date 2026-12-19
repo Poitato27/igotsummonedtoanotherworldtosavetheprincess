@@ -774,8 +774,10 @@ from fights, but Hang Out still works with her, so a heroine who costs 4 or 5 is
   her mouth matched to her voice (section 9).
 - **Dawn line:** at each dawn one heroine on your board says a short line. It reacts to last night when
   something stood out (the castle is Breached, you lost no fight, you lost a lot of castle health).
-- **Fight barks:** short lines when she casts for the first time in a fight or when the team wins the elite
-  fight. Never more than one per fight.
+- **Fight barks:** short lines in a bubble over her head (voiced once baked). She barks when she casts for the
+  first time in a fight, in about one fight in three so they stay fresh, or when the team wins the elite fight
+  (a heroine still standing). Never more than one per fight. A heroine who reaches a new heart in a won fight
+  says a heart-reached line over her head instead (she asks to see you later).
 - **Voiced lines:** dawn lines, heart-reached lines and run end lines for each heroine, and Lord Malgrave's boss
   lines. Talk scenes are text. Subtitles are always on.
 

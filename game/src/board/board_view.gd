@@ -45,6 +45,8 @@ signal drag_started(unit: Variant, sell_price: int)
 signal drag_ended
 ## Three copies merged and this unit (OwnedUnit) went up to `star` (for a toast or a sound).
 signal star_up(unit: Variant, star: int)
+## A unit cast her spell for the first time in this fight (fight barks, FightBarks).
+signal first_cast(unit: BoardUnit)
 
 enum Mode { EMPTY, PREP, FIGHT }
 
@@ -98,6 +100,7 @@ var _pending: Dictionary[int, int] = {}
 var _last_src: Dictionary[int, int] = {}
 var _cast_look: BoardFx.Look
 var _cheered: bool = false
+var _cast_once: Dictionary = {}   # fight unit id -> true once she has cast this fight
 # Star-ups: source -> Time msec it started (the pop carries on through rebuilds)
 var _star_ups: Dictionary = {}
 
@@ -813,6 +816,7 @@ func play_fight(sim: CombatSim) -> void:
 	_last_src.clear()
 	_cast_look = null
 	_cheered = false
+	_cast_once.clear()
 	_add_new_fight_units(false)
 	_sync_bars()
 	cursor.queue_redraw()
@@ -857,6 +861,32 @@ func skip_fight() -> void:
 	_sync_bars()
 	_cheer_winners(0.0)
 	_finish()
+
+
+## A short spoken line over a unit (a fight bark). Seconds scale with the fight speed only down to 1.8 s,
+## so it can always be read.
+func say(bu: BoardUnit, text: String, seconds: float = 2.6) -> BarkBubble:
+	if bu == null or not is_instance_valid(bu) or text == "":
+		return null
+	var b := BarkBubble.new()
+	b.text = text
+	b.target = bu
+	b.life = maxf(1.8, seconds / maxf(1.0, speed * 0.75))
+	fx_layer.add_child(b)
+	return b
+
+
+## Your units still standing in the fight that just ran (or runs), for barks after a win.
+func living_allies() -> Array[BoardUnit]:
+	var out: Array[BoardUnit] = []
+	if _sim == null:
+		return out
+	for i: int in mini(_fight_units.size(), _sim.units.size()):
+		var u: CombatUnit = _sim.units[i]
+		var bu: BoardUnit = _fight_units[i]
+		if u.alive and u.side == CombatUnit.Team.PLAYER and bu != null and is_instance_valid(bu) and not bu.dead:
+			out.append(bu)
+	return out
 
 
 ## A won fight: your units still standing do a short cheer hop (R1-HUD-A10), a little out of step.
@@ -1288,6 +1318,10 @@ func _anim_cast(id: int, target: int) -> void:
 	bu.play_sequence(bu.frames.cast, _dur(0.4))
 	bu.flash(0.55)
 	AudioDirector.cue(&"cast")
+	if not _cast_once.has(id):
+		_cast_once[id] = true
+		if not bu.enemy:
+			first_cast.emit(bu)
 	var lk: BoardFx.Look = BoardFx.look_for_spell(bu.data, bu.frames, bu.enemy)
 	_cast_look = lk
 	var tg: BoardUnit = _fu(target)
