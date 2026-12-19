@@ -10,6 +10,10 @@ const RANGED_ROWS: Array[int] = [1, 0]
 ## From this fight number on, enemies get GROW_PM per mille more health and attack per fight.
 const GROW_FROM: int = 12
 const GROW_PM: int = 7
+## The late step with gear on (CastleGear.on). The design planned 10, but with 200 bot runs gear then took
+## 2 points of run wins away, and with the horn and staff cut down 8 still left it under the 8-15 band. So it
+## matches GROW_PM for now; it's the first knob if gear gets stronger.
+const GROW_PM_GEAR: int = 7
 
 
 ## Fight number through the whole run, 1..50.
@@ -17,12 +21,15 @@ static func fight_number(night: int, fight: int) -> int:
 	return (night - 1) * 5 + fight
 
 
-## budget = 4 + 1.6 x fight number; elite x1.15, boss x1.25, nights 1-2 x0.85. Rounded to whole gold.
-static func budget(night: int, fight: int, kind: StringName) -> int:
+## budget = 4 + 1.6 x fight number; elite x1.15 (x1.11 when he wears gear: `carrier`), boss x1.25,
+## nights 1-2 x0.85. Rounded to whole gold.
+static func budget(night: int, fight: int, kind: StringName, carrier: bool = false) -> int:
 	var x: int = (40 + 16 * fight_number(night, fight)) * 1000
 	if fight == 5:
 		if kind == &"boss" or kind == &"final":
 			x = x * 1250 / 1000
+		elif carrier:
+			x = x * CastleGear.CARRIER_BUDGET_PM / 1000
 		else:
 			x = x * 1150 / 1000
 	if night <= 2:
@@ -39,11 +46,13 @@ static func max_cost_for(night: int, fight: int) -> int:
 	return clampi(1 + (fight_number(night, fight) + 2) / 9, 1, 5)
 
 
-## One wave. `boss` is the boss body for a boss fight, else null.
+## One wave. `boss` is the boss body for a boss fight, else null. `elite_gear`: the piece the elite
+## wears (a carrier night's 5th fight), else null. `gear_on`: gear is on in this run (the late step).
 static func build(rc: RunContent, run_seed: int, night: int, fight: int, kind: StringName, team_size: int,
-		et: EnemyTypeData, extra_enemies: int, boss: UnitData) -> Array[UnitPlacement]:
+		et: EnemyTypeData, extra_enemies: int, boss: UnitData, elite_gear: GearData = null,
+		gear_on: bool = false) -> Array[UnitPlacement]:
 	var rng: Pcg32 = RngStreams.make(run_seed, RngStreams.Stream.WAVES, night, fight)
-	var left: int = budget(night, fight, kind)
+	var left: int = budget(night, fight, kind, elite_gear != null)
 	var max_n: int = team_size + 2 + extra_enemies
 	var out: Array[UnitPlacement] = []
 	var boss_p: UnitPlacement = null
@@ -104,9 +113,11 @@ static func build(rc: RunContent, run_seed: int, night: int, fight: int, kind: S
 		var p := UnitPlacement.new(rc.body(et, is_ranged[i], costs[i], elite), mini(3, stars[i] + (1 if elite else 0)))
 		if elite:
 			p.rule_x = 2
+			if elite_gear != null:
+				elite_gear.apply(p)
 		(ranged if is_ranged[i] else melee).append(p)
 	# Late nights: enemies grow tougher on top of the budget (tuned with the bot, see RunBot).
-	var grow: int = maxi(0, fight_number(night, fight) - GROW_FROM) * GROW_PM
+	var grow: int = maxi(0, fight_number(night, fight) - GROW_FROM) * (GROW_PM_GEAR if gear_on else GROW_PM)
 	if grow > 0:
 		for p: UnitPlacement in melee + ranged:
 			p.add_bonus(Stat.Kind.HEALTH, grow)

@@ -37,6 +37,7 @@
     "buy_feast": {"name": "Feast", "text": "Feast gives your whole team more health for one night."},
     "buy_shield_wall": {"name": "Shield wall", "text": "Shield wall gives the units in your front row more armor for one night."},
     "buy_banner": {"name": "Banner", "text": "A Banner counts one more unit for a trait you pick, so you reach a bigger bonus sooner."},
+    "buy_buy_back": {"name": "Buy back gear", "text": "If you lose to an elite who wears gear, the trader sells you his piece for 3 gold on the next dawn."},
     "buy_archers_shot": {"name": "Archer's shot", "text": "Archer's shot takes out an enemy before tonight's first fight even starts."},
     "buy_blessing": {"name": "Blessing", "text": "Blessing gives you a boon, a small bonus that lasts for the rest of the run."},
     "buy_holy_water": {"name": "Holy water", "text": "Holy water gives every unit a small shield at the start of each fight tonight."},

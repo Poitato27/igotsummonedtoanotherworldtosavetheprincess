@@ -320,6 +320,9 @@ func _refresh_tonight() -> void:
 		_tonight.add_child(_rule_row(et.display_name, et.rule_text, et.color if et.color != Color.WHITE else Period.RED))
 	for m: NightModifierData in run.modifiers_for(run.night):
 		_tonight.add_child(_rule_row(m.display_name, m.rule_text, heroine_color(run) if m.heroine != &"" else Period.BLUE))
+	var tg: GearData = CastleGear.elite_piece(run, run.night)
+	if tg != null:
+		_tonight.add_child(_rule_row("Gear", "Tonight's elite carries %s. Win his fight to take it." % CastleGear.a_name(tg), Period.GOLD_DARK))
 	var ahead: int = CastleBuys.scout_nights(run)
 	# Watchtower level 3 shows the whole run: the lines get smaller so they fit the panel.
 	var small: bool = ahead > 4 and RunState.NIGHTS - run.night > 4
@@ -331,6 +334,9 @@ func _refresh_tonight() -> void:
 			for m: NightModifierData in run.modifiers_for(n):
 				mods.append(m.display_name)
 			var line: String = "Night %d: %s" % [n, net.display_name if net != null else "?"]
+			var ng: GearData = CastleGear.elite_piece(run, n)
+			if ng != null:
+				line += ", carrying %s" % CastleGear.a_name(ng)
 			if not mods.is_empty():
 				line += ", with " + " and ".join(mods)
 			var al := Period.label(line, Period.CAPTION if small else Period.SMALL, Period.INK2)

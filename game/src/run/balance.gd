@@ -7,7 +7,8 @@ extends RefCounted
 
 const TESTS: Array[StringName] = [&"base_game", &"full_castle", &"hardest", &"simple_bot", &"gold_split",
 		&"no_solved_opening", &"fight_wins", &"boss_nights", &"full_stack", &"keep_timing", &"every_buy_used",
-		&"camp_orders", &"barracks_guard", &"heroines", &"run_length", &"bond"]
+		&"camp_orders", &"barracks_guard", &"heroines", &"run_length", &"bond", &"gear_wins", &"gear_pieces",
+		&"gear_use", &"gear_full_stack", &"gear_gap"]
 ## Seeds for the tests start here, so they never share seeds with other tests.
 const SEED0: int = 900000
 
@@ -34,6 +35,11 @@ static func run_test(id: StringName, runs: int) -> Dictionary:
 		&"heroines": return heroines(runs)
 		&"run_length": return run_length(runs)
 		&"bond": return bond(runs)
+		&"gear_wins": return gear_wins(runs)
+		&"gear_pieces": return gear_pieces(runs)
+		&"gear_use": return gear_use(runs)
+		&"gear_full_stack": return gear_full_stack(runs)
+		&"gear_gap": return gear_gap(runs)
 	return {}
 
 
@@ -270,3 +276,112 @@ static func bond(runs: int) -> Dictionary:
 		total += int(r["heroine_bond"])
 	var avg: float = total / maxf(1.0, runs)
 	return _row("Bond", avg, 30, 40, "%.0f bond a run from fights for a heroine on the board" % avg)
+
+
+# ---------------------------------------------------------------- gear (GDD section 13, "Gear")
+
+## The run after you build the Armory: castle level 2, the free buildings and the Armory at level 1.
+static func _armory(extra: Dictionary = {}) -> Dictionary:
+	var o: Dictionary = _good({"levels": {&"keep": 1, &"barracks": 1, &"bank": 1, &"training_field": 1, &"armory": 1},
+			"castle_level": 2})
+	o.merge(extra, true)
+	return o
+
+
+## Gear adds 8-15 points of run wins (the same seeds with gear on and off).
+static func gear_wins(runs: int) -> Dictionary:
+	var on: float = _win_pct(_plays(runs, _armory({"gear": CastleGear.FORCED_ON}), 16000))
+	var off: float = _win_pct(_plays(runs, _armory({"gear": CastleGear.FORCED_OFF}), 16000))
+	return _row("Gear wins", on - off, 8, 15, "%.0f%% run wins with gear, %.0f%% without (Armory castle)" % [on, off])
+
+
+## Every carrier elite wears one piece, each piece in turn: run wins stay within 4 points of the middle one.
+static func gear_pieces(runs: int) -> Dictionary:
+	var wins: Array[float] = []
+	var parts: PackedStringArray = []
+	for g: GearData in GearSet.default().gear:
+		var w: float = _win_pct(_plays(runs, _armory({"gear": CastleGear.FORCED_ON, "gear_piece": g.id}), 17000))
+		wins.append(w)
+		parts.append("%s %.0f%%" % [g.id, w])
+	var sorted: Array[float] = wins.duplicate()
+	sorted.sort()
+	var mid: float = (sorted[sorted.size() / 2 - 1] + sorted[sorted.size() / 2]) / 2.0
+	var off: float = 0.0
+	for w: float in wins:
+		off = maxf(off, absf(w - mid))
+	return _row("Gear pieces even", off, 0, 4, ", ".join(parts))
+
+
+## Each piece is worn in 6-25% of the bots' gear placements (a piece on a board unit for one fight).
+static func gear_use(runs: int) -> Dictionary:
+	var worn: Dictionary = {}
+	var total: int = 0
+	for g: GearData in GearSet.default().gear:
+		worn[g.id] = 0
+	for r: Dictionary in _plays(runs, _armory({"gear": CastleGear.FORCED_ON}), 18000):
+		for id: Variant in r["gear_worn"]:
+			worn[id] = int(worn.get(id, 0)) + int(r["gear_worn"][id])
+			total += int(r["gear_worn"][id])
+	var ok: int = 0
+	var parts: PackedStringArray = []
+	for id: Variant in worn:
+		var p: float = 100.0 * int(worn[id]) / maxf(1.0, total)
+		if p >= 6.0 and p <= 25.0:
+			ok += 1
+		parts.append("%s %.0f%%" % [id, p])
+	return _row("Gear use", ok, worn.size(), worn.size(), "%d of %d pieces in 6-25%% of placements: %s" % [ok, worn.size(), ", ".join(parts)])
+
+
+## The Full stack with Champion and five pieces of gear: team power x the damage the gear adds in the fight.
+static func gear_full_stack(_runs: int) -> Dictionary:
+	var c: ContentSet = content()
+	var plain: float = _stack_run(c, false)
+	var stacked: float = _stack_run(c, true)
+	var dealt: Array[float] = []
+	for gear: bool in [false, true]:
+		var run := RunState.new(c, SEED0 + 8000, &"isolde")
+		run.skip_first_night()
+		run.use_castle(full_castle_levels(), 4)
+		run.night = 4
+		run.keep_tier = 4
+		var ns: NightState = run.start_night()
+		for id: StringName in [&"isolde", &"maren", &"greta", &"tobin", &"hilde", &"nell"]:
+			var d: UnitData = c.unit_by_id(id)
+			run.board[run.free_board_hex(d)] = OwnedUnit.new(d, 2, d.cost * 3)
+		if gear:
+			for id: StringName in [&"hooked_axe", &"brute_chain", &"rune_staff"]:
+				run.gear_chest.append(CastleGear.piece(id, 1))
+			RunBot.place_gear(ns)
+			for id: StringName in [&"seeing_stone", &"dark_cloak"]:
+				run.gear_chest.append(CastleGear.piece(id, 1))
+			RunBot.place_gear(ns)
+		var setup: FightSetup = ns.start_fight()
+		setup.record_events = false
+		var sim := CombatSim.new(setup)
+		var res: FightResult = sim.run()
+		# Damage per second, so a faster win counts for more.
+		dealt.append(float(res.player_damage) / maxf(1.0, float(res.ticks)))
+	var gear_x: float = dealt[1] / maxf(0.001, dealt[0])
+	var ratio: float = stacked / maxf(1.0, plain) * gear_x
+	return _row("Full stack with gear", ratio, 0, 1.75, "x%.2f team power with every power buy and five pieces (gear alone x%.2f)" % [ratio, gear_x])
+
+
+## The gap gear adds between runs that took 0-1 and 3 of the first three carrier elites stays under 5.
+static func gear_gap(runs: int) -> Dictionary:
+	var on: Array[Dictionary] = _plays(runs, _armory({"gear": CastleGear.FORCED_ON}), 19000)
+	var off: Array[Dictionary] = _plays(runs, _armory({"gear": CastleGear.FORCED_OFF}), 19000)
+	var g: Dictionary = {"low": [0, 0, 0], "high": [0, 0, 0]}   # [runs, wins with gear, wins without]
+	for i: int in on.size():
+		var took: int = int(on[i]["carriers"][0])
+		var key: String = "low" if took <= 1 else ("high" if took >= 3 else "")
+		if key == "":
+			continue
+		g[key][0] += 1
+		g[key][1] += 1 if bool(on[i]["won"]) else 0
+		g[key][2] += 1 if bool(off[i]["won"]) else 0
+	var gain: Dictionary = {}
+	for key: String in g:
+		var n: float = maxf(1.0, g[key][0])
+		gain[key] = 100.0 * (g[key][1] - g[key][2]) / n
+	var gap: float = absf(float(gain["high"]) - float(gain["low"]))
+	return _row("Gear gap", gap, 0, 5, "gear adds %.0f points to runs that took 3 of the first three elites (%d runs), %.0f to runs that took 0-1 (%d runs)" % [gain["high"], g["high"][0], gain["low"], g["low"][0]])

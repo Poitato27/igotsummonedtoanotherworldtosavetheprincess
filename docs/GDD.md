@@ -102,6 +102,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **boon** | A run-long bonus from the Chapel or from beating a boss. A **small boon** is a weaker one, picked after nights 2 and 7. |
 | **Final stand** | A second and last fight against Malgrave if you lose the first one and the castle still stands. |
 | **elite** | A tougher enemy with a "!" mark. The 5th fight of a night has one. |
+| **gear** | A piece of kit, like a Brute's chain, that an elite wears on nights 1, 3, 4, 6 and 8. Beat him and one of your units can wear it. Spare pieces wait in the **gear chest**. |
 | **night modifier** | A rule for one night, like Fog or Full moon. |
 | **enemy type** | The kind of army that attacks tonight: Raiders, Brutes, Casters or Ambushers. |
 | **bond** | How close you are to a unit. |
@@ -191,7 +192,7 @@ Gold is the only money in a run. It never carries over to the next run, and it n
 | Castle income (start of each day) | 3 + the night number (4 before night 1, 13 before night 10) |
 | Every fight | +5 |
 | Every fight won | +1 more |
-| Winning an elite fight | +3 more |
+| Winning an elite fight | +3 more (not when the elite wears gear: then the gear is the prize) |
 | Beating a boss | +8 more |
 | Selling a unit | everything you paid for it |
 
@@ -280,6 +281,7 @@ Prep has no timer. You get a **free new shop before every fight**. Then you buy,
   A combine is a moment: the copies fly into the kept unit, a gold flash and a star stamp, and her stars pop
   in one by one while she hops.
 - **Team size:** only that many units fight. Extra units wait on the bench.
+- **Gear:** move gear between your units, or take it out of the gear chest (see "Gear" below).
 
 **Stars:** health ×1 / ×1.8 / ×3.24, attack and ability power ×1 / ×1.5 / ×2.25.
 
@@ -407,6 +409,87 @@ as your units. Waves are about 60% melee and 40% ranged (Ambushers 40 / 60).
 star higher than its budget buys (max 3-star), with a "!" mark, and tonight's enemy type rule counts double.
 Night 0's Bear is the one exception: it's a 1-star elite with the "!" mark, and night 0 has no enemy type.
 
+### Gear
+
+Gear is kit you take from the enemy. A piece gives one of your units a new thing to do in a fight, like
+stunning with her first hit or jumping to the enemy's back row. It asks one question nothing else in the game
+asks: who carries it?
+
+**When it's on.** Gear turns on once you build the **Armory** (castle level 2). It never shows in the tutorial
+or on night 0. (Testers can turn it on in every run with the `gear_every_run` setting or the `gear` command line
+switch.)
+
+**The elite wears it.** On nights 1, 3, 4, 6 and 8 the elite wears one piece from that night's enemy type, picked
+by the run's seed, and he fights you with it. With the boons after nights 2, 5 and 7, every night from 1 to 8
+gives one run-long reward. In prep his ghost on the field has the piece's badge with a gold ring, his sheet's
+Gear row says "Win this fight to take it", the empty sheet's "Next fight" names it, and the purse line reads
+"Win +6 gold and the chain, lose +5 gold". The Watchtower shows it ahead ("Night 4: Brutes,
+carrying a Brute's chain"), and the day screen says when tonight's elite carries one. On those nights the
+elite's budget is ×1.11 instead of ×1.15, and he pays no +3 elite gold.
+
+**Win: "Who gets it?"** After the elite fight you won, the right panel asks **Who gets it?** with the board in
+view: the piece, its rule and where it came from. Pick a unit on the board or the bench (the units it suits
+have a soft gold ring), or press **Put it in the chest**. When the chest is full, that choice is **Melt it
+down: +3 gold**. Pointing at a unit shows what changes for her. If she already wears a piece, hers goes to the
+chest, or with the chest full it comes off and you choose for it next. The first time, your advisor says,
+"Give it to someone on the wall. You can move it before any fight." If you leave the game first, Who gets it?
+comes back at the start of the next prep.
+
+**Lose: buy it back.** If you lose the elite fight, a trader brings his piece to the gate at the next dawn, and
+the Armory sells it back for 3 gold (not a power buy). The offer lasts that one day. A bought-back piece waits
+for Who gets it? at the start of the night's first prep. Since the elite's +3 gold is gone on these nights,
+winning and losing him stay 3 gold apart, as before, and gear never pays you for losing.
+
+**Wearing and moving gear (prep only):**
+
+- **One piece per unit.** Moves are free in prep and never in a fight.
+- **The gear chest** hangs on the wall at the bench's left end, left of the 10th slot, with 3 slots for spare
+  pieces.
+- **Mouse:** click a piece in the chest, then click a unit (or drag it onto her). To move a worn piece, press
+  **Move it** on her sheet's Gear row, then click another unit (two pieces swap) or the chest. Drop a chest
+  piece on the shop to melt it down for 3 gold.
+- **Controller:** L1 / R1 step through four stops: shop, bench, board and chest. A on a chest piece picks it
+  up, then A on a unit puts it on, and B puts it back. A on the board always picks up the unit; to move her
+  piece, press right past the board's edge to reach **Move it** on her sheet and press A there. Y on a chest
+  piece melts it down.
+- **Selling** a unit sends her piece to the chest; the sell area says so ("Sell for 6 gold. Her gear goes to
+  the chest."), or that it melts down for 3 gold when the chest is full. When three copies combine, the kept
+  unit keeps her piece (or takes the other copy's), and a second piece goes to the chest.
+
+**Where it shows.** Each unit's piece is a small round badge by her health bar, in the piece's own picture
+(stand-in art in the UI style until painted art comes). The badge pulses when the piece works in a fight. Her
+sheet has a **Gear row**: the name, the rule and where it came from ("Taken from a Brute elite, night 3."). While
+you hold a piece over a unit, her sheet shows the change first ("With the Raider's hooked axe: First hit: no
+stun → a 1.5 s stun", or "Swaps with the Brute's chain."). The battle tally gives a gear line under her row
+("Brute's chain: pulled 2 enemies for 4 s").
+
+**The eight pieces** (two per enemy type; each number is a starting point for the bots to tune):
+
+| Taken from | Piece (picture) | Rule | Suits |
+|---|---|---|---|
+| Raiders | **Raider's hooked axe** (short axe with a hook) | Her first hit each fight stuns the target for 1.5 seconds. | Fighter, Front, Sneak |
+| Raiders | **Raider's war horn** (cow horn on a cord) | When the fight starts, she and the units next to her get a tenth of their mana. | Front or Fighter beside a Caster or Healer |
+| Brutes | **Brute's chain** (heavy chain) | When the fight starts, the 2 enemies nearest her have to attack her for 4 seconds. | Front |
+| Brutes | **Brute's maul** (iron-bound maul) | Every third hit knocks the target back one hex. | Front, Fighter |
+| Casters | **Caster's rune staff** (crooked staff with runes) | She starts each fight with a fifth of a bar of mana more. | Caster, Healer, Shooter |
+| Casters | **Caster's seeing stone** (cloudy stone on a chain) | When she picks a target, she goes for the enemy with the most mana. | Shooter, Sneak, Caster |
+| Ambushers | **Ambusher's grapple** (rope and hook) | When the fight starts, she jumps next to the enemy back row. | Fighter, Front |
+| Ambushers | **Ambusher's dark cloak** (dark green hooded cloak) | Enemies can't pick her as a target for the first 3 seconds. | Shooter, Caster, Healer |
+
+Every role has at least two good pieces. A piece changes what one unit does and is never a plain "+X%": no
+armor piece (that's Shield wall), no trait piece (Banner), no shield, heal or revive piece (Holy water, Clerics,
+Second Wind), no burn piece (Flame) and no range piece every Shooter would need. The horn is worked out once,
+from where everyone stands at the start, so it's never an aura that moves. The mana pieces give a share of the
+bar, so they're worth the same on any cost. The study started them at a third (horn) and a half (staff), but
+with every elite wearing the same piece the bots then won 92% of runs, so they're now a tenth and a fifth. The seeing stone keeps the target she picked while it stands. An
+Ambusher elite already jumps, so the grapple adds nothing for him. There's no crafting, no rarity and no pick
+screen.
+
+Gear only adds to the unit that wears it, so a fight with no gear on anyone plays exactly as it did before
+gear existed (the golden fights and locked hashes check it). The run save keeps the chest, a piece waiting for
+Who gets it?, the trader's piece and what each unit wears (and the night it was taken). The bots place gear by
+the Suits column and their last fight's tally, and buy back a lost piece when they have 3 gold to spare.
+
 ### Night modifiers
 
 From night 2 on, each normal night has one night modifier, and hard nights (3 and 8) have two. Boss nights
@@ -483,10 +566,12 @@ its cost). The fight number counts through the whole run, from 1 to 50:
 
 `budget = 4 + 1.6 × fight number`
 
-- Elite fights get ×1.15 and boss fights ×1.25.
+- Elite fights get ×1.15 (×1.11 when the elite wears gear) and boss fights ×1.25.
 - Nights 1 and 2 are softer: ×0.85.
 - From fight 12 on, every enemy also gets +0.7% health and attack for each fight past 11, so late enemies keep
-  up with your stars even when the team size cap is reached.
+  up with your stars even when the team size cap is reached. The design planned +1.0% in a run with gear, but
+  then the bots won 2 points fewer runs with gear than without it, so for now the step is +0.7% either way.
+  It's the first knob to turn if gear gets stronger.
 - The budget table is made from the data and checked by CI, so the doc and the game never disagree.
 
 Max enemies in a fight = team size + 2. Budget left over makes enemies stronger (more stars), not more
@@ -578,7 +663,7 @@ type of enemy, so it pays to scout first and pick the right one.
 | **Walls** | 20 Renown. | Your builders fix the castle every dawn for free: 1 health at level 1, 2 at level 2, 3 at level 3 (never above your max). Each level also gives your castle 5 more max health. |
 | **Great Hall** | 20 Renown. | Level 1: your first Hang Out each run is free. Level 2: your first Hang Out each day is free, and Champion. Level 3: Dinner. |
 | **Kitchens** | 30 Renown, from castle level 2. | Nothing. You go there for a Feast. |
-| **Armory** | 30 Renown, from castle level 2. | Nothing. You go there for armor and Banners. |
+| **Armory** | 30 Renown, from castle level 2. | Gear turns on: elites on nights 1, 3, 4, 6 and 8 wear gear you can take (section 5, "Gear"). You also go there for armor, Banners and to buy back gear. |
 | **Watchtower** | 30 Renown, from castle level 2. | Shows the enemy type and night modifiers ahead: 2 nights at level 1, 4 nights at level 2, the whole run at level 3. Archer's shot is the same at every level. |
 | **Chapel** | 30 Renown, from castle level 2. | Nothing. You go there for boons and Holy water. |
 | **War Room** | 50 Renown, from castle level 3. | Nothing. You go there for a Battle plan. Level 2: Battle plan waits 2 nights instead of 3. Level 3: the extra unit from Battle plan starts each fight with full mana. |
@@ -627,6 +712,7 @@ you have to wait before you can buy it again.
 | Kitchens | **Feast** 🌙 | Your whole team has more health tonight: +6% (+8% at level 2, +10% at level 3). At level 3 your castle also gets 2 health back. Best against Casters. | 8 | One Camp order a night, then wait 1 night |
 | Armory | **Shield wall** 🌙 | Your front row has more armor tonight: +6 (+9 at level 2, +12 at level 3). Best against Raiders. | 8 | One Camp order a night, then wait 1 night |
 | Armory | **Banner** 🚩 (level 2) | Pick a trait: it counts one more unit whenever at least one of its units is on your board, so you can reach a bigger trait bonus. Each trait can have one Banner. | 20, then 30, then 40 | Twice a run (3 times at level 3) |
+| Armory | **Buy back gear** | A trader brings the piece the elite wore last night; it waits for Who gets it? in the next prep. Not a power buy. | 3 | Only on the dawn after you lose to an elite who wore gear |
 | Watchtower | **Archer's shot** 🌙 | An archer on the tower takes out one random enemy from tonight's first wave before the fight starts. A cheap way to save gold early in the night. | 4 | Wait 1 night |
 | Chapel | **Blessing** 🚩 | You get a boon (see below). Level 1: random. Level 2: pick 1 of 2. Level 3: pick 1 of 3. | 10, then 20, then 30 | Any time |
 | Chapel | **Holy water** 🌙 (level 2) | Every unit starts each fight tonight with a shield worth 8% of its max health. | 8 | Wait 3 nights |
@@ -956,7 +1042,7 @@ the same on every screen.
 | B | back / put back | | back | leave |
 | X | reroll | | | auto |
 | Y | lock shop (tap), sell (hold) | | | skip (hold) |
-| L1 / R1 | jump between shop, bench and board | R1: fight speed | switch tabs | log |
+| L1 / R1 | jump between shop, bench, board and the gear chest | R1: fight speed | switch tabs | log |
 | L2 / R2 | R2: Start fight | switch the tally tabs (Dealt, Taken, Healed) | hold R2: Start night | |
 | right stick | pick a trait in the traits panel | pick a trait | | |
 | View | traits panel | traits panel | traits panel | |
@@ -1083,6 +1169,11 @@ Each test runs headless with the bots, on fresh seeds. A test that fails changes
 | Heroines | each heroine forced into the army | run wins within ±5 points of the middle heroine |
 | Run length | good bot, prep time counted (about 30 s a prep) | median run of 53 fights and 53 preps at ×1 speed under 100 min |
 | Bond | good bot, a heroine on the board most nights | 30-40 bond a run |
+| Gear wins | good bot, castle level 2 with the Armory, gear on vs off on the same seeds | gear adds 8-15 points of run wins |
+| Gear pieces even | every carrier elite wears one piece, each piece in turn | run wins within 4 points of the middle piece |
+| Gear use | good bot with gear | each piece is worn in 6-25% of the bots' placements |
+| Full stack with gear | the Full stack plus Champion and five pieces | no more than ×1.75 team power |
+| Gear gap | runs that took 0-1 vs 3 of the first three carrier elites | gear adds no more than 5 points more to one group than the other |
 
 ---
 
@@ -1386,6 +1477,15 @@ one badge per modifier, one sky or field layer per Twist, and one tree-line prop
 | Watchtower | good bot, Watchtower level 3 vs none, full castle | +3 to +8 points of run wins |
 | Gold model | good bot, full castle, all gold modifiers on | median run gold within 400 ± 30; the gold split test still passes |
 | Difficulty mix | the tests above at difficulty 0 and 4 | all still pass |
+
+### Gear in 1.0
+
+1.0 has 12 pieces, three per enemy type. **Temper** is an Armory level 3 power buy that takes the place of the
+Banner's third copy: 10 gold, once a run, and one piece gets a better number. A piece a heroine has worn for
+three nights takes her name ("Greta's hooked axe") with no extra power, she gets a dawn line or two about it,
+and the run end's "How the run went" says where each piece was taken and who carried it. Bosses never carry
+gear, pieces never take notches, and keepsakes from romance are never gear. If late runs feel flat in
+playtests, a sixth carrier on night 9 is the first number to try.
 
 ---
 

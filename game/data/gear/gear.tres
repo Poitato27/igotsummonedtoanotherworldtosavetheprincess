@@ -1,0 +1,136 @@
+[gd_resource type="Resource" script_class="GearSet" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://src/run/gear_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://src/run/gear_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Gear_hooked_axe"]
+script = ExtResource("2_data")
+id = &"hooked_axe"
+display_name = "Raider's hooked axe"
+text = "Her first hit each fight stuns the target for 1.5 seconds."
+enemy_type = &"raiders"
+effect = 1
+value = 0
+ticks = 30
+suits = PackedInt32Array(0, 1, 4)
+change_text = "First hit: no stun → a 1.5 s stun"
+tally_one = "stunned her first target for 1.5 s"
+tally_text = ""
+charge = &"axe"
+color = Color(0.72, 0.38, 0.2, 1)
+
+[sub_resource type="Resource" id="Gear_war_horn"]
+script = ExtResource("2_data")
+id = &"war_horn"
+display_name = "Raider's war horn"
+text = "When the fight starts, she and the units next to her get a tenth of their mana."
+enemy_type = &"raiders"
+effect = 2
+value = 100
+ticks = 0
+suits = PackedInt32Array(0, 1)
+change_text = "Mana at the start: + a tenth of a bar, for her and the units next to her"
+tally_one = "gave her a tenth of her mana"
+tally_text = "gave %d units a tenth of their mana"
+charge = &"horn"
+color = Color(0.62, 0.3, 0.16, 1)
+
+[sub_resource type="Resource" id="Gear_brute_chain"]
+script = ExtResource("2_data")
+id = &"brute_chain"
+display_name = "Brute's chain"
+text = "When the fight starts, the 2 enemies nearest her have to attack her for 4 seconds."
+enemy_type = &"brutes"
+effect = 3
+value = 2
+ticks = 80
+suits = PackedInt32Array(1)
+change_text = "At the start: no pull → 2 enemies have to attack her for 4 s"
+tally_one = "pulled 1 enemy for 4 s"
+tally_text = "pulled %d enemies for 4 s"
+charge = &"chain"
+color = Color(0.42, 0.4, 0.36, 1)
+
+[sub_resource type="Resource" id="Gear_brute_maul"]
+script = ExtResource("2_data")
+id = &"brute_maul"
+display_name = "Brute's maul"
+text = "Every third hit knocks the target back one hex."
+enemy_type = &"brutes"
+effect = 4
+value = 3
+ticks = 0
+suits = PackedInt32Array(1, 0)
+change_text = "Every third hit: no push → knocks the target back one hex"
+tally_one = "knocked an enemy back once"
+tally_text = "knocked enemies back %d times"
+charge = &"maul"
+color = Color(0.5, 0.38, 0.24, 1)
+
+[sub_resource type="Resource" id="Gear_rune_staff"]
+script = ExtResource("2_data")
+id = &"rune_staff"
+display_name = "Caster's rune staff"
+text = "She starts each fight with a fifth of a bar of mana more."
+enemy_type = &"casters"
+effect = 5
+value = 200
+ticks = 0
+suits = PackedInt32Array(3, 5, 2)
+change_text = "Mana at the start: + a fifth of a bar"
+tally_one = "gave her a fifth of a bar of mana at the start"
+tally_text = ""
+charge = &"staff"
+color = Color(0.32, 0.3, 0.62, 1)
+
+[sub_resource type="Resource" id="Gear_seeing_stone"]
+script = ExtResource("2_data")
+id = &"seeing_stone"
+display_name = "Caster's seeing stone"
+text = "When she picks a target, she goes for the enemy with the most mana."
+enemy_type = &"casters"
+effect = 6
+value = 0
+ticks = 0
+suits = PackedInt32Array(2, 4, 3)
+change_text = "Target: the nearest enemy → the enemy with the most mana"
+tally_one = "sent her after the enemy with the most mana"
+tally_text = "sent her after the enemy with the most mana %d times"
+charge = &"stone"
+color = Color(0.4, 0.46, 0.66, 1)
+
+[sub_resource type="Resource" id="Gear_grapple"]
+script = ExtResource("2_data")
+id = &"grapple"
+display_name = "Ambusher's grapple"
+text = "When the fight starts, she jumps next to the enemy back row."
+enemy_type = &"ambushers"
+effect = 7
+value = 0
+ticks = 0
+suits = PackedInt32Array(0, 1)
+change_text = "At the start: stays in place → jumps next to their back row"
+tally_one = "jumped her next to their back row"
+tally_text = ""
+charge = &"grapple"
+color = Color(0.36, 0.44, 0.3, 1)
+
+[sub_resource type="Resource" id="Gear_dark_cloak"]
+script = ExtResource("2_data")
+id = &"dark_cloak"
+display_name = "Ambusher's dark cloak"
+text = "Enemies can't pick her as a target for the first 3 seconds."
+enemy_type = &"ambushers"
+effect = 8
+value = 0
+ticks = 60
+suits = PackedInt32Array(2, 3, 5)
+change_text = "First 3 s: can be targeted → can't be targeted"
+tally_one = "hid her for the first 3 s"
+tally_text = ""
+charge = &"cloak"
+color = Color(0.2, 0.34, 0.24, 1)
+
+[resource]
+script = ExtResource("1_set")
+gear = Array[ExtResource("2_data")]([SubResource("Gear_hooked_axe"), SubResource("Gear_war_horn"), SubResource("Gear_brute_chain"), SubResource("Gear_brute_maul"), SubResource("Gear_rune_staff"), SubResource("Gear_seeing_stone"), SubResource("Gear_grapple"), SubResource("Gear_dark_cloak")])

@@ -37,6 +37,9 @@ const DEFAULTS: Dictionary = {
 	## After a fight: false = the result waits for a press (GDD default), true = it goes on by itself.
 	"auto_continue": true,
 	"adult_content": false,
+	## Test switch (not on the Settings panel): gear in every run from night 1, before the Armory is built.
+	## Set it in settings.json, or start the game with `-- gear`.
+	"gear_every_run": false,
 }
 
 var path: String = PATH
@@ -148,6 +151,11 @@ func reduced_motion() -> bool:
 ## After a fight the result goes on by itself (true) or waits for a press (false, the default).
 func auto_continue() -> bool:
 	return bool(get_value("auto_continue"))
+
+
+## The gear test switch: gear in every run (also on with the `gear` command line argument).
+func gear_every_run() -> bool:
+	return bool(get_value("gear_every_run")) or OS.get_cmdline_user_args().has("gear")
 
 
 ## The adult content toggle; only counts when the pack is there.

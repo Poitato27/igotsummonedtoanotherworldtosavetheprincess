@@ -39,6 +39,8 @@ var mana_ratio: float = 0.0
 var show_mana: bool = false
 var dead: bool = false
 var stun_left: float = 0.0
+## Gear: the badge's pulse when the piece works in a fight (1 = just now, falls to 0).
+var gear_pulse: float = 0.0
 var depth: float = 1.0
 ## Damage / heal numbers over this unit that are still up (BoardView merges and stacks them).
 var numbers: Array[FloatText] = []
@@ -329,6 +331,8 @@ func _process(delta: float) -> void:
 	# Idle breathing: a tiny squash; attacks and cheers add a bigger one (feet stay put).
 	var b: float = 1.0 + 0.012 * sin(_time * 2.3 + _phase)
 	body.scale = Vector2((2.0 - b) * (1.0 - squash * 0.6), b * (1.0 + squash))
+	if gear_pulse > 0.0:
+		gear_pulse = maxf(0.0, gear_pulse - delta * 1.6)
 	if stun_left > 0.0:
 		stun_left -= delta
 	hp_shown = move_toward(hp_shown, hp_ratio, delta * 1.2)

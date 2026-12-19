@@ -77,6 +77,15 @@ var hangout_day: Dictionary = {}
 var boons: Array[StringName] = []
 ## True after beating the night 5 boss, or after nights 2 and 7 (a small boon), until you pick a boon.
 var boon_pending: bool = false
+## Gear (CastleGear): the chest's spare pieces (up to 3), the piece waiting for "Who gets it?", the piece
+## the trader brings at the dawn after a lost carrier fight, and whether gear is on (CastleGear.AUTO: with
+## the Armory). A piece is {"id": StringName, "night": int}.
+var gear_chest: Array[Dictionary] = []
+var gear_pending: Dictionary = {}
+var gear_buyback: Dictionary = {}
+var gear_mode: int = CastleGear.AUTO
+## Balance tests only (not saved): every carrier elite wears this piece.
+var gear_test_piece: StringName = &""
 ## The night the pick waiting in boon_pending comes from: 5 (the boss) or 2 or 7 (a small boon).
 var boon_from_night: int = 5
 
@@ -521,6 +530,7 @@ func start_night() -> NightState:
 	if night_state != null and not night_state.is_over():
 		return night_state
 	fit_board()
+	gear_buyback = {}   # the trader waits only for the one dawn
 	var ns := NightState.new(self)
 	night_state = ns
 	ledger = {"castle_income": 0, "interest": 0, "combat": 0, "spent": 0}
@@ -635,6 +645,7 @@ func fit_board() -> void:
 		if slot >= 0:
 			bench[slot] = o
 		else:
+			CastleGear.take_off(self, o)
 			gold += o.paid
 			ledger["spent"] = int(ledger.get("spent", 0)) - o.paid
 			pool.give(o.data, o.copies())
@@ -773,6 +784,7 @@ func combine_all() -> bool:
 					var other: OwnedUnit = unit_at(c[i][0], c[i][1])
 					keep.paid += other.paid
 					keep.short += other.short
+					CastleGear.merge(self, keep, other)
 					_remove_at(c[i][0], c[i][1])
 				keep.star += 1
 				any = true
@@ -971,6 +983,7 @@ func to_dict() -> Dictionary:
 		"night_state": night_state.to_dict() if night_state != null else null,
 		"log": night_log.duplicate(true), "day_buys": _day_buys.duplicate(),
 		"bond_due": _ids_out(bond_due), "champion_fought_night": champion_fought_night,
+		"gear": CastleGear.save_out(self),
 	}
 
 
@@ -1024,6 +1037,7 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 	r._day_buys = _strings_in(d.get("day_buys", []))
 	r.bond_due = _ids_in(d.get("bond_due", {}))
 	r.champion_fought_night = int(d.get("champion_fought_night", -1))
+	CastleGear.save_in(r, d.get("gear", null))
 	var ns: Variant = d.get("night_state", null)
 	r.night_state = null
 	if ns is Dictionary and not bool(ns.get("over", false)):
@@ -1133,7 +1147,11 @@ static func _ids_in(src: Variant) -> Dictionary:
 static func _unit_out(o: OwnedUnit) -> Variant:
 	if o == null:
 		return null
-	return {"id": String(o.data.id), "star": o.star, "paid": o.paid, "short": o.short}
+	var out: Dictionary = {"id": String(o.data.id), "star": o.star, "paid": o.paid, "short": o.short}
+	if o.gear != &"":
+		out["gear"] = String(o.gear)
+		out["gear_night"] = o.gear_night
+	return out
 
 
 func _unit_in(v: Variant) -> OwnedUnit:
@@ -1144,4 +1162,7 @@ func _unit_in(v: Variant) -> OwnedUnit:
 		return null
 	var o := OwnedUnit.new(u, int(v.get("star", 1)), int(v.get("paid", 0)))
 	o.short = int(v.get("short", 0))
+	if CastleGear.data(StringName(str(v.get("gear", "")))) != null:
+		o.gear = StringName(str(v.get("gear", "")))
+		o.gear_night = int(v.get("gear_night", 0))
 	return o

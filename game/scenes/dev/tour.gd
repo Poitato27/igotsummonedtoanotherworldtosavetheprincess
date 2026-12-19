@@ -49,6 +49,78 @@ func _ff_night(g: Node) -> void:
 		var setup: FightSetup = ns.start_fight()
 		setup.record_events = false
 		ns.finish_fight(CombatSim.new(setup).run())
+	_take_gear(g)
+
+
+## Gear: a piece won headless goes to a unit at once (the bot's "Who gets it?").
+func _take_gear(g: Node) -> void:
+	RunBot._place_pending(g.run)
+
+
+## Gear in prep: two pieces worn, one in the chest, and the unit sheet of a unit that wears one.
+func _gear_prep_shot(g: Node) -> void:
+	var run: RunState = g.run
+	var ns: NightState = g.night
+	RunBot.prep(ns)
+	for id: StringName in [&"brute_chain", &"dark_cloak", &"rune_staff"]:
+		if run.gear_chest.size() < CastleGear.CHEST_SLOTS:
+			run.gear_chest.append(CastleGear.piece(id, 3))
+	RunBot.place_gear(ns)
+	var hexes: Array = run.board.keys()
+	hexes.sort()
+	for h: int in hexes:
+		var o: OwnedUnit = run.board[h]
+		if o.gear != &"" and run.gear_chest.is_empty():
+			ns.unequip_gear(NightState.Zone.BOARD, h)
+	var sc: Node = _scene()
+	sc.call("refresh")
+	for h: int in hexes:
+		if (run.board[h] as OwnedUnit).gear != &"":
+			(sc.get("_sheet") as UnitSheet).show_unit(run.board[h], ns.active_traits())
+			break
+	await _shot("night4_gear_prep")
+
+
+## Night 4's elite fight (a carrier night): his sheet in prep, the fight, then "Who gets it?".
+func _carrier_shots(g: Node) -> void:
+	var ns: NightState = g.night
+	while ns.fight < ns.fights() and not ns.is_over():
+		RunBot.prep(ns)
+		var setup: FightSetup = ns.start_fight()
+		setup.record_events = false
+		ns.finish_fight(CombatSim.new(setup).run())
+	var sc: Node = _scene()
+	RunBot.prep(ns)
+	sc.call("refresh")
+	for p: UnitPlacement in ns.ghost_wave():
+		if p.gear != &"":
+			(sc.get("_sheet") as UnitSheet).show_unit(p)
+	await _shot("night4_carrier_prep")
+	sc.call("_start_fight")
+	await _frames(150)
+	await _shot("night4_carrier_fight")
+	var guard: int = 0
+	Engine.time_scale = 8.0
+	while sc.get("_result") == null and guard < 4000:
+		await process_frame
+		guard += 1
+	Engine.time_scale = 1.0
+	await _shot("night4_carrier_result")
+	if g.run.gear_pending.is_empty():
+		g.run.gear_pending = CastleGear.piece(CastleGear.elite_piece(g.run, 4).id, 4)   # lost: shown anyway
+	sc_next()
+	await _frames(10)
+	var board: BoardView = sc.get("board")
+	var who: GearWho = sc.get("_who")
+	if who != null:
+		var first: int = -1
+		for h: Variant in g.run.board:
+			if board.gear_rings.has(g.run.board[h]) or first < 0:
+				first = int(h)
+		who.show_preview(sc.call("_who_preview", g.run.board[first]))
+		await _shot("night4_who_gets_it")
+		board.unit_picked.emit(NightState.Zone.BOARD, first)
+		await _frames(10)
 
 
 func _ff_to_night(g: Node, target: int) -> void:
@@ -101,6 +173,7 @@ func _run() -> void:
 			seed = s
 			break
 	g.run = RunState.new(g.content, seed, &"isolde")
+	g.run.gear_mode = CastleGear.FORCED_ON   # gear in the tour (the test switch), so its screens show
 	g.night = g.run.start_night()
 	await _goto(g.NIGHT)
 	await _shot("night0_start")
@@ -131,11 +204,14 @@ func _run() -> void:
 	await _shot("day4")
 	g.start_night()
 	await _frames(10)
+	await _gear_prep_shot(g)
 	await _fight_shots("night4_f1")
 	sc_next()
 	await _frames(10)
 	await _shot("night4_f2_prep_raw")
-	_ff_night(g)
+	await _carrier_shots(g)
+	if g.night != null and not (g.night as NightState).is_over():
+		_ff_night(g)
 	g.night = null
 	# night 5 boss
 	RunBot._day(g.run)

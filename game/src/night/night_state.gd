@@ -138,6 +138,7 @@ func buy(slot: int) -> bool:
 		var keep: OwnedUnit = run.unit_at(c[0][0], c[0][1])
 		var other: OwnedUnit = run.unit_at(c[1][0], c[1][1])
 		keep.paid += other.paid + o.paid
+		CastleGear.merge(run, keep, other)
 		run._remove_at(c[1][0], c[1][1])
 		keep.star = 2
 		run.combine_all()
@@ -157,6 +158,7 @@ func sell(zone: Zone, index: int) -> bool:
 	if o == null:
 		return false
 	run._remove_at(zone, index)
+	CastleGear.take_off(run, o)
 	run.gold += o.paid
 	run.ledger["spent"] = int(run.ledger.get("spent", 0)) - o.paid
 	spent_gold -= o.paid
@@ -190,6 +192,66 @@ func move(from_zone: Zone, from_index: int, to_zone: Zone, to_index: int) -> boo
 	changed.emit()
 	run.changed.emit()
 	return true
+
+
+# ---------------------------------------------------------------- gear (CastleGear)
+
+## Gear can be put on, moved and taken off in prep only.
+func can_change_gear() -> bool:
+	return not is_over() and not fight_started
+
+
+## Puts the chest's piece `chest_index` on a unit. A piece she wore goes into the chest in its place.
+func equip_gear(chest_index: int, zone: Zone, index: int) -> bool:
+	var o: OwnedUnit = run.unit_at(zone, index)
+	if not can_change_gear() or o == null or chest_index < 0 or chest_index >= run.gear_chest.size():
+		return false
+	var p: Dictionary = run.gear_chest[chest_index]
+	run.gear_chest.remove_at(chest_index)
+	var old: Dictionary = CastleGear.put_on(o, p)
+	if not old.is_empty():
+		run.gear_chest.insert(chest_index, old)
+	_gear_changed()
+	return true
+
+
+## Moves a unit's piece onto another unit. If that unit wears one too, the two swap.
+func move_gear(from_zone: Zone, from_index: int, to_zone: Zone, to_index: int) -> bool:
+	var a: OwnedUnit = run.unit_at(from_zone, from_index)
+	var b: OwnedUnit = run.unit_at(to_zone, to_index)
+	if not can_change_gear() or a == null or b == null or a == b or a.gear == &"":
+		return false
+	var pa: Dictionary = CastleGear.strip(a)
+	var pb: Dictionary = CastleGear.put_on(b, pa)
+	if not pb.is_empty():
+		CastleGear.put_on(a, pb)
+	_gear_changed()
+	return true
+
+
+## Takes a unit's piece off, into the chest (not when the chest is full).
+func unequip_gear(zone: Zone, index: int) -> bool:
+	var o: OwnedUnit = run.unit_at(zone, index)
+	if not can_change_gear() or o == null or o.gear == &"" or CastleGear.chest_full(run):
+		return false
+	run.gear_chest.append(CastleGear.strip(o))
+	_gear_changed()
+	return true
+
+
+## Melts a spare piece from the chest for 3 gold.
+func melt_gear(chest_index: int) -> bool:
+	if not can_change_gear() or chest_index < 0 or chest_index >= run.gear_chest.size():
+		return false
+	run.gear_chest.remove_at(chest_index)
+	CastleGear.melt(run)
+	_gear_changed()
+	return true
+
+
+func _gear_changed() -> void:
+	changed.emit()
+	run.changed.emit()
 
 
 func _put(zone: Zone, index: int, o: OwnedUnit) -> void:
@@ -251,8 +313,9 @@ func wave_for(f: int) -> Array[UnitPlacement]:
 		return WaveBuilder.build_night0(run.rc, f)
 	var extra: int = run.modifier_effect(run.night, NightModifierData.Effect.EXTRA_ENEMIES)
 	var boss: UnitData = run.boss_for(run.night) if f == 5 else null
+	var elite_gear: GearData = CastleGear.elite_piece(run, run.night) if f == fights() and boss == null else null
 	return WaveBuilder.build(run.rc, run.run_seed, run.night, f, kind(), run.team_size_for(run.night),
-			run.enemy_type_for(run.night), extra, boss)
+			run.enemy_type_for(run.night), extra, boss, elite_gear, CastleGear.on(run))
 
 
 ## "If you lose: up to N"
@@ -270,7 +333,7 @@ func castle_damage_for(threat_alive: int) -> int:
 func gold_if_win() -> int:
 	var e: EconomyConfig = RunState.econ()
 	var g: int = e.gold_per_fight + e.gold_win
-	if is_elite_fight():
+	if is_elite_fight() and not CastleGear.carrier_fight(self):   # a carrier elite pays in gear instead
 		g += e.gold_elite_win
 	if is_boss_fight():
 		g += e.gold_boss_win
@@ -314,6 +377,7 @@ func start_fight() -> FightSetup:
 			p.add_bonus(Stat.Kind.HEALING, healing_pm)
 		for b: BoonData in boons:
 			b.apply(p)
+		CastleGear.apply(p, o)
 		s.player.append(p)
 		count += 1
 	for b: BoonData in boons:
@@ -322,6 +386,7 @@ func start_fight() -> FightSetup:
 		var e := UnitPlacement.new(g.data, g.star, g.hex)
 		e.rule_x = g.rule_x
 		e.bonus_pm = g.bonus_pm.duplicate()
+		g.copy_gear_to(e)
 		if enemy_speed_pm != 0:
 			e.add_bonus(Stat.Kind.ATTACK_SPEED, enemy_speed_pm)
 		s.enemies.append(e)
@@ -423,6 +488,7 @@ func finish_fight(r: FightResult) -> Dictionary:
 		return last_result
 	fight_started = false
 	var won: bool = r.won()
+	var carrier: bool = CastleGear.carrier_fight(self)
 	var g: int = gold_if_win() if won else gold_if_lose()
 	var dmg: int = 0 if won else castle_damage_for(r.threat_alive)
 	run.gold += g
@@ -440,9 +506,11 @@ func finish_fight(r: FightResult) -> Dictionary:
 			run.boon_pending = true
 	else:
 		run.castle_health = maxi(0, run.castle_health - dmg)
+	var gear_id: StringName = CastleGear.elite_fought(run, won) if carrier else &""
 	run._log_fight(won)
 	var res: Dictionary = {"won": won, "gold": g, "castle_damage": dmg, "why": WhyLine.make(self, r),
-			"final_stand": false, "night_over": false, "run_over": false}
+			"final_stand": false, "night_over": false, "run_over": false,
+			"gear_won": gear_id if won else &"", "gear_lost": gear_id if not won else &""}
 	var last_fight: bool = fight >= fights()
 	if run.castle_health <= 0:
 		run._finish(false)
