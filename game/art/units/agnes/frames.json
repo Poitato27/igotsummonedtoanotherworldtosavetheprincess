@@ -146,5 +146,15 @@
     "from": "back_hurt_flati2i85_s1.png"
    }
   }
+ },
+ "unit": "agnes",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "charge",
+   "mid",
+   "release"
+  ],
+  "hurt": "hurt"
  }
 }

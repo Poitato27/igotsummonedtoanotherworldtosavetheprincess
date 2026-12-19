@@ -146,5 +146,15 @@
     "from": "back_hurt_shadei2i78_s1.png"
    }
   }
+ },
+ "unit": "brannoc",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
  }
 }

@@ -146,5 +146,15 @@
     "from": "back_hurt_flati2i85_s1.png"
    }
   }
+ },
+ "unit": "tobin",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
  }
 }

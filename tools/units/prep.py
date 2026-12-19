@@ -27,6 +27,7 @@ def main() -> None:
                         "made bigger (a flared skirt, a fatter body) keeps the model's size; 0 = off")
     a.add_argument("--prop-fill", action="store_true",
                    help="where the cut-out lost the weapon (a white blade on a white backdrop), paste the guide's flat prop")
+    a.add_argument("--unit", default="", help="tools/units/units/<id>.json: copies its anim map (always pass it)")
     a.add_argument("--prefer-seed", type=int, default=0,
                    help="use this seed wherever it passes the check (pick by eye), else the best score")
     o = a.parse_args()
@@ -83,6 +84,11 @@ def main() -> None:
         facings.setdefault(facing, {})[pose] = {"img": f"{key}.png", "normal": f"{key}_n.png", "hand": fr[hand_key],
                                                 "foot": foot, "flip": False, "from": pick}
     out = {"about": "3D-guided klein poses (tools/units), facing screen right", "fig_h": fig_h, "facings": facings}
+    if o.unit:
+        # the game reads which poses make the attack from "anim" (without it every unit plays one generic pose)
+        u = json.loads(Path(o.unit).read_text())
+        out["unit"] = od.name
+        out["anim"] = u["anim"]
     (od / "frames.json").write_text(json.dumps(out, indent=1))
     print("frames:", sum(len(v) for v in facings.values()), "->", od)
 

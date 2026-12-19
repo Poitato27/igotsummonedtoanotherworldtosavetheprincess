@@ -146,5 +146,15 @@
     "from": "back_hurt_shadei2i85_s1.png"
    }
   }
+ },
+ "unit": "brute_thrower",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
  }
 }

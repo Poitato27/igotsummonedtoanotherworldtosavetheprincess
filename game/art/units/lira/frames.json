@@ -146,5 +146,15 @@
     "from": "back_hurt_flati2i85_s3.png"
    }
   }
+ },
+ "unit": "lira",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "raise",
+   "draw",
+   "release"
+  ],
+  "hurt": "hurt"
  }
 }

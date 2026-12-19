@@ -146,5 +146,15 @@
     "from": "back_hurt_flati2i85_s1.png"
    }
   }
+ },
+ "unit": "isolde",
+ "anim": {
+  "idle": "idle",
+  "hurt": "hurt",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ]
  }
 }

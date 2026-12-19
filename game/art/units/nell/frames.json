@@ -146,5 +146,15 @@
     "from": "back_hurt_flati2i85_s1.png"
    }
   }
+ },
+ "unit": "nell",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "raise",
+   "aim",
+   "shoot"
+  ],
+  "hurt": "hurt"
  }
 }
