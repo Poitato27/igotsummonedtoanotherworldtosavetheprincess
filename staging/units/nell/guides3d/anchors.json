@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Nell, a grown woman of twenty with a short brown bob, freckles and a cheerful grin, wearing a blue and white royal guard tabard over a padded jacket, a small round blue cap, a brown belt with bolts, white leggings and brown boots, holding a light crossbow",
+ "back_look": "the back of her head with a short brown bob under a small blue cap, a blue and white royal tabard on her back, a brown belt",
+ "pronoun": "she",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    337,
+    290
+   ],
+   "hand_r": [
+    197,
+    348
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_raise": {
+   "head": [
+    258,
+    212
+   ],
+   "hand_l": [
+    339,
+    288
+   ],
+   "hand_r": [
+    263,
+    359
+   ],
+   "foot_l": [
+    279,
+    417
+   ],
+   "foot_r": [
+    228,
+    417
+   ]
+  },
+  "front_aim": {
+   "head": [
+    260,
+    213
+   ],
+   "hand_l": [
+    334,
+    273
+   ],
+   "hand_r": [
+    322,
+    323
+   ],
+   "foot_l": [
+    287,
+    424
+   ],
+   "foot_r": [
+    220,
+    407
+   ]
+  },
+  "front_shoot": {
+   "head": [
+    239,
+    207
+   ],
+   "hand_l": [
+    327,
+    266
+   ],
+   "hand_r": [
+    313,
+    310
+   ],
+   "foot_l": [
+    287,
+    424
+   ],
+   "foot_r": [
+    220,
+    407
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    358,
+    225
+   ],
+   "hand_r": [
+    191,
+    343
+   ],
+   "foot_l": [
+    291,
+    427
+   ],
+   "foot_r": [
+    220,
+    407
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    199,
+    259
+   ],
+   "hand_r": [
+    333,
+    324
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_raise": {
+   "head": [
+    257,
+    208
+   ],
+   "hand_l": [
+    212,
+    237
+   ],
+   "hand_r": [
+    326,
+    260
+   ],
+   "foot_l": [
+    241,
+    406
+   ],
+   "foot_r": [
+    267,
+    438
+   ]
+  },
+  "back_aim": {
+   "head": [
+    257,
+    206
+   ],
+   "hand_l": [
+    222,
+    216
+   ],
+   "hand_r": [
+    281,
+    206
+   ],
+   "foot_l": [
+    247,
+    396
+   ],
+   "foot_r": [
+    262,
+    446
+   ]
+  },
+  "back_shoot": {
+   "head": [
+    259,
+    224
+   ],
+   "hand_l": [
+    223,
+    218
+   ],
+   "hand_r": [
+    283,
+    202
+   ],
+   "foot_l": [
+    247,
+    396
+   ],
+   "foot_r": [
+    262,
+    446
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    184,
+    186
+   ],
+   "hand_r": [
+    364,
+    287
+   ],
+   "foot_l": [
+    249,
+    391
+   ],
+   "foot_r": [
+    262,
+    446
+   ]
+  }
+ }
+}
