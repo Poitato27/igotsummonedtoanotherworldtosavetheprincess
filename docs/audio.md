@@ -59,10 +59,12 @@ only once a voice line is baked. The buses are `Master`, `Music`, `SFX` and `Voi
 Voice lines are made with the kept method in [`voice.md`](voice.md) (Qwen3-TTS, lively reference clip). `bake.py`
 now writes them into the game: `game/audio/vo/<speaker>/<key>.ogg`, listed in `game/audio/vo/vo_manifest.json`.
 
-- **Heart scenes:** `python tools/voice/heart_rows.py` adds a row to `tools/voice/lines.csv` for every beat where a
+- **Heart scenes:** `python tools/voice/voice_rows.py` adds a row to `tools/voice/lines.csv` for every beat where a
   heroine speaks. Only the words in quotes are spoken, and the narration stays text. The key is
   `heart_<heart>_<beat>`, for example `heart_1_04`. Run it again after the heart scenes change. Then bake as
   usual. In the game, each beat plays its line if it's baked and stays silent if it isn't.
+- **Fight barks:** the same tool adds a row for every line in `game/data/text/barks.json` (key
+  `bark_first_cast_<n>` or `bark_elite_win_<n>`). The bubble shows the text, and the voice plays when it's baked.
 - Heroine id to voice speaker: isolde KNIGHT_COMMANDER, maren COURT_MAGE, greta MERC_CAPTAIN, elodie
   ROYAL_PHYSICIAN, sera FLAME_SPELLBLADE, wren GATE_WARDEN, kes WILDFIRE_SCOUT, astrid WINTER_DUCHESS, Malgrave
   ENEMY_LEADER (`AudioDirector.SPEAKERS`).

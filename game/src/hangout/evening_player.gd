@@ -51,7 +51,7 @@ static func make_scene(d: UnitData, scene: Array[Dictionary], heading: String, v
 	return p
 
 
-## The voice line id of beat `i` (from 0) of a scene: "isolde/heart_1_03". Keys match tools/voice/heart_rows.py.
+## The voice line id of beat `i` (from 0) of a scene: "isolde/heart_1_03". Keys match tools/voice/voice_rows.py.
 static func voice_id(who: String, voice_key: String, i: int) -> String:
 	return "%s/%s_%02d" % [who, voice_key, i + 1]
 

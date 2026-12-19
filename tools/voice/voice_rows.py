@@ -1,12 +1,14 @@
-"""Adds a lines.csv row for every spoken beat of the written heart scenes (game/data/text/hearts.json), so
-bake.py can voice them. Only the words in quotes are spoken; the narration around them stays text.
+"""Adds a lines.csv row for every line the game voices from its text files, so bake.py can voice them:
 
-Key per beat: heart_<heart>_<beat number, 2 digits>, e.g. knight_commander/heart_1_03. The game plays it on that
-beat (EveningPlayer.voice_id). Rows you already have keep their tone, say and context; their text is
+- Heart scenes (game/data/text/hearts.json): every beat a heroine speaks. Only the words in quotes are spoken;
+  the narration around them stays text. Key heart_<heart>_<beat number, 2 digits>, e.g. heart_1_03. The game
+  plays it on that beat (EveningPlayer.voice_id).
+- Fight barks (game/data/text/barks.json): key bark_<moment>_<n>, e.g. bark_first_cast_1 (FightBarks.voice_key).
+ Rows you already have keep their tone, say and context; their text is
 updated when the scene's words changed, so bake.py bakes them again. Safe to run any time.
 
-  python tools/voice/heart_rows.py            # every heroine
-  python tools/voice/heart_rows.py isolde     # one heroine
+  python tools/voice/voice_rows.py            # every heroine
+  python tools/voice/voice_rows.py isolde     # one heroine
 """
 from __future__ import annotations
 
@@ -17,6 +19,8 @@ import sys
 import vocommon as V
 
 HEARTS = V.ROOT / "game" / "data" / "text" / "hearts.json"
+BARKS = V.ROOT / "game" / "data" / "text" / "barks.json"
+BARK_TONES = {"first_cast": "determined", "elite_win": "triumphant"}
 # Unit id -> voices.json speaker. Same map as the game's AudioDirector.SPEAKERS.
 SPEAKERS = {
     "isolde": "KNIGHT_COMMANDER", "maren": "COURT_MAGE", "greta": "MERC_CAPTAIN", "elodie": "ROYAL_PHYSICIAN",
@@ -58,6 +62,27 @@ def main(argv: list[str]) -> int:
                 elif r["text"] != text:
                     r["text"] = text
                     changed += 1
+    def put(sp: str, key: str, text: str, tone: str, context: str) -> None:
+        nonlocal added, changed
+        r = have.get((sp, key))
+        if r is None:
+            r = {"speaker": sp, "key": key, "text": text, "tone": tone, "say": "", "context": context}
+            rows.append(r)
+            have[(sp, key)] = r
+            added += 1
+        elif r["text"] != text:
+            r["text"] = text
+            changed += 1
+
+    barks = json.loads(BARKS.read_text(encoding="utf-8"))["lines"] if BARKS.exists() else {}
+    for who, moments in barks.items():
+        if who not in SPEAKERS or (only and who not in only):
+            continue
+        for moment, texts in moments.items():
+            for i, text in enumerate(texts):
+                ctx = "Fight bark: she casts her spell for the first time in a fight." if moment == "first_cast" \
+                    else "Fight bark: the team just won the elite fight."
+                put(SPEAKERS[who], f"bark_{moment}_{i + 1}", text, BARK_TONES.get(moment, "calm"), ctx)
     V.save_lines(rows)
     print(f"{added} rows added, {changed} updated, {len(rows)} in {V.LINES.name}")
     return 0

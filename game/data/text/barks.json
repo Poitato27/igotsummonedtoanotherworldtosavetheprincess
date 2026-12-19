@@ -1,0 +1,37 @@
+{
+ "about": "Fight barks (GDD section 8, Talk scenes and lines): a short line from a heroine on your board. first_cast plays when she casts her spell for the first time in a fight, in about one fight in three. elite_win plays when the team wins an elite fight (fight 5 of a normal night). Never more than one bark per fight. Pick a random line from the list. Keyed by heroine id. Voice keys: bark_first_cast_<n> and bark_elite_win_<n> (n from 1, in list order).",
+ "lines": {
+  "isolde": {
+   "first_cast": ["Shields up, and stay behind me.", "Hold the line. I've got this side.", "Right, my turn. Everyone keep your heads down."],
+   "elite_win": ["That was their best, and it wasn't enough.", "Good work, all of you. Now get some water before the next lot."]
+  },
+  "maren": {
+   "first_cast": ["Stand back, I've only practised this twice!", "Here it comes, and I'm fairly sure it's the right spell.", "Everyone duck, just in case."],
+   "elite_win": ["We won! I'd like that written down, please.", "Their best fighters, gone. I need a very large cup of tea."]
+  },
+  "greta": {
+   "first_cast": ["Watch and learn, this one's on the house.", "Time to earn my pay.", "Out of my way, I'm working."],
+   "elite_win": ["That's the expensive ones down. Somebody count the loot.", "Good fight. I'm putting it on the bill anyway."]
+  },
+  "elodie": {
+   "first_cast": ["Hold still, this'll only sting a bit.", "Nobody dies on my watch, understood?", "Breathe. I've got you."],
+   "elite_win": ["Everyone still in one piece? Good, let's keep it that way.", "That was close. Come and see me after, all of you."]
+  },
+  "sera": {
+   "first_cast": ["Finally! I was getting bored.", "Stand back, it's about to get warm.", "Watch this, I've been saving it all night."],
+   "elite_win": ["Did everyone see that? Tell me you saw that.", "That was their best? I've had harder mornings."]
+  },
+  "wren": {
+   "first_cast": ["Nobody gets past this gate while I'm on it.", "I've got the left side, you keep the right.", "Steady now, I've done this a hundred times."],
+   "elite_win": ["That's the worst of them done. I'll write it in the gate book.", "We held. I'm still checking the gate twice."]
+  },
+  "kes": {
+   "first_cast": ["Here comes the fun part!", "Duck! Or don't, I'm a good shot.", "This one's for the forest!"],
+   "elite_win": ["We won! Can we do that again? Not right now, but soon?", "That was the best fight yet, and I only got a little singed."]
+  },
+  "astrid": {
+   "first_cast": ["Let's see how you like the cold.", "In Eastmarch, we'd call this a mild night.", "Stay close. The frost won't touch you."],
+   "elite_win": ["Their best warriors, and the snow isn't even falling yet.", "Well fought. Eastmarch would be proud of you."]
+  }
+ }
+}
