@@ -42,7 +42,14 @@ static func paint(ci: CanvasItem, c: Vector2, r: float) -> void:
 	# pennant on a short pole in the middle
 	var top: Vector2 = c + Vector2(-r * 0.22, -r * 0.55)
 	ci.draw_line(top, c + Vector2(-r * 0.22, r * 0.55), Color("3a2416"), maxf(1.5, r * 0.08))
-	var flag := PackedVector2Array([top, top + Vector2(r * 0.62, r * 0.12), top + Vector2(r * 0.42, r * 0.3), top + Vector2(r * 0.62, r * 0.48), top + Vector2(0, r * 0.56)])
+	var t: float = Living.clock(ci) if Living.enabled else 0.0
+	var wv: float = r * 0.05 if Living.enabled else 0.0
+	var flag := PackedVector2Array([top, top + Vector2(r * 0.31, r * 0.06 + sin(t * 2.6 - 1.0) * wv), top + Vector2(r * 0.62, r * 0.12 + sin(t * 2.6 - 2.0) * wv),
+		top + Vector2(r * 0.42, r * 0.3 + sin(t * 2.6 - 1.5) * wv), top + Vector2(r * 0.62, r * 0.48 + sin(t * 2.6 - 2.0) * wv),
+		top + Vector2(r * 0.31, r * 0.52 + sin(t * 2.6 - 1.0) * wv), top + Vector2(0, r * 0.56)])
 	ci.draw_colored_polygon(Period.grow(flag, 1.2), Color("142a5a"))
 	ci.draw_colored_polygon(flag, BLUE)
 	ci.draw_circle(top, maxf(1.5, r * 0.07), Period.GOLD)
+	if Living.enabled:
+		Living.watch(ci)
+		Living.sparkle(ci, c + Vector2(0, r * 0.3), r, t, 12.0, 0.15, 0.6)

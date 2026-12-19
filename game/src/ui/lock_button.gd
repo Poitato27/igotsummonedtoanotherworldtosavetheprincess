@@ -52,6 +52,9 @@ func _draw() -> void:
 	var col: Color = Period.CREAM if not disabled else Color("9a948a")
 	var cy: float = size.y * 0.5
 	paint_padlock(self, Vector2(28, cy + 2), 11.0, locked, Period.GOLD if locked else col)
+	if locked and not disabled and Living.enabled:   # a locked brass padlock catches a sparkle now and then
+		Living.watch(self)
+		Living.sparkle(self, Vector2(28, cy - 4), 8.0, Living.clock(self), 16.0, 0.18, 0.4)
 	var tx: float = 44.0
 	var tw: float = Period.XBOLD_FONT.get_string_size(label(), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	Period.text_centered(self, Period.XBOLD_FONT, font_size, label(), Vector2(tx + tw * 0.5, cy), col, Color(0, 0, 0, 0.8))

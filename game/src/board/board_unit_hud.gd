@@ -61,6 +61,9 @@ func _draw() -> void:
 		var k: float = star_pop_scale(unit.star_pop_t, i)
 		if k > 0.0:
 			_star(Vector2(cx, sy), r * k, STAR)
+	if unit.star >= 2 and Living.enabled:   # 2 and 3 star units: their stars twinkle now and then
+		Living.watch(self)
+		Living.sparkle(self, Vector2(0, sy), r * unit.star * 0.9, Living.clock(self), 17.0, 0.12 * unit.star, 0.6)
 	if unit.stun_left > 0.0:
 		var t: float = Time.get_ticks_msec() / 1000.0
 		for i: int in 3:

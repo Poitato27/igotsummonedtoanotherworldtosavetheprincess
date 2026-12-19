@@ -168,6 +168,16 @@ func _draw() -> void:
 	for i: int in 12:
 		var t: float = float(i) / 12.0
 		draw_circle(c + Vector2(-10, -12) * t, r * (1.0 - t * 0.85), outer.lerp(inner.lightened(0.15), t))
+	if Living.enabled:   # a few stars twinkle in the night disc; the day disc catches a sparkle
+		Living.watch(self)
+		var lt: float = Living.clock(self)
+		if not gold_disc:
+			for k: int in 6:
+				var at: Vector2 = c + Vector2(Living.hash1(k + 0.5) - 0.5, Living.hash1(k * 3.1 + 2.0) - 0.5) * r * 1.3
+				var tw: float = 0.5 + 0.5 * sin(lt * (0.9 + k * 0.23) + k * 2.0)
+				Living.star(self, at, 1.5 + tw * 2.5, 0.0, Color(1, 1, 0.95, 0.15 + tw * 0.55))
+		else:
+			Living.sparkle(self, c, r, lt, 14.0, 0.15, 0.6)
 	Period.text_centered(self, Period.TITLE_FONT, 22, caption, c + Vector2(0, -22), Period.CREAM, Color(0, 0, 0, 0.5))
 	Period.text_centered(self, Period.TITLE_FONT, 50, str(number), c + Vector2(0, 16), Period.CREAM, Color(0, 0, 0, 0.6))
 	if _pad_pip >= 0 and _pad_pip < pip_tips.size():
@@ -222,6 +232,9 @@ func _shield(r: Rect2, p: Pip, kind: StringName = &"") -> void:
 			pts = Period.shield_poly(r)
 	draw_colored_polygon(Period.grow(pts, 2.0), Color("120a05"))
 	draw_colored_polygon(pts, col)
+	if Living.enabled and (p == Pip.NOW or (kind in [&"boss", &"final"] and p != Pip.DONE)):
+		Living.watch(self)
+		Living.sparkle(self, r.get_center() + Vector2(0, -r.size.y * 0.2), r.size.x * 0.6, Living.clock(self) + r.position.x * 0.1, 15.0 + r.position.x, 0.18, 0.5)
 	if kind == &"hard" and p != Pip.DONE:
 		# a small "!" so hard reads without color too
 		Period.text_centered(self, Period.XBOLD_FONT, 16, "!", r.get_center() + Vector2(0, 3), Period.CREAM if p != Pip.NOW else Period.INK)

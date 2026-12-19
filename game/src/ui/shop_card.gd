@@ -169,3 +169,11 @@ func _trait_line(t: TraitData, at: Vector2, w: float) -> void:
 	var asc: float = Period.BOLD_FONT.get_ascent(fs)
 	var desc: float = Period.BOLD_FONT.get_descent(fs)
 	draw_string(Period.BOLD_FONT, Vector2(at.x + 20.0, at.y + (asc - desc) * 0.5), t.display_name, HORIZONTAL_ALIGNMENT_LEFT, name_w, fs, Period.INK if not short else Period.INK2)
+
+
+func lift() -> float:
+	return 1.07
+
+
+func lift_pivot() -> float:
+	return 1.0
