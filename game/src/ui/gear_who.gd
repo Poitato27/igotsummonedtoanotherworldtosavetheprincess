@@ -22,7 +22,7 @@ var _second: IronButton
 func _init() -> void:
 	shape = Shape.CARD
 	pad = Vector4(22, 22, 22, 20)
-	custom_minimum_size = Vector2(320, 640)
+	custom_minimum_size = Vector2(320, 520)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 

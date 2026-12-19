@@ -912,10 +912,14 @@ func _show_who(then: Callable) -> void:
 			AudioDirector.cue(&"sell")
 			_who_done())
 		add_child(_who)
-		# Where the unit sheet stands (same anchors and offsets, so it follows the window).
-		for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
-			_who.set_anchor(side, _sheet.get_anchor(side))
-			_who.set_offset(side, _sheet.get_offset(side))
+		# Drawn where the sheet is drawn, under the Start button.
+		move_child(_who, _sheet.get_index() + 1)
+		# Where the unit sheet stands, pinned to the top right so it follows the window.
+		_who.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		_who.offset_left = -342.0
+		_who.offset_right = -22.0
+		_who.offset_top = 96.0
+		_who.offset_bottom = 616.0
 	_who_fill()
 	board.show_prep(run.board, run.bench, [] as Array[UnitPlacement] if night.is_over() else night.ghost_wave())
 	board.gear_pick = true
@@ -1258,3 +1262,4 @@ class _Shelf extends Control:
 		Period.inner_shade(self, pts, Color(0, 0, 0, 0.9), 16.0)
 		draw_line(Vector2(20, 3), Vector2(size.x - 20, 3), Color(1, 1, 1, 0.14), 2.0)
 		Period.outline(self, pts, Period.OAK_DARK, 3.0)
+
