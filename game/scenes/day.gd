@@ -7,6 +7,8 @@ const MAX_BUY_ROWS: int = 3
 ## Day 1 of your first runs: only the most useful buys show, the rest waits for day 2.
 const FIRST_DAY_ROWS: int = 2
 const FIRST_DAY_RUNS: int = 2
+## The advisor's plate on the wall (848 x 1232 scaled), its bottom 70 px behind the parapet.
+const FIGURE_SIZE := Vector2(400, 581)
 
 var run: RunState
 var _rng := RandomNumberGenerator.new()
@@ -25,6 +27,8 @@ var _dawn_bubble: PeriodPanel
 var _dawn_text: RichTextLabel
 var _advisor_heart: HeartIcon
 var _hearts_note: Label
+## The advisor standing on the wall (her talk plate), or null when she has none.
+var _figure: TextureRect
 var _opened: String = ""   # r3tut: the buy Pacing opened today
 
 ## Today's tip, picked once at dawn and kept for the whole day (buys and trips to the castle
@@ -120,19 +124,19 @@ func _section(text: String) -> Label:
 func _build_advisor() -> void:
 	var d: UnitData = Game.content.unit_by_id(run.advisor)
 	var ledge := Parapet.new()
-	if run.advisor != &"isolde":
-		add_child(ledge)   # her medal rests on the wall
-	if run.advisor == &"isolde":
-		var tr := TextureRect.new()
-		tr.texture = load("res://art/ui/plates/isolde.png")
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-		tr.size = Vector2(430, 675)
-		tr.position = Vector2(445, 240)
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(tr)
-		add_child(ledge)   # she stands behind the wall, so her painting isn't cut off in the air
+	if TalkPlate.has_plate(run.advisor):
+		# Her talk plate, cut at the hips: she stands behind the parapet, so the stone hides the cut.
+		_figure = TextureRect.new()
+		_figure.texture = TalkPlate.texture(run.advisor, TalkPlate.face_for_dawn(dawn_mood(run)))
+		_figure.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_figure.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_figure.size = FIGURE_SIZE
+		_figure.position = Vector2(Parapet.LEFT + Parapet.WIDE * 0.5 - FIGURE_SIZE.x * 0.5, Parapet.TOP + 70.0 - FIGURE_SIZE.y)
+		_figure.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_figure)
+		add_child(ledge)
 	else:
+		add_child(ledge)   # her medal rests on the wall
 		var por := Portrait.new()
 		por.radius = 130.0
 		por.set_unit(d)
@@ -364,16 +368,11 @@ func _refresh_dawn_line() -> void:
 		var o: OwnedUnit = run.board[h]
 		if o != null and Bond.is_heroine(o.data.id) and not ids.has(o.data.id):
 			ids.append(o.data.id)
-	# The writer's moods, first match wins: breached (castle low), heavy_loss (10+ lost last night),
-	# clean (no fight lost last night), else plain.
-	var mood: String = "plain"
-	var last: Dictionary = run.night_log[-1] if not run.night_log.is_empty() else {}
-	if ViewGrade.damage_for(run.castle_health, run.castle_max) == ViewGrade.Damage.BREACHED:
-		mood = "breached"
-	elif int(last.get("castle_start", 0)) - int(last.get("castle_end", 0)) >= 10:
-		mood = "heavy_loss"
-	elif not last.is_empty() and int(last.get("losses", 0)) == 0:
-		mood = "clean"
+	var mood: String = dawn_mood(run)
+	if _figure != null:
+		var t: Texture2D = TalkPlate.texture(run.advisor, TalkPlate.face_for_dawn(mood))
+		if t != null:
+			_figure.texture = t
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(run.night) ^ hash(run.run_seed)
 	# The dawn after her night, the advisor talks with you, won or lost, whether she fought or not.
@@ -391,6 +390,19 @@ func _refresh_dawn_line() -> void:
 		if _dawn_text.text != "":
 			_dawn_text.text += "\n"
 		_dawn_text.text += "[color=#%s]%s[/color]" % [Color("a02a44").to_html(false), heroine_bond_line(run)]
+
+
+## The writer's moods for the dawn, first match wins: breached (castle low), heavy_loss (10+ lost last
+## night), clean (no fight lost last night), else plain. Picks the dawn line and the advisor's face.
+static func dawn_mood(r: RunState) -> String:
+	var last: Dictionary = r.night_log[-1] if not r.night_log.is_empty() else {}
+	if ViewGrade.damage_for(r.castle_health, r.castle_max) == ViewGrade.Damage.BREACHED:
+		return "breached"
+	if int(last.get("castle_start", 0)) - int(last.get("castle_end", 0)) >= 10:
+		return "heavy_loss"
+	if not last.is_empty() and int(last.get("losses", 0)) == 0:
+		return "clean"
+	return "plain"
 
 
 ## The day screen's line on the dawn after the advisor's night: "Isolde likes you a bit more after her

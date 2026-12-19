@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp2ubslhampm7"
-path="res://.godot/imported/isolde.png-b3050ffec4a6d27c9dbfd5bf3cda078c.ctex"
+uid="uid://ckg0orqydi30c"
+path="res://.godot/imported/plate_surprised.png-ef5edab95534a7abf3c9029ee93a840b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/ui/plates/isolde.png"
-dest_files=["res://.godot/imported/isolde.png-b3050ffec4a6d27c9dbfd5bf3cda078c.ctex"]
+source_file="res://art/units/maren/plate_surprised.png"
+dest_files=["res://.godot/imported/plate_surprised.png-ef5edab95534a7abf3c9029ee93a840b.ctex"]
 
 [params]
 

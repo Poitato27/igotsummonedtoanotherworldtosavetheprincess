@@ -248,7 +248,48 @@ func _run() -> void:
 	await _shot("castle_between_runs")
 	await _goto(g.TITLE)
 	await _shot("title_after")
+	await _plate_shots(g)
 	quit()
+
+
+## Talk plates: other advisors on the wall (a sad and a surprised dawn), Start a run with another heroine,
+## and heart scenes with their faces.
+func _plate_shots(g: Node) -> void:
+	var r := RunState.new(g.content, 3, &"greta")
+	r.skip_first_night()
+	r.night_log = [{"castle_start": 60, "castle_end": 44, "losses": 2}]
+	g.run = r
+	await _goto(g.DAY)
+	await _shot("day_advisor_greta")
+	g.run = RunState.new(g.content, 3, &"wren")
+	g.run.skip_first_night()
+	g.run.castle_health = 4
+	await _goto(g.DAY)
+	await _shot("day_advisor_wren")
+	await _goto(g.NEW_RUN)
+	_scene().call("pick", &"kes")
+	await _frames(4)
+	await _shot("new_run_kes")
+	await _goto(g.DAY)
+	# loaded by path: the story scripts use the Game autoload, which a SceneTree script can't name
+	var player: GDScript = load("res://src/hangout/evening_player.gd")
+	var story: GDScript = load("res://src/hangout/story_text.gd")
+	for who: Array in [[&"sera", 2], [&"greta", 1]]:
+		var d: UnitData = g.content.unit_by_id(who[0])
+		var p: Control = player.call("play_over", _scene(), d, story.call("heart", who[0], who[1]), "Heart %d with %s" % [who[1], d.short_name])
+		await _frames(2)
+		# go on to the first beat where her face changes
+		var faces: Array = p.get("faces")
+		for i: int in mini(faces.size() - 1, 30):
+			if faces[i] != &"":
+				break
+			p.call("advance")
+			p.call("advance")
+		await _frames(30)
+		await _shot("heart_%s" % who[0])
+		if is_instance_valid(p):
+			p.call("skip")
+		await _frames(4)
 
 
 func sc_next() -> void:

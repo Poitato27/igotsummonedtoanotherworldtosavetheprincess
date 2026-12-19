@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2douo7150nd2"
-path="res://.godot/imported/maren_front.png-a1ce97be8d0ece4bf20f16ac4e8623fb.ctex"
+uid="uid://5fgmnl6w2aww"
+path="res://.godot/imported/plate_laugh.png-3ad4593a4f4a99648fcafb40f4fc6669.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/ui/plates/maren_front.png"
-dest_files=["res://.godot/imported/maren_front.png-a1ce97be8d0ece4bf20f16ac4e8623fb.ctex"]
+source_file="res://art/units/astrid/plate_laugh.png"
+dest_files=["res://.godot/imported/plate_laugh.png-3ad4593a4f4a99648fcafb40f4fc6669.ctex"]
 
 [params]
 

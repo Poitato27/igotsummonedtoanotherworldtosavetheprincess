@@ -32,3 +32,5 @@ painted sets when those are made; the other enemies still use `raider/`.
 ## Talk plates (heroines)
 
 `plate.png` is a waist-up picture in the same gouache style as the fight frames (848x1232, transparent cut-out). It's used on the day screen, in Hang Out and in heart scenes. `plate_<face>.png` is the same picture with only the face changed: smile, laugh, shy, sad, angry and surprised. To make them, run `tools/units/plate.py` (full body from the fight frame) and then `tools/units/plate_crop.py` (crop at the hips and repaint). Mouth shapes for talking come from the puppet tools.
+
+The game reads them through `src/ui/talk_plate.gd`: the plate on the day screen's wall, in Hang Out and heart scenes and on the Start a run card, and a face from it for every round portrait (`FACE_CROPS` there holds where each heroine's face sits on her plate; a new heroine without an entry gets the middle of the top of the picture). A missing face file falls back to `plate.png`; a unit without `plate.png` uses `bust.png` for its portrait.

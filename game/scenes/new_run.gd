@@ -607,10 +607,9 @@ class DifficultyChip extends PeriodButton:
 		draw_circle(c + Vector2(0, 5), 1.5, Color("e8d8b4"))
 
 
-## The big picture of the chosen heroine: her painted plate or fight figure in a framed card with her
-## house color behind her; a big medal if she has no painted art yet.
+## The big picture of the chosen heroine: her talk plate (or fight figure for a unit with no plate) in a
+## framed card with her house color behind her; a big medal if she has no painted art yet.
 class HeroPicture extends Control:
-	const PLATES := {&"isolde": "res://art/ui/plates/isolde.png", &"maren": "res://art/ui/plates/maren_front.png"}
 	var _tex: Texture2D
 	var _region: Rect2
 	var _color: Color = Period.RED
@@ -637,10 +636,11 @@ class HeroPicture extends Control:
 		_tex = null
 		var inner: Vector2 = custom_minimum_size - Vector2(24, 24)
 		var aspect: float = inner.y / inner.x
-		if PLATES.has(d.id):
-			_tex = load(PLATES[d.id])
+		if TalkPlate.has_plate(d.id):
+			_tex = TalkPlate.texture(d.id, &"smile")
 			var ts: Vector2 = _tex.get_size()
-			_region = Rect2(0, 0, ts.x, minf(ts.y, ts.x * aspect))
+			# head to waist: the top of the plate, as wide as the plate
+			_region = Rect2(0, ts.y * 0.03, ts.x, minf(ts.y * 0.97, ts.x * aspect))
 		else:
 			var f: Dictionary = HeroPicture.frames(d.id)
 			if not f.is_empty():

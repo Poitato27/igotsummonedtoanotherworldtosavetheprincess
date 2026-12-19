@@ -905,7 +905,10 @@ from fights, but Hang Out still works with her, so a heroine who costs 4 or 5 is
 ### Talk scenes and lines
 
 - **Talk scenes** show the heroine as a painted portrait that moves a little: blinks, a few expressions and
-  her mouth matched to her voice (section 9).
+  her mouth matched to her voice (section 9). Each heroine has a waist-up talk plate with six faces besides
+  her plain one (smile, laugh, shy, sad, angry, surprised). In Hang Out and heart scenes the speaking heroine's
+  plate shows, and her face follows the line: the face the writer gives the beat, or a few plain words in it
+  ("laughs", "blushes", "smiles"). Her round portraits everywhere are cut from the face on this plate.
 - **Dawn line:** at each dawn one heroine on your board says a short line. It reacts to last night when
   something stood out (the castle is Breached, you lost no fight, you lost a lot of castle health).
 - **Fight barks:** short lines in a bubble over her head (voiced once baked). She barks when she casts for the
@@ -981,7 +984,9 @@ Picked on 18 Dec 2026 (mocks in `day_screen/` in the project files).
   line. The mood changes with the castle state and the night ahead (clear, rain, smoke, breach). The same
   painting gets a painted grade for each moment: dusk with torches for the title, dawn for the day (cracks and
   smoke when Damaged, a breach with fire when Breached), bright morning for a won run, and fire and smoke for
-  a lost one. The advisor stands behind the wall's parapet.
+  a lost one. The advisor stands behind the wall's parapet as her talk plate, with a face that fits the
+  dawn: a smile after a night with no fight lost, sad after a heavy loss, surprised when the castle is
+  Breached.
 - **Castle grounds:** a bigger view of the castle yard where every building stands. Locked buildings show as
   empty ground with a marker, so you can see the castle grow.
 - **The castle is a Blender kit** (see [`castle-kit.md`](castle-kit.md)): every wall, tower and building is a

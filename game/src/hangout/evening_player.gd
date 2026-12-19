@@ -1,5 +1,6 @@
-## Plays a Hang Out evening or a story scene: her picture on the left (her painted plate if we have one,
-## else the same portrait as the Hang Out list), a parchment text box that fits its text, one line per click,
+## Plays a Hang Out evening or a story scene: the speaking heroine's talk plate on the left (TalkPlate; her
+## face changes with the line: the beat's "face" or a few plain words like "laughs"), else the same round
+## portrait as the Hang Out list, a parchment text box that fits its text, one line per click,
 ## with the speaker's name over a line when a scene names one. A / Enter / click goes on, B / Esc skips to
 ## the end.
 class_name EveningPlayer
@@ -7,7 +8,6 @@ extends Control
 
 signal finished
 
-const PLATES := {&"isolde": "res://art/ui/plates/isolde.png", &"maren": "res://art/ui/plates/maren_front.png"}
 const REVEAL_SECONDS: float = 0.5
 
 var lines: Array[String] = []
@@ -16,6 +16,10 @@ var speakers: Array[String] = []
 var index: int = -1
 ## Per beat: "<unit id>/<voice key>" of its voiced line (AudioDirector.say), or "" for none.
 var voice_ids: Array[String] = []
+## Per line: whose plate shows and with which face (&"" = her plain face). Same length as `lines`, or empty.
+var figures: Array[StringName] = []
+var faces: Array[StringName] = []
+var _figure: TextureRect
 var _text: Label
 var _who: Label
 var _hint: Label
@@ -29,6 +33,10 @@ var _done: bool = false
 static func make(d: UnitData, p_lines: Array[String], heading: String) -> EveningPlayer:
 	var e := EveningPlayer.new()
 	e.lines = p_lines
+	if d != null and TalkPlate.has_plate(d.id):
+		for l: String in p_lines:
+			e.figures.append(d.id)
+			e.faces.append(TalkPlate.face_for_line(l))
 	e._build(d, heading)
 	return e
 
@@ -48,7 +56,30 @@ static func make_scene(d: UnitData, scene: Array[Dictionary], heading: String, v
 	var p := make(d, ls, heading)
 	p.speakers = ws
 	p.voice_ids = vs
+	p._scene_figures(d, scene)
 	return p
+
+
+## Who shows and with which face on each beat of a scene: a heroine with a plate shows while she speaks
+## and stays up through the narration and the lines of others after her. Narration about her changes her
+## face; the lines of others keep the face she had.
+func _scene_figures(d: UnitData, scene: Array[Dictionary]) -> void:
+	figures.clear()
+	faces.clear()
+	if _figure == null:
+		return
+	var shown: StringName = d.id if d != null and TalkPlate.has_plate(d.id) else &""
+	var face: StringName = &""
+	for e: Dictionary in scene:
+		var who := StringName(String(e.get("who", "")))
+		var line: String = String(e.get("line", ""))
+		if who == &"" or who == &"narrator":
+			face = TalkPlate.face_for_line(line, String(e.get("face", "")))
+		elif who != &"you" and who != &"player" and TalkPlate.has_plate(who):
+			shown = who
+			face = TalkPlate.face_for_line(line, String(e.get("face", "")))
+		figures.append(shown)
+		faces.append(face)
 
 
 ## The voice line id of beat `i` (from 0) of a scene: "isolde/heart_1_03". Keys match tools/voice/voice_rows.py.
@@ -103,16 +134,17 @@ func _build(d: UnitData, heading: String) -> void:
 	glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(glow)
-	if d != null and PLATES.has(d.id):
-		var tr := TextureRect.new()
-		tr.texture = load(PLATES[d.id])
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-		tr.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-		tr.size = Vector2(520, 820)
-		tr.position = Vector2(70, -820)
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(tr)
+	if d != null and TalkPlate.has_plate(d.id):
+		# waist-up, the cut at her hips on the bottom edge of the screen
+		_figure = TextureRect.new()
+		_figure.texture = TalkPlate.texture(d.id)
+		_figure.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_figure.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_figure.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+		_figure.size = Vector2(566, 822)
+		_figure.position = Vector2(40, -822)
+		_figure.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_figure)
 	elif d != null:
 		var por := Portrait.new()
 		por.radius = 150.0
@@ -181,6 +213,7 @@ func advance() -> void:
 	_text.text = lines[index]
 	_text.visible_ratio = 0.0
 	_say(index)
+	_show_figure(index)
 	var who: String = speakers[index] if index < speakers.size() else ""
 	_who.text = who
 	_who.visible = who != ""
@@ -198,6 +231,15 @@ func skip() -> void:
 		return
 	index = lines.size()
 	_finish()
+
+
+## Puts up the plate and face of line `i` (nothing changes when there's no plate).
+func _show_figure(i: int) -> void:
+	if _figure == null or i >= figures.size() or figures[i] == &"":
+		return
+	var t: Texture2D = TalkPlate.texture(figures[i], faces[i] if i < faces.size() else &"")
+	if t != null:
+		_figure.texture = t
 
 
 ## Plays a beat's voiced line (nothing when it isn't baked), stopping the one before.
