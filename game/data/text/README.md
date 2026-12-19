@@ -50,13 +50,20 @@ the full text, quotes included.
 
 | File | Shape | When it plays |
 |---|---|---|
-| `hearts.json` | `hearts.<heroine>.<heart number>` = list of beats; `titles.<heroine>.<n>` = scene name; `favorite_moments.<heroine>.<n>` = list of `{title, from, to}` (beat indexes, inclusive) | Hang Out with a heart ready. A heart with no entry isn't written yet. |
+| `hearts.json` | `hearts.<heroine>.<heart number>` = list of beats; `titles.<heroine>.<n>` = scene name; `favorite_moments.<heroine>.<n>` = list of `{title, from, to}` (beat indexes, inclusive, counting only the beats the base game plays) | Hang Out with a heart ready. A heart with no entry isn't written yet. |
 | `arrival.json` | `beats` = list of beats. A `\n` in a line is a pause on the same screen. | Once, before night 0 of the first run. |
 | `run_end_lines.json` | `lines.<heroine>.won` / `.lost` | The advisor's line on the run end screen. |
 | `boss_lines.json` | `bosses.brannoc` and `.vex`: `intro`, `half`. `bosses.malgrave`: `intro`, `half`, `final_stand`, `defeat`, `victory` | `intro` on the boss prep screen, `half` at half health, `final_stand` on the Final stand prep, `defeat` when you beat him, `victory` when the castle falls. |
 | `dawn_lines.json` | `lines.<heroine>.breached` / `.heavy_loss` / `.clean` / `.plain`, each a list | One a day from a heroine on your board. Use the first key that matches last night: breached (castle health 37% or less), heavy_loss (the castle lost 10 or more health), clean (no fight lost), else plain. |
 | `unit_chats.json` | `chats.<unit id>.1` / `.2`, one line each (about 40 words) | On the fight result where one of the 12 other units reaches bond step 1 or 2 (they have no Hang Out). |
 | `why_voices.json` | `voices.<heroine>.win` / `.loss`, one short tail each | The why line on a fight result, said by the first heroine on your board, with her tail after it. |
+
+**Adult beats.** Hearts 3, 4 and 5 each have one beat shaped `{"adult": "[ADULT SCENE: Name, context]"}`, placed
+after the scene's setup (where she asks and you say yes) and before the morning after. It's a placeholder that
+Jorn fills in for the adult content pack. The base game leaves it out, so the scene goes from the setup line
+that fades out straight to the morning after. Favorite moment indexes skip adult beats, and a favorite moment is
+never part of one. Hearts 1 and 2 are safe for work and have no adult beat. The story behind each heroine's five
+hearts is in [`docs/HEROINE_STORIES.md`](../../../docs/HEROINE_STORIES.md).
 
 ## `tips.json`: first-time tips and the tutorial's lines
 

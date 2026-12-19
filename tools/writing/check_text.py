@@ -124,8 +124,16 @@ def load(name: str) -> dict:
     return json.loads((TEXT / name).read_text(encoding="utf-8"))
 
 
+ADULT = re.compile(r"^\[ADULT SCENE: [A-Z][a-z]+, [^\[\]]+\]$")
+
+
 def check_beats(where: str, beats: list, allowed_who: set) -> None:
     for i, b in enumerate(beats):
+        if "adult" in b:
+            # A placeholder Jorn fills in for the adult content pack. The base game never shows it.
+            if set(b) != {"adult"} or not ADULT.match(b["adult"]):
+                errors.append(f"{where}[{i}]: an adult beat is only {{\"adult\": \"[ADULT SCENE: Name, context]\"}}")
+            continue
         if b["who"] not in allowed_who:
             errors.append(f"{where}[{i}]: who '{b['who']}' is not allowed here")
         if not b["line"].strip():
@@ -144,6 +152,18 @@ def check_story() -> int:
             if num not in ("1", "2", "3", "4", "5"):
                 errors.append(f"hearts/{hid}: heart {num} doesn't exist")
             check_beats(f"hearts/{hid}/{num}", beats, who)
+            adult = [i for i, b in enumerate(beats) if "adult" in b]
+            if num in ("1", "2") and adult:
+                errors.append(f"hearts/{hid}/{num}: Hearts 1 and 2 are safe for work, no adult beat")
+            if num in ("3", "4", "5"):
+                if len(adult) != 1:
+                    errors.append(f"hearts/{hid}/{num}: needs exactly one adult beat (GDD section 8)")
+                elif not 0 < adult[0] < len(beats) - 1:
+                    errors.append(f"hearts/{hid}/{num}: the adult beat needs a setup before it and a morning after it")
+                elif hid.capitalize() not in beats[adult[0]]["adult"]:
+                    errors.append(f"hearts/{hid}/{num}: the adult beat names the wrong heroine")
+            # Favorite moments count only the beats the base game plays (adult beats are left out).
+            beats = [b for b in beats if "adult" not in b]
             if not h["titles"].get(hid, {}).get(num):
                 errors.append(f"hearts/{hid}/{num}: no title")
             favs = h["favorite_moments"].get(hid, {}).get(num, [])
