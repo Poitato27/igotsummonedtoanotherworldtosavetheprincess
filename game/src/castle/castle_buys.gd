@@ -69,7 +69,7 @@ static func _line(run: RunState, b: BuildingData, bd: BuyData, lvl: int) -> DayB
 			return null
 		var g: GearData = CastleGear.data(bb["id"])
 		d.price = price(run, bd)
-		d.effect_text = "A trader brings the %s the elite wore last night. You choose who gets it in the next prep." % g.display_name
+		d.effect_text = "A trader brings the %s the elite wore last night. You choose who gets it before your next fight." % g.display_name
 	elif most > 0 and n >= most:
 		return null
 	else:
@@ -141,7 +141,7 @@ static func _why_not(run: RunState, bd: BuyData) -> String:
 	match bd.id:
 		&"repair":
 			if run.castle_health >= run.castle_max:
-				return "The walls are fine"
+				return "Your castle is at full health"
 		&"hire":
 			if run.bench.find(null) < 0:
 				return "Your bench is full"
@@ -157,13 +157,13 @@ static func _why_not(run: RunState, bd: BuyData) -> String:
 				return "No guards left to pick"
 		&"champion":
 			if options(run, bd.id).is_empty():
-				return "No heroine in your army"
+				return "No heroine on your team"
 		&"blessing":
 			if run.boon_choices(1).is_empty():
 				return "No boons left"
 		&"dinner":
 			if _heroines_owned(run).is_empty():
-				return "No heroine in your army"
+				return "No heroine on your team"
 	return ""
 
 

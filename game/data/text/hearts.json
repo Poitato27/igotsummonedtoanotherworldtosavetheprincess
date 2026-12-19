@@ -245,7 +245,7 @@
     },
     {
      "who": "",
-     "line": "She looks at you for a long time, the way she did on the wall."
+     "line": "She's quiet, the same way she was on the wall."
     },
     {
      "who": "isolde",
@@ -354,7 +354,7 @@
     },
     {
      "who": "",
-     "line": "Isolde stands in the doorway and looks at them for a long moment."
+     "line": "Isolde stands in the doorway and doesn't move."
     },
     {
      "who": "isolde",
@@ -803,7 +803,7 @@
     },
     {
      "who": "",
-     "line": "She's quiet for a long time."
+     "line": "She doesn't say anything."
     },
     {
      "who": "maren",
@@ -852,7 +852,7 @@
     },
     {
      "who": "maren",
-     "line": "\"Sit down,\" she says. \"Hands flat. No, flat. Don't play the piano.\""
+     "line": "\"Sit down and put your hands flat on the desk,\" she says. \"No, flat. You're not playing the piano.\""
     },
     {
      "who": "you",
@@ -864,7 +864,7 @@
     },
     {
      "who": "",
-     "line": "You breathe in. You picture the flame. You say the word."
+     "line": "You breathe in, picture the flame and say the word."
     },
     {
      "who": "",
@@ -900,7 +900,7 @@
     },
     {
      "who": "maren",
-     "line": "\"At the Order, when you finish your training, you swear an oath to the flame,\" she says. \"Four lines, very old, very boring. I said it like everyone else, and I didn't mean a word of it.\" She takes a breath. \"So I wrote my own. Don't laugh.\""
+     "line": "\"At the Order, when you finish your training, you swear an oath to the flame,\" she says. \"Four lines, very old, very boring. I said it like everyone else, and I didn't mean a word of it.\" She stops. \"So I wrote my own. Don't laugh.\""
     },
     {
      "who": "maren",
@@ -1101,7 +1101,7 @@
     },
     {
      "who": "greta",
-     "line": "\"You?\" She looks at you over the cup for a long moment. \"You look at me when you think I'm not looking.\""
+     "line": "\"You?\" She eyes you over the cup. \"You look at me when you think I'm not looking.\""
     },
     {
      "who": "",
@@ -1500,7 +1500,7 @@
     },
     {
      "who": "",
-     "line": "She opens one eye, looks at you for a long moment, and then, to your surprise, she puts out the lamp."
+     "line": "She opens one eye, studies you, and then, to your surprise, she puts out the lamp."
     }
    ],
    "2": [
@@ -1522,7 +1522,7 @@
     },
     {
      "who": "",
-     "line": "She looks down at the honey jar in her hand, which is next to a jar with a black skull painted on it, and doesn't say anything for a long moment."
+     "line": "She looks down at the honey jar in her hand, which is next to a jar with a black skull painted on it, and doesn't say anything at first."
     },
     {
      "who": "elodie",
@@ -1713,7 +1713,7 @@
     },
     {
      "who": "elodie",
-     "line": "\"I had my hands in your arm,\" she says, through her fingers. \"I was putting your arm back together, and I couldn't stop shaking, and I've never shaken, not ever. I can't do my job if I'm shaking.\" She takes a breath. \"There's a post at the royal hospital in the capital. They wrote to me last month. Big, clean, far away from any walls.\""
+     "line": "\"I had my hands in your arm,\" she says, through her fingers. \"I was putting your arm back together, and I couldn't stop shaking, and I've never shaken, not ever. I can't do my job if I'm shaking.\" \"There's a post at the royal hospital in the capital. They wrote to me last month. Big, clean, far away from any walls.\""
     },
     {
      "who": "you",
@@ -2174,7 +2174,7 @@
     },
     {
      "who": "",
-     "line": "She sits down on the bed next to the bag, and looks at it for a long time."
+     "line": "She sits down on the bed next to the bag, and stares at it."
     },
     {
      "who": "sera",
@@ -2186,7 +2186,7 @@
     },
     {
      "who": "",
-     "line": "Sera is quiet for a long moment. Then she reaches into the bag, pulls out one shirt, and throws it at your head."
+     "line": "Sera doesn't say anything. Then she reaches into the bag, pulls out one shirt, and throws it at your head."
     },
     {
      "who": "sera",
@@ -2231,7 +2231,7 @@
     },
     {
      "who": "sera",
-     "line": "\"I know, but I wanted to look extra good.\" She takes a breath. \"Do you remember the raider? The very first time you came out here? The one with the axe who got me on the left?\""
+     "line": "\"I know, but I wanted to look extra good.\" She swallows. \"Do you remember the raider? The very first time you came out here? The one with the axe who got me on the left?\""
     },
     {
      "who": "you",
@@ -2591,7 +2591,7 @@
     },
     {
      "who": "",
-     "line": "You think about it for a long time, while the rain comes down outside, and you don't make her any promises you can't keep. Instead you pick up the newest gate book, the one she's been writing in, and turn back to the page from the day you arrived."
+     "line": "You think about it while the rain comes down outside, and you don't make her any promises you can't keep. Instead you pick up the newest gate book, the one she's been writing in, and turn back to the page from the day you arrived."
     },
     {
      "who": "you",
@@ -2607,7 +2607,7 @@
     },
     {
      "who": "",
-     "line": "Wren looks at the page for a long moment. Then she reaches over, very carefully, takes the letter from the capital, and tucks it into the back of the oldest book, with all of Tam's lines."
+     "line": "Wren reads the page twice. Then she reaches over, very carefully, takes the letter from the capital, and tucks it into the back of the oldest book, with all of Tam's lines."
     },
     {
      "who": "wren",
@@ -2644,7 +2644,7 @@
     },
     {
      "who": "",
-     "line": "It's a clear, cold evening, and you can see all the way down the road to Millbrook. She stops at the top of the gate tower, right above her little room, and takes a breath."
+     "line": "It's a clear, cold evening, and you can see all the way down the road to Millbrook. She stops at the top of the gate tower, right above her little room, and turns to you."
     },
     {
      "who": "wren",
@@ -2755,7 +2755,7 @@
     },
     {
      "who": "kes",
-     "line": "\"I don't hate it.\" She pulls her knees up and puts her chin on them. \"It's just, walls make everything smaller. You go to bed and wake up and it's the same room, and the same stones, and you start to forget there's anything else.\" She looks at you. \"What about you? Where you're from, are there walls?\""
+     "line": "\"I don't hate it.\" She pulls her knees up and puts her chin on them. \"It's just, walls make everything smaller. You go to bed and wake up and it's the same room, and the same stones, and you start to forget there's anything else.\" She turns her head. \"What about you? Where you're from, are there walls?\""
     },
     {
      "who": "you",
@@ -2845,7 +2845,7 @@
     },
     {
      "who": "",
-     "line": "You lie there for a long time, looking up. There are more stars out here than you've ever seen, and she points them out to you one by one, the way she named the trees on the roof: that's the Hunter, that's the Cart, that one's the Lost Goat, which isn't its real name but it should be."
+     "line": "You lie there, looking up. There are more stars out here than you've ever seen, and she points them out to you one by one, the way she named the trees on the roof: that's the Hunter, that's the Cart, that one's the Lost Goat, which isn't its real name but it should be."
     },
     {
      "who": "you",
@@ -2899,11 +2899,11 @@
     },
     {
      "who": "",
-     "line": "She looks at you for a while, with the rain behind her."
+     "line": "She doesn't say anything for a bit, with the rain behind her."
     },
     {
      "who": "kes",
-     "line": "\"I keep thinking about running,\" she says. \"Not away from you. Just... running. It's what I do when something gets big.\" She takes a breath. \"And this is getting big. I want you to stay with me tonight. Here. With the window open. I'm not going to run. Do you want to stay?\""
+     "line": "\"I keep thinking about running,\" she says. \"Not away from you. Just... running. It's what I do when something gets big.\" She pulls her knees up. \"And this is getting big. I want you to stay with me tonight. Here. With the window open. I'm not going to run. Do you want to stay?\""
     },
     {
      "who": "you",
@@ -3085,7 +3085,7 @@
     },
     {
      "who": "",
-     "line": "Kes stares at it for a long moment. Then she puts it on a cord around her neck, and holds it there with her hand, and her voice, when it comes, is very quiet and very sure."
+     "line": "Kes goes very still. Then she puts it on a cord around her neck, and holds it there with her hand, and her voice, when it comes, is very quiet and very sure."
     },
     {
      "who": "kes",
@@ -3294,7 +3294,7 @@
     },
     {
      "who": "",
-     "line": "Astrid doesn't answer. She looks at you for a long moment, and then she leans in and kisses you, cold and careful, with snow falling all around you both."
+     "line": "Astrid doesn't answer. Instead she leans in and kisses you, cold and careful, with snow falling all around you both."
     },
     {
      "who": "astrid",
@@ -3417,7 +3417,7 @@
     },
     {
      "who": "",
-     "line": "She's quiet for a long time, looking at the letter."
+     "line": "She stares at the letter."
     },
     {
      "who": "astrid",

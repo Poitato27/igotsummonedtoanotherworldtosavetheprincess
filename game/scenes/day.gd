@@ -102,7 +102,7 @@ func _build_greywall() -> void:
 	v.add_child(_buys)
 	_castle = WaxSeal.new()
 	_castle.blue = true
-	_castle.text = "Turn to\nthe castle"
+	_castle.text = "Castle\ngrounds"
 	_castle.radius = 60.0
 	_castle.font_size = 24
 	_castle.position = Vector2(150, 742)

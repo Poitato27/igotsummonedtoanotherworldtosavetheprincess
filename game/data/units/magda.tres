@@ -16,7 +16,7 @@ duration_ticks = 80
 [sub_resource type="Resource" id="Resource_kgg6u"]
 script = ExtResource("2_ability")
 display_name = "Tower Shield"
-text = "Gets a 300 shield for 4 s."
+text = "Gets a 300 shield for 4 seconds."
 target = 1
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_f0onm")])
 

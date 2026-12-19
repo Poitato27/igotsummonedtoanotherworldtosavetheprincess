@@ -22,7 +22,7 @@ duration_ticks = 80
 [sub_resource type="Resource" id="Resource_kickb"]
 script = ExtResource("2_ability")
 display_name = "Hold the Gate"
-text = "Shields the most hurt ally and allies next to it for 200 for 4 s."
+text = "Shields the most hurt ally and allies next to it for 200 for 4 seconds."
 target = 2
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_c3ku1"), SubResource("Resource_8ldpx")])
 

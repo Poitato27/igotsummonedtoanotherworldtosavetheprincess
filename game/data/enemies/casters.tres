@@ -6,7 +6,7 @@
 script = ExtResource("1_y3vsh")
 id = &"casters"
 display_name = "Casters"
-rule_text = "Their abilities deal 25% more damage, and they start each fight with 20 mana."
+rule_text = "Their skills deal 25% more damage, and they start each fight with 20 mana."
 ability_power_pm = 1250
 start_mana = 20
 color = Color(0.4, 0.3, 0.7, 1)

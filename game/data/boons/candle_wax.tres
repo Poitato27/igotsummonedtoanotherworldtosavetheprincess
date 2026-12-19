@@ -6,7 +6,7 @@
 script = ExtResource("1_boon")
 id = &"candle_wax"
 display_name = "Candle Wax"
-text = "Your Mages' spells hit 15% harder."
+text = "Your Mages' skills hit 15% harder."
 glyph = "M"
 color = Color(0.3529, 0.1804, 0.4196, 1)
 who = 5

@@ -13,7 +13,7 @@ const UNIT_CHATS := "unit_chats.json"
 const DAWN := "dawn_lines.json"
 const SEEN_PATH := "user://story_seen.json"
 ## What a heart scene shows when the writer hasn't written it yet.
-const NOT_WRITTEN := "This story isn't written yet."
+const NOT_WRITTEN := "This scene comes in a later update."
 
 ## File name -> parsed JSON (null when the file isn't there).
 static var _cache: Dictionary = {}

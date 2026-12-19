@@ -86,7 +86,7 @@ func test_the_sheet_shows_the_gear_row_with_its_origin_and_the_held_preview() ->
 	assert_not_null(sheet.find_child("Move", true, false), "Move it, in prep")
 	sheet.show_unit(run.board[h], [], GearSet.find(&"hooked_axe"))
 	var held: Label = sheet.find_child("HeldRow", true, false)
-	assert_string_contains(held.text, "no stun → a 1.5 s stun")
+	assert_string_contains(held.text, "no stun → a 1.5-second stun")
 	assert_string_contains(held.text, "Swaps with the Brute's chain.")
 
 

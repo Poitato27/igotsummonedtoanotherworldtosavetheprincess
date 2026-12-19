@@ -26,7 +26,7 @@ duration_ticks = 30
 [sub_resource type="Resource" id="Resource_0lbxh"]
 script = ExtResource("2_ability")
 display_name = "Champion's Stand"
-text = "Gets a 400 shield for 4 s and stuns enemies next to him for 1.5 s."
+text = "Gets a 400 shield for 4 seconds and stuns enemies next to him for 1.5 seconds."
 target = 1
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_lttt0"), SubResource("Resource_ldsb3"), SubResource("Resource_vw0fs")])
 

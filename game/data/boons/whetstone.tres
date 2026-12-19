@@ -6,7 +6,7 @@
 script = ExtResource("1_boon")
 id = &"whetstone"
 display_name = "Whetstone"
-text = "Your melee units hit 4% harder."
+text = "Your units that fight up close hit 4% harder."
 glyph = "W"
 color = Color(0.4196, 0.3490, 0.2902, 1)
 small = true

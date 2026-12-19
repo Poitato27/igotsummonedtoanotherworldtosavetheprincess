@@ -19,10 +19,10 @@ const TITLES := {
 const FALLBACK_INTRO := "Your advisor gives you a tip before every night, and you can Hang Out with her from the wall. She also brings one night of her own to the run, so pick whoever you like."
 const FALLBACK_LINES := {
 	&"isolde": "Stern and dutiful. She holds the front row and expects you to hold it too.",
-	&"maren": "A sharp-tongued bookworm with fire spells and a pile of old books.",
-	&"greta": "A gruff veteran who counts every coin and hides a soft heart.",
-	&"elodie": "A calm carer who gets bossy about your health.",
-	&"sera": "A cocky duelist who shows off with a burning sword and hates to lose.",
+	&"maren": "A book lover with a sharp tongue, fire spells and a pile of old books.",
+	&"greta": "A tough old soldier who counts every coin and hides a soft heart.",
+	&"elodie": "A calm healer who gets bossy about your health.",
+	&"sera": "A show-off with a burning sword who hates to lose.",
 	&"wren": "Shy, quiet and loyal. She only speaks up when it counts.",
 	&"kes": "A teasing free spirit who hates walls and loves the woods.",
 	&"astrid": "A cool, proud noble who lets her guard down, slowly.",
@@ -32,7 +32,7 @@ const RULES := {
 	STORY: "Enemies have 20% less health and your castle has 20 more health. You get the same Renown and bond.",
 	NORMAL: "The normal game, with no extra rules.",
 	1: "Enemies have 5% more health.",
-	2: "Night buys rest 1 night longer.",
+	2: "Night buys take 1 night longer to be ready again.",
 	3: "Rerolls cost 3 gold.",
 	4: "Enemies have 5% more health again, and hard nights get a third modifier.",
 	5: "No Final stand against Malgrave, and your castle starts with 10 less health.",
@@ -77,7 +77,7 @@ func _ready() -> void:
 	add_child(Period.cover(load("res://art/ui/plates/yard.jpg"), 0.3))
 	var panel := PeriodPanel.new()
 	panel.shape = PeriodPanel.Shape.ARCH
-	panel.title = "Start a run"
+	panel.title = "New run"
 	panel.arch_height = 60.0
 	panel.pad = Vector4(40, 0, 40, 22)
 	panel.custom_minimum_size = Vector2(1180, 0)
@@ -164,7 +164,7 @@ static func lock_line(level: int) -> String:
 	var p: Profile = Game.profile
 	var castle: bool = level >= 2 and p.castle_level < Profile.DIFFICULTY_CASTLE_LEVEL
 	if level > p.difficulty_open:
-		var win: String = "Win a run on Normal" if level == 1 else "Win a run on level %d" % (level - 1)
+		var win: String = "Win a run on Normal" if level == 1 else "Win a run on Danger %d" % (level - 1)
 		return win + (", and build castle level %d." % Profile.DIFFICULTY_CASTLE_LEVEL if castle else " to open it.")
 	return "Build castle level %d to open it." % Profile.DIFFICULTY_CASTLE_LEVEL
 
@@ -174,7 +174,7 @@ static func diff_name(level: int) -> String:
 		return "Story"
 	if level == NORMAL:
 		return "Normal"
-	return "Level %d" % level
+	return "Danger %d" % level
 
 
 func _diff_text(level: int) -> PackedStringArray:

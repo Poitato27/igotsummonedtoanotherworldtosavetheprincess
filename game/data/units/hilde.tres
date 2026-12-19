@@ -26,7 +26,7 @@ duration_ticks = 40
 [sub_resource type="Resource" id="Resource_60cwf"]
 script = ExtResource("2_ability")
 display_name = "Shield Up"
-text = "Gets a 150 shield for 3 s and taunts enemies next to her for 2 s."
+text = "Gets a 150 shield for 3 seconds and taunts enemies next to her for 2 seconds."
 target = 1
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_ip0ib"), SubResource("Resource_hjnau"), SubResource("Resource_0fx5r")])
 

@@ -34,7 +34,11 @@ func _get_tooltip(_at: Vector2) -> String:
 		if int(odds[i]) > 0:
 			parts.append("a %d%% chance to cost %d gold" % [int(odds[i]), i + 1])
 	var list: String = parts[0] if parts.size() == 1 else "%s and %s" % [", ".join(parts.slice(0, parts.size() - 1)), parts[parts.size() - 1]]
-	var t: String = "Your Keep is at tier %d. Each shop card has %s." % [keep_tier, list]
+	var top: int = 0
+	for i: int in odds.size():
+		if int(odds[i]) > 0:
+			top = i + 1
+	var t: String = "Your shop sells units that cost up to %d gold. Each shop card has %s." % [top, list]
 	if keep_tier < EconomyConfig.main().shop_odds.size():
 		var next: Array = ShopPool.odds(keep_tier + 1)
 		var opens: int = -1
@@ -43,9 +47,9 @@ func _get_tooltip(_at: Vector2) -> String:
 				opens = i + 1
 				break
 		if opens > 0:
-			t += " Upgrade Keep to tier %d and %d-gold units show up too." % [keep_tier + 1, opens]
+			t += " Upgrade Keep and %d-gold units show up too." % opens
 		else:
-			t += " Upgrade Keep to tier %d for more costly units." % (keep_tier + 1)
+			t += " Upgrade Keep and costly units show up more often."
 	return t
 
 

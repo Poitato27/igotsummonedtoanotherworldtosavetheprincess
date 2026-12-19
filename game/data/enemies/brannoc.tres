@@ -21,7 +21,7 @@ duration_ticks = 20
 [sub_resource type="Resource" id="Resource_edp4e"]
 script = ExtResource("2_gxwda")
 display_name = "Ram"
-text = "Charges the target, hits it for 350 damage and stuns it for 1 s."
+text = "Charges the target, hits it for 350 damage and stuns it for 1 second."
 effects = Array[ExtResource("1_e3cla")]([SubResource("Resource_4vu68"), SubResource("Resource_p4nl8"), SubResource("Resource_1x7fr")])
 
 [resource]

@@ -503,7 +503,7 @@ func upgrade_keep() -> bool:
 		return false
 	spend(p)
 	keep_tier += 1
-	note_buy("Upgrade Keep to tier %d" % keep_tier)
+	note_buy("Upgrade Keep")
 	changed.emit()
 	return true
 
@@ -700,7 +700,7 @@ func renown_rows() -> Array[Dictionary]:
 		for row: Dictionary in rows:
 			base += int(row["value"])
 		var pct: int = e.renown_level_pct * difficulty
-		rows.append({"id": &"difficulty", "label": "Difficulty level %d: +%d%%" % [difficulty, pct],
+		rows.append({"id": &"difficulty", "label": "Danger %d: +%d%%" % [difficulty, pct],
 				"value": base * (100 + pct) / 100 - base})
 	return rows
 

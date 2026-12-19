@@ -66,6 +66,26 @@ same game in a tooltip as in a story.
 - **Numbers:** digits in the UI ("3 gold"), words are fine in story
   ("three kids").
 
+
+### Key words: one meaning each
+
+Never use one word for two things. These are fixed:
+
+| Word | Means only | Not |
+| --- | --- | --- |
+| bench | the slots under the board | "the wall" |
+| castle health | your life in a run | "the walls" |
+| the wall | the place you stand at dawn (day screen) | the bench, castle health |
+| Walls | the building | |
+| team | your side | "army" (that's the enemy) |
+| skill | a unit's special move | "ability", "spell" (story may still say spell) |
+| Danger 1 to 5 | the harder difficulties | "level" |
+| castle level, building level | how big the castle or a building is | |
+| heart | a mark on a heroine's bond bar | "step" (steps are for traits) |
+| ready / wait | a night buy that can't be bought yet | "rest" |
+| seconds | time, always written out | "s" |
+| Castle grounds, New run | the screen names | "To the castle", "Start a run" |
+
 ### Before and after
 
 | Before | After |

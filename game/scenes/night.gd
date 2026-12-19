@@ -562,7 +562,7 @@ func _start_fight() -> void:
 	var boss: UnitData = night.run.boss_for(night.run.night) if night.is_boss_fight() else null
 	_fighting = true
 	_start.disabled = true
-	_start.text = "Fight\non"
+	_start.text = "Fighting"
 	_speed.visible = true
 	_speed.text = "Speed x%s" % _speed_text(Game.fight_speed)
 	_skip.visible = can_skip()
@@ -939,7 +939,7 @@ func _who_fill() -> void:
 	_who.advisor_line = ""
 	if run.gear_chest.is_empty() and CastleGear.owned(run).is_empty():
 		var d: UnitData = Game.content.unit_by_id(run.advisor)
-		_who.advisor_line = "%s: \"Give it to someone on the wall. You can move it before any fight.\"" % (d.short_name if d != null else "Your advisor")
+		_who.advisor_line = "%s: \"Give it to someone on the board or the bench. You can move it before any fight.\"" % (d.short_name if d != null else "Your advisor")
 	_who.build()
 	var rings: Array = []
 	for o: OwnedUnit in run.all_units():
