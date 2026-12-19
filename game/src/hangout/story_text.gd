@@ -43,7 +43,8 @@ static func clear_cache() -> void:
 	_cache.clear()
 
 
-## One line of a scene: {"who": String (a unit id, "you", or "" for the narrator), "line": String}.
+## One line of a scene: {"who": String (a unit id, "you", or "" for the narrator), "line": String}, plus
+## "face" (smile, laugh, shy, sad, angry, surprised) when the writer picked her face for the beat.
 ## Accepts plain strings too (narrator lines). An adult beat ({"adult": "[ADULT SCENE: ...]"}, Hearts 3-5) is a
 ## placeholder for the adult content pack, so the base game leaves it out and the scene runs from its setup
 ## straight to the morning after.
@@ -57,7 +58,10 @@ static func lines_from(list: Variant) -> Array[Dictionary]:
 				continue
 			var line: String = String((e as Dictionary).get("line", (e as Dictionary).get("text", "")))
 			if line != "":
-				out.append({"who": String((e as Dictionary).get("who", "")), "line": line})
+				var beat := {"who": String((e as Dictionary).get("who", "")), "line": line}
+				if (e as Dictionary).has("face"):
+					beat["face"] = String((e as Dictionary)["face"])
+				out.append(beat)
 		elif e is String and String(e) != "":
 			out.append({"who": "", "line": String(e)})
 	return out

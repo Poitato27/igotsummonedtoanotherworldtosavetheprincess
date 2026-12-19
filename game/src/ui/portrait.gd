@@ -4,8 +4,6 @@
 class_name Portrait
 extends Control
 
-const PICTURES := {&"isolde": "res://art/ui/plates/isolde_s.png", &"maren": "res://art/ui/plates/maren_front.png"}
-
 @export var unit_color: Color = Color("8e2a22"):
 	set(v):
 		unit_color = v
@@ -46,7 +44,7 @@ func set_unit(d: UnitData) -> void:
 static var _faces: Dictionary = {}
 
 
-## [picture, crop] for a unit's face: her plate, a bust.png, else a head-and-shoulders crop of her front
+## [picture, crop] for a unit's face: the face part of her talk plate (TalkPlate), a bust.png, else a head-and-shoulders crop of her front
 ## idle frame (painted set) or of the stand-in idle frame. [null, Rect2()] = no art, draw the letter.
 static func face_for(d: UnitData) -> Array:
 	if d == null:
@@ -55,8 +53,9 @@ static func face_for(d: UnitData) -> Array:
 		return _faces[d.id]
 	var out: Array = [null, Rect2()]
 	var dir: String = "res://art/units/%s/" % d.id
-	if PICTURES.has(d.id):
-		out = [load(PICTURES[d.id]), Rect2()]
+	if TalkPlate.has_plate(d.id):
+		var p: Texture2D = TalkPlate.texture(d.id)
+		out = [p, TalkPlate.face_crop(d.id, p.get_size())]
 	elif ResourceLoader.exists(dir + "bust.png"):
 		var t: Texture2D = load(dir + "bust.png")
 		var w: float = minf(t.get_width(), t.get_height())

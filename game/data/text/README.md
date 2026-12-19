@@ -46,7 +46,10 @@ a short evening (GDD section 8): text on a dark screen, no art, no voice, then t
 
 All story beats have the same shape: `{"who": "", "line": "..."}`, one click each. `who` is `""` for
 narration, `"you"` for the player, or a heroine id when she speaks in that beat (show her portrait). `line` is
-the full text, quotes included.
+the full text, quotes included. A beat can also have `"face"`: `smile`, `laugh`, `shy`, `sad`, `angry` or
+`surprised`, the face her talk plate shows on that beat. Without it the game picks the face from a few plain
+words in the line ("laughs", "blushes", "smiles", "tears"...) and otherwise shows her plain face
+(`src/ui/talk_plate.gd`).
 
 | File | Shape | When it plays |
 |---|---|---|
