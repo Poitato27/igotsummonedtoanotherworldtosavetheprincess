@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.1,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   428
+  ]
+ },
+ "spell_hand": "hand_l",
+ "look": "Zara, a tall grown woman of twenty-seven with dark brown skin, black hair in a high bun with gold pins, gold earrings and a fierce smile, wearing long crimson and gold mage robes with a high collar, a black sash, gold arm bands and black boots, holding a long staff whose top burns with bright flames",
+ "back_look": "the back of her head with black hair in a high bun with gold pins, long crimson and gold mage robes with a high collar, a black sash",
+ "pronoun": "she",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    214
+   ],
+   "hand_l": [
+    361,
+    297
+   ],
+   "hand_r": [
+    207,
+    377
+   ],
+   "foot_l": [
+    271,
+    405
+   ],
+   "foot_r": [
+    237,
+    423
+   ]
+  },
+  "front_charge": {
+   "head": [
+    237,
+    197
+   ],
+   "hand_l": [
+    350,
+    238
+   ],
+   "hand_r": [
+    232,
+    344
+   ],
+   "foot_l": [
+    271,
+    405
+   ],
+   "foot_r": [
+    237,
+    423
+   ]
+  },
+  "front_mid": {
+   "head": [
+    258,
+    215
+   ],
+   "hand_l": [
+    383,
+    293
+   ],
+   "hand_r": [
+    230,
+    382
+   ],
+   "foot_l": [
+    285,
+    420
+   ],
+   "foot_r": [
+    225,
+    409
+   ]
+  },
+  "front_release": {
+   "head": [
+    287,
+    235
+   ],
+   "hand_l": [
+    366,
+    313
+   ],
+   "hand_r": [
+    200,
+    380
+   ],
+   "foot_l": [
+    299,
+    431
+   ],
+   "foot_r": [
+    213,
+    394
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    223,
+    191
+   ],
+   "hand_l": [
+    364,
+    254
+   ],
+   "hand_r": [
+    201,
+    311
+   ],
+   "foot_l": [
+    271,
+    405
+   ],
+   "foot_r": [
+    237,
+    423
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    214
+   ],
+   "hand_l": [
+    219,
+    209
+   ],
+   "hand_r": [
+    350,
+    319
+   ],
+   "foot_l": [
+    236,
+    413
+   ],
+   "foot_r": [
+    273,
+    426
+   ]
+  },
+  "back_charge": {
+   "head": [
+    242,
+    240
+   ],
+   "hand_l": [
+    236,
+    143
+   ],
+   "hand_r": [
+    367,
+    233
+   ],
+   "foot_l": [
+    236,
+    413
+   ],
+   "foot_r": [
+    273,
+    426
+   ]
+  },
+  "back_mid": {
+   "head": [
+    257,
+    212
+   ],
+   "hand_l": [
+    223,
+    172
+   ],
+   "hand_r": [
+    364,
+    276
+   ],
+   "foot_l": [
+    246,
+    395
+   ],
+   "foot_r": [
+    264,
+    439
+   ]
+  },
+  "back_release": {
+   "head": [
+    261,
+    189
+   ],
+   "hand_l": [
+    197,
+    247
+   ],
+   "hand_r": [
+    361,
+    317
+   ],
+   "foot_l": [
+    256,
+    375
+   ],
+   "foot_r": [
+    256,
+    449
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    235,
+    261
+   ],
+   "hand_l": [
+    203,
+    183
+   ],
+   "hand_r": [
+    369,
+    235
+   ],
+   "foot_l": [
+    236,
+    413
+   ],
+   "foot_r": [
+    273,
+    426
+   ]
+  }
+ }
+}
