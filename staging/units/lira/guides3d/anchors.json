@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.0,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   431
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Lira, a grown elf woman with long pointed ears, a long platinum blonde braid over one shoulder and calm violet eyes, wearing a fitted light green leather tunic with leaf patterns, a pale brown cape, green leggings and soft tall boots, holding a slim curved pale wooden elven bow",
+ "back_look": "the back of her head with a long platinum blonde braid and pointed ears, a pale brown cape over a light green leather tunic, a quiver on her back",
+ "pronoun": "she",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    336,
+    293
+   ],
+   "hand_r": [
+    197,
+    359
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "front_raise": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    345,
+    333
+   ],
+   "hand_r": [
+    171,
+    354
+   ],
+   "foot_l": [
+    278,
+    415
+   ],
+   "foot_r": [
+    230,
+    419
+   ]
+  },
+  "front_draw": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    306,
+    324
+   ],
+   "hand_r": [
+    132,
+    317
+   ],
+   "foot_l": [
+    284,
+    422
+   ],
+   "foot_r": [
+    223,
+    411
+   ]
+  },
+  "front_release": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    306,
+    322
+   ],
+   "hand_r": [
+    113,
+    282
+   ],
+   "foot_l": [
+    284,
+    422
+   ],
+   "foot_r": [
+    223,
+    411
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    221,
+    187
+   ],
+   "hand_l": [
+    361,
+    215
+   ],
+   "hand_r": [
+    200,
+    304
+   ],
+   "foot_l": [
+    271,
+    408
+   ],
+   "foot_r": [
+    236,
+    426
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    193,
+    271
+   ],
+   "hand_r": [
+    340,
+    327
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  },
+  "back_raise": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    262,
+    211
+   ],
+   "hand_r": [
+    358,
+    332
+   ],
+   "foot_l": [
+    240,
+    408
+   ],
+   "foot_r": [
+    269,
+    437
+   ]
+  },
+  "back_draw": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    321,
+    175
+   ],
+   "hand_r": [
+    377,
+    321
+   ],
+   "foot_l": [
+    245,
+    400
+   ],
+   "foot_r": [
+    264,
+    443
+   ]
+  },
+  "back_release": {
+   "head": [
+    256,
+    210
+   ],
+   "hand_l": [
+    323,
+    172
+   ],
+   "hand_r": [
+    333,
+    366
+   ],
+   "foot_l": [
+    245,
+    400
+   ],
+   "foot_r": [
+    264,
+    443
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    234,
+    259
+   ],
+   "hand_l": [
+    181,
+    177
+   ],
+   "hand_r": [
+    363,
+    238
+   ],
+   "foot_l": [
+    235,
+    416
+   ],
+   "foot_r": [
+    274,
+    429
+   ]
+  }
+ }
+}
