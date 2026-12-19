@@ -85,6 +85,90 @@
     "Most of the castle is asleep, but {name} is still up, sitting by the fire in the Great Hall.",
     "You sit down, add another log, and talk until it burns low, about everything except tomorrow."
    ]
+  },
+  {
+   "id": "orchard",
+   "lines": [
+    "You and {name} walk out to the old orchard behind the Keep, where the last apples of the year still hang just out of reach.",
+    "{name} climbs up for them anyway, and you spend the rest of the evening trying to catch apples and missing most of them."
+   ]
+  },
+  {
+   "id": "moat_fishing",
+   "lines": [
+    "{name} has found two fishing lines somewhere, so you sit on the edge of the moat and wait for something to bite.",
+    "Nothing does, not once, but neither of you says a word about going back inside."
+   ]
+  },
+  {
+   "id": "map_room",
+   "lines": [
+    "You find {name} in the map room, looking over the old maps of Aldmere by a candle that's nearly burned down.",
+    "You light a new one and stay, and {name} shows you every place on the map that's worth seeing once the fighting is over."
+   ]
+  },
+  {
+   "id": "watchtower_stars",
+   "lines": [
+    "You climb the watchtower with {name}, and the two of you lie back on the cold stone to look at the stars.",
+    "{name} knows the names of a few of them and makes up names for the rest, and you can't tell which is which."
+   ]
+  },
+  {
+   "id": "smithy",
+   "lines": [
+    "The smith has gone home, but the forge is still warm, so you and {name} sit close to it with your hands out.",
+    "You talk until the coals go dark, and after that the cold doesn't seem to matter much."
+   ]
+  },
+  {
+   "id": "market",
+   "lines": [
+    "You and {name} slip down to the evening market in Millbrook just before the stalls close.",
+    "You come back with hot pies, a cheap ring that's already turning green, and nothing left in your pockets."
+   ]
+  },
+  {
+   "id": "mending",
+   "lines": [
+    "{name} is sitting in the yard, mending a torn cloak in the last of the light and making a real mess of it.",
+    "You take a turn and do no better, and by the end the two of you are laughing too hard to care how it looks."
+   ]
+  },
+  {
+   "id": "river",
+   "lines": [
+    "You and {name} take the path down to the river and skip stones until it's too dark to see where they land.",
+    "{name} wins, or at least says so, and you decide it isn't worth the argument."
+   ]
+  },
+  {
+   "id": "singer",
+   "lines": [
+    "A travelling singer has stopped at the castle for the night, and you and {name} find a spot at the back of the crowd.",
+    "The songs are old and the singer isn't very good, but by the end the whole yard is singing along, {name} included."
+   ]
+  },
+  {
+   "id": "herb_garden",
+   "lines": [
+    "You help {name} pick herbs in the little garden by the kitchens, though neither of you is sure which ones are which.",
+    "The cook takes one look at your basket and laughs, then sends you both away with honey cakes anyway."
+   ]
+  },
+  {
+   "id": "wall_stairs",
+   "lines": [
+    "You find {name} sitting on the stairs up to the wall, still too awake from the fighting to sleep.",
+    "You sit a step below, and you talk quietly while the castle goes still around you."
+   ]
+  },
+  {
+   "id": "archery_range",
+   "lines": [
+    "You and {name} take two bows out to the archery range and shoot at straw targets until your arms ache.",
+    "Most of your arrows end up in the grass, and {name} keeps count of every single one, out loud."
+   ]
   }
  ]
 }

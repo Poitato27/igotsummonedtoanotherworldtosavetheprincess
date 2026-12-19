@@ -276,6 +276,16 @@ func test_heart_counts_seen_only_when_its_scene_ends() -> void:
 	Game.run = null
 
 
+func test_adult_placeholder_never_shows_in_the_base_game() -> void:
+	StoryText.set_data(StoryText.HEARTS, {"hearts": {"kes": {"3": [{"who": "kes", "line": "Stay?"},
+			{"adult": "[ADULT SCENE: Kes, first night]"}, {"who": "", "line": "Morning comes."}]}}})
+	var beats: Array[Dictionary] = StoryText.heart(&"kes", 3)
+	assert_eq(beats.size(), 2, "the adult beat is left out")
+	for b: Dictionary in beats:
+		assert_false(String(b["line"]).contains("ADULT"), "no placeholder text on screen")
+	assert_eq(String(beats[1]["line"]), "Morning comes.")
+
+
 func test_unwritten_heart_says_so_and_stays_ready() -> void:
 	StoryText.set_data(StoryText.HEARTS, null)
 	var h: Hangout = await _open_with_heart_ready(&"maren")
