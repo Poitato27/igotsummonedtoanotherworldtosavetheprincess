@@ -336,7 +336,7 @@ func test_hooked_axe_stuns_her_first_target_for_1_5_seconds_once() -> void:
 	assert_eq(sim.units[0].gear_fired, 1)
 
 
-func test_war_horn_gives_her_and_the_units_next_to_her_a_third_of_their_mana() -> void:
+func test_war_horn_gives_her_and_the_units_next_to_her_a_tenth_of_their_mana() -> void:
 	var horn := FightKit.place(&"hilde", 3, 5)
 	_gear(&"war_horn").apply(horn)
 	var mine: Array[UnitPlacement] = [horn, FightKit.place(&"maren", 3, 6), FightKit.place(&"agnes", 0, 7)]
@@ -346,8 +346,8 @@ func test_war_horn_gives_her_and_the_units_next_to_her_a_third_of_their_mana() -
 			FightKit.place(&"agnes", 0, 7)] as Array[UnitPlacement], [FightKit.place(&"tobin", 3, 0)] as Array[UnitPlacement], 7))
 	var her: CombatUnit = sim.units[0]
 	var next: CombatUnit = sim.units[1]
-	assert_eq(her.mana, plain.units[0].mana + FixedMath.apply_pm(her.max_mana, 333))
-	assert_eq(next.mana, plain.units[1].mana + FixedMath.apply_pm(next.max_mana, 333))
+	assert_eq(her.mana, plain.units[0].mana + FixedMath.apply_pm(her.max_mana, 100))
+	assert_eq(next.mana, plain.units[1].mana + FixedMath.apply_pm(next.max_mana, 100))
 	assert_eq(sim.units[2].mana, plain.units[2].mana, "not next to her")
 	assert_eq(her.gear_fired, 2)
 
@@ -384,10 +384,10 @@ func test_brute_maul_knocks_the_target_back_every_third_hit() -> void:
 	assert_gt(Hex.distance(her.hex, t.hex), 1, "one hex farther away")
 
 
-func test_rune_staff_starts_her_with_half_a_bar_more() -> void:
+func test_rune_staff_starts_her_with_a_fifth_of_a_bar_more() -> void:
 	var plain: CombatUnit = _duel(&"maren", &"").units[0]
 	var staff: CombatUnit = _duel(&"maren", &"rune_staff").units[0]
-	assert_eq(staff.mana, mini(staff.max_mana, plain.mana + staff.max_mana / 2))
+	assert_eq(staff.mana, mini(staff.max_mana, plain.mana + FixedMath.apply_pm(staff.max_mana, 200)))
 
 
 func test_seeing_stone_goes_for_the_enemy_with_the_most_mana() -> void:

@@ -10,8 +10,9 @@ const RANGED_ROWS: Array[int] = [1, 0]
 ## From this fight number on, enemies get GROW_PM per mille more health and attack per fight.
 const GROW_FROM: int = 12
 const GROW_PM: int = 7
-## The late step with gear on (CastleGear.on). The design planned 10; the bots lost 9 points of run wins with
-## it (gear alone adds about 12), so it matches GROW_PM for now.
+## The late step with gear on (CastleGear.on). The design planned 10, but with 200 bot runs gear then took
+## 2 points of run wins away, and with the horn and staff cut down 8 still left it under the 8-15 band. So it
+## matches GROW_PM for now; it's the first knob if gear gets stronger.
 const GROW_PM_GEAR: int = 7
 
 

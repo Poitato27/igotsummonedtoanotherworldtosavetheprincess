@@ -467,10 +467,10 @@ stun → a 1.5 s stun", or "Swaps with the Brute's chain."). The battle tally gi
 | Taken from | Piece (picture) | Rule | Suits |
 |---|---|---|---|
 | Raiders | **Raider's hooked axe** (short axe with a hook) | Her first hit each fight stuns the target for 1.5 seconds. | Fighter, Front, Sneak |
-| Raiders | **Raider's war horn** (cow horn on a cord) | When the fight starts, she and the units next to her get a third of their mana. | Front or Fighter beside a Caster or Healer |
+| Raiders | **Raider's war horn** (cow horn on a cord) | When the fight starts, she and the units next to her get a tenth of their mana. | Front or Fighter beside a Caster or Healer |
 | Brutes | **Brute's chain** (heavy chain) | When the fight starts, the 2 enemies nearest her have to attack her for 4 seconds. | Front |
 | Brutes | **Brute's maul** (iron-bound maul) | Every third hit knocks the target back one hex. | Front, Fighter |
-| Casters | **Caster's rune staff** (crooked staff with runes) | She starts each fight with half a bar of mana more. | Caster, Healer, Shooter |
+| Casters | **Caster's rune staff** (crooked staff with runes) | She starts each fight with a fifth of a bar of mana more. | Caster, Healer, Shooter |
 | Casters | **Caster's seeing stone** (cloudy stone on a chain) | When she picks a target, she goes for the enemy with the most mana. | Shooter, Sneak, Caster |
 | Ambushers | **Ambusher's grapple** (rope and hook) | When the fight starts, she jumps next to the enemy back row. | Fighter, Front |
 | Ambushers | **Ambusher's dark cloak** (dark green hooded cloak) | Enemies can't pick her as a target for the first 3 seconds. | Shooter, Caster, Healer |
@@ -479,7 +479,8 @@ Every role has at least two good pieces. A piece changes what one unit does and 
 armor piece (that's Shield wall), no trait piece (Banner), no shield, heal or revive piece (Holy water, Clerics,
 Second Wind), no burn piece (Flame) and no range piece every Shooter would need. The horn is worked out once,
 from where everyone stands at the start, so it's never an aura that moves. The mana pieces give a share of the
-bar, so they're worth the same on any cost. The seeing stone keeps the target she picked while it stands. An
+bar, so they're worth the same on any cost. The study started them at a third (horn) and a half (staff), but
+with every elite wearing the same piece the bots then won 92% of runs, so they're now a tenth and a fifth. The seeing stone keeps the target she picked while it stands. An
 Ambusher elite already jumps, so the grapple adds nothing for him. There's no crafting, no rarity and no pick
 screen.
 
@@ -546,8 +547,8 @@ its cost). The fight number counts through the whole run, from 1 to 50:
 - Nights 1 and 2 are softer: ×0.85.
 - From fight 12 on, every enemy also gets +0.7% health and attack for each fight past 11, so late enemies keep
   up with your stars even when the team size cap is reached. The design planned +1.0% in a run with gear, but
-  the bots lost 9 points of run wins with it, so the step stays +0.7% with or without gear for now
-  (`GROW_PM_GEAR` is the knob).
+  then the bots won 2 points fewer runs with gear than without it, so for now the step is +0.7% either way.
+  It's the first knob to turn if gear gets stronger.
 - The budget table is made from the data and checked by CI, so the doc and the game never disagree.
 
 Max enemies in a fight = team size + 2. Budget left over makes enemies stronger (more stars), not more
