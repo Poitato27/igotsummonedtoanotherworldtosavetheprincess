@@ -1,0 +1,160 @@
+{
+ "about": "3D-guided klein poses (tools/units), facing screen right",
+ "fig_h": 247,
+ "facings": {
+  "front": {
+   "idle": {
+    "img": "front_idle.png",
+    "normal": "front_idle_n.png",
+    "hand": [
+     190,
+     369
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_idle_flati2i85_s3.png"
+   },
+   "windup": {
+    "img": "front_windup.png",
+    "normal": "front_windup_n.png",
+    "hand": [
+     179,
+     174
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_windup_flati2i85_s3.png"
+   },
+   "swing": {
+    "img": "front_swing.png",
+    "normal": "front_swing_n.png",
+    "hand": [
+     309,
+     240
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_swing_flati2i85_s3.png"
+   },
+   "strike": {
+    "img": "front_strike.png",
+    "normal": "front_strike_n.png",
+    "hand": [
+     373,
+     303
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_strike_flati2i85_s3.png"
+   },
+   "hurt": {
+    "img": "front_hurt.png",
+    "normal": "front_hurt_n.png",
+    "hand": [
+     188,
+     367
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_hurt_flati2i85_s3.png"
+   }
+  },
+  "back": {
+   "idle": {
+    "img": "back_idle.png",
+    "normal": "back_idle_n.png",
+    "hand": [
+     343,
+     341
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_idle_flati2i85_s3.png"
+   },
+   "windup": {
+    "img": "back_windup.png",
+    "normal": "back_windup_n.png",
+    "hand": [
+     288,
+     233
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_windup_flati2i85_s1.png"
+   },
+   "swing": {
+    "img": "back_swing.png",
+    "normal": "back_swing_n.png",
+    "hand": [
+     290,
+     128
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_swing_flati2i85_s1.png"
+   },
+   "strike": {
+    "img": "back_strike.png",
+    "normal": "back_strike_n.png",
+    "hand": [
+     235,
+     179
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_strike_flati2i85_s1.png"
+   },
+   "hurt": {
+    "img": "back_hurt.png",
+    "normal": "back_hurt_n.png",
+    "hand": [
+     385,
+     288
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_hurt_flati2i85_s1.png"
+   }
+  }
+ },
+ "unit": "vex",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
+ }
+}

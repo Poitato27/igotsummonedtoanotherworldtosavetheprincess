@@ -28,3 +28,7 @@ when a folder has one and falls back to the stand-ins otherwise.
 `wolf/`, `boar/` and `bear/` (night 0's wild animals) hold stand-in sets in the painted-set layout (`frames.json`,
 `front_<pose>.png`, 512x640, feet at (256, 431)), drawn by `tools/build/stand_in_animals.py`. Replace them with
 painted sets when those are made; the other enemies still use `raider/`.
+
+## Talk plates (heroines)
+
+`plate.png` is a waist-up picture in the same gouache style as the fight frames (848x1232, transparent cut-out). It's used on the day screen, in Hang Out and in heart scenes. `plate_<face>.png` is the same picture with only the face changed: smile, laugh, shy, sad, angry and surprised. To make them, run `tools/units/plate.py` (full body from the fight frame) and then `tools/units/plate_crop.py` (crop at the hips and repaint). Mouth shapes for talking come from the puppet tools.

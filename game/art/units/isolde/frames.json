@@ -1,6 +1,6 @@
 {
  "about": "3D-guided klein poses (tools/units), facing screen right",
- "fig_h": 260,
+ "fig_h": 269,
  "facings": {
   "front": {
    "idle": {
@@ -31,6 +31,20 @@
     "flip": false,
     "from": "front_windup_flati2i85_s1.png"
    },
+   "swing": {
+    "img": "front_swing.png",
+    "normal": "front_swing_n.png",
+    "hand": [
+     302,
+     243
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_swing_flati2i85_s3.png"
+   },
    "strike": {
     "img": "front_strike.png",
     "normal": "front_strike_n.png",
@@ -57,21 +71,7 @@
      431
     ],
     "flip": false,
-    "from": "front_hurt_flati2i85_s2.png"
-   },
-   "swing": {
-    "img": "front_swing.png",
-    "normal": "front_swing_n.png",
-    "hand": [
-     272,
-     242
-    ],
-    "foot": [
-     256,
-     431
-    ],
-    "flip": false,
-    "from": "front_swing_flati2i85_s2.png"
+    "from": "front_hurt_flati2i85_s3.png"
    }
   },
   "back": {
@@ -103,6 +103,20 @@
     "flip": false,
     "from": "back_windup_flati2i85_s1.png"
    },
+   "swing": {
+    "img": "back_swing.png",
+    "normal": "back_swing_n.png",
+    "hand": [
+     291,
+     138
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_swing_flati2i85_s3.png"
+   },
    "strike": {
     "img": "back_strike.png",
     "normal": "back_strike_n.png",
@@ -115,7 +129,7 @@
      431
     ],
     "flip": false,
-    "from": "back_strike_flati2i65_s2.png"
+    "from": "back_strike_flati2i85_s1.png"
    },
    "hurt": {
     "img": "back_hurt.png",
@@ -130,31 +144,17 @@
     ],
     "flip": false,
     "from": "back_hurt_flati2i85_s1.png"
-   },
-   "swing": {
-    "img": "back_swing.png",
-    "normal": "back_swing_n.png",
-    "hand": [
-     264,
-     210
-    ],
-    "foot": [
-     256,
-     431
-    ],
-    "flip": false,
-    "from": "back_swing_flati2i85_s2.png"
    }
   }
  },
  "unit": "isolde",
  "anim": {
   "idle": "idle",
+  "hurt": "hurt",
   "attack": [
    "windup",
    "swing",
    "strike"
-  ],
-  "hurt": "hurt"
+  ]
  }
 }

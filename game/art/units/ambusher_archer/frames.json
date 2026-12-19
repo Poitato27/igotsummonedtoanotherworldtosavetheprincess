@@ -146,5 +146,15 @@
     "from": "back_hurt_flati2i85_s2.png"
    }
   }
+ },
+ "unit": "ambusher_archer",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "raise",
+   "draw",
+   "release"
+  ],
+  "hurt": "hurt"
  }
 }

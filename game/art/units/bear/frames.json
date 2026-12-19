@@ -147,5 +147,15 @@
    }
   }
  },
- "fig_h_measured": 184
+ "fig_h_measured": 184,
+ "unit": "bear",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
+ }
 }

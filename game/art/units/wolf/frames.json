@@ -147,5 +147,15 @@
    }
   }
  },
- "fig_h_measured": 116
+ "fig_h_measured": 116,
+ "unit": "wolf",
+ "anim": {
+  "idle": "idle",
+  "attack": [
+   "windup",
+   "swing",
+   "strike"
+  ],
+  "hurt": "hurt"
+ }
 }
