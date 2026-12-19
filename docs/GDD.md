@@ -993,12 +993,13 @@ reference/balance/   the balance table (all 28 units)
 
 - **Writing:** stories first, lines second. For each heroine: a story sheet (who she is, what she wants, what
   she's afraid of), then a five-heart arc, then the scenes, and only then the short lines cut from the scenes.
+  The story sheets and arcs for the 8 heroines are in [`HEROINE_STORIES.md`](HEROINE_STORIES.md).
   Every piece follows [`WRITING_STYLE.md`](WRITING_STYLE.md): B2 words at most, normal English that flows,
   contractions, and a pause on its own line only when it's a real pause. Each heroine has to sound like
   herself: swap her name for another's, and if nothing feels wrong, it gets rewritten.
 - **Writing per heroine:** 5 heart scenes, each with 1 or 2 marked favorite moments (a short part that still
   works on its own).
-- **Short evenings:** one shared pool of about 12 short texts (2-3 lines each) that work with any unit, with
+- **Short evenings:** one shared pool of 24 short texts (2-3 lines each) that work with any unit, with
   the name filled in.
 - **Writing checks:** a script checks word level, sentence length runs, banned phrases and game terms, then a
   read-aloud pass and a pass per heroine voice.
