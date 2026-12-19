@@ -1,0 +1,150 @@
+{
+ "about": "3D-guided klein poses (tools/units), facing screen right",
+ "fig_h": 252,
+ "facings": {
+  "front": {
+   "idle": {
+    "img": "front_idle.png",
+    "normal": "front_idle_n.png",
+    "hand": [
+     188,
+     376
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_idle_shadei2i85_s3.png"
+   },
+   "windup": {
+    "img": "front_windup.png",
+    "normal": "front_windup_n.png",
+    "hand": [
+     176,
+     168
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_windup_shadei2i85_s3.png"
+   },
+   "swing": {
+    "img": "front_swing.png",
+    "normal": "front_swing_n.png",
+    "hand": [
+     314,
+     237
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_swing_shadei2i85_s3.png"
+   },
+   "strike": {
+    "img": "front_strike.png",
+    "normal": "front_strike_n.png",
+    "hand": [
+     382,
+     304
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_strike_shadei2i85_s3.png"
+   },
+   "hurt": {
+    "img": "front_hurt.png",
+    "normal": "front_hurt_n.png",
+    "hand": [
+     186,
+     375
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_hurt_shadei2i85_s3.png"
+   }
+  },
+  "back": {
+   "idle": {
+    "img": "back_idle.png",
+    "normal": "back_idle_n.png",
+    "hand": [
+     347,
+     347
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_idle_shadei2i85_s3.png"
+   },
+   "windup": {
+    "img": "back_windup.png",
+    "normal": "back_windup_n.png",
+    "hand": [
+     287,
+     230
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_windup_shadei2i85_s3.png"
+   },
+   "swing": {
+    "img": "back_swing.png",
+    "normal": "back_swing_n.png",
+    "hand": [
+     290,
+     119
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_swing_shadei2i85_s3.png"
+   },
+   "strike": {
+    "img": "back_strike.png",
+    "normal": "back_strike_n.png",
+    "hand": [
+     230,
+     175
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_strike_shadei2i85_s3.png"
+   },
+   "hurt": {
+    "img": "back_hurt.png",
+    "normal": "back_hurt_n.png",
+    "hand": [
+     393,
+     289
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_hurt_shadei2i85_s1.png"
+   }
+  }
+ }
+}

@@ -287,7 +287,10 @@ def build_props(arm, unit: dict) -> list[bpy.types.Object]:
         elif prop == "rock":
             # a big throwing rock held in the fist
             d = (t - h).normalized()
-            add("rock", ball(0.16, t + d * 0.12, (1.1, 0.9, 0.85)), bone, "blade", "prop")
+            # lumpy, not a smooth ball (a smooth one paints as a pan): a few squashed blobs stuck together
+            add("rock", ball(0.15, t + d * 0.12, (1.15, 0.85, 0.8)), bone, "blade", "prop")
+            add("rock2", ball(0.1, t + d * 0.18 + V(0.08, 0, 0.06), (1.0, 0.8, 1.1)), bone, "blade", "prop")
+            add("rock3", ball(0.09, t + d * 0.06 + V(-0.07, 0, -0.05), (0.9, 1.1, 0.8)), bone, "blade", "prop")
         elif prop == "hammer":
             # one-handed war hammer: short haft, small square head
             d = (t - h).normalized()

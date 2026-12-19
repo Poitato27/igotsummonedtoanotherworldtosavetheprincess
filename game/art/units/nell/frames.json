@@ -1,0 +1,150 @@
+{
+ "about": "3D-guided klein poses (tools/units), facing screen right",
+ "fig_h": 262,
+ "facings": {
+  "front": {
+   "idle": {
+    "img": "front_idle.png",
+    "normal": "front_idle_n.png",
+    "hand": [
+     197,
+     348
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_idle_flati2i85_s3.png"
+   },
+   "raise": {
+    "img": "front_raise.png",
+    "normal": "front_raise_n.png",
+    "hand": [
+     263,
+     359
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_raise_flati2i85_s3.png"
+   },
+   "aim": {
+    "img": "front_aim.png",
+    "normal": "front_aim_n.png",
+    "hand": [
+     322,
+     323
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_aim_flati2i85_s3.png"
+   },
+   "shoot": {
+    "img": "front_shoot.png",
+    "normal": "front_shoot_n.png",
+    "hand": [
+     313,
+     310
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_shoot_flati2i85_s1.png"
+   },
+   "hurt": {
+    "img": "front_hurt.png",
+    "normal": "front_hurt_n.png",
+    "hand": [
+     191,
+     343
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_hurt_flati2i85_s3.png"
+   }
+  },
+  "back": {
+   "idle": {
+    "img": "back_idle.png",
+    "normal": "back_idle_n.png",
+    "hand": [
+     333,
+     324
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_idle_flati2i85_s1.png"
+   },
+   "raise": {
+    "img": "back_raise.png",
+    "normal": "back_raise_n.png",
+    "hand": [
+     326,
+     260
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_raise_flati2i85_s1.png"
+   },
+   "aim": {
+    "img": "back_aim.png",
+    "normal": "back_aim_n.png",
+    "hand": [
+     281,
+     206
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_aim_flati2i85_s1.png"
+   },
+   "shoot": {
+    "img": "back_shoot.png",
+    "normal": "back_shoot_n.png",
+    "hand": [
+     283,
+     202
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_shoot_flati2i85_s3.png"
+   },
+   "hurt": {
+    "img": "back_hurt.png",
+    "normal": "back_hurt_n.png",
+    "hand": [
+     364,
+     287
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_hurt_flati2i85_s1.png"
+   }
+  }
+ }
+}

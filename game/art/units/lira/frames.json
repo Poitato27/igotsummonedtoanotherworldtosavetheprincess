@@ -1,0 +1,150 @@
+{
+ "about": "3D-guided klein poses (tools/units), facing screen right",
+ "fig_h": 246,
+ "facings": {
+  "front": {
+   "idle": {
+    "img": "front_idle.png",
+    "normal": "front_idle_n.png",
+    "hand": [
+     197,
+     359
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_idle_flati2i85_s5.png"
+   },
+   "raise": {
+    "img": "front_raise.png",
+    "normal": "front_raise_n.png",
+    "hand": [
+     171,
+     354
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_raise_flati2i85_s3.png"
+   },
+   "draw": {
+    "img": "front_draw.png",
+    "normal": "front_draw_n.png",
+    "hand": [
+     132,
+     317
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_draw_flati2i85_s5.png"
+   },
+   "release": {
+    "img": "front_release.png",
+    "normal": "front_release_n.png",
+    "hand": [
+     113,
+     282
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_release_flati2i85_s5.png"
+   },
+   "hurt": {
+    "img": "front_hurt.png",
+    "normal": "front_hurt_n.png",
+    "hand": [
+     200,
+     304
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "front_hurt_flati2i85_s1.png"
+   }
+  },
+  "back": {
+   "idle": {
+    "img": "back_idle.png",
+    "normal": "back_idle_n.png",
+    "hand": [
+     340,
+     327
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_idle_flati2i85_s3.png"
+   },
+   "raise": {
+    "img": "back_raise.png",
+    "normal": "back_raise_n.png",
+    "hand": [
+     358,
+     332
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_raise_flati2i85_s3.png"
+   },
+   "draw": {
+    "img": "back_draw.png",
+    "normal": "back_draw_n.png",
+    "hand": [
+     377,
+     321
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_draw_flati2i85_s3.png"
+   },
+   "release": {
+    "img": "back_release.png",
+    "normal": "back_release_n.png",
+    "hand": [
+     333,
+     366
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_release_flati2i85_s3.png"
+   },
+   "hurt": {
+    "img": "back_hurt.png",
+    "normal": "back_hurt_n.png",
+    "hand": [
+     363,
+     238
+    ],
+    "foot": [
+     256,
+     431
+    ],
+    "flip": false,
+    "from": "back_hurt_flati2i85_s3.png"
+   }
+  }
+ }
+}
