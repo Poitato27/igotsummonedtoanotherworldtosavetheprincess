@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.2,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   424
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Tilly, a short grown woman of twenty with big bouncy orange curls, a round freckled face and a shy smile, wearing a simple white cleric dress with a short red shoulder cape, a white apron with a small flame symbol, a rope belt and brown shoes",
+ "back_look": "the back of her head with big bouncy orange curls, a short red shoulder cape over a white dress, a rope belt",
+ "pronoun": "she",
+ "has_prop": false,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    217
+   ],
+   "hand_l": [
+    345,
+    303
+   ],
+   "hand_r": [
+    219,
+    376
+   ],
+   "foot_l": [
+    270,
+    403
+   ],
+   "foot_r": [
+    237,
+    420
+   ]
+  },
+  "front_charge": {
+   "head": [
+    238,
+    201
+   ],
+   "hand_l": [
+    350,
+    302
+   ],
+   "hand_r": [
+    172,
+    174
+   ],
+   "foot_l": [
+    270,
+    403
+   ],
+   "foot_r": [
+    237,
+    420
+   ]
+  },
+  "front_mid": {
+   "head": [
+    257,
+    219
+   ],
+   "hand_l": [
+    346,
+    313
+   ],
+   "hand_r": [
+    117,
+    296
+   ],
+   "foot_l": [
+    259,
+    389
+   ],
+   "foot_r": [
+    251,
+    434
+   ]
+  },
+  "front_release": {
+   "head": [
+    267,
+    248
+   ],
+   "hand_l": [
+    342,
+    319
+   ],
+   "hand_r": [
+    238,
+    374
+   ],
+   "foot_l": [
+    247,
+    374
+   ],
+   "foot_r": [
+    265,
+    445
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    224,
+    195
+   ],
+   "hand_l": [
+    364,
+    221
+   ],
+   "hand_r": [
+    203,
+    311
+   ],
+   "foot_l": [
+    270,
+    403
+   ],
+   "foot_r": [
+    237,
+    420
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    217
+   ],
+   "hand_l": [
+    196,
+    266
+   ],
+   "hand_r": [
+    357,
+    295
+   ],
+   "foot_l": [
+    236,
+    410
+   ],
+   "foot_r": [
+    272,
+    423
+   ]
+  },
+  "back_charge": {
+   "head": [
+    242,
+    242
+   ],
+   "hand_l": [
+    199,
+    254
+   ],
+   "hand_r": [
+    286,
+    243
+   ],
+   "foot_l": [
+    236,
+    410
+   ],
+   "foot_r": [
+    272,
+    423
+   ]
+  },
+  "back_mid": {
+   "head": [
+    258,
+    215
+   ],
+   "hand_l": [
+    206,
+    262
+   ],
+   "hand_r": [
+    383,
+    312
+   ],
+   "foot_l": [
+    228,
+    422
+   ],
+   "foot_r": [
+    283,
+    406
+   ]
+  },
+  "back_release": {
+   "head": [
+    282,
+    201
+   ],
+   "hand_l": [
+    209,
+    270
+   ],
+   "hand_r": [
+    389,
+    227
+   ],
+   "foot_l": [
+    219,
+    433
+   ],
+   "foot_r": [
+    293,
+    386
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    236,
+    263
+   ],
+   "hand_l": [
+    182,
+    176
+   ],
+   "hand_r": [
+    365,
+    238
+   ],
+   "foot_l": [
+    236,
+    410
+   ],
+   "foot_r": [
+    272,
+    423
+   ]
+  }
+ }
+}
