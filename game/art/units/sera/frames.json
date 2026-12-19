@@ -1,32 +1,32 @@
 {
  "about": "3D-guided klein poses (tools/units), facing screen right",
- "fig_h": 239,
+ "fig_h": 261,
  "facings": {
   "front": {
    "idle": {
     "img": "front_idle.png",
     "normal": "front_idle_n.png",
     "hand": [
-     198,
-     360
+     192,
+     364
     ],
     "foot": [
      256,
-     421
+     431
     ],
     "flip": false,
-    "from": "front_idle_flati2i85_s1.png"
+    "from": "front_idle_flati2i85_s3.png"
    },
    "windup": {
     "img": "front_windup.png",
     "normal": "front_windup_n.png",
     "hand": [
-     187,
-     192
+     181,
+     179
     ],
     "foot": [
      256,
-     421
+     431
     ],
     "flip": false,
     "from": "front_windup_flati2i85_s1.png"
@@ -35,43 +35,43 @@
     "img": "front_swing.png",
     "normal": "front_swing_n.png",
     "hand": [
-     301,
-     249
+     305,
+     242
     ],
     "foot": [
      256,
-     421
+     431
     ],
     "flip": false,
-    "from": "front_swing_flati2i85_s1.png"
+    "from": "front_swing_flati2i85_s3.png"
    },
    "strike": {
     "img": "front_strike.png",
     "normal": "front_strike_n.png",
     "hand": [
-     357,
-     304
+     367,
+     302
     ],
     "foot": [
      256,
-     421
+     431
     ],
     "flip": false,
-    "from": "front_strike_flati2i65_s1.png"
+    "from": "front_strike_flati2i85_s3.png"
    },
    "hurt": {
     "img": "front_hurt.png",
     "normal": "front_hurt_n.png",
     "hand": [
-     195,
-     357
+     189,
+     361
     ],
     "foot": [
      256,
-     421
+     431
     ],
     "flip": false,
-    "from": "front_hurt_flati2i85_s1.png"
+    "from": "front_hurt_flati2i85_s3.png"
    }
   },
   "back": {
@@ -79,82 +79,72 @@
     "img": "back_idle.png",
     "normal": "back_idle_n.png",
     "hand": [
-     333,
-     335
+     341,
+     337
     ],
     "foot": [
      256,
-     421
+     431
     ],
     "flip": false,
-    "from": "back_idle_flati2i85_s1.png"
+    "from": "back_idle_flati2i85_s3.png"
    },
    "windup": {
     "img": "back_windup.png",
     "normal": "back_windup_n.png",
     "hand": [
-     285,
-     242
+     288,
+     234
     ],
     "foot": [
      256,
-     421
+     431
     ],
     "flip": false,
-    "from": "back_windup_flati2i85_s1.png"
+    "from": "back_windup_flati2i85_s3.png"
    },
    "swing": {
     "img": "back_swing.png",
     "normal": "back_swing_n.png",
     "hand": [
-     288,
-     151
+     291,
+     134
     ],
     "foot": [
      256,
-     421
+     431
     ],
     "flip": false,
-    "from": "back_swing_flati2i85_s1.png"
+    "from": "back_swing_flati2i85_s3.png"
    },
    "strike": {
     "img": "back_strike.png",
     "normal": "back_strike_n.png",
     "hand": [
-     240,
-     195
+     238,
+     182
     ],
     "foot": [
      256,
-     421
+     431
     ],
     "flip": false,
-    "from": "back_strike_flati2i85_s2.png"
+    "from": "back_strike_flati2i85_s1.png"
    },
    "hurt": {
     "img": "back_hurt.png",
     "normal": "back_hurt_n.png",
     "hand": [
-     369,
-     291
+     380,
+     288
     ],
     "foot": [
      256,
-     421
+     431
     ],
     "flip": false,
     "from": "back_hurt_flati2i85_s1.png"
    }
   }
- },
- "unit": "sera",
- "anim": {
-  "idle": "idle",
-  "attack": [
-   "windup",
-   "swing",
-   "strike"
-  ],
-  "hurt": "hurt"
  }
 }

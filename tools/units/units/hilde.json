@@ -1,7 +1,7 @@
 {
  "_about": "Hilde Brask, Royal Guard knight (1 cost). Tall broad woman, sword and round shield.",
- "look": "Hilde, a tall broad grown woman of thirty with two thick blonde braids, a square jaw and a calm stare, wearing steel plate armour with a blue royal tabard, a round blue shield with a white crown, steel greaves, holding a straight sword",
- "back_look": "the back of her head with two thick blonde braids, steel plate armour on her shoulders and a blue royal tabard on her back, a round shield on her arm",
+ "look": "Hilde, a tall broad grown woman of thirty with two thick blonde braids, a square jaw and a calm stare, wearing dark steel scale armour with a deep green and white quartered tabard, a brown fur collar, a round green shield with a white tower painted on it, steel greaves, holding a straight sword with a black grip",
+ "back_look": "the back of her head with two thick blonde braids, dark steel scale armour, a brown fur collar and a deep green and white tabard on her back, a round green shield on her arm",
  "colors": {
   "skin": [
    0.93,
@@ -24,9 +24,9 @@
    0.92
   ],
   "book": [
-   0.15,
-   0.3,
-   0.7
+   0.12,
+   0.4,
+   0.22
   ],
   "bow": [
    0.45,
@@ -49,14 +49,14 @@
    0.5
   ],
   "armor": [
-   0.75,
-   0.77,
-   0.82
+   0.45,
+   0.47,
+   0.5
   ],
   "tabard": [
-   0.15,
-   0.3,
-   0.7
+   0.12,
+   0.4,
+   0.22
   ]
  },
  "outfit": "knight",
