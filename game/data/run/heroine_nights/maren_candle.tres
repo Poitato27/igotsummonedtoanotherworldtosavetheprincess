@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_hn004"]
+
+[resource]
+script = ExtResource("1_hn004")
+id = &"maren_candle"
+display_name = "Maren's late candle"
+rule = "If Maren fights, your units start every fight with {v} mana."
+kind = 2
+effect = 14
+value = 10
+shown = 10
+heroine = &"maren"
+target = 0
+stat = 0
+stat_b = 0
+value_b = 0

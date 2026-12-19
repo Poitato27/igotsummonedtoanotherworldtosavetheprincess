@@ -24,6 +24,17 @@
 [ext_resource type="Resource" path="res://data/run/modifiers/clear_sky.tres" id="22_2qigr"]
 [ext_resource type="Resource" path="res://data/run/modifiers/holy_night.tres" id="23_6nlq4"]
 [ext_resource type="Resource" path="res://data/run/modifiers/payday.tres" id="24_bqbjk"]
+[ext_resource type="Resource" path="res://data/run/modifiers/mud.tres" id="24_mud01"]
+[ext_resource type="Resource" path="res://data/run/modifiers/short_night.tres" id="24_short"]
+[ext_resource type="Resource" path="res://data/run/modifiers/horde.tres" id="24_horde"]
+[ext_resource type="Resource" path="res://data/run/heroine_nights/isolde_drill.tres" id="40_hn0"]
+[ext_resource type="Resource" path="res://data/run/heroine_nights/maren_candle.tres" id="40_hn1"]
+[ext_resource type="Resource" path="res://data/run/heroine_nights/greta_ledger.tres" id="40_hn2"]
+[ext_resource type="Resource" path="res://data/run/heroine_nights/elodie_rounds.tres" id="40_hn3"]
+[ext_resource type="Resource" path="res://data/run/heroine_nights/sera_show.tres" id="40_hn4"]
+[ext_resource type="Resource" path="res://data/run/heroine_nights/wren_gate.tres" id="40_hn5"]
+[ext_resource type="Resource" path="res://data/run/heroine_nights/kes_restless.tres" id="40_hn6"]
+[ext_resource type="Resource" path="res://data/run/heroine_nights/astrid_winter.tres" id="40_hn7"]
 [ext_resource type="Resource" path="res://data/enemies/ranged_1.tres" id="25_1yf75"]
 [ext_resource type="Resource" path="res://data/enemies/ranged_2.tres" id="26_2qose"]
 [ext_resource type="Resource" path="res://data/enemies/ranged_3.tres" id="27_i2lya"]
@@ -48,7 +59,8 @@ malgrave = ExtResource("8_m3ob2")
 brannoc_army = ExtResource("2_q7jdp")
 vex_army = ExtResource("32_3372o")
 malgrave_army = ExtResource("9_1uvws")
-modifiers = Array[ExtResource("16_4l6jn")]([ExtResource("17_phxpm"), ExtResource("18_bla5y"), ExtResource("19_m30he"), ExtResource("20_qommx"), ExtResource("21_hdffq"), ExtResource("22_2qigr"), ExtResource("23_6nlq4"), ExtResource("24_bqbjk")])
+modifiers = Array[ExtResource("16_4l6jn")]([ExtResource("17_phxpm"), ExtResource("18_bla5y"), ExtResource("19_m30he"), ExtResource("20_qommx"), ExtResource("21_hdffq"), ExtResource("22_2qigr"), ExtResource("23_6nlq4"), ExtResource("24_bqbjk"), ExtResource("24_mud01"), ExtResource("24_short"), ExtResource("24_horde")])
+heroine_nights = Array[ExtResource("16_4l6jn")]([ExtResource("40_hn0"), ExtResource("40_hn1"), ExtResource("40_hn2"), ExtResource("40_hn3"), ExtResource("40_hn4"), ExtResource("40_hn5"), ExtResource("40_hn6"), ExtResource("40_hn7")])
 wild_animals = ExtResource("33_wild")
 wolf = ExtResource("34_wolf")
 boar = ExtResource("35_boar")

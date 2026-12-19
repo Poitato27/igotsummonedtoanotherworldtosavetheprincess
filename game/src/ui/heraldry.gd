@@ -15,10 +15,14 @@ const BY_ID := {
 	# night modifiers
 	&"fog": &"fog", &"rain": &"drop", &"full_moon": &"moon", &"frost": &"snowflake",
 	&"siege_ladders": &"ladder", &"clear_sky": &"sun", &"holy_night": &"cross", &"payday": &"coins",
+	&"mud": &"puddle", &"short_night": &"hourglass", &"horde": &"spears",
+	# heroine nights: a heart, drawn in her house color
+	&"isolde_drill": &"heart", &"maren_candle": &"heart", &"greta_ledger": &"heart", &"elodie_rounds": &"heart",
+	&"sera_show": &"heart", &"wren_gate": &"heart", &"kes_restless": &"heart", &"astrid_winter": &"heart",
 }
 const CHARGES: Array[StringName] = [&"helm", &"crown", &"bow", &"star", &"chalice", &"flame", &"leaf", &"dagger",
 	&"horned_helm", &"club", &"orb", &"paw", &"banner", &"fog", &"drop", &"moon", &"snowflake", &"ladder",
-	&"sun", &"cross", &"coins"]
+	&"sun", &"cross", &"coins", &"puddle", &"hourglass", &"spears", &"heart"]
 
 
 ## The charge for a trait, enemy type or night modifier id; &"" if it has none (draw a letter then).
@@ -202,6 +206,39 @@ static func _body(ci: CanvasItem, charge: StringName, c: Vector2, s: float, col:
 					var a: float = TAU * k / 20.0
 					e.append(cc + Vector2(cos(a) * s * 0.75, sin(a) * s * 0.3))
 				_poly(ci, e, col, rim, w)
+
+		&"heart":
+			var p := PackedVector2Array()
+			for k: int in 32:
+				var t: float = TAU * k / 32.0
+				# the classic heart curve, scaled to fit 2 * s
+				var x: float = 16.0 * pow(sin(t), 3)
+				var y: float = 13.0 * cos(t) - 5.0 * cos(2.0 * t) - 2.0 * cos(3.0 * t) - cos(4.0 * t)
+				p.append(c + Vector2(x, -y - 2.0) * s / 17.0)
+			_poly(ci, p, col, rim, w)
+		&"puddle":
+			# A wide puddle with two drops of splash above it.
+			var e := PackedVector2Array()
+			for k: int in 24:
+				var a: float = TAU * k / 24.0
+				e.append(Vector2(c.x, c.y + s * 0.4) + Vector2(cos(a) * s * 0.95, sin(a) * s * 0.42 + sin(a * 3.0) * s * 0.06))
+			_poly(ci, e, col, rim, w)
+			ci.draw_circle(Vector2(c.x - s * 0.35, c.y - s * 0.4), s * 0.17, col)
+			ci.draw_circle(Vector2(c.x + s * 0.3, c.y - s * 0.62), s * 0.13, col)
+		&"hourglass":
+			var t: float = s * 0.7
+			ci.draw_rect(Rect2(c.x - s * 0.8, c.y - s * 0.98, s * 1.6, s * 0.16), col)
+			ci.draw_rect(Rect2(c.x - s * 0.8, c.y + s * 0.82, s * 1.6, s * 0.16), col)
+			_poly(ci, PackedVector2Array([Vector2(c.x - t, c.y - s * 0.8), Vector2(c.x + t, c.y - s * 0.8), Vector2(c.x + s * 0.1, c.y),
+				Vector2(c.x + t, c.y + s * 0.8), Vector2(c.x - t, c.y + s * 0.8), Vector2(c.x - s * 0.1, c.y)]), col, rim, w)
+			ci.draw_colored_polygon(PackedVector2Array([Vector2(c.x - s * 0.4, c.y + s * 0.8), Vector2(c.x + s * 0.4, c.y + s * 0.8),
+				Vector2(c.x, c.y + s * 0.35)]), Color(0, 0, 0, 0.3))
+		&"spears":
+			# Three spears standing close, like a crowd.
+			for x: float in [-0.55, 0.0, 0.55]:
+				var top := Vector2(c.x + x * s, c.y - s * (0.95 if x == 0.0 else 0.75))
+				ci.draw_line(top + Vector2(0, s * 0.3), Vector2(c.x + x * s, c.y + s * 0.95), col, s * 0.12, true)
+				_poly(ci, PackedVector2Array([top, top + Vector2(s * 0.17, s * 0.38), top + Vector2(-s * 0.17, s * 0.38)]), col, rim, w)
 
 
 static func _poly(ci: CanvasItem, p: PackedVector2Array, col: Color, rim: Color, w: float) -> void:

@@ -62,6 +62,33 @@ func test_run_map_marks_every_night_kind_with_a_tip() -> void:
 	assert_eq(banner.call("_get_tooltip", Vector2(NightBanner.PIP_X0 + NightBanner.PIP_W * 7 + 10, 50)), banner.pip_tips[7])
 
 
+func test_tonight_panel_has_a_line_for_each_new_twist() -> void:
+	for id: StringName in [&"mud", &"short_night", &"horde"]:
+		var found: bool = false
+		for seed_: int in 200:
+			var r := _run(1, seed_)
+			for n: int in [2, 3, 4, 6, 7, 8, 9]:
+				if r.has_modifier(n, id):
+					r.night = n
+					Game.run = r
+					var scene: Node = await _day()
+					var tonight: Control = scene.get("_tonight")
+					var text: String = ""
+					for c: Node in tonight.find_children("*", "RichTextLabel", true, false):
+						text += (c as RichTextLabel).get_parsed_text() + "\n"
+					var m: NightModifierData = null
+					for x: NightModifierData in r.modifiers_for(n):
+						if x.id == id:
+							m = x
+					assert_true(text.contains("%s: %s" % [m.display_name, m.rule_text]), "%s in the Tonight panel: %s" % [id, text])
+					scene.queue_free()
+					found = true
+					break
+			if found:
+				break
+		assert_true(found, "%s rolls in 200 seeds" % id)
+
+
 func test_best_camp_order_comes_first() -> void:
 	var r := _run(4)
 	r.buildings[&"armory"] = 1

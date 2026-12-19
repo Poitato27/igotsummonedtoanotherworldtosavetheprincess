@@ -24,6 +24,10 @@ var archer_range_delta: int = 0
 var mana_cost_delta: int = 0
 ## Burn damage per mille (Rain: 500).
 var burn_pm: int = 1000
+## Ticks per hex step per mille, every unit on both sides (Mud: 1400). 1000 = no change.
+var move_ticks_pm: int = 1000
+## How many ticks sooner the Final rush starts (Short night: 10 s = 200 ticks).
+var final_rush_sooner_ticks: int = 0
 ## The "Second Wind" boon: your first unit to fall in this fight comes back with this much of its max health
 ## (per mille). 0 = off, and the fight plays exactly as before.
 var revive_first_pm: int = 0

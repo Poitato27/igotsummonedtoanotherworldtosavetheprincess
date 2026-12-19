@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_hn006"]
+
+[resource]
+script = ExtResource("1_hn006")
+id = &"sera_show"
+display_name = "Sera's big show"
+rule = "If Sera fights, she hits {v}% harder but has 25% less armor tonight."
+kind = 0
+effect = 11
+value = 250
+shown = 25
+heroine = &"sera"
+target = 1
+stat = 2
+stat_b = 4
+value_b = -250

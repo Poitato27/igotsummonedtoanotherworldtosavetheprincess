@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_hn002"]
+
+[resource]
+script = ExtResource("1_hn002")
+id = &"kes_restless"
+display_name = "Kes can't sit still"
+rule = "If Kes fights, she attacks {v}% faster but has 15% less health tonight."
+kind = 0
+effect = 11
+value = 250
+shown = 25
+heroine = &"kes"
+target = 1
+stat = 3
+stat_b = 1
+value_b = -150

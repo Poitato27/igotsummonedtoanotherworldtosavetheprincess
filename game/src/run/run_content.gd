@@ -15,6 +15,8 @@ extends Resource
 @export var vex_army: EnemyTypeData
 @export var malgrave_army: EnemyTypeData
 @export var modifiers: Array[NightModifierData] = []
+## Heroine nights (GDD section 15), one for each heroine: the run's advisor brings hers.
+@export var heroine_nights: Array[NightModifierData] = []
 ## Night 0 (GDD section 4, "Night 0: the first night"): wild animals instead of Malgrave's army.
 @export var wild_animals: EnemyTypeData
 @export var wolf: UnitData
@@ -47,6 +49,14 @@ static func default() -> RunContent:
 func modifier(id: StringName) -> NightModifierData:
 	for m: NightModifierData in modifiers:
 		if m.id == id:
+			return m
+	return null
+
+
+## The heroine night this heroine brings, or null.
+func heroine_night(heroine: StringName) -> NightModifierData:
+	for m: NightModifierData in heroine_nights:
+		if m.heroine == heroine:
 			return m
 	return null
 

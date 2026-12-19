@@ -34,6 +34,12 @@ var pip_kinds: Array[StringName] = []:
 	set(v):
 		pip_kinds = v
 		queue_redraw()
+## The run map: the pip of the advisor's heroine night (-1 = none), drawn in her house color with a heart.
+var heroine_pip: int = -1:
+	set(v):
+		heroine_pip = v
+		queue_redraw()
+var heroine_color: Color = Color.WHITE
 
 const DISC_C := Vector2(76, 70)
 const DISC_R: float = 60.0
@@ -150,6 +156,8 @@ func _draw() -> void:
 	var px: float = c.x + r + 22.0
 	for i: int in pips.size():
 		_shield(pip_rect(i), pips[i], pip_kinds[i] if i < pip_kinds.size() else &"")
+		if i == heroine_pip:
+			_heroine_mark(pip_rect(i), pips[i])
 		px += pip_w
 	if _pad_pip >= 0 and _pad_pip < pips.size():
 		var pr: Rect2 = pip_rect(_pad_pip).grow(5.0)
@@ -195,6 +203,18 @@ func _pad_tip(text: String, under: Rect2) -> void:
 	draw_polyline(pts + PackedVector2Array([pts[0]]), Color("5a4630"), 2.0, true)
 	draw_colored_polygon(PackedVector2Array([Vector2(under.get_center().x - 7.0, box.position.y + 1.0), Vector2(under.get_center().x + 7.0, box.position.y + 1.0), Vector2(under.get_center().x, box.position.y - 9.0)]), Color("efe0bd"))
 	draw_string(Period.BODY_FONT, Vector2(box.position.x + 14.0, box.position.y + 10.0 + fs * 0.85), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Period.INK)
+
+
+## Her night: the shield in her house color (gold tonight, cream once held) with a heart, so it reads
+## without color too.
+func _heroine_mark(r: Rect2, p: Pip) -> void:
+	if p == Pip.FUTURE:
+		var pts: PackedVector2Array = Period.shield_poly(r)
+		draw_colored_polygon(pts, heroine_color)
+	var heart: Color = Color("6a1a2a") if p != Pip.NOW else heroine_color.darkened(0.45)
+	if p == Pip.DONE:
+		heart = Color(heart, 0.45)
+	Heraldry.draw(self, &"heart", r.get_center() + Vector2(0, 1), 7.0, heart)
 
 
 func _shield(r: Rect2, p: Pip, kind: StringName = &"") -> void:
