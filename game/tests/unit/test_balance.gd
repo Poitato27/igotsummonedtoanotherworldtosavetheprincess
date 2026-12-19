@@ -15,7 +15,7 @@ func _check(id: StringName) -> void:
 
 
 func test_every_gdd_test_is_here() -> void:
-	assert_eq(Balance.TESTS.size(), 16, "GDD section 13 lists 16 balance tests")
+	assert_eq(Balance.TESTS.size(), 21, "GDD section 13 lists 16 balance tests and 5 gear tests")
 
 
 func test_base_game() -> void:
@@ -89,3 +89,23 @@ func test_good_and_greedy_bots_play_whole_runs() -> void:
 		assert_gt(int(r["gold"]["buys"]), 0, "style %d used building buys" % style)
 	var greedy: Dictionary = RunBot.play(Balance.content(), 4243, {"style": RunBot.Style.GREEDY})
 	assert_true(greedy["bought"].has(&"savings") or greedy["bought"].has(&"interest"), "the greedy bot goes Bank first")
+
+
+func test_gear_wins() -> void:
+	_check(&"gear_wins")
+
+
+func test_gear_pieces() -> void:
+	_check(&"gear_pieces")
+
+
+func test_gear_use() -> void:
+	_check(&"gear_use")
+
+
+func test_gear_full_stack() -> void:
+	_check(&"gear_full_stack")
+
+
+func test_gear_gap() -> void:
+	_check(&"gear_gap")

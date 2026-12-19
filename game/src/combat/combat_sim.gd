@@ -9,7 +9,8 @@
 class_name CombatSim
 extends RefCounted
 
-enum Ev { MOVE = 1, ATTACK, DAMAGE, HEAL, CAST, DEATH, JUMP, SHIELD, STUN, TICK }
+## GEAR: a unit's piece of gear worked (a = the wearer); only in fights with gear.
+enum Ev { MOVE = 1, ATTACK, DAMAGE, HEAL, CAST, DEATH, JUMP, SHIELD, STUN, TICK, GEAR }
 
 const NO_UNIT: int = -1
 
@@ -46,7 +47,10 @@ var _burn_until: PackedInt32Array = PackedInt32Array()
 var _casts: Array[Array] = []
 var _revived: bool = false   # the Second Wind boon was used this fight
 var _malgrave_called: bool = false   # [caster id, target ids (PackedInt32Array), EffectData]
-var _gear_heals_on: bool = false   # a Healing Potion is in this fight
+var _gear_on: bool = false   # someone in this fight wears gear (the gear steps run only then)
+# Maul knockbacks this tick (applied with the casts): attacker id, target id.
+var _push_src: PackedInt32Array = PackedInt32Array()
+var _push_tgt: PackedInt32Array = PackedInt32Array()
 
 
 func _init(p_setup: FightSetup) -> void:
@@ -63,9 +67,13 @@ func _init(p_setup: FightSetup) -> void:
 	_build_units()
 	_team_shields()
 	_buy_shields()
+	if _gear_on:
+		_gear_horns()
 	_ambush_jumps()
 	_rogue_jumps()
-	_gear_taunts()
+	if _gear_on:
+		_gear_jumps()
+		_gear_taunts()
 	if p_setup.boss_rule == &"brannoc":
 		_brannoc_charge()
 
@@ -198,9 +206,6 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 			if x >= 2 and et.target_rule == EnemyTypeData.TargetRule.BACKLINE_FIRST:
 				u.early_attack_pm = 2000
 				u.early_until = cfg.ticks_per_second
-	if p.burn_hit_pm > 0:   # Oil Flask
-		u.burn_on_hit_pm = maxi(u.burn_on_hit_pm, p.burn_hit_pm)
-		u.burn_ticks = maxi(u.burn_ticks, p.burn_hit_ticks)
 	u.max_hp = FixedMath.apply_pm(health, 1000 + health_bonus)
 	u.hp = u.max_hp
 	u.attack = FixedMath.apply_pm(atk, 1000 + atk_bonus)
@@ -215,15 +220,8 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 		u.attack_range = maxi(1, u.attack_range + setup.ranged_range_delta)
 	if team == CombatUnit.Team.PLAYER and setup.archer_range_delta != 0 and (d.role == UnitData.Role.ARCHER or d.has_trait(&"archer")):
 		u.attack_range = maxi(1, u.attack_range + setup.archer_range_delta)
-	if p.range_bonus != 0:   # Longbow
-		u.attack_range = maxi(1, u.attack_range + p.range_bonus)
-	u.gear = p.gear
-	u.taunt_count = p.taunt_count
-	u.taunt_ticks = p.taunt_ticks
-	u.heal_once_pm = p.heal_once_pm
-	u.snare_ticks = p.snare_ticks
-	if p.heal_once_pm > 0:
-		_gear_heals_on = true
+	if p.gear_effect != GearData.Effect.NONE:
+		_gear_unit(u, p)
 	u.ability_pm = FixedMath.apply_pm(cfg.star_ability_pm[s], maxi(0, 1000 + ap_bonus))
 	u.heal_pm = maxi(0, 1000 + heal_bonus)
 	if u.burn_on_hit_pm > 0:
@@ -322,7 +320,87 @@ func _rogue_jumps() -> void:
 				break
 
 
-## Tower Shield: at the start, the wearer's nearest enemies (fewest hexes, then lowest id) go for it.
+## Gear (GearData.Effect) on one unit, from its placement. Only called for a unit that wears a piece.
+func _gear_unit(u: CombatUnit, p: UnitPlacement) -> void:
+	_gear_on = true
+	u.gear = p.gear
+	u.gear_effect = p.gear_effect
+	u.gear_value = p.gear_value
+	u.gear_ticks = p.gear_ticks
+	match p.gear_effect:
+		GearData.Effect.FIRST_HIT_STUN:
+			u.snare_ticks = p.gear_ticks
+		GearData.Effect.TAUNT_START:
+			u.taunt_count = p.gear_value
+			u.taunt_ticks = p.gear_ticks
+		GearData.Effect.START_MANA:
+			if u.max_mana > 0:
+				u.mana = mini(u.max_mana, u.mana + FixedMath.apply_pm(u.max_mana, p.gear_value))
+				u.gear_fired = 1
+		GearData.Effect.UNTARGETABLE:
+			u.hidden_until = p.gear_ticks
+			u.gear_fired = 1
+
+
+func _gear_fired(u: CombatUnit) -> void:
+	u.gear_fired += 1
+	if _record:
+		_log(Ev.GEAR, u.id, u.gear_fired, 0)
+
+
+## War horn: at the start, the wearer and every ally next to her get a share of their mana bar. Worked
+## out once, from where everyone stands before the jumps.
+func _gear_horns() -> void:
+	for u: CombatUnit in units:
+		if u.gear_effect != GearData.Effect.HORN_MANA:
+			continue
+		var got: int = 0
+		for v: CombatUnit in units:
+			if v.side != u.side or v.max_mana <= 0 or (v != u and Hex.distance(u.hex, v.hex) != 1):
+				continue
+			v.mana = mini(v.max_mana, v.mana + FixedMath.apply_pm(v.max_mana, u.gear_value))
+			got += 1
+		if got > 0:
+			u.gear_fired = got - 1
+			_gear_fired(u)
+
+
+## Grapple: at the start, the wearer jumps next to the foe farthest back (for your units the lowest row,
+## for enemies the highest), lowest id first, onto that foe's free hex with the lowest index. An
+## Ambusher elite already jumped (_ambush_jumps), so the grapple does nothing more for him.
+func _gear_jumps() -> void:
+	for u: CombatUnit in units:
+		if u.gear_effect != GearData.Effect.BACKLINE_JUMP:
+			continue
+		if u.side == CombatUnit.Team.ENEMY and u.target_rule == EnemyTypeData.TargetRule.BACKLINE_FIRST:
+			continue
+		var mine: bool = u.side == CombatUnit.Team.PLAYER
+		var foes: Array[CombatUnit] = []
+		for v: CombatUnit in units:
+			if v.side != u.side:
+				foes.append(v)
+		foes.sort_custom(func(a: CombatUnit, b: CombatUnit) -> bool:
+			var ra: int = FixedMath.floor_div(a.hex, Hex.COLS)
+			var rb: int = FixedMath.floor_div(b.hex, Hex.COLS)
+			if ra != rb:
+				return ra < rb if mine else ra > rb
+			return a.id < b.id)
+		for v: CombatUnit in foes:
+			var best: int = Hex.INVALID
+			for n: int in Hex.neighbors(v.hex):
+				if _occ[n] == NO_UNIT and (best == Hex.INVALID or n < best):
+					best = n
+			if best != Hex.INVALID:
+				if _record:
+					_log(Ev.JUMP, u.id, u.hex, best)
+				_occ[u.hex] = NO_UNIT
+				u.hex = best
+				_occ[best] = u.id
+				_gear_fired(u)
+				break
+
+
+## Brute's chain: at the start, the wearer's nearest foes (fewest hexes, then lowest id) have to go for her.
 func _gear_taunts() -> void:
 	for u: CombatUnit in units:
 		if u.taunt_count <= 0:
@@ -335,30 +413,36 @@ func _gear_taunts() -> void:
 			var da: int = Hex.distance(u.hex, a.hex)
 			var db: int = Hex.distance(u.hex, b.hex)
 			return da < db or (da == db and a.id < b.id))
-		for i: int in mini(u.taunt_count, foes.size()):
+		var n: int = mini(u.taunt_count, foes.size())
+		for i: int in n:
 			foes[i].taunt_by = u.id
 			foes[i].taunt_until = u.taunt_ticks
+		if n > 0:
+			u.gear_fired = n - 1
+			_gear_fired(u)
 
 
-## Healing Potion: once a fight, the first ally below half health (the lowest share first) heals.
-## Runs after the hits land and before the fallen are taken off, so a unit at 0 health is not saved.
-func _gear_heals() -> void:
-	for u: CombatUnit in units:
-		if u.heal_once_pm <= 0 or not u.alive or u.hp <= 0:
+## Brute's maul: pushes the target one hex straight away from the attacker, onto the free hex with the
+## lowest index that is one farther from the attacker. With no such hex it stays.
+func _apply_pushes() -> void:
+	for i: int in _push_tgt.size():
+		var a: CombatUnit = units[_push_src[i]]
+		var t: CombatUnit = units[_push_tgt[i]]
+		if not t.alive:
 			continue
-		var best: CombatUnit = null
-		for v: CombatUnit in units:
-			if v.alive and v.side == u.side and v.hp > 0 and v.hp * 2 < v.max_hp:
-				if best == null or v.hp * best.max_hp < best.hp * v.max_hp:
-					best = v
-		if best == null:
+		var d: int = Hex.distance(a.hex, t.hex)
+		var best: int = Hex.INVALID
+		for n: int in Hex.neighbors(t.hex):
+			if _occ[n] == NO_UNIT and Hex.distance(a.hex, n) > d and (best == Hex.INVALID or n < best):
+				best = n
+		if best == Hex.INVALID:
 			continue
-		var before: int = best.hp
-		best.hp = mini(best.max_hp, best.hp + FixedMath.apply_pm(best.max_hp, u.heal_once_pm))
-		u.healing_done += best.hp - before
-		u.heal_once_pm = 0
 		if _record:
-			_log(Ev.HEAL, best.id, best.hp - before, 0)
+			_log(Ev.MOVE, t.id, t.hex, best)
+		_occ[t.hex] = NO_UNIT
+		t.hex = best
+		_occ[best] = t.id
+		_gear_fired(a)
 
 
 # ---------------------------------------------------------------- boss rules
@@ -480,6 +564,9 @@ func step() -> void:
 	_burn_ps.clear()
 	_burn_until.clear()
 	_casts.clear()
+	if _gear_on:
+		_push_src.clear()
+		_push_tgt.clear()
 	if setup.boss_rule == &"vex" and posmod(tick, 6 * cfg.ticks_per_second) == 0:
 		_vex_vanish()
 	for u: CombatUnit in units:
@@ -488,9 +575,9 @@ func step() -> void:
 	_apply_moves()
 	_apply_casts()
 	_apply_burns()
+	if _gear_on:
+		_apply_pushes()
 	_apply_hits()
-	if _gear_heals_on:
-		_gear_heals()
 	_remove_dead()
 	if setup.boss_rule == &"malgrave" and not _malgrave_called:
 		_malgrave_half()
@@ -533,6 +620,10 @@ func _pick_target(u: CombatUnit) -> CombatUnit:
 		var t: CombatUnit = units[u.taunt_by]
 		if t.alive:
 			return t
+	if u.gear_effect == GearData.Effect.MOST_MANA_TARGET:
+		var m: CombatUnit = _most_mana_foe(u)
+		if m != null:
+			return m
 	if u.target_rule == EnemyTypeData.TargetRule.BACKLINE_FIRST:
 		var r: CombatUnit = _nearest_foe(u, u.attack_range, true)
 		if r != null:
@@ -544,12 +635,33 @@ func _nearest_foe(u: CombatUnit, max_range: int, ranged_only: bool) -> CombatUni
 	var best: CombatUnit = null
 	var best_d: int = 1 << 30
 	for v: CombatUnit in units:
-		if not v.alive or v.side == u.side or (ranged_only and not v.is_ranged):
+		if not v.alive or v.side == u.side or (ranged_only and not v.is_ranged) or v.hidden_until > tick:
 			continue
 		var d: int = Hex.distance(u.hex, v.hex)
 		if d <= max_range and d < best_d:
 			best = v
 			best_d = d
+	return best
+
+
+## Seeing stone: she keeps the target she picked while it stands; a new pick is the foe with the most
+## mana (ties: nearest, then lowest id). Foes under a dark cloak can't be picked.
+func _most_mana_foe(u: CombatUnit) -> CombatUnit:
+	if u.target_id >= 0:
+		var cur: CombatUnit = units[u.target_id]
+		if cur.alive and cur.side != u.side and cur.hidden_until <= tick:
+			return cur
+	var best: CombatUnit = null
+	var best_d: int = 0
+	for v: CombatUnit in units:
+		if not v.alive or v.side == u.side or v.hidden_until > tick:
+			continue
+		var d: int = Hex.distance(u.hex, v.hex)
+		if best == null or v.mana > best.mana or (v.mana == best.mana and d < best_d):
+			best = v
+			best_d = d
+	if best != null:
+		_gear_fired(u)
 	return best
 
 
@@ -627,15 +739,28 @@ func _do_attack(u: CombatUnit, t: CombatUnit) -> void:
 		_burn_tgt.append(t.id)
 		_burn_ps.append(FixedMath.apply_pm(dmg, u.burn_on_hit_pm))
 		_burn_until.append(tick + u.burn_ticks)
-	if u.snare_ticks > 0:   # Rope Snare: the first attack stuns (lands with the casts)
+	if u.gear_effect != GearData.Effect.NONE:
+		_gear_hit(u, t)
+	u.mana = mini(u.mana + cfg.mana_per_attack, maxi(u.max_mana, 0))
+	if u.stacks < u.max_stacks:
+		u.stacks += 1
+
+
+## Gear on a plain attack: the hooked axe's first-hit stun (lands with the casts) and the maul's push
+## on every third hit (lands after the moves and casts).
+func _gear_hit(u: CombatUnit, t: CombatUnit) -> void:
+	if u.snare_ticks > 0:
 		var fx := EffectData.new()
 		fx.kind = EffectData.Kind.STUN
 		fx.duration_ticks = u.snare_ticks
 		_casts.append([u.id, PackedInt32Array([t.id]), fx])
 		u.snare_ticks = 0
-	u.mana = mini(u.mana + cfg.mana_per_attack, maxi(u.max_mana, 0))
-	if u.stacks < u.max_stacks:
-		u.stacks += 1
+		_gear_fired(u)
+	elif u.gear_effect == GearData.Effect.KNOCKBACK and u.gear_value > 0:
+		u.gear_hits += 1
+		if u.gear_hits % u.gear_value == 0:
+			_push_src.append(u.id)
+			_push_tgt.append(t.id)
 
 
 func _hit(src: int, tgt: int, amount: int, true_damage: bool, from_ability: bool = false) -> void:
@@ -681,7 +806,7 @@ func _farthest_foe_in_range(u: CombatUnit, fallback: CombatUnit) -> CombatUnit:
 	var best: CombatUnit = fallback
 	var best_d: int = Hex.distance(u.hex, fallback.hex)
 	for v: CombatUnit in units:
-		if v.alive and v.side != u.side:
+		if v.alive and v.side != u.side and v.hidden_until <= tick:
 			var d: int = Hex.distance(u.hex, v.hex)
 			if d <= u.attack_range and d > best_d:
 				best = v

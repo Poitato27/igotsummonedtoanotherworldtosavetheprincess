@@ -28,20 +28,26 @@ static func play_run(content: ContentSet, run_seed: int, max_fights: int = 200) 
 ##   levels (Dictionary building id -> level; default: the free buildings at level 1),
 ##   no_buys (bool: no building buys), heroine (StringName: forced into the army on night 1),
 ##   boss_buys (int: night buys to make on the night 10 boss night, the "Boss nights" test),
-##   max_fights (int).
+##   gear (CastleGear.AUTO / FORCED_ON / FORCED_OFF, default AUTO: with the Armory),
+##   gear_piece (StringName: every carrier elite wears this piece), max_fights (int).
 ## Returns the run's numbers: won, night, castle, fights_won, fights, over, plus
 ##   kinds: {"normal": [won, played], "elite": [...], "boss": [...]}, gold: {"units", "keep", "buys"},
 ##   keep_nights: [night tier 2 opened, tier 3, tier 4] (0 = never), bought: buy id -> times,
 ##   camp: [nights with a Camp order, nights it matched the enemy type], night1: [won, played],
-##   fight_seconds (sum of fight time at x1), heroine_bond (bond the forced heroine or the advisor got).
+##   fight_seconds (sum of fight time at x1), heroine_bond (bond the forced heroine or the advisor got),
+##   gear_worn: piece id -> board placements over all fights, carriers: [won, played] for the first
+##   three carrier elites (nights 1, 3, 4).
 static func play(content: ContentSet, run_seed: int, opts: Dictionary = {}) -> Dictionary:
 	var style: Style = opts.get("style", Style.GOOD)
 	var run := RunState.new(content, run_seed, &"isolde", int(opts.get("difficulty", RunState.NORMAL)))
 	if opts.has("levels") or opts.has("castle_level"):
 		run.use_castle(opts.get("levels", {&"keep": 1, &"barracks": 1, &"bank": 1, &"training_field": 1}),
 				int(opts.get("castle_level", 1)))
+	run.gear_mode = int(opts.get("gear", CastleGear.AUTO))
+	run.gear_test_piece = opts.get("gear_piece", &"")
 	var st := {"kinds": {"normal": [0, 0], "elite": [0, 0], "boss": [0, 0]}, "gold": {"units": 0, "keep": 0, "buys": 0},
-			"keep_nights": [0, 0, 0], "camp": [0, 0], "night1": [0, 0], "fight_seconds": 0.0, "heroine_bond": 0}
+			"keep_nights": [0, 0, 0], "camp": [0, 0], "night1": [0, 0], "fight_seconds": 0.0, "heroine_bond": 0,
+			"gear_worn": {}, "carriers": [0, 0], "tally": {}}
 	var heroine: StringName = opts.get("heroine", &"")
 	var bond_id: StringName = heroine if heroine != &"" else run.advisor
 	var max_fights: int = int(opts.get("max_fights", 200))
@@ -55,6 +61,7 @@ static func play(content: ContentSet, run_seed: int, opts: Dictionary = {}) -> D
 			_day(run, st)
 		else:
 			_good_day(run, st, style, opts)
+		_place_pending(run, st)
 		var ns: NightState = run.start_night()
 		if heroine != &"" and run.night == 1:
 			_force(run, heroine)
@@ -63,15 +70,26 @@ static func play(content: ContentSet, run_seed: int, opts: Dictionary = {}) -> D
 				prep(ns, st)
 			else:
 				good_prep(ns, st)
+			_place_pending(run, st)
+			if style != Style.SIMPLE:
+				place_gear(ns, st)
 			var kind: String = "boss" if ns.is_boss_fight() else ("elite" if ns.is_elite_fight() else "normal")
 			var on_board: bool = false
 			for h: Variant in run.board:
 				if (run.board[h] as OwnedUnit).data.id == bond_id:
 					on_board = true
+			var carrier: bool = CastleGear.carrier_fight(ns)
 			var setup: FightSetup = ns.start_fight()
 			setup.record_events = false
-			var r: FightResult = CombatSim.new(setup).run()
+			var sim := CombatSim.new(setup)
+			var r: FightResult = sim.run()
 			var night: int = run.night
+			if style != Style.SIMPLE:
+				_note_fight(sim, st)
+			if carrier and night <= 4:
+				st["carriers"][1] += 1
+				if r.won():
+					st["carriers"][0] += 1
 			ns.finish_fight(r)
 			fights += 1
 			st["fight_seconds"] = float(st["fight_seconds"]) + float(r.ticks) / float(content.config.ticks_per_second)
@@ -89,6 +107,80 @@ static func play(content: ContentSet, run_seed: int, opts: Dictionary = {}) -> D
 	st.merge({"won": run.won(), "night": run.night, "castle": run.castle_health, "fights_won": run.fights_won,
 			"fights": fights, "over": run.is_over(), "bought": run.bought.duplicate()})
 	return st
+
+
+# ---------------------------------------------------------------- gear
+
+## How much a unit wants a piece: the Suits column first, then the unit's worth and what she did in
+## her last fight (the tally: damage dealt and taken).
+static func gear_score(o: OwnedUnit, g: GearData, st: Dictionary = {}) -> int:
+	var s: int = value(o) * 10
+	if g.suits_role(o.data.role):
+		s += 1000
+	var t: Dictionary = st.get("tally", {})
+	s += int(t.get(o.data.id, 0)) / 50
+	return s
+
+
+## "Who gets it?": the waiting piece goes to the board unit it suits best (or the chest, or melts).
+static func _place_pending(run: RunState, st: Dictionary = {}) -> void:
+	if run.gear_pending.is_empty():
+		return
+	var g: GearData = CastleGear.data(run.gear_pending["id"])
+	var best: OwnedUnit = null
+	for h: Variant in run.board:
+		var o: OwnedUnit = run.board[h]
+		if o.gear == &"" and (best == null or gear_score(o, g, st) > gear_score(best, g, st)):
+			best = o
+	if best != null:
+		CastleGear.give_pending(run, best)
+	elif not CastleGear.pending_to_chest(run):
+		CastleGear.melt_pending(run)
+
+
+## Before each fight: every piece you own goes to the board unit it suits best (greedy, the pieces in
+## a fixed order), the rest wait in the chest. Counts each worn piece in st["gear_worn"].
+static func place_gear(ns: NightState, st: Dictionary = {}) -> void:
+	var run: RunState = ns.run
+	var pieces: Array[Dictionary] = []
+	for p: Dictionary in run.gear_chest:
+		pieces.append(p)
+	for o: OwnedUnit in run.all_units():
+		if o.gear != &"":
+			pieces.append(CastleGear.strip(o))
+	if pieces.is_empty():
+		return
+	run.gear_chest.clear()
+	var hexes: Array = run.board.keys()
+	hexes.sort()
+	var free: Array[OwnedUnit] = []
+	for h: Variant in hexes:
+		free.append(run.board[h])
+	var spare: Array[Dictionary] = []
+	for p: Dictionary in pieces:
+		var g: GearData = CastleGear.data(p["id"])
+		var best: int = -1
+		for i: int in free.size():
+			if best < 0 or gear_score(free[i], g, st) > gear_score(free[best], g, st):
+				best = i
+		if best < 0:
+			spare.append(p)
+			continue
+		CastleGear.put_on(free[best], p)
+		free.remove_at(best)
+		var worn: Dictionary = st.get("gear_worn", {})
+		worn[g.id] = int(worn.get(g.id, 0)) + 1
+		st["gear_worn"] = worn
+	for p: Dictionary in spare:
+		CastleGear.stash(run, p)
+
+
+static func _note_fight(sim: CombatSim, st: Dictionary) -> void:
+	var t: Dictionary = {}
+	for u: CombatUnit in sim.units:
+		if u.side == CombatUnit.Team.PLAYER:
+			t[u.data.id] = maxi(int(t.get(u.data.id, 0)), u.damage_dealt + u.damage_taken)
+	st["tally"] = t
 
 
 static func _force(run: RunState, id: StringName) -> void:
@@ -214,6 +306,7 @@ static func _good_day(run: RunState, st: Dictionary, style: Style, opts: Diction
 			if made < want and _try(run, st, id, keep_next):
 				made += 1
 	_try(run, st, &"guard")
+	_try(run, st, &"buy_back", keep_next)
 	_try(run, st, &"champion", keep_next)
 	_try(run, st, &"blessing", keep_next + 4)
 	_try(run, st, &"banner", keep_next + 6)

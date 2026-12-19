@@ -64,13 +64,19 @@ var dodge_pm: int = 0
 var crit_pm: int = 0
 var early_attack_pm: int = 1000
 var early_until: int = 0
-## Castle gear: which piece (for the board and the sheet; not in the hash), the start taunt, the one heal
-## (0 once used) and the one stun on the first attack (0 once used).
+## Gear: which piece (for the board, the sheet and the tally), its effect (GearData.Effect) and numbers,
+## the start taunt, the one stun on the first hit (0 once used), the hit count for the maul, the tick
+## until which enemies can't pick her (the cloak), and how often the piece worked (the tally).
 var gear: StringName = &""
+var gear_effect: int = 0
+var gear_value: int = 0
+var gear_ticks: int = 0
 var taunt_count: int = 0
 var taunt_ticks: int = 0
-var heal_once_pm: int = 0
 var snare_ticks: int = 0
+var gear_hits: int = 0
+var hidden_until: int = 0
+var gear_fired: int = 0
 
 # Timed buffs and debuffs: parallel arrays
 var mod_stat: PackedInt32Array = PackedInt32Array()

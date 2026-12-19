@@ -1,12 +1,13 @@
-## A piece of castle gear as a small round token: an iron rim, a brass ring, the piece's color and its
-## picture in cream (a flask, a shield, a bow, a boot ...). Stand-in art drawn in code, like Heraldry.
-## The same paint() draws the token in the gear tray, on the gear pick, the unit sheet and over units.
+## A piece of gear as a small round token: an iron rim, a brass ring, the piece's color and its picture
+## in cream (an axe, a horn, a chain, a maul, a staff, a stone, a grapple, a cloak). Stand-in art drawn in
+## code, like Heraldry. The same paint() draws the token in the chest, "Who gets it?", the unit sheet and
+## over units.
 @tool
 class_name GearBadge
 extends Control
 
 ## Pictures drawn here; any other charge comes from Heraldry.
-const OWN: Array[StringName] = [&"flask", &"potion", &"tower_shield", &"boot", &"rope"]
+const OWN: Array[StringName] = [&"axe", &"horn", &"chain", &"maul", &"staff", &"stone", &"grapple", &"cloak"]
 
 var gear: GearData:
 	set(v):
@@ -72,40 +73,85 @@ static func paint(ci: CanvasItem, g: GearData, c: Vector2, r: float, is_dim: boo
 ## Draws a gear picture about 2 * s across.
 static func picture(ci: CanvasItem, charge: StringName, c: Vector2, s: float, col: Color) -> void:
 	var dark := Color(0, 0, 0, 0.45)
+	var wood := Color("7a4a22")
 	var w: float = maxf(1.0, s * 0.1)
 	match charge:
-		&"flask", &"potion":
-			var body := Period.circle_poly(c + Vector2(0, s * 0.3), s * 0.62, 24)
-			ci.draw_colored_polygon(Period.grow(body, w), dark)
-			ci.draw_colored_polygon(body, col)
-			ci.draw_rect(Rect2(c.x - s * 0.2, c.y - s * 0.62, s * 0.4, s * 0.45), col)
-			ci.draw_rect(Rect2(c.x - s * 0.28, c.y - s * 0.95, s * 0.56, s * 0.34), Color("7a4a22"))
-			if charge == &"potion":
-				var k := Color("b83a4a")
-				ci.draw_rect(Rect2(c.x - s * 0.1, c.y + s * 0.0, s * 0.2, s * 0.6), k)
-				ci.draw_rect(Rect2(c.x - s * 0.3, c.y + s * 0.2, s * 0.6, s * 0.2), k)
-			else:
-				ci.draw_rect(Rect2(c.x - s * 0.5, c.y + s * 0.3, s * 1.0, s * 0.5), Color("3a2410", 0.55))
-				Heraldry.draw(ci, &"flame", c + Vector2(0, s * 0.35), s * 0.32, Color("f0a030"))
-		&"tower_shield":
-			var sp := Period.shield_poly(Rect2(c - Vector2(s * 0.7, s * 0.95), Vector2(s * 1.4, s * 1.9)))
-			ci.draw_colored_polygon(Period.grow(sp, w), dark)
-			ci.draw_colored_polygon(sp, col)
-			ci.draw_line(c + Vector2(0, -s * 0.8), c + Vector2(0, s * 0.85), Period.RED, s * 0.22)
-			ci.draw_line(c + Vector2(-s * 0.6, -s * 0.2), c + Vector2(s * 0.6, -s * 0.2), Period.RED, s * 0.22)
-		&"boot":
-			var p := PackedVector2Array([c + Vector2(-s * 0.45, -s * 0.95), c + Vector2(s * 0.2, -s * 0.95),
-				c + Vector2(s * 0.2, s * 0.25), c + Vector2(s * 0.95, s * 0.45), c + Vector2(s * 0.95, s * 0.9),
-				c + Vector2(-s * 0.55, s * 0.9)])
-			ci.draw_colored_polygon(Period.grow(p, w), dark)
-			ci.draw_colored_polygon(p, col)
-			ci.draw_rect(Rect2(c.x - s * 0.5, c.y - s * 0.95, s * 0.75, s * 0.25), Color("7a4a22"))
+		&"axe":
+			# a short haft, a curved blade on the right and a hook on the left
+			ci.draw_line(c + Vector2(-s * 0.35, s * 0.95), c + Vector2(s * 0.2, -s * 0.85), dark, s * 0.32, true)
+			ci.draw_line(c + Vector2(-s * 0.35, s * 0.95), c + Vector2(s * 0.2, -s * 0.85), wood, s * 0.2, true)
+			var blade := PackedVector2Array([c + Vector2(s * 0.1, -s * 0.75), c + Vector2(s * 0.95, -s * 0.85),
+				c + Vector2(s * 0.85, -s * 0.1), c + Vector2(s * 0.05, -s * 0.3)])
+			ci.draw_colored_polygon(Period.grow(blade, w), dark)
+			ci.draw_colored_polygon(blade, col)
+			ci.draw_arc(c + Vector2(-s * 0.3, -s * 0.55), s * 0.32, PI * 0.1, PI * 1.1, 12, col, s * 0.16, true)
+		&"horn":
+			# a curved horn that widens to its mouth, drawn as thick steps, and its cord
+			var prev: Vector2 = c + Vector2(-s * 0.9, s * 0.1)
+			for i: int in range(1, 9):
+				var t: float = i / 8.0
+				var p: Vector2 = c + Vector2(lerpf(-s * 0.9, s * 0.7, t), s * 0.1 - sin(t * PI * 0.85) * s * 0.6)
+				var wd: float = lerpf(s * 0.12, s * 0.5, t)
+				ci.draw_line(prev, p, dark, wd + w * 2.0, true)
+				prev = p
+			prev = c + Vector2(-s * 0.9, s * 0.1)
+			for i: int in range(1, 9):
+				var t: float = i / 8.0
+				var p: Vector2 = c + Vector2(lerpf(-s * 0.9, s * 0.7, t), s * 0.1 - sin(t * PI * 0.85) * s * 0.6)
+				ci.draw_line(prev, p, col, lerpf(s * 0.12, s * 0.5, t), true)
+				prev = p
+			ci.draw_arc(c + Vector2(-s * 0.1, s * 0.15), s * 0.7, PI * 0.15, PI * 0.85, 12, wood, s * 0.1, true)
+		&"chain":
 			for i: int in 3:
-				ci.draw_line(c + Vector2(-s * 1.0, -s * 0.3 + i * s * 0.35), c + Vector2(-s * 0.65, -s * 0.3 + i * s * 0.35), Color(col, 0.7), s * 0.12)
-		&"rope":
-			for k: float in [0.85, 0.55, 0.28]:
-				ci.draw_arc(c, s * k, 0.0, TAU, 28, dark, s * 0.28, true)
-				ci.draw_arc(c, s * k, 0.0, TAU, 28, col, s * 0.18, true)
-			ci.draw_line(c + Vector2(s * 0.85, 0), c + Vector2(s * 1.0, s * 0.95), col, s * 0.18, true)
+				var lc: Vector2 = c + Vector2(-s * 0.6 + i * s * 0.6, -s * 0.35 + i * s * 0.35)
+				ci.draw_arc(lc, s * 0.34, 0.0, TAU, 18, dark, s * 0.28, true)
+				ci.draw_arc(lc, s * 0.34, 0.0, TAU, 18, col, s * 0.16, true)
+		&"maul":
+			ci.draw_line(c + Vector2(-s * 0.1, s * 0.95), c + Vector2(-s * 0.1, -s * 0.3), dark, s * 0.3, true)
+			ci.draw_line(c + Vector2(-s * 0.1, s * 0.95), c + Vector2(-s * 0.1, -s * 0.3), wood, s * 0.18, true)
+			var head := Rect2(c + Vector2(-s * 0.85, -s * 0.95), Vector2(s * 1.5, s * 0.7))
+			ci.draw_rect(head.grow(w), dark)
+			ci.draw_rect(head, wood.lightened(0.2))
+			ci.draw_rect(Rect2(head.position + Vector2(s * 0.15, 0), Vector2(s * 0.16, head.size.y)), col)
+			ci.draw_rect(Rect2(head.end - Vector2(s * 0.31, head.size.y), Vector2(s * 0.16, head.size.y)), col)
+		&"staff":
+			var pts := PackedVector2Array([c + Vector2(-s * 0.5, s * 0.95), c + Vector2(-s * 0.15, s * 0.3),
+				c + Vector2(-s * 0.3, -s * 0.2), c + Vector2(s * 0.1, -s * 0.7)])
+			ci.draw_polyline(pts, dark, s * 0.3, true)
+			ci.draw_polyline(pts, wood, s * 0.18, true)
+			ci.draw_circle(c + Vector2(s * 0.2, -s * 0.8), s * 0.28, dark)
+			ci.draw_circle(c + Vector2(s * 0.2, -s * 0.8), s * 0.2, col)
+			for k: int in 3:
+				var y: float = s * (0.55 - k * 0.38)
+				ci.draw_line(c + Vector2(-s * 0.05, y), c + Vector2(s * 0.3, y - s * 0.12), col, s * 0.09, true)
+		&"stone":
+			ci.draw_line(c + Vector2(-s * 0.55, -s * 0.95), c + Vector2(0, -s * 0.35), wood, s * 0.08, true)
+			ci.draw_line(c + Vector2(s * 0.55, -s * 0.95), c + Vector2(0, -s * 0.35), wood, s * 0.08, true)
+			var st := Period.circle_poly(c + Vector2(0, s * 0.25), s * 0.62, 22)
+			ci.draw_colored_polygon(Period.grow(st, w), dark)
+			ci.draw_colored_polygon(st, col)
+			ci.draw_circle(c + Vector2(-s * 0.18, s * 0.05), s * 0.2, Color(1, 1, 1, 0.35))
+		&"grapple":
+			ci.draw_arc(c + Vector2(s * 0.3, s * 0.35), s * 0.55, PI * 0.5, PI * 1.6, 14, wood, s * 0.12, true)
+			ci.draw_line(c + Vector2(0, -s * 0.95), c + Vector2(0, s * 0.2), dark, s * 0.28, true)
+			ci.draw_line(c + Vector2(0, -s * 0.95), c + Vector2(0, s * 0.2), col, s * 0.16, true)
+			for side: float in [-1.0, 1.0]:
+				ci.draw_arc(c + Vector2(side * s * 0.4, s * 0.2), s * 0.4, PI * (0.0 if side > 0 else 0.5) + PI * 0.0, PI * (0.5 if side > 0 else 1.0), 10, col, s * 0.16, true)
+			ci.draw_circle(c + Vector2(0, -s * 0.95), s * 0.16, col)
+		&"cloak":
+			# a hooded cloak: a pointed hood, wide shoulders and a hem that flares out
+			var pts := PackedVector2Array([c + Vector2(0, -s * 0.98), c + Vector2(s * 0.38, -s * 0.55),
+				c + Vector2(s * 0.5, -s * 0.2), c + Vector2(s * 0.95, s * 0.92), c + Vector2(s * 0.3, s * 0.78),
+				c + Vector2(0, s * 0.92), c + Vector2(-s * 0.3, s * 0.78), c + Vector2(-s * 0.95, s * 0.92),
+				c + Vector2(-s * 0.5, -s * 0.2), c + Vector2(-s * 0.38, -s * 0.55)])
+			ci.draw_colored_polygon(Period.grow(pts, w), dark)
+			ci.draw_colored_polygon(pts, col)
+			var face := PackedVector2Array()
+			for k: int in 16:
+				var a: float = TAU * k / 16.0
+				face.append(c + Vector2(cos(a) * s * 0.2, -s * 0.4 + sin(a) * s * 0.24))
+			ci.draw_colored_polygon(face, Color(0.08, 0.06, 0.05))
+			ci.draw_line(c + Vector2(0, -s * 0.12), c + Vector2(0, s * 0.85), Color(0, 0, 0, 0.3), s * 0.08, true)
+			ci.draw_circle(c + Vector2(0, -s * 0.1), s * 0.1, Period.GOLD)
 		_:
 			Heraldry.draw(ci, charge, c, s, col)

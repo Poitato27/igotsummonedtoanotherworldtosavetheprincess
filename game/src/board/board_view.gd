@@ -45,9 +45,11 @@ signal drag_started(unit: Variant, sell_price: int)
 signal drag_ended
 ## Three copies merged and this unit (OwnedUnit) went up to `star` (for a toast or a sound).
 signal star_up(unit: Variant, star: int)
-## Gear pick (gear_pick on): a click, or the cursor's accept, chose one of your units (zone, index), or a
+## Gear (gear_pick on): a click, or the cursor's accept, chose one of your units (zone, index), or a
 ## spot with none (-1, -1).
 signal unit_picked(zone: int, index: int)
+## The pad's cursor went right past the board's right edge on one of your units (on to the unit sheet).
+signal cursor_off_right
 ## A unit cast her spell for the first time in this fight (fight barks, FightBarks).
 signal first_cast(unit: BoardUnit)
 
@@ -55,9 +57,17 @@ enum Mode { EMPTY, PREP, FIGHT }
 
 ## Turn off to stop the board reading ui_* actions (when a menu over it has focus).
 var input_enabled: bool = true
-## Castle gear: while on, a click or the cursor's accept picks a unit for a piece instead of picking the
-## unit up (the night screen turns it on when a gear token is chosen).
+## Gear: while on, a click or the cursor's accept picks a unit for a piece instead of picking the
+## unit up (the night screen turns it on while a piece is held, and for "Who gets it?").
 var gear_pick: bool = false
+## Gear: your units (OwnedUnit) that get a soft gold ring under their feet (good wearers for a piece).
+var gear_rings: Array = []:
+	set(v):
+		gear_rings = v
+		if cursor != null:
+			cursor.queue_redraw()
+## Gear: the chest is full, so a sold unit's piece melts (the sell area says so).
+var chest_full: bool = false
 var mode: Mode = Mode.EMPTY
 var speed: float = 1.0
 ## Height of the top HUD bar (at 1600x900; scaled with the view). The board fits below it so the
@@ -507,6 +517,7 @@ func _gui_input(event: InputEvent) -> void:
 				cursor.queue_redraw()
 				sell_zone.visible = true
 				(sell_zone as _SellZone).price = sell_price(_drag.source)
+				(sell_zone as _SellZone).note = sell_gear_note(_drag.source, chest_full)
 				(sell_zone as _SellZone).armed = false
 				sell_zone.queue_redraw()
 				drag_started.emit(_drag.source, sell_price(_drag.source))
@@ -561,6 +572,16 @@ func mine_at_global(gp: Vector2) -> Array[int]:
 	if key == "":
 		return []
 	return [_key_zone(key), _key_index(key)]
+
+
+## The sell area's second line for a unit that wears gear: "Her gear goes to the chest.", or "" for none.
+static func sell_gear_note(unit: Variant, full: bool) -> String:
+	var o: Object = unit as Object
+	if o == null or not (o.get("gear") is StringName) or o.get("gear") == &"":
+		return ""
+	if full:
+		return "Her gear melts down for %d gold." % CastleGear.MELT_GOLD
+	return "Her gear goes to the chest."
 
 
 ## What selling a unit gives back (OwnedUnit.paid), or 0.
@@ -700,6 +721,9 @@ func _move_cursor(dir: Vector2i) -> void:
 			_cursor_index = _nearest_hex_in_row(Hex.BACK_ROW, BoardGeometry.bench_center(_cursor_index).x)
 		return
 	var c: Vector2i = Hex.cell(_cursor_index)
+	if dir.x > 0 and c.x == Hex.COLS - 1 and Hex.is_player_side(_cursor_index) and _prep_units.has(_cursor_key()):
+		cursor_off_right.emit()
+		return
 	if dir.x != 0:
 		c.x = clampi(c.x + dir.x, 0, Hex.COLS - 1)
 		_cursor_index = Hex.index(c)
@@ -711,6 +735,16 @@ func _move_cursor(dir: Vector2i) -> void:
 		# The enemy half too, to point at the next wave's previews (look only: nothing drops there).
 		var row: int = clampi(c.y + dir.y, 0, Hex.BACK_ROW)
 		_cursor_index = _nearest_hex_in_row(row, BoardGeometry.hex_center(_cursor_index).x)
+
+
+## The pad's L1 / R1 stops: puts the hex cursor on the bench (its first slot) or the board (your front
+## row's middle) and lets the board read the stick.
+func cursor_to(zone: int) -> void:
+	input_enabled = true
+	_cursor_on = true
+	_cursor_zone = zone
+	_cursor_index = 0 if zone == ZONE_BENCH else Hex.index(Vector2i(3, Hex.PLAYER_FIRST_ROW))
+	_cursor_changed()
 
 
 func _nearest_hex_in_row(row: int, x: float) -> int:
@@ -801,6 +835,10 @@ class _CursorDraw extends Node2D:
 			var slot: int = BoardGeometry.bench_at(sp)
 			if slot >= 0:
 				_slot(BoardGeometry.bench_center(slot), Color(1, 0.92, 0.6, 0.9))
+		for key: String in view._prep_units:
+			var bu: BoardUnit = view._prep_units[key]
+			if bu != null and not bu.ghost and view.gear_rings.has(bu.source):
+				_ring(bu.position, bu.on_bench)
 		if not view._cursor_on:
 			return
 		var col := Color(1.0, 0.86, 0.35) if view._held_key == "" else Color(0.55, 0.9, 1.0)
@@ -819,6 +857,17 @@ class _CursorDraw extends Node2D:
 			pts.append(c + Vector2(cos(a) * w * 0.56, sin(a) * w * 0.56 * 0.78))
 		draw_polyline(pts, Color(0, 0, 0, 0.5), 7.0, true)
 		draw_polyline(pts, col, 3.5, true)
+
+	## A soft gold ring under a unit's feet ("Who gets it?": she suits the piece).
+	func _ring(c: Vector2, benched: bool) -> void:
+		var rx: float = 46.0 * (BoardGeometry.bench_squeeze() if benched else 1.0)
+		var pts := PackedVector2Array()
+		for k: int in 33:
+			var a: float = TAU * k / 32.0
+			pts.append(c + Vector2(cos(a) * rx, sin(a) * rx * 0.36))
+		draw_colored_polygon(pts, Color(1.0, 0.82, 0.3, 0.22))
+		draw_polyline(pts, Color(0, 0, 0, 0.4), 6.0, true)
+		draw_polyline(pts, Color(1.0, 0.84, 0.36, 0.95), 3.0, true)
 
 	func _slot(c: Vector2, col: Color) -> void:
 		var hw: float = 52.0 * BoardGeometry.bench_squeeze()
@@ -1019,6 +1068,10 @@ func _consume_events() -> void:
 					bu.stun_left = _dur(float(b) / TICKS_PER_SECOND)
 			CombatSim.Ev.DEATH:
 				_anim_death(a)
+			CombatSim.Ev.GEAR:
+				var gu: BoardUnit = _fu(a)
+				if gu != null:
+					gu.gear_pulse = 1.0
 
 
 func _fu(id: int) -> BoardUnit:
@@ -1475,6 +1528,8 @@ func _is_last_death() -> bool:
 class _SellZone extends Control:
 	var view: BoardView
 	var price: int = 0
+	## A second line: what happens to her gear ("" for a unit without gear).
+	var note: String = ""
 	## The unit is over the area (letting go sells).
 	var armed: bool = false
 
@@ -1505,12 +1560,19 @@ class _SellZone extends Control:
 		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var coin_r: float = fs * 0.62
 		var total: float = coin_r * 2.0 + 12.0 + tw
-		var c := Vector2(size.x * 0.5 - total * 0.5 + coin_r, size.y * 0.5)
+		var mid_y: float = size.y * 0.5 - (fs * 0.4 if note != "" else 0.0)
+		var c := Vector2(size.x * 0.5 - total * 0.5 + coin_r, mid_y)
 		draw_circle(c + Vector2(0, 2), coin_r + 2.0, Color(0, 0, 0, 0.4))
 		draw_circle(c, coin_r + 1.5, Color(0.45, 0.3, 0.05))
 		draw_circle(c, coin_r, Color(0.95, 0.74, 0.22))
 		draw_circle(c, coin_r * 0.68, Color(1.0, 0.85, 0.4))
 		draw_arc(c, coin_r * 0.68, 0.0, TAU, 24, Color(0.6, 0.42, 0.08), 1.5, true)
-		var p := Vector2(c.x + coin_r + 12.0, size.y * 0.5 + fs * 0.34)
+		var p := Vector2(c.x + coin_r + 12.0, mid_y + fs * 0.34)
 		draw_string_outline(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0.05, 0.03, 0.02))
 		draw_string(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.92, 0.7) if armed else Color(0.98, 0.9, 0.75))
+		if note != "":
+			var nfs: int = maxi(18, int(fs * 0.62))
+			var nw: float = font.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs).x
+			var np := Vector2(size.x * 0.5 - nw * 0.5, mid_y + fs * 0.34 + nfs + 6.0)
+			draw_string_outline(font, np, note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs, 5, Color(0.05, 0.03, 0.02))
+			draw_string(font, np, note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs, Color(0.98, 0.9, 0.75))

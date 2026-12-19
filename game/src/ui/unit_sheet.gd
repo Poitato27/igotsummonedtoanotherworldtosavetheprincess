@@ -5,6 +5,9 @@ extends PeriodPanel
 
 enum TallyMode { DEALT, TAKEN, HEALED }
 
+## The Gear row's "Move it" was pressed on your unit (OwnedUnit) in prep.
+signal gear_move(unit: OwnedUnit)
+
 var config: FightConfig
 var tally_mode: TallyMode = TallyMode.DEALT
 
@@ -111,6 +114,9 @@ func _next_fight(ns: NightState) -> void:
 	_body.add_child(_rich("[b]%s:[/b] %s." % [foe, count]))
 	if et != null and et.rule_text != "":
 		_body.add_child(_rich(et.rule_text, Period.INK2))
+	var g: GearData = CastleGear.elite_piece(ns.run, ns.run.night) if CastleGear.carrier_fight(ns) else null
+	if g != null:
+		_body.add_child(_rich("The elite carries %s. Win this fight to take it." % CastleGear.a_name(g), Period.GOLD_DARK))
 	_body.add_child(_rich("If you lose, your castle takes up to [b]%d damage[/b]." % ns.at_stake()))
 
 
@@ -126,8 +132,10 @@ func _rich(text: String, col: Color = Period.INK) -> RichTextLabel:
 	return t
 
 
-## unit: OwnedUnit, CombatUnit or UnitData. board_traits: NightState.active_traits() (may be empty).
-func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
+## unit: OwnedUnit, CombatUnit, UnitPlacement (a ghost in prep) or UnitData. board_traits:
+## NightState.active_traits() (may be empty). held: a piece of gear you hold over this unit (the sheet shows
+## the change first), or null.
+func show_unit(unit: Variant, board_traits: Array[Dictionary] = [], held: GearData = null) -> void:
 	var d: UnitData = null
 	var star: int = 1
 	var hp_now: int = -1
@@ -189,10 +197,16 @@ func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
 		discs.add_child(StatDisc.new(str(st["attack"]), "Attack"))
 		discs.add_child(StatDisc.new(str(st["range"]), "Range"))
 		_body.add_child(discs)
-	# castle gear (one piece per unit)
+	# gear (one piece per unit): the change first while you hold a piece over her, then the Gear row
+	if held != null and unit is OwnedUnit:
+		_body.add_child(held_row(held, unit as OwnedUnit))
 	var g: GearData = gear_of(unit)
 	if g != null:
-		_body.add_child(gear_row(g))
+		var grow: Control = gear_row(g, unit)
+		_body.add_child(grow)
+		var mv: Button = grow.get_node_or_null("Move") as Button
+		if mv != null:
+			mv.pressed.connect(func() -> void: gear_move.emit(unit as OwnedUnit))
 	# ability
 	if d.ability != null:
 		_body.add_child(HSeparator.new())
@@ -219,7 +233,7 @@ func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
 			_body.add_child(_trait_bar(t, count, count))
 
 
-## The piece of castle gear an OwnedUnit or CombatUnit wears, or null.
+## The piece of gear an OwnedUnit, CombatUnit or UnitPlacement wears, or null.
 static func gear_of(unit: Variant) -> GearData:
 	var o: Object = unit as Object
 	if o == null or unit is UnitData:
@@ -228,14 +242,30 @@ static func gear_of(unit: Variant) -> GearData:
 	return GearSet.find(StringName(id)) if id is StringName else null
 
 
-## The gear line: the token, the piece's name and its one-line rule.
-static func gear_row(g: GearData) -> Control:
+## The rule as said of a man (the elites): "His first hit ...".
+static func rule_for_him(text: String) -> String:
+	var t: String = text
+	for pair: Array in [["Her ", "His "], [" her first", " his first"], ["She ", "He "], [" she ", " he "],
+			[" her mana", " his mana"], ["attack her", "attack him"], ["pick her", "pick him"],
+			["next to her", "next to him"], ["nearest her", "nearest him"], [" her ", " his "]]:
+		t = t.replace(pair[0], pair[1])
+	return t
+
+
+## The Gear row: the badge, the piece's name and rule, and where it came from. On your unit in prep a
+## "Move it" button picks the piece up; on a ghost elite: "Win this fight to take it."
+static func gear_row(g: GearData, unit: Variant = null) -> Control:
+	var box := VBoxContainer.new()
+	box.name = "GearRow"
+	box.add_theme_constant_override("separation", 2)
+	box.add_child(HSeparator.new())
 	var row := HBoxContainer.new()
-	row.name = "GearRow"
 	row.add_theme_constant_override("separation", 8)
-	var b := GearBadge.make(g, 17.0)
+	var b := GearBadge.make(g, 18.0)
+	b.lit = unit is UnitPlacement
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(b)
+	var enemy: bool = unit is UnitPlacement or (unit is CombatUnit and (unit as CombatUnit).side == CombatUnit.Team.ENEMY)
 	var t := RichTextLabel.new()
 	t.bbcode_enabled = true
 	t.fit_content = true
@@ -245,9 +275,54 @@ static func gear_row(g: GearData) -> Control:
 	t.add_theme_font_size_override("bold_font_size", Period.SMALL)
 	t.add_theme_font_override("bold_font", Period.XBOLD_FONT)
 	t.add_theme_color_override("default_color", Period.INK)
-	t.text = "[b]%s[/b]\n%s" % [g.display_name, g.text]
+	t.text = "[b]Gear: %s[/b]\n%s" % [g.display_name, rule_for_him(g.text) if enemy else g.text]
 	row.add_child(t)
-	return row
+	box.add_child(row)
+	var foot: String = ""
+	var col: Color = Period.INK2
+	if unit is UnitPlacement:
+		foot = "Win this fight to take it."
+		col = Period.GOLD_DARK
+	elif unit is OwnedUnit:
+		foot = CastleGear.origin_line(g, (unit as OwnedUnit).gear_night)
+	if foot != "":
+		var l := Period.label(foot, Period.CAPTION, col, Period.ITALIC_FONT if col == Period.INK2 else Period.XBOLD_FONT)
+		l.name = "Origin"
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(l)
+	if unit is OwnedUnit and _prep_now():
+		var mv := IronButton.new()
+		mv.name = "Move"
+		mv.text = "Move it"
+		mv.font_size = Period.CAPTION
+		mv.custom_minimum_size = Vector2(110, 34)
+		mv.size_flags_horizontal = Control.SIZE_SHRINK_END
+		box.add_child(mv)
+	return box
+
+
+## While you hold a piece over one of your units: what changes ("First hit: no stun → a 1.5 s stun"),
+## or "Swaps with the Brute's chain." when she wears one.
+static func held_row(held: GearData, o: OwnedUnit) -> Control:
+	var text: String = "With the %s: %s" % [held.display_name, held.change_text]
+	var worn: GearData = GearSet.find(o.gear)
+	if worn != null and worn.id != held.id:
+		text += "\nSwaps with the %s." % worn.display_name
+	elif worn != null:
+		text = "She wears the %s." % held.display_name
+	var l := Period.label(text, Period.SMALL, Period.GOLD_DARK, Period.XBOLD_FONT)
+	l.name = "HeldRow"
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return l
+
+
+## True in prep (Game.night set, no fight running): the "Move it" button only shows then.
+static func _prep_now() -> bool:
+	var ml: MainLoop = Engine.get_main_loop()
+	var game: Node = (ml as SceneTree).root.get_node_or_null("Game") if ml is SceneTree else null
+	var ns: NightState = game.get("night") as NightState if game != null else null
+	return ns != null and ns.can_change_gear()
 
 
 ## A unit in the shop: her sheet, how many copies you have toward a star, and what her traits would
@@ -507,6 +582,7 @@ class _TallyRow extends HBoxContainer:
 	var stars := Period.label("", Period.CAPTION, Color("8a6a2a"), Period.BOLD_FONT)
 	var hint := Period.label("", Period.CAPTION, Period.INK2)
 	var num := Period.label("", Period.SMALL, Period.INK, Period.XBOLD_FONT)
+	var gear_l := Period.label("", Period.CAPTION, Period.GOLD_DARK, Period.BOLD_FONT)
 	var bar := _Pips.new()
 	var value: int = 0
 	var share: float = 0.0
@@ -530,6 +606,10 @@ class _TallyRow extends HBoxContainer:
 		bar.solid = true
 		bar.custom_minimum_size = Vector2(0, 10)
 		v.add_child(bar)
+		gear_l.name = "GearLine"
+		gear_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		gear_l.visible = false
+		v.add_child(gear_l)
 		add_child(v)
 
 	func set_row(u: CombatUnit, p_value: int, total: int, place: String, compact: bool) -> void:
@@ -547,6 +627,9 @@ class _TallyRow extends HBoxContainer:
 		bar.color = Color("3a6ab8") if u.alive else Color("8a7a66")
 		bar.fraction = share
 		bar.queue_redraw()
+		var g: GearData = GearSet.find(u.gear)
+		gear_l.text = g.tally_line(u.gear_fired) if g != null else ""
+		gear_l.visible = gear_l.text != ""
 
 	## Units with only stand-in fight frames: the face from the stand-in idle frame, not a letter.
 	func _stand_in_face(id: StringName) -> void:

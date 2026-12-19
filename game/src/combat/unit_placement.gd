@@ -16,15 +16,12 @@ var rule_x: int = 1
 var armor_flat: int = 0
 ## Shield at fight start, per mille of max health, lasts the whole fight (the Chapel's Holy water).
 var shield_pm: int = 0
-## Castle gear (GearData.apply). All 0 / empty = no gear, and the fight plays exactly as before.
+## Gear (GearData.apply): the piece's id, its effect (GearData.Effect) and its two numbers. No gear
+## (gear_effect 0) = the fight plays exactly as before.
 var gear: StringName = &""
-var range_bonus: int = 0
-var burn_hit_pm: int = 0
-var burn_hit_ticks: int = 0
-var taunt_count: int = 0
-var taunt_ticks: int = 0
-var heal_once_pm: int = 0
-var snare_ticks: int = 0
+var gear_effect: int = 0
+var gear_value: int = 0
+var gear_ticks: int = 0
 
 
 func _init(p_data: UnitData = null, p_star: int = 1, p_hex: int = Hex.INVALID) -> void:
@@ -42,3 +39,11 @@ func add_bonus(stat: Stat.Kind, pm: int) -> void:
 	if bonus_pm.size() <= stat:
 		bonus_pm.resize(Stat.Kind.size())
 	bonus_pm[stat] += pm
+
+
+## Copies the gear onto another placement (the ghost elite's piece onto the real fight's elite).
+func copy_gear_to(p: UnitPlacement) -> void:
+	p.gear = gear
+	p.gear_effect = gear_effect
+	p.gear_value = gear_value
+	p.gear_ticks = gear_ticks

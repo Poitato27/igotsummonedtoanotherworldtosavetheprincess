@@ -44,12 +44,15 @@ func _draw() -> void:
 		draw_circle(bc, 8.0 * d, Color(0.78, 0.14, 0.1))
 		draw_rect(Rect2(bc.x - 1.4 * d, bc.y - 5.5 * d, 2.8 * d, 7.0 * d), Color(1, 0.95, 0.85))
 		draw_circle(bc + Vector2(0, 4.2 * d), 1.5 * d, Color(1, 0.95, 0.85))
-	# Castle gear: a small token right of the bar (on the bench, right of the stars).
-	if not unit.ghost and not unit.enemy:
-		var g: GearData = _gear()
-		if g != null:
-			var gc := Vector2(w * 0.5 + 14.0 * d, y + h * 0.5) if not benched else Vector2(w * 0.5 - 2.0 * d, y - 9.0 * d)
-			GearBadge.paint(self, g, gc, 13.0 * d)
+	# Gear: the piece's badge right of the bar (on the bench, right of the stars). A ghost elite's piece
+	# has a gold ring: win the fight to take it. It pulses when the piece works in a fight.
+	var g: GearData = _gear()
+	if g != null:
+		var gc := Vector2(w * 0.5 + 14.0 * d, y + h * 0.5) if not benched else Vector2(w * 0.5 - 2.0 * d, y - 9.0 * d)
+		if unit.gear_pulse > 0.0:
+			var k: float = 1.0 - unit.gear_pulse
+			draw_arc(gc, (13.0 + 14.0 * k) * d, 0.0, TAU, 28, Color(Period.GOLD, unit.gear_pulse), 3.0 * d, true)
+		GearBadge.paint(self, g, gc, (13.0 + 3.0 * unit.gear_pulse) * d, false, unit.ghost or unit.gear_pulse > 0.0)
 	# Star mark above the bar.
 	var r: float = 5.5 * d
 	var sy: float = y - r - 3.0 * d
@@ -73,7 +76,8 @@ func _draw() -> void:
 		draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 0.96, 0.88))
 
 
-## The piece of castle gear the unit wears (OwnedUnit in prep, CombatUnit in a fight), or null.
+## The piece of gear the unit wears (OwnedUnit or the ghost's UnitPlacement in prep, CombatUnit in a
+## fight), or null.
 func _gear() -> GearData:
 	var src: Object = unit.source as Object
 	if src == null:

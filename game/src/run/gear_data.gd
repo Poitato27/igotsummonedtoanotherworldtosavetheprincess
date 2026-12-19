@@ -1,51 +1,59 @@
-## One piece of castle gear (GDD section 5, "Castle gear"): won from an elite fight, worn by one unit.
-## Every piece is built from the few shared hooks below. They only add to a UnitPlacement, so a fight
+## One piece of gear (GDD section 5, "Gear"): kit an elite wears and you take when you beat him. It gives
+## its wearer one new thing to do in a fight (Effect). A piece only adds to a UnitPlacement, so a fight
 ## without gear plays exactly as before.
 class_name GearData
 extends Resource
 
+## What the piece does in the fight (CombatSim reads it from the placement).
+enum Effect {
+	NONE,
+	FIRST_HIT_STUN,     ## her first hit each fight stuns the target for `ticks`
+	HORN_MANA,          ## at the start, she and the allies next to her get `value` per mille of their mana bar
+	TAUNT_START,        ## at the start, the `value` enemies nearest her have to attack her for `ticks`
+	KNOCKBACK,          ## every `value`-th hit knocks the target back one hex
+	START_MANA,         ## she starts with `value` per mille of her mana bar more
+	MOST_MANA_TARGET,   ## when she picks a target, she goes for the enemy with the most mana
+	BACKLINE_JUMP,      ## at the start, she jumps next to the enemy back row
+	UNTARGETABLE,       ## enemies can't pick her as a target for the first `ticks`
+}
+
 @export var id: StringName = &""
 @export var display_name: String = ""
-## One plain line: what it does (the unit sheet and the gear pick).
+## The rule, in one plain sentence (the unit sheet).
 @export var text: String = ""
+## The enemy type that wears it (EnemyTypeData.id): elites of that type carry it.
+@export var enemy_type: StringName = &""
+@export var effect: Effect = Effect.NONE
+@export var value: int = 0
+@export var ticks: int = 0
+## Roles it suits (UnitData.Role): the rings in "Who gets it?" and the bots' placement.
+@export var suits: PackedInt32Array = PackedInt32Array()
+## What changes on a unit that puts it on: "First hit: no stun → 1.5 s stun".
+@export var change_text: String = ""
+## The battle tally's gear line when it worked once, and with %d when it worked more often:
+## "pulled 1 enemy for 4 s", "pulled %d enemies for 4 s".
+@export var tally_one: String = ""
+@export var tally_text: String = ""
 ## The picture on its badge (GearBadge).
 @export var charge: StringName = &""
 @export var color: Color = Color("8a5a2b")
 
-@export_group("Stats")
-## Per mille, added to UnitPlacement.bonus_pm.
-@export var health_pm: int = 0
-@export var attack_speed_pm: int = 0
-@export var armor_flat: int = 0
-@export var range_bonus: int = 0
-@export var start_mana: int = 0
 
-@export_group("Fight")
-## Attacks burn the target: this much of the hit per second (per mille), for burn_ticks.
-@export var burn_on_hit_pm: int = 0
-@export var burn_ticks: int = 0
-## At the start, this many nearest enemies go for the wearer for taunt_ticks.
-@export var taunt_count: int = 0
-@export var taunt_ticks: int = 0
-## Once a fight: the first ally below half health heals this much of its max health (per mille).
-@export var heal_once_pm: int = 0
-## The first enemy the wearer attacks is stunned for this long.
-@export var snare_ticks: int = 0
-
-
-## Puts this piece on one of your units before a fight.
+## Puts this piece on a placement before a fight (yours or the elite's).
 func apply(p: UnitPlacement) -> void:
 	p.gear = id
-	if health_pm != 0:
-		p.add_bonus(Stat.Kind.HEALTH, health_pm)
-	if attack_speed_pm != 0:
-		p.add_bonus(Stat.Kind.ATTACK_SPEED, attack_speed_pm)
-	p.armor_flat += armor_flat
-	p.range_bonus += range_bonus
-	p.start_mana += start_mana
-	p.burn_hit_pm = maxi(p.burn_hit_pm, burn_on_hit_pm)
-	p.burn_hit_ticks = maxi(p.burn_hit_ticks, burn_ticks)
-	p.taunt_count = maxi(p.taunt_count, taunt_count)
-	p.taunt_ticks = maxi(p.taunt_ticks, taunt_ticks)
-	p.heal_once_pm = maxi(p.heal_once_pm, heal_once_pm)
-	p.snare_ticks = maxi(p.snare_ticks, snare_ticks)
+	p.gear_effect = effect
+	p.gear_value = value
+	p.gear_ticks = ticks
+
+
+func suits_role(r: UnitData.Role) -> bool:
+	return suits.has(int(r))
+
+
+## The tally line for a fight where it worked `n` times ("" when it never did).
+func tally_line(n: int) -> String:
+	if n <= 0:
+		return ""
+	var t: String = tally_one if n == 1 or tally_text == "" else tally_text.replace("%d", str(n))
+	return "%s: %s" % [display_name, t] if t != "" else ""

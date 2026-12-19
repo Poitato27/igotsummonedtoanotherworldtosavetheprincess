@@ -1,4 +1,4 @@
-## Every piece of castle gear (data/gear/gear.tres). Exported builds can't scan folders, so new pieces
+## Every piece of gear (data/gear/gear.tres). Exported builds can't scan folders, so new pieces
 ## are added there.
 class_name GearSet
 extends Resource
@@ -28,3 +28,12 @@ static func find(id: StringName) -> GearData:
 	if id == &"":
 		return null
 	return default().by_id(id)
+
+
+## The pieces an enemy type's elites wear (2 in the MVP), in set order.
+func for_type(enemy_type: StringName) -> Array[GearData]:
+	var out: Array[GearData] = []
+	for g: GearData in gear:
+		if g.enemy_type == enemy_type:
+			out.append(g)
+	return out

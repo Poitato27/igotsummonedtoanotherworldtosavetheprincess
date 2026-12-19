@@ -107,6 +107,8 @@ func has_run() -> bool:
 func new_run(advisor: StringName, difficulty: int = RunState.NORMAL) -> void:
 	run = RunState.new(content, int(Time.get_unix_time_from_system()), advisor, difficulty)
 	run.use_castle(Castle.levels(profile), profile.castle_level)
+	if settings is Settings and (settings as Settings).gear_every_run():
+		run.gear_mode = CastleGear.FORCED_ON   # the gear test switch
 	# A run opens in a fight: night 0, the first night, before the first day (GDD section 4).
 	night = run.start_night()
 	watch_run()

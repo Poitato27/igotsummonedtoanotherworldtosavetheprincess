@@ -63,6 +63,13 @@ static func _line(run: RunState, b: BuildingData, bd: BuyData, lvl: int) -> DayB
 			return null
 		d.price = run.keep_price()
 		d.effect_text = "Your shop sells %d-cost units from now on." % (run.keep_tier + 2)
+	elif bd.id == &"buy_back":
+		var bb: Dictionary = CastleGear.buyback(run)
+		if bb.is_empty():
+			return null
+		var g: GearData = CastleGear.data(bb["id"])
+		d.price = price(run, bd)
+		d.effect_text = "A trader brings the %s the elite wore last night. You choose who gets it in the next prep." % g.display_name
 	elif most > 0 and n >= most:
 		return null
 	else:
@@ -286,6 +293,8 @@ static func _apply_now(run: RunState, id: StringName, pick: Variant) -> void:
 			_dinner(run)
 		&"savings":
 			run.savings += 1
+		&"buy_back":
+			CastleGear.buy_back(run)
 		&"muster":
 			run.pool.muster[pick] = int(run.pool.muster.get(pick, 0)) + 1
 		&"banner":
