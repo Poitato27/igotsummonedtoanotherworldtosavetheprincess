@@ -239,12 +239,12 @@ func _play_heart(id: StringName, n: int) -> void:
 	if scene.is_empty():
 		scene = [{"who": "", "line": StoryText.NOT_WRITTEN}]
 	var d: UnitData = Game.content.unit_by_id(id)
-	_play(d, scene, "Heart %d with %s" % [n, d.short_name if d != null else String(id)])
+	_play(d, scene, "Heart %d with %s" % [n, d.short_name if d != null else String(id)], "heart_%d" % n)
 
 
-func _play(d: UnitData, scene: Array[Dictionary], heading: String) -> void:
+func _play(d: UnitData, scene: Array[Dictionary], heading: String, voice_key: String = "") -> void:
 	var f: Control = get_viewport().gui_get_focus_owner()
-	var p := EveningPlayer.play_over(self, d if d != null else EveningPlayer.first_speaker(scene), scene, heading)
+	var p := EveningPlayer.play_over(self, d if d != null else EveningPlayer.first_speaker(scene), scene, heading, voice_key)
 	p.finished.connect(func() -> void:
 		if f != null and is_instance_valid(f):
 			f.grab_focus())

@@ -60,7 +60,8 @@ static func end_night(host: Node) -> void:
 		Game.goto(Game.RUN_END)
 		return
 	var d: UnitData = Game.content.unit_by_id(Tutorial.ADVISOR)
-	var player := EveningPlayer.play_over(host, d, scene, "Heart 1 with %s" % (d.short_name if d != null else "Isolde"))
+	AudioDirector.cue(&"sting_heart")
+	var player := EveningPlayer.play_over(host, d, scene, "Heart 1 with %s" % (d.short_name if d != null else "Isolde"), "heart_1")
 	player.finished.connect(func() -> void:
 		if p != null:
 			heart_seen(p)

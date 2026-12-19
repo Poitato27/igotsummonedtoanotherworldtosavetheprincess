@@ -1,0 +1,29 @@
+{
+ "about": "Every sound the game plays (GDD section 9, Sound). The game looks for a real file first: audio/<kind>/<id>.ogg or .wav (kind = music, ambience, sting or sfx), then the placeholder audio/placeholder/<id>.ogg made by tools/audio/make_placeholders.py. db is the loudness offset for that sound. want says what the real sound should be. Music and ambience loop. night_calm and night_tense are two layers of one theme: same length and tempo, played together; the tense layer fades in during fights.",
+ "sounds": {
+  "music_day": {"kind": "music", "db": -6, "want": "Day theme. Calm, warm and hopeful, lute and soft strings, for planning on the wall. About 1-2 minutes, loops."},
+  "music_night_calm": {"kind": "music", "db": -6, "want": "Night theme, calm layer. Dark and watchful: low drone, harp, quiet strings. Plays in fight prep. Same length and tempo as music_night_tense."},
+  "music_night_tense": {"kind": "music", "db": -6, "want": "Night theme, tense layer: war drums and a low string ostinato on top of the calm layer. Fades in while a fight runs."},
+  "music_boss": {"kind": "music", "db": -5, "want": "Boss theme for fight 5 on nights 5 and 10. Heavy drums, low brass, choir if possible. Loops."},
+  "amb_dawn": {"kind": "ambience", "db": -14, "want": "Dawn on the wall: wind and a few birds. Loops."},
+  "amb_night": {"kind": "ambience", "db": -14, "want": "Night on the wall: torch crackle and far-off drums. Loops."},
+  "sting_win": {"kind": "sting", "db": -4, "want": "Fight won. Short and bright, under 2 seconds."},
+  "sting_loss": {"kind": "sting", "db": -4, "want": "Fight lost. Short and low, under 2.5 seconds, not harsh."},
+  "sting_heart": {"kind": "sting", "db": -5, "want": "A heart scene opens, or a heart is earned. Soft bells, warm."},
+  "sting_boss": {"kind": "sting", "db": -3, "want": "The boss card shows: one big drum hit and a brass swell."},
+  "ui_click": {"kind": "sfx", "db": -12, "want": "A button press: a soft wooden or paper click."},
+  "buy": {"kind": "sfx", "db": -8, "want": "Buy a unit in the shop: two coins."},
+  "sell": {"kind": "sfx", "db": -8, "want": "Sell a unit: coins going back."},
+  "reroll": {"kind": "sfx", "db": -9, "want": "Reroll the shop: cards shuffling."},
+  "lock": {"kind": "sfx", "db": -9, "want": "Lock or unlock the shop: a small iron latch."},
+  "star_up": {"kind": "sfx", "db": -6, "want": "Three copies join into a stronger unit: a rising shimmer."},
+  "gold": {"kind": "sfx", "db": -8, "want": "A castle buy with gold: a handful of coins."},
+  "build": {"kind": "sfx", "db": -6, "want": "A building is built or levelled up: hammer knocks."},
+  "hit_melee": {"kind": "sfx", "db": -14, "want": "A melee hit lands: a short blade or club hit. Plays often, keep it light."},
+  "hit_shot": {"kind": "sfx", "db": -15, "want": "An arrow or bolt lands: a short whoosh and thock. Plays often, keep it light."},
+  "cast": {"kind": "sfx", "db": -10, "want": "A unit casts her spell: a quick magic swell."},
+  "heal": {"kind": "sfx", "db": -13, "want": "A unit is healed: a soft chime."},
+  "fall": {"kind": "sfx", "db": -10, "want": "A unit falls: a body hitting the ground."},
+  "wall_hit": {"kind": "sfx", "db": -4, "want": "The castle takes damage after a lost fight: a heavy boom on the wall."}
+ }
+}

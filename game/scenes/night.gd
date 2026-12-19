@@ -39,6 +39,7 @@ var _bench_hint: Label
 var _skip_t: float = 0.0
 var _skip_armed: bool = false
 var _sim: CombatSim
+var _barks: FightBarks
 var _fighting: bool = false
 ## While a result box is up, the top bar (banner, pips, chips, castle plate) keeps showing the fight that
 ## was just played, even when that fight ended the night. It moves on after Next fight / End the night.
@@ -96,6 +97,7 @@ func _make_board() -> void:
 	board.sell_requested.connect(_on_sell)
 	board.sell_tapped.connect(func() -> void: night.toggle_lock())
 	board.fight_finished.connect(_on_fight_finished)
+	board.first_cast.connect(_on_first_cast)
 
 
 func _build_top() -> void:
@@ -396,6 +398,7 @@ func _buy(i: int) -> void:
 	if not night.buy(i):
 		Toast.show_text(self, "Your bench is full. Drag a unit onto the shop to sell it.")
 		return
+	AudioDirector.cue(&"buy")
 	if _cards[i].disabled:
 		restore_focus()
 
@@ -403,7 +406,8 @@ func _buy(i: int) -> void:
 func _on_sell(zone: int, index: int) -> void:
 	if _fighting:
 		return
-	night.sell(zone as NightState.Zone, index)
+	if night.sell(zone as NightState.Zone, index):
+		AudioDirector.cue(&"sell")
 
 
 func _do_reroll() -> void:
@@ -413,6 +417,8 @@ func _do_reroll() -> void:
 		var short: int = night.reroll_price() - night.run.gold
 		if short > 0:
 			Toast.show_text(self, "You need %d more gold." % short)
+		return
+	AudioDirector.cue(&"reroll")
 
 
 func _do_lock() -> void:
@@ -420,6 +426,7 @@ func _do_lock() -> void:
 		_lock.set_pressed_no_signal(night.locked)
 		return
 	night.toggle_lock()
+	AudioDirector.cue(&"lock")
 
 
 ## Controller: up from the shelf hands the stick to the board's hex cursor; B (not Esc, that's
@@ -495,11 +502,13 @@ func _start_fight() -> void:
 	_skip_t = 0.0
 	_skip_armed = false
 	refresh()
+	_barks = FightBarks.new(night.run.run_seed, night.run.night, night.fight)
 	var setup: FightSetup = night.start_fight()
 	_bond_ids = Bond.ids_on_board(setup)
 	_sim = CombatSim.new(setup)
 	board.set_speed(Game.fight_speed)
 	board.play_fight(_sim)
+	AudioDirector.fight_started(boss != null)
 	_mark_boss(boss)
 	_boss_unit = null
 	if boss != null:
@@ -605,18 +614,68 @@ func _on_fight_finished(r: FightResult) -> void:
 	var fight_no: int = night.fight
 	var n_fights: int = night.fights()   # read before the night ends (night 0 has 3)
 	var boss: UnitData = night.run.boss_for(night.run.night) if night.is_boss_fight() else null
+	var elite: bool = night.is_elite_fight()
 	_hold_top = true
 	_last = night.finish_fight(r)
+	AudioDirector.fight_ended(bool(_last.get("won", false)), int(_last.get("castle_damage", 0)) > 0)
 	_fighting = false
 	_speed.visible = false
 	_skip.visible = false
 	if bool(_last.get("won", false)):
 		_last["bond"] = Bond.fight_won(Bond.profile(), night.run, _bond_ids)
+		if not _heart_bark(_last["bond"]) and elite:
+			_elite_bark()
 	elif boss != null:
 		_last["why"] = BossLines.loss(boss)   # a lost boss fight names the boss's rule
 	_show_result(fight_no, n_fights, _last, boss)
 	refresh()
 	_start.disabled = true
+
+
+## Fight barks: a heroine's line the first time she casts (FightBarks decides if this fight has one).
+func _on_first_cast(bu: BoardUnit) -> void:
+	if _barks == null or bu == null or bu.data == null:
+		return
+	_bark(bu, _barks.on_first_cast(bu.data.id))
+
+
+## A heroine still standing who reached a new heart says so (FightBarks.on_heart_reached). True when one did.
+func _heart_bark(bond: Dictionary) -> bool:
+	if _barks == null:
+		return false
+	for bu: BoardUnit in board.living_allies():
+		if bu.data == null or not bond.has(bu.data.id) or int((bond[bu.data.id] as Dictionary).get("hearts", 0)) <= 0:
+			continue
+		var b: Dictionary = _barks.on_heart_reached(bu.data.id)
+		if not b.is_empty():
+			_bark(bu, b)
+			return true
+	return false
+
+
+## Elite fight won: one of the heroines still standing says so (if no bark came in the fight).
+func _elite_bark() -> void:
+	if _barks == null:
+		return
+	var alive: Array[BoardUnit] = board.living_allies()
+	var ids: Array[StringName] = []
+	for bu: BoardUnit in alive:
+		if bu.data != null:
+			ids.append(bu.data.id)
+	var b: Dictionary = _barks.on_elite_win(ids)
+	if b.is_empty():
+		return
+	for bu: BoardUnit in alive:
+		if bu.data != null and bu.data.id == b["id"]:
+			_bark(bu, b)
+			return
+
+
+func _bark(bu: BoardUnit, b: Dictionary) -> void:
+	if b.is_empty():
+		return
+	board.say(bu, String(b["text"]))
+	AudioDirector.say(StringName(b["id"]), String(b["voice"]))
 
 
 func _show_result(fight_no: int, n_fights: int, res: Dictionary, boss: UnitData = null) -> void:
@@ -868,6 +927,7 @@ func _maybe_boss_card() -> void:
 		layer.queue_free()
 		restore_focus())
 	layer.add_child(_boss_card)
+	AudioDirector.boss_card()
 
 
 func _close_boss_card() -> void:

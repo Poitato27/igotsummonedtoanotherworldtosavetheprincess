@@ -48,6 +48,8 @@ signal star_up(unit: Variant, star: int)
 ## Gear pick (gear_pick on): a click, or the cursor's accept, chose one of your units (zone, index), or a
 ## spot with none (-1, -1).
 signal unit_picked(zone: int, index: int)
+## A unit cast her spell for the first time in this fight (fight barks, FightBarks).
+signal first_cast(unit: BoardUnit)
 
 enum Mode { EMPTY, PREP, FIGHT }
 
@@ -104,6 +106,7 @@ var _pending: Dictionary[int, int] = {}
 var _last_src: Dictionary[int, int] = {}
 var _cast_look: BoardFx.Look
 var _cheered: bool = false
+var _cast_once: Dictionary = {}   # fight unit id -> true once she has cast this fight
 # Star-ups: source -> Time msec it started (the pop carries on through rebuilds)
 var _star_ups: Dictionary = {}
 
@@ -354,6 +357,7 @@ func play_star_up(bu: BoardUnit, froms: Array[Vector2] = []) -> void:
 	var src: Variant = bu.source
 	_later(land, func() -> void: _star_up_land(src))
 	star_up.emit(bu.source, bu.star)
+	AudioDirector.cue(&"star_up")
 
 
 func _star_up_land(src: Variant) -> void:
@@ -842,6 +846,7 @@ func play_fight(sim: CombatSim) -> void:
 	_last_src.clear()
 	_cast_look = null
 	_cheered = false
+	_cast_once.clear()
 	_add_new_fight_units(false)
 	_sync_bars()
 	cursor.queue_redraw()
@@ -886,6 +891,32 @@ func skip_fight() -> void:
 	_sync_bars()
 	_cheer_winners(0.0)
 	_finish()
+
+
+## A short spoken line over a unit (a fight bark). Seconds scale with the fight speed only down to 1.8 s,
+## so it can always be read.
+func say(bu: BoardUnit, text: String, seconds: float = 2.6) -> BarkBubble:
+	if bu == null or not is_instance_valid(bu) or text == "":
+		return null
+	var b := BarkBubble.new()
+	b.text = text
+	b.target = bu
+	b.life = maxf(1.8, seconds / maxf(1.0, speed * 0.75))
+	fx_layer.add_child(b)
+	return b
+
+
+## Your units still standing in the fight that just ran (or runs), for barks after a win.
+func living_allies() -> Array[BoardUnit]:
+	var out: Array[BoardUnit] = []
+	if _sim == null:
+		return out
+	for i: int in mini(_fight_units.size(), _sim.units.size()):
+		var u: CombatUnit = _sim.units[i]
+		var bu: BoardUnit = _fight_units[i]
+		if u.alive and u.side == CombatUnit.Team.PLAYER and bu != null and is_instance_valid(bu) and not bu.dead:
+			out.append(bu)
+	return out
 
 
 ## A won fight: your units still standing do a short cheer hop (R1-HUD-A10), a little out of step.
@@ -1106,6 +1137,8 @@ func _impact(fight: int, id: int, from_id: int, col: Color, big: bool) -> void:
 		away = (bu.position - from.position).normalized()
 	bu.flash(1.0)
 	bu.shake(1.0 if not big else 1.4)
+	var shot: bool = _sim != null and from_id >= 0 and from_id < _sim.units.size() and _sim.units[from_id].is_ranged
+	AudioDirector.cue(&"hit_shot" if shot else &"hit_melee")
 	bu.knock = away * (7.0 if not big else 13.0) * bu.depth
 	if not bu.dead and bu._pose_left <= 0.0:
 		bu.set_pose(bu.frames.hurt, _dur(0.15))
@@ -1152,6 +1185,7 @@ func _anim_damage(id: int, amount: int, src: int = -2) -> void:
 
 func _anim_heal(id: int, amount: int) -> void:
 	_anim_number(id, &"heal", amount)
+	AudioDirector.cue(&"heal")
 	var bu: BoardUnit = _fu(id)
 	if bu == null:
 		return
@@ -1313,6 +1347,11 @@ func _anim_cast(id: int, target: int) -> void:
 		return
 	bu.play_sequence(bu.frames.cast, _dur(0.4))
 	bu.flash(0.55)
+	AudioDirector.cue(&"cast")
+	if not _cast_once.has(id):
+		_cast_once[id] = true
+		if not bu.enemy:
+			first_cast.emit(bu)
 	var lk: BoardFx.Look = BoardFx.look_for_spell(bu.data, bu.frames, bu.enemy)
 	_cast_look = lk
 	var tg: BoardUnit = _fu(target)
@@ -1391,6 +1430,7 @@ func _anim_death(id: int) -> void:
 	var bu: BoardUnit = _fu(id)
 	if bu == null:
 		return
+	AudioDirector.cue(&"fall")
 	if _hover == bu:
 		_set_hover(null)
 	var last: bool = _is_last_death()
