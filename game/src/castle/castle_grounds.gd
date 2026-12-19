@@ -591,6 +591,7 @@ func _buy(line: DayBuy) -> void:
 	if not run.buy_day(line.id):
 		Toast.show_text(self, _no_text(line))
 		return
+	AudioDirector.cue(&"gold")
 	Toast.show_text(self, "Bought. %d gold left." % run.gold)
 	_after_buy()
 
@@ -659,6 +660,7 @@ func _buy_pick(line: DayBuy, value: Variant) -> void:
 		Toast.show_text(self, "You need %d more gold." % need if need > 0 else "You can't buy that now.")
 		return
 	_picking = null
+	AudioDirector.cue(&"gold")
 	Toast.show_text(self, "Bought. %d gold left." % run.gold)
 	_after_buy()
 
@@ -744,6 +746,7 @@ func _raise(id: StringName) -> void:
 		if not Tutorial.build(profile, id):   # r3tut
 			Toast.show_text(self, Castle.why_not(profile, id) + ".")   # r3tut
 			return   # r3tut
+		AudioDirector.cue(&"build")
 		var nb: StringName = Tutorial.next_build(profile)   # r3tut
 		Toast.show_text(self, "%s built." % Castle.by_id(id).display_name)   # r3tut
 		if nb != &"":   # r3tut
@@ -755,6 +758,7 @@ func _raise(id: StringName) -> void:
 	if not Castle.raise(profile, id):
 		Toast.show_text(self, Castle.why_not(profile, id) + ".")
 		return
+	AudioDirector.cue(&"build")
 	var b: BuildingData = Castle.by_id(id)
 	Toast.show_text(self, ("%s built." if was <= 0 else "%s is level %d now.") % ([b.display_name] if was <= 0 else [b.display_name, was + 1]))
 	_refresh()

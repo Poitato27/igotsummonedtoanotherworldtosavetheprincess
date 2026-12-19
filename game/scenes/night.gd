@@ -386,6 +386,7 @@ func _buy(i: int) -> void:
 	if not night.buy(i):
 		Toast.show_text(self, "Your bench is full. Drag a unit onto the shop to sell it.")
 		return
+	AudioDirector.cue(&"buy")
 	if _cards[i].disabled:
 		restore_focus()
 
@@ -393,7 +394,8 @@ func _buy(i: int) -> void:
 func _on_sell(zone: int, index: int) -> void:
 	if _fighting:
 		return
-	night.sell(zone as NightState.Zone, index)
+	if night.sell(zone as NightState.Zone, index):
+		AudioDirector.cue(&"sell")
 
 
 func _do_reroll() -> void:
@@ -403,6 +405,8 @@ func _do_reroll() -> void:
 		var short: int = night.reroll_price() - night.run.gold
 		if short > 0:
 			Toast.show_text(self, "You need %d more gold." % short)
+		return
+	AudioDirector.cue(&"reroll")
 
 
 func _do_lock() -> void:
@@ -410,6 +414,7 @@ func _do_lock() -> void:
 		_lock.set_pressed_no_signal(night.locked)
 		return
 	night.toggle_lock()
+	AudioDirector.cue(&"lock")
 
 
 ## Controller: up from the shelf hands the stick to the board's hex cursor; B (not Esc, that's
@@ -481,6 +486,7 @@ func _start_fight() -> void:
 	_sim = CombatSim.new(setup)
 	board.set_speed(Game.fight_speed)
 	board.play_fight(_sim)
+	AudioDirector.fight_started(boss != null)
 	_mark_boss(boss)
 	_boss_unit = null
 	if boss != null:
@@ -588,6 +594,7 @@ func _on_fight_finished(r: FightResult) -> void:
 	var boss: UnitData = night.run.boss_for(night.run.night) if night.is_boss_fight() else null
 	_hold_top = true
 	_last = night.finish_fight(r)
+	AudioDirector.fight_ended(bool(_last.get("won", false)), int(_last.get("castle_damage", 0)) > 0)
 	_fighting = false
 	_speed.visible = false
 	_skip.visible = false
@@ -717,6 +724,7 @@ func _maybe_boss_card() -> void:
 		layer.queue_free()
 		restore_focus())
 	layer.add_child(_boss_card)
+	AudioDirector.boss_card()
 
 
 func _close_boss_card() -> void:

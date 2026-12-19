@@ -7,7 +7,7 @@ lines.csv (the script, edited by hand or in a spreadsheet; UTF-8, comma separate
   tone      calm, warm, teasing, determined, worried, triumphant, sad, flustered, menace (voices.json _tones)
   say       optional: how to say it when the spelling misleads the model (e.g. "Kay-lith" for a name)
   context   when it plays (filled by scaffold.py from bark_keys.toml)
-Game file: audio/vo/<speaker lowercase>/<key>.ogg, listed in audio/vo/vo_manifest.json.
+Game file: game/audio/vo/<speaker lowercase>/<key>.ogg, listed in game/audio/vo/vo_manifest.json.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ KEYS = HERE / "bark_keys.toml"
 REF = HERE / "ref"
 RAW = HERE / "raw"
 BAKED = HERE / "baked.json"
-OUT = ROOT / "audio" / "vo"
+OUT = ROOT / "game" / "audio" / "vo"   # inside the Godot project, so the game loads it as res://audio/vo
 MANIFEST = OUT / "vo_manifest.json"
 COLUMNS = ["speaker", "key", "text", "tone", "say", "context"]
 
