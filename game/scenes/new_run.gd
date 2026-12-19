@@ -16,7 +16,7 @@ const TITLES := {
 	&"kes": "Wildfire Scout", &"astrid": "Winter Duchess",
 }
 ## Used until the writer's file is on main.
-const FALLBACK_INTRO := "Your advisor gives you a tip before every night, and you can Hang Out with her from the wall. She doesn't need to be in your army, so pick whoever you like."
+const FALLBACK_INTRO := "Your advisor gives you a tip before every night, and you can Hang Out with her from the wall. She also brings one night of her own to the run, so pick whoever you like."
 const FALLBACK_LINES := {
 	&"isolde": "Stern and dutiful. She holds the front row and expects you to hold it too.",
 	&"maren": "A sharp-tongued bookworm with fire spells and a pile of old books.",
@@ -63,6 +63,8 @@ var _stats: HBoxContainer
 var _skill_name: Label
 var _skill: Label
 var _blurb: Label
+## Her heroine night (GDD section 15), under the writer's line.
+var _night_line: Label
 var _diff_head: Label
 var _diff_body: Label
 var _text: Dictionary = {}
@@ -133,6 +135,12 @@ static func load_text() -> Dictionary:
 func intro_text() -> String:
 	var s: Variant = _text.get("intro", "")
 	return s if s is String and s != "" else FALLBACK_INTRO
+
+
+## "Her night: Isolde's drill. If Isolde fights, your front row has 8 more armor tonight."
+static func night_line(id: StringName) -> String:
+	var hn: NightModifierData = RunContent.default().heroine_night(id)
+	return "" if hn == null else "Her night: %s. %s" % [hn.display_name, hn.rule_text]
 
 
 func blurb(id: StringName) -> String:
@@ -238,6 +246,9 @@ func _details() -> Control:
 	_blurb = Period.label("", 24, Period.INK, Period.ITALIC_FONT)
 	_blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	right.add_child(_blurb)
+	_night_line = Period.label("", 18, Period.INK2, Period.BOLD_FONT)
+	_night_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	right.add_child(_night_line)
 	return h
 
 
@@ -326,6 +337,7 @@ func _pick(id: StringName) -> void:
 		_skill_name.text = d.ability.display_name if d.ability.display_name != "" else "Her skill"
 		_skill.text = d.ability.text
 	_blurb.text = blurb(id)
+	_night_line.text = night_line(id)
 	_link_focus()
 
 

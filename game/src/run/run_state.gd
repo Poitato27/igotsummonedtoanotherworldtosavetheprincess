@@ -14,6 +14,8 @@ const BENCH_SLOTS: int = 9
 ## Castle level 2 gives the bench a 10th slot (GDD section 6).
 const BENCH_SLOTS_BIG: int = 10
 const BENCH_BIG_CASTLE_LEVEL: int = 2
+## Bond the advisor gives at the dawn after her heroine night.
+const HEROINE_NIGHT_BOND: int = 2
 const KINDS: Array[StringName] = [&"calm", &"normal", &"hard", &"normal", &"boss", &"normal", &"normal", &"hard", &"normal", &"final"]
 ## Difficulty (GDD section 6): -1 = Story, 0 = Normal, 1..5 = difficulty levels.
 const STORY: int = -1
@@ -105,6 +107,9 @@ var guard_offer_night: int = 0
 ## for every night she fights and the Great Hall's Dinner. RunState doesn't hold the profile, so Game pays
 ## it (Bond.add) and clears this. champion_fought_night: the last night the Champion was on the board.
 var bond_due: Dictionary = {}
+## The normal night the advisor's heroine night is on (GDD section 15), -1 = none. Rolled from the seed.
+var heroine_night: int = -1
+var _heroine_bond_night: int = -1
 var champion_fought_night: int = -1
 
 ## The play log (GDD section 10): one entry a night, oldest first. See log_entry_for().
@@ -254,25 +259,39 @@ func has_modifier(n: int, id: StringName) -> bool:
 ## A night modifier's number (NightModifierData.value) when it is on that night, else 0.
 func modifier_value(n: int, id: StringName) -> int:
 	for m: NightModifierData in modifiers_for(n):
-		if m.id == id:
+		if m.id == id and m.heroine == &"":
 			return m.value
 	return 0
 
 
-## The sum of tonight's modifier values with this effect (0 when none has it).
+## The sum of tonight's modifier values with this effect (0 when none has it). A heroine night is left
+## out: it only works if she fights (NightState applies it).
 func modifier_effect(n: int, e: NightModifierData.Effect) -> int:
 	var v: int = 0
 	for m: NightModifierData in modifiers_for(n):
-		if m.effect == e:
+		if m.effect == e and m.heroine == &"":
 			v += m.value
 	return v
 
 
 func has_modifier_effect(n: int, e: NightModifierData.Effect) -> bool:
 	for m: NightModifierData in modifiers_for(n):
-		if m.effect == e:
+		if m.effect == e and m.heroine == &"":
 			return true
 	return false
+
+
+## Night n's heroine night (the advisor's), or null.
+func heroine_mod(n: int) -> NightModifierData:
+	for m: NightModifierData in modifiers_for(n):
+		if m.heroine != &"":
+			return m
+	return null
+
+
+## The dawn after the advisor's night: she gave +HEROINE_NIGHT_BOND bond (the day screen says so).
+func is_dawn_after_heroine_night() -> bool:
+	return heroine_night > 0 and night == heroine_night + 1
 
 
 ## The hard nights of this run (3 and 8): the run map marks them from the start (GDD rule 4).
@@ -325,8 +344,9 @@ func _roll_nights() -> void:
 
 ## Night modifiers for the whole run (GDD section 5, "Night modifiers"), all from the seed at the start.
 ## Hard nights are rolled first, so they get their Hurt and Twist; then the normal nights take one each
-## from what is left. No modifier comes twice in a run. If a list runs dry, the night takes the nearest
-## kind that is left (and only when every one is used up, one that came before).
+## from what is left (the advisor's heroine night stands in for one of them). No modifier comes twice in
+## a run. If a list runs dry, the night takes the nearest kind that is left (and only when every one is
+## used up, one that came before).
 func _roll_modifiers() -> void:
 	var used: Array[NightModifierData] = []
 	var rngs: Dictionary[int, Pcg32] = {}
@@ -344,10 +364,20 @@ func _roll_modifiers() -> void:
 		# Difficulty 4: a third one, a Hurt if one is left, else a Twist.
 		for n: int in hard_nights():
 			_take(n, used, rngs[n], [_pool(used, n, hurt, false), _pool(used, n, twist, false)])
+	# The advisor's heroine night takes one normal night, picked from the seed (GDD section 15).
+	heroine_night = -1
+	var hn: NightModifierData = rc.heroine_night(advisor)
+	if hn != null:
+		var normal: Array[int] = []
+		for n: int in range(1, NIGHTS + 1):
+			if night_kind(n) == &"normal":
+				normal.append(n)
+		heroine_night = normal[RngStreams.make(run_seed, RngStreams.Stream.NIGHT_MODIFIER, 0, 1).bounded(normal.size())]
+		_mods[heroine_night - 1].append(hn)
 	var any: Array = [NightModifierData.Kind.HELP, NightModifierData.Kind.TWIST, NightModifierData.Kind.HURT]
 	var none: Array[NightModifierData] = []
 	for n: int in range(1, NIGHTS + 1):
-		if night_kind(n) == &"normal":
+		if night_kind(n) == &"normal" and n != heroine_night:
 			_take(n, used, rngs[n], [_pool(used, n, any, false, true), _pool(none, n, any, false, true)])
 
 
@@ -803,6 +833,10 @@ func _log_fight(won_fight: bool) -> void:
 
 
 func _log_night_end() -> void:
+	# The advisor's night: she gives bond at the dawn after it, won or lost, whether she fought or not.
+	if night == heroine_night and _heroine_bond_night != night:
+		_heroine_bond_night = night
+		add_bond_due(advisor, HEROINE_NIGHT_BOND)
 	# Champion: +1 bond for the night she fought (paid by Game, which holds the profile).
 	if champion != &"" and champion_fought_night == night:
 		add_bond_due(champion, 1)

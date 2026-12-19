@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_hn008"]
+
+[resource]
+script = ExtResource("1_hn008")
+id = &"astrid_winter"
+display_name = "Astrid's winter court"
+rule = "If Astrid fights, every unit on both sides attacks {v}% slower tonight."
+kind = 0
+effect = 11
+value = -100
+shown = 10
+heroine = &"astrid"
+target = 4
+stat = 3
+stat_b = 0
+value_b = 0

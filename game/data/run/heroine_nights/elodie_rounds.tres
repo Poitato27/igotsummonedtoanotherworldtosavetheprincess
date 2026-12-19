@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_hn005"]
+
+[resource]
+script = ExtResource("1_hn005")
+id = &"elodie_rounds"
+display_name = "Elodie's rounds"
+rule = "If Elodie fights, your units have {v}% more health tonight."
+kind = 2
+effect = 11
+value = 50
+shown = 5
+heroine = &"elodie"
+target = 0
+stat = 1
+stat_b = 0
+value_b = 0

@@ -275,6 +275,9 @@ func gold_if_win() -> int:
 	if is_boss_fight():
 		g += e.gold_boss_win
 	g += run.modifier_effect(run.night, NightModifierData.Effect.GOLD_PER_WIN)
+	var hn: NightModifierData = run.heroine_mod(run.night)
+	if hn != null and hn.effect == NightModifierData.Effect.GOLD_PER_WIN and heroine_fights():
+		g += hn.value
 	for b: BoonData in run.boon_list():
 		g += b.gold_per_win
 	return g
@@ -336,6 +339,7 @@ func start_fight() -> FightSetup:
 		s.burn_pm = run.modifier_effect(run.night, NightModifierData.Effect.BURN_PM)
 	s.move_ticks_pm = 1000 + run.modifier_effect(run.night, NightModifierData.Effect.MOVE_SLOWER_PM)
 	s.final_rush_sooner_ticks = run.modifier_effect(run.night, NightModifierData.Effect.FINAL_RUSH_SOONER) * s.config.ticks_per_second
+	_apply_heroine_night(s)
 	if run.champion != &"":
 		for p: UnitPlacement in s.player:
 			if p.data.id == run.champion:
@@ -343,6 +347,61 @@ func start_fight() -> FightSetup:
 	# Saved before the fight plays (Game saves at the end of this frame).
 	run.changed.emit()
 	return s
+
+
+## Tonight's heroine night is on and she is in the next fight (one of the units the fight takes from the
+## board, in the order start_fight takes them).
+func heroine_fights() -> bool:
+	var hn: NightModifierData = run.heroine_mod(run.night)
+	if hn == null:
+		return false
+	var hexes: Array = run.board.keys()
+	hexes.sort()
+	for i: int in mini(hexes.size(), run.team_size()):
+		if (run.board[hexes[i]] as OwnedUnit).data.id == hn.heroine:
+			return true
+	return false
+
+
+## The advisor's heroine night (GDD section 15): its rule only works if she fights.
+func _apply_heroine_night(s: FightSetup) -> void:
+	var hn: NightModifierData = run.heroine_mod(run.night)
+	if hn == null:
+		return
+	var fights: bool = false
+	for p: UnitPlacement in s.player:
+		fights = fights or p.data.id == hn.heroine
+	if not fights:
+		return
+	var who: Array[UnitPlacement] = []
+	for p: UnitPlacement in s.player:
+		var row: int = Hex.cell(p.hex).y
+		match hn.target:
+			NightModifierData.Target.HER:
+				if p.data.id == hn.heroine:
+					who.append(p)
+			NightModifierData.Target.FRONT_ROW:
+				if row == Hex.PLAYER_FIRST_ROW:
+					who.append(p)
+			NightModifierData.Target.BACK_ROW:
+				if row == Hex.BACK_ROW:
+					who.append(p)
+			_:
+				who.append(p)
+	if hn.target == NightModifierData.Target.BOTH_SIDES:
+		who.append_array(s.enemies)
+	for p: UnitPlacement in who:
+		match hn.effect:
+			NightModifierData.Effect.STAT_PM:
+				p.add_bonus(hn.stat, hn.value)
+				if hn.stat_b != Stat.Kind.NONE:
+					p.add_bonus(hn.stat_b, hn.value_b)
+			NightModifierData.Effect.ARMOR_FLAT:
+				p.armor_flat += hn.value
+			NightModifierData.Effect.SHIELD_PM:
+				p.shield_pm += hn.value
+			NightModifierData.Effect.START_MANA:
+				p.start_mana += hn.value
 
 
 ## Plays the fight that was started and not finished (you quit in it) to its end: the same setup and seed

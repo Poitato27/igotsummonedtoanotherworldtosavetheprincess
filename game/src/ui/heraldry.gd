@@ -16,10 +16,13 @@ const BY_ID := {
 	&"fog": &"fog", &"rain": &"drop", &"full_moon": &"moon", &"frost": &"snowflake",
 	&"siege_ladders": &"ladder", &"clear_sky": &"sun", &"holy_night": &"cross", &"payday": &"coins",
 	&"mud": &"puddle", &"short_night": &"hourglass", &"horde": &"spears",
+	# heroine nights: a heart, drawn in her house color
+	&"isolde_drill": &"heart", &"maren_candle": &"heart", &"greta_ledger": &"heart", &"elodie_rounds": &"heart",
+	&"sera_show": &"heart", &"wren_gate": &"heart", &"kes_restless": &"heart", &"astrid_winter": &"heart",
 }
 const CHARGES: Array[StringName] = [&"helm", &"crown", &"bow", &"star", &"chalice", &"flame", &"leaf", &"dagger",
 	&"horned_helm", &"club", &"orb", &"paw", &"banner", &"fog", &"drop", &"moon", &"snowflake", &"ladder",
-	&"sun", &"cross", &"coins", &"puddle", &"hourglass", &"spears"]
+	&"sun", &"cross", &"coins", &"puddle", &"hourglass", &"spears", &"heart"]
 
 
 ## The charge for a trait, enemy type or night modifier id; &"" if it has none (draw a letter then).
@@ -175,6 +178,15 @@ static func draw(ci: CanvasItem, charge: StringName, c: Vector2, s: float, col: 
 					e.append(cc + Vector2(cos(a) * s * 0.75, sin(a) * s * 0.3))
 				_poly(ci, e, col, rim, w)
 
+		&"heart":
+			var p := PackedVector2Array()
+			for k: int in 32:
+				var t: float = TAU * k / 32.0
+				# the classic heart curve, scaled to fit 2 * s
+				var x: float = 16.0 * pow(sin(t), 3)
+				var y: float = 13.0 * cos(t) - 5.0 * cos(2.0 * t) - 2.0 * cos(3.0 * t) - cos(4.0 * t)
+				p.append(c + Vector2(x, -y - 2.0) * s / 17.0)
+			_poly(ci, p, col, rim, w)
 		&"puddle":
 			# A wide puddle with two drops of splash above it.
 			var e := PackedVector2Array()

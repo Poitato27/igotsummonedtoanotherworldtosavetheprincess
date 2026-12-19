@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NightModifierData" format=3]
+
+[ext_resource type="Script" path="res://src/night/night_modifier_data.gd" id="1_hn003"]
+
+[resource]
+script = ExtResource("1_hn003")
+id = &"greta_ledger"
+display_name = "Greta's ledger"
+rule = "If Greta fights, you get {v} extra gold for every fight you win tonight."
+kind = 2
+effect = 8
+value = 1
+shown = 1
+heroine = &"greta"
+target = 0
+stat = 0
+stat_b = 0
+value_b = 0
