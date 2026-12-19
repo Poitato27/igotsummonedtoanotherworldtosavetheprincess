@@ -102,6 +102,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **boon** | A run-long bonus from the Chapel or from beating a boss. |
 | **Final stand** | A second and last fight against Malgrave if you lose the first one and the castle still stands. |
 | **elite** | A tougher enemy with a "!" mark. The 5th fight of a night has one. |
+| **castle gear** | A piece of kit, like an Oil Flask or a Longbow, won from an elite fight. One unit wears it. The pieces you own sit in the **gear tray**. |
 | **night modifier** | A rule for one night, like Fog or Full moon. |
 | **enemy type** | The kind of army that attacks tonight: Raiders, Brutes, Casters or Ambushers. |
 | **bond** | How close you are to a unit. |
@@ -279,6 +280,7 @@ Prep has no timer. You get a **free new shop before every fight**. Then you buy,
   A combine is a moment: the copies fly into the kept unit, a gold flash and a star stamp, and her stars pop
   in one by one while she hops.
 - **Team size:** only that many units fight. Extra units wait on the bench.
+- **Gear:** put castle gear from the gear tray on your units (see "Castle gear" below).
 
 **Stars:** health ×1 / ×1.8 / ×3.24, attack and ability power ×1 / ×1.5 / ×2.25.
 
@@ -405,6 +407,48 @@ as your units. Waves are about 60% melee and 40% ranged (Ambushers 40 / 60).
 **Elites:** the 5th fight of every normal night is the **elite fight**. Its strongest enemy is an elite: one
 star higher than its budget buys (max 3-star), with a "!" mark, and tonight's enemy type rule counts double.
 Night 0's Bear is the one exception: it's a 1-star elite with the "!" mark, and night 0 has no enemy type.
+
+### Castle gear
+
+Winning the elite fight of a normal night (nights 1 to 4 and 6 to 9) lets you pick 1 of 3 pieces of castle gear.
+The 3 are random but fixed by the run's seed, and they're always 3 different pieces. Night 0's Bear, the boss
+nights and the tutorial give no gear. The pick comes up before the night ends. If you leave the game before you
+pick, it comes up again at the start of the next prep.
+
+The piece goes into the **gear tray**, a small oak board in the bottom left corner of the night screen, just
+above the gold. In prep you put it on a unit:
+
+- **Mouse:** drag a piece from the tray onto a unit on the board or the bench. You can also click a piece and
+  then click a unit.
+- **Controller:** press up from Reroll to reach the tray, press A on a piece, then pick a unit with the board
+  cursor. B puts the piece down again.
+- **One piece per unit.** Putting a piece on a unit that already wears one sends the old piece back to the tray.
+- **Moving:** the tray shows every piece you own. A piece someone wears looks paler and has a small blue pin.
+  Drag it onto another unit to move it there (two pieces swap). Drop it back on the tray, or pick it and then an
+  empty spot, to take it off.
+- **Selling** a unit puts its piece back in the tray. When three copies combine, the kept unit keeps its piece
+  (or takes the first one from the copies), and any other piece goes back to the tray.
+- Gear can't be changed during a fight.
+
+A unit's piece shows as a small round badge next to its health bar on the board (on the bench, next to its
+stars) and in the fight. Its sheet on the right shows the piece's name and its one-line rule. The badges are
+stand-in art drawn in the UI style until painted art comes.
+
+| Gear | What it does |
+|---|---|
+| **Oil Flask** | Attacks set the target on fire for 3 seconds: it burns for 25% of the hit each second. |
+| **Tower Shield** | +20 armor, and the 2 nearest enemies go for this unit for the first 3 seconds. |
+| **Longbow** | Attacks reach 1 hex farther. |
+| **Healing Potion** | Once a fight, heals the first ally below half health by 35% of their max health. |
+| **Quick Boots** | Attacks 20% faster. |
+| **Iron Helm** | +25% health. |
+| **Mana Charm** | Starts each fight with 30 more mana. |
+| **Rope Snare** | The first enemy this unit attacks is stunned for 2 seconds. |
+
+Gear stacks with traits, boons and buys in the usual way. The Oil Flask's burn on an Order of the Flame unit
+uses whichever burn is stronger. Gear only adds to the unit that wears it, so a fight with no gear on any
+unit plays exactly as it did before gear existed. The run save keeps the tray, an open pick and the piece each
+unit wears. The bots don't use gear, so the balance numbers in section 13 are without it.
 
 ### Night modifiers
 

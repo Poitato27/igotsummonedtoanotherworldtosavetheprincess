@@ -49,6 +49,31 @@ func _ff_night(g: Node) -> void:
 		var setup: FightSetup = ns.start_fight()
 		setup.record_events = false
 		ns.finish_fight(CombatSim.new(setup).run())
+	_take_gear(g)
+
+
+## Castle gear: an elite win's offer is taken at once (its first piece goes into the tray).
+func _take_gear(g: Node) -> void:
+	var run: RunState = g.run
+	if not run.gear_offer.is_empty():
+		CastleGear.pick(run, run.gear_offer[0])
+
+
+## Castle gear in prep: two pieces worn, one in the tray, and the unit sheet of a unit that wears one.
+func _gear_prep_shot(g: Node) -> void:
+	var run: RunState = g.run
+	var ns: NightState = g.night
+	RunBot.prep(ns)
+	run.gear_tray.append_array([&"tower_shield", &"oil_flask", &"longbow"] as Array[StringName])
+	var hexes: Array = run.board.keys()
+	hexes.sort()
+	ns.equip_gear(0, NightState.Zone.BOARD, hexes[0])
+	if hexes.size() > 1:
+		ns.equip_gear(0, NightState.Zone.BOARD, hexes[hexes.size() - 1])
+	var sc: Node = _scene()
+	sc.call("refresh")
+	(sc.get("_sheet") as UnitSheet).show_unit(run.board[hexes[0]], ns.active_traits())
+	await _shot("night4_gear_prep")
 
 
 func _ff_to_night(g: Node, target: int) -> void:
@@ -121,10 +146,17 @@ func _run() -> void:
 	await _shot("day4")
 	g.start_night()
 	await _frames(10)
+	await _gear_prep_shot(g)
 	await _fight_shots("night4_f1")
 	sc_next()
 	await _frames(10)
 	await _shot("night4_f2_prep_raw")
+	g.run.gear_offer = CastleGear.choices(g.run, 4)
+	_scene().call("refresh")
+	await _shot("night4_gear_pick")
+	var gp: GearPick = _scene().get("_gear_pick")
+	if gp != null:
+		gp.picked.emit(g.run.gear_offer[0])
 	_ff_night(g)
 	g.night = null
 	# night 5 boss

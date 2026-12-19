@@ -9,6 +9,8 @@ var paid: int = 0
 ## Shop copies this unit stands for that never came out of the pool (Train recruit with too few copies
 ## left). Selling gives back only the copies really taken.
 var short: int = 0
+## Castle gear this unit wears (GearData id), or empty. One piece per unit.
+var gear: StringName = &""
 
 
 func _init(p_data: UnitData = null, p_star: int = 1, p_paid: int = 0) -> void:

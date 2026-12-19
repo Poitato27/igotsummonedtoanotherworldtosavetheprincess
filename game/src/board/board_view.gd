@@ -45,11 +45,17 @@ signal drag_started(unit: Variant, sell_price: int)
 signal drag_ended
 ## Three copies merged and this unit (OwnedUnit) went up to `star` (for a toast or a sound).
 signal star_up(unit: Variant, star: int)
+## Gear pick (gear_pick on): a click, or the cursor's accept, chose one of your units (zone, index), or a
+## spot with none (-1, -1).
+signal unit_picked(zone: int, index: int)
 
 enum Mode { EMPTY, PREP, FIGHT }
 
 ## Turn off to stop the board reading ui_* actions (when a menu over it has focus).
 var input_enabled: bool = true
+## Castle gear: while on, a click or the cursor's accept picks a unit for a piece instead of picking the
+## unit up (the night screen turns it on when a gear token is chosen).
+var gear_pick: bool = false
 var mode: Mode = Mode.EMPTY
 var speed: float = 1.0
 ## Height of the top HUD bar (at 1600x900; scaled with the view). The board fits below it so the
@@ -476,6 +482,14 @@ func _set_hover(bu: BoardUnit) -> void:
 func _gui_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
 	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
+		if mb.pressed and mode == Mode.PREP and gear_pick:
+			var pk: String = _mine_at(mb.position)
+			if pk != "":
+				unit_picked.emit(_key_zone(pk), _key_index(pk))
+			else:
+				unit_picked.emit(-1, -1)
+			accept_event()
+			return
 		if mb.pressed and mode == Mode.PREP:
 			var key: String = _mine_at(mb.position)
 			if key != "":
@@ -533,6 +547,16 @@ func _drop_target(p: Vector2) -> Array[int]:
 	if p.y > _board_rect.end.y:
 		return [-1, 0]
 	return []
+
+
+## Your unit under a point on the screen (a gear token dropped there): [zone, index], or [] for none.
+func mine_at_global(gp: Vector2) -> Array[int]:
+	if mode != Mode.PREP:
+		return []
+	var key: String = _mine_at(get_global_transform_with_canvas().affine_inverse() * gp)
+	if key == "":
+		return []
+	return [_key_zone(key), _key_index(key)]
 
 
 ## What selling a unit gives back (OwnedUnit.paid), or 0.
@@ -725,6 +749,12 @@ func _cursor_accept() -> void:
 	var key: String = _cursor_key()
 	if _cursor_on_foes():
 		return   # enemy previews can be looked at, not picked up, and nothing drops there
+	if gear_pick:
+		if _prep_units.has(key):
+			unit_picked.emit(_key_zone(key), _key_index(key))
+		else:
+			unit_picked.emit(-1, -1)
+		return
 	if _held_key == "":
 		if _prep_units.has(key):
 			_held_key = key

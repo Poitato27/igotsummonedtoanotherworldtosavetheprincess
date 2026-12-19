@@ -44,6 +44,12 @@ func _draw() -> void:
 		draw_circle(bc, 8.0 * d, Color(0.78, 0.14, 0.1))
 		draw_rect(Rect2(bc.x - 1.4 * d, bc.y - 5.5 * d, 2.8 * d, 7.0 * d), Color(1, 0.95, 0.85))
 		draw_circle(bc + Vector2(0, 4.2 * d), 1.5 * d, Color(1, 0.95, 0.85))
+	# Castle gear: a small token right of the bar (on the bench, right of the stars).
+	if not unit.ghost and not unit.enemy:
+		var g: GearData = _gear()
+		if g != null:
+			var gc := Vector2(w * 0.5 + 14.0 * d, y + h * 0.5) if not benched else Vector2(w * 0.5 - 2.0 * d, y - 9.0 * d)
+			GearBadge.paint(self, g, gc, 13.0 * d)
 	# Star mark above the bar.
 	var r: float = 5.5 * d
 	var sy: float = y - r - 3.0 * d
@@ -65,6 +71,15 @@ func _draw() -> void:
 		var pos := Vector2(-tw * 0.5, sy - r - 8.0 * d)
 		draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0.08, 0.05, 0.03))
 		draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 0.96, 0.88))
+
+
+## The piece of castle gear the unit wears (OwnedUnit in prep, CombatUnit in a fight), or null.
+func _gear() -> GearData:
+	var src: Object = unit.source as Object
+	if src == null:
+		return null
+	var id: Variant = src.get("gear")
+	return GearSet.find(StringName(id)) if id is StringName and id != &"" else null
 
 
 ## Size of star i during a star-up pop (t seconds in; t < 0 = no pop): 0 until its turn, then a

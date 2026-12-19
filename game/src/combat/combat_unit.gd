@@ -64,6 +64,13 @@ var dodge_pm: int = 0
 var crit_pm: int = 0
 var early_attack_pm: int = 1000
 var early_until: int = 0
+## Castle gear: which piece (for the board and the sheet; not in the hash), the start taunt, the one heal
+## (0 once used) and the one stun on the first attack (0 once used).
+var gear: StringName = &""
+var taunt_count: int = 0
+var taunt_ticks: int = 0
+var heal_once_pm: int = 0
+var snare_ticks: int = 0
 
 # Timed buffs and debuffs: parallel arrays
 var mod_stat: PackedInt32Array = PackedInt32Array()

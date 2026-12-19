@@ -45,6 +45,12 @@ var _fighting: bool = false
 var _hold_top: bool = false
 var _last: Dictionary = {}
 var _bond_ids: Array[StringName] = []
+## Castle gear: the tray, the hint while a token waits for a unit, the open gear pick, and the tray
+## entry (CastleGear.owned) chosen for a pick ({} = none).
+var _gear_tray: GearTray
+var _gear_hint: Label
+var _gear_pick: GearPick
+var _gear_sel: Dictionary = {}
 
 
 func _ready() -> void:
@@ -71,6 +77,7 @@ func _ready() -> void:
 	_sheet.size = Vector2(320, 650)
 	add_child(_sheet)
 	_build_shelf()
+	_build_gear()
 	_boss_bar = BossBar.new()
 	_boss_bar.visible = false
 	add_child(_boss_bar)
@@ -231,6 +238,7 @@ func refresh() -> void:
 		_start.disabled = night.on_board_count() == 0
 		_start.text = "Start\nfight"
 	_place_bench_hint()
+	_refresh_gear()
 	_maybe_boss_card()
 	NightTips.check(self)   # r3tut: first-time tips and the tutorial's lessons
 
@@ -340,7 +348,9 @@ func _chip(name: String, col: Color, rule: String, id: StringName = &"") -> Roun
 
 func restore_focus() -> void:
 	_apply_speed()
-	if _boss_card != null and is_instance_valid(_boss_card) and not _boss_card.is_queued_for_deletion():
+	if _gear_pick != null:
+		_gear_pick.restore_focus()
+	elif _boss_card != null and is_instance_valid(_boss_card) and not _boss_card.is_queued_for_deletion():
 		_boss_card.restore_focus()
 	elif _result != null and _result_next != null:
 		_result_next.grab_focus()
@@ -420,14 +430,22 @@ func _input(e: InputEvent) -> void:
 	if _fighting and can_skip() and e is InputEventKey and (e as InputEventKey).physical_keycode == KEY_SPACE:
 		get_viewport().set_input_as_handled()
 		return
-	if _fighting or _result != null or Game.get("_pause") != null:
+	if _fighting or _result != null or Game.get("_pause") != null or _gear_pick != null:
+		return
+	if not _gear_sel.is_empty() and e.is_action_pressed("ui_cancel") and not e.is_action_pressed("pause"):
+		get_viewport().set_input_as_handled()
+		_gear_choose({})
 		return
 	if ButtonPrompt.pressed(e, &"start_fight"):   # r2shop: Space / RT starts the fight (R1-INPUT-T10)
 		get_viewport().set_input_as_handled()   # r2shop
 		_start_fight()   # r2shop
 		return   # r2shop
 	var f: Control = get_viewport().gui_get_focus_owner()
-	if f != null and e.is_action_pressed("ui_up") and (f is ShopCard or f == _reroll or f == _lock or f == _start):
+	if f != null and e.is_action_pressed("ui_up") and (f == _reroll or f == _lock) and _gear_tray.visible and _gear_tray.first_token() != null:
+		get_viewport().set_input_as_handled()   # up from Reroll or Lock goes to the gear tray first
+		_gear_tray.first_token().grab_focus()
+		return
+	if f != null and e.is_action_pressed("ui_up") and (f is ShopCard or f == _reroll or f == _lock or f == _start or _gear_tray.is_top_row(f)):
 		get_viewport().gui_release_focus()
 		get_viewport().set_input_as_handled()
 		board.input_enabled = true
@@ -463,8 +481,9 @@ func _buy_key(e: InputEvent) -> int:
 # ---------------------------------------------------------------- fight
 
 func _start_fight() -> void:
-	if _fighting or night.on_board_count() == 0 or _result != null:
+	if _fighting or night.on_board_count() == 0 or _result != null or _gear_pick != null:
 		return
+	_gear_choose({})
 	_close_boss_card()
 	var boss: UnitData = night.run.boss_for(night.run.night) if night.is_boss_fight() else null
 	_fighting = true
@@ -681,11 +700,143 @@ func _next() -> void:
 	_boss_unit = null
 	_hold_top = false
 	if night.is_over() or night.run.is_over():
+		if not night.run.is_over() and not night.run.gear_offer.is_empty():
+			_show_gear_pick(func() -> void: Game.end_night())   # the elite win's gear first
+			return
 		Game.end_night()
 		return
 	_sheet.show_empty()
 	refresh()
 	restore_focus()
+
+
+# ---------------------------------------------------------------- castle gear (CastleGear)
+
+func _build_gear() -> void:
+	_gear_tray = GearTray.new()
+	_gear_tray.name = "GearTray"
+	_gear_tray.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	add_child(_gear_tray)
+	_gear_tray.token_chosen.connect(_on_gear_token)
+	_gear_tray.token_dropped.connect(_on_gear_dropped)
+	_gear_hint = Period.shadowed(Period.label("", Period.SMALL, Period.CREAM, Period.BOLD_FONT))
+	_gear_hint.name = "GearHint"
+	_gear_hint.visible = false
+	_gear_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_gear_hint)
+	board.unit_picked.connect(_on_gear_unit_picked)
+
+
+## The tray under the traits scroll, left of the bench; hidden in fights and when you own no gear.
+func _refresh_gear() -> void:
+	var busy: bool = _fighting or _result != null or night.is_over()
+	if busy:
+		_gear_choose({})
+	_gear_tray.set_items(CastleGear.owned(night.run))
+	_gear_tray.visible = _gear_tray.visible and not busy
+	# Kept by offsets from the bottom-left corner, just above the shelf.
+	_gear_tray.offset_left = 22
+	_gear_tray.offset_right = 22 + _gear_tray.custom_minimum_size.x
+	_gear_tray.offset_bottom = -118
+	_gear_tray.offset_top = -118 - _gear_tray.custom_minimum_size.y
+	_maybe_gear_pick()
+
+
+## A gear win waiting from before (you left at the pick): the pick comes first in prep.
+func _maybe_gear_pick() -> void:
+	if _gear_pick != null or _fighting or _result != null or night.is_over() or night.run.gear_offer.is_empty():
+		return
+	_show_gear_pick(func() -> void: restore_focus())
+
+
+func _show_gear_pick(then: Callable) -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 13
+	layer.name = "GearPickLayer"
+	add_child(layer)
+	_gear_pick = GearPick.new()
+	_gear_pick.theme = Period.theme()
+	_gear_pick.choices = CastleGear.offer_list(night.run)
+	_gear_pick.picked.connect(func(id: StringName) -> void:
+		CastleGear.pick(night.run, id)
+		_gear_pick = null
+		layer.queue_free()
+		if not night.is_over():
+			refresh()
+		then.call())
+	layer.add_child(_gear_pick)
+
+
+func _on_gear_token(i: int) -> void:
+	if _fighting or _result != null or i >= _gear_tray.items.size():
+		return
+	var e: Dictionary = _gear_tray.items[i]
+	if not _gear_sel.is_empty() and _gear_sel["gear"] == e["gear"] and _gear_sel["tray"] == e["tray"] and _gear_sel["index"] == e["index"]:
+		_gear_choose({})   # the same token again: put it down
+		return
+	_gear_choose(e)
+	_gear_tray.chosen = i
+	# The pad goes on to the board's cursor to pick the unit.
+	get_viewport().gui_release_focus()
+	board.input_enabled = true
+
+
+## Chooses a tray entry for a pick ({} = stop picking) and shows the hint over the bench.
+func _gear_choose(e: Dictionary) -> void:
+	_gear_sel = e
+	board.gear_pick = not e.is_empty()
+	if _gear_tray != null:
+		_gear_tray.chosen = -1
+	if _gear_hint == null:
+		return
+	_gear_hint.visible = not e.is_empty()
+	_place_bench_hint()
+	if e.is_empty():
+		return
+	var g: GearData = e["gear"]
+	var t: String = "Pick a unit to wear the %s." % g.display_name
+	if e["unit"] != null:
+		t = "Pick a unit to wear the %s, or an empty spot to take it off." % g.display_name
+	_gear_hint.text = t
+	_gear_hint.reset_size()
+	var c: Vector2 = board.bench_to_screen(BoardGeometry.PAINTED_BENCH_SLOTS / 2)
+	_gear_hint.position = Vector2(c.x - _gear_hint.size.x * 0.5, c.y + 34.0 * board.stage.scale.x)
+
+
+func _on_gear_unit_picked(zone: int, index: int) -> void:
+	if _gear_sel.is_empty():
+		return
+	var e: Dictionary = _gear_sel
+	_gear_choose({})
+	_gear_to(e, zone, index)
+	restore_focus()
+
+
+func _on_gear_dropped(i: int, at: Vector2) -> void:
+	if _fighting or _result != null or i >= _gear_tray.items.size():
+		return
+	_gear_choose({})
+	var e: Dictionary = _gear_tray.items[i]
+	var t: Array[int] = board.mine_at_global(at)
+	if not t.is_empty():
+		_gear_to(e, t[0], t[1])
+	elif e["unit"] != null and _gear_tray.get_global_rect().grow(12.0).has_point(at):
+		night.unequip_gear(e["zone"], e["index"])
+
+
+## Puts a tray entry on a unit (zone -1: off, back into the tray).
+func _gear_to(e: Dictionary, zone: int, index: int) -> void:
+	if zone < 0:
+		if e["unit"] != null:
+			night.unequip_gear(e["zone"], e["index"])
+		return
+	if int(e["tray"]) >= 0:
+		night.equip_gear(int(e["tray"]), zone as NightState.Zone, index)
+	elif int(e["zone"]) != zone or int(e["index"]) != index:
+		night.move_gear(e["zone"], e["index"], zone as NightState.Zone, index)
+	var o: OwnedUnit = night.run.unit_at(zone, index)
+	if o != null:
+		_sheet.show_unit(o, night.active_traits())
 
 
 # ---------------------------------------------------------------- the boss
@@ -744,7 +895,7 @@ func _mark_boss(boss: UnitData) -> void:
 ## The bench-full hint on the wall under the bench, before a buy fails.
 func _place_bench_hint() -> void:
 	var full: bool = night.run.bench.find(null) < 0
-	_bench_hint.visible = full and not _fighting and _result == null and not night.is_over()
+	_bench_hint.visible = full and not _fighting and _result == null and not night.is_over() and _gear_sel.is_empty()
 	if not _bench_hint.visible:
 		return
 	_bench_hint.reset_size()

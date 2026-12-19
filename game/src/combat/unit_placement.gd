@@ -16,6 +16,15 @@ var rule_x: int = 1
 var armor_flat: int = 0
 ## Shield at fight start, per mille of max health, lasts the whole fight (the Chapel's Holy water).
 var shield_pm: int = 0
+## Castle gear (GearData.apply). All 0 / empty = no gear, and the fight plays exactly as before.
+var gear: StringName = &""
+var range_bonus: int = 0
+var burn_hit_pm: int = 0
+var burn_hit_ticks: int = 0
+var taunt_count: int = 0
+var taunt_ticks: int = 0
+var heal_once_pm: int = 0
+var snare_ticks: int = 0
 
 
 func _init(p_data: UnitData = null, p_star: int = 1, p_hex: int = Hex.INVALID) -> void:

@@ -189,6 +189,10 @@ func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
 		discs.add_child(StatDisc.new(str(st["attack"]), "Attack"))
 		discs.add_child(StatDisc.new(str(st["range"]), "Range"))
 		_body.add_child(discs)
+	# castle gear (one piece per unit)
+	var g: GearData = gear_of(unit)
+	if g != null:
+		_body.add_child(gear_row(g))
 	# ability
 	if d.ability != null:
 		_body.add_child(HSeparator.new())
@@ -213,6 +217,37 @@ func show_unit(unit: Variant, board_traits: Array[Dictionary] = []) -> void:
 		for t: TraitData in d.traits:
 			var count: int = _count_of(board_traits, t)
 			_body.add_child(_trait_bar(t, count, count))
+
+
+## The piece of castle gear an OwnedUnit or CombatUnit wears, or null.
+static func gear_of(unit: Variant) -> GearData:
+	var o: Object = unit as Object
+	if o == null or unit is UnitData:
+		return null
+	var id: Variant = o.get("gear")
+	return GearSet.find(StringName(id)) if id is StringName else null
+
+
+## The gear line: the token, the piece's name and its one-line rule.
+static func gear_row(g: GearData) -> Control:
+	var row := HBoxContainer.new()
+	row.name = "GearRow"
+	row.add_theme_constant_override("separation", 8)
+	var b := GearBadge.make(g, 17.0)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(b)
+	var t := RichTextLabel.new()
+	t.bbcode_enabled = true
+	t.fit_content = true
+	t.scroll_active = false
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.add_theme_font_size_override("normal_font_size", Period.CAPTION)
+	t.add_theme_font_size_override("bold_font_size", Period.SMALL)
+	t.add_theme_font_override("bold_font", Period.XBOLD_FONT)
+	t.add_theme_color_override("default_color", Period.INK)
+	t.text = "[b]%s[/b]\n%s" % [g.display_name, g.text]
+	row.add_child(t)
+	return row
 
 
 ## A unit in the shop: her sheet, how many copies you have toward a star, and what her traits would

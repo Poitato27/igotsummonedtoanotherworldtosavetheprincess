@@ -46,6 +46,7 @@ var _burn_until: PackedInt32Array = PackedInt32Array()
 var _casts: Array[Array] = []
 var _revived: bool = false   # the Second Wind boon was used this fight
 var _malgrave_called: bool = false   # [caster id, target ids (PackedInt32Array), EffectData]
+var _gear_heals_on: bool = false   # a Healing Potion is in this fight
 
 
 func _init(p_setup: FightSetup) -> void:
@@ -64,6 +65,7 @@ func _init(p_setup: FightSetup) -> void:
 	_buy_shields()
 	_ambush_jumps()
 	_rogue_jumps()
+	_gear_taunts()
 	if p_setup.boss_rule == &"brannoc":
 		_brannoc_charge()
 
@@ -196,6 +198,9 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 			if x >= 2 and et.target_rule == EnemyTypeData.TargetRule.BACKLINE_FIRST:
 				u.early_attack_pm = 2000
 				u.early_until = cfg.ticks_per_second
+	if p.burn_hit_pm > 0:   # Oil Flask
+		u.burn_on_hit_pm = maxi(u.burn_on_hit_pm, p.burn_hit_pm)
+		u.burn_ticks = maxi(u.burn_ticks, p.burn_hit_ticks)
 	u.max_hp = FixedMath.apply_pm(health, 1000 + health_bonus)
 	u.hp = u.max_hp
 	u.attack = FixedMath.apply_pm(atk, 1000 + atk_bonus)
@@ -210,6 +215,15 @@ func _make_unit(p: UnitPlacement, team: CombatUnit.Team) -> CombatUnit:
 		u.attack_range = maxi(1, u.attack_range + setup.ranged_range_delta)
 	if team == CombatUnit.Team.PLAYER and setup.archer_range_delta != 0 and (d.role == UnitData.Role.ARCHER or d.has_trait(&"archer")):
 		u.attack_range = maxi(1, u.attack_range + setup.archer_range_delta)
+	if p.range_bonus != 0:   # Longbow
+		u.attack_range = maxi(1, u.attack_range + p.range_bonus)
+	u.gear = p.gear
+	u.taunt_count = p.taunt_count
+	u.taunt_ticks = p.taunt_ticks
+	u.heal_once_pm = p.heal_once_pm
+	u.snare_ticks = p.snare_ticks
+	if p.heal_once_pm > 0:
+		_gear_heals_on = true
 	u.ability_pm = FixedMath.apply_pm(cfg.star_ability_pm[s], maxi(0, 1000 + ap_bonus))
 	u.heal_pm = maxi(0, 1000 + heal_bonus)
 	if u.burn_on_hit_pm > 0:
@@ -306,6 +320,45 @@ func _rogue_jumps() -> void:
 				u.hex = best
 				_occ[best] = u.id
 				break
+
+
+## Tower Shield: at the start, the wearer's nearest enemies (fewest hexes, then lowest id) go for it.
+func _gear_taunts() -> void:
+	for u: CombatUnit in units:
+		if u.taunt_count <= 0:
+			continue
+		var foes: Array[CombatUnit] = []
+		for v: CombatUnit in units:
+			if v.side != u.side:
+				foes.append(v)
+		foes.sort_custom(func(a: CombatUnit, b: CombatUnit) -> bool:
+			var da: int = Hex.distance(u.hex, a.hex)
+			var db: int = Hex.distance(u.hex, b.hex)
+			return da < db or (da == db and a.id < b.id))
+		for i: int in mini(u.taunt_count, foes.size()):
+			foes[i].taunt_by = u.id
+			foes[i].taunt_until = u.taunt_ticks
+
+
+## Healing Potion: once a fight, the first ally below half health (the lowest share first) heals.
+## Runs after the hits land and before the fallen are taken off, so a unit at 0 health is not saved.
+func _gear_heals() -> void:
+	for u: CombatUnit in units:
+		if u.heal_once_pm <= 0 or not u.alive or u.hp <= 0:
+			continue
+		var best: CombatUnit = null
+		for v: CombatUnit in units:
+			if v.alive and v.side == u.side and v.hp > 0 and v.hp * 2 < v.max_hp:
+				if best == null or v.hp * best.max_hp < best.hp * v.max_hp:
+					best = v
+		if best == null:
+			continue
+		var before: int = best.hp
+		best.hp = mini(best.max_hp, best.hp + FixedMath.apply_pm(best.max_hp, u.heal_once_pm))
+		u.healing_done += best.hp - before
+		u.heal_once_pm = 0
+		if _record:
+			_log(Ev.HEAL, best.id, best.hp - before, 0)
 
 
 # ---------------------------------------------------------------- boss rules
@@ -436,6 +489,8 @@ func step() -> void:
 	_apply_casts()
 	_apply_burns()
 	_apply_hits()
+	if _gear_heals_on:
+		_gear_heals()
 	_remove_dead()
 	if setup.boss_rule == &"malgrave" and not _malgrave_called:
 		_malgrave_half()
@@ -572,6 +627,12 @@ func _do_attack(u: CombatUnit, t: CombatUnit) -> void:
 		_burn_tgt.append(t.id)
 		_burn_ps.append(FixedMath.apply_pm(dmg, u.burn_on_hit_pm))
 		_burn_until.append(tick + u.burn_ticks)
+	if u.snare_ticks > 0:   # Rope Snare: the first attack stuns (lands with the casts)
+		var fx := EffectData.new()
+		fx.kind = EffectData.Kind.STUN
+		fx.duration_ticks = u.snare_ticks
+		_casts.append([u.id, PackedInt32Array([t.id]), fx])
+		u.snare_ticks = 0
 	u.mana = mini(u.mana + cfg.mana_per_attack, maxi(u.max_mana, 0))
 	if u.stacks < u.max_stacks:
 		u.stacks += 1

@@ -75,6 +75,9 @@ var hangout_day: Dictionary = {}
 var boons: Array[StringName] = []
 ## True after beating the night 5 boss until you pick a boon.
 var boon_pending: bool = false
+## Castle gear (CastleGear): pieces in the tray (not on a unit), and the elite win's open offer of 3.
+var gear_tray: Array[StringName] = []
+var gear_offer: Array[StringName] = []
 
 # The castle this run uses (CastleBuys holds the rules). Set by use_castle() before night 1.
 ## Building id -> level (0 = not built).
@@ -574,6 +577,7 @@ func fit_board() -> void:
 		if slot >= 0:
 			bench[slot] = o
 		else:
+			CastleGear.take_off(self, o)
 			gold += o.paid
 			ledger["spent"] = int(ledger.get("spent", 0)) - o.paid
 			pool.give(o.data, o.copies())
@@ -712,6 +716,7 @@ func combine_all() -> bool:
 					var other: OwnedUnit = unit_at(c[i][0], c[i][1])
 					keep.paid += other.paid
 					keep.short += other.short
+					CastleGear.merge(self, keep, other)
 					_remove_at(c[i][0], c[i][1])
 				keep.star += 1
 				any = true
@@ -862,6 +867,7 @@ func to_dict() -> Dictionary:
 		"night_state": night_state.to_dict() if night_state != null else null,
 		"log": night_log.duplicate(true), "day_buys": _day_buys.duplicate(),
 		"bond_due": _ids_out(bond_due), "champion_fought_night": champion_fought_night,
+		"gear": CastleGear.tray_out(self),
 	}
 
 
@@ -914,6 +920,7 @@ static func from_dict(p_content: ContentSet, d: Dictionary) -> RunState:
 	r._day_buys = _strings_in(d.get("day_buys", []))
 	r.bond_due = _ids_in(d.get("bond_due", {}))
 	r.champion_fought_night = int(d.get("champion_fought_night", -1))
+	CastleGear.tray_in(r, d.get("gear", null))
 	var ns: Variant = d.get("night_state", null)
 	r.night_state = null
 	if ns is Dictionary and not bool(ns.get("over", false)):
@@ -1023,7 +1030,10 @@ static func _ids_in(src: Variant) -> Dictionary:
 static func _unit_out(o: OwnedUnit) -> Variant:
 	if o == null:
 		return null
-	return {"id": String(o.data.id), "star": o.star, "paid": o.paid, "short": o.short}
+	var out: Dictionary = {"id": String(o.data.id), "star": o.star, "paid": o.paid, "short": o.short}
+	if o.gear != &"":
+		out["gear"] = String(o.gear)
+	return out
 
 
 func _unit_in(v: Variant) -> OwnedUnit:
@@ -1034,4 +1044,6 @@ func _unit_in(v: Variant) -> OwnedUnit:
 		return null
 	var o := OwnedUnit.new(u, int(v.get("star", 1)), int(v.get("paid", 0)))
 	o.short = int(v.get("short", 0))
+	if CastleGear.data(StringName(str(v.get("gear", "")))) != null:
+		o.gear = StringName(str(v.get("gear", "")))
 	return o

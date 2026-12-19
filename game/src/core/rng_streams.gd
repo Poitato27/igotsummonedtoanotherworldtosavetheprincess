@@ -10,6 +10,7 @@ enum Stream {
 	ENEMY_TYPE = 5,
 	BOONS = 7,
 	COMBAT = 9,
+	GEAR = 11,
 }
 
 
