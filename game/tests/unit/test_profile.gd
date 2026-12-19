@@ -73,7 +73,7 @@ func test_difficulty_opens_by_winning() -> void:
 	assert_eq(p.difficulty_open, 2)
 	assert_false(p.difficulty_is_open(2), "levels 2+ need castle level 4")
 	assert_eq(p.difficulty_lock_text(2), "Needs castle level 4")
-	assert_eq(p.difficulty_lock_text(3), "Win on level 2 to open")
+	assert_eq(p.difficulty_lock_text(3), "Win on Danger 2 to open")
 	p.castle_level = 4
 	assert_true(p.difficulty_is_open(2))
 	p.add_run(_won_run(RunState.NORMAL))

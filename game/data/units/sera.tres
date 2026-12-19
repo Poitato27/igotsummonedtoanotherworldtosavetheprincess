@@ -21,7 +21,7 @@ duration_ticks = 60
 [sub_resource type="Resource" id="Resource_2gvyy"]
 script = ExtResource("2_ability")
 display_name = "Flame Duel"
-text = "Hits the target for 420 damage and burns it for 60 a second for 3 s."
+text = "Hits the target for 420 damage and burns it for 60 a second for 3 seconds."
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_dybo3"), SubResource("Resource_qsig2")])
 
 [resource]

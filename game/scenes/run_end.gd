@@ -68,11 +68,11 @@ static func story_line(run: RunState) -> String:
 	if run.won():
 		return "The king's army reached Greywall at dawn. Malgrave's banners are gone from the tree line."
 	if run.night <= 0:
-		return "The walls broke on the first night. Next time, fill the board before you start a fight."
+		return "Your castle fell on the first night. Next time, fill the board before you start a fight."
 	var held: int = clampi(run.nights_survived(), 0, RunState.NIGHTS)
 	if held <= 0:
-		return "The walls broke on night %d. Next time, fill the board before you start a fight." % run.night
-	return "The walls broke on night %d. You held for %d %s." % [run.night, held, "night" if held == 1 else "nights"]
+		return "Your castle fell on night %d. Next time, fill the board before you start a fight." % run.night
+	return "Your castle fell on night %d. You held for %d %s." % [run.night, held, "night" if held == 1 else "nights"]
 
 
 ## The Renown rows: [name, math, value]. They always add up to renown_earned(): a "Level N" row carries the
@@ -238,7 +238,7 @@ func _advisor_line(v: VBoxContainer, run: RunState, won: bool) -> void:
 ## New run: the wax seal, bottom right. To the castle: bottom left.
 func _buttons() -> void:
 	_castle = IronButton.new()
-	_castle.text = "To the castle"
+	_castle.text = "To the castle grounds"
 	_castle.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_castle.position = Vector2(34, -78)
 	_castle.pressed.connect(func() -> void: Game.goto(Game.CASTLE))

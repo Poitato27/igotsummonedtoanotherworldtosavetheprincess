@@ -82,7 +82,7 @@ static func _loss_line(ns: NightState, r: FightResult) -> String:
 	if et != null and et.target_rule == EnemyTypeData.TargetRule.BACKLINE_FIRST and r.first_fall_back:
 		return "Their %s jumped your back row." % et.display_name
 	if r.outcome == FightResult.Outcome.LOSS_TIME:
-		return "Time ran out with %d enem%s still up. You needed more damage." % [r.enemies_alive, "y" if r.enemies_alive == 1 else "ies"]
+		return "Time ran out with %d enem%s still standing. You needed more damage." % [r.enemies_alive, "y" if r.enemies_alive == 1 else "ies"]
 	for t: Dictionary in ns.active_traits():
 		var td: TraitData = t["trait"]
 		var count: int = t["count"]
@@ -94,7 +94,7 @@ static func _loss_line(ns: NightState, r: FightResult) -> String:
 	if et != null:
 		match et.id:
 			&"casters":
-				return "Their Casters' spells hit too hard."
+				return "Their Casters' skills hit too hard."
 			&"brutes":
 				return "Their Brutes were too tough to bring down."
 			&"raiders":

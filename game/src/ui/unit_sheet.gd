@@ -436,7 +436,7 @@ func show_tally(sim: CombatSim) -> void:
 		_clear()
 		_portrait.visible = false
 		_seal.visible = true
-		_ribbon.text = "Battle tally"
+		_ribbon.text = "Fight report"
 		_ribbon.blue = false
 		var tabs := HBoxContainer.new()
 		tabs.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -6,7 +6,7 @@
 script = ExtResource("1_la3wy")
 id = &"vex_army"
 display_name = "Vex's army"
-rule_text = "Vex and her soldiers. Vex counts as 4 threat."
+rule_text = "Vex and her soldiers. Vex counts as 4 enemies."
 color = Color(0.25, 0.2, 0.4, 1)
 melee_names = PackedStringArray("Footman", "Soldier", "Veteran", "Champion", "Warlord")
 ranged_names = PackedStringArray("Archer", "Crossbow", "Marksman", "Ranger", "Sharpeye")

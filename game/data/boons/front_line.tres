@@ -6,7 +6,7 @@
 script = ExtResource("1_boon")
 id = &"front_line"
 display_name = "Hold the Line"
-text = "Your melee units get 8% more health."
+text = "Your units that fight up close get 8% more health."
 glyph = "H"
 color = Color(0.4196, 0.2902, 0.1647, 1)
 who = 3

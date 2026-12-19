@@ -20,7 +20,7 @@ duration_ticks = 60
 [sub_resource type="Resource" id="Resource_o2605"]
 script = ExtResource("2_ability")
 display_name = "Burning Strike"
-text = "Hits the target for 140 damage and burns it for 40 a second for 3 s."
+text = "Hits the target for 140 damage and burns it for 40 a second for 3 seconds."
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_wvx7j"), SubResource("Resource_b2db1")])
 
 [resource]

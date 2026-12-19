@@ -119,7 +119,7 @@ func difficulty_lock_text(level: int) -> String:
 	if level > difficulty_open:
 		if level == 1:
 			return "Win a run on Normal to open"
-		return "Win on level %d to open" % (level - 1)
+		return "Win on Danger %d to open" % (level - 1)
 	return "Needs castle level %d" % DIFFICULTY_CASTLE_LEVEL
 
 

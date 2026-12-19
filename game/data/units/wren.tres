@@ -23,7 +23,7 @@ duration_ticks = 20
 [sub_resource type="Resource" id="Resource_6dll3"]
 script = ExtResource("2_ability")
 display_name = "Ward Bolt"
-text = "Shoots the target for 180 damage and stuns it for 1 s."
+text = "Shoots the target for 180 damage and stuns it for 1 second."
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_fgnnq"), SubResource("Resource_yr0wv"), SubResource("Resource_2kxkq")])
 
 [resource]

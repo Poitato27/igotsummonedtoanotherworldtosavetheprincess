@@ -194,7 +194,7 @@ func test_renown_rows_add_up_on_every_level() -> void:
 			sum += int(row[2])
 		assert_eq(sum, r.renown_earned(), "level %d rows add up" % level)
 		if level > 0:
-			assert_string_contains(String(run_end.renown_rows(r).back()[0]), "level %d" % level)
+			assert_string_contains(String(run_end.renown_rows(r).back()[0]), "Danger %d" % level)
 
 
 func test_story_line_night_0_is_the_first_night() -> void:

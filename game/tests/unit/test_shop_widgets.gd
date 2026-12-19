@@ -124,7 +124,7 @@ func test_odds_row_says_the_tier_and_what_the_next_one_opens() -> void:
 	add_child_autofree(o)
 	o.set_odds(ShopPool.odds(1), 1)
 	var t: String = o._get_tooltip(Vector2.ZERO)
-	assert_string_contains(t, "tier 1")
+	assert_string_contains(t, "up to 2 gold")
 	assert_string_contains(t, "70% chance to cost 1 gold")
 	assert_string_contains(t, "3-gold units")
 	o.set_odds(ShopPool.odds(4), 4)

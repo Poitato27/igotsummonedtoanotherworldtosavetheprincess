@@ -23,7 +23,7 @@ func _ready() -> void:
 	var t := Period.shadowed(Period.title_label("Pick a small boon" if small else "Pick a boon", 60, Color("fbf1da")), Color("2a1408"), 3)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	head.add_child(t)
-	var line: String = "You held the wall on night %d" % run.boon_from_night
+	var line: String = "You held the castle on night %d" % run.boon_from_night
 	if not small:
 		var boss: UnitData = run.boss_for(5)
 		var who: String = boss.full_name if boss != null and boss.full_name != "" else (boss.short_name if boss != null else "the boss")
@@ -138,7 +138,7 @@ class BoonCard extends PeriodButton:
 				return "For your castle"
 			&"coin":
 				return "For your gold"
-		return "For your army"
+		return "For your team"
 
 	func _draw() -> void:
 		var up: float = -10.0 if lit() else 0.0

@@ -239,7 +239,7 @@ func _build_footer() -> void:
 	else:
 		# the main action is the wax seal at the bottom right, Back (the title) at the bottom left
 		_start = WaxSeal.new()
-		_start.text = "Start\na run"
+		_start.text = "New\nrun"
 		_start.radius = 60.0
 		_start.font_size = 26
 		_start.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -523,7 +523,7 @@ func _day_panel(b: BuildingData) -> void:
 			elif line == null:
 				row.locked = true
 				row.effect = bd.text_at(lvl)
-				row.why = "All bought for this run." if bd.id != &"upgrade_keep" else "Your Keep is at its top tier."
+				row.why = "All bought for this run." if bd.id != &"upgrade_keep" else "Your shop already sells every unit."
 				row.focus_mode = Control.FOCUS_NONE
 			else:
 				row.effect = line.effect_text
@@ -553,7 +553,7 @@ func _why_text(bd: BuyData, line: DayBuy) -> String:
 	if bd.camp:
 		parts.append("one Camp order a night")
 	if line.power and run.power_today >= CastleBuys.SURCHARGE_FROM - 1:
-		parts.append("+%d gold: your %s power buy today" % [CastleBuys.surcharge(run.power_today), _nth(run.power_today + 1)])
+		parts.append("+%d gold: it's your %s power buy tonight" % [CastleBuys.surcharge(run.power_today), _nth(run.power_today + 1)])
 	var t: String = ", ".join(parts)
 	return t.substr(0, 1).to_upper() + t.substr(1) if t != "" else ""
 

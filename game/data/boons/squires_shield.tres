@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_boon")
 id = &"squires_shield"
-display_name = "Squire's Shield"
+display_name = "Squire's Armor"
 text = "Your Knights get 10% more armor."
 glyph = "S"
 color = Color(0.3333, 0.3804, 0.4784, 1)

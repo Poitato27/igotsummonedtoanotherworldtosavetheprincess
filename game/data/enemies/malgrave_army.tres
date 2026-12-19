@@ -6,7 +6,7 @@
 script = ExtResource("1_g3tfg")
 id = &"malgrave_army"
 display_name = "Malgrave's army"
-rule_text = "Lord Malgrave and his guard. Malgrave counts as 4 threat."
+rule_text = "Lord Malgrave and his guard. Malgrave counts as 4 enemies."
 color = Color(0.3, 0.1, 0.15, 1)
 melee_names = PackedStringArray("Footman", "Soldier", "Veteran", "Champion", "Warlord")
 ranged_names = PackedStringArray("Archer", "Crossbow", "Marksman", "Ranger", "Sharpeye")

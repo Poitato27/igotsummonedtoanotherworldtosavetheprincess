@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"mage"
 display_name = "Mage"
-text = "Mage abilities hit and heal harder. At 2: 20% harder. At 4: 50% harder."
+text = "Mage skills hit and heal harder. At 2: 20% harder. At 4: 50% harder."
 tiers = PackedInt32Array(2, 4)
 bonus_stat = 5
 bonus_values = PackedInt32Array(200, 500)

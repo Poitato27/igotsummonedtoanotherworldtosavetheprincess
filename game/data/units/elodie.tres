@@ -21,7 +21,7 @@ duration_ticks = 60
 [sub_resource type="Resource" id="Resource_udba3"]
 script = ExtResource("2_ability")
 display_name = "Blue Light"
-text = "Heals the most hurt ally for 240 and shields it for 120 for 3 s."
+text = "Heals the most hurt ally for 240 and shields it for 120 for 3 seconds."
 target = 2
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_jh3nh"), SubResource("Resource_7v7re")])
 

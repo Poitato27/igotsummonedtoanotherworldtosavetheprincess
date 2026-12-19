@@ -28,7 +28,7 @@ const FALLBACK: Dictionary = {
 		},
 		"malgrave": {
 			"rule": "At half health he calls two elite guards and gets a shield of 20% of his health.",
-			"answer": "Kill the guards fast, and keep your big spells for the second half.",
+			"answer": "Kill the guards fast, and save your big skills for the second half.",
 			"loss": "Malgrave's guards held the line until he won.",
 		},
 	},

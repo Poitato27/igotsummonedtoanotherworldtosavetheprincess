@@ -219,7 +219,7 @@ func refresh() -> void:
 	elif Bond.done_today(run, selected):
 		_info.text = "You already spent today's evening with [b]%s[/b]. Pick someone else." % name
 	elif heart > 0 and not StoryText.has_heart(selected, heart):
-		_info.text = "[b]%s[/b] has heart %d ready, but its story isn't written yet. It stays ready for later." % [name, heart]
+		_info.text = "[b]%s[/b] has heart %d ready. Its scene comes in a later update, and the heart stays ready for it." % [name, heart]
 	elif heart > 0:
 		_info.text = "[b]%s[/b] has heart %d ready. Hanging out with her plays it." % [name, heart]
 	elif Bond.full_this_run(run, selected):

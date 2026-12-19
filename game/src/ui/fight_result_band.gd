@@ -1,6 +1,6 @@
 ## The fight result on the night screen (GDD section 5, "Fight result"): a slim oak-and-parchment band
 ## over the shop shelf, so the board with the units still standing stays in view. Win or loss, the gold,
-## the castle damage, the why line, the bond line, "See the tally" and the Next button.
+## the castle damage, the why line, the bond line, "See how it went" and the Next button.
 ##
 ## With auto_seconds > 0 it goes on by itself (a win after 2 s, a loss after 3.5 s), unless the mouse is
 ## over it or the player moves focus off the Next button; then it waits for a press.
@@ -124,7 +124,7 @@ func _ready() -> void:
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(buttons)
 	tally_button = IronButton.new()
-	tally_button.text = "See the tally"
+	tally_button.text = "See how it went"
 	tally_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	tally_button.pressed.connect(func() -> void: tally_pressed.emit())
 	buttons.add_child(tally_button)
