@@ -1,7 +1,7 @@
 {
  "min_iou": 0.7,
- "passed": 14,
- "total": 20,
+ "passed": 17,
+ "total": 24,
  "picks": {
   "back_hurt": "back_hurt_flati2i85_s3.png",
   "back_hurt@flati2i85": "back_hurt_flati2i85_s3.png",
@@ -19,8 +19,8 @@
   "front_idle@flati2i85": "front_idle_flati2i85_s3.png",
   "front_strike": "front_strike_flati2i85_s3.png",
   "front_strike@flati2i85": "front_strike_flati2i85_s3.png",
-  "front_swing": "front_swing_flati2i85_s3.png",
-  "front_swing@flati2i85": "front_swing_flati2i85_s3.png",
+  "front_swing": "front_swing_flati2i85_s4.png",
+  "front_swing@flati2i85": "front_swing_flati2i85_s4.png",
   "front_windup": "front_windup_flati2i85_s3.png",
   "front_windup@flati2i85": "front_windup_flati2i85_s3.png"
  },
@@ -64,6 +64,24 @@
     "file": "back_idle_flati2i85_s3.png",
     "guide": "flati2i85",
     "seed": 3
+   },
+   {
+    "shape": 0.855,
+    "prop": 0.759,
+    "spill": 0.046,
+    "score": 1.189,
+    "file": "back_idle_flati2i85_s4.png",
+    "guide": "flati2i85",
+    "seed": 4
+   },
+   {
+    "shape": 0.463,
+    "prop": 0.613,
+    "spill": 0.38,
+    "score": 0.389,
+    "file": "back_idle_flati2i85_s5.png",
+    "guide": "flati2i85",
+    "seed": 5
    }
   ],
   "back_strike": [
@@ -204,6 +222,24 @@
     "file": "front_swing_flati2i85_s3.png",
     "guide": "flati2i85",
     "seed": 3
+   },
+   {
+    "shape": 0.958,
+    "prop": 0.995,
+    "spill": 0.0,
+    "score": 1.455,
+    "file": "front_swing_flati2i85_s4.png",
+    "guide": "flati2i85",
+    "seed": 4
+   },
+   {
+    "shape": 0.952,
+    "prop": 0.993,
+    "spill": 0.0,
+    "score": 1.449,
+    "file": "front_swing_flati2i85_s5.png",
+    "guide": "flati2i85",
+    "seed": 5
    }
   ],
   "front_windup": [
@@ -228,6 +264,6 @@
   ]
  },
  "mean_shape_by_method": {
-  "flati2i85": 0.798
+  "flati2i85": 0.8
  }
 }
