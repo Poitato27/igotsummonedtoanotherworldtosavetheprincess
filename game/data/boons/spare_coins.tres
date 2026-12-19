@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"spare_coins"
+display_name = "Spare Coins"
+text = "+1 gold for every fight you lose."
+glyph = "C"
+color = Color(0.6118, 0.5216, 0.3137, 1)
+small = true
+gold_per_loss = 1

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"first_spark"
+display_name = "First Spark"
+text = "Your Mages start each fight with 10 mana."
+glyph = "F"
+color = Color(0.3608, 0.3020, 0.5490, 1)
+small = true
+who = 5
+trait_id = &"mage"
+start_mana = 10

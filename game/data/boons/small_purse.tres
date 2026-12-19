@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"small_purse"
+display_name = "Small Purse"
+text = "Get 6 gold right now."
+glyph = "G"
+color = Color(0.7255, 0.5961, 0.2471, 1)
+small = true
+gold_now = 6

@@ -20,7 +20,7 @@ const TIPS: Array = [
 	["Camp order", "Feast, Drill or Shield wall. You can give one a night, and each is best against one enemy type."],
 	["Enemy type", "The kind of army that attacks tonight: Raiders, Brutes, Casters or Ambushers."],
 	["Night modifier", "A rule for one night, like Fog or Full moon."],
-	["Boon", "A bonus for the rest of the run. You pick one after you beat the boss of night 5."],
+	["Boon", "A bonus for the rest of the run. You pick a small one after nights 2 and 7, and a bigger one after you beat the boss of night 5."],
 	["Castle level", "How big your castle is. You raise it with Renown, and it opens new buildings."],
 	["Bond", "How close you are to a unit. It grows when you win fights together and when you Hang Out."],
 	["Heart", "A step on a heroine's bond bar. Each heart opens a scene with her."],

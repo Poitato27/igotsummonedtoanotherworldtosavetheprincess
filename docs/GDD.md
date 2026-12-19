@@ -99,7 +99,7 @@ The game always uses the same word for the same thing (see [`WRITING_STYLE.md`](
 | **run buy** | A buy that lasts the rest of the run. It costs more each time you buy it. |
 | **Renown** | What you earn by playing runs. It upgrades buildings forever. |
 | **castle level** | How big your castle is (1 to 4). Bought with Renown. Opens new buildings. |
-| **boon** | A run-long bonus from the Chapel or from beating a boss. |
+| **boon** | A run-long bonus from the Chapel or from beating a boss. A **small boon** is a weaker one, picked after nights 2 and 7. |
 | **Final stand** | A second and last fight against Malgrave if you lose the first one and the castle still stands. |
 | **elite** | A tougher enemy with a "!" mark. The 5th fight of a night has one. |
 | **night modifier** | A rule for one night, like Fog or Full moon. |
@@ -616,10 +616,35 @@ more: instead of "night 8 is hard", you see "night 8 is Casters with Frost", so 
 
 ### Boons
 
-Boons are small run-long bonuses from the Chapel's Blessing and from the night 5 boss. The pool has
-12 boons, all built from shared effects, for example: "Your Knights start with 20 mana", "+1 gold for every fight
-you lose", "Your 1-cost units get +10% health", "Your first unit to fall each fight comes back with 30%
-health once". A boon never repeats in the same run.
+Boons are run-long bonuses. There are two pools, and every boon in both is built from the same shared
+effects (a stat or starting mana for some of your units, gold, castle health, or bringing back the first unit
+to fall).
+
+- **Boons** (12) come from the night 5 boss (pick 1 of 3) and the Chapel's Blessing. For example: "Your
+  Knights start each fight with 20 mana", "+2 gold for every fight you lose", "Your first unit to fall in a
+  fight comes back with 30% health".
+- **Small boons** (12) come from a pick of 1 of 3 after nights 2 and 7, before the day. They are weaker than
+  boons, but they come early, so each run gets a direction from the start. One of the 3 is always for a trait
+  that a unit on your board has, so the pick pushes a build. There is one small boon for each of the 7 traits,
+  and 5 for everyone:
+
+| Small boon | What it does |
+|---|---|
+| Squire's Shield | Your Knights get 10% more armor. |
+| Steady Aim | Your Archers attack 5% faster. |
+| Small Prayer | Your Clerics heal 10% more. |
+| First Spark | Your Mages start each fight with 10 mana. |
+| Leaf Song | Your Elven units' abilities hit 10% harder. |
+| Royal Bread | Your Royal Guard units get 6% more health. |
+| Hot Coals | Your Flame units hit 5% harder. |
+| Whetstone | Your melee units hit 4% harder. |
+| New Boots | Your 1-cost units get 8% more health. |
+| Small Purse | Get 6 gold right now. |
+| Spare Coins | +1 gold for every fight you lose. |
+| Fresh Mortar | Your castle gets 4 more max health, and 4 health back now. |
+
+The boss and the Chapel never offer small boons. A boon never repeats in the same run, and a pick you
+haven't made yet is saved with the run.
 
 ### Castle levels (between runs)
 

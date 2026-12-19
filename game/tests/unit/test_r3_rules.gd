@@ -92,7 +92,7 @@ func _fight(revive: int) -> CombatSim:
 func test_second_wind_brings_the_first_fallen_unit_back() -> void:
 	var b: BoonData = BoonSet.default().by_id(&"second_wind")
 	assert_not_null(b, "the 12th boon")
-	assert_eq(BoonSet.default().boons.size(), 12)
+	assert_eq(BoonSet.default().boons.filter(func(x: BoonData) -> bool: return not x.small).size(), 12, "12 big boons")
 	assert_eq(b.revive_first_pm, 300)
 	var plain: FightResult = _fight(0).run()
 	var again: FightResult = _fight(0).run()

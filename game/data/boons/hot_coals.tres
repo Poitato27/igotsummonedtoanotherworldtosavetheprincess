@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"hot_coals"
+display_name = "Hot Coals"
+text = "Your Flame units hit 5% harder."
+glyph = "H"
+color = Color(0.7059, 0.3490, 0.1529, 1)
+small = true
+who = 5
+trait_id = &"order_of_the_flame"
+stat = 2
+stat_pm = 50

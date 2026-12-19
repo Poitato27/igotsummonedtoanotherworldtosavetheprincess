@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BoonData" format=3]
+
+[ext_resource type="Script" path="res://src/run/boon_data.gd" id="1_boon"]
+
+[resource]
+script = ExtResource("1_boon")
+id = &"steady_aim"
+display_name = "Steady Aim"
+text = "Your Archers attack 5% faster."
+glyph = "A"
+color = Color(0.3255, 0.4510, 0.2471, 1)
+small = true
+who = 5
+trait_id = &"archer"
+stat = 3
+stat_pm = 50
