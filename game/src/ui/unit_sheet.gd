@@ -579,3 +579,6 @@ class _SwordSeal extends Control:
 		draw_line(base + n * 18.0, base - n * 18.0, Color("f6e7c2"), 6.0, true)
 		draw_line(base, base + a * 22.0, Color("f6e7c2"), 6.0, true)
 		draw_circle(base + a * 26.0, 6.0, Color("f6e7c2"))
+		if Living.enabled:   # the blade glints now and then
+			Living.watch(self)
+			Living.sparkle(self, tip + a * 10.0, 14.0, Living.clock(self), 20.0, 0.16, 0.4)

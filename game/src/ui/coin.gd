@@ -40,6 +40,9 @@ static func paint(ci: CanvasItem, c: Vector2, r: float, text: String, dull: bool
 		var t: float = float(i) / steps
 		ci.draw_circle(c + Vector2(-r * 0.15, -r * 0.18) * t, r * 0.84 * (1.0 - t * 0.85), face.darkened(0.25).lerp(hi, t * t))
 	ci.draw_arc(c, r * 0.84, 0, TAU, 48, Color(rim, 0.9), maxf(1.0, r * 0.05), true)
+	if not dull and Living.enabled:   # gold only sparkles now and then, never a moving flash
+		Living.watch(ci)
+		Living.sparkle(ci, c + Vector2(-r * 0.3, -r * 0.35), r * 0.9, Living.clock(ci), 11.0, 0.16, 0.25)
 	if text != "":
 		var fs: int = int(r * (0.95 if text.length() <= 2 else 0.75))
 		Period.text_centered(ci, Period.XBOLD_FONT, fs, text, c + Vector2(0, -r * 0.02), Color("3a2408"))

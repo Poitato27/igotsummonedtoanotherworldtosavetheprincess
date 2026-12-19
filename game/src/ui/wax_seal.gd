@@ -26,6 +26,12 @@ func _draw() -> void:
 	var pressed_now: bool = get_draw_mode() == DRAW_PRESSED or get_draw_mode() == DRAW_HOVER_PRESSED
 	if pressed_now:
 		c.y += 2.0
+	elif Living.enabled and not disabled and not Engine.is_editor_hint():
+		# every 7 or 8 seconds the seal gives a small wobble: a quiet nudge that it is your move
+		Living.watch(self)
+		var f: float = fposmod(Living.clock(self), 7.5)
+		if f < 0.6:
+			draw_set_transform_matrix(Living.pivot(c, sin(f / 0.6 * PI * 3.0) * (1.0 - f / 0.6) * 0.07))
 	var base: Color = Color("b8392c") if not blue else Color("2f56a8")
 	var dark: Color = Color("6a1610") if not blue else Color("16285e")
 	if disabled:

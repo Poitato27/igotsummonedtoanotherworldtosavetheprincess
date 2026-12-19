@@ -50,7 +50,11 @@ func _draw() -> void:
 	else:
 		# A surveyor's stake with a little flag: a plot waiting for a building.
 		draw_line(c + Vector2(-2, 15), c + Vector2(-2, -14), Color("d8c8a8"), 3.0)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-1, -14), c + Vector2(14, -9), c + Vector2(-1, -4)]), Color("b8392c") if not blue else Color("3d62b0"))
+		if Living.enabled:   # the little flag flutters
+			Living.watch(self)
+			Living.pennant(self, c + Vector2(-1, -14), 15.0, 10.0, Color("b8392c") if not blue else Color("3d62b0"), Living.clock(self))
+		else:
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-1, -14), c + Vector2(14, -9), c + Vector2(-1, -4)]), Color("b8392c") if not blue else Color("3d62b0"))
 		draw_line(c + Vector2(-10, 15), c + Vector2(8, 15), Color("d8c8a8"), 2.0)
 	if hot:
 		draw_arc(c, R + 6.0, 0, TAU, 48, Period.GOLD, 3.0, true)
@@ -59,6 +63,12 @@ func _draw() -> void:
 		draw_circle(d, 9.0, Color(0, 0, 0, 0.6))
 		draw_circle(d, 7.5, Period.GOLD)
 		draw_circle(d + Vector2(-1.5, -1.5), 3.0, Color("fff0b0"))
+		if Living.enabled:   # gold to spend here: the dot sparkles
+			Living.watch(self)
+			Living.sparkle(self, d, 9.0, Living.clock(self), 18.0, 0.25, 0.3)
+	elif built and Living.enabled:   # the gold rim catches a sparkle now and then
+		Living.watch(self)
+		Living.sparkle(self, c + Vector2(-R * 0.62, -R * 0.62), R * 0.5, Living.clock(self), 19.0, 0.1, 0.3)
 	var w: float = Period.TITLE_FONT.get_string_size(building.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 34.0
 	var ry: float = c.y + R + 14.0
 	if built:

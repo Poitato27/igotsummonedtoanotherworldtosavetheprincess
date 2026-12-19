@@ -64,8 +64,8 @@ func _draw() -> void:
 	var bar := Rect2(x, kc.y + 9, 150, 9)
 	draw_rect(bar.grow(2), Color("120a05"))
 	draw_rect(bar, Color("1a0d08"))
-	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(float(health) / maxf(1.0, health_max), 0.0, 1.0), bar.size.y)), Color("c0453a"))
-	draw_line(bar.position + Vector2(0, 1), bar.position + Vector2(bar.size.x * clampf(float(health) / maxf(1.0, health_max), 0.0, 1.0), 1), Color(1, 1, 1, 0.25), 1.5)
+	Living.liquid_bar(self, bar, float(health) / maxf(1.0, health_max), Color("c0453a"), Living.clock(self))
+	Living.watch(self)
 	if gold < 0:
 		return
 	var gx: float = x + 175.0
@@ -92,3 +92,6 @@ func _tower(c: Vector2) -> void:
 	for i: int in 3:
 		draw_rect(Rect2(c.x - 9 + i * 7, c.y - 9, 4, 6), col)
 	draw_rect(Rect2(c.x - 2, c.y + 2, 4, 6), Color("2c2b2e"))
+	# a small red pennant flies from the middle merlon
+	draw_line(Vector2(c.x, c.y - 9), Vector2(c.x, c.y - 17), col, 1.5)
+	Living.pennant(self, Vector2(c.x + 0.5, c.y - 17), 8.0, 4.5, Color("c0453a"), Living.clock(self) * 1.3)
