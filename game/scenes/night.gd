@@ -604,7 +604,7 @@ func _on_fight_finished(r: FightResult) -> void:
 	_skip.visible = false
 	if bool(_last.get("won", false)):
 		_last["bond"] = Bond.fight_won(Bond.profile(), night.run, _bond_ids)
-		if elite:
+		if not _heart_bark(_last["bond"]) and elite:
 			_elite_bark()
 	elif boss != null:
 		_last["why"] = BossLines.loss(boss)   # a lost boss fight names the boss's rule
@@ -618,6 +618,20 @@ func _on_first_cast(bu: BoardUnit) -> void:
 	if _barks == null or bu == null or bu.data == null:
 		return
 	_bark(bu, _barks.on_first_cast(bu.data.id))
+
+
+## A heroine still standing who reached a new heart says so (FightBarks.on_heart_reached). True when one did.
+func _heart_bark(bond: Dictionary) -> bool:
+	if _barks == null:
+		return false
+	for bu: BoardUnit in board.living_allies():
+		if bu.data == null or not bond.has(bu.data.id) or int((bond[bu.data.id] as Dictionary).get("hearts", 0)) <= 0:
+			continue
+		var b: Dictionary = _barks.on_heart_reached(bu.data.id)
+		if not b.is_empty():
+			_bark(bu, b)
+			return true
+	return false
 
 
 ## Elite fight won: one of the heroines still standing says so (if no bark came in the fight).

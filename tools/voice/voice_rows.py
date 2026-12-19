@@ -20,7 +20,10 @@ import vocommon as V
 
 HEARTS = V.ROOT / "game" / "data" / "text" / "hearts.json"
 BARKS = V.ROOT / "game" / "data" / "text" / "barks.json"
-BARK_TONES = {"first_cast": "determined", "elite_win": "triumphant"}
+BARK_TONES = {"first_cast": "determined", "elite_win": "triumphant", "heart_reached": "warm"}
+BARK_CONTEXT = {"first_cast": "Fight bark: she casts her spell for the first time in a fight.",
+                "elite_win": "Fight bark: the team just won the elite fight.",
+                "heart_reached": "After a won fight: she has grown closer to you and asks to see you later."}
 # Unit id -> voices.json speaker. Same map as the game's AudioDirector.SPEAKERS.
 SPEAKERS = {
     "isolde": "KNIGHT_COMMANDER", "maren": "COURT_MAGE", "greta": "MERC_CAPTAIN", "elodie": "ROYAL_PHYSICIAN",
@@ -80,9 +83,8 @@ def main(argv: list[str]) -> int:
             continue
         for moment, texts in moments.items():
             for i, text in enumerate(texts):
-                ctx = "Fight bark: she casts her spell for the first time in a fight." if moment == "first_cast" \
-                    else "Fight bark: the team just won the elite fight."
-                put(SPEAKERS[who], f"bark_{moment}_{i + 1}", text, BARK_TONES.get(moment, "calm"), ctx)
+                put(SPEAKERS[who], f"bark_{moment}_{i + 1}", text, BARK_TONES.get(moment, "calm"),
+                    BARK_CONTEXT.get(moment, "Fight bark."))
     V.save_lines(rows)
     print(f"{added} rows added, {changed} updated, {len(rows)} in {V.LINES.name}")
     return 0

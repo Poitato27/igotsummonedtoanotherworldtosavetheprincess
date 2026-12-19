@@ -1,12 +1,14 @@
 ## Fight barks (GDD section 8, "Talk scenes and lines"): a short line from a heroine on your board when she
 ## casts her spell for the first time in a fight (in about one fight in three), or when the team wins an elite
-## fight. Never more than one per fight. Lines: data/text/barks.json. One FightBarks per fight.
+## fight. Never more than one per fight. After a won fight where a heroine reaches a new heart, she says her
+## heart-reached line instead of any elite win line (that one isn't a bark, so it can follow one). Lines: data/text/barks.json. One FightBarks per fight.
 class_name FightBarks
 extends RefCounted
 
 const FILE := "barks.json"
 const FIRST_CAST := "first_cast"
 const ELITE_WIN := "elite_win"
+const HEART_REACHED := "heart_reached"
 ## A first-cast bark can come in one fight out of this many (the elite win bark always comes).
 const CAST_ONE_IN: int = 3
 const HEROINES: Array[StringName] = [&"isolde", &"maren", &"greta", &"elodie", &"sera", &"wren", &"kes", &"astrid"]
@@ -60,6 +62,16 @@ func on_elite_win(alive: Array[StringName]) -> Dictionary:
 	if who.is_empty():
 		return {}
 	return _pick(who[_rng.randi_range(0, who.size() - 1)], ELITE_WIN)
+
+
+## A heroine on your side reached a new heart in this fight's win. {"id", "text", "voice"} or {}.
+func on_heart_reached(id: StringName) -> Dictionary:
+	if not HEROINES.has(id):
+		return {}
+	var was: bool = said
+	var r: Dictionary = _pick(id, HEART_REACHED)
+	said = said or was
+	return r
 
 
 func _pick(id: StringName, moment: String) -> Dictionary:

@@ -84,6 +84,8 @@ A short line in a bubble over a heroine on your board (GDD section 8). Every her
 - `first_cast`: she casts her spell for the first time in a fight. This only happens in about one fight in
   three (picked from the run's seed, the night and the fight), so the same lines don't come every fight.
 - `elite_win`: the team wins the elite fight (fight 5 of a normal night). One heroine still standing says it.
+- `heart_reached`: after a won fight where she reaches a new heart (and she's still standing), she asks to see
+  you later. This isn't a bark, so it can follow one, and it takes the place of the elite win line.
 - Never more than one bark per fight. Pick a random line. Keep each line under 70 characters so the bubble
   stays small.
 - Voice keys are `bark_<moment>_<n>`, counted from 1 in list order (`tools/voice/voice_rows.py` adds them to

@@ -355,3 +355,11 @@ WINTER_DUCHESS,bark_first_cast_2,"In Eastmarch, we'd call this a mild night.",de
 WINTER_DUCHESS,bark_first_cast_3,Stay close. The frost won't touch you.,determined,,Fight bark: she casts her spell for the first time in a fight.
 WINTER_DUCHESS,bark_elite_win_1,"Their best warriors, and the snow isn't even falling yet.",triumphant,,Fight bark: the team just won the elite fight.
 WINTER_DUCHESS,bark_elite_win_2,Well fought. Eastmarch would be proud of you.,triumphant,,Fight bark: the team just won the elite fight.
+KNIGHT_COMMANDER,bark_heart_reached_1,"When this is over, come and find me. I'd like to talk.",warm,,After a won fight: she has grown closer to you and asks to see you later.
+COURT_MAGE,bark_heart_reached_1,Come by the tower later? I'd like to show you something.,warm,,After a won fight: she has grown closer to you and asks to see you later.
+MERC_CAPTAIN,bark_heart_reached_1,"Drinks are on me tonight, and I don't say that to just anyone.",warm,,After a won fight: she has grown closer to you and asks to see you later.
+ROYAL_PHYSICIAN,bark_heart_reached_1,"Stop by the infirmary later. Not for stitches, I promise.",warm,,After a won fight: she has grown closer to you and asks to see you later.
+FLAME_SPELLBLADE,bark_heart_reached_1,You were watching me out there. Come and tell me about it later.,warm,,After a won fight: she has grown closer to you and asks to see you later.
+GATE_WARDEN,bark_heart_reached_1,"I'll be at the gate tonight, if you want some company.",warm,,After a won fight: she has grown closer to you and asks to see you later.
+WILDFIRE_SCOUT,bark_heart_reached_1,Meet me by the trees later? I want to show you my favorite spot.,warm,,After a won fight: she has grown closer to you and asks to see you later.
+WINTER_DUCHESS,bark_heart_reached_1,Find me on the north wall tonight. I'd like the company.,warm,,After a won fight: she has grown closer to you and asks to see you later.

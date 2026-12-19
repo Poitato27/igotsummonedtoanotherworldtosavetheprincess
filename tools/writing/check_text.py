@@ -205,7 +205,7 @@ def check_story() -> int:
                 check_style(f"dawn_lines/{hid}/{k}", txt)
     k = load("barks.json")["lines"]
     for hid in HEROINES:
-        for key in ("first_cast", "elite_win"):
+        for key in ("first_cast", "elite_win", "heart_reached"):
             lines = k.get(hid, {}).get(key, [])
             if not lines:
                 errors.append(f"barks/{hid}: no '{key}' lines")

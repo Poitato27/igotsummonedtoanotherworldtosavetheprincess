@@ -100,3 +100,15 @@ func _cast_fight() -> FightBarks:
 		if b.cast_fight:
 			return b
 	return null
+
+
+func test_heart_reached_line() -> void:
+	for id: StringName in FightBarks.HEROINES:
+		assert_eq(FightBarks.lines(id, FightBarks.HEART_REACHED).size(), 1, "%s heart reached" % id)
+	var b := _cast_fight()
+	b.on_first_cast(&"isolde")
+	var r: Dictionary = b.on_heart_reached(&"maren")
+	assert_eq(r.get("id"), &"maren", "comes even after a bark")
+	assert_eq(String(r["voice"]), "bark_heart_reached_1")
+	assert_eq(b.on_elite_win([&"maren"] as Array[StringName]), {}, "no elite line after it")
+	assert_eq(FightBarks.new(1, 1, 1).on_heart_reached(&"tobin"), {}, "heroines only")
