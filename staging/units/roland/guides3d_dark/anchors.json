@@ -1,0 +1,241 @@
+{
+ "camera": {
+  "pitch": 48.0,
+  "ortho_m": 3.3,
+  "res": [
+   512,
+   640
+  ],
+  "foot_px": [
+   256,
+   421
+  ]
+ },
+ "spell_hand": "hand_r",
+ "look": "Sir Roland, a tall grown man of forty-five with short grey-brown hair, a neat grey beard and a scar over one eyebrow, wearing polished full plate armour with gold edges, a long royal blue cape and a blue tabard with a gold lion, holding a big two-handed greatsword",
+ "back_look": "the back of his head with short grey-brown hair, polished plate armour and a long royal blue cape down to his heels",
+ "pronoun": "he",
+ "has_prop": true,
+ "frames": {
+  "front_idle": {
+   "head": [
+    256,
+    220
+   ],
+   "hand_l": [
+    340,
+    307
+   ],
+   "hand_r": [
+    196,
+    367
+   ],
+   "foot_l": [
+    270,
+    400
+   ],
+   "foot_r": [
+    238,
+    417
+   ]
+  },
+  "front_windup": {
+   "head": [
+    240,
+    210
+   ],
+   "hand_l": [
+    291,
+    133
+   ],
+   "hand_r": [
+    185,
+    186
+   ],
+   "foot_l": [
+    290,
+    420
+   ],
+   "foot_r": [
+    217,
+    391
+   ]
+  },
+  "front_swing": {
+   "head": [
+    258,
+    222
+   ],
+   "hand_l": [
+    357,
+    209
+   ],
+   "hand_r": [
+    306,
+    246
+   ],
+   "foot_l": [
+    294,
+    422
+   ],
+   "foot_r": [
+    212,
+    383
+   ]
+  },
+  "front_strike": {
+   "head": [
+    280,
+    234
+   ],
+   "hand_l": [
+    368,
+    304
+   ],
+   "hand_r": [
+    365,
+    305
+   ],
+   "foot_l": [
+    297,
+    422
+   ],
+   "foot_r": [
+    206,
+    375
+   ]
+  },
+  "front_hurt": {
+   "head": [
+    225,
+    199
+   ],
+   "hand_l": [
+    368,
+    236
+   ],
+   "hand_r": [
+    193,
+    365
+   ],
+   "foot_l": [
+    288,
+    418
+   ],
+   "foot_r": [
+    223,
+    399
+   ]
+  },
+  "back_idle": {
+   "head": [
+    256,
+    220
+   ],
+   "hand_l": [
+    200,
+    270
+   ],
+   "hand_r": [
+    337,
+    340
+   ],
+   "foot_l": [
+    237,
+    407
+   ],
+   "foot_r": [
+    272,
+    420
+   ]
+  },
+  "back_windup": {
+   "head": [
+    251,
+    238
+   ],
+   "hand_l": [
+    159,
+    213
+   ],
+   "hand_r": [
+    285,
+    240
+   ],
+   "foot_l": [
+    252,
+    381
+   ],
+   "foot_r": [
+    257,
+    440
+   ]
+  },
+  "back_swing": {
+   "head": [
+    257,
+    218
+   ],
+   "hand_l": [
+    203,
+    147
+   ],
+   "hand_r": [
+    287,
+    143
+   ],
+   "foot_l": [
+    255,
+    374
+   ],
+   "foot_r": [
+    253,
+    445
+   ]
+  },
+  "back_strike": {
+   "head": [
+    257,
+    201
+   ],
+   "hand_l": [
+    221,
+    206
+   ],
+   "hand_r": [
+    235,
+    191
+   ],
+   "foot_l": [
+    257,
+    367
+   ],
+   "foot_r": [
+    248,
+    449
+   ]
+  },
+  "back_hurt": {
+   "head": [
+    236,
+    265
+   ],
+   "hand_l": [
+    186,
+    182
+   ],
+   "hand_r": [
+    376,
+    291
+   ],
+   "foot_l": [
+    250,
+    385
+   ],
+   "foot_r": [
+    261,
+    435
+   ]
+  }
+ }
+}
