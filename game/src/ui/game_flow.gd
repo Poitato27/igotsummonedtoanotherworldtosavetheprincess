@@ -66,7 +66,7 @@ func set_setting(key: String, value: Variant) -> void:
 	settings_changed.emit(key)
 
 
-## Puts settings into effect: window mode, volumes (Master, Music and SFX buses) and text size. Empty
+## Puts settings into effect: window mode, volumes (Master, Music, SFX and Voice buses) and text size. Empty
 ## key: all of them (at start).
 func apply_settings(key: String = "") -> void:
 	if settings == null:
@@ -81,13 +81,14 @@ func apply_settings(key: String = "") -> void:
 		_set_bus(&"Master", settings.master_volume())
 		_set_bus(&"Music", settings.music_volume())
 		_set_bus(&"SFX", settings.sfx_volume())
+		_set_bus(&"Voice", settings.voice_volume())
 	if key == "" or key == "text_size":
 		Period.set_text_scale(settings.text_scale())
 		if is_inside_tree():
 			get_tree().root.theme = Period.theme()
 
 
-## Sets a bus volume (0..1), making the Music and SFX buses (sent to Master) when they aren't there yet.
+## Sets a bus volume (0..1), making the Music, SFX and Voice buses (sent to Master) when they aren't there yet.
 func _set_bus(bus: StringName, linear: float) -> void:
 	var i: int = AudioServer.get_bus_index(bus)
 	if i < 0:

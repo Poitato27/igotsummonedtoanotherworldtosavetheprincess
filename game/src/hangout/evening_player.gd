@@ -14,6 +14,8 @@ var lines: Array[String] = []
 ## Who says each line ("" = no name shown). Same length as `lines`, or empty.
 var speakers: Array[String] = []
 var index: int = -1
+## Per beat: "<unit id>/<voice key>" of its voiced line (AudioDirector.say), or "" for none.
+var voice_ids: Array[String] = []
 var _text: Label
 var _who: Label
 var _hint: Label
@@ -31,25 +33,36 @@ static func make(d: UnitData, p_lines: Array[String], heading: String) -> Evenin
 	return e
 
 
-## A written scene: [{"who", "line"}, ...] (StoryText.lines_from()).
-static func make_scene(d: UnitData, scene: Array[Dictionary], heading: String) -> EveningPlayer:
+## A written scene: [{"who", "line"}, ...] (StoryText.lines_from()). voice_key (e.g. "heart_2") voices each
+## beat a heroine speaks with her baked line "<voice_key>_<beat number, 2 digits>" when there is one.
+static func make_scene(d: UnitData, scene: Array[Dictionary], heading: String, voice_key: String = "") -> EveningPlayer:
 	var ls: Array[String] = []
 	var ws: Array[String] = []
-	for e: Dictionary in scene:
+	var vs: Array[String] = []
+	for i: int in scene.size():
+		var e: Dictionary = scene[i]
+		var who: String = String(e.get("who", ""))
 		ls.append(String(e.get("line", "")))
-		ws.append(StoryText.speaker_name(String(e.get("who", ""))))
+		ws.append(StoryText.speaker_name(who))
+		vs.append(voice_id(who, voice_key, i) if voice_key != "" and AudioDirector.SPEAKERS.has(StringName(who)) else "")
 	var p := make(d, ls, heading)
 	p.speakers = ws
+	p.voice_ids = vs
 	return p
+
+
+## The voice line id of beat `i` (from 0) of a scene: "isolde/heart_1_03". Keys match tools/voice/heart_rows.py.
+static func voice_id(who: String, voice_key: String, i: int) -> String:
+	return "%s/%s_%02d" % [who, voice_key, i + 1]
 
 
 ## Plays a written scene over everything on `host` (in its own top layer) and frees itself when it ends.
 ## `d` is the unit whose picture shows (null: none, for the narrator). Listen to `finished` for the end.
-static func play_over(host: Node, d: UnitData, scene: Array[Dictionary], heading: String) -> EveningPlayer:
+static func play_over(host: Node, d: UnitData, scene: Array[Dictionary], heading: String, voice_key: String = "") -> EveningPlayer:
 	var layer := CanvasLayer.new()
 	layer.layer = 30
 	host.add_child(layer)
-	var p := make_scene(d, scene, heading)
+	var p := make_scene(d, scene, heading, voice_key)
 	p.finished.connect(p._free_layer, CONNECT_DEFERRED)
 	layer.add_child(p)
 	return p
@@ -167,6 +180,7 @@ func advance() -> void:
 		return
 	_text.text = lines[index]
 	_text.visible_ratio = 0.0
+	_say(index)
 	var who: String = speakers[index] if index < speakers.size() else ""
 	_who.text = who
 	_who.visible = who != ""
@@ -186,7 +200,23 @@ func skip() -> void:
 	_finish()
 
 
+## Plays a beat's voiced line (nothing when it isn't baked), stopping the one before.
+func _say(i: int) -> void:
+	var a := AudioDirector.get_director()
+	if a == null:
+		return
+	a.stop_voice()
+	var vid: String = voice_ids[i] if i < voice_ids.size() else ""
+	if vid == "":
+		return
+	var cut: int = vid.find("/")
+	a.voice(StringName(vid.substr(0, cut)), vid.substr(cut + 1))
+
+
 func _finish() -> void:
+	var a := AudioDirector.get_director()
+	if a != null:
+		a.stop_voice()
 	_done = true
 	finished.emit()
 

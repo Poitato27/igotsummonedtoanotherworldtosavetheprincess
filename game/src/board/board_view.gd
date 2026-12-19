@@ -348,6 +348,7 @@ func play_star_up(bu: BoardUnit, froms: Array[Vector2] = []) -> void:
 	var src: Variant = bu.source
 	_later(land, func() -> void: _star_up_land(src))
 	star_up.emit(bu.source, bu.star)
+	AudioDirector.cue(&"star_up")
 
 
 func _star_up_land(src: Variant) -> void:
@@ -1076,6 +1077,8 @@ func _impact(fight: int, id: int, from_id: int, col: Color, big: bool) -> void:
 		away = (bu.position - from.position).normalized()
 	bu.flash(1.0)
 	bu.shake(1.0 if not big else 1.4)
+	var shot: bool = _sim != null and from_id >= 0 and from_id < _sim.units.size() and _sim.units[from_id].is_ranged
+	AudioDirector.cue(&"hit_shot" if shot else &"hit_melee")
 	bu.knock = away * (7.0 if not big else 13.0) * bu.depth
 	if not bu.dead and bu._pose_left <= 0.0:
 		bu.set_pose(bu.frames.hurt, _dur(0.15))
@@ -1122,6 +1125,7 @@ func _anim_damage(id: int, amount: int, src: int = -2) -> void:
 
 func _anim_heal(id: int, amount: int) -> void:
 	_anim_number(id, &"heal", amount)
+	AudioDirector.cue(&"heal")
 	var bu: BoardUnit = _fu(id)
 	if bu == null:
 		return
@@ -1283,6 +1287,7 @@ func _anim_cast(id: int, target: int) -> void:
 		return
 	bu.play_sequence(bu.frames.cast, _dur(0.4))
 	bu.flash(0.55)
+	AudioDirector.cue(&"cast")
 	var lk: BoardFx.Look = BoardFx.look_for_spell(bu.data, bu.frames, bu.enemy)
 	_cast_look = lk
 	var tg: BoardUnit = _fu(target)
@@ -1361,6 +1366,7 @@ func _anim_death(id: int) -> void:
 	var bu: BoardUnit = _fu(id)
 	if bu == null:
 		return
+	AudioDirector.cue(&"fall")
 	if _hover == bu:
 		_set_hover(null)
 	var last: bool = _is_last_death()
